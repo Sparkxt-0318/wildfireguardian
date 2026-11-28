@@ -1,0 +1,27 @@
+{
+  "seed": 20261129,
+  "elapsed_s": 14.21,
+  "disagreements_count": 0,
+  "counts": {
+    "total_graphs": 2400,
+    "total_village_queries": 4192,
+    "by_regime": {
+      "A_permanent": 600,
+      "B_reopening": 600,
+      "C_2corridor_synergy": 600,
+      "D_adversarial": 600
+    },
+    "p3_prefix_tested": 1200,
+    "p3_general_tested": 2400,
+    "p2_exact_tested": 2400,
+    "p2_discrete_tested": 800,
+    "p1_discrete_tested": 800,
+    "synergy_2corridor_villages_found": 1206,
+    "multi_point_pareto_2d_found": 53,
+    "certs_verified": 300,
+    "certs_failed": 0,
+    "mutants_tested": 90,
+    "mutants_caught": 90
+  },
+  "sample_disagreements": []
+}

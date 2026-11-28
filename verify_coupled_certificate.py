@@ -1,0 +1,781 @@
+#!/usr/bin/env python3
+"""Standalone standard-library-only verifier for coupled corridor defense + round-trip pickup certificates.
+
+ZERO solver imports. ZERO third-party dependencies.
+
+Verifies a JSON certificate proving:
+  (i)  Under the unmodified baseline dynamic road graph, the round-trip pickup
+       (depot -> village -> loading dwell tau_load -> shelter) is either infeasible
+       or expires at exact village-departure leave-by time T_0.
+  (ii) Delaying the claimed corridor set C by Delta_t* yields a valid witness
+       round-trip route (depot -> village -> load -> shelter) respecting travel times,
+       forbidden turns, waitability, edge blocking intervals, node hazard blocking,
+       loading dwell tau_load, and shelter acceptance time intervals.
+  (iii) Optionally (when is_exact_minimal_delta is true), verifies exact 1-second
+        minimality of every corridor hold Delta_t*[c]: reducing any single corridor's
+        hold by 1 second causes the claimed unlock / target departure time to fail.
+
+Usage:
+  python3 verify_coupled_certificate.py cert.json [--skip-minimality]
+"""
+from __future__ import annotations
+
+import argparse
+import heapq
+import json
+import sys
+from bisect import bisect_left, bisect_right
+from pathlib import Path
+
+INF = 1 << 50
+
+
+# ---------------------------------------------------------------------------
+# Minimal self-contained closed integer interval helpers
+# ---------------------------------------------------------------------------
+
+def _norm(ivs, lo_clip=None, hi_clip=None):
+    cleaned = []
+    for a, b in ivs or ():
+        ai, bi = int(a), int(b)
+        if lo_clip is not None and ai < lo_clip:
+            ai = lo_clip
+        if hi_clip is not None and bi > hi_clip:
+            bi = hi_clip
+        if ai <= bi:
+            cleaned.append((ai, bi))
+    if not cleaned:
+        return []
+    cleaned.sort()
+    out = [cleaned[0]]
+    for a, b in cleaned[1:]:
+        pa, pb = out[-1]
+        if a <= pb + 1:
+            if b > pb:
+                out[-1] = (pa, b)
+        else:
+            out.append((a, b))
+    return out
+
+
+def _contains(ivs, t):
+    if not ivs:
+        return False
+    idx = bisect_right(ivs, (t, INF)) - 1
+    return idx >= 0 and ivs[idx][0] <= t <= ivs[idx][1]
+
+
+def _subtract_one(piece, blocked):
+    a, b = piece
+    if a > b:
+        return []
+    if not blocked:
+        return [(a, b)]
+    out = []
+    cur = a
+    idx = bisect_left(blocked, (a, -INF))
+    if idx > 0 and blocked[idx - 1][1] >= a:
+        idx -= 1
+    n = len(blocked)
+    while idx < n and cur <= b:
+        u, v = blocked[idx]
+        if u > b:
+            break
+        if v < cur:
+            idx += 1
+            continue
+        if u > cur:
+            out.append((cur, min(u - 1, b)))
+        cur = v + 1
+        idx += 1
+    if cur <= b:
+        out.append((cur, b))
+    return out
+
+
+def _subtract_all(pieces, blocked):
+    if not pieces:
+        return []
+    if not blocked:
+        return list(pieces)
+    out = []
+    for p in pieces:
+        out.extend(_subtract_one(p, blocked))
+    return out
+
+
+def _intersect(a_list, b_list):
+    i = j = 0
+    out = []
+    while i < len(a_list) and j < len(b_list):
+        lo = max(a_list[i][0], b_list[j][0])
+        hi = min(a_list[i][1], b_list[j][1])
+        if lo <= hi:
+            out.append((lo, hi))
+        if a_list[i][1] < b_list[j][1]:
+            i += 1
+        else:
+            j += 1
+    return out
+
+
+def _add_inplace(ivs, piece):
+    a, b = piece
+    if a > b:
+        return
+    if not ivs:
+        ivs.append((a, b))
+        return
+    idx = bisect_left(ivs, (a, -INF))
+    if idx > 0 and ivs[idx - 1][1] >= a - 1:
+        idx -= 1
+    nlo, nhi = a, b
+    end = idx
+    while end < len(ivs) and ivs[end][0] <= nhi + 1:
+        nlo = min(nlo, ivs[end][0])
+        nhi = max(nhi, ivs[end][1])
+        end += 1
+    ivs[idx:end] = [(nlo, nhi)]
+
+
+def _max_below(ivs, t):
+    if not ivs or t <= ivs[0][0]:
+        return None
+    idx = bisect_left(ivs, (t, -INF)) - 1
+    if idx < 0:
+        return None
+    u, v = ivs[idx]
+    return v if v < t else t - 1
+
+
+def _min_above(ivs, t):
+    if not ivs or t >= ivs[-1][1]:
+        return None
+    idx = bisect_right(ivs, (t, INF))
+    if idx > 0 and ivs[idx - 1][1] > t:
+        return t + 1
+    if idx < len(ivs):
+        return ivs[idx][0]
+    return None
+
+
+def _delay_ivs(ivs, delta, H):
+    if delta <= 0 or not ivs:
+        return list(ivs)
+    out = []
+    for a, b in ivs:
+        if a == 0:
+            out.append((0, b))
+        else:
+            na = a + delta
+            if na <= b and na <= H:
+                out.append((na, min(b, H)))
+    return out
+
+
+def _safe_dwell_starts(vblock, tau_load, H):
+    if tau_load < 0 or tau_load > H:
+        return []
+    base = [(0, H - tau_load)]
+    if not vblock:
+        return base
+    exp = _norm([(u - tau_load, v) for u, v in vblock], 0, H - tau_load)
+    return _subtract_all(base, exp)
+
+
+# ---------------------------------------------------------------------------
+# Independent Graph & Reachability Model
+# ---------------------------------------------------------------------------
+
+class StandaloneGraph:
+    def __init__(self, gdict, holds=None):
+        self.H = int(gdict["H"])
+        self.n_nodes = int(gdict["n_nodes"])
+        edges = gdict["edges"]
+        self.n_edges = len(edges)
+        self.tail = [int(e[0]) for e in edges]
+        self.head = [int(e[1]) for e in edges]
+        self.D = [int(e[2]) for e in edges]
+        if any(d < 1 for d in self.D):
+            raise ValueError("All edge travel times D must be >= 1")
+
+        wt_raw = gdict.get("waitable", [])
+        if isinstance(wt_raw, list) and len(wt_raw) == self.n_nodes and all(isinstance(x, bool) for x in wt_raw):
+            self.waitable = list(wt_raw)
+        else:
+            wt_set = {int(v) for v in wt_raw}
+            self.waitable = [v in wt_set for v in range(self.n_nodes)]
+
+        self.forbidden = {(int(i), int(j)) for i, j in gdict.get("forbidden", ())}
+
+        B_raw = gdict.get("B", {})
+        self.B = [[] for _ in range(self.n_edges)]
+        if isinstance(B_raw, dict):
+            for k, v in B_raw.items():
+                self.B[int(k)] = _norm(v, 0, self.H)
+        else:
+            for j, v in enumerate(B_raw):
+                self.B[j] = _norm(v, 0, self.H)
+
+        W_raw = gdict.get("W", {})
+        self.W = [[] for _ in range(self.n_nodes)]
+        if isinstance(W_raw, dict):
+            for k, v in W_raw.items():
+                self.W[int(k)] = _norm(v, 0, self.H)
+        else:
+            for v_i, v in enumerate(W_raw):
+                self.W[v_i] = _norm(v, 0, self.H)
+
+        VB_raw = gdict.get("VBlock", {})
+        self.VBlock = [[] for _ in range(self.n_nodes)]
+        if isinstance(VB_raw, dict):
+            for k, v in VB_raw.items():
+                self.VBlock[int(k)] = _norm(v, 0, self.H)
+        else:
+            for v_i, v in enumerate(VB_raw):
+                self.VBlock[v_i] = _norm(v, 0, self.H)
+
+        A_raw = gdict.get("A", {})
+        self.A = [[] for _ in range(self.n_edges)]
+        if isinstance(A_raw, dict):
+            for k, v in A_raw.items():
+                self.A[int(k)] = _norm(v, 0, self.H)
+        else:
+            for j, v in enumerate(A_raw):
+                self.A[j] = _norm(v, 0, self.H)
+
+        AN_raw = gdict.get("AN", {})
+        self.AN = {int(k): _norm(v, 0, self.H) for k, v in AN_raw.items()}
+
+        self.corridors = {int(k): [int(e) for e in v] for k, v in gdict.get("corridors", {}).items()}
+
+        if holds:
+            for cid_raw, delta_raw in holds.items():
+                cid = int(cid_raw)
+                delta = int(delta_raw)
+                if delta < 0:
+                    raise ValueError(f"Negative corridor hold {delta} for corridor {cid}")
+                if delta == 0:
+                    continue
+                if cid not in self.corridors:
+                    raise ValueError(f"Corridor {cid} not defined in graph.corridors")
+                for e in self.corridors[cid]:
+                    if self.B[e]:
+                        self.B[e] = _delay_ivs(self.B[e], delta, self.H)
+
+        self.out = [[] for _ in range(self.n_nodes)]
+        self.inc = [[] for _ in range(self.n_nodes)]
+        for e in range(self.n_edges):
+            self.out[self.tail[e]].append(e)
+            self.inc[self.head[e]].append(e)
+
+    def is_permanent(self):
+        H = self.H
+        for e in range(self.n_edges):
+            if self.B[e] and (len(self.B[e]) > 1 or self.B[e][0][1] < H - self.D[e]):
+                return False
+            if self.A[e] and (len(self.A[e]) > 1 or self.A[e][0][0] != 0):
+                return False
+        for v in range(self.n_nodes):
+            if self.waitable[v] and self.W[v] and (len(self.W[v]) > 1 or self.W[v][0][1] < H - 1):
+                return False
+            if self.VBlock[v] and (len(self.VBlock[v]) > 1 or self.VBlock[v][0][1] < H):
+                return False
+        for a in self.AN.values():
+            if a and (len(a) > 1 or a[0][0] != 0):
+                return False
+        return True
+
+    def edge_ok(self, last, j, t):
+        if last is not None and (last, j) in self.forbidden:
+            return f"forbidden turn ({last} -> {j})"
+        if t < 0 or t + self.D[j] > self.H:
+            return f"edge {j} [{t}, {t + self.D[j]}] outside [0, H={self.H}]"
+        if _contains(self.B[j], t):
+            return f"edge {j} is blocked at start second {t}"
+        return None
+
+    def wait_ok(self, v, t):
+        if not self.waitable[v]:
+            return f"node {v} is not waitable"
+        if t < 0 or t + 1 > self.H:
+            return f"wait at node {v} [{t}, {t + 1}] outside [0, H={self.H}]"
+        if _contains(self.W[v], t):
+            return f"wait at node {v} is blocked at second {t}"
+        return None
+
+
+def _check_leg_sequence(g: StandaloneGraph, start_node: int, start_t: int, legs, *, expect_end_node: int | None = None, check_shelter_accept: set[int] | None = None):
+    node = start_node
+    t = start_t
+    last = None
+    admitted = False
+    for idx, leg in enumerate(legs):
+        if not isinstance(leg, (list, tuple)) or len(leg) != 4:
+            return False, f"leg {idx} malformed: {leg!r}", node, t, last
+        kind, x, a, b = leg[0], int(leg[1]), int(leg[2]), int(leg[3])
+        if a != t:
+            return False, f"leg {idx} ({kind} {x}): starts at {a} but current time is {t}", node, t, last
+        if kind == "EDGE":
+            if not (0 <= x < g.n_edges):
+                return False, f"leg {idx}: invalid edge index {x}", node, t, last
+            if g.tail[x] != node:
+                return False, f"leg {idx}: edge {x} leaves node {g.tail[x]}, vehicle is at {node}", node, t, last
+            if b != a + g.D[x]:
+                return False, f"leg {idx}: edge {x} duration {b - a} != D={g.D[x]}", node, t, last
+            err = g.edge_ok(last, x, a)
+            if err:
+                return False, f"leg {idx}: {err}", node, t, last
+            node, last, t, admitted = g.head[x], x, b, True
+        elif kind == "WAIT":
+            if x != node:
+                return False, f"leg {idx}: WAIT at node {x} while vehicle at {node}", node, t, last
+            if b <= a:
+                return False, f"leg {idx}: non-positive wait [{a}, {b}]", node, t, last
+            # Check waitability & interval disjointness
+            if not g.waitable[node]:
+                return False, f"leg {idx}: node {node} is not waitable", node, t, last
+            if b > g.H:
+                return False, f"leg {idx}: wait ends at {b} > H={g.H}", node, t, last
+            if _intersect([(a, b - 1)], g.W[node]):
+                return False, f"leg {idx}: wait at node {node} [{a}, {b - 1}] overlaps W", node, t, last
+            t, admitted = b, False
+        else:
+            return False, f"leg {idx}: unknown leg kind {kind!r}", node, t, last
+
+    if expect_end_node is not None and node != expect_end_node:
+        return False, f"ended at node {node}, expected {expect_end_node}", node, t, last
+
+    if check_shelter_accept is not None:
+        if not legs:
+            if node in check_shelter_accept and _contains(g.AN.get(node, []), t):
+                return True, f"origin {node} directly accepted at {t}", node, t, last
+            return False, f"empty inbound legs and node {node} not accepted at {t}", node, t, last
+        if not admitted:
+            return False, "inbound leg ends with WAIT; shelter acceptance requires arrival over EDGE", node, t, last
+        if node not in check_shelter_accept:
+            return False, f"inbound leg arrives at node {node} not in task shelters", node, t, last
+        if not _contains(g.A[last], t):
+            return False, f"arrival over edge {last} at t={t} not in shelter acceptance A[{last}]", node, t, last
+
+    return True, "ok", node, t, last
+
+
+def verify_round_trip_witness(g: StandaloneGraph, task: dict, witness: dict) -> tuple[bool, str]:
+    """Independently validate a full round-trip pickup witness (depot -> village -> load -> shelter)."""
+    depot = int(task["depot"])
+    depot_ready_t = int(task.get("depot_ready_t", 0))
+    village = int(task["village"])
+    tau_load = int(task["tau_load"])
+    shelters = {int(s) for s in task["shelters"]}
+
+    dep_t = int(witness["depot_depart_t"])
+    if dep_t < depot_ready_t or dep_t > g.H:
+        return False, f"depot_depart_t={dep_t} outside [{depot_ready_t}, {g.H}]"
+    if _contains(g.VBlock[depot], depot_ready_t):
+        return False, f"depot {depot} is hazard-blocked at ready time {depot_ready_t}"
+    if dep_t > depot_ready_t:
+        if not g.waitable[depot]:
+            return False, f"depot {depot} is not waitable, cannot delay departure from {depot_ready_t} to {dep_t}"
+        if _intersect([(depot_ready_t, dep_t - 1)], g.W[depot]):
+            return False, f"pre-departure wait at depot {depot} [{depot_ready_t}, {dep_t - 1}] overlaps W[{depot}]"
+    if _contains(g.VBlock[depot], dep_t):
+        return False, f"depot {depot} is hazard-blocked at departure {dep_t}"
+
+    # Outbound leg: depot -> village
+    ok, msg, end_node, end_t, _ = _check_leg_sequence(
+        g, depot, dep_t, witness["outbound_legs"], expect_end_node=village
+    )
+    if not ok:
+        return False, f"outbound failed: {msg}"
+
+    v_arr = int(witness["village_arrive_t"])
+    if end_t != v_arr:
+        return False, f"outbound ends at {end_t}, witness claims village_arrive_t={v_arr}"
+
+    # Loading dwell [load_start_t, load_end_t] at village
+    load_s = int(witness["load_start_t"])
+    load_e = int(witness["load_end_t"])
+    if load_s != v_arr:
+        return False, f"load_start_t={load_s} != village_arrive_t={v_arr}"
+    if load_e != load_s + tau_load:
+        return False, f"load_end_t={load_e} != load_start_t + tau_load ({load_s + tau_load})"
+    if load_e > g.H:
+        return False, f"load_end_t={load_e} > H={g.H}"
+    if _intersect([(load_s, load_e)], g.VBlock[village]):
+        return False, f"loading dwell [{load_s}, {load_e}] overlaps village {village} hazard VBlock"
+
+    # Optional post-loading wait at village before inbound leg
+    v_dep = int(witness["village_depart_t"])
+    if v_dep < load_e or v_dep > g.H:
+        return False, f"village_depart_t={v_dep} outside [{load_e}, {g.H}]"
+    if v_dep > load_e:
+        if not g.waitable[village]:
+            return False, f"post-loading wait [{load_e}, {v_dep}] at non-waitable village {village}"
+        if _intersect([(load_e, v_dep - 1)], g.W[village]):
+            return False, f"post-loading wait [{load_e}, {v_dep - 1}] overlaps W[{village}]"
+    if _contains(g.VBlock[village], v_dep):
+        return False, f"village {village} is hazard-blocked at inbound departure {v_dep}"
+
+    # Inbound leg: village -> shelter (fresh turn state after loading stop)
+    ok, msg, sh_node, sh_t, _ = _check_leg_sequence(
+        g, village, v_dep, witness["inbound_legs"], check_shelter_accept=shelters
+    )
+    if not ok:
+        return False, f"inbound failed: {msg}"
+
+    if int(witness["shelter_node"]) != sh_node:
+        return False, f"shelter_node mismatch: got {sh_node}, claimed {witness['shelter_node']}"
+    if int(witness["shelter_arrive_t"]) != sh_t:
+        return False, f"shelter_arrive_t mismatch: got {sh_t}, claimed {witness['shelter_arrive_t']}"
+
+    return True, f"valid round-trip: depot {depot}@{dep_t} -> village {village}@{v_arr}..load..{v_dep} -> shelter {sh_node}@{sh_t}"
+
+
+# ---------------------------------------------------------------------------
+# Independent Reachability Check for Baseline Infeasibility / Expiry & Minimality
+# ---------------------------------------------------------------------------
+
+def _feasible_round_trip_vdep_intervals(g: StandaloneGraph, task: dict) -> list[tuple[int, int]]:
+    """Independently compute the exact set of feasible inbound village-departure times t_vdep
+    for a round-trip (depot, depot_ready_t) -> village -> tau_load -> shelters in graph g.
+
+    Uses fast exact permanent-blocking scalar pass when M1-M4 hold, and full exact interval
+    forward+backward fixed-point passes when reopenings or late openings are present.
+    """
+    depot = int(task["depot"])
+    t0 = int(task.get("depot_ready_t", 0))
+    village = int(task["village"])
+    tau_load = int(task["tau_load"])
+    shelters = {int(s) for s in task["shelters"]}
+    H = g.H
+
+    if t0 > H:
+        return []
+
+    vb_v_onset = g.VBlock[village][0][0] if g.VBlock[village] else INF
+    w_v_onset = g.W[village][0][0] if g.W[village] else INF
+    can_use_perm_fast = g.is_permanent() and g.waitable[village] and (w_v_onset >= vb_v_onset - 1)
+    if can_use_perm_fast:
+        # --- Exact permanent-blocking forward Dijkstra (earliest arrival at each edge/node) ---
+        if _contains(g.VBlock[depot], t0):
+            return []
+        earliest_edge = [INF] * g.n_edges
+        earliest_node = [INF] * g.n_nodes
+        earliest_node[depot] = t0
+        pq = []
+        for j in g.out[depot]:
+            bj = g.B[j][0][0] if g.B[j] else INF
+            if t0 < bj and t0 + g.D[j] <= H:
+                arr = t0 + g.D[j]
+                earliest_edge[j] = arr
+                if arr < earliest_node[g.head[j]]:
+                    earliest_node[g.head[j]] = arr
+                heapq.heappush(pq, (arr, j))
+        while pq:
+            t, e = heapq.heappop(pq)
+            if t != earliest_edge[e]:
+                continue
+            u = g.head[e]
+            for j in g.out[u]:
+                if (e, j) in g.forbidden:
+                    continue
+                bj = g.B[j][0][0] if g.B[j] else INF
+                if t < bj and t + g.D[j] <= H:
+                    arr = t + g.D[j]
+                    if arr < earliest_edge[j]:
+                        earliest_edge[j] = arr
+                        if arr < earliest_node[g.head[j]]:
+                            earliest_node[g.head[j]] = arr
+                        heapq.heappush(pq, (arr, j))
+        t_arr = earliest_node[village]
+        if t_arr >= INF:
+            return []
+        vb_v = g.VBlock[village][0][0] if g.VBlock[village] else INF
+        load_end = t_arr + tau_load
+        if load_end > H or load_end >= vb_v:
+            return []
+
+        # --- Exact permanent-blocking backward max-min pass from task shelters ---
+        pred = [[p for p in g.inc[g.tail[j]] if (p, j) not in g.forbidden] for j in range(g.n_edges)]
+        lo_b = [g.B[j][0][0] if g.B[j] else INF for j in range(g.n_edges)]
+        best_g = [-1] * g.n_edges
+        heap = []
+        for j in range(g.n_edges):
+            if g.head[j] in shelters and g.A[j]:
+                hi = g.A[j][0][1]
+                best_g[j] = hi
+                heapq.heappush(heap, (-hi, j))
+        while heap:
+            neg_k, j = heapq.heappop(heap)
+            k = -neg_k
+            if k != best_g[j]:
+                continue
+            base = min(k - g.D[j], lo_b[j] - 1)
+            if base < 0:
+                continue
+            for p in pred[j]:
+                if base > best_g[p]:
+                    best_g[p] = base
+                    heapq.heappush(heap, (-base, p))
+
+        max_vdep = -1
+        if village in shelters and g.AN.get(village):
+            max_vdep = max(max_vdep, g.AN[village][0][1])
+        for j in g.out[village]:
+            if best_g[j] >= 0:
+                cand = min(best_g[j] - g.D[j], lo_b[j] - 1)
+                if cand > max_vdep:
+                    max_vdep = cand
+        if vb_v < INF:
+            max_vdep = min(max_vdep, vb_v - 1)
+        if max_vdep < load_end:
+            return []
+        return [(load_end, max_vdep)]
+
+    # --- General dynamic graph (with reopenings / late openings / waiting) ---
+    # 1. Exact forward interval propagation from (depot, t0)
+    # F_edge[e]: arrival times at head(e) over edge e
+    # Note: depot departure can be any t >= t0 reachable via valid waiting at depot (or just t0 if not waitable),
+    # and departure itself must not be in VBlock[depot] (Wait: depot_depart_t >= t0; can wait BEFORE departing!).
+    # In our model, outbound leg starts at depot_depart_t >= t0 with depot_depart_t not in VBlock[depot].
+    # Notice: can a van wait at depot before departing if depot is NOT waitable? In our specification,
+    # depot_depart_t can be any t >= t0 with t not in VBlock[depot] only if depot allows holding at staging
+    # (waitable[depot] or immediate at t0). Let's match exact semantics:
+    # Wait at depot before departure is allowed iff depot is waitable (and t not in W[depot]),
+    # OR starting directly at t0 (if t0 not in VBlock[depot]).
+    F_start = _subtract_all([(t0, H)], g.VBlock[depot]) if g.waitable[depot] else (
+        [(t0, t0)] if not _contains(g.VBlock[depot], t0) else []
+    )
+    # Wait: if depot is waitable, waiting from t0 to dep_t requires [t0, dep_t-1] disjoint from W[depot]
+    if g.waitable[depot] and not _contains(g.VBlock[depot], t0):
+        w_next = _min_above(g.W[depot], t0 - 1)
+        hi_wait = H if w_next is None else w_next
+        F_start = _subtract_all([(t0, hi_wait)], g.VBlock[depot])
+    elif not _contains(g.VBlock[depot], t0):
+        F_start = [(t0, t0)]
+    else:
+        F_start = []
+
+    F_edge = [[] for _ in range(g.n_edges)]
+    F_node = [[] for _ in range(g.n_nodes)]
+    for p in F_start:
+        _add_inplace(F_node[depot], p)
+
+    succ = [[s for s in g.out[g.head[e]] if (e, s) not in g.forbidden] for e in range(g.n_edges)]
+    fheap = []
+
+    def _push_fedge(j, pieces):
+        for p in pieces:
+            new_p = _subtract_one(p, F_edge[j])
+            if not new_p:
+                continue
+            hv = g.head[j]
+            if g.waitable[hv]:
+                ext = []
+                for a, b in new_p:
+                    wn = _min_above(g.W[hv], b - 1)
+                    hi2 = H if wn is None else wn
+                    ext.extend(_subtract_one((a, max(b, hi2)), F_edge[j]))
+                new_p = _subtract_all(_norm(ext, 0, H), F_edge[j])
+            for q in new_p:
+                _add_inplace(F_edge[j], q)
+                _add_inplace(F_node[hv], q)
+                heapq.heappush(fheap, (q[0], j, q[0], q[1]))
+
+    for j in g.out[depot]:
+        d = g.D[j]
+        valid = _subtract_all([(a, min(b, H - d)) for a, b in F_start if a <= H - d], g.B[j])
+        if valid:
+            _push_fedge(j, [(a + d, b + d) for a, b in valid])
+
+    while fheap:
+        _, e, lo, hi = heapq.heappop(fheap)
+        for j in succ[e]:
+            d = g.D[j]
+            if lo > H - d:
+                continue
+            valid = _subtract_one((lo, min(hi, H - d)), g.B[j])
+            if valid:
+                _push_fedge(j, [(a + d, b + d) for a, b in valid])
+
+    arr_v = F_node[village]
+    if not arr_v:
+        return []
+    safe_load = _safe_dwell_starts(g.VBlock[village], tau_load, H)
+    load_starts = _intersect(arr_v, safe_load)
+    if not load_starts:
+        return []
+    post_load = [(a + tau_load, b + tau_load) for a, b in load_starts]
+    if g.waitable[village]:
+        ext = []
+        for a, b in post_load:
+            wn = _min_above(g.W[village], b - 1)
+            hi2 = H if wn is None else wn
+            ext.append((a, max(b, hi2)))
+        post_load = _norm(ext, 0, H)
+    post_load = _subtract_all(post_load, g.VBlock[village])
+    if not post_load:
+        return []
+
+    # 2. Exact backward interval propagation from shelters
+    pred = [[p for p in g.inc[g.tail[j]] if (p, j) not in g.forbidden] for j in range(g.n_edges)]
+    R = [[] for _ in range(g.n_edges)]
+    bheap = []
+    A_filt = [g.A[j] if g.head[j] in shelters else [] for j in range(g.n_edges)]
+    for j in range(g.n_edges):
+        for lo, hi in A_filt[j]:
+            heapq.heappush(bheap, (-hi, j, lo, hi))
+    while bheap:
+        _, j, lo, hi = heapq.heappop(bheap)
+        a, b = max(lo - g.D[j], 0), hi - g.D[j]
+        if a > b:
+            continue
+        cand = _subtract_one((a, b), g.B[j])
+        if not cand:
+            continue
+        for s in pred[j]:
+            new_p = _subtract_all(cand, R[s])
+            if not new_p:
+                continue
+            hv = g.head[s]
+            if g.waitable[hv]:
+                ext = []
+                for p_lo, p_hi in new_p:
+                    w = _max_below(g.W[hv], p_lo)
+                    lo2 = 0 if w is None else max(w + 1, 0)
+                    ext.extend(_subtract_one((min(p_lo, lo2), p_hi), R[s]))
+                new_p = _subtract_all(_norm(ext, 0, H), R[s])
+            for p in new_p:
+                _add_inplace(R[s], p)
+                for q in _subtract_one(p, A_filt[s]):
+                    heapq.heappush(bheap, (-q[1], s, q[0], q[1]))
+
+    G_back = [_norm(R[j] + A_filt[j], 0, H) for j in range(g.n_edges)]
+    in_feas = []
+    for j in g.out[village]:
+        for lo, hi in G_back[j]:
+            a, b = max(lo - g.D[j], 0), hi - g.D[j]
+            if a <= b:
+                in_feas.extend(_subtract_one((a, b), g.B[j]))
+    in_feas = _norm(in_feas, 0, H)
+    if g.waitable[village] and in_feas:
+        ext_in = []
+        for lo, hi in in_feas:
+            w = _max_below(g.W[village], lo)
+            lo2 = 0 if w is None else max(w + 1, 0)
+            ext_in.append((min(lo, lo2), hi))
+        in_feas = _norm(ext_in, 0, H)
+    if village in shelters and g.AN.get(village):
+        in_feas = _norm(in_feas + g.AN[village], 0, H)
+    in_feas = _subtract_all(in_feas, g.VBlock[village])
+
+    return _intersect(post_load, in_feas)
+
+
+def verify_certificate(cert: dict, *, check_minimality: bool = True) -> tuple[bool, list[str]]:
+    """Verify a complete coupled-defense certificate dict. Returns (passed, messages)."""
+    msgs: list[str] = []
+    if cert.get("schema") != "wfg-coupled-defense-cert-v1":
+        return False, [f"Unsupported schema: {cert.get('schema')!r}"]
+
+    gdict = cert["graph"]
+    task = cert["task"]
+    base_claim = cert["baseline_claim"]
+    def_claim = cert["defense_claim"]
+
+    # --- Part (i): Verify baseline infeasibility or exact expiry T_0 ---
+    g0 = StandaloneGraph(gdict, holds=None)
+    base_ivs = _feasible_round_trip_vdep_intervals(g0, task)
+    claimed_base_feas = bool(base_claim["feasible"])
+
+    if not claimed_base_feas:
+        if base_ivs:
+            return False, [f"Baseline claim says infeasible, but independent check found feasible vdep intervals: {base_ivs[:3]}"]
+        msgs.append("PASS (i): Baseline round-trip independently proven infeasible.")
+    else:
+        T0 = int(base_claim["expires_at_T0"])
+        if not base_ivs:
+            return False, [f"Baseline claim says feasible expiring at T_0={T0}, but independent check found infeasible."]
+        actual_T0 = base_ivs[-1][1]
+        if actual_T0 != T0:
+            return False, [f"Baseline claim expires_at_T0={T0}, but independent check found exact max T_0={actual_T0}."]
+        if base_claim.get("witness_at_T0") is not None:
+            ok_w0, msg_w0 = verify_round_trip_witness(g0, task, base_claim["witness_at_T0"])
+            if not ok_w0:
+                return False, [f"Baseline witness_at_T0 invalid: {msg_w0}"]
+            if int(base_claim["witness_at_T0"]["village_depart_t"]) != T0:
+                return False, f"Baseline witness village_depart_t != T_0={T0}"
+        msgs.append(f"PASS (i): Baseline round-trip independently confirmed to expire at exact T_0={T0}s.")
+
+    # --- Part (ii): Verify delayed graph witness round-trip ---
+    holds = {int(k): int(v) for k, v in def_claim["corridor_holds"].items()}
+    g_def = StandaloneGraph(gdict, holds=holds)
+    ok_wd, msg_wd = verify_round_trip_witness(g_def, task, def_claim["witness_round_trip"])
+    if not ok_wd:
+        return False, [f"Defense witness invalid: {msg_wd}"]
+
+    T1 = int(def_claim["witness_round_trip"]["village_depart_t"])
+    if def_claim.get("unlocked_departure_T1") is not None:
+        claimed_T1 = int(def_claim["unlocked_departure_T1"])
+        if T1 != claimed_T1:
+            return False, [f"Defense witness village_depart_t={T1} != claimed unlocked_departure_T1={claimed_T1}"]
+    if claimed_base_feas:
+        T0 = int(base_claim["expires_at_T0"])
+        if T1 <= T0:
+            return False, [f"Defense witness departure T1={T1} does not improve on baseline T_0={T0}"]
+
+    msgs.append(f"PASS (ii): Delayed graph witness verified ({msg_wd}) under holds={holds}.")
+
+    # --- Part (iii): Verify exact 1-second minimality of Delta_t* (if claimed) ---
+    if check_minimality and def_claim.get("is_exact_minimal_delta", False):
+        target_min_t = None if not claimed_base_feas else T1
+        for cid, delta in sorted(holds.items()):
+            if delta <= 0:
+                return False, [f"Non-positive hold {delta} listed in minimal corridor_holds for corridor {cid}"]
+            reduced = dict(holds)
+            if delta == 1:
+                del reduced[cid]
+            else:
+                reduced[cid] = delta - 1
+            g_red = StandaloneGraph(gdict, holds=reduced)
+            red_ivs = _feasible_round_trip_vdep_intervals(g_red, task)
+            if target_min_t is None:
+                if red_ivs:
+                    return False, [
+                        f"Minimality failed for corridor {cid}: reducing hold from {delta} to {delta - 1} "
+                        f"still leaves round-trip feasible ({red_ivs[:2]})"
+                    ]
+            else:
+                if red_ivs and red_ivs[-1][1] >= target_min_t:
+                    return False, [
+                        f"Minimality failed for corridor {cid}: reducing hold from {delta} to {delta - 1} "
+                        f"still achieves village_depart_t={red_ivs[-1][1]} >= target {target_min_t}"
+                    ]
+        msgs.append(f"PASS (iii): Exact 1-second minimality of Delta_t* confirmed for all {len(holds)} held corridor(s).")
+
+    return True, msgs
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="Standalone verifier for coupled corridor defense certificates.")
+    ap.add_argument("certificates", nargs="+", help="Path(s) to JSON certificate file(s)")
+    ap.add_argument("--skip-minimality", action="store_true", help="Skip 1-second minimality perturbation check")
+    args = ap.parse_args()
+
+    all_ok = True
+    for p_str in args.certificates:
+        p = Path(p_str)
+        cert = json.loads(p.read_text(encoding="utf-8"))
+        ok, msgs = verify_certificate(cert, check_minimality=not args.skip_minimality)
+        status = "VALID" if ok else "INVALID"
+        print(f"[{status}] {p.name}")
+        for m in msgs:
+            print(f"  {m}")
+        if not ok:
+            all_ok = False
+    return 0 if all_ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
