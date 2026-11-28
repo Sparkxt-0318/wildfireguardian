@@ -1404,7 +1404,7 @@
       "y": 1751110.2
      }
     ],
-    "evidence_age_min": 210.3,
+    "evidence_age_min": 240.3,
     "latest_member_utc": "2026-11-28T16:36:40Z",
     "n_by_src": {
      "KFS report": 1
@@ -1512,28 +1512,28 @@
  "gfs_ok": true,
  "inputs": {
   "ahi": {
-   "bytes": 16716,
-   "bytes_downloaded": 20719737,
+   "bytes": 18440,
+   "bytes_downloaded": 20684781,
    "error": null,
-   "fetched_utc": "2026-11-28T20:07:57Z",
+   "fetched_utc": "2026-11-28T20:38:00Z",
    "file": "ahi_pixels.json",
    "http_status": 200,
    "ok": true,
-   "scans_expected": 112,
-   "scans_missing": 15,
-   "scans_read": 97,
-   "sha256": "a555b0d2f50edd828b69ab708971e33cdf1f8e6f8ea3fbaa241ffd7c278aca2c",
+   "scans_expected": 124,
+   "scans_missing": 17,
+   "scans_read": 107,
+   "sha256": "3826b636159cdd3d1ee5feeed3fad2c761a6b32d3193909d33c8934ff61008cf",
    "source": "ahi",
    "url": "https://noaa-himawari9.s3.amazonaws.com/AHI-L1b-Japan",
    "window_utc": [
     "2026-11-28T15:36:40Z",
-    "2026-11-28T20:07:00Z"
+    "2026-11-28T20:37:00Z"
    ]
   },
   "firms:MODIS_NRT": {
    "bytes": null,
    "error": "no FIRMS map key (secret FIRMS_MAP_KEY empty, no key file)",
-   "fetched_utc": "2026-11-28T20:07:57Z",
+   "fetched_utc": "2026-11-28T20:38:00Z",
    "file": null,
    "http_status": 0,
    "ok": false,
@@ -1544,7 +1544,7 @@
   "firms:VIIRS_NOAA20_NRT": {
    "bytes": null,
    "error": "no FIRMS map key (secret FIRMS_MAP_KEY empty, no key file)",
-   "fetched_utc": "2026-11-28T20:07:57Z",
+   "fetched_utc": "2026-11-28T20:38:00Z",
    "file": null,
    "http_status": 0,
    "ok": false,
@@ -1555,7 +1555,7 @@
   "firms:VIIRS_NOAA21_NRT": {
    "bytes": null,
    "error": "no FIRMS map key (secret FIRMS_MAP_KEY empty, no key file)",
-   "fetched_utc": "2026-11-28T20:07:57Z",
+   "fetched_utc": "2026-11-28T20:38:00Z",
    "file": null,
    "http_status": 0,
    "ok": false,
@@ -1566,7 +1566,7 @@
   "firms:VIIRS_SNPP_NRT": {
    "bytes": null,
    "error": "no FIRMS map key (secret FIRMS_MAP_KEY empty, no key file)",
-   "fetched_utc": "2026-11-28T20:07:57Z",
+   "fetched_utc": "2026-11-28T20:38:00Z",
    "file": null,
    "http_status": 0,
    "ok": false,
@@ -1589,20 +1589,20 @@
    "url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.20261128/12/atmos/gfs.t12z.pgrb2.0p25.f006…f018"
   },
   "kfs": {
-   "bytes": 1211,
+   "bytes": 1253,
    "error": null,
-   "fetched_utc": "2026-11-28T20:07:56Z",
+   "fetched_utc": "2026-11-28T20:37:59Z",
    "file": "kfs.json",
    "http_status": 200,
    "ok": true,
-   "sha256": "059e069f69fe92b70cf36635fda68f1aa9e9d60df6c58842074ac6641e70dc16",
+   "sha256": "71426db64a1f9461608133a66f97df5da6bf08782b060e7c872ea516888d22c1",
    "source": "kfs",
    "url": "https://fd.forest.go.kr/ffas/pubConn/selectPublicFireShowList.do"
   }
  },
  "issue_hour_utc": "2026-11-28T20:00:00Z",
- "issue_kst": "2026-11-29 05:07",
- "issue_utc": "2026-11-28T20:07:00Z",
+ "issue_kst": "2026-11-29 05:37",
+ "issue_utc": "2026-11-28T20:37:00Z",
  "kfs_ok": true,
  "listed": [
   {
@@ -1617,15 +1617,15 @@
     "status_word": null,
     "text": null
    },
-   "contained_pct": 90,
+   "contained_pct": 100,
    "id": "518124",
    "in_scope": false,
    "lat": 37.27919234763514,
    "lgdng_cd": "2872036022",
    "lon": 126.47522291360852,
    "report_utc": "2026-11-28T13:50:42Z",
-   "status": "진화중",
-   "status_code": "02",
+   "status": "진화완료",
+   "status_code": "03",
    "step": "초기 대응"
   },
   {
@@ -1660,12 +1660,12 @@
  "regions": {},
  "run": {
   "commit": "d311d5f77e14fac91d5437302d9c1a19e965c4a4",
-  "compute_finished_utc": "2026-11-28T20:08:10Z",
+  "compute_finished_utc": "2026-11-28T20:38:09Z",
   "event": "workflow_dispatch",
-  "fetch_finished_utc": "2026-11-28T20:08:09Z",
+  "fetch_finished_utc": "2026-11-28T20:38:08Z",
   "replay": false,
   "trigger": "relay",
-  "workflow_run": "https://github.com/Sparkxt-0318/wildfireguardian/actions/runs/46184675790"
+  "workflow_run": "https://github.com/Sparkxt-0318/wildfireguardian/actions/runs/46187335086"
  },
  "schema": "wfg.live.record/1",
  "settings_sha256": "e7556c207f1f415fe51eee99cb1839c661b24c264c1f266a34e12b5f93161da1",
