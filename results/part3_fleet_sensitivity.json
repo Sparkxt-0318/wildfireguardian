@@ -1,0 +1,5609 @@
+{
+  "elapsed_s": 857.03,
+  "algorithm_and_filter_comparison": [
+    {
+      "case": "uiseong_0000KST_rout",
+      "event": "uiseong_andong_2025",
+      "snapshot_id": "uiseong_fire_discs_20250324T1500Z_0000KST",
+      "human_review_required": false,
+      "human_review_reason": "routine regime (kcf-abstain score=0.01618 > 0.0107, w850=13.7 m/s)",
+      "crew_reachability_filter": true,
+      "admissible_corridors": 158,
+      "total_corridors": 443,
+      "K": 1,
+      "base_pickups": 12,
+      "base_villages_served": 8,
+      "base_residents": 84,
+      "GREEDY": {
+        "algorithm": "GREEDY",
+        "selected_corridors": [],
+        "crews_used": 0,
+        "certified_pickups": 12,
+        "additional_pickups_vs_base": 0,
+        "residents_transported": 84,
+        "villages_served": 8,
+        "villages_unlocked": 0,
+        "leave_by_gained_min": 0.0,
+        "crew_minutes_saved_vs_60m": 0.0,
+        "wasted_holds_count": 0,
+        "wall_s": 1.5502,
+        "synergy_moves_taken": 0
+      },
+      "SYNERGY": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [],
+        "crews_used": 0,
+        "certified_pickups": 12,
+        "additional_pickups_vs_base": 0,
+        "residents_transported": 84,
+        "villages_served": 8,
+        "villages_unlocked": 0,
+        "leave_by_gained_min": 0.0,
+        "crew_minutes_saved_vs_60m": 0.0,
+        "wasted_holds_count": 0,
+        "wall_s": 0.2011,
+        "synergy_moves_taken": 0
+      },
+      "EXACT_ILP": {
+        "algorithm": "EXACT_ILP",
+        "selected_corridors": [],
+        "crews_used": 0,
+        "certified_pickups": 12,
+        "additional_pickups_vs_base": 0,
+        "residents_transported": 84,
+        "villages_served": 8,
+        "villages_unlocked": 0,
+        "leave_by_gained_min": 0.0,
+        "crew_minutes_saved_vs_60m": 0.0,
+        "wasted_holds_count": 0,
+        "wall_s": 1.7698,
+        "synergy_moves_taken": 0
+      }
+    },
+    {
+      "case": "uiseong_0000KST_rout",
+      "event": "uiseong_andong_2025",
+      "snapshot_id": "uiseong_fire_discs_20250324T1500Z_0000KST",
+      "human_review_required": false,
+      "human_review_reason": "routine regime (kcf-abstain score=0.01618 > 0.0107, w850=13.7 m/s)",
+      "crew_reachability_filter": true,
+      "admissible_corridors": 158,
+      "total_corridors": 443,
+      "K": 2,
+      "base_pickups": 12,
+      "base_villages_served": 8,
+      "base_residents": 84,
+      "GREEDY": {
+        "algorithm": "GREEDY",
+        "selected_corridors": [],
+        "crews_used": 0,
+        "certified_pickups": 12,
+        "additional_pickups_vs_base": 0,
+        "residents_transported": 84,
+        "villages_served": 8,
+        "villages_unlocked": 0,
+        "leave_by_gained_min": 0.0,
+        "crew_minutes_saved_vs_60m": 0.0,
+        "wasted_holds_count": 0,
+        "wall_s": 1.551,
+        "synergy_moves_taken": 0
+      },
+      "SYNERGY": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [],
+        "crews_used": 0,
+        "certified_pickups": 12,
+        "additional_pickups_vs_base": 0,
+        "residents_transported": 84,
+        "villages_served": 8,
+        "villages_unlocked": 0,
+        "leave_by_gained_min": 0.0,
+        "crew_minutes_saved_vs_60m": 0.0,
+        "wasted_holds_count": 0,
+        "wall_s": 1.5431,
+        "synergy_moves_taken": 0
+      },
+      "EXACT_ILP": {
+        "algorithm": "EXACT_ILP",
+        "selected_corridors": [],
+        "crews_used": 0,
+        "certified_pickups": 12,
+        "additional_pickups_vs_base": 0,
+        "residents_transported": 84,
+        "villages_served": 8,
+        "villages_unlocked": 0,
+        "leave_by_gained_min": 0.0,
+        "crew_minutes_saved_vs_60m": 0.0,
+        "wasted_holds_count": 0,
+        "wall_s": 2.4482,
+        "synergy_moves_taken": 0
+      }
+    },
+    {
+      "case": "uiseong_0000KST_rout",
+      "event": "uiseong_andong_2025",
+      "snapshot_id": "uiseong_fire_discs_20250324T1500Z_0000KST",
+      "human_review_required": false,
+      "human_review_reason": "routine regime (kcf-abstain score=0.01618 > 0.0107, w850=13.7 m/s)",
+      "crew_reachability_filter": true,
+      "admissible_corridors": 158,
+      "total_corridors": 443,
+      "K": 3,
+      "base_pickups": 12,
+      "base_villages_served": 8,
+      "base_residents": 84,
+      "GREEDY": {
+        "algorithm": "GREEDY",
+        "selected_corridors": [],
+        "crews_used": 0,
+        "certified_pickups": 12,
+        "additional_pickups_vs_base": 0,
+        "residents_transported": 84,
+        "villages_served": 8,
+        "villages_unlocked": 0,
+        "leave_by_gained_min": 0.0,
+        "crew_minutes_saved_vs_60m": 0.0,
+        "wasted_holds_count": 0,
+        "wall_s": 1.5439,
+        "synergy_moves_taken": 0
+      },
+      "SYNERGY": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [],
+        "crews_used": 0,
+        "certified_pickups": 12,
+        "additional_pickups_vs_base": 0,
+        "residents_transported": 84,
+        "villages_served": 8,
+        "villages_unlocked": 0,
+        "leave_by_gained_min": 0.0,
+        "crew_minutes_saved_vs_60m": 0.0,
+        "wasted_holds_count": 0,
+        "wall_s": 1.5357,
+        "synergy_moves_taken": 0
+      },
+      "EXACT_ILP": {
+        "algorithm": "EXACT_ILP",
+        "selected_corridors": [],
+        "crews_used": 0,
+        "certified_pickups": 12,
+        "additional_pickups_vs_base": 0,
+        "residents_transported": 84,
+        "villages_served": 8,
+        "villages_unlocked": 0,
+        "leave_by_gained_min": 0.0,
+        "crew_minutes_saved_vs_60m": 0.0,
+        "wasted_holds_count": 0,
+        "wall_s": 2.9387,
+        "synergy_moves_taken": 0
+      }
+    },
+    {
+      "case": "uiseong_0000KST_rout",
+      "event": "uiseong_andong_2025",
+      "snapshot_id": "uiseong_fire_discs_20250324T1500Z_0000KST",
+      "human_review_required": false,
+      "human_review_reason": "routine regime (kcf-abstain score=0.01618 > 0.0107, w850=13.7 m/s)",
+      "crew_reachability_filter": false,
+      "admissible_corridors": 443,
+      "total_corridors": 443,
+      "K": 1,
+      "base_pickups": 12,
+      "base_villages_served": 8,
+      "base_residents": 84,
+      "GREEDY": {
+        "algorithm": "GREEDY",
+        "selected_corridors": [],
+        "crews_used": 0,
+        "certified_pickups": 13,
+        "additional_pickups_vs_base": 1,
+        "residents_transported": 92,
+        "villages_served": 9,
+        "villages_unlocked": 2,
+        "leave_by_gained_min": 0.0,
+        "crew_minutes_saved_vs_60m": 0,
+        "wasted_holds_count": 0,
+        "wall_s": 1.4749,
+        "synergy_moves_taken": 0
+      },
+      "SYNERGY": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [],
+        "crews_used": 0,
+        "certified_pickups": 13,
+        "additional_pickups_vs_base": 1,
+        "residents_transported": 92,
+        "villages_served": 9,
+        "villages_unlocked": 2,
+        "leave_by_gained_min": 0.0,
+        "crew_minutes_saved_vs_60m": 0,
+        "wasted_holds_count": 0,
+        "wall_s": 0.0007,
+        "synergy_moves_taken": 0
+      },
+      "EXACT_ILP": {
+        "algorithm": "EXACT_ILP",
+        "selected_corridors": [],
+        "crews_used": 0,
+        "certified_pickups": 13,
+        "additional_pickups_vs_base": 1,
+        "residents_transported": 92,
+        "villages_served": 9,
+        "villages_unlocked": 2,
+        "leave_by_gained_min": 0.0,
+        "crew_minutes_saved_vs_60m": 0,
+        "wasted_holds_count": 0,
+        "wall_s": 2.7284,
+        "synergy_moves_taken": 0
+      }
+    },
+    {
+      "case": "uiseong_0000KST_rout",
+      "event": "uiseong_andong_2025",
+      "snapshot_id": "uiseong_fire_discs_20250324T1500Z_0000KST",
+      "human_review_required": false,
+      "human_review_reason": "routine regime (kcf-abstain score=0.01618 > 0.0107, w850=13.7 m/s)",
+      "crew_reachability_filter": false,
+      "admissible_corridors": 443,
+      "total_corridors": 443,
+      "K": 2,
+      "base_pickups": 12,
+      "base_villages_served": 8,
+      "base_residents": 84,
+      "GREEDY": {
+        "algorithm": "GREEDY",
+        "selected_corridors": [],
+        "crews_used": 0,
+        "certified_pickups": 13,
+        "additional_pickups_vs_base": 1,
+        "residents_transported": 92,
+        "villages_served": 9,
+        "villages_unlocked": 2,
+        "leave_by_gained_min": 0.0,
+        "crew_minutes_saved_vs_60m": 0,
+        "wasted_holds_count": 0,
+        "wall_s": 3.2137,
+        "synergy_moves_taken": 0
+      },
+      "SYNERGY": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [],
+        "crews_used": 0,
+        "certified_pickups": 13,
+        "additional_pickups_vs_base": 1,
+        "residents_transported": 92,
+        "villages_served": 9,
+        "villages_unlocked": 2,
+        "leave_by_gained_min": 0.0,
+        "crew_minutes_saved_vs_60m": 0,
+        "wasted_holds_count": 0,
+        "wall_s": 1.3243,
+        "synergy_moves_taken": 0
+      },
+      "EXACT_ILP": {
+        "algorithm": "EXACT_ILP",
+        "selected_corridors": [],
+        "crews_used": 0,
+        "certified_pickups": 13,
+        "additional_pickups_vs_base": 1,
+        "residents_transported": 92,
+        "villages_served": 9,
+        "villages_unlocked": 2,
+        "leave_by_gained_min": 0.0,
+        "crew_minutes_saved_vs_60m": 0,
+        "wasted_holds_count": 0,
+        "wall_s": 5.11,
+        "synergy_moves_taken": 0
+      }
+    },
+    {
+      "case": "uiseong_0000KST_rout",
+      "event": "uiseong_andong_2025",
+      "snapshot_id": "uiseong_fire_discs_20250324T1500Z_0000KST",
+      "human_review_required": false,
+      "human_review_reason": "routine regime (kcf-abstain score=0.01618 > 0.0107, w850=13.7 m/s)",
+      "crew_reachability_filter": false,
+      "admissible_corridors": 443,
+      "total_corridors": 443,
+      "K": 3,
+      "base_pickups": 12,
+      "base_villages_served": 8,
+      "base_residents": 84,
+      "GREEDY": {
+        "algorithm": "GREEDY",
+        "selected_corridors": [],
+        "crews_used": 0,
+        "certified_pickups": 13,
+        "additional_pickups_vs_base": 1,
+        "residents_transported": 92,
+        "villages_served": 9,
+        "villages_unlocked": 2,
+        "leave_by_gained_min": 0.0,
+        "crew_minutes_saved_vs_60m": 0,
+        "wasted_holds_count": 0,
+        "wall_s": 3.2,
+        "synergy_moves_taken": 0
+      },
+      "SYNERGY": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [],
+        "crews_used": 0,
+        "certified_pickups": 13,
+        "additional_pickups_vs_base": 1,
+        "residents_transported": 92,
+        "villages_served": 9,
+        "villages_unlocked": 2,
+        "leave_by_gained_min": 0.0,
+        "crew_minutes_saved_vs_60m": 0,
+        "wasted_holds_count": 0,
+        "wall_s": 3.5558,
+        "synergy_moves_taken": 0
+      },
+      "EXACT_ILP": {
+        "algorithm": "EXACT_ILP",
+        "selected_corridors": [],
+        "crews_used": 0,
+        "certified_pickups": 13,
+        "additional_pickups_vs_base": 1,
+        "residents_transported": 92,
+        "villages_served": 9,
+        "villages_unlocked": 2,
+        "leave_by_gained_min": 0.0,
+        "crew_minutes_saved_vs_60m": 0,
+        "wasted_holds_count": 0,
+        "wall_s": 6.7542,
+        "synergy_moves_taken": 0
+      }
+    },
+    {
+      "case": "uiseong_1200KST_extr",
+      "event": "uiseong_andong_2025",
+      "snapshot_id": "uiseong_fire_discs_20250325T0300Z_1200KST",
+      "human_review_required": true,
+      "human_review_reason": "kcf-abstain score=0.00000 <= 0.0107 (trigger=w850_ms, w850=32.3 m/s, prior3=2.2 km)",
+      "crew_reachability_filter": true,
+      "admissible_corridors": 182,
+      "total_corridors": 433,
+      "K": 1,
+      "base_pickups": 12,
+      "base_villages_served": 10,
+      "base_residents": 88,
+      "GREEDY": {
+        "algorithm": "GREEDY",
+        "selected_corridors": [
+          {
+            "id": 208,
+            "name": "G3_1000m:208",
+            "length_m": 981.4,
+            "earliest_block_s": 5700,
+            "exact_min_hold_s": 1369,
+            "exact_min_hold_min": 22.82
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 13,
+        "additional_pickups_vs_base": 1,
+        "residents_transported": 90,
+        "villages_served": 9,
+        "villages_unlocked": 0,
+        "leave_by_gained_min": 38.0,
+        "crew_minutes_saved_vs_60m": 37.18,
+        "wasted_holds_count": 0,
+        "wall_s": 2.0112,
+        "synergy_moves_taken": 0
+      },
+      "SYNERGY": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [
+          {
+            "id": 208,
+            "name": "G3_1000m:208",
+            "length_m": 981.4,
+            "earliest_block_s": 5700,
+            "exact_min_hold_s": 1369,
+            "exact_min_hold_min": 22.82
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 13,
+        "additional_pickups_vs_base": 1,
+        "residents_transported": 90,
+        "villages_served": 9,
+        "villages_unlocked": 0,
+        "leave_by_gained_min": 38.0,
+        "crew_minutes_saved_vs_60m": 37.18,
+        "wasted_holds_count": 0,
+        "wall_s": 0.4879,
+        "synergy_moves_taken": 0
+      },
+      "EXACT_ILP": {
+        "algorithm": "EXACT_ILP",
+        "selected_corridors": [
+          {
+            "id": 208,
+            "name": "G3_1000m:208",
+            "length_m": 981.4,
+            "earliest_block_s": 5700,
+            "exact_min_hold_s": 1369,
+            "exact_min_hold_min": 22.82
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 13,
+        "additional_pickups_vs_base": 1,
+        "residents_transported": 90,
+        "villages_served": 9,
+        "villages_unlocked": 0,
+        "leave_by_gained_min": 38.0,
+        "crew_minutes_saved_vs_60m": 37.18,
+        "wasted_holds_count": 0,
+        "wall_s": 2.4242,
+        "synergy_moves_taken": 0
+      }
+    },
+    {
+      "case": "uiseong_1200KST_extr",
+      "event": "uiseong_andong_2025",
+      "snapshot_id": "uiseong_fire_discs_20250325T0300Z_1200KST",
+      "human_review_required": true,
+      "human_review_reason": "kcf-abstain score=0.00000 <= 0.0107 (trigger=w850_ms, w850=32.3 m/s, prior3=2.2 km)",
+      "crew_reachability_filter": true,
+      "admissible_corridors": 182,
+      "total_corridors": 433,
+      "K": 2,
+      "base_pickups": 12,
+      "base_villages_served": 10,
+      "base_residents": 88,
+      "GREEDY": {
+        "algorithm": "GREEDY",
+        "selected_corridors": [
+          {
+            "id": 208,
+            "name": "G3_1000m:208",
+            "length_m": 981.4,
+            "earliest_block_s": 5700,
+            "exact_min_hold_s": 1369,
+            "exact_min_hold_min": 22.82
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 13,
+        "additional_pickups_vs_base": 1,
+        "residents_transported": 90,
+        "villages_served": 9,
+        "villages_unlocked": 0,
+        "leave_by_gained_min": 38.0,
+        "crew_minutes_saved_vs_60m": 37.18,
+        "wasted_holds_count": 0,
+        "wall_s": 3.6198,
+        "synergy_moves_taken": 0
+      },
+      "SYNERGY": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [
+          {
+            "id": 208,
+            "name": "G3_1000m:208",
+            "length_m": 981.4,
+            "earliest_block_s": 5700,
+            "exact_min_hold_s": 1369,
+            "exact_min_hold_min": 22.82
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 13,
+        "additional_pickups_vs_base": 1,
+        "residents_transported": 90,
+        "villages_served": 9,
+        "villages_unlocked": 0,
+        "leave_by_gained_min": 38.0,
+        "crew_minutes_saved_vs_60m": 37.18,
+        "wasted_holds_count": 0,
+        "wall_s": 2.2571,
+        "synergy_moves_taken": 0
+      },
+      "EXACT_ILP": {
+        "algorithm": "EXACT_ILP",
+        "selected_corridors": [
+          {
+            "id": 208,
+            "name": "G3_1000m:208",
+            "length_m": 981.4,
+            "earliest_block_s": 5700,
+            "exact_min_hold_s": 1369,
+            "exact_min_hold_min": 22.82
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 13,
+        "additional_pickups_vs_base": 1,
+        "residents_transported": 90,
+        "villages_served": 9,
+        "villages_unlocked": 0,
+        "leave_by_gained_min": 38.0,
+        "crew_minutes_saved_vs_60m": 37.18,
+        "wasted_holds_count": 0,
+        "wall_s": 2.879,
+        "synergy_moves_taken": 0
+      }
+    },
+    {
+      "case": "uiseong_1200KST_extr",
+      "event": "uiseong_andong_2025",
+      "snapshot_id": "uiseong_fire_discs_20250325T0300Z_1200KST",
+      "human_review_required": true,
+      "human_review_reason": "kcf-abstain score=0.00000 <= 0.0107 (trigger=w850_ms, w850=32.3 m/s, prior3=2.2 km)",
+      "crew_reachability_filter": true,
+      "admissible_corridors": 182,
+      "total_corridors": 433,
+      "K": 3,
+      "base_pickups": 12,
+      "base_villages_served": 10,
+      "base_residents": 88,
+      "GREEDY": {
+        "algorithm": "GREEDY",
+        "selected_corridors": [
+          {
+            "id": 208,
+            "name": "G3_1000m:208",
+            "length_m": 981.4,
+            "earliest_block_s": 5700,
+            "exact_min_hold_s": 1369,
+            "exact_min_hold_min": 22.82
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 13,
+        "additional_pickups_vs_base": 1,
+        "residents_transported": 90,
+        "villages_served": 9,
+        "villages_unlocked": 0,
+        "leave_by_gained_min": 38.0,
+        "crew_minutes_saved_vs_60m": 37.18,
+        "wasted_holds_count": 0,
+        "wall_s": 3.626,
+        "synergy_moves_taken": 0
+      },
+      "SYNERGY": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [
+          {
+            "id": 208,
+            "name": "G3_1000m:208",
+            "length_m": 981.4,
+            "earliest_block_s": 5700,
+            "exact_min_hold_s": 1369,
+            "exact_min_hold_min": 22.82
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 13,
+        "additional_pickups_vs_base": 1,
+        "residents_transported": 90,
+        "villages_served": 9,
+        "villages_unlocked": 0,
+        "leave_by_gained_min": 38.0,
+        "crew_minutes_saved_vs_60m": 37.18,
+        "wasted_holds_count": 0,
+        "wall_s": 3.8973,
+        "synergy_moves_taken": 0
+      },
+      "EXACT_ILP": {
+        "algorithm": "EXACT_ILP",
+        "selected_corridors": [
+          {
+            "id": 208,
+            "name": "G3_1000m:208",
+            "length_m": 981.4,
+            "earliest_block_s": 5700,
+            "exact_min_hold_s": 1369,
+            "exact_min_hold_min": 22.82
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 13,
+        "additional_pickups_vs_base": 1,
+        "residents_transported": 90,
+        "villages_served": 9,
+        "villages_unlocked": 0,
+        "leave_by_gained_min": 38.0,
+        "crew_minutes_saved_vs_60m": 37.18,
+        "wasted_holds_count": 0,
+        "wall_s": 4.5185,
+        "synergy_moves_taken": 0
+      }
+    },
+    {
+      "case": "uiseong_1200KST_extr",
+      "event": "uiseong_andong_2025",
+      "snapshot_id": "uiseong_fire_discs_20250325T0300Z_1200KST",
+      "human_review_required": true,
+      "human_review_reason": "kcf-abstain score=0.00000 <= 0.0107 (trigger=w850_ms, w850=32.3 m/s, prior3=2.2 km)",
+      "crew_reachability_filter": false,
+      "admissible_corridors": 433,
+      "total_corridors": 433,
+      "K": 1,
+      "base_pickups": 12,
+      "base_villages_served": 10,
+      "base_residents": 88,
+      "GREEDY": {
+        "algorithm": "GREEDY",
+        "selected_corridors": [
+          {
+            "id": 208,
+            "name": "G3_1000m:208",
+            "length_m": 981.4,
+            "earliest_block_s": 5700,
+            "exact_min_hold_s": 1369,
+            "exact_min_hold_min": 22.82
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 13,
+        "additional_pickups_vs_base": 1,
+        "residents_transported": 90,
+        "villages_served": 9,
+        "villages_unlocked": 0,
+        "leave_by_gained_min": 38.0,
+        "crew_minutes_saved_vs_60m": 37.18,
+        "wasted_holds_count": 0,
+        "wall_s": 2.0189,
+        "synergy_moves_taken": 0
+      },
+      "SYNERGY": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [
+          {
+            "id": 208,
+            "name": "G3_1000m:208",
+            "length_m": 981.4,
+            "earliest_block_s": 5700,
+            "exact_min_hold_s": 1369,
+            "exact_min_hold_min": 22.82
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 13,
+        "additional_pickups_vs_base": 1,
+        "residents_transported": 90,
+        "villages_served": 9,
+        "villages_unlocked": 0,
+        "leave_by_gained_min": 38.0,
+        "crew_minutes_saved_vs_60m": 37.18,
+        "wasted_holds_count": 0,
+        "wall_s": 0.4874,
+        "synergy_moves_taken": 0
+      },
+      "EXACT_ILP": {
+        "algorithm": "EXACT_ILP",
+        "selected_corridors": [
+          {
+            "id": 208,
+            "name": "G3_1000m:208",
+            "length_m": 981.4,
+            "earliest_block_s": 5700,
+            "exact_min_hold_s": 1369,
+            "exact_min_hold_min": 22.82
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 13,
+        "additional_pickups_vs_base": 1,
+        "residents_transported": 90,
+        "villages_served": 9,
+        "villages_unlocked": 0,
+        "leave_by_gained_min": 38.0,
+        "crew_minutes_saved_vs_60m": 37.18,
+        "wasted_holds_count": 0,
+        "wall_s": 2.4301,
+        "synergy_moves_taken": 0
+      }
+    },
+    {
+      "case": "uiseong_1200KST_extr",
+      "event": "uiseong_andong_2025",
+      "snapshot_id": "uiseong_fire_discs_20250325T0300Z_1200KST",
+      "human_review_required": true,
+      "human_review_reason": "kcf-abstain score=0.00000 <= 0.0107 (trigger=w850_ms, w850=32.3 m/s, prior3=2.2 km)",
+      "crew_reachability_filter": false,
+      "admissible_corridors": 433,
+      "total_corridors": 433,
+      "K": 2,
+      "base_pickups": 12,
+      "base_villages_served": 10,
+      "base_residents": 88,
+      "GREEDY": {
+        "algorithm": "GREEDY",
+        "selected_corridors": [
+          {
+            "id": 208,
+            "name": "G3_1000m:208",
+            "length_m": 981.4,
+            "earliest_block_s": 5700,
+            "exact_min_hold_s": 1369,
+            "exact_min_hold_min": 22.82
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 13,
+        "additional_pickups_vs_base": 1,
+        "residents_transported": 90,
+        "villages_served": 9,
+        "villages_unlocked": 0,
+        "leave_by_gained_min": 38.0,
+        "crew_minutes_saved_vs_60m": 37.18,
+        "wasted_holds_count": 0,
+        "wall_s": 3.5968,
+        "synergy_moves_taken": 0
+      },
+      "SYNERGY": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [
+          {
+            "id": 208,
+            "name": "G3_1000m:208",
+            "length_m": 981.4,
+            "earliest_block_s": 5700,
+            "exact_min_hold_s": 1369,
+            "exact_min_hold_min": 22.82
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 13,
+        "additional_pickups_vs_base": 1,
+        "residents_transported": 90,
+        "villages_served": 9,
+        "villages_unlocked": 0,
+        "leave_by_gained_min": 38.0,
+        "crew_minutes_saved_vs_60m": 37.18,
+        "wasted_holds_count": 0,
+        "wall_s": 2.2989,
+        "synergy_moves_taken": 0
+      },
+      "EXACT_ILP": {
+        "algorithm": "EXACT_ILP",
+        "selected_corridors": [
+          {
+            "id": 208,
+            "name": "G3_1000m:208",
+            "length_m": 981.4,
+            "earliest_block_s": 5700,
+            "exact_min_hold_s": 1369,
+            "exact_min_hold_min": 22.82
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 13,
+        "additional_pickups_vs_base": 1,
+        "residents_transported": 90,
+        "villages_served": 9,
+        "villages_unlocked": 0,
+        "leave_by_gained_min": 38.0,
+        "crew_minutes_saved_vs_60m": 37.18,
+        "wasted_holds_count": 0,
+        "wall_s": 3.5584,
+        "synergy_moves_taken": 0
+      }
+    },
+    {
+      "case": "uiseong_1200KST_extr",
+      "event": "uiseong_andong_2025",
+      "snapshot_id": "uiseong_fire_discs_20250325T0300Z_1200KST",
+      "human_review_required": true,
+      "human_review_reason": "kcf-abstain score=0.00000 <= 0.0107 (trigger=w850_ms, w850=32.3 m/s, prior3=2.2 km)",
+      "crew_reachability_filter": false,
+      "admissible_corridors": 433,
+      "total_corridors": 433,
+      "K": 3,
+      "base_pickups": 12,
+      "base_villages_served": 10,
+      "base_residents": 88,
+      "GREEDY": {
+        "algorithm": "GREEDY",
+        "selected_corridors": [
+          {
+            "id": 208,
+            "name": "G3_1000m:208",
+            "length_m": 981.4,
+            "earliest_block_s": 5700,
+            "exact_min_hold_s": 1369,
+            "exact_min_hold_min": 22.82
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 13,
+        "additional_pickups_vs_base": 1,
+        "residents_transported": 90,
+        "villages_served": 9,
+        "villages_unlocked": 0,
+        "leave_by_gained_min": 38.0,
+        "crew_minutes_saved_vs_60m": 37.18,
+        "wasted_holds_count": 0,
+        "wall_s": 3.5468,
+        "synergy_moves_taken": 0
+      },
+      "SYNERGY": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [
+          {
+            "id": 208,
+            "name": "G3_1000m:208",
+            "length_m": 981.4,
+            "earliest_block_s": 5700,
+            "exact_min_hold_s": 1369,
+            "exact_min_hold_min": 22.82
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 13,
+        "additional_pickups_vs_base": 1,
+        "residents_transported": 90,
+        "villages_served": 9,
+        "villages_unlocked": 0,
+        "leave_by_gained_min": 38.0,
+        "crew_minutes_saved_vs_60m": 37.18,
+        "wasted_holds_count": 0,
+        "wall_s": 4.3445,
+        "synergy_moves_taken": 0
+      },
+      "EXACT_ILP": {
+        "algorithm": "EXACT_ILP",
+        "selected_corridors": [
+          {
+            "id": 45,
+            "name": "G3_1000m:45",
+            "length_m": 997.5,
+            "earliest_block_s": 953,
+            "exact_min_hold_s": 363,
+            "exact_min_hold_min": 6.05
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 13,
+        "additional_pickups_vs_base": 1,
+        "residents_transported": 92,
+        "villages_served": 10,
+        "villages_unlocked": 1,
+        "leave_by_gained_min": 6.98,
+        "crew_minutes_saved_vs_60m": 53.95,
+        "wasted_holds_count": 0,
+        "wall_s": 3.5247,
+        "synergy_moves_taken": 0
+      }
+    },
+    {
+      "case": "uiseong_1500KST_extr",
+      "event": "uiseong_andong_2025",
+      "snapshot_id": "uiseong_fire_discs_20250325T0600Z_1500KST",
+      "human_review_required": true,
+      "human_review_reason": "kcf-abstain score=0.00000 <= 0.0107 (trigger=w850_ms, w850=33.2 m/s, prior3=4.9 km)",
+      "crew_reachability_filter": true,
+      "admissible_corridors": 311,
+      "total_corridors": 576,
+      "K": 1,
+      "base_pickups": 19,
+      "base_villages_served": 18,
+      "base_residents": 149,
+      "GREEDY": {
+        "algorithm": "GREEDY",
+        "selected_corridors": [],
+        "crews_used": 0,
+        "certified_pickups": 19,
+        "additional_pickups_vs_base": 0,
+        "residents_transported": 149,
+        "villages_served": 18,
+        "villages_unlocked": 0,
+        "leave_by_gained_min": 0.0,
+        "crew_minutes_saved_vs_60m": 0.0,
+        "wasted_holds_count": 0,
+        "wall_s": 2.0558,
+        "synergy_moves_taken": 0
+      },
+      "SYNERGY": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [],
+        "crews_used": 0,
+        "certified_pickups": 19,
+        "additional_pickups_vs_base": 0,
+        "residents_transported": 149,
+        "villages_served": 18,
+        "villages_unlocked": 0,
+        "leave_by_gained_min": 0.0,
+        "crew_minutes_saved_vs_60m": 0.0,
+        "wasted_holds_count": 0,
+        "wall_s": 0.2681,
+        "synergy_moves_taken": 0
+      },
+      "EXACT_ILP": {
+        "algorithm": "EXACT_ILP",
+        "selected_corridors": [],
+        "crews_used": 0,
+        "certified_pickups": 19,
+        "additional_pickups_vs_base": 0,
+        "residents_transported": 149,
+        "villages_served": 18,
+        "villages_unlocked": 0,
+        "leave_by_gained_min": 0.0,
+        "crew_minutes_saved_vs_60m": 0.0,
+        "wasted_holds_count": 0,
+        "wall_s": 2.3436,
+        "synergy_moves_taken": 0
+      }
+    },
+    {
+      "case": "uiseong_1500KST_extr",
+      "event": "uiseong_andong_2025",
+      "snapshot_id": "uiseong_fire_discs_20250325T0600Z_1500KST",
+      "human_review_required": true,
+      "human_review_reason": "kcf-abstain score=0.00000 <= 0.0107 (trigger=w850_ms, w850=33.2 m/s, prior3=4.9 km)",
+      "crew_reachability_filter": true,
+      "admissible_corridors": 311,
+      "total_corridors": 576,
+      "K": 2,
+      "base_pickups": 19,
+      "base_villages_served": 18,
+      "base_residents": 149,
+      "GREEDY": {
+        "algorithm": "GREEDY",
+        "selected_corridors": [],
+        "crews_used": 0,
+        "certified_pickups": 19,
+        "additional_pickups_vs_base": 0,
+        "residents_transported": 149,
+        "villages_served": 18,
+        "villages_unlocked": 0,
+        "leave_by_gained_min": 0.0,
+        "crew_minutes_saved_vs_60m": 0.0,
+        "wasted_holds_count": 0,
+        "wall_s": 2.0549,
+        "synergy_moves_taken": 0
+      },
+      "SYNERGY": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [],
+        "crews_used": 0,
+        "certified_pickups": 19,
+        "additional_pickups_vs_base": 0,
+        "residents_transported": 149,
+        "villages_served": 18,
+        "villages_unlocked": 0,
+        "leave_by_gained_min": 0.0,
+        "crew_minutes_saved_vs_60m": 0.0,
+        "wasted_holds_count": 0,
+        "wall_s": 2.6599,
+        "synergy_moves_taken": 0
+      },
+      "EXACT_ILP": {
+        "algorithm": "EXACT_ILP",
+        "selected_corridors": [],
+        "crews_used": 0,
+        "certified_pickups": 19,
+        "additional_pickups_vs_base": 0,
+        "residents_transported": 149,
+        "villages_served": 18,
+        "villages_unlocked": 0,
+        "leave_by_gained_min": 0.0,
+        "crew_minutes_saved_vs_60m": 0.0,
+        "wasted_holds_count": 0,
+        "wall_s": 4.5096,
+        "synergy_moves_taken": 0
+      }
+    },
+    {
+      "case": "uiseong_1500KST_extr",
+      "event": "uiseong_andong_2025",
+      "snapshot_id": "uiseong_fire_discs_20250325T0600Z_1500KST",
+      "human_review_required": true,
+      "human_review_reason": "kcf-abstain score=0.00000 <= 0.0107 (trigger=w850_ms, w850=33.2 m/s, prior3=4.9 km)",
+      "crew_reachability_filter": true,
+      "admissible_corridors": 311,
+      "total_corridors": 576,
+      "K": 3,
+      "base_pickups": 19,
+      "base_villages_served": 18,
+      "base_residents": 149,
+      "GREEDY": {
+        "algorithm": "GREEDY",
+        "selected_corridors": [],
+        "crews_used": 0,
+        "certified_pickups": 19,
+        "additional_pickups_vs_base": 0,
+        "residents_transported": 149,
+        "villages_served": 18,
+        "villages_unlocked": 0,
+        "leave_by_gained_min": 0.0,
+        "crew_minutes_saved_vs_60m": 0.0,
+        "wasted_holds_count": 0,
+        "wall_s": 2.0514,
+        "synergy_moves_taken": 0
+      },
+      "SYNERGY": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [],
+        "crews_used": 0,
+        "certified_pickups": 19,
+        "additional_pickups_vs_base": 0,
+        "residents_transported": 149,
+        "villages_served": 18,
+        "villages_unlocked": 0,
+        "leave_by_gained_min": 0.0,
+        "crew_minutes_saved_vs_60m": 0.0,
+        "wasted_holds_count": 0,
+        "wall_s": 2.6484,
+        "synergy_moves_taken": 0
+      },
+      "EXACT_ILP": {
+        "algorithm": "EXACT_ILP",
+        "selected_corridors": [],
+        "crews_used": 0,
+        "certified_pickups": 19,
+        "additional_pickups_vs_base": 0,
+        "residents_transported": 149,
+        "villages_served": 18,
+        "villages_unlocked": 0,
+        "leave_by_gained_min": 0.0,
+        "crew_minutes_saved_vs_60m": 0.0,
+        "wasted_holds_count": 0,
+        "wall_s": 5.0952,
+        "synergy_moves_taken": 0
+      }
+    },
+    {
+      "case": "uiseong_1500KST_extr",
+      "event": "uiseong_andong_2025",
+      "snapshot_id": "uiseong_fire_discs_20250325T0600Z_1500KST",
+      "human_review_required": true,
+      "human_review_reason": "kcf-abstain score=0.00000 <= 0.0107 (trigger=w850_ms, w850=33.2 m/s, prior3=4.9 km)",
+      "crew_reachability_filter": false,
+      "admissible_corridors": 576,
+      "total_corridors": 576,
+      "K": 1,
+      "base_pickups": 19,
+      "base_villages_served": 18,
+      "base_residents": 149,
+      "GREEDY": {
+        "algorithm": "GREEDY",
+        "selected_corridors": [],
+        "crews_used": 0,
+        "certified_pickups": 19,
+        "additional_pickups_vs_base": 0,
+        "residents_transported": 149,
+        "villages_served": 18,
+        "villages_unlocked": 0,
+        "leave_by_gained_min": 0.0,
+        "crew_minutes_saved_vs_60m": 0.0,
+        "wasted_holds_count": 0,
+        "wall_s": 2.0354,
+        "synergy_moves_taken": 0
+      },
+      "SYNERGY": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [],
+        "crews_used": 0,
+        "certified_pickups": 19,
+        "additional_pickups_vs_base": 0,
+        "residents_transported": 149,
+        "villages_served": 18,
+        "villages_unlocked": 0,
+        "leave_by_gained_min": 0.0,
+        "crew_minutes_saved_vs_60m": 0.0,
+        "wasted_holds_count": 0,
+        "wall_s": 0.2663,
+        "synergy_moves_taken": 0
+      },
+      "EXACT_ILP": {
+        "algorithm": "EXACT_ILP",
+        "selected_corridors": [],
+        "crews_used": 0,
+        "certified_pickups": 19,
+        "additional_pickups_vs_base": 0,
+        "residents_transported": 149,
+        "villages_served": 18,
+        "villages_unlocked": 0,
+        "leave_by_gained_min": 0.0,
+        "crew_minutes_saved_vs_60m": 0.0,
+        "wasted_holds_count": 0,
+        "wall_s": 2.3251,
+        "synergy_moves_taken": 0
+      }
+    },
+    {
+      "case": "uiseong_1500KST_extr",
+      "event": "uiseong_andong_2025",
+      "snapshot_id": "uiseong_fire_discs_20250325T0600Z_1500KST",
+      "human_review_required": true,
+      "human_review_reason": "kcf-abstain score=0.00000 <= 0.0107 (trigger=w850_ms, w850=33.2 m/s, prior3=4.9 km)",
+      "crew_reachability_filter": false,
+      "admissible_corridors": 576,
+      "total_corridors": 576,
+      "K": 2,
+      "base_pickups": 19,
+      "base_villages_served": 18,
+      "base_residents": 149,
+      "GREEDY": {
+        "algorithm": "GREEDY",
+        "selected_corridors": [],
+        "crews_used": 0,
+        "certified_pickups": 19,
+        "additional_pickups_vs_base": 0,
+        "residents_transported": 149,
+        "villages_served": 18,
+        "villages_unlocked": 0,
+        "leave_by_gained_min": 0.0,
+        "crew_minutes_saved_vs_60m": 0.0,
+        "wasted_holds_count": 0,
+        "wall_s": 2.0485,
+        "synergy_moves_taken": 0
+      },
+      "SYNERGY": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [],
+        "crews_used": 0,
+        "certified_pickups": 19,
+        "additional_pickups_vs_base": 0,
+        "residents_transported": 149,
+        "villages_served": 18,
+        "villages_unlocked": 0,
+        "leave_by_gained_min": 0.0,
+        "crew_minutes_saved_vs_60m": 0.0,
+        "wasted_holds_count": 0,
+        "wall_s": 2.6495,
+        "synergy_moves_taken": 0
+      },
+      "EXACT_ILP": {
+        "algorithm": "EXACT_ILP",
+        "selected_corridors": [],
+        "crews_used": 0,
+        "certified_pickups": 19,
+        "additional_pickups_vs_base": 0,
+        "residents_transported": 149,
+        "villages_served": 18,
+        "villages_unlocked": 0,
+        "leave_by_gained_min": 0.0,
+        "crew_minutes_saved_vs_60m": 0.0,
+        "wasted_holds_count": 0,
+        "wall_s": 4.4662,
+        "synergy_moves_taken": 0
+      }
+    },
+    {
+      "case": "uiseong_1500KST_extr",
+      "event": "uiseong_andong_2025",
+      "snapshot_id": "uiseong_fire_discs_20250325T0600Z_1500KST",
+      "human_review_required": true,
+      "human_review_reason": "kcf-abstain score=0.00000 <= 0.0107 (trigger=w850_ms, w850=33.2 m/s, prior3=4.9 km)",
+      "crew_reachability_filter": false,
+      "admissible_corridors": 576,
+      "total_corridors": 576,
+      "K": 3,
+      "base_pickups": 19,
+      "base_villages_served": 18,
+      "base_residents": 149,
+      "GREEDY": {
+        "algorithm": "GREEDY",
+        "selected_corridors": [],
+        "crews_used": 0,
+        "certified_pickups": 19,
+        "additional_pickups_vs_base": 0,
+        "residents_transported": 149,
+        "villages_served": 18,
+        "villages_unlocked": 0,
+        "leave_by_gained_min": 0.0,
+        "crew_minutes_saved_vs_60m": 0.0,
+        "wasted_holds_count": 0,
+        "wall_s": 2.0441,
+        "synergy_moves_taken": 0
+      },
+      "SYNERGY": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [],
+        "crews_used": 0,
+        "certified_pickups": 19,
+        "additional_pickups_vs_base": 0,
+        "residents_transported": 149,
+        "villages_served": 18,
+        "villages_unlocked": 0,
+        "leave_by_gained_min": 0.0,
+        "crew_minutes_saved_vs_60m": 0.0,
+        "wasted_holds_count": 0,
+        "wall_s": 2.6534,
+        "synergy_moves_taken": 0
+      },
+      "EXACT_ILP": {
+        "algorithm": "EXACT_ILP",
+        "selected_corridors": [],
+        "crews_used": 0,
+        "certified_pickups": 19,
+        "additional_pickups_vs_base": 0,
+        "residents_transported": 149,
+        "villages_served": 18,
+        "villages_unlocked": 0,
+        "leave_by_gained_min": 0.0,
+        "crew_minutes_saved_vs_60m": 0.0,
+        "wasted_holds_count": 0,
+        "wall_s": 5.0659,
+        "synergy_moves_taken": 0
+      }
+    },
+    {
+      "case": "uiseong_2100KST_choi",
+      "event": "uiseong_andong_2025",
+      "snapshot_id": "uiseong_choi_raster_20250325T1200Z_2100KST",
+      "human_review_required": true,
+      "human_review_reason": "kcf-abstain score=0.00454 <= 0.0107 (trigger=w850_ms, w850=23.4 m/s, prior3=2.0 km)",
+      "crew_reachability_filter": true,
+      "admissible_corridors": 371,
+      "total_corridors": 442,
+      "K": 1,
+      "base_pickups": 17,
+      "base_villages_served": 10,
+      "base_residents": 114,
+      "GREEDY": {
+        "algorithm": "GREEDY",
+        "selected_corridors": [
+          {
+            "id": 73,
+            "name": "안동JCT8교 (G3_1000m:73)",
+            "length_m": 999.9,
+            "earliest_block_s": 8300,
+            "exact_min_hold_s": 1224,
+            "exact_min_hold_min": 20.4
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 18,
+        "additional_pickups_vs_base": 1,
+        "residents_transported": 124,
+        "villages_served": 11,
+        "villages_unlocked": 2,
+        "leave_by_gained_min": 22.2,
+        "crew_minutes_saved_vs_60m": 39.6,
+        "wasted_holds_count": 0,
+        "wall_s": 2.1286,
+        "synergy_moves_taken": 0
+      },
+      "SYNERGY": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [
+          {
+            "id": 73,
+            "name": "안동JCT8교 (G3_1000m:73)",
+            "length_m": 999.9,
+            "earliest_block_s": 8300,
+            "exact_min_hold_s": 1224,
+            "exact_min_hold_min": 20.4
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 18,
+        "additional_pickups_vs_base": 1,
+        "residents_transported": 124,
+        "villages_served": 11,
+        "villages_unlocked": 2,
+        "leave_by_gained_min": 22.2,
+        "crew_minutes_saved_vs_60m": 39.6,
+        "wasted_holds_count": 0,
+        "wall_s": 0.5252,
+        "synergy_moves_taken": 0
+      },
+      "EXACT_ILP": {
+        "algorithm": "EXACT_ILP",
+        "selected_corridors": [
+          {
+            "id": 73,
+            "name": "안동JCT8교 (G3_1000m:73)",
+            "length_m": 999.9,
+            "earliest_block_s": 8300,
+            "exact_min_hold_s": 1224,
+            "exact_min_hold_min": 20.4
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 18,
+        "additional_pickups_vs_base": 1,
+        "residents_transported": 124,
+        "villages_served": 11,
+        "villages_unlocked": 2,
+        "leave_by_gained_min": 22.2,
+        "crew_minutes_saved_vs_60m": 39.6,
+        "wasted_holds_count": 0,
+        "wall_s": 2.6347,
+        "synergy_moves_taken": 0
+      }
+    },
+    {
+      "case": "uiseong_2100KST_choi",
+      "event": "uiseong_andong_2025",
+      "snapshot_id": "uiseong_choi_raster_20250325T1200Z_2100KST",
+      "human_review_required": true,
+      "human_review_reason": "kcf-abstain score=0.00454 <= 0.0107 (trigger=w850_ms, w850=23.4 m/s, prior3=2.0 km)",
+      "crew_reachability_filter": true,
+      "admissible_corridors": 371,
+      "total_corridors": 442,
+      "K": 2,
+      "base_pickups": 17,
+      "base_villages_served": 10,
+      "base_residents": 114,
+      "GREEDY": {
+        "algorithm": "GREEDY",
+        "selected_corridors": [
+          {
+            "id": 73,
+            "name": "안동JCT8교 (G3_1000m:73)",
+            "length_m": 999.9,
+            "earliest_block_s": 8300,
+            "exact_min_hold_s": 1224,
+            "exact_min_hold_min": 20.4
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 19,
+        "additional_pickups_vs_base": 2,
+        "residents_transported": 126,
+        "villages_served": 11,
+        "villages_unlocked": 2,
+        "leave_by_gained_min": 22.2,
+        "crew_minutes_saved_vs_60m": 39.6,
+        "wasted_holds_count": 0,
+        "wall_s": 3.4065,
+        "synergy_moves_taken": 0
+      },
+      "SYNERGY": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [
+          {
+            "id": 73,
+            "name": "안동JCT8교 (G3_1000m:73)",
+            "length_m": 999.9,
+            "earliest_block_s": 8300,
+            "exact_min_hold_s": 1224,
+            "exact_min_hold_min": 20.4
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 19,
+        "additional_pickups_vs_base": 2,
+        "residents_transported": 126,
+        "villages_served": 11,
+        "villages_unlocked": 2,
+        "leave_by_gained_min": 22.2,
+        "crew_minutes_saved_vs_60m": 39.6,
+        "wasted_holds_count": 0,
+        "wall_s": 2.2183,
+        "synergy_moves_taken": 0
+      },
+      "EXACT_ILP": {
+        "algorithm": "EXACT_ILP",
+        "selected_corridors": [
+          {
+            "id": 73,
+            "name": "안동JCT8교 (G3_1000m:73)",
+            "length_m": 999.9,
+            "earliest_block_s": 8300,
+            "exact_min_hold_s": 1224,
+            "exact_min_hold_min": 20.4
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 19,
+        "additional_pickups_vs_base": 2,
+        "residents_transported": 126,
+        "villages_served": 11,
+        "villages_unlocked": 2,
+        "leave_by_gained_min": 22.2,
+        "crew_minutes_saved_vs_60m": 39.6,
+        "wasted_holds_count": 0,
+        "wall_s": 5.7986,
+        "synergy_moves_taken": 0
+      }
+    },
+    {
+      "case": "uiseong_2100KST_choi",
+      "event": "uiseong_andong_2025",
+      "snapshot_id": "uiseong_choi_raster_20250325T1200Z_2100KST",
+      "human_review_required": true,
+      "human_review_reason": "kcf-abstain score=0.00454 <= 0.0107 (trigger=w850_ms, w850=23.4 m/s, prior3=2.0 km)",
+      "crew_reachability_filter": true,
+      "admissible_corridors": 371,
+      "total_corridors": 442,
+      "K": 3,
+      "base_pickups": 17,
+      "base_villages_served": 10,
+      "base_residents": 114,
+      "GREEDY": {
+        "algorithm": "GREEDY",
+        "selected_corridors": [
+          {
+            "id": 73,
+            "name": "안동JCT8교 (G3_1000m:73)",
+            "length_m": 999.9,
+            "earliest_block_s": 8300,
+            "exact_min_hold_s": 1224,
+            "exact_min_hold_min": 20.4
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 19,
+        "additional_pickups_vs_base": 2,
+        "residents_transported": 126,
+        "villages_served": 11,
+        "villages_unlocked": 2,
+        "leave_by_gained_min": 22.2,
+        "crew_minutes_saved_vs_60m": 39.6,
+        "wasted_holds_count": 0,
+        "wall_s": 5.3831,
+        "synergy_moves_taken": 0
+      },
+      "SYNERGY": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [
+          {
+            "id": 84,
+            "name": "추목로 (G3_1000m:84)",
+            "length_m": 929.8,
+            "earliest_block_s": 9463,
+            "exact_min_hold_s": 1471,
+            "exact_min_hold_min": 24.52
+          },
+          {
+            "id": 85,
+            "name": "추목로 (G3_1000m:85)",
+            "length_m": 988.8,
+            "earliest_block_s": 9467,
+            "exact_min_hold_s": 1503,
+            "exact_min_hold_min": 25.05
+          }
+        ],
+        "crews_used": 2,
+        "certified_pickups": 21,
+        "additional_pickups_vs_base": 4,
+        "residents_transported": 143,
+        "villages_served": 11,
+        "villages_unlocked": 4,
+        "leave_by_gained_min": 74.43,
+        "crew_minutes_saved_vs_60m": 70.43,
+        "wasted_holds_count": 0,
+        "wall_s": 6.2869,
+        "synergy_moves_taken": 1
+      },
+      "EXACT_ILP": {
+        "algorithm": "EXACT_ILP",
+        "selected_corridors": [
+          {
+            "id": 84,
+            "name": "추목로 (G3_1000m:84)",
+            "length_m": 929.8,
+            "earliest_block_s": 9463,
+            "exact_min_hold_s": 1471,
+            "exact_min_hold_min": 24.52
+          },
+          {
+            "id": 85,
+            "name": "추목로 (G3_1000m:85)",
+            "length_m": 988.8,
+            "earliest_block_s": 9467,
+            "exact_min_hold_s": 1503,
+            "exact_min_hold_min": 25.05
+          }
+        ],
+        "crews_used": 2,
+        "certified_pickups": 21,
+        "additional_pickups_vs_base": 4,
+        "residents_transported": 143,
+        "villages_served": 11,
+        "villages_unlocked": 4,
+        "leave_by_gained_min": 74.43,
+        "crew_minutes_saved_vs_60m": 70.43,
+        "wasted_holds_count": 0,
+        "wall_s": 4.7577,
+        "synergy_moves_taken": 0
+      }
+    },
+    {
+      "case": "uiseong_2100KST_choi",
+      "event": "uiseong_andong_2025",
+      "snapshot_id": "uiseong_choi_raster_20250325T1200Z_2100KST",
+      "human_review_required": true,
+      "human_review_reason": "kcf-abstain score=0.00454 <= 0.0107 (trigger=w850_ms, w850=23.4 m/s, prior3=2.0 km)",
+      "crew_reachability_filter": false,
+      "admissible_corridors": 442,
+      "total_corridors": 442,
+      "K": 1,
+      "base_pickups": 17,
+      "base_villages_served": 10,
+      "base_residents": 114,
+      "GREEDY": {
+        "algorithm": "GREEDY",
+        "selected_corridors": [
+          {
+            "id": 73,
+            "name": "안동JCT8교 (G3_1000m:73)",
+            "length_m": 999.9,
+            "earliest_block_s": 8300,
+            "exact_min_hold_s": 1224,
+            "exact_min_hold_min": 20.4
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 18,
+        "additional_pickups_vs_base": 1,
+        "residents_transported": 124,
+        "villages_served": 11,
+        "villages_unlocked": 2,
+        "leave_by_gained_min": 22.2,
+        "crew_minutes_saved_vs_60m": 39.6,
+        "wasted_holds_count": 0,
+        "wall_s": 2.155,
+        "synergy_moves_taken": 0
+      },
+      "SYNERGY": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [
+          {
+            "id": 73,
+            "name": "안동JCT8교 (G3_1000m:73)",
+            "length_m": 999.9,
+            "earliest_block_s": 8300,
+            "exact_min_hold_s": 1224,
+            "exact_min_hold_min": 20.4
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 18,
+        "additional_pickups_vs_base": 1,
+        "residents_transported": 124,
+        "villages_served": 11,
+        "villages_unlocked": 2,
+        "leave_by_gained_min": 22.2,
+        "crew_minutes_saved_vs_60m": 39.6,
+        "wasted_holds_count": 0,
+        "wall_s": 0.5208,
+        "synergy_moves_taken": 0
+      },
+      "EXACT_ILP": {
+        "algorithm": "EXACT_ILP",
+        "selected_corridors": [
+          {
+            "id": 73,
+            "name": "안동JCT8교 (G3_1000m:73)",
+            "length_m": 999.9,
+            "earliest_block_s": 8300,
+            "exact_min_hold_s": 1224,
+            "exact_min_hold_min": 20.4
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 18,
+        "additional_pickups_vs_base": 1,
+        "residents_transported": 124,
+        "villages_served": 11,
+        "villages_unlocked": 2,
+        "leave_by_gained_min": 22.2,
+        "crew_minutes_saved_vs_60m": 39.6,
+        "wasted_holds_count": 0,
+        "wall_s": 2.6269,
+        "synergy_moves_taken": 0
+      }
+    },
+    {
+      "case": "uiseong_2100KST_choi",
+      "event": "uiseong_andong_2025",
+      "snapshot_id": "uiseong_choi_raster_20250325T1200Z_2100KST",
+      "human_review_required": true,
+      "human_review_reason": "kcf-abstain score=0.00454 <= 0.0107 (trigger=w850_ms, w850=23.4 m/s, prior3=2.0 km)",
+      "crew_reachability_filter": false,
+      "admissible_corridors": 442,
+      "total_corridors": 442,
+      "K": 2,
+      "base_pickups": 17,
+      "base_villages_served": 10,
+      "base_residents": 114,
+      "GREEDY": {
+        "algorithm": "GREEDY",
+        "selected_corridors": [
+          {
+            "id": 73,
+            "name": "안동JCT8교 (G3_1000m:73)",
+            "length_m": 999.9,
+            "earliest_block_s": 8300,
+            "exact_min_hold_s": 1224,
+            "exact_min_hold_min": 20.4
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 19,
+        "additional_pickups_vs_base": 2,
+        "residents_transported": 126,
+        "villages_served": 11,
+        "villages_unlocked": 2,
+        "leave_by_gained_min": 22.2,
+        "crew_minutes_saved_vs_60m": 39.6,
+        "wasted_holds_count": 0,
+        "wall_s": 3.3855,
+        "synergy_moves_taken": 0
+      },
+      "SYNERGY": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [
+          {
+            "id": 73,
+            "name": "안동JCT8교 (G3_1000m:73)",
+            "length_m": 999.9,
+            "earliest_block_s": 8300,
+            "exact_min_hold_s": 1224,
+            "exact_min_hold_min": 20.4
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 19,
+        "additional_pickups_vs_base": 2,
+        "residents_transported": 126,
+        "villages_served": 11,
+        "villages_unlocked": 2,
+        "leave_by_gained_min": 22.2,
+        "crew_minutes_saved_vs_60m": 39.6,
+        "wasted_holds_count": 0,
+        "wall_s": 2.2144,
+        "synergy_moves_taken": 0
+      },
+      "EXACT_ILP": {
+        "algorithm": "EXACT_ILP",
+        "selected_corridors": [
+          {
+            "id": 73,
+            "name": "안동JCT8교 (G3_1000m:73)",
+            "length_m": 999.9,
+            "earliest_block_s": 8300,
+            "exact_min_hold_s": 1224,
+            "exact_min_hold_min": 20.4
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 19,
+        "additional_pickups_vs_base": 2,
+        "residents_transported": 126,
+        "villages_served": 11,
+        "villages_unlocked": 2,
+        "leave_by_gained_min": 22.2,
+        "crew_minutes_saved_vs_60m": 39.6,
+        "wasted_holds_count": 0,
+        "wall_s": 5.7377,
+        "synergy_moves_taken": 0
+      }
+    },
+    {
+      "case": "uiseong_2100KST_choi",
+      "event": "uiseong_andong_2025",
+      "snapshot_id": "uiseong_choi_raster_20250325T1200Z_2100KST",
+      "human_review_required": true,
+      "human_review_reason": "kcf-abstain score=0.00454 <= 0.0107 (trigger=w850_ms, w850=23.4 m/s, prior3=2.0 km)",
+      "crew_reachability_filter": false,
+      "admissible_corridors": 442,
+      "total_corridors": 442,
+      "K": 3,
+      "base_pickups": 17,
+      "base_villages_served": 10,
+      "base_residents": 114,
+      "GREEDY": {
+        "algorithm": "GREEDY",
+        "selected_corridors": [
+          {
+            "id": 73,
+            "name": "안동JCT8교 (G3_1000m:73)",
+            "length_m": 999.9,
+            "earliest_block_s": 8300,
+            "exact_min_hold_s": 1224,
+            "exact_min_hold_min": 20.4
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 19,
+        "additional_pickups_vs_base": 2,
+        "residents_transported": 126,
+        "villages_served": 11,
+        "villages_unlocked": 2,
+        "leave_by_gained_min": 22.2,
+        "crew_minutes_saved_vs_60m": 39.6,
+        "wasted_holds_count": 0,
+        "wall_s": 5.362,
+        "synergy_moves_taken": 0
+      },
+      "SYNERGY": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [
+          {
+            "id": 84,
+            "name": "추목로 (G3_1000m:84)",
+            "length_m": 929.8,
+            "earliest_block_s": 9463,
+            "exact_min_hold_s": 1471,
+            "exact_min_hold_min": 24.52
+          },
+          {
+            "id": 85,
+            "name": "추목로 (G3_1000m:85)",
+            "length_m": 988.8,
+            "earliest_block_s": 9467,
+            "exact_min_hold_s": 1503,
+            "exact_min_hold_min": 25.05
+          }
+        ],
+        "crews_used": 2,
+        "certified_pickups": 21,
+        "additional_pickups_vs_base": 4,
+        "residents_transported": 143,
+        "villages_served": 11,
+        "villages_unlocked": 4,
+        "leave_by_gained_min": 74.43,
+        "crew_minutes_saved_vs_60m": 70.43,
+        "wasted_holds_count": 0,
+        "wall_s": 6.2752,
+        "synergy_moves_taken": 1
+      },
+      "EXACT_ILP": {
+        "algorithm": "EXACT_ILP",
+        "selected_corridors": [
+          {
+            "id": 84,
+            "name": "추목로 (G3_1000m:84)",
+            "length_m": 929.8,
+            "earliest_block_s": 9463,
+            "exact_min_hold_s": 1471,
+            "exact_min_hold_min": 24.52
+          },
+          {
+            "id": 85,
+            "name": "추목로 (G3_1000m:85)",
+            "length_m": 988.8,
+            "earliest_block_s": 9467,
+            "exact_min_hold_s": 1503,
+            "exact_min_hold_min": 25.05
+          }
+        ],
+        "crews_used": 2,
+        "certified_pickups": 21,
+        "additional_pickups_vs_base": 4,
+        "residents_transported": 143,
+        "villages_served": 11,
+        "villages_unlocked": 4,
+        "leave_by_gained_min": 74.43,
+        "crew_minutes_saved_vs_60m": 70.43,
+        "wasted_holds_count": 0,
+        "wall_s": 4.7389,
+        "synergy_moves_taken": 0
+      }
+    },
+    {
+      "case": "camp_0800PST_extr",
+      "event": "camp_fire_2018",
+      "snapshot_id": "camp_20181108_0800PST",
+      "human_review_required": true,
+      "human_review_reason": "Jarbo Gap NE wind-driven run (gusts >22 m/s, >11 km in 90 min; exceeds kcf-abstain calibration range)",
+      "crew_reachability_filter": true,
+      "admissible_corridors": 811,
+      "total_corridors": 857,
+      "K": 1,
+      "base_pickups": 19,
+      "base_villages_served": 14,
+      "base_residents": 140,
+      "GREEDY": {
+        "algorithm": "GREEDY",
+        "selected_corridors": [
+          {
+            "id": 304,
+            "name": "Skyway (G3_1000m:304)",
+            "length_m": 990.3,
+            "earliest_block_s": 8401,
+            "exact_min_hold_s": 730,
+            "exact_min_hold_min": 12.17
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 22,
+        "additional_pickups_vs_base": 3,
+        "residents_transported": 168,
+        "villages_served": 18,
+        "villages_unlocked": 5,
+        "leave_by_gained_min": 13.57,
+        "crew_minutes_saved_vs_60m": 47.83,
+        "wasted_holds_count": 0,
+        "wall_s": 2.375,
+        "synergy_moves_taken": 0
+      },
+      "SYNERGY": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [
+          {
+            "id": 304,
+            "name": "Skyway (G3_1000m:304)",
+            "length_m": 990.3,
+            "earliest_block_s": 8401,
+            "exact_min_hold_s": 730,
+            "exact_min_hold_min": 12.17
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 22,
+        "additional_pickups_vs_base": 3,
+        "residents_transported": 168,
+        "villages_served": 18,
+        "villages_unlocked": 5,
+        "leave_by_gained_min": 13.57,
+        "crew_minutes_saved_vs_60m": 47.83,
+        "wasted_holds_count": 0,
+        "wall_s": 0.6215,
+        "synergy_moves_taken": 0
+      },
+      "EXACT_ILP": {
+        "algorithm": "EXACT_ILP",
+        "selected_corridors": [
+          {
+            "id": 304,
+            "name": "Skyway (G3_1000m:304)",
+            "length_m": 990.3,
+            "earliest_block_s": 8401,
+            "exact_min_hold_s": 730,
+            "exact_min_hold_min": 12.17
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 22,
+        "additional_pickups_vs_base": 3,
+        "residents_transported": 168,
+        "villages_served": 18,
+        "villages_unlocked": 5,
+        "leave_by_gained_min": 13.57,
+        "crew_minutes_saved_vs_60m": 47.83,
+        "wasted_holds_count": 0,
+        "wall_s": 2.9826,
+        "synergy_moves_taken": 0
+      }
+    },
+    {
+      "case": "camp_0800PST_extr",
+      "event": "camp_fire_2018",
+      "snapshot_id": "camp_20181108_0800PST",
+      "human_review_required": true,
+      "human_review_reason": "Jarbo Gap NE wind-driven run (gusts >22 m/s, >11 km in 90 min; exceeds kcf-abstain calibration range)",
+      "crew_reachability_filter": true,
+      "admissible_corridors": 811,
+      "total_corridors": 857,
+      "K": 2,
+      "base_pickups": 19,
+      "base_villages_served": 14,
+      "base_residents": 140,
+      "GREEDY": {
+        "algorithm": "GREEDY",
+        "selected_corridors": [
+          {
+            "id": 304,
+            "name": "Skyway (G3_1000m:304)",
+            "length_m": 990.3,
+            "earliest_block_s": 8401,
+            "exact_min_hold_s": 730,
+            "exact_min_hold_min": 12.17
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 22,
+        "additional_pickups_vs_base": 3,
+        "residents_transported": 168,
+        "villages_served": 18,
+        "villages_unlocked": 5,
+        "leave_by_gained_min": 13.57,
+        "crew_minutes_saved_vs_60m": 47.83,
+        "wasted_holds_count": 0,
+        "wall_s": 4.6164,
+        "synergy_moves_taken": 0
+      },
+      "SYNERGY": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [
+          {
+            "id": 304,
+            "name": "Skyway (G3_1000m:304)",
+            "length_m": 990.3,
+            "earliest_block_s": 8401,
+            "exact_min_hold_s": 730,
+            "exact_min_hold_min": 12.17
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 22,
+        "additional_pickups_vs_base": 3,
+        "residents_transported": 168,
+        "villages_served": 18,
+        "villages_unlocked": 5,
+        "leave_by_gained_min": 13.57,
+        "crew_minutes_saved_vs_60m": 47.83,
+        "wasted_holds_count": 0,
+        "wall_s": 2.8214,
+        "synergy_moves_taken": 0
+      },
+      "EXACT_ILP": {
+        "algorithm": "EXACT_ILP",
+        "selected_corridors": [
+          {
+            "id": 304,
+            "name": "Skyway (G3_1000m:304)",
+            "length_m": 990.3,
+            "earliest_block_s": 8401,
+            "exact_min_hold_s": 730,
+            "exact_min_hold_min": 12.17
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 22,
+        "additional_pickups_vs_base": 3,
+        "residents_transported": 168,
+        "villages_served": 18,
+        "villages_unlocked": 5,
+        "leave_by_gained_min": 13.57,
+        "crew_minutes_saved_vs_60m": 47.83,
+        "wasted_holds_count": 0,
+        "wall_s": 5.1402,
+        "synergy_moves_taken": 0
+      }
+    },
+    {
+      "case": "camp_0800PST_extr",
+      "event": "camp_fire_2018",
+      "snapshot_id": "camp_20181108_0800PST",
+      "human_review_required": true,
+      "human_review_reason": "Jarbo Gap NE wind-driven run (gusts >22 m/s, >11 km in 90 min; exceeds kcf-abstain calibration range)",
+      "crew_reachability_filter": true,
+      "admissible_corridors": 811,
+      "total_corridors": 857,
+      "K": 3,
+      "base_pickups": 19,
+      "base_villages_served": 14,
+      "base_residents": 140,
+      "GREEDY": {
+        "algorithm": "GREEDY",
+        "selected_corridors": [
+          {
+            "id": 304,
+            "name": "Skyway (G3_1000m:304)",
+            "length_m": 990.3,
+            "earliest_block_s": 8401,
+            "exact_min_hold_s": 730,
+            "exact_min_hold_min": 12.17
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 22,
+        "additional_pickups_vs_base": 3,
+        "residents_transported": 168,
+        "villages_served": 18,
+        "villages_unlocked": 5,
+        "leave_by_gained_min": 13.57,
+        "crew_minutes_saved_vs_60m": 47.83,
+        "wasted_holds_count": 0,
+        "wall_s": 4.6147,
+        "synergy_moves_taken": 0
+      },
+      "SYNERGY": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [
+          {
+            "id": 304,
+            "name": "Skyway (G3_1000m:304)",
+            "length_m": 990.3,
+            "earliest_block_s": 8401,
+            "exact_min_hold_s": 730,
+            "exact_min_hold_min": 12.17
+          },
+          {
+            "id": 795,
+            "name": "Coutolenc Road (G3_1000m:795)",
+            "length_m": 951.3,
+            "earliest_block_s": 25466,
+            "exact_min_hold_s": 1973,
+            "exact_min_hold_min": 32.88
+          },
+          {
+            "id": 796,
+            "name": "Coutolenc Road (G3_1000m:796)",
+            "length_m": 564.1,
+            "earliest_block_s": 25511,
+            "exact_min_hold_s": 1984,
+            "exact_min_hold_min": 33.07
+          }
+        ],
+        "crews_used": 3,
+        "certified_pickups": 23,
+        "additional_pickups_vs_base": 4,
+        "residents_transported": 176,
+        "villages_served": 19,
+        "villages_unlocked": 6,
+        "leave_by_gained_min": 59.12,
+        "crew_minutes_saved_vs_60m": 101.88,
+        "wasted_holds_count": 0,
+        "wall_s": 7.253,
+        "synergy_moves_taken": 1
+      },
+      "EXACT_ILP": {
+        "algorithm": "EXACT_ILP",
+        "selected_corridors": [
+          {
+            "id": 304,
+            "name": "Skyway (G3_1000m:304)",
+            "length_m": 990.3,
+            "earliest_block_s": 8401,
+            "exact_min_hold_s": 730,
+            "exact_min_hold_min": 12.17
+          },
+          {
+            "id": 795,
+            "name": "Coutolenc Road (G3_1000m:795)",
+            "length_m": 951.3,
+            "earliest_block_s": 25466,
+            "exact_min_hold_s": 1973,
+            "exact_min_hold_min": 32.88
+          },
+          {
+            "id": 796,
+            "name": "Coutolenc Road (G3_1000m:796)",
+            "length_m": 564.1,
+            "earliest_block_s": 25511,
+            "exact_min_hold_s": 1984,
+            "exact_min_hold_min": 33.07
+          }
+        ],
+        "crews_used": 3,
+        "certified_pickups": 23,
+        "additional_pickups_vs_base": 4,
+        "residents_transported": 176,
+        "villages_served": 19,
+        "villages_unlocked": 6,
+        "leave_by_gained_min": 59.12,
+        "crew_minutes_saved_vs_60m": 101.88,
+        "wasted_holds_count": 0,
+        "wall_s": 9.3881,
+        "synergy_moves_taken": 0
+      }
+    },
+    {
+      "case": "camp_0800PST_extr",
+      "event": "camp_fire_2018",
+      "snapshot_id": "camp_20181108_0800PST",
+      "human_review_required": true,
+      "human_review_reason": "Jarbo Gap NE wind-driven run (gusts >22 m/s, >11 km in 90 min; exceeds kcf-abstain calibration range)",
+      "crew_reachability_filter": false,
+      "admissible_corridors": 857,
+      "total_corridors": 857,
+      "K": 1,
+      "base_pickups": 19,
+      "base_villages_served": 14,
+      "base_residents": 140,
+      "GREEDY": {
+        "algorithm": "GREEDY",
+        "selected_corridors": [
+          {
+            "id": 304,
+            "name": "Skyway (G3_1000m:304)",
+            "length_m": 990.3,
+            "earliest_block_s": 8401,
+            "exact_min_hold_s": 730,
+            "exact_min_hold_min": 12.17
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 22,
+        "additional_pickups_vs_base": 3,
+        "residents_transported": 168,
+        "villages_served": 18,
+        "villages_unlocked": 5,
+        "leave_by_gained_min": 13.57,
+        "crew_minutes_saved_vs_60m": 47.83,
+        "wasted_holds_count": 0,
+        "wall_s": 2.3811,
+        "synergy_moves_taken": 0
+      },
+      "SYNERGY": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [
+          {
+            "id": 304,
+            "name": "Skyway (G3_1000m:304)",
+            "length_m": 990.3,
+            "earliest_block_s": 8401,
+            "exact_min_hold_s": 730,
+            "exact_min_hold_min": 12.17
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 22,
+        "additional_pickups_vs_base": 3,
+        "residents_transported": 168,
+        "villages_served": 18,
+        "villages_unlocked": 5,
+        "leave_by_gained_min": 13.57,
+        "crew_minutes_saved_vs_60m": 47.83,
+        "wasted_holds_count": 0,
+        "wall_s": 0.6299,
+        "synergy_moves_taken": 0
+      },
+      "EXACT_ILP": {
+        "algorithm": "EXACT_ILP",
+        "selected_corridors": [
+          {
+            "id": 304,
+            "name": "Skyway (G3_1000m:304)",
+            "length_m": 990.3,
+            "earliest_block_s": 8401,
+            "exact_min_hold_s": 730,
+            "exact_min_hold_min": 12.17
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 22,
+        "additional_pickups_vs_base": 3,
+        "residents_transported": 168,
+        "villages_served": 18,
+        "villages_unlocked": 5,
+        "leave_by_gained_min": 13.57,
+        "crew_minutes_saved_vs_60m": 47.83,
+        "wasted_holds_count": 0,
+        "wall_s": 2.9813,
+        "synergy_moves_taken": 0
+      }
+    },
+    {
+      "case": "camp_0800PST_extr",
+      "event": "camp_fire_2018",
+      "snapshot_id": "camp_20181108_0800PST",
+      "human_review_required": true,
+      "human_review_reason": "Jarbo Gap NE wind-driven run (gusts >22 m/s, >11 km in 90 min; exceeds kcf-abstain calibration range)",
+      "crew_reachability_filter": false,
+      "admissible_corridors": 857,
+      "total_corridors": 857,
+      "K": 2,
+      "base_pickups": 19,
+      "base_villages_served": 14,
+      "base_residents": 140,
+      "GREEDY": {
+        "algorithm": "GREEDY",
+        "selected_corridors": [
+          {
+            "id": 304,
+            "name": "Skyway (G3_1000m:304)",
+            "length_m": 990.3,
+            "earliest_block_s": 8401,
+            "exact_min_hold_s": 730,
+            "exact_min_hold_min": 12.17
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 22,
+        "additional_pickups_vs_base": 3,
+        "residents_transported": 168,
+        "villages_served": 18,
+        "villages_unlocked": 5,
+        "leave_by_gained_min": 13.57,
+        "crew_minutes_saved_vs_60m": 47.83,
+        "wasted_holds_count": 0,
+        "wall_s": 4.6472,
+        "synergy_moves_taken": 0
+      },
+      "SYNERGY": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [
+          {
+            "id": 304,
+            "name": "Skyway (G3_1000m:304)",
+            "length_m": 990.3,
+            "earliest_block_s": 8401,
+            "exact_min_hold_s": 730,
+            "exact_min_hold_min": 12.17
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 22,
+        "additional_pickups_vs_base": 3,
+        "residents_transported": 168,
+        "villages_served": 18,
+        "villages_unlocked": 5,
+        "leave_by_gained_min": 13.57,
+        "crew_minutes_saved_vs_60m": 47.83,
+        "wasted_holds_count": 0,
+        "wall_s": 2.8725,
+        "synergy_moves_taken": 0
+      },
+      "EXACT_ILP": {
+        "algorithm": "EXACT_ILP",
+        "selected_corridors": [
+          {
+            "id": 304,
+            "name": "Skyway (G3_1000m:304)",
+            "length_m": 990.3,
+            "earliest_block_s": 8401,
+            "exact_min_hold_s": 730,
+            "exact_min_hold_min": 12.17
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 22,
+        "additional_pickups_vs_base": 3,
+        "residents_transported": 168,
+        "villages_served": 18,
+        "villages_unlocked": 5,
+        "leave_by_gained_min": 13.57,
+        "crew_minutes_saved_vs_60m": 47.83,
+        "wasted_holds_count": 0,
+        "wall_s": 5.171,
+        "synergy_moves_taken": 0
+      }
+    },
+    {
+      "case": "camp_0800PST_extr",
+      "event": "camp_fire_2018",
+      "snapshot_id": "camp_20181108_0800PST",
+      "human_review_required": true,
+      "human_review_reason": "Jarbo Gap NE wind-driven run (gusts >22 m/s, >11 km in 90 min; exceeds kcf-abstain calibration range)",
+      "crew_reachability_filter": false,
+      "admissible_corridors": 857,
+      "total_corridors": 857,
+      "K": 3,
+      "base_pickups": 19,
+      "base_villages_served": 14,
+      "base_residents": 140,
+      "GREEDY": {
+        "algorithm": "GREEDY",
+        "selected_corridors": [
+          {
+            "id": 304,
+            "name": "Skyway (G3_1000m:304)",
+            "length_m": 990.3,
+            "earliest_block_s": 8401,
+            "exact_min_hold_s": 730,
+            "exact_min_hold_min": 12.17
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 22,
+        "additional_pickups_vs_base": 3,
+        "residents_transported": 168,
+        "villages_served": 18,
+        "villages_unlocked": 5,
+        "leave_by_gained_min": 13.57,
+        "crew_minutes_saved_vs_60m": 47.83,
+        "wasted_holds_count": 0,
+        "wall_s": 4.6191,
+        "synergy_moves_taken": 0
+      },
+      "SYNERGY": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [
+          {
+            "id": 304,
+            "name": "Skyway (G3_1000m:304)",
+            "length_m": 990.3,
+            "earliest_block_s": 8401,
+            "exact_min_hold_s": 730,
+            "exact_min_hold_min": 12.17
+          },
+          {
+            "id": 795,
+            "name": "Coutolenc Road (G3_1000m:795)",
+            "length_m": 951.3,
+            "earliest_block_s": 25466,
+            "exact_min_hold_s": 1973,
+            "exact_min_hold_min": 32.88
+          },
+          {
+            "id": 796,
+            "name": "Coutolenc Road (G3_1000m:796)",
+            "length_m": 564.1,
+            "earliest_block_s": 25511,
+            "exact_min_hold_s": 1984,
+            "exact_min_hold_min": 33.07
+          }
+        ],
+        "crews_used": 3,
+        "certified_pickups": 23,
+        "additional_pickups_vs_base": 4,
+        "residents_transported": 176,
+        "villages_served": 19,
+        "villages_unlocked": 6,
+        "leave_by_gained_min": 59.12,
+        "crew_minutes_saved_vs_60m": 101.88,
+        "wasted_holds_count": 0,
+        "wall_s": 7.2966,
+        "synergy_moves_taken": 1
+      },
+      "EXACT_ILP": {
+        "algorithm": "EXACT_ILP",
+        "selected_corridors": [
+          {
+            "id": 304,
+            "name": "Skyway (G3_1000m:304)",
+            "length_m": 990.3,
+            "earliest_block_s": 8401,
+            "exact_min_hold_s": 730,
+            "exact_min_hold_min": 12.17
+          },
+          {
+            "id": 795,
+            "name": "Coutolenc Road (G3_1000m:795)",
+            "length_m": 951.3,
+            "earliest_block_s": 25466,
+            "exact_min_hold_s": 1973,
+            "exact_min_hold_min": 32.88
+          },
+          {
+            "id": 796,
+            "name": "Coutolenc Road (G3_1000m:796)",
+            "length_m": 564.1,
+            "earliest_block_s": 25511,
+            "exact_min_hold_s": 1984,
+            "exact_min_hold_min": 33.07
+          }
+        ],
+        "crews_used": 3,
+        "certified_pickups": 23,
+        "additional_pickups_vs_base": 4,
+        "residents_transported": 176,
+        "villages_served": 19,
+        "villages_unlocked": 6,
+        "leave_by_gained_min": 59.12,
+        "crew_minutes_saved_vs_60m": 101.88,
+        "wasted_holds_count": 0,
+        "wall_s": 8.3219,
+        "synergy_moves_taken": 0
+      }
+    },
+    {
+      "case": "camp_0830PST_extr",
+      "event": "camp_fire_2018",
+      "snapshot_id": "camp_20181108_0830PST",
+      "human_review_required": true,
+      "human_review_reason": "Jarbo Gap NE wind-driven run (gusts >22 m/s, >11 km in 90 min; exceeds kcf-abstain calibration range)",
+      "crew_reachability_filter": true,
+      "admissible_corridors": 810,
+      "total_corridors": 858,
+      "K": 1,
+      "base_pickups": 22,
+      "base_villages_served": 15,
+      "base_residents": 160,
+      "GREEDY": {
+        "algorithm": "GREEDY",
+        "selected_corridors": [
+          {
+            "id": 283,
+            "name": "Skyway (G3_1000m:283)",
+            "length_m": 990.3,
+            "earliest_block_s": 6601,
+            "exact_min_hold_s": 1206,
+            "exact_min_hold_min": 20.1
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 22,
+        "additional_pickups_vs_base": 0,
+        "residents_transported": 164,
+        "villages_served": 16,
+        "villages_unlocked": 2,
+        "leave_by_gained_min": 13.57,
+        "crew_minutes_saved_vs_60m": 39.9,
+        "wasted_holds_count": 1,
+        "wall_s": 1.9563,
+        "synergy_moves_taken": 0
+      },
+      "SYNERGY": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [
+          {
+            "id": 283,
+            "name": "Skyway (G3_1000m:283)",
+            "length_m": 990.3,
+            "earliest_block_s": 6601,
+            "exact_min_hold_s": 1206,
+            "exact_min_hold_min": 20.1
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 22,
+        "additional_pickups_vs_base": 0,
+        "residents_transported": 164,
+        "villages_served": 16,
+        "villages_unlocked": 2,
+        "leave_by_gained_min": 13.57,
+        "crew_minutes_saved_vs_60m": 39.9,
+        "wasted_holds_count": 1,
+        "wall_s": 0.4817,
+        "synergy_moves_taken": 0
+      },
+      "EXACT_ILP": {
+        "algorithm": "EXACT_ILP",
+        "selected_corridors": [
+          {
+            "id": 283,
+            "name": "Skyway (G3_1000m:283)",
+            "length_m": 990.3,
+            "earliest_block_s": 6601,
+            "exact_min_hold_s": 1206,
+            "exact_min_hold_min": 20.1
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 22,
+        "additional_pickups_vs_base": 0,
+        "residents_transported": 164,
+        "villages_served": 16,
+        "villages_unlocked": 2,
+        "leave_by_gained_min": 13.57,
+        "crew_minutes_saved_vs_60m": 39.9,
+        "wasted_holds_count": 1,
+        "wall_s": 2.71,
+        "synergy_moves_taken": 0
+      }
+    },
+    {
+      "case": "camp_0830PST_extr",
+      "event": "camp_fire_2018",
+      "snapshot_id": "camp_20181108_0830PST",
+      "human_review_required": true,
+      "human_review_reason": "Jarbo Gap NE wind-driven run (gusts >22 m/s, >11 km in 90 min; exceeds kcf-abstain calibration range)",
+      "crew_reachability_filter": true,
+      "admissible_corridors": 810,
+      "total_corridors": 858,
+      "K": 2,
+      "base_pickups": 22,
+      "base_villages_served": 15,
+      "base_residents": 160,
+      "GREEDY": {
+        "algorithm": "GREEDY",
+        "selected_corridors": [
+          {
+            "id": 205,
+            "name": "Clark Road (G3_1000m:205)",
+            "length_m": 990.4,
+            "earliest_block_s": 5087,
+            "exact_min_hold_s": 927,
+            "exact_min_hold_min": 15.45
+          },
+          {
+            "id": 283,
+            "name": "Skyway (G3_1000m:283)",
+            "length_m": 990.3,
+            "earliest_block_s": 6601,
+            "exact_min_hold_s": 1206,
+            "exact_min_hold_min": 20.1
+          }
+        ],
+        "crews_used": 2,
+        "certified_pickups": 22,
+        "additional_pickups_vs_base": 0,
+        "residents_transported": 168,
+        "villages_served": 16,
+        "villages_unlocked": 2,
+        "leave_by_gained_min": 31.58,
+        "crew_minutes_saved_vs_60m": 84.45,
+        "wasted_holds_count": 2,
+        "wall_s": 3.775,
+        "synergy_moves_taken": 0
+      },
+      "SYNERGY": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [
+          {
+            "id": 774,
+            "name": "Coutolenc Road (G3_1000m:774)",
+            "length_m": 951.3,
+            "earliest_block_s": 23666,
+            "exact_min_hold_s": 1761,
+            "exact_min_hold_min": 29.35
+          },
+          {
+            "id": 775,
+            "name": "Coutolenc Road (G3_1000m:775)",
+            "length_m": 968.0,
+            "earliest_block_s": 23711,
+            "exact_min_hold_s": 1765,
+            "exact_min_hold_min": 29.42
+          }
+        ],
+        "crews_used": 2,
+        "certified_pickups": 23,
+        "additional_pickups_vs_base": 1,
+        "residents_transported": 168,
+        "villages_served": 16,
+        "villages_unlocked": 1,
+        "leave_by_gained_min": 60.07,
+        "crew_minutes_saved_vs_60m": 61.23,
+        "wasted_holds_count": 0,
+        "wall_s": 3.2723,
+        "synergy_moves_taken": 1
+      },
+      "EXACT_ILP": {
+        "algorithm": "EXACT_ILP",
+        "selected_corridors": [
+          {
+            "id": 774,
+            "name": "Coutolenc Road (G3_1000m:774)",
+            "length_m": 951.3,
+            "earliest_block_s": 23666,
+            "exact_min_hold_s": 1761,
+            "exact_min_hold_min": 29.35
+          },
+          {
+            "id": 775,
+            "name": "Coutolenc Road (G3_1000m:775)",
+            "length_m": 968.0,
+            "earliest_block_s": 23711,
+            "exact_min_hold_s": 1765,
+            "exact_min_hold_min": 29.42
+          }
+        ],
+        "crews_used": 2,
+        "certified_pickups": 23,
+        "additional_pickups_vs_base": 1,
+        "residents_transported": 168,
+        "villages_served": 16,
+        "villages_unlocked": 1,
+        "leave_by_gained_min": 60.07,
+        "crew_minutes_saved_vs_60m": 61.23,
+        "wasted_holds_count": 0,
+        "wall_s": 4.6987,
+        "synergy_moves_taken": 0
+      }
+    },
+    {
+      "case": "camp_0830PST_extr",
+      "event": "camp_fire_2018",
+      "snapshot_id": "camp_20181108_0830PST",
+      "human_review_required": true,
+      "human_review_reason": "Jarbo Gap NE wind-driven run (gusts >22 m/s, >11 km in 90 min; exceeds kcf-abstain calibration range)",
+      "crew_reachability_filter": true,
+      "admissible_corridors": 810,
+      "total_corridors": 858,
+      "K": 3,
+      "base_pickups": 22,
+      "base_villages_served": 15,
+      "base_residents": 160,
+      "GREEDY": {
+        "algorithm": "GREEDY",
+        "selected_corridors": [
+          {
+            "id": 205,
+            "name": "Clark Road (G3_1000m:205)",
+            "length_m": 990.4,
+            "earliest_block_s": 5087,
+            "exact_min_hold_s": 927,
+            "exact_min_hold_min": 15.45
+          },
+          {
+            "id": 283,
+            "name": "Skyway (G3_1000m:283)",
+            "length_m": 990.3,
+            "earliest_block_s": 6601,
+            "exact_min_hold_s": 1206,
+            "exact_min_hold_min": 20.1
+          }
+        ],
+        "crews_used": 2,
+        "certified_pickups": 22,
+        "additional_pickups_vs_base": 0,
+        "residents_transported": 168,
+        "villages_served": 16,
+        "villages_unlocked": 2,
+        "leave_by_gained_min": 31.58,
+        "crew_minutes_saved_vs_60m": 84.45,
+        "wasted_holds_count": 2,
+        "wall_s": 5.3753,
+        "synergy_moves_taken": 0
+      },
+      "SYNERGY": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [
+          {
+            "id": 283,
+            "name": "Skyway (G3_1000m:283)",
+            "length_m": 990.3,
+            "earliest_block_s": 6601,
+            "exact_min_hold_s": 1206,
+            "exact_min_hold_min": 20.1
+          },
+          {
+            "id": 774,
+            "name": "Coutolenc Road (G3_1000m:774)",
+            "length_m": 951.3,
+            "earliest_block_s": 23666,
+            "exact_min_hold_s": 453,
+            "exact_min_hold_min": 7.55
+          },
+          {
+            "id": 775,
+            "name": "Coutolenc Road (G3_1000m:775)",
+            "length_m": 968.0,
+            "earliest_block_s": 23711,
+            "exact_min_hold_s": 457,
+            "exact_min_hold_min": 7.62
+          }
+        ],
+        "crews_used": 3,
+        "certified_pickups": 23,
+        "additional_pickups_vs_base": 1,
+        "residents_transported": 172,
+        "villages_served": 17,
+        "villages_unlocked": 2,
+        "leave_by_gained_min": 73.63,
+        "crew_minutes_saved_vs_60m": 144.73,
+        "wasted_holds_count": 1,
+        "wall_s": 5.2951,
+        "synergy_moves_taken": 1
+      },
+      "EXACT_ILP": {
+        "algorithm": "EXACT_ILP",
+        "selected_corridors": [
+          {
+            "id": 283,
+            "name": "Skyway (G3_1000m:283)",
+            "length_m": 990.3,
+            "earliest_block_s": 6601,
+            "exact_min_hold_s": 1206,
+            "exact_min_hold_min": 20.1
+          },
+          {
+            "id": 774,
+            "name": "Coutolenc Road (G3_1000m:774)",
+            "length_m": 951.3,
+            "earliest_block_s": 23666,
+            "exact_min_hold_s": 453,
+            "exact_min_hold_min": 7.55
+          },
+          {
+            "id": 775,
+            "name": "Coutolenc Road (G3_1000m:775)",
+            "length_m": 968.0,
+            "earliest_block_s": 23711,
+            "exact_min_hold_s": 457,
+            "exact_min_hold_min": 7.62
+          }
+        ],
+        "crews_used": 3,
+        "certified_pickups": 23,
+        "additional_pickups_vs_base": 1,
+        "residents_transported": 172,
+        "villages_served": 17,
+        "villages_unlocked": 2,
+        "leave_by_gained_min": 73.63,
+        "crew_minutes_saved_vs_60m": 144.73,
+        "wasted_holds_count": 1,
+        "wall_s": 7.1263,
+        "synergy_moves_taken": 0
+      }
+    },
+    {
+      "case": "camp_0830PST_extr",
+      "event": "camp_fire_2018",
+      "snapshot_id": "camp_20181108_0830PST",
+      "human_review_required": true,
+      "human_review_reason": "Jarbo Gap NE wind-driven run (gusts >22 m/s, >11 km in 90 min; exceeds kcf-abstain calibration range)",
+      "crew_reachability_filter": false,
+      "admissible_corridors": 858,
+      "total_corridors": 858,
+      "K": 1,
+      "base_pickups": 22,
+      "base_villages_served": 15,
+      "base_residents": 160,
+      "GREEDY": {
+        "algorithm": "GREEDY",
+        "selected_corridors": [
+          {
+            "id": 283,
+            "name": "Skyway (G3_1000m:283)",
+            "length_m": 990.3,
+            "earliest_block_s": 6601,
+            "exact_min_hold_s": 1206,
+            "exact_min_hold_min": 20.1
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 22,
+        "additional_pickups_vs_base": 0,
+        "residents_transported": 164,
+        "villages_served": 16,
+        "villages_unlocked": 2,
+        "leave_by_gained_min": 13.57,
+        "crew_minutes_saved_vs_60m": 39.9,
+        "wasted_holds_count": 1,
+        "wall_s": 2.0065,
+        "synergy_moves_taken": 0
+      },
+      "SYNERGY": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [
+          {
+            "id": 283,
+            "name": "Skyway (G3_1000m:283)",
+            "length_m": 990.3,
+            "earliest_block_s": 6601,
+            "exact_min_hold_s": 1206,
+            "exact_min_hold_min": 20.1
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 22,
+        "additional_pickups_vs_base": 0,
+        "residents_transported": 164,
+        "villages_served": 16,
+        "villages_unlocked": 2,
+        "leave_by_gained_min": 13.57,
+        "crew_minutes_saved_vs_60m": 39.9,
+        "wasted_holds_count": 1,
+        "wall_s": 0.5004,
+        "synergy_moves_taken": 0
+      },
+      "EXACT_ILP": {
+        "algorithm": "EXACT_ILP",
+        "selected_corridors": [
+          {
+            "id": 283,
+            "name": "Skyway (G3_1000m:283)",
+            "length_m": 990.3,
+            "earliest_block_s": 6601,
+            "exact_min_hold_s": 1206,
+            "exact_min_hold_min": 20.1
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 22,
+        "additional_pickups_vs_base": 0,
+        "residents_transported": 164,
+        "villages_served": 16,
+        "villages_unlocked": 2,
+        "leave_by_gained_min": 13.57,
+        "crew_minutes_saved_vs_60m": 39.9,
+        "wasted_holds_count": 1,
+        "wall_s": 2.5729,
+        "synergy_moves_taken": 0
+      }
+    },
+    {
+      "case": "camp_0830PST_extr",
+      "event": "camp_fire_2018",
+      "snapshot_id": "camp_20181108_0830PST",
+      "human_review_required": true,
+      "human_review_reason": "Jarbo Gap NE wind-driven run (gusts >22 m/s, >11 km in 90 min; exceeds kcf-abstain calibration range)",
+      "crew_reachability_filter": false,
+      "admissible_corridors": 858,
+      "total_corridors": 858,
+      "K": 2,
+      "base_pickups": 22,
+      "base_villages_served": 15,
+      "base_residents": 160,
+      "GREEDY": {
+        "algorithm": "GREEDY",
+        "selected_corridors": [
+          {
+            "id": 205,
+            "name": "Clark Road (G3_1000m:205)",
+            "length_m": 990.4,
+            "earliest_block_s": 5087,
+            "exact_min_hold_s": 927,
+            "exact_min_hold_min": 15.45
+          },
+          {
+            "id": 283,
+            "name": "Skyway (G3_1000m:283)",
+            "length_m": 990.3,
+            "earliest_block_s": 6601,
+            "exact_min_hold_s": 1206,
+            "exact_min_hold_min": 20.1
+          }
+        ],
+        "crews_used": 2,
+        "certified_pickups": 22,
+        "additional_pickups_vs_base": 0,
+        "residents_transported": 168,
+        "villages_served": 16,
+        "villages_unlocked": 2,
+        "leave_by_gained_min": 31.58,
+        "crew_minutes_saved_vs_60m": 84.45,
+        "wasted_holds_count": 2,
+        "wall_s": 4.0831,
+        "synergy_moves_taken": 0
+      },
+      "SYNERGY": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [
+          {
+            "id": 774,
+            "name": "Coutolenc Road (G3_1000m:774)",
+            "length_m": 951.3,
+            "earliest_block_s": 23666,
+            "exact_min_hold_s": 1761,
+            "exact_min_hold_min": 29.35
+          },
+          {
+            "id": 775,
+            "name": "Coutolenc Road (G3_1000m:775)",
+            "length_m": 968.0,
+            "earliest_block_s": 23711,
+            "exact_min_hold_s": 1765,
+            "exact_min_hold_min": 29.42
+          }
+        ],
+        "crews_used": 2,
+        "certified_pickups": 23,
+        "additional_pickups_vs_base": 1,
+        "residents_transported": 168,
+        "villages_served": 16,
+        "villages_unlocked": 1,
+        "leave_by_gained_min": 60.07,
+        "crew_minutes_saved_vs_60m": 61.23,
+        "wasted_holds_count": 0,
+        "wall_s": 3.4069,
+        "synergy_moves_taken": 1
+      },
+      "EXACT_ILP": {
+        "algorithm": "EXACT_ILP",
+        "selected_corridors": [
+          {
+            "id": 774,
+            "name": "Coutolenc Road (G3_1000m:774)",
+            "length_m": 951.3,
+            "earliest_block_s": 23666,
+            "exact_min_hold_s": 1761,
+            "exact_min_hold_min": 29.35
+          },
+          {
+            "id": 775,
+            "name": "Coutolenc Road (G3_1000m:775)",
+            "length_m": 968.0,
+            "earliest_block_s": 23711,
+            "exact_min_hold_s": 1765,
+            "exact_min_hold_min": 29.42
+          }
+        ],
+        "crews_used": 2,
+        "certified_pickups": 23,
+        "additional_pickups_vs_base": 1,
+        "residents_transported": 168,
+        "villages_served": 16,
+        "villages_unlocked": 1,
+        "leave_by_gained_min": 60.07,
+        "crew_minutes_saved_vs_60m": 61.23,
+        "wasted_holds_count": 0,
+        "wall_s": 4.7304,
+        "synergy_moves_taken": 0
+      }
+    },
+    {
+      "case": "camp_0830PST_extr",
+      "event": "camp_fire_2018",
+      "snapshot_id": "camp_20181108_0830PST",
+      "human_review_required": true,
+      "human_review_reason": "Jarbo Gap NE wind-driven run (gusts >22 m/s, >11 km in 90 min; exceeds kcf-abstain calibration range)",
+      "crew_reachability_filter": false,
+      "admissible_corridors": 858,
+      "total_corridors": 858,
+      "K": 3,
+      "base_pickups": 22,
+      "base_villages_served": 15,
+      "base_residents": 160,
+      "GREEDY": {
+        "algorithm": "GREEDY",
+        "selected_corridors": [
+          {
+            "id": 205,
+            "name": "Clark Road (G3_1000m:205)",
+            "length_m": 990.4,
+            "earliest_block_s": 5087,
+            "exact_min_hold_s": 927,
+            "exact_min_hold_min": 15.45
+          },
+          {
+            "id": 283,
+            "name": "Skyway (G3_1000m:283)",
+            "length_m": 990.3,
+            "earliest_block_s": 6601,
+            "exact_min_hold_s": 1206,
+            "exact_min_hold_min": 20.1
+          }
+        ],
+        "crews_used": 2,
+        "certified_pickups": 22,
+        "additional_pickups_vs_base": 0,
+        "residents_transported": 168,
+        "villages_served": 16,
+        "villages_unlocked": 2,
+        "leave_by_gained_min": 31.58,
+        "crew_minutes_saved_vs_60m": 84.45,
+        "wasted_holds_count": 2,
+        "wall_s": 5.9729,
+        "synergy_moves_taken": 0
+      },
+      "SYNERGY": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [
+          {
+            "id": 283,
+            "name": "Skyway (G3_1000m:283)",
+            "length_m": 990.3,
+            "earliest_block_s": 6601,
+            "exact_min_hold_s": 1206,
+            "exact_min_hold_min": 20.1
+          },
+          {
+            "id": 774,
+            "name": "Coutolenc Road (G3_1000m:774)",
+            "length_m": 951.3,
+            "earliest_block_s": 23666,
+            "exact_min_hold_s": 453,
+            "exact_min_hold_min": 7.55
+          },
+          {
+            "id": 775,
+            "name": "Coutolenc Road (G3_1000m:775)",
+            "length_m": 968.0,
+            "earliest_block_s": 23711,
+            "exact_min_hold_s": 457,
+            "exact_min_hold_min": 7.62
+          }
+        ],
+        "crews_used": 3,
+        "certified_pickups": 23,
+        "additional_pickups_vs_base": 1,
+        "residents_transported": 172,
+        "villages_served": 17,
+        "villages_unlocked": 2,
+        "leave_by_gained_min": 73.63,
+        "crew_minutes_saved_vs_60m": 144.73,
+        "wasted_holds_count": 1,
+        "wall_s": 5.57,
+        "synergy_moves_taken": 1
+      },
+      "EXACT_ILP": {
+        "algorithm": "EXACT_ILP",
+        "selected_corridors": [
+          {
+            "id": 283,
+            "name": "Skyway (G3_1000m:283)",
+            "length_m": 990.3,
+            "earliest_block_s": 6601,
+            "exact_min_hold_s": 1206,
+            "exact_min_hold_min": 20.1
+          },
+          {
+            "id": 774,
+            "name": "Coutolenc Road (G3_1000m:774)",
+            "length_m": 951.3,
+            "earliest_block_s": 23666,
+            "exact_min_hold_s": 453,
+            "exact_min_hold_min": 7.55
+          },
+          {
+            "id": 775,
+            "name": "Coutolenc Road (G3_1000m:775)",
+            "length_m": 968.0,
+            "earliest_block_s": 23711,
+            "exact_min_hold_s": 457,
+            "exact_min_hold_min": 7.62
+          }
+        ],
+        "crews_used": 3,
+        "certified_pickups": 23,
+        "additional_pickups_vs_base": 1,
+        "residents_transported": 172,
+        "villages_served": 17,
+        "villages_unlocked": 2,
+        "leave_by_gained_min": 73.63,
+        "crew_minutes_saved_vs_60m": 144.73,
+        "wasted_holds_count": 1,
+        "wall_s": 7.1353,
+        "synergy_moves_taken": 0
+      }
+    },
+    {
+      "case": "camp_0900PST_extr",
+      "event": "camp_fire_2018",
+      "snapshot_id": "camp_20181108_0900PST",
+      "human_review_required": true,
+      "human_review_reason": "Jarbo Gap NE wind-driven run (gusts >22 m/s, >11 km in 90 min; exceeds kcf-abstain calibration range)",
+      "crew_reachability_filter": true,
+      "admissible_corridors": 668,
+      "total_corridors": 856,
+      "K": 1,
+      "base_pickups": 20,
+      "base_villages_served": 13,
+      "base_residents": 148,
+      "GREEDY": {
+        "algorithm": "GREEDY",
+        "selected_corridors": [
+          {
+            "id": 187,
+            "name": "Arlene Way (G3_1000m:187)",
+            "length_m": 938.6,
+            "earliest_block_s": 3418,
+            "exact_min_hold_s": 19,
+            "exact_min_hold_min": 0.32
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 22,
+        "additional_pickups_vs_base": 2,
+        "residents_transported": 160,
+        "villages_served": 14,
+        "villages_unlocked": 3,
+        "leave_by_gained_min": 11.5,
+        "crew_minutes_saved_vs_60m": 59.68,
+        "wasted_holds_count": 0,
+        "wall_s": 1.9194,
+        "synergy_moves_taken": 0
+      },
+      "SYNERGY": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [
+          {
+            "id": 187,
+            "name": "Arlene Way (G3_1000m:187)",
+            "length_m": 938.6,
+            "earliest_block_s": 3418,
+            "exact_min_hold_s": 19,
+            "exact_min_hold_min": 0.32
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 22,
+        "additional_pickups_vs_base": 2,
+        "residents_transported": 160,
+        "villages_served": 14,
+        "villages_unlocked": 3,
+        "leave_by_gained_min": 11.5,
+        "crew_minutes_saved_vs_60m": 59.68,
+        "wasted_holds_count": 0,
+        "wall_s": 0.4759,
+        "synergy_moves_taken": 0
+      },
+      "EXACT_ILP": {
+        "algorithm": "EXACT_ILP",
+        "selected_corridors": [
+          {
+            "id": 187,
+            "name": "Arlene Way (G3_1000m:187)",
+            "length_m": 938.6,
+            "earliest_block_s": 3418,
+            "exact_min_hold_s": 19,
+            "exact_min_hold_min": 0.32
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 22,
+        "additional_pickups_vs_base": 2,
+        "residents_transported": 160,
+        "villages_served": 14,
+        "villages_unlocked": 3,
+        "leave_by_gained_min": 11.5,
+        "crew_minutes_saved_vs_60m": 59.68,
+        "wasted_holds_count": 0,
+        "wall_s": 2.7272,
+        "synergy_moves_taken": 0
+      }
+    },
+    {
+      "case": "camp_0900PST_extr",
+      "event": "camp_fire_2018",
+      "snapshot_id": "camp_20181108_0900PST",
+      "human_review_required": true,
+      "human_review_reason": "Jarbo Gap NE wind-driven run (gusts >22 m/s, >11 km in 90 min; exceeds kcf-abstain calibration range)",
+      "crew_reachability_filter": true,
+      "admissible_corridors": 668,
+      "total_corridors": 856,
+      "K": 2,
+      "base_pickups": 20,
+      "base_villages_served": 13,
+      "base_residents": 148,
+      "GREEDY": {
+        "algorithm": "GREEDY",
+        "selected_corridors": [
+          {
+            "id": 187,
+            "name": "Arlene Way (G3_1000m:187)",
+            "length_m": 938.6,
+            "earliest_block_s": 3418,
+            "exact_min_hold_s": 19,
+            "exact_min_hold_min": 0.32
+          },
+          {
+            "id": 260,
+            "name": "Skyway (G3_1000m:260)",
+            "length_m": 990.3,
+            "earliest_block_s": 4801,
+            "exact_min_hold_s": 1156,
+            "exact_min_hold_min": 19.27
+          }
+        ],
+        "crews_used": 2,
+        "certified_pickups": 22,
+        "additional_pickups_vs_base": 2,
+        "residents_transported": 164,
+        "villages_served": 15,
+        "villages_unlocked": 4,
+        "leave_by_gained_min": 14.23,
+        "crew_minutes_saved_vs_60m": 100.42,
+        "wasted_holds_count": 1,
+        "wall_s": 3.9704,
+        "synergy_moves_taken": 0
+      },
+      "SYNERGY": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [
+          {
+            "id": 187,
+            "name": "Arlene Way (G3_1000m:187)",
+            "length_m": 938.6,
+            "earliest_block_s": 3418,
+            "exact_min_hold_s": 19,
+            "exact_min_hold_min": 0.32
+          },
+          {
+            "id": 260,
+            "name": "Skyway (G3_1000m:260)",
+            "length_m": 990.3,
+            "earliest_block_s": 4801,
+            "exact_min_hold_s": 1156,
+            "exact_min_hold_min": 19.27
+          }
+        ],
+        "crews_used": 2,
+        "certified_pickups": 22,
+        "additional_pickups_vs_base": 2,
+        "residents_transported": 164,
+        "villages_served": 15,
+        "villages_unlocked": 4,
+        "leave_by_gained_min": 14.23,
+        "crew_minutes_saved_vs_60m": 100.42,
+        "wasted_holds_count": 1,
+        "wall_s": 2.8408,
+        "synergy_moves_taken": 0
+      },
+      "EXACT_ILP": {
+        "algorithm": "EXACT_ILP",
+        "selected_corridors": [
+          {
+            "id": 187,
+            "name": "Arlene Way (G3_1000m:187)",
+            "length_m": 938.6,
+            "earliest_block_s": 3418,
+            "exact_min_hold_s": 19,
+            "exact_min_hold_min": 0.32
+          },
+          {
+            "id": 260,
+            "name": "Skyway (G3_1000m:260)",
+            "length_m": 990.3,
+            "earliest_block_s": 4801,
+            "exact_min_hold_s": 1156,
+            "exact_min_hold_min": 19.27
+          }
+        ],
+        "crews_used": 2,
+        "certified_pickups": 22,
+        "additional_pickups_vs_base": 2,
+        "residents_transported": 164,
+        "villages_served": 15,
+        "villages_unlocked": 4,
+        "leave_by_gained_min": 14.23,
+        "crew_minutes_saved_vs_60m": 100.42,
+        "wasted_holds_count": 1,
+        "wall_s": 4.3824,
+        "synergy_moves_taken": 0
+      }
+    },
+    {
+      "case": "camp_0900PST_extr",
+      "event": "camp_fire_2018",
+      "snapshot_id": "camp_20181108_0900PST",
+      "human_review_required": true,
+      "human_review_reason": "Jarbo Gap NE wind-driven run (gusts >22 m/s, >11 km in 90 min; exceeds kcf-abstain calibration range)",
+      "crew_reachability_filter": true,
+      "admissible_corridors": 668,
+      "total_corridors": 856,
+      "K": 3,
+      "base_pickups": 20,
+      "base_villages_served": 13,
+      "base_residents": 148,
+      "GREEDY": {
+        "algorithm": "GREEDY",
+        "selected_corridors": [
+          {
+            "id": 187,
+            "name": "Arlene Way (G3_1000m:187)",
+            "length_m": 938.6,
+            "earliest_block_s": 3418,
+            "exact_min_hold_s": 19,
+            "exact_min_hold_min": 0.32
+          },
+          {
+            "id": 260,
+            "name": "Skyway (G3_1000m:260)",
+            "length_m": 990.3,
+            "earliest_block_s": 4801,
+            "exact_min_hold_s": 1156,
+            "exact_min_hold_min": 19.27
+          }
+        ],
+        "crews_used": 2,
+        "certified_pickups": 22,
+        "additional_pickups_vs_base": 2,
+        "residents_transported": 164,
+        "villages_served": 15,
+        "villages_unlocked": 4,
+        "leave_by_gained_min": 14.23,
+        "crew_minutes_saved_vs_60m": 100.42,
+        "wasted_holds_count": 1,
+        "wall_s": 5.806,
+        "synergy_moves_taken": 0
+      },
+      "SYNERGY": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [
+          {
+            "id": 187,
+            "name": "Arlene Way (G3_1000m:187)",
+            "length_m": 938.6,
+            "earliest_block_s": 3418,
+            "exact_min_hold_s": 19,
+            "exact_min_hold_min": 0.32
+          },
+          {
+            "id": 754,
+            "name": "Coutolenc Road (G3_1000m:754)",
+            "length_m": 951.3,
+            "earliest_block_s": 21866,
+            "exact_min_hold_s": 1489,
+            "exact_min_hold_min": 24.82
+          },
+          {
+            "id": 755,
+            "name": "Coutolenc Road (G3_1000m:755)",
+            "length_m": 968.0,
+            "earliest_block_s": 21911,
+            "exact_min_hold_s": 1493,
+            "exact_min_hold_min": 24.88
+          }
+        ],
+        "crews_used": 3,
+        "certified_pickups": 23,
+        "additional_pickups_vs_base": 3,
+        "residents_transported": 168,
+        "villages_served": 15,
+        "villages_unlocked": 4,
+        "leave_by_gained_min": 71.57,
+        "crew_minutes_saved_vs_60m": 129.98,
+        "wasted_holds_count": 0,
+        "wall_s": 5.6296,
+        "synergy_moves_taken": 1
+      },
+      "EXACT_ILP": {
+        "algorithm": "EXACT_ILP",
+        "selected_corridors": [
+          {
+            "id": 187,
+            "name": "Arlene Way (G3_1000m:187)",
+            "length_m": 938.6,
+            "earliest_block_s": 3418,
+            "exact_min_hold_s": 19,
+            "exact_min_hold_min": 0.32
+          },
+          {
+            "id": 754,
+            "name": "Coutolenc Road (G3_1000m:754)",
+            "length_m": 951.3,
+            "earliest_block_s": 21866,
+            "exact_min_hold_s": 1489,
+            "exact_min_hold_min": 24.82
+          },
+          {
+            "id": 755,
+            "name": "Coutolenc Road (G3_1000m:755)",
+            "length_m": 968.0,
+            "earliest_block_s": 21911,
+            "exact_min_hold_s": 1493,
+            "exact_min_hold_min": 24.88
+          }
+        ],
+        "crews_used": 3,
+        "certified_pickups": 23,
+        "additional_pickups_vs_base": 3,
+        "residents_transported": 168,
+        "villages_served": 15,
+        "villages_unlocked": 4,
+        "leave_by_gained_min": 71.57,
+        "crew_minutes_saved_vs_60m": 129.98,
+        "wasted_holds_count": 0,
+        "wall_s": 5.7433,
+        "synergy_moves_taken": 0
+      }
+    },
+    {
+      "case": "camp_0900PST_extr",
+      "event": "camp_fire_2018",
+      "snapshot_id": "camp_20181108_0900PST",
+      "human_review_required": true,
+      "human_review_reason": "Jarbo Gap NE wind-driven run (gusts >22 m/s, >11 km in 90 min; exceeds kcf-abstain calibration range)",
+      "crew_reachability_filter": false,
+      "admissible_corridors": 856,
+      "total_corridors": 856,
+      "K": 1,
+      "base_pickups": 20,
+      "base_villages_served": 13,
+      "base_residents": 148,
+      "GREEDY": {
+        "algorithm": "GREEDY",
+        "selected_corridors": [
+          {
+            "id": 187,
+            "name": "Arlene Way (G3_1000m:187)",
+            "length_m": 938.6,
+            "earliest_block_s": 3418,
+            "exact_min_hold_s": 19,
+            "exact_min_hold_min": 0.32
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 22,
+        "additional_pickups_vs_base": 2,
+        "residents_transported": 160,
+        "villages_served": 14,
+        "villages_unlocked": 3,
+        "leave_by_gained_min": 11.5,
+        "crew_minutes_saved_vs_60m": 59.68,
+        "wasted_holds_count": 0,
+        "wall_s": 1.9127,
+        "synergy_moves_taken": 0
+      },
+      "SYNERGY": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [
+          {
+            "id": 187,
+            "name": "Arlene Way (G3_1000m:187)",
+            "length_m": 938.6,
+            "earliest_block_s": 3418,
+            "exact_min_hold_s": 19,
+            "exact_min_hold_min": 0.32
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 22,
+        "additional_pickups_vs_base": 2,
+        "residents_transported": 160,
+        "villages_served": 14,
+        "villages_unlocked": 3,
+        "leave_by_gained_min": 11.5,
+        "crew_minutes_saved_vs_60m": 59.68,
+        "wasted_holds_count": 0,
+        "wall_s": 0.4751,
+        "synergy_moves_taken": 0
+      },
+      "EXACT_ILP": {
+        "algorithm": "EXACT_ILP",
+        "selected_corridors": [
+          {
+            "id": 187,
+            "name": "Arlene Way (G3_1000m:187)",
+            "length_m": 938.6,
+            "earliest_block_s": 3418,
+            "exact_min_hold_s": 19,
+            "exact_min_hold_min": 0.32
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 22,
+        "additional_pickups_vs_base": 2,
+        "residents_transported": 160,
+        "villages_served": 14,
+        "villages_unlocked": 3,
+        "leave_by_gained_min": 11.5,
+        "crew_minutes_saved_vs_60m": 59.68,
+        "wasted_holds_count": 0,
+        "wall_s": 2.7452,
+        "synergy_moves_taken": 0
+      }
+    },
+    {
+      "case": "camp_0900PST_extr",
+      "event": "camp_fire_2018",
+      "snapshot_id": "camp_20181108_0900PST",
+      "human_review_required": true,
+      "human_review_reason": "Jarbo Gap NE wind-driven run (gusts >22 m/s, >11 km in 90 min; exceeds kcf-abstain calibration range)",
+      "crew_reachability_filter": false,
+      "admissible_corridors": 856,
+      "total_corridors": 856,
+      "K": 2,
+      "base_pickups": 20,
+      "base_villages_served": 13,
+      "base_residents": 148,
+      "GREEDY": {
+        "algorithm": "GREEDY",
+        "selected_corridors": [
+          {
+            "id": 187,
+            "name": "Arlene Way (G3_1000m:187)",
+            "length_m": 938.6,
+            "earliest_block_s": 3418,
+            "exact_min_hold_s": 19,
+            "exact_min_hold_min": 0.32
+          },
+          {
+            "id": 260,
+            "name": "Skyway (G3_1000m:260)",
+            "length_m": 990.3,
+            "earliest_block_s": 4801,
+            "exact_min_hold_s": 1156,
+            "exact_min_hold_min": 19.27
+          }
+        ],
+        "crews_used": 2,
+        "certified_pickups": 22,
+        "additional_pickups_vs_base": 2,
+        "residents_transported": 164,
+        "villages_served": 15,
+        "villages_unlocked": 4,
+        "leave_by_gained_min": 14.23,
+        "crew_minutes_saved_vs_60m": 100.42,
+        "wasted_holds_count": 1,
+        "wall_s": 3.8145,
+        "synergy_moves_taken": 0
+      },
+      "SYNERGY": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [
+          {
+            "id": 187,
+            "name": "Arlene Way (G3_1000m:187)",
+            "length_m": 938.6,
+            "earliest_block_s": 3418,
+            "exact_min_hold_s": 19,
+            "exact_min_hold_min": 0.32
+          },
+          {
+            "id": 260,
+            "name": "Skyway (G3_1000m:260)",
+            "length_m": 990.3,
+            "earliest_block_s": 4801,
+            "exact_min_hold_s": 1156,
+            "exact_min_hold_min": 19.27
+          }
+        ],
+        "crews_used": 2,
+        "certified_pickups": 22,
+        "additional_pickups_vs_base": 2,
+        "residents_transported": 164,
+        "villages_served": 15,
+        "villages_unlocked": 4,
+        "leave_by_gained_min": 14.23,
+        "crew_minutes_saved_vs_60m": 100.42,
+        "wasted_holds_count": 1,
+        "wall_s": 2.7373,
+        "synergy_moves_taken": 0
+      },
+      "EXACT_ILP": {
+        "algorithm": "EXACT_ILP",
+        "selected_corridors": [
+          {
+            "id": 187,
+            "name": "Arlene Way (G3_1000m:187)",
+            "length_m": 938.6,
+            "earliest_block_s": 3418,
+            "exact_min_hold_s": 19,
+            "exact_min_hold_min": 0.32
+          },
+          {
+            "id": 260,
+            "name": "Skyway (G3_1000m:260)",
+            "length_m": 990.3,
+            "earliest_block_s": 4801,
+            "exact_min_hold_s": 1156,
+            "exact_min_hold_min": 19.27
+          }
+        ],
+        "crews_used": 2,
+        "certified_pickups": 22,
+        "additional_pickups_vs_base": 2,
+        "residents_transported": 164,
+        "villages_served": 15,
+        "villages_unlocked": 4,
+        "leave_by_gained_min": 14.23,
+        "crew_minutes_saved_vs_60m": 100.42,
+        "wasted_holds_count": 1,
+        "wall_s": 3.7769,
+        "synergy_moves_taken": 0
+      }
+    },
+    {
+      "case": "camp_0900PST_extr",
+      "event": "camp_fire_2018",
+      "snapshot_id": "camp_20181108_0900PST",
+      "human_review_required": true,
+      "human_review_reason": "Jarbo Gap NE wind-driven run (gusts >22 m/s, >11 km in 90 min; exceeds kcf-abstain calibration range)",
+      "crew_reachability_filter": false,
+      "admissible_corridors": 856,
+      "total_corridors": 856,
+      "K": 3,
+      "base_pickups": 20,
+      "base_villages_served": 13,
+      "base_residents": 148,
+      "GREEDY": {
+        "algorithm": "GREEDY",
+        "selected_corridors": [
+          {
+            "id": 187,
+            "name": "Arlene Way (G3_1000m:187)",
+            "length_m": 938.6,
+            "earliest_block_s": 3418,
+            "exact_min_hold_s": 19,
+            "exact_min_hold_min": 0.32
+          },
+          {
+            "id": 260,
+            "name": "Skyway (G3_1000m:260)",
+            "length_m": 990.3,
+            "earliest_block_s": 4801,
+            "exact_min_hold_s": 1156,
+            "exact_min_hold_min": 19.27
+          }
+        ],
+        "crews_used": 2,
+        "certified_pickups": 22,
+        "additional_pickups_vs_base": 2,
+        "residents_transported": 164,
+        "villages_served": 15,
+        "villages_unlocked": 4,
+        "leave_by_gained_min": 14.23,
+        "crew_minutes_saved_vs_60m": 100.42,
+        "wasted_holds_count": 1,
+        "wall_s": 5.7162,
+        "synergy_moves_taken": 0
+      },
+      "SYNERGY": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [
+          {
+            "id": 187,
+            "name": "Arlene Way (G3_1000m:187)",
+            "length_m": 938.6,
+            "earliest_block_s": 3418,
+            "exact_min_hold_s": 19,
+            "exact_min_hold_min": 0.32
+          },
+          {
+            "id": 754,
+            "name": "Coutolenc Road (G3_1000m:754)",
+            "length_m": 951.3,
+            "earliest_block_s": 21866,
+            "exact_min_hold_s": 1489,
+            "exact_min_hold_min": 24.82
+          },
+          {
+            "id": 755,
+            "name": "Coutolenc Road (G3_1000m:755)",
+            "length_m": 968.0,
+            "earliest_block_s": 21911,
+            "exact_min_hold_s": 1493,
+            "exact_min_hold_min": 24.88
+          }
+        ],
+        "crews_used": 3,
+        "certified_pickups": 23,
+        "additional_pickups_vs_base": 3,
+        "residents_transported": 168,
+        "villages_served": 15,
+        "villages_unlocked": 4,
+        "leave_by_gained_min": 71.57,
+        "crew_minutes_saved_vs_60m": 129.98,
+        "wasted_holds_count": 0,
+        "wall_s": 5.0785,
+        "synergy_moves_taken": 1
+      },
+      "EXACT_ILP": {
+        "algorithm": "EXACT_ILP",
+        "selected_corridors": [
+          {
+            "id": 187,
+            "name": "Arlene Way (G3_1000m:187)",
+            "length_m": 938.6,
+            "earliest_block_s": 3418,
+            "exact_min_hold_s": 19,
+            "exact_min_hold_min": 0.32
+          },
+          {
+            "id": 754,
+            "name": "Coutolenc Road (G3_1000m:754)",
+            "length_m": 951.3,
+            "earliest_block_s": 21866,
+            "exact_min_hold_s": 1489,
+            "exact_min_hold_min": 24.82
+          },
+          {
+            "id": 755,
+            "name": "Coutolenc Road (G3_1000m:755)",
+            "length_m": 968.0,
+            "earliest_block_s": 21911,
+            "exact_min_hold_s": 1493,
+            "exact_min_hold_min": 24.88
+          }
+        ],
+        "crews_used": 3,
+        "certified_pickups": 23,
+        "additional_pickups_vs_base": 3,
+        "residents_transported": 168,
+        "villages_served": 15,
+        "villages_unlocked": 4,
+        "leave_by_gained_min": 71.57,
+        "crew_minutes_saved_vs_60m": 129.98,
+        "wasted_holds_count": 0,
+        "wall_s": 4.7283,
+        "synergy_moves_taken": 0
+      }
+    }
+  ],
+  "fleet_sensitivity": [
+    {
+      "case": "uiseong_2100KST_choi",
+      "sweep": "sweep_F",
+      "params": {
+        "F": 1,
+        "C_van": 8,
+        "tau_load": 600,
+        "shelter_constrained": false,
+        "K": 2
+      },
+      "base_pickups": 8,
+      "base_villages": 8,
+      "base_residents": 64,
+      "coupled_synergy": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [
+          {
+            "id": 84,
+            "name": "추목로 (G3_1000m:84)",
+            "length_m": 929.8,
+            "earliest_block_s": 9463,
+            "exact_min_hold_s": 920,
+            "exact_min_hold_min": 15.33
+          },
+          {
+            "id": 85,
+            "name": "추목로 (G3_1000m:85)",
+            "length_m": 988.8,
+            "earliest_block_s": 9467,
+            "exact_min_hold_s": 952,
+            "exact_min_hold_min": 15.87
+          }
+        ],
+        "crews_used": 2,
+        "certified_pickups": 10,
+        "additional_pickups_vs_base": 2,
+        "residents_transported": 76,
+        "villages_served": 8,
+        "villages_unlocked": 4,
+        "leave_by_gained_min": 74.43,
+        "crew_minutes_saved_vs_60m": 88.8,
+        "wasted_holds_count": 0,
+        "wall_s": 3.0285,
+        "synergy_moves_taken": 1
+      }
+    },
+    {
+      "case": "uiseong_2100KST_choi",
+      "sweep": "sweep_F",
+      "params": {
+        "F": 2,
+        "C_van": 8,
+        "tau_load": 600,
+        "shelter_constrained": false,
+        "K": 2
+      },
+      "base_pickups": 17,
+      "base_villages": 10,
+      "base_residents": 114,
+      "coupled_synergy": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [
+          {
+            "id": 73,
+            "name": "안동JCT8교 (G3_1000m:73)",
+            "length_m": 999.9,
+            "earliest_block_s": 8300,
+            "exact_min_hold_s": 1224,
+            "exact_min_hold_min": 20.4
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 19,
+        "additional_pickups_vs_base": 2,
+        "residents_transported": 126,
+        "villages_served": 11,
+        "villages_unlocked": 2,
+        "leave_by_gained_min": 22.2,
+        "crew_minutes_saved_vs_60m": 39.6,
+        "wasted_holds_count": 0,
+        "wall_s": 6.23,
+        "synergy_moves_taken": 0
+      }
+    },
+    {
+      "case": "uiseong_2100KST_choi",
+      "sweep": "sweep_F",
+      "params": {
+        "F": 3,
+        "C_van": 8,
+        "tau_load": 600,
+        "shelter_constrained": false,
+        "K": 2
+      },
+      "base_pickups": 26,
+      "base_villages": 26,
+      "base_residents": 208,
+      "coupled_synergy": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [
+          {
+            "id": 84,
+            "name": "추목로 (G3_1000m:84)",
+            "length_m": 929.8,
+            "earliest_block_s": 9463,
+            "exact_min_hold_s": 2066,
+            "exact_min_hold_min": 34.43
+          },
+          {
+            "id": 85,
+            "name": "추목로 (G3_1000m:85)",
+            "length_m": 988.8,
+            "earliest_block_s": 9467,
+            "exact_min_hold_s": 2098,
+            "exact_min_hold_min": 34.97
+          }
+        ],
+        "crews_used": 2,
+        "certified_pickups": 30,
+        "additional_pickups_vs_base": 4,
+        "residents_transported": 200,
+        "villages_served": 18,
+        "villages_unlocked": 1,
+        "leave_by_gained_min": 74.43,
+        "crew_minutes_saved_vs_60m": 50.6,
+        "wasted_holds_count": 0,
+        "wall_s": 11.406,
+        "synergy_moves_taken": 1
+      }
+    },
+    {
+      "case": "uiseong_2100KST_choi",
+      "sweep": "sweep_F",
+      "params": {
+        "F": 5,
+        "C_van": 8,
+        "tau_load": 600,
+        "shelter_constrained": false,
+        "K": 2
+      },
+      "base_pickups": 46,
+      "base_villages": 25,
+      "base_residents": 300,
+      "coupled_synergy": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [
+          {
+            "id": 73,
+            "name": "안동JCT8교 (G3_1000m:73)",
+            "length_m": 999.9,
+            "earliest_block_s": 8300,
+            "exact_min_hold_s": 713,
+            "exact_min_hold_min": 11.88
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 50,
+        "additional_pickups_vs_base": 4,
+        "residents_transported": 322,
+        "villages_served": 26,
+        "villages_unlocked": 2,
+        "leave_by_gained_min": 22.2,
+        "crew_minutes_saved_vs_60m": 48.12,
+        "wasted_holds_count": 0,
+        "wall_s": 19.9036,
+        "synergy_moves_taken": 0
+      }
+    },
+    {
+      "case": "uiseong_2100KST_choi",
+      "sweep": "sweep_C_van",
+      "params": {
+        "F": 2,
+        "C_van": 4,
+        "tau_load": 600,
+        "shelter_constrained": false,
+        "K": 2
+      },
+      "base_pickups": 17,
+      "base_villages": 10,
+      "base_residents": 68,
+      "coupled_synergy": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [
+          {
+            "id": 73,
+            "name": "안동JCT8교 (G3_1000m:73)",
+            "length_m": 999.9,
+            "earliest_block_s": 8300,
+            "exact_min_hold_s": 1224,
+            "exact_min_hold_min": 20.4
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 19,
+        "additional_pickups_vs_base": 2,
+        "residents_transported": 76,
+        "villages_served": 11,
+        "villages_unlocked": 2,
+        "leave_by_gained_min": 22.2,
+        "crew_minutes_saved_vs_60m": 39.6,
+        "wasted_holds_count": 0,
+        "wall_s": 6.2368,
+        "synergy_moves_taken": 0
+      }
+    },
+    {
+      "case": "uiseong_2100KST_choi",
+      "sweep": "sweep_C_van",
+      "params": {
+        "F": 2,
+        "C_van": 12,
+        "tau_load": 600,
+        "shelter_constrained": false,
+        "K": 2
+      },
+      "base_pickups": 17,
+      "base_villages": 14,
+      "base_residents": 175,
+      "coupled_synergy": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [
+          {
+            "id": 84,
+            "name": "추목로 (G3_1000m:84)",
+            "length_m": 929.8,
+            "earliest_block_s": 9463,
+            "exact_min_hold_s": 1647,
+            "exact_min_hold_min": 27.45
+          },
+          {
+            "id": 85,
+            "name": "추목로 (G3_1000m:85)",
+            "length_m": 988.8,
+            "earliest_block_s": 9467,
+            "exact_min_hold_s": 1679,
+            "exact_min_hold_min": 27.98
+          }
+        ],
+        "crews_used": 2,
+        "certified_pickups": 21,
+        "additional_pickups_vs_base": 4,
+        "residents_transported": 186,
+        "villages_served": 14,
+        "villages_unlocked": 4,
+        "leave_by_gained_min": 74.43,
+        "crew_minutes_saved_vs_60m": 64.57,
+        "wasted_holds_count": 0,
+        "wall_s": 6.3705,
+        "synergy_moves_taken": 1
+      }
+    },
+    {
+      "case": "uiseong_2100KST_choi",
+      "sweep": "sweep_tau_load",
+      "params": {
+        "F": 2,
+        "C_van": 8,
+        "tau_load": 300,
+        "shelter_constrained": false,
+        "K": 2
+      },
+      "base_pickups": 22,
+      "base_villages": 15,
+      "base_residents": 156,
+      "coupled_synergy": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [
+          {
+            "id": 84,
+            "name": "추목로 (G3_1000m:84)",
+            "length_m": 929.8,
+            "earliest_block_s": 9463,
+            "exact_min_hold_s": 2087,
+            "exact_min_hold_min": 34.78
+          },
+          {
+            "id": 85,
+            "name": "추목로 (G3_1000m:85)",
+            "length_m": 988.8,
+            "earliest_block_s": 9467,
+            "exact_min_hold_s": 2119,
+            "exact_min_hold_min": 35.32
+          }
+        ],
+        "crews_used": 2,
+        "certified_pickups": 27,
+        "additional_pickups_vs_base": 5,
+        "residents_transported": 188,
+        "villages_served": 18,
+        "villages_unlocked": 7,
+        "leave_by_gained_min": 74.43,
+        "crew_minutes_saved_vs_60m": 49.9,
+        "wasted_holds_count": 0,
+        "wall_s": 8.9021,
+        "synergy_moves_taken": 1
+      }
+    },
+    {
+      "case": "uiseong_2100KST_choi",
+      "sweep": "sweep_tau_load",
+      "params": {
+        "F": 2,
+        "C_van": 8,
+        "tau_load": 900,
+        "shelter_constrained": false,
+        "K": 2
+      },
+      "base_pickups": 16,
+      "base_villages": 16,
+      "base_residents": 128,
+      "coupled_synergy": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [
+          {
+            "id": 84,
+            "name": "추목로 (G3_1000m:84)",
+            "length_m": 929.8,
+            "earliest_block_s": 9463,
+            "exact_min_hold_s": 1820,
+            "exact_min_hold_min": 30.33
+          },
+          {
+            "id": 85,
+            "name": "추목로 (G3_1000m:85)",
+            "length_m": 988.8,
+            "earliest_block_s": 9467,
+            "exact_min_hold_s": 1852,
+            "exact_min_hold_min": 30.87
+          }
+        ],
+        "crews_used": 2,
+        "certified_pickups": 18,
+        "additional_pickups_vs_base": 2,
+        "residents_transported": 130,
+        "villages_served": 11,
+        "villages_unlocked": 3,
+        "leave_by_gained_min": 74.43,
+        "crew_minutes_saved_vs_60m": 58.8,
+        "wasted_holds_count": 0,
+        "wall_s": 6.8002,
+        "synergy_moves_taken": 1
+      }
+    },
+    {
+      "case": "uiseong_2100KST_choi",
+      "sweep": "sweep_shelter_cap",
+      "params": {
+        "F": 2,
+        "C_van": 8,
+        "tau_load": 600,
+        "shelter_constrained": true,
+        "K": 2
+      },
+      "base_pickups": 16,
+      "base_villages": 9,
+      "base_residents": 106,
+      "coupled_synergy": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [
+          {
+            "id": 100,
+            "name": "G3_1000m:100",
+            "length_m": 990.4,
+            "earliest_block_s": 11365,
+            "exact_min_hold_s": 468,
+            "exact_min_hold_min": 7.8
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 18,
+        "additional_pickups_vs_base": 2,
+        "residents_transported": 109,
+        "villages_served": 11,
+        "villages_unlocked": 4,
+        "leave_by_gained_min": 19.72,
+        "crew_minutes_saved_vs_60m": 52.2,
+        "wasted_holds_count": 0,
+        "wall_s": 12.4631,
+        "synergy_moves_taken": 0
+      }
+    },
+    {
+      "case": "uiseong_2100KST_choi",
+      "sweep": "sweep_shelter_cap",
+      "params": {
+        "F": 5,
+        "C_van": 8,
+        "tau_load": 600,
+        "shelter_constrained": true,
+        "K": 2
+      },
+      "base_pickups": 37,
+      "base_villages": 19,
+      "base_residents": 229,
+      "coupled_synergy": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [
+          {
+            "id": 84,
+            "name": "추목로 (G3_1000m:84)",
+            "length_m": 929.8,
+            "earliest_block_s": 9463,
+            "exact_min_hold_s": 2123,
+            "exact_min_hold_min": 35.38
+          },
+          {
+            "id": 85,
+            "name": "추목로 (G3_1000m:85)",
+            "length_m": 988.8,
+            "earliest_block_s": 9467,
+            "exact_min_hold_s": 2155,
+            "exact_min_hold_min": 35.92
+          }
+        ],
+        "crews_used": 2,
+        "certified_pickups": 43,
+        "additional_pickups_vs_base": 6,
+        "residents_transported": 254,
+        "villages_served": 20,
+        "villages_unlocked": 7,
+        "leave_by_gained_min": 74.43,
+        "crew_minutes_saved_vs_60m": 48.7,
+        "wasted_holds_count": 0,
+        "wall_s": 39.5277,
+        "synergy_moves_taken": 1
+      }
+    },
+    {
+      "case": "uiseong_2100KST_choi",
+      "sweep": "sweep_K",
+      "params": {
+        "F": 2,
+        "C_van": 8,
+        "tau_load": 600,
+        "shelter_constrained": false,
+        "K": 1
+      },
+      "base_pickups": 17,
+      "base_villages": 10,
+      "base_residents": 114,
+      "coupled_synergy": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [
+          {
+            "id": 73,
+            "name": "안동JCT8교 (G3_1000m:73)",
+            "length_m": 999.9,
+            "earliest_block_s": 8300,
+            "exact_min_hold_s": 1224,
+            "exact_min_hold_min": 20.4
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 18,
+        "additional_pickups_vs_base": 1,
+        "residents_transported": 124,
+        "villages_served": 11,
+        "villages_unlocked": 2,
+        "leave_by_gained_min": 22.2,
+        "crew_minutes_saved_vs_60m": 39.6,
+        "wasted_holds_count": 0,
+        "wall_s": 2.3951,
+        "synergy_moves_taken": 0
+      }
+    },
+    {
+      "case": "uiseong_2100KST_choi",
+      "sweep": "sweep_K",
+      "params": {
+        "F": 2,
+        "C_van": 8,
+        "tau_load": 600,
+        "shelter_constrained": false,
+        "K": 3
+      },
+      "base_pickups": 17,
+      "base_villages": 10,
+      "base_residents": 114,
+      "coupled_synergy": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [
+          {
+            "id": 84,
+            "name": "추목로 (G3_1000m:84)",
+            "length_m": 929.8,
+            "earliest_block_s": 9463,
+            "exact_min_hold_s": 1471,
+            "exact_min_hold_min": 24.52
+          },
+          {
+            "id": 85,
+            "name": "추목로 (G3_1000m:85)",
+            "length_m": 988.8,
+            "earliest_block_s": 9467,
+            "exact_min_hold_s": 1503,
+            "exact_min_hold_min": 25.05
+          }
+        ],
+        "crews_used": 2,
+        "certified_pickups": 21,
+        "additional_pickups_vs_base": 4,
+        "residents_transported": 143,
+        "villages_served": 11,
+        "villages_unlocked": 4,
+        "leave_by_gained_min": 74.43,
+        "crew_minutes_saved_vs_60m": 70.43,
+        "wasted_holds_count": 0,
+        "wall_s": 12.3673,
+        "synergy_moves_taken": 1
+      }
+    },
+    {
+      "case": "uiseong_1200KST_discs",
+      "sweep": "sweep_F",
+      "params": {
+        "F": 1,
+        "C_van": 8,
+        "tau_load": 600,
+        "shelter_constrained": false,
+        "K": 2
+      },
+      "base_pickups": 7,
+      "base_villages": 6,
+      "base_residents": 52,
+      "coupled_synergy": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [
+          {
+            "id": 208,
+            "name": "G3_1000m:208",
+            "length_m": 981.4,
+            "earliest_block_s": 5700,
+            "exact_min_hold_s": 1369,
+            "exact_min_hold_min": 22.82
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 8,
+        "additional_pickups_vs_base": 1,
+        "residents_transported": 60,
+        "villages_served": 7,
+        "villages_unlocked": 2,
+        "leave_by_gained_min": 38.0,
+        "crew_minutes_saved_vs_60m": 37.18,
+        "wasted_holds_count": 0,
+        "wall_s": 2.1836,
+        "synergy_moves_taken": 1
+      }
+    },
+    {
+      "case": "uiseong_1200KST_discs",
+      "sweep": "sweep_F",
+      "params": {
+        "F": 2,
+        "C_van": 8,
+        "tau_load": 600,
+        "shelter_constrained": false,
+        "K": 2
+      },
+      "base_pickups": 12,
+      "base_villages": 10,
+      "base_residents": 88,
+      "coupled_synergy": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [
+          {
+            "id": 208,
+            "name": "G3_1000m:208",
+            "length_m": 981.4,
+            "earliest_block_s": 5700,
+            "exact_min_hold_s": 1369,
+            "exact_min_hold_min": 22.82
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 13,
+        "additional_pickups_vs_base": 1,
+        "residents_transported": 90,
+        "villages_served": 9,
+        "villages_unlocked": 0,
+        "leave_by_gained_min": 38.0,
+        "crew_minutes_saved_vs_60m": 37.18,
+        "wasted_holds_count": 0,
+        "wall_s": 5.8699,
+        "synergy_moves_taken": 0
+      }
+    },
+    {
+      "case": "uiseong_1200KST_discs",
+      "sweep": "sweep_F",
+      "params": {
+        "F": 3,
+        "C_van": 8,
+        "tau_load": 600,
+        "shelter_constrained": false,
+        "K": 2
+      },
+      "base_pickups": 17,
+      "base_villages": 11,
+      "base_residents": 115,
+      "coupled_synergy": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [],
+        "crews_used": 0,
+        "certified_pickups": 17,
+        "additional_pickups_vs_base": 0,
+        "residents_transported": 115,
+        "villages_served": 11,
+        "villages_unlocked": 0,
+        "leave_by_gained_min": 0.0,
+        "crew_minutes_saved_vs_60m": 0.0,
+        "wasted_holds_count": 0,
+        "wall_s": 5.6049,
+        "synergy_moves_taken": 0
+      }
+    },
+    {
+      "case": "uiseong_1200KST_discs",
+      "sweep": "sweep_F",
+      "params": {
+        "F": 5,
+        "C_van": 8,
+        "tau_load": 600,
+        "shelter_constrained": false,
+        "K": 2
+      },
+      "base_pickups": 21,
+      "base_villages": 11,
+      "base_residents": 131,
+      "coupled_synergy": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [],
+        "crews_used": 0,
+        "certified_pickups": 21,
+        "additional_pickups_vs_base": 0,
+        "residents_transported": 131,
+        "villages_served": 11,
+        "villages_unlocked": 0,
+        "leave_by_gained_min": 0.0,
+        "crew_minutes_saved_vs_60m": 0.0,
+        "wasted_holds_count": 0,
+        "wall_s": 6.7055,
+        "synergy_moves_taken": 0
+      }
+    },
+    {
+      "case": "uiseong_1200KST_discs",
+      "sweep": "sweep_C_van",
+      "params": {
+        "F": 2,
+        "C_van": 4,
+        "tau_load": 600,
+        "shelter_constrained": false,
+        "K": 2
+      },
+      "base_pickups": 13,
+      "base_villages": 10,
+      "base_residents": 52,
+      "coupled_synergy": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [
+          {
+            "id": 208,
+            "name": "G3_1000m:208",
+            "length_m": 981.4,
+            "earliest_block_s": 5700,
+            "exact_min_hold_s": 2202,
+            "exact_min_hold_min": 36.7
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 15,
+        "additional_pickups_vs_base": 2,
+        "residents_transported": 60,
+        "villages_served": 8,
+        "villages_unlocked": 0,
+        "leave_by_gained_min": 38.0,
+        "crew_minutes_saved_vs_60m": 23.3,
+        "wasted_holds_count": 0,
+        "wall_s": 4.9576,
+        "synergy_moves_taken": 1
+      }
+    },
+    {
+      "case": "uiseong_1200KST_discs",
+      "sweep": "sweep_C_van",
+      "params": {
+        "F": 2,
+        "C_van": 12,
+        "tau_load": 600,
+        "shelter_constrained": false,
+        "K": 2
+      },
+      "base_pickups": 10,
+      "base_villages": 10,
+      "base_residents": 118,
+      "coupled_synergy": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [
+          {
+            "id": 208,
+            "name": "G3_1000m:208",
+            "length_m": 981.4,
+            "earliest_block_s": 5700,
+            "exact_min_hold_s": 1369,
+            "exact_min_hold_min": 22.82
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 11,
+        "additional_pickups_vs_base": 1,
+        "residents_transported": 108,
+        "villages_served": 9,
+        "villages_unlocked": 0,
+        "leave_by_gained_min": 38.0,
+        "crew_minutes_saved_vs_60m": 37.18,
+        "wasted_holds_count": 0,
+        "wall_s": 4.9281,
+        "synergy_moves_taken": 0
+      }
+    },
+    {
+      "case": "uiseong_1200KST_discs",
+      "sweep": "sweep_tau_load",
+      "params": {
+        "F": 2,
+        "C_van": 8,
+        "tau_load": 300,
+        "shelter_constrained": false,
+        "K": 2
+      },
+      "base_pickups": 13,
+      "base_villages": 10,
+      "base_residents": 92,
+      "coupled_synergy": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [
+          {
+            "id": 208,
+            "name": "G3_1000m:208",
+            "length_m": 981.4,
+            "earliest_block_s": 5700,
+            "exact_min_hold_s": 1039,
+            "exact_min_hold_min": 17.32
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 14,
+        "additional_pickups_vs_base": 1,
+        "residents_transported": 97,
+        "villages_served": 10,
+        "villages_unlocked": 2,
+        "leave_by_gained_min": 38.0,
+        "crew_minutes_saved_vs_60m": 42.68,
+        "wasted_holds_count": 0,
+        "wall_s": 6.8717,
+        "synergy_moves_taken": 0
+      }
+    },
+    {
+      "case": "uiseong_1200KST_discs",
+      "sweep": "sweep_tau_load",
+      "params": {
+        "F": 2,
+        "C_van": 8,
+        "tau_load": 900,
+        "shelter_constrained": false,
+        "K": 2
+      },
+      "base_pickups": 11,
+      "base_villages": 10,
+      "base_residents": 84,
+      "coupled_synergy": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [
+          {
+            "id": 208,
+            "name": "G3_1000m:208",
+            "length_m": 981.4,
+            "earliest_block_s": 5700,
+            "exact_min_hold_s": 1969,
+            "exact_min_hold_min": 32.82
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 13,
+        "additional_pickups_vs_base": 2,
+        "residents_transported": 88,
+        "villages_served": 9,
+        "villages_unlocked": 1,
+        "leave_by_gained_min": 38.0,
+        "crew_minutes_saved_vs_60m": 27.18,
+        "wasted_holds_count": 0,
+        "wall_s": 5.3546,
+        "synergy_moves_taken": 0
+      }
+    },
+    {
+      "case": "uiseong_1200KST_discs",
+      "sweep": "sweep_shelter_cap",
+      "params": {
+        "F": 2,
+        "C_van": 8,
+        "tau_load": 600,
+        "shelter_constrained": true,
+        "K": 2
+      },
+      "base_pickups": 11,
+      "base_villages": 10,
+      "base_residents": 84,
+      "coupled_synergy": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [],
+        "crews_used": 0,
+        "certified_pickups": 11,
+        "additional_pickups_vs_base": 0,
+        "residents_transported": 84,
+        "villages_served": 10,
+        "villages_unlocked": 0,
+        "leave_by_gained_min": 0.0,
+        "crew_minutes_saved_vs_60m": 0.0,
+        "wasted_holds_count": 0,
+        "wall_s": 8.7321,
+        "synergy_moves_taken": 0
+      }
+    },
+    {
+      "case": "uiseong_1200KST_discs",
+      "sweep": "sweep_shelter_cap",
+      "params": {
+        "F": 5,
+        "C_van": 8,
+        "tau_load": 600,
+        "shelter_constrained": true,
+        "K": 2
+      },
+      "base_pickups": 23,
+      "base_villages": 11,
+      "base_residents": 131,
+      "coupled_synergy": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [],
+        "crews_used": 0,
+        "certified_pickups": 23,
+        "additional_pickups_vs_base": 0,
+        "residents_transported": 131,
+        "villages_served": 11,
+        "villages_unlocked": 0,
+        "leave_by_gained_min": 0.0,
+        "crew_minutes_saved_vs_60m": 0.0,
+        "wasted_holds_count": 0,
+        "wall_s": 18.1943,
+        "synergy_moves_taken": 0
+      }
+    },
+    {
+      "case": "uiseong_1200KST_discs",
+      "sweep": "sweep_K",
+      "params": {
+        "F": 2,
+        "C_van": 8,
+        "tau_load": 600,
+        "shelter_constrained": false,
+        "K": 1
+      },
+      "base_pickups": 12,
+      "base_villages": 10,
+      "base_residents": 88,
+      "coupled_synergy": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [
+          {
+            "id": 208,
+            "name": "G3_1000m:208",
+            "length_m": 981.4,
+            "earliest_block_s": 5700,
+            "exact_min_hold_s": 1369,
+            "exact_min_hold_min": 22.82
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 13,
+        "additional_pickups_vs_base": 1,
+        "residents_transported": 90,
+        "villages_served": 9,
+        "villages_unlocked": 0,
+        "leave_by_gained_min": 38.0,
+        "crew_minutes_saved_vs_60m": 37.18,
+        "wasted_holds_count": 0,
+        "wall_s": 2.1447,
+        "synergy_moves_taken": 0
+      }
+    },
+    {
+      "case": "uiseong_1200KST_discs",
+      "sweep": "sweep_K",
+      "params": {
+        "F": 2,
+        "C_van": 8,
+        "tau_load": 600,
+        "shelter_constrained": false,
+        "K": 3
+      },
+      "base_pickups": 12,
+      "base_villages": 10,
+      "base_residents": 88,
+      "coupled_synergy": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [
+          {
+            "id": 208,
+            "name": "G3_1000m:208",
+            "length_m": 981.4,
+            "earliest_block_s": 5700,
+            "exact_min_hold_s": 1369,
+            "exact_min_hold_min": 22.82
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 13,
+        "additional_pickups_vs_base": 1,
+        "residents_transported": 90,
+        "villages_served": 9,
+        "villages_unlocked": 0,
+        "leave_by_gained_min": 38.0,
+        "crew_minutes_saved_vs_60m": 37.18,
+        "wasted_holds_count": 0,
+        "wall_s": 7.5102,
+        "synergy_moves_taken": 0
+      }
+    },
+    {
+      "case": "camp_0830PST",
+      "sweep": "sweep_F",
+      "params": {
+        "F": 1,
+        "C_van": 8,
+        "tau_load": 600,
+        "shelter_constrained": false,
+        "K": 2
+      },
+      "base_pickups": 11,
+      "base_villages": 8,
+      "base_residents": 80,
+      "coupled_synergy": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [
+          {
+            "id": 774,
+            "name": "Coutolenc Road (G3_1000m:774)",
+            "length_m": 951.3,
+            "earliest_block_s": 23666,
+            "exact_min_hold_s": 1761,
+            "exact_min_hold_min": 29.35
+          },
+          {
+            "id": 775,
+            "name": "Coutolenc Road (G3_1000m:775)",
+            "length_m": 968.0,
+            "earliest_block_s": 23711,
+            "exact_min_hold_s": 1765,
+            "exact_min_hold_min": 29.42
+          }
+        ],
+        "crews_used": 2,
+        "certified_pickups": 12,
+        "additional_pickups_vs_base": 1,
+        "residents_transported": 88,
+        "villages_served": 9,
+        "villages_unlocked": 1,
+        "leave_by_gained_min": 60.07,
+        "crew_minutes_saved_vs_60m": 61.23,
+        "wasted_holds_count": 0,
+        "wall_s": 4.9981,
+        "synergy_moves_taken": 1
+      }
+    },
+    {
+      "case": "camp_0830PST",
+      "sweep": "sweep_F",
+      "params": {
+        "F": 2,
+        "C_van": 8,
+        "tau_load": 600,
+        "shelter_constrained": false,
+        "K": 2
+      },
+      "base_pickups": 22,
+      "base_villages": 15,
+      "base_residents": 160,
+      "coupled_synergy": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [
+          {
+            "id": 774,
+            "name": "Coutolenc Road (G3_1000m:774)",
+            "length_m": 951.3,
+            "earliest_block_s": 23666,
+            "exact_min_hold_s": 1761,
+            "exact_min_hold_min": 29.35
+          },
+          {
+            "id": 775,
+            "name": "Coutolenc Road (G3_1000m:775)",
+            "length_m": 968.0,
+            "earliest_block_s": 23711,
+            "exact_min_hold_s": 1765,
+            "exact_min_hold_min": 29.42
+          }
+        ],
+        "crews_used": 2,
+        "certified_pickups": 23,
+        "additional_pickups_vs_base": 1,
+        "residents_transported": 168,
+        "villages_served": 16,
+        "villages_unlocked": 1,
+        "leave_by_gained_min": 60.07,
+        "crew_minutes_saved_vs_60m": 61.23,
+        "wasted_holds_count": 0,
+        "wall_s": 6.1827,
+        "synergy_moves_taken": 1
+      }
+    },
+    {
+      "case": "camp_0830PST",
+      "sweep": "sweep_F",
+      "params": {
+        "F": 3,
+        "C_van": 8,
+        "tau_load": 600,
+        "shelter_constrained": false,
+        "K": 2
+      },
+      "base_pickups": 30,
+      "base_villages": 21,
+      "base_residents": 220,
+      "coupled_synergy": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [
+          {
+            "id": 774,
+            "name": "Coutolenc Road (G3_1000m:774)",
+            "length_m": 951.3,
+            "earliest_block_s": 23666,
+            "exact_min_hold_s": 1761,
+            "exact_min_hold_min": 29.35
+          },
+          {
+            "id": 775,
+            "name": "Coutolenc Road (G3_1000m:775)",
+            "length_m": 968.0,
+            "earliest_block_s": 23711,
+            "exact_min_hold_s": 1765,
+            "exact_min_hold_min": 29.42
+          }
+        ],
+        "crews_used": 2,
+        "certified_pickups": 31,
+        "additional_pickups_vs_base": 1,
+        "residents_transported": 228,
+        "villages_served": 22,
+        "villages_unlocked": 1,
+        "leave_by_gained_min": 60.07,
+        "crew_minutes_saved_vs_60m": 61.23,
+        "wasted_holds_count": 0,
+        "wall_s": 6.7446,
+        "synergy_moves_taken": 1
+      }
+    },
+    {
+      "case": "camp_0830PST",
+      "sweep": "sweep_F",
+      "params": {
+        "F": 5,
+        "C_van": 8,
+        "tau_load": 600,
+        "shelter_constrained": false,
+        "K": 2
+      },
+      "base_pickups": 40,
+      "base_villages": 31,
+      "base_residents": 308,
+      "coupled_synergy": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [
+          {
+            "id": 283,
+            "name": "Skyway (G3_1000m:283)",
+            "length_m": 990.3,
+            "earliest_block_s": 6601,
+            "exact_min_hold_s": 1206,
+            "exact_min_hold_min": 20.1
+          },
+          {
+            "id": 745,
+            "name": "Center Gap Road (G3_1000m:745)",
+            "length_m": 865.6,
+            "earliest_block_s": 22762,
+            "exact_min_hold_s": 490,
+            "exact_min_hold_min": 8.17
+          }
+        ],
+        "crews_used": 2,
+        "certified_pickups": 41,
+        "additional_pickups_vs_base": 1,
+        "residents_transported": 316,
+        "villages_served": 32,
+        "villages_unlocked": 1,
+        "leave_by_gained_min": 56.97,
+        "crew_minutes_saved_vs_60m": 91.73,
+        "wasted_holds_count": 0,
+        "wall_s": 9.5559,
+        "synergy_moves_taken": 0
+      }
+    },
+    {
+      "case": "camp_0830PST",
+      "sweep": "sweep_C_van",
+      "params": {
+        "F": 2,
+        "C_van": 4,
+        "tau_load": 600,
+        "shelter_constrained": false,
+        "K": 2
+      },
+      "base_pickups": 23,
+      "base_villages": 14,
+      "base_residents": 92,
+      "coupled_synergy": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [
+          {
+            "id": 774,
+            "name": "Coutolenc Road (G3_1000m:774)",
+            "length_m": 951.3,
+            "earliest_block_s": 23666,
+            "exact_min_hold_s": 3385,
+            "exact_min_hold_min": 56.42
+          },
+          {
+            "id": 776,
+            "name": "Hupp Coutolenc Road (G3_1000m:776)",
+            "length_m": 231.7,
+            "earliest_block_s": 23714,
+            "exact_min_hold_s": 3396,
+            "exact_min_hold_min": 56.6
+          }
+        ],
+        "crews_used": 2,
+        "certified_pickups": 26,
+        "additional_pickups_vs_base": 3,
+        "residents_transported": 104,
+        "villages_served": 15,
+        "villages_unlocked": 1,
+        "leave_by_gained_min": 59.95,
+        "crew_minutes_saved_vs_60m": 6.98,
+        "wasted_holds_count": 0,
+        "wall_s": 6.713,
+        "synergy_moves_taken": 1
+      }
+    },
+    {
+      "case": "camp_0830PST",
+      "sweep": "sweep_C_van",
+      "params": {
+        "F": 2,
+        "C_van": 12,
+        "tau_load": 600,
+        "shelter_constrained": false,
+        "K": 2
+      },
+      "base_pickups": 20,
+      "base_villages": 17,
+      "base_residents": 188,
+      "coupled_synergy": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [
+          {
+            "id": 774,
+            "name": "Coutolenc Road (G3_1000m:774)",
+            "length_m": 951.3,
+            "earliest_block_s": 23666,
+            "exact_min_hold_s": 2129,
+            "exact_min_hold_min": 35.48
+          },
+          {
+            "id": 775,
+            "name": "Coutolenc Road (G3_1000m:775)",
+            "length_m": 968.0,
+            "earliest_block_s": 23711,
+            "exact_min_hold_s": 2133,
+            "exact_min_hold_min": 35.55
+          }
+        ],
+        "crews_used": 2,
+        "certified_pickups": 21,
+        "additional_pickups_vs_base": 1,
+        "residents_transported": 200,
+        "villages_served": 18,
+        "villages_unlocked": 1,
+        "leave_by_gained_min": 60.07,
+        "crew_minutes_saved_vs_60m": 48.97,
+        "wasted_holds_count": 0,
+        "wall_s": 5.8908,
+        "synergy_moves_taken": 1
+      }
+    },
+    {
+      "case": "camp_0830PST",
+      "sweep": "sweep_tau_load",
+      "params": {
+        "F": 2,
+        "C_van": 8,
+        "tau_load": 300,
+        "shelter_constrained": false,
+        "K": 2
+      },
+      "base_pickups": 18,
+      "base_villages": 16,
+      "base_residents": 140,
+      "coupled_synergy": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [],
+        "crews_used": 0,
+        "certified_pickups": 22,
+        "additional_pickups_vs_base": 4,
+        "residents_transported": 168,
+        "villages_served": 16,
+        "villages_unlocked": 8,
+        "leave_by_gained_min": 0.0,
+        "crew_minutes_saved_vs_60m": 0,
+        "wasted_holds_count": 0,
+        "wall_s": 7.5568,
+        "synergy_moves_taken": 1
+      }
+    },
+    {
+      "case": "camp_0830PST",
+      "sweep": "sweep_tau_load",
+      "params": {
+        "F": 2,
+        "C_van": 8,
+        "tau_load": 900,
+        "shelter_constrained": false,
+        "K": 2
+      },
+      "base_pickups": 18,
+      "base_villages": 13,
+      "base_residents": 132,
+      "coupled_synergy": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [],
+        "crews_used": 0,
+        "certified_pickups": 20,
+        "additional_pickups_vs_base": 2,
+        "residents_transported": 148,
+        "villages_served": 15,
+        "villages_unlocked": 3,
+        "leave_by_gained_min": 0.0,
+        "crew_minutes_saved_vs_60m": 0,
+        "wasted_holds_count": 0,
+        "wall_s": 4.4953,
+        "synergy_moves_taken": 1
+      }
+    },
+    {
+      "case": "camp_0830PST",
+      "sweep": "sweep_shelter_cap",
+      "params": {
+        "F": 2,
+        "C_van": 8,
+        "tau_load": 600,
+        "shelter_constrained": true,
+        "K": 2
+      },
+      "base_pickups": 10,
+      "base_villages": 10,
+      "base_residents": 80,
+      "coupled_synergy": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [
+          {
+            "id": 774,
+            "name": "Coutolenc Road (G3_1000m:774)",
+            "length_m": 951.3,
+            "earliest_block_s": 23666,
+            "exact_min_hold_s": 547,
+            "exact_min_hold_min": 9.12
+          },
+          {
+            "id": 775,
+            "name": "Coutolenc Road (G3_1000m:775)",
+            "length_m": 968.0,
+            "earliest_block_s": 23711,
+            "exact_min_hold_s": 551,
+            "exact_min_hold_min": 9.18
+          }
+        ],
+        "crews_used": 2,
+        "certified_pickups": 11,
+        "additional_pickups_vs_base": 1,
+        "residents_transported": 88,
+        "villages_served": 11,
+        "villages_unlocked": 1,
+        "leave_by_gained_min": 60.07,
+        "crew_minutes_saved_vs_60m": 101.7,
+        "wasted_holds_count": 0,
+        "wall_s": 8.5267,
+        "synergy_moves_taken": 1
+      }
+    },
+    {
+      "case": "camp_0830PST",
+      "sweep": "sweep_shelter_cap",
+      "params": {
+        "F": 5,
+        "C_van": 8,
+        "tau_load": 600,
+        "shelter_constrained": true,
+        "K": 2
+      },
+      "base_pickups": 19,
+      "base_villages": 19,
+      "base_residents": 152,
+      "coupled_synergy": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [
+          {
+            "id": 774,
+            "name": "Coutolenc Road (G3_1000m:774)",
+            "length_m": 951.3,
+            "earliest_block_s": 23666,
+            "exact_min_hold_s": 2807,
+            "exact_min_hold_min": 46.78
+          },
+          {
+            "id": 775,
+            "name": "Coutolenc Road (G3_1000m:775)",
+            "length_m": 968.0,
+            "earliest_block_s": 23711,
+            "exact_min_hold_s": 2811,
+            "exact_min_hold_min": 46.85
+          }
+        ],
+        "crews_used": 2,
+        "certified_pickups": 20,
+        "additional_pickups_vs_base": 1,
+        "residents_transported": 160,
+        "villages_served": 20,
+        "villages_unlocked": 1,
+        "leave_by_gained_min": 60.07,
+        "crew_minutes_saved_vs_60m": 26.37,
+        "wasted_holds_count": 0,
+        "wall_s": 14.8222,
+        "synergy_moves_taken": 1
+      }
+    },
+    {
+      "case": "camp_0830PST",
+      "sweep": "sweep_K",
+      "params": {
+        "F": 2,
+        "C_van": 8,
+        "tau_load": 600,
+        "shelter_constrained": false,
+        "K": 1
+      },
+      "base_pickups": 22,
+      "base_villages": 15,
+      "base_residents": 160,
+      "coupled_synergy": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [
+          {
+            "id": 283,
+            "name": "Skyway (G3_1000m:283)",
+            "length_m": 990.3,
+            "earliest_block_s": 6601,
+            "exact_min_hold_s": 1206,
+            "exact_min_hold_min": 20.1
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 22,
+        "additional_pickups_vs_base": 0,
+        "residents_transported": 164,
+        "villages_served": 16,
+        "villages_unlocked": 2,
+        "leave_by_gained_min": 13.57,
+        "crew_minutes_saved_vs_60m": 39.9,
+        "wasted_holds_count": 1,
+        "wall_s": 2.0536,
+        "synergy_moves_taken": 0
+      }
+    },
+    {
+      "case": "camp_0830PST",
+      "sweep": "sweep_K",
+      "params": {
+        "F": 2,
+        "C_van": 8,
+        "tau_load": 600,
+        "shelter_constrained": false,
+        "K": 3
+      },
+      "base_pickups": 22,
+      "base_villages": 15,
+      "base_residents": 160,
+      "coupled_synergy": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [
+          {
+            "id": 283,
+            "name": "Skyway (G3_1000m:283)",
+            "length_m": 990.3,
+            "earliest_block_s": 6601,
+            "exact_min_hold_s": 1206,
+            "exact_min_hold_min": 20.1
+          },
+          {
+            "id": 774,
+            "name": "Coutolenc Road (G3_1000m:774)",
+            "length_m": 951.3,
+            "earliest_block_s": 23666,
+            "exact_min_hold_s": 453,
+            "exact_min_hold_min": 7.55
+          },
+          {
+            "id": 775,
+            "name": "Coutolenc Road (G3_1000m:775)",
+            "length_m": 968.0,
+            "earliest_block_s": 23711,
+            "exact_min_hold_s": 457,
+            "exact_min_hold_min": 7.62
+          }
+        ],
+        "crews_used": 3,
+        "certified_pickups": 23,
+        "additional_pickups_vs_base": 1,
+        "residents_transported": 172,
+        "villages_served": 17,
+        "villages_unlocked": 2,
+        "leave_by_gained_min": 73.63,
+        "crew_minutes_saved_vs_60m": 144.73,
+        "wasted_holds_count": 1,
+        "wall_s": 7.9462,
+        "synergy_moves_taken": 1
+      }
+    },
+    {
+      "case": "camp_0900PST",
+      "sweep": "sweep_F",
+      "params": {
+        "F": 1,
+        "C_van": 8,
+        "tau_load": 600,
+        "shelter_constrained": false,
+        "K": 2
+      },
+      "base_pickups": 8,
+      "base_villages": 8,
+      "base_residents": 64,
+      "coupled_synergy": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [
+          {
+            "id": 187,
+            "name": "Arlene Way (G3_1000m:187)",
+            "length_m": 938.6,
+            "earliest_block_s": 3418,
+            "exact_min_hold_s": 19,
+            "exact_min_hold_min": 0.32
+          },
+          {
+            "id": 260,
+            "name": "Skyway (G3_1000m:260)",
+            "length_m": 990.3,
+            "earliest_block_s": 4801,
+            "exact_min_hold_s": 1156,
+            "exact_min_hold_min": 19.27
+          }
+        ],
+        "crews_used": 2,
+        "certified_pickups": 10,
+        "additional_pickups_vs_base": 2,
+        "residents_transported": 76,
+        "villages_served": 8,
+        "villages_unlocked": 4,
+        "leave_by_gained_min": 14.23,
+        "crew_minutes_saved_vs_60m": 100.42,
+        "wasted_holds_count": 1,
+        "wall_s": 4.7613,
+        "synergy_moves_taken": 0
+      }
+    },
+    {
+      "case": "camp_0900PST",
+      "sweep": "sweep_F",
+      "params": {
+        "F": 2,
+        "C_van": 8,
+        "tau_load": 600,
+        "shelter_constrained": false,
+        "K": 2
+      },
+      "base_pickups": 20,
+      "base_villages": 13,
+      "base_residents": 148,
+      "coupled_synergy": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [
+          {
+            "id": 187,
+            "name": "Arlene Way (G3_1000m:187)",
+            "length_m": 938.6,
+            "earliest_block_s": 3418,
+            "exact_min_hold_s": 19,
+            "exact_min_hold_min": 0.32
+          },
+          {
+            "id": 260,
+            "name": "Skyway (G3_1000m:260)",
+            "length_m": 990.3,
+            "earliest_block_s": 4801,
+            "exact_min_hold_s": 1156,
+            "exact_min_hold_min": 19.27
+          }
+        ],
+        "crews_used": 2,
+        "certified_pickups": 22,
+        "additional_pickups_vs_base": 2,
+        "residents_transported": 164,
+        "villages_served": 15,
+        "villages_unlocked": 4,
+        "leave_by_gained_min": 14.23,
+        "crew_minutes_saved_vs_60m": 100.42,
+        "wasted_holds_count": 1,
+        "wall_s": 5.7191,
+        "synergy_moves_taken": 0
+      }
+    },
+    {
+      "case": "camp_0900PST",
+      "sweep": "sweep_F",
+      "params": {
+        "F": 3,
+        "C_van": 8,
+        "tau_load": 600,
+        "shelter_constrained": false,
+        "K": 2
+      },
+      "base_pickups": 27,
+      "base_villages": 21,
+      "base_residents": 208,
+      "coupled_synergy": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [
+          {
+            "id": 187,
+            "name": "Arlene Way (G3_1000m:187)",
+            "length_m": 938.6,
+            "earliest_block_s": 3418,
+            "exact_min_hold_s": 19,
+            "exact_min_hold_min": 0.32
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 30,
+        "additional_pickups_vs_base": 3,
+        "residents_transported": 224,
+        "villages_served": 18,
+        "villages_unlocked": 0,
+        "leave_by_gained_min": 11.5,
+        "crew_minutes_saved_vs_60m": 59.68,
+        "wasted_holds_count": 0,
+        "wall_s": 8.0639,
+        "synergy_moves_taken": 0
+      }
+    },
+    {
+      "case": "camp_0900PST",
+      "sweep": "sweep_F",
+      "params": {
+        "F": 5,
+        "C_van": 8,
+        "tau_load": 600,
+        "shelter_constrained": false,
+        "K": 2
+      },
+      "base_pickups": 35,
+      "base_villages": 21,
+      "base_residents": 260,
+      "coupled_synergy": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [
+          {
+            "id": 360,
+            "name": "Neal Road (G3_1000m:360)",
+            "length_m": 993.2,
+            "earliest_block_s": 6690,
+            "exact_min_hold_s": 2534,
+            "exact_min_hold_min": 42.23
+          },
+          {
+            "id": 420,
+            "name": "Fawnridge Court (G3_1000m:420)",
+            "length_m": 719.3,
+            "earliest_block_s": 7972,
+            "exact_min_hold_s": 1199,
+            "exact_min_hold_min": 19.98
+          }
+        ],
+        "crews_used": 2,
+        "certified_pickups": 37,
+        "additional_pickups_vs_base": 2,
+        "residents_transported": 276,
+        "villages_served": 23,
+        "villages_unlocked": 2,
+        "leave_by_gained_min": 476.5,
+        "crew_minutes_saved_vs_60m": 57.78,
+        "wasted_holds_count": 0,
+        "wall_s": 11.6322,
+        "synergy_moves_taken": 0
+      }
+    },
+    {
+      "case": "camp_0900PST",
+      "sweep": "sweep_C_van",
+      "params": {
+        "F": 2,
+        "C_van": 4,
+        "tau_load": 600,
+        "shelter_constrained": false,
+        "K": 2
+      },
+      "base_pickups": 23,
+      "base_villages": 15,
+      "base_residents": 92,
+      "coupled_synergy": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [
+          {
+            "id": 187,
+            "name": "Arlene Way (G3_1000m:187)",
+            "length_m": 938.6,
+            "earliest_block_s": 3418,
+            "exact_min_hold_s": 19,
+            "exact_min_hold_min": 0.32
+          },
+          {
+            "id": 260,
+            "name": "Skyway (G3_1000m:260)",
+            "length_m": 990.3,
+            "earliest_block_s": 4801,
+            "exact_min_hold_s": 1156,
+            "exact_min_hold_min": 19.27
+          }
+        ],
+        "crews_used": 2,
+        "certified_pickups": 25,
+        "additional_pickups_vs_base": 2,
+        "residents_transported": 100,
+        "villages_served": 14,
+        "villages_unlocked": 4,
+        "leave_by_gained_min": 14.23,
+        "crew_minutes_saved_vs_60m": 100.42,
+        "wasted_holds_count": 1,
+        "wall_s": 6.1268,
+        "synergy_moves_taken": 0
+      }
+    },
+    {
+      "case": "camp_0900PST",
+      "sweep": "sweep_C_van",
+      "params": {
+        "F": 2,
+        "C_van": 12,
+        "tau_load": 600,
+        "shelter_constrained": false,
+        "K": 2
+      },
+      "base_pickups": 18,
+      "base_villages": 15,
+      "base_residents": 180,
+      "coupled_synergy": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [
+          {
+            "id": 187,
+            "name": "Arlene Way (G3_1000m:187)",
+            "length_m": 938.6,
+            "earliest_block_s": 3418,
+            "exact_min_hold_s": 19,
+            "exact_min_hold_min": 0.32
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 19,
+        "additional_pickups_vs_base": 1,
+        "residents_transported": 188,
+        "villages_served": 16,
+        "villages_unlocked": 3,
+        "leave_by_gained_min": 11.5,
+        "crew_minutes_saved_vs_60m": 59.68,
+        "wasted_holds_count": 0,
+        "wall_s": 4.9927,
+        "synergy_moves_taken": 0
+      }
+    },
+    {
+      "case": "camp_0900PST",
+      "sweep": "sweep_tau_load",
+      "params": {
+        "F": 2,
+        "C_van": 8,
+        "tau_load": 300,
+        "shelter_constrained": false,
+        "K": 2
+      },
+      "base_pickups": 24,
+      "base_villages": 15,
+      "base_residents": 176,
+      "coupled_synergy": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [
+          {
+            "id": 260,
+            "name": "Skyway (G3_1000m:260)",
+            "length_m": 990.3,
+            "earliest_block_s": 4801,
+            "exact_min_hold_s": 1204,
+            "exact_min_hold_min": 20.07
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 25,
+        "additional_pickups_vs_base": 1,
+        "residents_transported": 184,
+        "villages_served": 16,
+        "villages_unlocked": 2,
+        "leave_by_gained_min": 13.57,
+        "crew_minutes_saved_vs_60m": 39.93,
+        "wasted_holds_count": 0,
+        "wall_s": 5.6726,
+        "synergy_moves_taken": 0
+      }
+    },
+    {
+      "case": "camp_0900PST",
+      "sweep": "sweep_tau_load",
+      "params": {
+        "F": 2,
+        "C_van": 8,
+        "tau_load": 900,
+        "shelter_constrained": false,
+        "K": 2
+      },
+      "base_pickups": 19,
+      "base_villages": 13,
+      "base_residents": 144,
+      "coupled_synergy": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [
+          {
+            "id": 187,
+            "name": "Arlene Way (G3_1000m:187)",
+            "length_m": 938.6,
+            "earliest_block_s": 3418,
+            "exact_min_hold_s": 319,
+            "exact_min_hold_min": 5.32
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 21,
+        "additional_pickups_vs_base": 2,
+        "residents_transported": 156,
+        "villages_served": 14,
+        "villages_unlocked": 2,
+        "leave_by_gained_min": 11.5,
+        "crew_minutes_saved_vs_60m": 54.68,
+        "wasted_holds_count": 0,
+        "wall_s": 4.8649,
+        "synergy_moves_taken": 0
+      }
+    },
+    {
+      "case": "camp_0900PST",
+      "sweep": "sweep_shelter_cap",
+      "params": {
+        "F": 2,
+        "C_van": 8,
+        "tau_load": 600,
+        "shelter_constrained": true,
+        "K": 2
+      },
+      "base_pickups": 11,
+      "base_villages": 8,
+      "base_residents": 76,
+      "coupled_synergy": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [
+          {
+            "id": 754,
+            "name": "Coutolenc Road (G3_1000m:754)",
+            "length_m": 951.3,
+            "earliest_block_s": 21866,
+            "exact_min_hold_s": 1020,
+            "exact_min_hold_min": 17.0
+          },
+          {
+            "id": 755,
+            "name": "Coutolenc Road (G3_1000m:755)",
+            "length_m": 968.0,
+            "earliest_block_s": 21911,
+            "exact_min_hold_s": 1024,
+            "exact_min_hold_min": 17.07
+          }
+        ],
+        "crews_used": 2,
+        "certified_pickups": 12,
+        "additional_pickups_vs_base": 1,
+        "residents_transported": 84,
+        "villages_served": 9,
+        "villages_unlocked": 1,
+        "leave_by_gained_min": 60.07,
+        "crew_minutes_saved_vs_60m": 85.93,
+        "wasted_holds_count": 0,
+        "wall_s": 10.2035,
+        "synergy_moves_taken": 1
+      }
+    },
+    {
+      "case": "camp_0900PST",
+      "sweep": "sweep_shelter_cap",
+      "params": {
+        "F": 5,
+        "C_van": 8,
+        "tau_load": 600,
+        "shelter_constrained": true,
+        "K": 2
+      },
+      "base_pickups": 19,
+      "base_villages": 18,
+      "base_residents": 152,
+      "coupled_synergy": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [
+          {
+            "id": 725,
+            "name": "Center Gap Road (G3_1000m:725)",
+            "length_m": 865.6,
+            "earliest_block_s": 20962,
+            "exact_min_hold_s": 817,
+            "exact_min_hold_min": 13.62
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 20,
+        "additional_pickups_vs_base": 1,
+        "residents_transported": 156,
+        "villages_served": 18,
+        "villages_unlocked": 0,
+        "leave_by_gained_min": 43.4,
+        "crew_minutes_saved_vs_60m": 46.38,
+        "wasted_holds_count": 0,
+        "wall_s": 21.0144,
+        "synergy_moves_taken": 0
+      }
+    },
+    {
+      "case": "camp_0900PST",
+      "sweep": "sweep_K",
+      "params": {
+        "F": 2,
+        "C_van": 8,
+        "tau_load": 600,
+        "shelter_constrained": false,
+        "K": 1
+      },
+      "base_pickups": 20,
+      "base_villages": 13,
+      "base_residents": 148,
+      "coupled_synergy": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [
+          {
+            "id": 187,
+            "name": "Arlene Way (G3_1000m:187)",
+            "length_m": 938.6,
+            "earliest_block_s": 3418,
+            "exact_min_hold_s": 19,
+            "exact_min_hold_min": 0.32
+          }
+        ],
+        "crews_used": 1,
+        "certified_pickups": 22,
+        "additional_pickups_vs_base": 2,
+        "residents_transported": 160,
+        "villages_served": 14,
+        "villages_unlocked": 3,
+        "leave_by_gained_min": 11.5,
+        "crew_minutes_saved_vs_60m": 59.68,
+        "wasted_holds_count": 0,
+        "wall_s": 1.8751,
+        "synergy_moves_taken": 0
+      }
+    },
+    {
+      "case": "camp_0900PST",
+      "sweep": "sweep_K",
+      "params": {
+        "F": 2,
+        "C_van": 8,
+        "tau_load": 600,
+        "shelter_constrained": false,
+        "K": 3
+      },
+      "base_pickups": 20,
+      "base_villages": 13,
+      "base_residents": 148,
+      "coupled_synergy": {
+        "algorithm": "SYNERGY",
+        "selected_corridors": [
+          {
+            "id": 187,
+            "name": "Arlene Way (G3_1000m:187)",
+            "length_m": 938.6,
+            "earliest_block_s": 3418,
+            "exact_min_hold_s": 19,
+            "exact_min_hold_min": 0.32
+          },
+          {
+            "id": 754,
+            "name": "Coutolenc Road (G3_1000m:754)",
+            "length_m": 951.3,
+            "earliest_block_s": 21866,
+            "exact_min_hold_s": 1489,
+            "exact_min_hold_min": 24.82
+          },
+          {
+            "id": 755,
+            "name": "Coutolenc Road (G3_1000m:755)",
+            "length_m": 968.0,
+            "earliest_block_s": 21911,
+            "exact_min_hold_s": 1493,
+            "exact_min_hold_min": 24.88
+          }
+        ],
+        "crews_used": 3,
+        "certified_pickups": 23,
+        "additional_pickups_vs_base": 3,
+        "residents_transported": 168,
+        "villages_served": 15,
+        "villages_unlocked": 4,
+        "leave_by_gained_min": 71.57,
+        "crew_minutes_saved_vs_60m": 129.98,
+        "wasted_holds_count": 0,
+        "wall_s": 9.599,
+        "synergy_moves_taken": 1
+      }
+    }
+  ]
+}

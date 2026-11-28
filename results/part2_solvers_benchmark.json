@@ -1,0 +1,1233 @@
+{
+  "elapsed_s": 266.2,
+  "single_core": true,
+  "benchmarks": [
+    {
+      "case": "Uiseong_1200KST_G4b",
+      "event": "uiseong_andong_2025",
+      "snapshot_id": "uiseong_fire_discs_20250325T0300Z_1200KST",
+      "corridor_mode": "G4b",
+      "n_nodes": 23158,
+      "n_edges": 43826,
+      "n_corridors": 67,
+      "n_pairs_total": 2211,
+      "methods": [
+        {
+          "method": "P1_discrete_k1",
+          "k": 1,
+          "exact_full": true,
+          "wall_s": 3.8676115419948474,
+          "projected_full_wall_s": 3.8676115419948474,
+          "peak_mem_mib": 3.223,
+          "n_corridors": 67,
+          "full_solver_runs_measured": 202,
+          "pairs_checked": 0,
+          "pairs_total": 2211,
+          "cold_wall_s": 3.8676,
+          "cold_projected_full_s": 3.8676,
+          "warm_wall_s_median": 3.8509,
+          "warm_projected_full_s": 3.8509,
+          "n_warm_trials": 3
+        },
+        {
+          "method": "P2_discrete_k1",
+          "k": 1,
+          "exact_full": true,
+          "wall_s": 0.027645832975395024,
+          "projected_full_wall_s": 0.027645832975395024,
+          "peak_mem_mib": 3.154,
+          "n_corridors": 67,
+          "eval_calls": 201,
+          "delta_pops": 13113,
+          "pruned_skips": 135,
+          "pairs_checked": 0,
+          "pairs_total": 2211,
+          "cold_wall_s": 0.0276,
+          "cold_projected_full_s": 0.0276,
+          "warm_wall_s_median": 0.0266,
+          "warm_projected_full_s": 0.0266,
+          "n_warm_trials": 5
+        },
+        {
+          "method": "P2_exact_k1",
+          "k": 1,
+          "exact_full": true,
+          "wall_s": 0.022612374974414706,
+          "projected_full_wall_s": 0.022612374974414706,
+          "peak_mem_mib": 3.154,
+          "n_corridors": 67,
+          "eval_calls": 82,
+          "delta_pops": 4637,
+          "pruned_skips": 45,
+          "pairs_checked": 0,
+          "pairs_total": 2211,
+          "cold_wall_s": 0.0226,
+          "cold_projected_full_s": 0.0226,
+          "warm_wall_s_median": 0.0223,
+          "warm_projected_full_s": 0.0223,
+          "n_warm_trials": 5
+        },
+        {
+          "method": "P3_k1",
+          "k": 1,
+          "exact_full": true,
+          "wall_s": 0.027856124914251268,
+          "projected_full_wall_s": 0.027856124914251268,
+          "peak_mem_mib": 20.263,
+          "n_corridors": 67,
+          "pops": 5067,
+          "pushes": 5067,
+          "pruned": 703,
+          "synergy_pairs": 0,
+          "cold_wall_s": 0.0279,
+          "cold_projected_full_s": 0.0279,
+          "warm_wall_s_median": 0.0266,
+          "warm_projected_full_s": 0.0266,
+          "n_warm_trials": 5
+        },
+        {
+          "method": "P1_discrete_k2",
+          "k": 2,
+          "exact_full": false,
+          "wall_s": 7.332696791971102,
+          "projected_full_wall_s": 385.84957648013386,
+          "peak_mem_mib": 3.229,
+          "n_corridors": 67,
+          "full_solver_runs_measured": 382,
+          "pairs_checked": 20,
+          "pairs_total": 2211,
+          "cold_wall_s": 7.3327,
+          "cold_projected_full_s": 385.8496,
+          "warm_wall_s_median": 7.3519,
+          "warm_projected_full_s": 386.8621,
+          "n_warm_trials": 1
+        },
+        {
+          "method": "P2_discrete_k2",
+          "k": 2,
+          "exact_full": false,
+          "wall_s": 0.15971429191995412,
+          "projected_full_wall_s": 1.7656414971750927,
+          "peak_mem_mib": 3.154,
+          "n_corridors": 67,
+          "eval_calls": 2001,
+          "delta_pops": 249081,
+          "pruned_skips": 558,
+          "pairs_checked": 200,
+          "pairs_total": 2211,
+          "cold_wall_s": 0.1597,
+          "cold_projected_full_s": 1.7656,
+          "warm_wall_s_median": 0.1578,
+          "warm_projected_full_s": 1.7442,
+          "n_warm_trials": 5
+        },
+        {
+          "method": "P2_exact_k2",
+          "k": 2,
+          "exact_full": false,
+          "wall_s": 0.029614125029183924,
+          "projected_full_wall_s": 0.6547683043952566,
+          "peak_mem_mib": 3.154,
+          "n_corridors": 67,
+          "eval_calls": 183,
+          "delta_pops": 17447,
+          "pruned_skips": 89,
+          "pairs_checked": 100,
+          "pairs_total": 2211,
+          "cold_wall_s": 0.0296,
+          "cold_projected_full_s": 0.6548,
+          "warm_wall_s_median": 0.0285,
+          "warm_projected_full_s": 0.6291,
+          "n_warm_trials": 5
+        },
+        {
+          "method": "P3_k2",
+          "k": 2,
+          "exact_full": true,
+          "wall_s": 0.029286709032021463,
+          "projected_full_wall_s": 0.029286709032021463,
+          "peak_mem_mib": 21.491,
+          "n_corridors": 67,
+          "pops": 7811,
+          "pushes": 7811,
+          "pruned": 1197,
+          "synergy_pairs": 0,
+          "cold_wall_s": 0.0293,
+          "cold_projected_full_s": 0.0293,
+          "warm_wall_s_median": 0.028,
+          "warm_projected_full_s": 0.028,
+          "n_warm_trials": 5
+        }
+      ]
+    },
+    {
+      "case": "Uiseong_1200KST_G3_1000m",
+      "event": "uiseong_andong_2025",
+      "snapshot_id": "uiseong_fire_discs_20250325T0300Z_1200KST",
+      "corridor_mode": "G3_1000m",
+      "n_nodes": 23158,
+      "n_edges": 43826,
+      "n_corridors": 433,
+      "n_pairs_total": 93528,
+      "methods": [
+        {
+          "method": "P1_discrete_k1",
+          "k": 1,
+          "exact_full": false,
+          "measured_corridors": 40,
+          "wall_s": 2.2844657910754904,
+          "projected_full_wall_s": 24.54384734213337,
+          "peak_mem_mib": 3.234,
+          "n_corridors": 433,
+          "full_solver_runs_measured": 121,
+          "full_solver_runs_total": 1300,
+          "pairs_checked": 0,
+          "pairs_total": 93528,
+          "cold_wall_s": 2.2845,
+          "cold_projected_full_s": 24.5438,
+          "warm_wall_s_median": 2.311,
+          "warm_projected_full_s": 24.8289,
+          "n_warm_trials": 3
+        },
+        {
+          "method": "P2_discrete_k1",
+          "k": 1,
+          "exact_full": true,
+          "wall_s": 0.048940833075903356,
+          "projected_full_wall_s": 0.048940833075903356,
+          "peak_mem_mib": 3.162,
+          "n_corridors": 433,
+          "eval_calls": 1299,
+          "delta_pops": 43967,
+          "pruned_skips": 1205,
+          "pairs_checked": 0,
+          "pairs_total": 93528,
+          "cold_wall_s": 0.0489,
+          "cold_projected_full_s": 0.0489,
+          "warm_wall_s_median": 0.0481,
+          "warm_projected_full_s": 0.0481,
+          "n_warm_trials": 5
+        },
+        {
+          "method": "P2_exact_k1",
+          "k": 1,
+          "exact_full": true,
+          "wall_s": 0.032293583964928985,
+          "projected_full_wall_s": 0.032293583964928985,
+          "peak_mem_mib": 3.162,
+          "n_corridors": 433,
+          "eval_calls": 448,
+          "delta_pops": 18378,
+          "pruned_skips": 401,
+          "pairs_checked": 0,
+          "pairs_total": 93528,
+          "cold_wall_s": 0.0323,
+          "cold_projected_full_s": 0.0323,
+          "warm_wall_s_median": 0.0313,
+          "warm_projected_full_s": 0.0313,
+          "n_warm_trials": 5
+        },
+        {
+          "method": "P3_k1",
+          "k": 1,
+          "exact_full": true,
+          "wall_s": 0.03641787497326732,
+          "projected_full_wall_s": 0.03641787497326732,
+          "peak_mem_mib": 24.674,
+          "n_corridors": 433,
+          "pops": 18979,
+          "pushes": 18979,
+          "pruned": 3224,
+          "synergy_pairs": 0,
+          "cold_wall_s": 0.0364,
+          "cold_projected_full_s": 0.0364,
+          "warm_wall_s_median": 0.0356,
+          "warm_projected_full_s": 0.0356,
+          "n_warm_trials": 5
+        },
+        {
+          "method": "P1_discrete_k2",
+          "k": 2,
+          "exact_full": false,
+          "measured_corridors": 10,
+          "wall_s": 3.1805507499957457,
+          "projected_full_wall_s": 16152.829342683215,
+          "peak_mem_mib": 3.235,
+          "n_corridors": 433,
+          "full_solver_runs_measured": 166,
+          "full_solver_runs_total": 843052,
+          "pairs_checked": 15,
+          "pairs_total": 93528,
+          "cold_wall_s": 3.1806,
+          "cold_projected_full_s": 16152.8293,
+          "warm_wall_s_median": 3.1581,
+          "warm_projected_full_s": 16038.7058,
+          "n_warm_trials": 3
+        },
+        {
+          "method": "P2_discrete_k2",
+          "k": 2,
+          "exact_full": false,
+          "wall_s": 0.07641545904334635,
+          "projected_full_wall_s": 47.64656702270731,
+          "peak_mem_mib": 3.162,
+          "n_corridors": 433,
+          "eval_calls": 2649,
+          "delta_pops": 88634,
+          "pruned_skips": 2444,
+          "pairs_checked": 150,
+          "pairs_total": 93528,
+          "cold_wall_s": 0.0764,
+          "cold_projected_full_s": 47.6466,
+          "warm_wall_s_median": 0.0752,
+          "warm_projected_full_s": 46.903,
+          "n_warm_trials": 5
+        },
+        {
+          "method": "P2_exact_k2",
+          "k": 2,
+          "exact_full": false,
+          "wall_s": 0.03320229204837233,
+          "projected_full_wall_s": 38.81679963375208,
+          "peak_mem_mib": 3.162,
+          "n_corridors": 433,
+          "eval_calls": 529,
+          "delta_pops": 20939,
+          "pruned_skips": 472,
+          "pairs_checked": 80,
+          "pairs_total": 93528,
+          "cold_wall_s": 0.0332,
+          "cold_projected_full_s": 38.8168,
+          "warm_wall_s_median": 0.0326,
+          "warm_projected_full_s": 38.0711,
+          "n_warm_trials": 5
+        },
+        {
+          "method": "P3_k2",
+          "k": 2,
+          "exact_full": true,
+          "wall_s": 0.07377679191995412,
+          "projected_full_wall_s": 0.07377679191995412,
+          "peak_mem_mib": 40.09,
+          "n_corridors": 433,
+          "pops": 61204,
+          "pushes": 61204,
+          "pruned": 13424,
+          "synergy_pairs": 1,
+          "cold_wall_s": 0.0738,
+          "cold_projected_full_s": 0.0738,
+          "warm_wall_s_median": 0.1098,
+          "warm_projected_full_s": 0.1098,
+          "n_warm_trials": 5
+        }
+      ]
+    },
+    {
+      "case": "Uiseong_2100KST_choi_G3_1000m",
+      "event": "uiseong_andong_2025",
+      "snapshot_id": "uiseong_choi_raster_20250325T1200Z_2100KST",
+      "corridor_mode": "G3_1000m",
+      "n_nodes": 23158,
+      "n_edges": 43826,
+      "n_corridors": 442,
+      "n_pairs_total": 97461,
+      "methods": [
+        {
+          "method": "P1_discrete_k1",
+          "k": 1,
+          "exact_full": false,
+          "measured_corridors": 40,
+          "wall_s": 1.932960416073911,
+          "projected_full_wall_s": 21.198665058926277,
+          "peak_mem_mib": 2.896,
+          "n_corridors": 442,
+          "full_solver_runs_measured": 121,
+          "full_solver_runs_total": 1327,
+          "pairs_checked": 0,
+          "pairs_total": 97461,
+          "cold_wall_s": 1.933,
+          "cold_projected_full_s": 21.1987,
+          "warm_wall_s_median": 1.9533,
+          "warm_projected_full_s": 21.4216,
+          "n_warm_trials": 3
+        },
+        {
+          "method": "P2_discrete_k1",
+          "k": 1,
+          "exact_full": true,
+          "wall_s": 0.046580374939367175,
+          "projected_full_wall_s": 0.046580374939367175,
+          "peak_mem_mib": 2.838,
+          "n_corridors": 442,
+          "eval_calls": 1326,
+          "delta_pops": 46883,
+          "pruned_skips": 1215,
+          "pairs_checked": 0,
+          "pairs_total": 97461,
+          "cold_wall_s": 0.0466,
+          "cold_projected_full_s": 0.0466,
+          "warm_wall_s_median": 0.0457,
+          "warm_projected_full_s": 0.0457,
+          "n_warm_trials": 5
+        },
+        {
+          "method": "P2_exact_k1",
+          "k": 1,
+          "exact_full": true,
+          "wall_s": 0.0278100409777835,
+          "projected_full_wall_s": 0.0278100409777835,
+          "peak_mem_mib": 2.838,
+          "n_corridors": 442,
+          "eval_calls": 442,
+          "delta_pops": 16629,
+          "pruned_skips": 405,
+          "pairs_checked": 0,
+          "pairs_total": 97461,
+          "cold_wall_s": 0.0278,
+          "cold_projected_full_s": 0.0278,
+          "warm_wall_s_median": 0.0278,
+          "warm_projected_full_s": 0.0278,
+          "n_warm_trials": 5
+        },
+        {
+          "method": "P3_k1",
+          "k": 1,
+          "exact_full": true,
+          "wall_s": 0.032287957961671054,
+          "projected_full_wall_s": 0.032287957961671054,
+          "peak_mem_mib": 25.022,
+          "n_corridors": 442,
+          "pops": 19542,
+          "pushes": 19542,
+          "pruned": 2663,
+          "synergy_pairs": 0,
+          "cold_wall_s": 0.0323,
+          "cold_projected_full_s": 0.0323,
+          "warm_wall_s_median": 0.0325,
+          "warm_projected_full_s": 0.0325,
+          "n_warm_trials": 5
+        },
+        {
+          "method": "P2_discrete_k2",
+          "k": 2,
+          "exact_full": false,
+          "wall_s": 0.0778281670063734,
+          "projected_full_wall_s": 50.568073230721055,
+          "peak_mem_mib": 2.838,
+          "n_corridors": 442,
+          "eval_calls": 2676,
+          "delta_pops": 95174,
+          "pruned_skips": 2448,
+          "pairs_checked": 150,
+          "pairs_total": 97461,
+          "cold_wall_s": 0.0778,
+          "cold_projected_full_s": 50.5681,
+          "warm_wall_s_median": 0.0761,
+          "warm_projected_full_s": 49.4752,
+          "n_warm_trials": 5
+        },
+        {
+          "method": "P3_k2",
+          "k": 2,
+          "exact_full": true,
+          "wall_s": 0.057742708013392985,
+          "projected_full_wall_s": 0.057742708013392985,
+          "peak_mem_mib": 35.772,
+          "n_corridors": 442,
+          "pops": 44726,
+          "pushes": 44726,
+          "pruned": 6404,
+          "synergy_pairs": 0,
+          "cold_wall_s": 0.0577,
+          "cold_projected_full_s": 0.0577,
+          "warm_wall_s_median": 0.0935,
+          "warm_projected_full_s": 0.0935,
+          "n_warm_trials": 5
+        }
+      ]
+    },
+    {
+      "case": "Camp_0830PST_G4b",
+      "event": "camp_fire_2018",
+      "snapshot_id": "camp_20181108_0830PST",
+      "corridor_mode": "G4b",
+      "n_nodes": 14440,
+      "n_edges": 32722,
+      "n_corridors": 249,
+      "n_pairs_total": 30876,
+      "methods": [
+        {
+          "method": "P1_discrete_k1",
+          "k": 1,
+          "exact_full": false,
+          "measured_corridors": 40,
+          "wall_s": 2.613131624995731,
+          "projected_full_wall_s": 16.1539045908827,
+          "peak_mem_mib": 2.792,
+          "n_corridors": 249,
+          "full_solver_runs_measured": 121,
+          "full_solver_runs_total": 748,
+          "pairs_checked": 0,
+          "pairs_total": 30876,
+          "cold_wall_s": 2.6131,
+          "cold_projected_full_s": 16.1539,
+          "warm_wall_s_median": 2.6274,
+          "warm_projected_full_s": 16.2424,
+          "n_warm_trials": 3
+        },
+        {
+          "method": "P2_discrete_k1",
+          "k": 1,
+          "exact_full": true,
+          "wall_s": 0.02737754106055945,
+          "projected_full_wall_s": 0.02737754106055945,
+          "peak_mem_mib": 2.637,
+          "n_corridors": 249,
+          "eval_calls": 747,
+          "delta_pops": 7260,
+          "pruned_skips": 651,
+          "pairs_checked": 0,
+          "pairs_total": 30876,
+          "cold_wall_s": 0.0274,
+          "cold_projected_full_s": 0.0274,
+          "warm_wall_s_median": 0.0258,
+          "warm_projected_full_s": 0.0258,
+          "n_warm_trials": 5
+        },
+        {
+          "method": "P2_exact_k1",
+          "k": 1,
+          "exact_full": true,
+          "wall_s": 0.024552666931413114,
+          "projected_full_wall_s": 0.024552666931413114,
+          "peak_mem_mib": 2.637,
+          "n_corridors": 249,
+          "eval_calls": 264,
+          "delta_pops": 4202,
+          "pruned_skips": 217,
+          "pairs_checked": 0,
+          "pairs_total": 30876,
+          "cold_wall_s": 0.0246,
+          "cold_projected_full_s": 0.0246,
+          "warm_wall_s_median": 0.025,
+          "warm_projected_full_s": 0.025,
+          "n_warm_trials": 5
+        },
+        {
+          "method": "P3_k1",
+          "k": 1,
+          "exact_full": true,
+          "wall_s": 0.028585750027559698,
+          "projected_full_wall_s": 0.028585750027559698,
+          "peak_mem_mib": 14.741,
+          "n_corridors": 249,
+          "pops": 2619,
+          "pushes": 2619,
+          "pruned": 216,
+          "synergy_pairs": 0,
+          "cold_wall_s": 0.0286,
+          "cold_projected_full_s": 0.0286,
+          "warm_wall_s_median": 0.0275,
+          "warm_projected_full_s": 0.0275,
+          "n_warm_trials": 5
+        },
+        {
+          "method": "P2_discrete_k2",
+          "k": 2,
+          "exact_full": false,
+          "wall_s": 1.1081097909482196,
+          "projected_full_wall_s": 171.06998952658614,
+          "peak_mem_mib": 2.685,
+          "n_corridors": 249,
+          "eval_calls": 2547,
+          "delta_pops": 3154893,
+          "pruned_skips": 651,
+          "pairs_checked": 200,
+          "pairs_total": 30876,
+          "cold_wall_s": 1.1081,
+          "cold_projected_full_s": 171.07,
+          "warm_wall_s_median": 1.0983,
+          "warm_projected_full_s": 169.5522,
+          "n_warm_trials": 3
+        },
+        {
+          "method": "P3_k2",
+          "k": 2,
+          "exact_full": true,
+          "wall_s": 0.029925292008556426,
+          "projected_full_wall_s": 0.029925292008556426,
+          "peak_mem_mib": 15.525,
+          "n_corridors": 249,
+          "pops": 4113,
+          "pushes": 4113,
+          "pruned": 323,
+          "synergy_pairs": 0,
+          "cold_wall_s": 0.0299,
+          "cold_projected_full_s": 0.0299,
+          "warm_wall_s_median": 0.0288,
+          "warm_projected_full_s": 0.0288,
+          "n_warm_trials": 5
+        }
+      ]
+    },
+    {
+      "case": "Camp_0900PST_G3_1000m",
+      "event": "camp_fire_2018",
+      "snapshot_id": "camp_20181108_0900PST",
+      "corridor_mode": "G3_1000m",
+      "n_nodes": 14440,
+      "n_edges": 32722,
+      "n_corridors": 856,
+      "n_pairs_total": 365940,
+      "methods": [
+        {
+          "method": "P1_discrete_k1",
+          "k": 1,
+          "exact_full": false,
+          "measured_corridors": 40,
+          "wall_s": 2.6456412909319624,
+          "projected_full_wall_s": 56.170681623175305,
+          "peak_mem_mib": 2.791,
+          "n_corridors": 856,
+          "full_solver_runs_measured": 121,
+          "full_solver_runs_total": 2569,
+          "pairs_checked": 0,
+          "pairs_total": 365940,
+          "cold_wall_s": 2.6456,
+          "cold_projected_full_s": 56.1707,
+          "warm_wall_s_median": 2.5704,
+          "warm_projected_full_s": 54.5738,
+          "n_warm_trials": 3
+        },
+        {
+          "method": "P2_discrete_k1",
+          "k": 1,
+          "exact_full": true,
+          "wall_s": 0.0373129160143435,
+          "projected_full_wall_s": 0.0373129160143435,
+          "peak_mem_mib": 2.705,
+          "n_corridors": 856,
+          "eval_calls": 2568,
+          "delta_pops": 14427,
+          "pruned_skips": 2336,
+          "pairs_checked": 0,
+          "pairs_total": 365940,
+          "cold_wall_s": 0.0373,
+          "cold_projected_full_s": 0.0373,
+          "warm_wall_s_median": 0.0357,
+          "warm_projected_full_s": 0.0357,
+          "n_warm_trials": 5
+        },
+        {
+          "method": "P2_exact_k1",
+          "k": 1,
+          "exact_full": true,
+          "wall_s": 0.02839183306787163,
+          "projected_full_wall_s": 0.02839183306787163,
+          "peak_mem_mib": 2.685,
+          "n_corridors": 856,
+          "eval_calls": 856,
+          "delta_pops": 5162,
+          "pruned_skips": 774,
+          "pairs_checked": 0,
+          "pairs_total": 365940,
+          "cold_wall_s": 0.0284,
+          "cold_projected_full_s": 0.0284,
+          "warm_wall_s_median": 0.0271,
+          "warm_projected_full_s": 0.0271,
+          "n_warm_trials": 5
+        },
+        {
+          "method": "P3_k1",
+          "k": 1,
+          "exact_full": true,
+          "wall_s": 0.031026790966279805,
+          "projected_full_wall_s": 0.031026790966279805,
+          "peak_mem_mib": 15.878,
+          "n_corridors": 856,
+          "pops": 6354,
+          "pushes": 6354,
+          "pruned": 1004,
+          "synergy_pairs": 0,
+          "cold_wall_s": 0.031,
+          "cold_projected_full_s": 0.031,
+          "warm_wall_s_median": 0.0299,
+          "warm_projected_full_s": 0.0299,
+          "n_warm_trials": 5
+        },
+        {
+          "method": "P1_discrete_k2",
+          "k": 2,
+          "exact_full": false,
+          "measured_corridors": 10,
+          "wall_s": 3.473749792086892,
+          "projected_full_wall_s": 68973.37381603835,
+          "peak_mem_mib": 2.792,
+          "n_corridors": 856,
+          "full_solver_runs_measured": 166,
+          "full_solver_runs_total": 3296029,
+          "pairs_checked": 15,
+          "pairs_total": 365940,
+          "cold_wall_s": 3.4737,
+          "cold_projected_full_s": 68973.3738,
+          "warm_wall_s_median": 3.5191,
+          "warm_projected_full_s": 69874.6069,
+          "n_warm_trials": 3
+        },
+        {
+          "method": "P2_discrete_k2",
+          "k": 2,
+          "exact_full": false,
+          "wall_s": 0.057477833004668355,
+          "projected_full_wall_s": 140.2229213981889,
+          "peak_mem_mib": 2.705,
+          "n_corridors": 856,
+          "eval_calls": 3918,
+          "delta_pops": 48492,
+          "pruned_skips": 3410,
+          "pairs_checked": 150,
+          "pairs_total": 365940,
+          "cold_wall_s": 0.0575,
+          "cold_projected_full_s": 140.2229,
+          "warm_wall_s_median": 0.0569,
+          "warm_projected_full_s": 138.7485,
+          "n_warm_trials": 5
+        },
+        {
+          "method": "P2_exact_k2",
+          "k": 2,
+          "exact_full": false,
+          "wall_s": 0.029539916082285345,
+          "projected_full_wall_s": 135.12296113939374,
+          "peak_mem_mib": 2.685,
+          "n_corridors": 856,
+          "eval_calls": 936,
+          "delta_pops": 7360,
+          "pruned_skips": 834,
+          "pairs_checked": 80,
+          "pairs_total": 365940,
+          "cold_wall_s": 0.0295,
+          "cold_projected_full_s": 135.123,
+          "warm_wall_s_median": 0.0284,
+          "warm_projected_full_s": 129.9588,
+          "n_warm_trials": 5
+        },
+        {
+          "method": "P3_k2",
+          "k": 2,
+          "exact_full": true,
+          "wall_s": 0.046671582967974246,
+          "projected_full_wall_s": 0.046671582967974246,
+          "peak_mem_mib": 22.377,
+          "n_corridors": 856,
+          "pops": 24217,
+          "pushes": 24217,
+          "pruned": 5717,
+          "synergy_pairs": 1,
+          "cold_wall_s": 0.0467,
+          "cold_projected_full_s": 0.0467,
+          "warm_wall_s_median": 0.0455,
+          "warm_projected_full_s": 0.0455,
+          "n_warm_trials": 5
+        }
+      ]
+    },
+    {
+      "case": "Camp_0900PST_G2",
+      "event": "camp_fire_2018",
+      "snapshot_id": "camp_20181108_0900PST",
+      "corridor_mode": "G2",
+      "n_nodes": 14440,
+      "n_edges": 32722,
+      "n_corridors": 2382,
+      "n_pairs_total": 2835771,
+      "methods": [
+        {
+          "method": "P1_discrete_k1",
+          "k": 1,
+          "exact_full": false,
+          "measured_corridors": 30,
+          "wall_s": 1.8944938339991495,
+          "projected_full_wall_s": 148.79063111639474,
+          "peak_mem_mib": 2.827,
+          "n_corridors": 2382,
+          "full_solver_runs_measured": 91,
+          "full_solver_runs_total": 7147,
+          "pairs_checked": 0,
+          "pairs_total": 2835771,
+          "cold_wall_s": 1.8945,
+          "cold_projected_full_s": 148.7906,
+          "warm_wall_s_median": 1.9526,
+          "warm_projected_full_s": 153.3554,
+          "n_warm_trials": 3
+        },
+        {
+          "method": "P2_discrete_k1",
+          "k": 1,
+          "exact_full": true,
+          "wall_s": 0.03869725007098168,
+          "projected_full_wall_s": 0.03869725007098168,
+          "peak_mem_mib": 2.688,
+          "n_corridors": 2382,
+          "eval_calls": 7146,
+          "delta_pops": 12419,
+          "pruned_skips": 6900,
+          "pairs_checked": 0,
+          "pairs_total": 2835771,
+          "cold_wall_s": 0.0387,
+          "cold_projected_full_s": 0.0387,
+          "warm_wall_s_median": 0.0376,
+          "warm_projected_full_s": 0.0376,
+          "n_warm_trials": 5
+        },
+        {
+          "method": "P2_exact_k1",
+          "k": 1,
+          "exact_full": true,
+          "wall_s": 0.029606916941702366,
+          "projected_full_wall_s": 0.029606916941702366,
+          "peak_mem_mib": 2.685,
+          "n_corridors": 2382,
+          "eval_calls": 2382,
+          "delta_pops": 4207,
+          "pruned_skips": 2298,
+          "pairs_checked": 0,
+          "pairs_total": 2835771,
+          "cold_wall_s": 0.0296,
+          "cold_projected_full_s": 0.0296,
+          "warm_wall_s_median": 0.029,
+          "warm_projected_full_s": 0.029,
+          "n_warm_trials": 5
+        },
+        {
+          "method": "P3_k1",
+          "k": 1,
+          "exact_full": true,
+          "wall_s": 0.030455791973508894,
+          "projected_full_wall_s": 0.030455791973508894,
+          "peak_mem_mib": 15.543,
+          "n_corridors": 2382,
+          "pops": 4504,
+          "pushes": 4504,
+          "pruned": 321,
+          "synergy_pairs": 0,
+          "cold_wall_s": 0.0305,
+          "cold_projected_full_s": 0.0305,
+          "warm_wall_s_median": 0.0292,
+          "warm_projected_full_s": 0.0292,
+          "n_warm_trials": 5
+        },
+        {
+          "method": "P3_k2",
+          "k": 2,
+          "exact_full": true,
+          "wall_s": 0.038142082979902625,
+          "projected_full_wall_s": 0.038142082979902625,
+          "peak_mem_mib": 19.895,
+          "n_corridors": 2382,
+          "pops": 14708,
+          "pushes": 14708,
+          "pruned": 2547,
+          "synergy_pairs": 0,
+          "cold_wall_s": 0.0381,
+          "cold_projected_full_s": 0.0381,
+          "warm_wall_s_median": 0.0381,
+          "warm_projected_full_s": 0.0381,
+          "n_warm_trials": 5
+        }
+      ]
+    }
+  ],
+  "discretization_gap": {
+    "n_trapped_unlocks_sampled": 17,
+    "n_requiring_k2_synergy": 11,
+    "n_short_hold_le_25min": 4,
+    "n_missed_by_60m_grid": 1,
+    "median_exact_hold_min": 29.2,
+    "median_discrete_overhold_min": 2.8,
+    "total_discrete_overhold_crew_min": 109.37,
+    "records": [
+      {
+        "case": "uiseong_1200KST",
+        "village": "사촌리",
+        "k_needed": 2,
+        "corridors": [
+          "일직점곡로 (G3_1000m:39)",
+          "G3_1000m:141"
+        ],
+        "exact_holds_s": [
+          374,
+          343
+        ],
+        "exact_holds_min": [
+          6.23,
+          5.72
+        ],
+        "discrete_holds_s": [
+          900,
+          900
+        ],
+        "overhold_min": 18.05,
+        "missed_by_60m_cap": false,
+        "short_hold_le_25m": true
+      },
+      {
+        "case": "uiseong_1200KST",
+        "village": "관덕리",
+        "k_needed": 1,
+        "corridors": [
+          "G3_1000m:45"
+        ],
+        "exact_holds_s": [
+          363
+        ],
+        "exact_holds_min": [
+          6.05
+        ],
+        "discrete_holds_s": [
+          900
+        ],
+        "overhold_min": 8.95,
+        "missed_by_60m_cap": false,
+        "short_hold_le_25m": true
+      },
+      {
+        "case": "camp_0800PST",
+        "village": "Hoffman Road / Jordan Hill Road",
+        "k_needed": 1,
+        "corridors": [
+          "Jordan Hill Road (G3_1000m:7)"
+        ],
+        "exact_holds_s": [
+          3389
+        ],
+        "exact_holds_min": [
+          56.48
+        ],
+        "discrete_holds_s": [
+          3600
+        ],
+        "overhold_min": 3.52,
+        "missed_by_60m_cap": false,
+        "short_hold_le_25m": false
+      },
+      {
+        "case": "camp_0800PST",
+        "village": "Concow Road / Jeffrey Pine Lane",
+        "k_needed": 2,
+        "corridors": [
+          "Concow Road (G3_1000m:31)",
+          "Concow Road (G3_1000m:63)"
+        ],
+        "exact_holds_s": [
+          1634,
+          710
+        ],
+        "exact_holds_min": [
+          27.23,
+          11.83
+        ],
+        "discrete_holds_s": [
+          1800,
+          900
+        ],
+        "overhold_min": 5.93,
+        "missed_by_60m_cap": false,
+        "short_hold_le_25m": false
+      },
+      {
+        "case": "camp_0800PST",
+        "village": "Kakini Road",
+        "k_needed": 2,
+        "corridors": [
+          "Concow Road (G3_1000m:31)",
+          "Concow Road (G3_1000m:63)"
+        ],
+        "exact_holds_s": [
+          2026,
+          1102
+        ],
+        "exact_holds_min": [
+          33.77,
+          18.37
+        ],
+        "discrete_holds_s": [
+          3600,
+          1800
+        ],
+        "overhold_min": 37.87,
+        "missed_by_60m_cap": false,
+        "short_hold_le_25m": false
+      },
+      {
+        "case": "camp_0830PST",
+        "village": "Eden Roc Drive",
+        "k_needed": 1,
+        "corridors": [
+          "Bille Road (G3_1000m:19)"
+        ],
+        "exact_holds_s": [
+          1424
+        ],
+        "exact_holds_min": [
+          23.73
+        ],
+        "discrete_holds_s": [
+          1800
+        ],
+        "overhold_min": 6.27,
+        "missed_by_60m_cap": false,
+        "short_hold_le_25m": true
+      },
+      {
+        "case": "camp_0830PST",
+        "village": "Kilcrease Circle / Sean Court",
+        "k_needed": 1,
+        "corridors": [
+          "Clark Road (G3_1000m:49)"
+        ],
+        "exact_holds_s": [
+          131
+        ],
+        "exact_holds_min": [
+          2.18
+        ],
+        "discrete_holds_s": [
+          900
+        ],
+        "overhold_min": 12.82,
+        "missed_by_60m_cap": false,
+        "short_hold_le_25m": true
+      },
+      {
+        "case": "camp_0830PST",
+        "village": "Canyon View Drive / Pentz Road",
+        "k_needed": 1,
+        "corridors": [
+          "Paige Lane (G3_1000m:18)"
+        ],
+        "exact_holds_s": [
+          1620
+        ],
+        "exact_holds_min": [
+          27.0
+        ],
+        "discrete_holds_s": [
+          1800
+        ],
+        "overhold_min": 3.0,
+        "missed_by_60m_cap": false,
+        "short_hold_le_25m": false
+      },
+      {
+        "case": "camp_0830PST",
+        "village": "Genevieve Lane / Lovett Lane",
+        "k_needed": 1,
+        "corridors": [
+          "Paige Lane (G3_1000m:18)"
+        ],
+        "exact_holds_s": [
+          1644
+        ],
+        "exact_holds_min": [
+          27.4
+        ],
+        "discrete_holds_s": [
+          1800
+        ],
+        "overhold_min": 2.6,
+        "missed_by_60m_cap": false,
+        "short_hold_le_25m": false
+      },
+      {
+        "case": "camp_0830PST",
+        "village": "Concow Road / Jeffrey Pine Lane",
+        "k_needed": 2,
+        "corridors": [
+          "Concow Road (G3_1000m:7)",
+          "Concow Road (G3_1000m:41)"
+        ],
+        "exact_holds_s": [
+          3756,
+          2832
+        ],
+        "exact_holds_min": [
+          62.6,
+          47.2
+        ],
+        "discrete_holds_s": null,
+        "overhold_min": null,
+        "missed_by_60m_cap": true,
+        "short_hold_le_25m": false
+      },
+      {
+        "case": "camp_0900PST",
+        "village": "Adobe Lane / Minner Mountain Road",
+        "k_needed": 2,
+        "corridors": [
+          "Clark Road (G3_1000m:3)",
+          "Clark Road (G3_1000m:7)"
+        ],
+        "exact_holds_s": [
+          1752,
+          1759
+        ],
+        "exact_holds_min": [
+          29.2,
+          29.32
+        ],
+        "discrete_holds_s": [
+          1800,
+          1800
+        ],
+        "overhold_min": 1.48,
+        "missed_by_60m_cap": false,
+        "short_hold_le_25m": false
+      },
+      {
+        "case": "camp_0900PST",
+        "village": "ov:03c14bbe-69f5-4c68-8eb9-521dcec18045",
+        "k_needed": 2,
+        "corridors": [
+          "Clark Road (G3_1000m:3)",
+          "Clark Road (G3_1000m:7)"
+        ],
+        "exact_holds_s": [
+          1752,
+          1759
+        ],
+        "exact_holds_min": [
+          29.2,
+          29.32
+        ],
+        "discrete_holds_s": [
+          1800,
+          1800
+        ],
+        "overhold_min": 1.48,
+        "missed_by_60m_cap": false,
+        "short_hold_le_25m": false
+      },
+      {
+        "case": "camp_0900PST",
+        "village": "Circle J Lane / Circle J Road",
+        "k_needed": 2,
+        "corridors": [
+          "Clark Road (G3_1000m:3)",
+          "Clark Road (G3_1000m:7)"
+        ],
+        "exact_holds_s": [
+          1752,
+          1759
+        ],
+        "exact_holds_min": [
+          29.2,
+          29.32
+        ],
+        "discrete_holds_s": [
+          1800,
+          1800
+        ],
+        "overhold_min": 1.48,
+        "missed_by_60m_cap": false,
+        "short_hold_le_25m": false
+      },
+      {
+        "case": "camp_0900PST",
+        "village": "Cole Miller Road / Stoney Brook Lane",
+        "k_needed": 2,
+        "corridors": [
+          "Clark Road (G3_1000m:3)",
+          "Clark Road (G3_1000m:7)"
+        ],
+        "exact_holds_s": [
+          1752,
+          1759
+        ],
+        "exact_holds_min": [
+          29.2,
+          29.32
+        ],
+        "discrete_holds_s": [
+          1800,
+          1800
+        ],
+        "overhold_min": 1.48,
+        "missed_by_60m_cap": false,
+        "short_hold_le_25m": false
+      },
+      {
+        "case": "camp_0900PST",
+        "village": "Dry Creek Road / Good View Drive",
+        "k_needed": 2,
+        "corridors": [
+          "Clark Road (G3_1000m:3)",
+          "Clark Road (G3_1000m:7)"
+        ],
+        "exact_holds_s": [
+          1752,
+          1759
+        ],
+        "exact_holds_min": [
+          29.2,
+          29.32
+        ],
+        "discrete_holds_s": [
+          1800,
+          1800
+        ],
+        "overhold_min": 1.48,
+        "missed_by_60m_cap": false,
+        "short_hold_le_25m": false
+      },
+      {
+        "case": "camp_0900PST",
+        "village": "Clear Creek Cemetery Road",
+        "k_needed": 2,
+        "corridors": [
+          "Clark Road (G3_1000m:3)",
+          "Clark Road (G3_1000m:7)"
+        ],
+        "exact_holds_s": [
+          1752,
+          1759
+        ],
+        "exact_holds_min": [
+          29.2,
+          29.32
+        ],
+        "discrete_holds_s": [
+          1800,
+          1800
+        ],
+        "overhold_min": 1.48,
+        "missed_by_60m_cap": false,
+        "short_hold_le_25m": false
+      },
+      {
+        "case": "camp_0900PST",
+        "village": "Airport Road / Carousel Way",
+        "k_needed": 2,
+        "corridors": [
+          "Clark Road (G3_1000m:3)",
+          "Clark Road (G3_1000m:7)"
+        ],
+        "exact_holds_s": [
+          1752,
+          1759
+        ],
+        "exact_holds_min": [
+          29.2,
+          29.32
+        ],
+        "discrete_holds_s": [
+          1800,
+          1800
+        ],
+        "overhold_min": 1.48,
+        "missed_by_60m_cap": false,
+        "short_hold_le_25m": false
+      }
+    ]
+  }
+}

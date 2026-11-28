@@ -185,20 +185,30 @@ class FleetContext:
         self.cfg = cfg
         self.H = g_corr.H
 
-        # Identify threatened target villages: not already burning at t=0, and either:
-        # - trapped at baseline (baseline_leave_by is None), OR
-        # - fire reaches village within H (fire_arrival_s is not None and <= H), OR
-        # - baseline leave-by is cut below fire-free leave-by (or < H - 1800)
-        self.free_g = self._compute_free_graph()
-        self.free_back = _baseline_backward_permanent(self.free_g, set(snap.task.shelters))
-        self.free_leave_by: dict[int, int | None] = {}
-        for v in snap.task.villages:
-            best_lb = -1
-            for j in self.free_g.out[v]:
-                if self.free_back[j] >= 0:
-                    best_lb = max(best_lb, self.free_back[j] - self.free_g.D[j])
-            self.free_leave_by[v] = best_lb if best_lb >= 0 else None
+        # Cache static fire-free graph and shortest-path matrices on snap.extra (invariant across G1-G4 & K/F/C)
+        scache = snap.extra.setdefault("_static_fleet_cache", {})
+        if "free_g" not in scache:
+            free_g = self._compute_free_graph()
+            free_back = _baseline_backward_permanent(free_g, set(snap.task.shelters))
+            free_lb: dict[int, int | None] = {}
+            for v in snap.task.villages:
+                best_lb = -1
+                for j in free_g.out[v]:
+                    if free_back[j] >= 0:
+                        best_lb = max(best_lb, free_back[j] - free_g.D[j])
+                free_lb[v] = best_lb if best_lb >= 0 else None
+            scache["free_g"] = free_g
+            scache["free_back"] = free_back
+            scache["free_leave_by"] = free_lb
+            scache["v_top_sh"] = {}
+            scache["free_v_to_sh"] = {}
+            scache["free_hub_to_v"] = {}
 
+        self.free_g = scache["free_g"]
+        self.free_back = scache["free_back"]
+        self.free_leave_by = scache["free_leave_by"]
+
+        # Threatened target set depends ONLY on baseline graph & fire arrival (100% invariant across G1-G4!)
         self.threatened_villages: list[int] = []
         for v in snap.task.villages:
             vm = snap.village_meta[v]
@@ -208,9 +218,7 @@ class FleetContext:
             flb = self.free_leave_by[v]
             is_cut = (lb0 is None) or (vm.fire_arrival_s is not None) or (flb is not None and lb0 < flb)
             if is_cut:
-                # Keep if baseline feasible OR unlockable by some hyperedge in hg
-                if lb0 is not None or bool(hg.pareto_unlock_by_village[v]):
-                    self.threatened_villages.append(v)
+                self.threatened_villages.append(v)
 
         # Crew reachability for every corridor
         self.crew_reach = compute_crew_reachability(g_corr, snap.staging_depots)
@@ -222,28 +230,26 @@ class FleetContext:
             self.admissible_corridors = sorted(g_corr.corridors.keys())
         self.admissible_set = set(self.admissible_corridors)
 
-        # Static shortest-path drive times:
-        # 1. From each staging depot & top shelters -> threatened villages (for fast surrogate)
-        # 2. From each threatened village -> top-5 nearest safe shelters
-        self.village_top_shelters: dict[int, list[tuple[int, int]]] = {}  # v -> [(shelter_node, free_drive_s)]
-        sh_set = set(snap.task.shelters)
-        # Reverse Dijkstra from each threatened village? Faster: Dijkstra from each village on free_g!
-        self.free_v_to_sh: dict[int, dict[int, int]] = {}
-        self.free_hub_to_v: dict[int, dict[int, int]] = {}
+        # Static shortest-path drive times (reused across corridor abstractions & sensitivity sweeps)
+        self.village_top_shelters = scache["v_top_sh"]
+        self.free_v_to_sh = scache["free_v_to_sh"]
+        self.free_hub_to_v = scache["free_hub_to_v"]
         active_shelters: set[int] = set(snap.staging_depots)
         for v in self.threatened_villages:
-            dist_v = self._static_dijkstra(v)
-            sh_cands = [(dist_v[s], s) for s in snap.task.shelters if dist_v[s] < INF_TIME]
-            sh_cands.sort()
-            top_sh = [(s, d) for d, s in sh_cands[:6]]
-            self.village_top_shelters[v] = top_sh
-            self.free_v_to_sh[v] = {s: d for s, d in top_sh}
-            for s, _ in top_sh:
+            if v not in self.village_top_shelters:
+                dist_v = self._static_dijkstra(v)
+                sh_cands = [(dist_v[s], s) for s in snap.task.shelters if dist_v[s] < INF_TIME]
+                sh_cands.sort()
+                top_sh = [(s, d) for d, s in sh_cands[:6]]
+                self.village_top_shelters[v] = top_sh
+                self.free_v_to_sh[v] = {s: d for s, d in top_sh}
+            for s, _ in self.village_top_shelters[v]:
                 active_shelters.add(s)
 
         for hub in active_shelters:
-            dist_h = self._static_dijkstra(hub)
-            self.free_hub_to_v[hub] = {v: dist_h[v] for v in self.threatened_villages if dist_h[v] < INF_TIME}
+            if hub not in self.free_hub_to_v:
+                dist_h = self._static_dijkstra(hub)
+                self.free_hub_to_v[hub] = {v: dist_h[v] for v in self.threatened_villages if dist_h[v] < INF_TIME}
 
         # Precompute baseline schedule once (for computing unlocked villages & additional pickups!)
         self.baseline_schedule = self.certify_schedule({}, mode="coupled")
@@ -1237,8 +1243,19 @@ def select_exact_ilp(ctx: FleetContext) -> FleetScheduleResult:
             best_res = r
             best_holds = ch
 
-    res = _prune_wasted_holds(ctx, best_holds)
+    # Preserve inc_res if no strictly better candidate was found (avoids re-sorting loss on already-pruned incumbent)
+    if best_res is inc_res:
+        res = inc_res
+    else:
+        cand_pruned = _prune_wasted_holds(ctx, best_holds)
+        if (cand_pruned.certified_pickups, len(cand_pruned.villages_served), cand_pruned.residents_transported) >= (
+            inc_res.certified_pickups, len(inc_res.villages_served), inc_res.residents_transported
+        ):
+            res = cand_pruned
+        else:
+            res = inc_res
     res.wall_s = round(time.perf_counter() - t0, 4)
+    res.extra = dict(res.extra)
     res.extra.update({
         "algorithm": "EXACT_ILP",
         "ilp_status": ilp_status,

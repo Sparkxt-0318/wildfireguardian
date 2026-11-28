@@ -336,6 +336,90 @@ def build_corridors_g3(
     return g3, meta
 
 
+def build_corridors_g3_reach_aware(
+    g: DynamicGraph,
+    length_budget_m: float,
+    crew_node_arrival_s: list[int],
+    buffer_s: int = 900,
+    protected_nodes: set[int] | None = None,
+) -> tuple[DynamicGraph, dict]:
+    """Reachability-aware G3(L): prevents temporal smearing / reachability poisoning by
+    keeping crew-reachable edges (earliest_block_s - min(t_u, t_v) >= buffer_s) in their own
+    contiguous clusters separate from already-imminent unreachable edges."""
+    segs, _ = _extract_physical_segments(g)
+    threatened = [s for s in segs if s.earliest_future_block_s is not None]
+    prot = set() if protected_nodes is None else set(protected_nodes)
+
+    seg_reach: dict[int, bool] = {}
+    for s in threatened:
+        tu = crew_node_arrival_s[s.u]
+        tv = crew_node_arrival_s[s.v]
+        t_c = tu if tu < tv else tv
+        eb = s.earliest_future_block_s
+        seg_reach[s.seg_id] = (eb is not None and t_c < (1 << 45) and (eb - t_c) >= buffer_s)
+
+    node_to_tsegs: dict[int, list[int]] = {}
+    for s in threatened:
+        node_to_tsegs.setdefault(s.u, []).append(s.seg_id)
+        node_to_tsegs.setdefault(s.v, []).append(s.seg_id)
+
+    ordered = sorted(
+        threatened,
+        key=lambda s: (0 if seg_reach[s.seg_id] else 1, s.earliest_future_block_s, s.road_name or "", s.seg_id),
+    )
+    assigned: set[int] = set()
+    groups: list[list[_PhysicalSeg]] = []
+
+    for seed in ordered:
+        if seed.seg_id in assigned:
+            continue
+        assigned.add(seed.seg_id)
+        grp = [seed]
+        cur_len = seed.length_m
+        seed_t = seed.earliest_future_block_s
+        seed_r = seg_reach[seed.seg_id]
+        grp_ways = {seed.source_way} if seed.source_way is not None else set()
+        grp_names = {seed.road_name} if seed.road_name else set()
+        frontier_nodes = {seed.u, seed.v}
+
+        while cur_len < length_budget_m:
+            best_cand = None
+            best_key = None
+            for fn in list(frontier_nodes):
+                for nsid in node_to_tsegs.get(fn, ()):
+                    if nsid in assigned or seg_reach[nsid] != seed_r:
+                        continue
+                    cand = segs[nsid]
+                    if cur_len + cand.length_m > length_budget_m:
+                        continue
+                    same_way = 0 if (cand.source_way is not None and cand.source_way in grp_ways) else 1
+                    same_name = 0 if (cand.road_name and cand.road_name in grp_names) else 1
+                    dt = abs((cand.earliest_future_block_s or 0) - (seed_t or 0))
+                    cross_poi = 1 if (fn in prot and same_name == 1) else 0
+                    key = (cross_poi, same_way, same_name, dt, cand.length_m, cand.seg_id)
+                    if best_key is None or key < best_key:
+                        best_key = key
+                        best_cand = cand
+            if best_cand is None:
+                break
+            assigned.add(best_cand.seg_id)
+            grp.append(best_cand)
+            cur_len += best_cand.length_m
+            if best_cand.source_way is not None:
+                grp_ways.add(best_cand.source_way)
+            if best_cand.road_name:
+                grp_names.add(best_cand.road_name)
+            frontier_nodes.add(best_cand.u)
+            frontier_nodes.add(best_cand.v)
+        groups.append(grp)
+
+    label = f"G3r_{int(length_budget_m)}m"
+    g3r = _attach_groups(g, label, groups)
+    meta = _summarize_abstraction(label, segs, g3r)
+    meta["length_budget_m"] = length_budget_m
+    return g3r, meta
+
+
 # ---------------------------------------------------------------------------
 # G4: Articulation / bridge bottlenecks disconnecting villages from all shelters
 # ---------------------------------------------------------------------------
