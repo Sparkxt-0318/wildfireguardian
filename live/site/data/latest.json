@@ -1,5 +1,5 @@
 {
- "ahi_ok": null,
+ "ahi_ok": true,
  "alerts": {
   "channels": [],
   "messages": [],
@@ -1385,14 +1385,153 @@
   "firms_all": 0,
   "firms_kept": 0
  },
- "fires": [],
+ "fires": [
+  {
+   "address": "경상북도 봉화군 소천면 서천리",
+   "area": {
+    "centroid": {
+     "lat": 36.86373,
+     "lon": 129.01615,
+     "x": 1135145.9,
+     "y": 1875013.5
+    },
+    "discs": [
+     {
+      "r_m": 375.0,
+      "src": "KFS report",
+      "t_utc": "2026-11-29T09:20:19Z",
+      "x": 1135145.9,
+      "y": 1875013.5
+     }
+    ],
+    "evidence_age_min": 17.7,
+    "latest_member_utc": "2026-11-29T09:20:19Z",
+    "n_by_src": {
+     "KFS report": 1
+    },
+    "n_candidates": 0,
+    "n_ignored_far": 0,
+    "n_ignored_persistent": 0,
+    "n_members": 1
+   },
+   "cause": {
+    "changes": [],
+    "first_reported_utc": "2026-11-29T09:20:19Z",
+    "first_seen_utc": "2026-11-29T09:38:00Z",
+    "ignition_points": null,
+    "source_fields": [],
+    "status": "not_reported",
+    "status_word": null,
+    "text": null
+   },
+   "cause_history": {
+    "by_cause": {
+     "건축물 실화": 4,
+     "군사훈련": 1,
+     "기타": 9,
+     "농산폐기물 태우기": 3,
+     "담뱃불 실화": 4,
+     "방화": 1,
+     "산업현장 실화": 1,
+     "성묘객 실화": 1,
+     "쓰레기 태우기": 7,
+     "원인 미상": 6,
+     "입산자 실화": 12
+    },
+    "month": 11,
+    "n_fires": 49,
+    "province": "gyeongbuk",
+    "retrieved": "2026-11-21",
+    "source": "산림청 국가산불정보시스템 산불통계 (selectStatallList.do)",
+    "source_page": "https://fd.forest.go.kr/ffas/pubConn/movePage/sub3.do",
+    "years": [
+     2016,
+     2025
+    ]
+   },
+   "flags": {
+    "gfs_complete": true,
+    "gfs_cycle_utc": "2026-11-29T00:00:00Z",
+    "gust": {
+     "level_g_k2_ms": 8.3,
+     "max_gust_ms": 10.2,
+     "reason": null,
+     "state": false,
+     "threshold_ms": 20.0
+    },
+    "issue_hour_utc": "2026-11-29T09:00:00Z",
+    "oor": {
+     "lowest_predictor": "w850_ms",
+     "p": {
+      "gust_ms": 0.15655275609151126,
+      "hdw": 0.9831775930980647,
+      "rhmin_pct": 0.9710747845737451,
+      "w850_ms": 0.004251700680272108
+     },
+     "partial": true,
+     "score": 0.004251700680272108,
+     "state": true,
+     "tau": 0.010728508563521567
+    },
+    "predictor_note": null,
+    "predictors": {
+     "gust_ms": 10.2046,
+     "hdw": 11.2512,
+     "prior3_km": null,
+     "rhmin_pct": 50.1,
+     "w850_ms": 24.021
+    }
+   },
+   "id": "518704",
+   "margin": {
+    "arm": "MEASURED",
+    "class": "all",
+    "prior3_km": null,
+    "r5_km": 3.8,
+    "r8_km": 5.0
+   },
+   "point": {
+    "lat": 36.863730000290154,
+    "lon": 129.01615000005873
+   },
+   "publish_numbers": false,
+   "report_utc": "2026-11-29T09:20:19Z",
+   "villages_affected": 0,
+   "withheld": [
+    "FIRMS_MISSING",
+    "OUT_OF_RANGE"
+   ],
+   "zone": {
+    "regions_reached": []
+   }
+  }
+ ],
  "firms_ok": false,
  "gfs_ok": true,
  "inputs": {
+  "ahi": {
+   "bytes": 5174,
+   "bytes_downloaded": 61733430,
+   "error": null,
+   "fetched_utc": "2026-11-29T09:38:05Z",
+   "file": "ahi_pixels.json",
+   "http_status": 200,
+   "ok": true,
+   "scans_expected": 32,
+   "scans_missing": 2,
+   "scans_read": 30,
+   "sha256": "ad54e43e684ddbc8faaf608f2d44ee904be4f59762b1b022ac0fe730fbb66702",
+   "source": "ahi",
+   "url": "https://noaa-himawari9.s3.amazonaws.com/AHI-L1b-Japan",
+   "window_utc": [
+    "2026-11-29T08:20:19Z",
+    "2026-11-29T09:38:00Z"
+   ]
+  },
   "firms:MODIS_NRT": {
    "bytes": null,
    "error": "no FIRMS map key (secret FIRMS_MAP_KEY empty, no key file)",
-   "fetched_utc": "2026-11-29T09:07:58Z",
+   "fetched_utc": "2026-11-29T09:38:05Z",
    "file": null,
    "http_status": 0,
    "ok": false,
@@ -1403,7 +1542,7 @@
   "firms:VIIRS_NOAA20_NRT": {
    "bytes": null,
    "error": "no FIRMS map key (secret FIRMS_MAP_KEY empty, no key file)",
-   "fetched_utc": "2026-11-29T09:07:58Z",
+   "fetched_utc": "2026-11-29T09:38:05Z",
    "file": null,
    "http_status": 0,
    "ok": false,
@@ -1414,7 +1553,7 @@
   "firms:VIIRS_NOAA21_NRT": {
    "bytes": null,
    "error": "no FIRMS map key (secret FIRMS_MAP_KEY empty, no key file)",
-   "fetched_utc": "2026-11-29T09:07:58Z",
+   "fetched_utc": "2026-11-29T09:38:05Z",
    "file": null,
    "http_status": 0,
    "ok": false,
@@ -1425,7 +1564,7 @@
   "firms:VIIRS_SNPP_NRT": {
    "bytes": null,
    "error": "no FIRMS map key (secret FIRMS_MAP_KEY empty, no key file)",
-   "fetched_utc": "2026-11-29T09:07:58Z",
+   "fetched_utc": "2026-11-29T09:38:05Z",
    "file": null,
    "http_status": 0,
    "ok": false,
@@ -1448,20 +1587,20 @@
    "url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.20261129/00/atmos/gfs.t00z.pgrb2.0p25.f006…f018"
   },
   "kfs": {
-   "bytes": 3284,
+   "bytes": 3849,
    "error": null,
-   "fetched_utc": "2026-11-29T09:07:57Z",
+   "fetched_utc": "2026-11-29T09:38:04Z",
    "file": "kfs.json",
    "http_status": 200,
    "ok": true,
-   "sha256": "8ffa1dad06d86f6818f3dfef1eab095fd0303855f1d945a37ac1419a08a7f34f",
+   "sha256": "af0534848789d780181bafe29d48383c165db4434806c2151344e6ed88f18dd0",
    "source": "kfs",
    "url": "https://fd.forest.go.kr/ffas/pubConn/selectPublicFireShowList.do"
   }
  },
  "issue_hour_utc": "2026-11-29T09:00:00Z",
- "issue_kst": "2026-11-29 18:07",
- "issue_utc": "2026-11-29T09:07:00Z",
+ "issue_kst": "2026-11-29 18:38",
+ "issue_utc": "2026-11-29T09:38:00Z",
  "kfs_ok": true,
  "listed": [
   {
@@ -1578,6 +1717,29 @@
    "status": "진화완료",
    "status_code": "03",
    "step": "초기 대응"
+  },
+  {
+   "address": "경상북도 봉화군 소천면 서천리",
+   "cause": {
+    "changes": [],
+    "first_reported_utc": "2026-11-29T09:20:19Z",
+    "first_seen_utc": "2026-11-29T09:38:00Z",
+    "ignition_points": null,
+    "source_fields": [],
+    "status": "not_reported",
+    "status_word": null,
+    "text": null
+   },
+   "contained_pct": null,
+   "id": "518704",
+   "in_scope": true,
+   "lat": 36.863730000290154,
+   "lgdng_cd": "4792035025",
+   "lon": 129.01615000005873,
+   "report_utc": "2026-11-29T09:20:19Z",
+   "status": "진화중",
+   "status_code": "02",
+   "step": "초기 대응"
   }
  ],
  "notice": {
@@ -1588,12 +1750,12 @@
  "regions": {},
  "run": {
   "commit": "d311d5f77e14fac91d5437302d9c1a19e965c4a4",
-  "compute_finished_utc": "2026-11-29T09:07:59Z",
+  "compute_finished_utc": "2026-11-29T09:38:56Z",
   "event": "workflow_dispatch",
-  "fetch_finished_utc": "2026-11-29T09:07:58Z",
+  "fetch_finished_utc": "2026-11-29T09:38:56Z",
   "replay": false,
   "trigger": "relay",
-  "workflow_run": "https://github.com/Sparkxt-0318/wildfireguardian/actions/runs/46245797195"
+  "workflow_run": "https://github.com/Sparkxt-0318/wildfireguardian/actions/runs/46248290059"
  },
  "schema": "wfg.live.record/1",
  "settings_sha256": "e7556c207f1f415fe51eee99cb1839c661b24c264c1f266a34e12b5f93161da1",
