@@ -1392,7 +1392,7 @@
   "firms:MODIS_NRT": {
    "bytes": null,
    "error": "no FIRMS map key (secret FIRMS_MAP_KEY empty, no key file)",
-   "fetched_utc": "2026-11-29T05:08:07Z",
+   "fetched_utc": "2026-11-29T05:38:05Z",
    "file": null,
    "http_status": 0,
    "ok": false,
@@ -1403,7 +1403,7 @@
   "firms:VIIRS_NOAA20_NRT": {
    "bytes": null,
    "error": "no FIRMS map key (secret FIRMS_MAP_KEY empty, no key file)",
-   "fetched_utc": "2026-11-29T05:08:07Z",
+   "fetched_utc": "2026-11-29T05:38:05Z",
    "file": null,
    "http_status": 0,
    "ok": false,
@@ -1414,7 +1414,7 @@
   "firms:VIIRS_NOAA21_NRT": {
    "bytes": null,
    "error": "no FIRMS map key (secret FIRMS_MAP_KEY empty, no key file)",
-   "fetched_utc": "2026-11-29T05:08:07Z",
+   "fetched_utc": "2026-11-29T05:38:05Z",
    "file": null,
    "http_status": 0,
    "ok": false,
@@ -1425,7 +1425,7 @@
   "firms:VIIRS_SNPP_NRT": {
    "bytes": null,
    "error": "no FIRMS map key (secret FIRMS_MAP_KEY empty, no key file)",
-   "fetched_utc": "2026-11-29T05:08:07Z",
+   "fetched_utc": "2026-11-29T05:38:05Z",
    "file": null,
    "http_status": 0,
    "ok": false,
@@ -1448,20 +1448,20 @@
    "url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.20261129/00/atmos/gfs.t00z.pgrb2.0p25.f006…f018"
   },
   "kfs": {
-   "bytes": 1400,
+   "bytes": 1975,
    "error": null,
-   "fetched_utc": "2026-11-29T05:08:06Z",
+   "fetched_utc": "2026-11-29T05:38:04Z",
    "file": "kfs.json",
    "http_status": 200,
    "ok": true,
-   "sha256": "ca51b516278cac3d217accefab7860ffc211afad86c2087a65abd71c9ddfa93d",
+   "sha256": "8ee312a11f691964f5951996ab82c09d76f1d849826e9c79c0bb129efd96c4d1",
    "source": "kfs",
    "url": "https://fd.forest.go.kr/ffas/pubConn/selectPublicFireShowList.do"
   }
  },
  "issue_hour_utc": "2026-11-29T05:00:00Z",
- "issue_kst": "2026-11-29 14:08",
- "issue_utc": "2026-11-29T05:08:00Z",
+ "issue_kst": "2026-11-29 14:38",
+ "issue_utc": "2026-11-29T05:38:00Z",
  "kfs_ok": true,
  "listed": [
   {
@@ -1509,6 +1509,29 @@
    "status": "진화완료",
    "status_code": "03",
    "step": "초기 대응"
+  },
+  {
+   "address": "경기도 화성시 만세구 남양읍 장전리",
+   "cause": {
+    "changes": [],
+    "first_reported_utc": "2026-11-29T04:59:13Z",
+    "first_seen_utc": "2026-11-29T05:38:00Z",
+    "ignition_points": null,
+    "source_fields": [],
+    "status": "not_reported",
+    "status_word": null,
+    "text": null
+   },
+   "contained_pct": null,
+   "id": "518384",
+   "in_scope": false,
+   "lat": 37.26223369863593,
+   "lgdng_cd": "4159125631",
+   "lon": 126.82871676322736,
+   "report_utc": "2026-11-29T04:59:13Z",
+   "status": "진화중",
+   "status_code": "02",
+   "step": "초기 대응"
   }
  ],
  "notice": {
@@ -1519,12 +1542,12 @@
  "regions": {},
  "run": {
   "commit": "d311d5f77e14fac91d5437302d9c1a19e965c4a4",
-  "compute_finished_utc": "2026-11-29T05:08:21Z",
+  "compute_finished_utc": "2026-11-29T05:38:06Z",
   "event": "workflow_dispatch",
-  "fetch_finished_utc": "2026-11-29T05:08:19Z",
+  "fetch_finished_utc": "2026-11-29T05:38:05Z",
   "replay": false,
   "trigger": "relay",
-  "workflow_run": "https://github.com/Sparkxt-0318/wildfireguardian/actions/runs/46227723330"
+  "workflow_run": "https://github.com/Sparkxt-0318/wildfireguardian/actions/runs/46229917984"
  },
  "schema": "wfg.live.record/1",
  "settings_sha256": "e7556c207f1f415fe51eee99cb1839c661b24c264c1f266a34e12b5f93161da1",

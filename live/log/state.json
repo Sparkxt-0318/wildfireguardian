@@ -658,6 +658,17 @@
      "utc": "2026-11-28T17:08:00Z"
     }
    ]
+  },
+  "518384": {
+   "first_seen_utc": "2026-11-29T05:38:00Z",
+   "history": [
+    {
+     "ignition_points": null,
+     "status": "not_reported",
+     "text": null,
+     "utc": "2026-11-29T05:38:00Z"
+    }
+   ]
   }
  }
 }
