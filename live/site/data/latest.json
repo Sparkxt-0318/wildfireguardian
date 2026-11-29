@@ -1392,7 +1392,7 @@
   "firms:MODIS_NRT": {
    "bytes": null,
    "error": "no FIRMS map key (secret FIRMS_MAP_KEY empty, no key file)",
-   "fetched_utc": "2026-11-29T06:07:59Z",
+   "fetched_utc": "2026-11-29T06:37:52Z",
    "file": null,
    "http_status": 0,
    "ok": false,
@@ -1403,7 +1403,7 @@
   "firms:VIIRS_NOAA20_NRT": {
    "bytes": null,
    "error": "no FIRMS map key (secret FIRMS_MAP_KEY empty, no key file)",
-   "fetched_utc": "2026-11-29T06:07:59Z",
+   "fetched_utc": "2026-11-29T06:37:52Z",
    "file": null,
    "http_status": 0,
    "ok": false,
@@ -1414,7 +1414,7 @@
   "firms:VIIRS_NOAA21_NRT": {
    "bytes": null,
    "error": "no FIRMS map key (secret FIRMS_MAP_KEY empty, no key file)",
-   "fetched_utc": "2026-11-29T06:07:59Z",
+   "fetched_utc": "2026-11-29T06:37:52Z",
    "file": null,
    "http_status": 0,
    "ok": false,
@@ -1425,7 +1425,7 @@
   "firms:VIIRS_SNPP_NRT": {
    "bytes": null,
    "error": "no FIRMS map key (secret FIRMS_MAP_KEY empty, no key file)",
-   "fetched_utc": "2026-11-29T06:07:59Z",
+   "fetched_utc": "2026-11-29T06:37:52Z",
    "file": null,
    "http_status": 0,
    "ok": false,
@@ -1448,20 +1448,20 @@
    "url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.20261129/00/atmos/gfs.t00z.pgrb2.0p25.f006…f018"
   },
   "kfs": {
-   "bytes": 2549,
+   "bytes": 3284,
    "error": null,
-   "fetched_utc": "2026-11-29T06:07:58Z",
+   "fetched_utc": "2026-11-29T06:37:51Z",
    "file": "kfs.json",
    "http_status": 200,
    "ok": true,
-   "sha256": "2190cdbe3906893099b6f90e011ca78e27058310e7f3bcc7a0943e4b14c82fb6",
+   "sha256": "8ffa1dad06d86f6818f3dfef1eab095fd0303855f1d945a37ac1419a08a7f34f",
    "source": "kfs",
    "url": "https://fd.forest.go.kr/ffas/pubConn/selectPublicFireShowList.do"
   }
  },
  "issue_hour_utc": "2026-11-29T06:00:00Z",
- "issue_kst": "2026-11-29 15:07",
- "issue_utc": "2026-11-29T06:07:00Z",
+ "issue_kst": "2026-11-29 15:37",
+ "issue_utc": "2026-11-29T06:37:00Z",
  "kfs_ok": true,
  "listed": [
   {
@@ -1522,15 +1522,15 @@
     "status_word": null,
     "text": null
    },
-   "contained_pct": null,
+   "contained_pct": 100,
    "id": "518384",
    "in_scope": false,
    "lat": 37.26223369863593,
    "lgdng_cd": "4159125631",
    "lon": 126.82871676322736,
    "report_utc": "2026-11-29T04:59:13Z",
-   "status": "진화중",
-   "status_code": "02",
+   "status": "진화완료",
+   "status_code": "03",
    "step": "초기 대응"
   },
   {
@@ -1552,8 +1552,31 @@
    "lgdng_cd": "3611037034",
    "lon": 127.17561356071488,
    "report_utc": "2026-11-29T05:49:07Z",
-   "status": "진화중",
-   "status_code": "02",
+   "status": "진화완료",
+   "status_code": "03",
+   "step": "초기 대응"
+  },
+  {
+   "address": "경기도 파주시 법원읍 가야리",
+   "cause": {
+    "changes": [],
+    "first_reported_utc": "2026-11-29T05:09:06Z",
+    "first_seen_utc": "2026-11-29T06:37:00Z",
+    "ignition_points": null,
+    "source_fields": [],
+    "status": "not_reported",
+    "status_word": null,
+    "text": null
+   },
+   "contained_pct": null,
+   "id": "518524",
+   "in_scope": false,
+   "lat": 37.86134939319289,
+   "lgdng_cd": "4148025623",
+   "lon": 126.87288798545562,
+   "report_utc": "2026-11-29T05:09:06Z",
+   "status": "진화완료",
+   "status_code": "03",
    "step": "초기 대응"
   }
  ],
@@ -1565,12 +1588,12 @@
  "regions": {},
  "run": {
   "commit": "d311d5f77e14fac91d5437302d9c1a19e965c4a4",
-  "compute_finished_utc": "2026-11-29T06:08:00Z",
+  "compute_finished_utc": "2026-11-29T06:37:53Z",
   "event": "workflow_dispatch",
-  "fetch_finished_utc": "2026-11-29T06:07:59Z",
+  "fetch_finished_utc": "2026-11-29T06:37:52Z",
   "replay": false,
   "trigger": "relay",
-  "workflow_run": "https://github.com/Sparkxt-0318/wildfireguardian/actions/runs/46232037251"
+  "workflow_run": "https://github.com/Sparkxt-0318/wildfireguardian/actions/runs/46234278465"
  },
  "schema": "wfg.live.record/1",
  "settings_sha256": "e7556c207f1f415fe51eee99cb1839c661b24c264c1f266a34e12b5f93161da1",
