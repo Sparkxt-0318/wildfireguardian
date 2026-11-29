@@ -1404,7 +1404,7 @@
       "y": 1940120.0
      }
     ],
-    "evidence_age_min": 44.2,
+    "evidence_age_min": 74.2,
     "latest_member_utc": "2026-11-29T13:23:46Z",
     "n_by_src": {
      "KFS report": 1
@@ -1506,28 +1506,28 @@
  "gfs_ok": true,
  "inputs": {
   "ahi": {
-   "bytes": 7190,
-   "bytes_downloaded": 85030272,
+   "bytes": 8914,
+   "bytes_downloaded": 20225132,
    "error": null,
-   "fetched_utc": "2026-11-29T14:08:01Z",
+   "fetched_utc": "2026-11-29T14:38:07Z",
    "file": "ahi_pixels.json",
    "http_status": 200,
    "ok": true,
-   "scans_expected": 44,
-   "scans_missing": 2,
-   "scans_read": 42,
-   "sha256": "6e03540f34bb56645be205e6cc5637836e3e098e91eaaa2c05f5a275091723a0",
+   "scans_expected": 56,
+   "scans_missing": 4,
+   "scans_read": 52,
+   "sha256": "34f310cc4ff1d1d5423954e318a65eb5aab42a340ac6a821271c8d972f62004d",
    "source": "ahi",
    "url": "https://noaa-himawari9.s3.amazonaws.com/AHI-L1b-Japan",
    "window_utc": [
     "2026-11-29T12:23:46Z",
-    "2026-11-29T14:08:00Z"
+    "2026-11-29T14:38:00Z"
    ]
   },
   "firms:MODIS_NRT": {
    "bytes": null,
    "error": "no FIRMS map key (secret FIRMS_MAP_KEY empty, no key file)",
-   "fetched_utc": "2026-11-29T14:08:01Z",
+   "fetched_utc": "2026-11-29T14:38:07Z",
    "file": null,
    "http_status": 0,
    "ok": false,
@@ -1538,7 +1538,7 @@
   "firms:VIIRS_NOAA20_NRT": {
    "bytes": null,
    "error": "no FIRMS map key (secret FIRMS_MAP_KEY empty, no key file)",
-   "fetched_utc": "2026-11-29T14:08:01Z",
+   "fetched_utc": "2026-11-29T14:38:07Z",
    "file": null,
    "http_status": 0,
    "ok": false,
@@ -1549,7 +1549,7 @@
   "firms:VIIRS_NOAA21_NRT": {
    "bytes": null,
    "error": "no FIRMS map key (secret FIRMS_MAP_KEY empty, no key file)",
-   "fetched_utc": "2026-11-29T14:08:01Z",
+   "fetched_utc": "2026-11-29T14:38:07Z",
    "file": null,
    "http_status": 0,
    "ok": false,
@@ -1560,7 +1560,7 @@
   "firms:VIIRS_SNPP_NRT": {
    "bytes": null,
    "error": "no FIRMS map key (secret FIRMS_MAP_KEY empty, no key file)",
-   "fetched_utc": "2026-11-29T14:08:01Z",
+   "fetched_utc": "2026-11-29T14:38:07Z",
    "file": null,
    "http_status": 0,
    "ok": false,
@@ -1583,20 +1583,20 @@
    "url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.20261129/06/atmos/gfs.t06z.pgrb2.0p25.f006…f018"
   },
   "kfs": {
-   "bytes": 5095,
+   "bytes": 5096,
    "error": null,
-   "fetched_utc": "2026-11-29T14:08:00Z",
+   "fetched_utc": "2026-11-29T14:38:06Z",
    "file": "kfs.json",
    "http_status": 200,
    "ok": true,
-   "sha256": "463df99522ba1683cf0ad8b1f601b6e178c58e8de83f21ce731475931708f6b9",
+   "sha256": "c925b4177bb11d0c119d461ae489e2d9870bbc0a06c639ad28b86e7d4f365c25",
    "source": "kfs",
    "url": "https://fd.forest.go.kr/ffas/pubConn/selectPublicFireShowList.do"
   }
  },
  "issue_hour_utc": "2026-11-29T14:00:00Z",
- "issue_kst": "2026-11-29 23:08",
- "issue_utc": "2026-11-29T14:08:00Z",
+ "issue_kst": "2026-11-29 23:38",
+ "issue_utc": "2026-11-29T14:38:00Z",
  "kfs_ok": true,
  "listed": [
   {
@@ -1683,9 +1683,9 @@
    "contained_pct": null,
    "id": "518385",
    "in_scope": false,
-   "lat": 35.09754516067622,
+   "lat": 35.09826056964649,
    "lgdng_cd": "4824035028",
-   "lon": 127.99960260312699,
+   "lon": 127.99916272086658,
    "report_utc": "2026-11-29T13:41:06Z",
    "status": "진화중",
    "status_code": "02",
@@ -1792,12 +1792,12 @@
  "regions": {},
  "run": {
   "commit": "d311d5f77e14fac91d5437302d9c1a19e965c4a4",
-  "compute_finished_utc": "2026-11-29T14:08:39Z",
+  "compute_finished_utc": "2026-11-29T14:38:26Z",
   "event": "workflow_dispatch",
-  "fetch_finished_utc": "2026-11-29T14:08:38Z",
+  "fetch_finished_utc": "2026-11-29T14:38:26Z",
   "replay": false,
   "trigger": "relay",
-  "workflow_run": "https://github.com/Sparkxt-0318/wildfireguardian/actions/runs/46271038858"
+  "workflow_run": "https://github.com/Sparkxt-0318/wildfireguardian/actions/runs/46273811577"
  },
  "schema": "wfg.live.record/1",
  "settings_sha256": "e7556c207f1f415fe51eee99cb1839c661b24c264c1f266a34e12b5f93161da1",
