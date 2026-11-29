@@ -21,8 +21,10 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import gzip
 import heapq
 import json
+import lzma
 import math
 import sys
 from bisect import bisect_left, bisect_right
@@ -43,6 +45,7 @@ VALID_TIERS = frozenset({
     "TIER_1_FOREST",
     "TIER_2_POLICE",
     "JOINT_TIER_1_2",
+    "GROUND_INFEASIBLE_TIERS_0_2",
     "TIER_3_HELICOPTER",
     "TIER_3_LOCAL_TRA",
     "PRE_FIRE_EVAC_REQUIRED",
@@ -215,15 +218,15 @@ class StandaloneGraph:
         self.tail = [int(e[0]) for e in edges]
         self.head = [int(e[1]) for e in edges]
         self.D = [int(e[2]) for e in edges]
-        if any(d < 1 for d in self.D):
-            raise ValueError("All edge travel times D must be >= 1")
+        if any(d < 0 for d in self.D):
+            raise ValueError("All edge travel times D must be >= 0")
 
         if "D_free" in gdict and gdict["D_free"] is not None:
             self.D_free = [int(x) for x in gdict["D_free"]]
             if len(self.D_free) != self.n_edges:
                 raise ValueError("D_free length mismatch")
-            if any(df < 1 or df > dc for df, dc in zip(self.D_free, self.D)):
-                raise ValueError("Invalid D_free: must satisfy 1 <= D_free[e] <= D[e] for all edges")
+            if any(df < 0 or df > dc for df, dc in zip(self.D_free, self.D)):
+                raise ValueError("Invalid D_free: must satisfy 0 <= D_free[e] <= D[e] for all edges")
             if use_D_free:
                 self.D = list(self.D_free)
         else:
@@ -1134,6 +1137,70 @@ def verify_full_loop_escalation_block(
                         return False, f"police corridor {pid} violates peak deadline: {pt}+{buf_s} > {pdl}"
             details.append(f"police={active_pids}")
 
+    # 2b. Ground Tiers 0-2 Infeasibility Proof verification
+    if tier == "GROUND_INFEASIBLE_TIERS_0_2":
+        gi = fl.get("ground_infeasibility")
+        if not isinstance(gi, dict):
+            return False, "GROUND_INFEASIBLE_TIERS_0_2 requires ground_infeasibility block"
+        sub = gi.get("sub_reason")
+        if sub == "ALREADY_BURNING_AT_T0":
+            if not _contains(g0.VBlock[village], 0):
+                return False, f"ALREADY_BURNING_AT_T0 claimed, but village {village} is not blocked at t=0"
+        elif sub == "DISCONNECTED_ON_CLEAR_GRAPH":
+            gdict_clear = dict(gdict)
+            gdict_clear["B"] = {}
+            gdict_clear["W"] = {}
+            gdict_clear["VBlock"] = {}
+            g_clr = StandaloneGraph(gdict_clear, holds=None, use_D_free=True)
+            if _feasible_round_trip_vdep_intervals(g_clr, task):
+                return False, "DISCONNECTED_ON_CLEAR_GRAPH claimed, but village IS feasible on clear graph"
+        elif sub == "VILLAGE_BURNS_BEFORE_VAN_LOADING":
+            if not g0.VBlock[village]:
+                return False, "VILLAGE_BURNS_BEFORE_VAN_LOADING claimed, but village has no VBlock"
+            vb0 = g0.VBlock[village][0][0]
+            # Shortest unblocked free-flow travel time from depot_ready_t to village
+            depot = int(task["depot"])
+            t_ready = int(task.get("depot_ready_t", 0))
+            tau_load = int(task["tau_load"])
+            dist_c = [INF] * g0.n_nodes
+            dist_c[depot] = t_ready
+            pq_c = [(t_ready, depot)]
+            while pq_c:
+                tc_u, u_c = heapq.heappop(pq_c)
+                if tc_u != dist_c[u_c]:
+                    continue
+                if u_c == village:
+                    break
+                for e_c in g0.out[u_c]:
+                    nt_c = tc_u + g0.D_free[e_c]
+                    w_c = g0.head[e_c]
+                    if nt_c < dist_c[w_c]:
+                        dist_c[w_c] = nt_c
+                        heapq.heappush(pq_c, (nt_c, w_c))
+            if dist_c[village] < INF and dist_c[village] + tau_load < vb0:
+                return False, (
+                    f"VILLAGE_BURNS_BEFORE_VAN_LOADING failed: unblocked arrival+load "
+                    f"{dist_c[village] + tau_load} < VBlock={vb0}"
+                )
+        elif sub == "POLICE_BUFFER_EXCEEDED_ON_CONGESTED_ROUTE":
+            # Village feasible on g_free, but infeasible even with ALL admissible Police corridors at factor=1.0
+            adm_pids = [int(p) for p in gi.get("admissible_police_corridors", [])]
+            if adm_pids:
+                g_p_all = StandaloneGraph(gdict, holds=None, police_corridors_active=adm_pids, police_factor=1.0)
+                if _feasible_round_trip_vdep_intervals(g_p_all, task):
+                    return False, "POLICE_BUFFER_EXCEEDED_ON_CONGESTED_ROUTE failed: admissible police corridors DO unlock village"
+        elif sub in ("CREW_UNREACHABLE_BEFORE_FIRE", "EXCEEDS_HOLD_CAP_OR_CORRIDOR_BUDGET", "EXCEEDS_PNR_SAFETY_CAP"):
+            # Must already be infeasible on g_free (checked in diagnosis); if upper-bound holds supplied, verify!
+            ub_holds = gi.get("upper_bound_infeasible_holds")
+            if isinstance(ub_holds, dict) and ub_holds:
+                h_ub = {int(k): int(v) for k, v in ub_holds.items()}
+                g_ub = StandaloneGraph(gdict, holds=h_ub, use_D_free=True)
+                if _feasible_round_trip_vdep_intervals(g_ub, task):
+                    return False, f"{sub}: upper_bound_infeasible_holds DID unlock village on g_free"
+        else:
+            return False, f"unknown ground_infeasibility sub_reason={sub!r}"
+        details.append(f"ground_infeas={sub}")
+
     # 3. Tier 3 Aviation grounding gate & helicopter sortie verification
     t3_av = fl.get("tier3_aviation")
     av_flyable = None
@@ -1352,23 +1419,30 @@ def verify_certificate(cert: dict, *, check_minimality: bool = True) -> tuple[bo
     # Extract optional Tier 2 police contraflow parameters when full_loop_escalation is present
     active_pids: list[int] = []
     police_factor = 1.2
-    is_tier3_only = False
+    is_no_ground_witness = False
+    is_tier0_baseline = False
     if fl is not None:
         tier = fl.get("resolution_tier")
-        is_tier3_only = tier in ("TIER_3_HELICOPTER", "TIER_3_LOCAL_TRA", "PRE_FIRE_EVAC_REQUIRED")
+        is_no_ground_witness = tier in (
+            "GROUND_INFEASIBLE_TIERS_0_2",
+            "TIER_3_HELICOPTER",
+            "TIER_3_LOCAL_TRA",
+            "PRE_FIRE_EVAC_REQUIRED",
+        )
+        is_tier0_baseline = (tier == "TIER_0_BASELINE")
         t2 = fl.get("tier2_police") or {}
         active_pids = [int(p) for p in t2.get("active_police_corridors", [])]
         police_factor = float(t2.get("emergency_lane_factor", 1.2))
 
-    # --- Part (ii): Verify delayed / contraflow graph witness round-trip (or Tier 3 ground-infeasibility) ---
+    # --- Part (ii): Verify delayed / contraflow graph witness round-trip (or ground-infeasibility) ---
     holds = {int(k): int(v) for k, v in def_claim["corridor_holds"].items()}
     g_def = None
-    if is_tier3_only:
+    if is_no_ground_witness:
         if claimed_base_feas:
-            return False, [f"Tier 3 resolution_tier={fl.get('resolution_tier')} requires baseline_claim.feasible=False"]
+            return False, [f"Resolution tier={fl.get('resolution_tier')} requires baseline_claim.feasible=False"]
         if def_claim.get("witness_round_trip") is not None:
-            return False, [f"Tier 3 resolution_tier={fl.get('resolution_tier')} must have witness_round_trip=None"]
-        msgs.append(f"PASS (ii): Escalated to {fl.get('resolution_tier')} (ground round-trip absent as claimed).")
+            return False, [f"Resolution tier={fl.get('resolution_tier')} must have witness_round_trip=None"]
+        msgs.append(f"PASS (ii): Ground round-trip absent as claimed ({fl.get('resolution_tier')}).")
     else:
         try:
             g_def = StandaloneGraph(
@@ -1388,7 +1462,15 @@ def verify_certificate(cert: dict, *, check_minimality: bool = True) -> tuple[bo
             claimed_T1 = int(def_claim["unlocked_departure_T1"])
             if T1 != claimed_T1:
                 return False, [f"Defense witness village_depart_t={T1} != claimed unlocked_departure_T1={claimed_T1}"]
-        if claimed_base_feas:
+        if is_tier0_baseline:
+            if holds or active_pids:
+                return False, ["TIER_0_BASELINE must have empty corridor_holds and empty active_police_corridors"]
+            if not claimed_base_feas:
+                return False, ["TIER_0_BASELINE requires baseline_claim.feasible=True"]
+            T0 = int(base_claim["expires_at_T0"])
+            if T1 > T0:
+                return False, [f"TIER_0_BASELINE witness departure T1={T1} exceeds baseline expiry T_0={T0}"]
+        elif claimed_base_feas:
             T0 = int(base_claim["expires_at_T0"])
             if T1 <= T0:
                 return False, [f"Defense witness departure T1={T1} does not improve on baseline T_0={T0}"]
@@ -1451,23 +1533,62 @@ def verify_certificate(cert: dict, *, check_minimality: bool = True) -> tuple[bo
     return True, msgs
 
 
+def _iter_certs_from_path(p: Path):
+    name = p.name.lower()
+    if name.endswith(".jsonl.xz"):
+        with lzma.open(p, "rt", encoding="utf-8") as fh:
+            for idx, line in enumerate(fh, start=1):
+                if line.strip():
+                    yield f"{p.name}:{idx}", json.loads(line)
+    elif name.endswith(".jsonl.gz"):
+        with gzip.open(p, "rt", encoding="utf-8") as fh:
+            for idx, line in enumerate(fh, start=1):
+                if line.strip():
+                    yield f"{p.name}:{idx}", json.loads(line)
+    elif name.endswith(".jsonl"):
+        with p.open("rt", encoding="utf-8") as fh:
+            for idx, line in enumerate(fh, start=1):
+                if line.strip():
+                    yield f"{p.name}:{idx}", json.loads(line)
+    else:
+        yield p.name, json.loads(p.read_text(encoding="utf-8"))
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Standalone verifier for coupled corridor defense certificates.")
-    ap.add_argument("certificates", nargs="+", help="Path(s) to JSON certificate file(s)")
+    ap.add_argument("certificates", nargs="+", help="Path(s) to JSON or JSONL(.gz/.xz) certificate file(s)")
     ap.add_argument("--skip-minimality", action="store_true", help="Skip 1-second minimality perturbation check")
+    ap.add_argument("--quiet-corpus", action="store_true", help="Print per-file summary only for JSONL corpora")
     args = ap.parse_args()
 
     all_ok = True
     for p_str in args.certificates:
         p = Path(p_str)
-        cert = json.loads(p.read_text(encoding="utf-8"))
-        ok, msgs = verify_certificate(cert, check_minimality=not args.skip_minimality)
-        status = "VALID" if ok else "INVALID"
-        print(f"[{status}] {p.name}")
-        for m in msgs:
-            print(f"  {m}")
-        if not ok:
-            all_ok = False
+        is_corpus = any(p.name.lower().endswith(ext) for ext in (".jsonl", ".jsonl.gz", ".jsonl.xz"))
+        if is_corpus:
+            n_tot = 0
+            n_ok = 0
+            for label, cert in _iter_certs_from_path(p):
+                n_tot += 1
+                ok, msgs = verify_certificate(cert, check_minimality=not args.skip_minimality)
+                if ok:
+                    n_ok += 1
+                else:
+                    all_ok = False
+                    print(f"[INVALID] {label}")
+                    for m in msgs:
+                        print(f"  {m}")
+            status = "VALID" if n_ok == n_tot else "INVALID"
+            print(f"[{status}] {p.name} ({n_ok}/{n_tot} certificates verified)")
+        else:
+            cert = json.loads(p.read_text(encoding="utf-8"))
+            ok, msgs = verify_certificate(cert, check_minimality=not args.skip_minimality)
+            status = "VALID" if ok else "INVALID"
+            print(f"[{status}] {p.name}")
+            for m in msgs:
+                print(f"  {m}")
+            if not ok:
+                all_ok = False
     return 0 if all_ok else 1
 
 

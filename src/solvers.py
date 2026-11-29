@@ -543,7 +543,7 @@ def _reconstruct_outbound_perm(g: DynamicGraph, depot: int, t0: int, target: int
                 cur = prev
             legs.reverse()
             return legs
-        if t >= target_t:
+        if t > target_t:
             continue
         for j in g.succ_edges[e]:
             if t < B_start[j]:
@@ -619,7 +619,7 @@ def _reconstruct_outbound_general(
             legs.reverse()
             # Merge consecutive WAIT legs for compactness
             return _merge_waits(legs)
-        if t >= target_t:
+        if t > target_t:
             continue
         for j in g.out[u]:
             if last != -1 and (last, j) in g.forbidden:
@@ -1234,12 +1234,13 @@ def solve_p2_incremental(
     mode: str = "discrete",
     discrete_delays: tuple[int, ...] = (900, 1800, 3600),
     max_pairs: int | None = None,
+    max_triples: int | None = None,
     track_memory: bool = False,
 ) -> BlockingCorridorHypergraph:
     """Method P2: Incremental localized re-propagation upstream/downstream from modified corridor C.
 
     mode="discrete": evaluates over discrete_delays (directly comparable to P1).
-    mode="exact": binary search (k=1) and monotone Pareto sweep (k=2) to find exact Delta_t*.
+    mode="exact": binary search (k=1) and monotone Pareto sweep (k=2, k=3) to find exact Delta_t*.
     """
     if track_memory:
         tracemalloc.start()
@@ -1258,6 +1259,8 @@ def solve_p2_incremental(
     hyperedges: dict[int, list[Hyperedge]] = {v: [] for v in task.villages}
     pairs_checked = 0
     pairs_total = len(cids) * (len(cids) - 1) // 2
+    triples_checked = 0
+    triples_total = len(cids) * (len(cids) - 1) * (len(cids) - 2) // 6
 
     if mode == "discrete":
         delays_sorted = tuple(sorted(d for d in discrete_delays if d > 0))
@@ -1424,6 +1427,57 @@ def solve_p2_incremental(
                             pareto_unlock[v][(c1, c2)] = pts
                 if max_pairs is not None and pairs_checked >= max_pairs:
                     break
+        if k >= 3 and trapped:
+            stop_t = False
+            for i in range(len(cids)):
+                c1 = cids[i]
+                for j in range(i + 1, len(cids)):
+                    c2 = cids[j]
+                    for m in range(j + 1, len(cids)):
+                        if max_triples is not None and triples_checked >= max_triples:
+                            stop_t = True
+                            break
+                        c3 = cids[m]
+                        triples_checked += 1
+                        ch_max = ev.evaluate_holds({c1: H, c2: H, c3: H})
+                        cand_vs = [v for v in trapped if ch_max.get(v)]
+                        if not cand_vs:
+                            continue
+                        for v in cand_vs:
+                            m1 = (k1_min[(v, c1)] - 1) if (v, c1) in k1_min else H
+                            m2 = (k1_min[(v, c2)] - 1) if (v, c2) in k1_min else H
+                            m3 = (k1_min[(v, c3)] - 1) if (v, c3) in k1_min else H
+                            if m1 < 1 or m2 < 1 or m3 < 1:
+                                continue
+                            if not ev.evaluate_holds({c1: m1, c2: m2, c3: m3}).get(v):
+                                continue
+                            # Binary search minimal coordinatewise point anchored at (m1, m2, m3)
+                            lo1, hi1 = 1, m1
+                            while lo1 < hi1:
+                                mid = (lo1 + hi1) // 2
+                                if ev.evaluate_holds({c1: mid, c2: m2, c3: m3}).get(v):
+                                    hi1 = mid
+                                else:
+                                    lo1 = mid + 1
+                            lo2, hi2 = 1, m2
+                            while lo2 < hi2:
+                                mid = (lo2 + hi2) // 2
+                                if ev.evaluate_holds({c1: lo1, c2: mid, c3: m3}).get(v):
+                                    hi2 = mid
+                                else:
+                                    lo2 = mid + 1
+                            lo3, hi3 = 1, m3
+                            while lo3 < hi3:
+                                mid = (lo3 + hi3) // 2
+                                if ev.evaluate_holds({c1: lo1, c2: lo2, c3: mid}).get(v):
+                                    hi3 = mid
+                                else:
+                                    lo3 = mid + 1
+                            pareto_unlock[v].setdefault((c1, c2, c3), []).append((lo1, lo2, lo3))
+                    if stop_t:
+                        break
+                if stop_t:
+                    break
 
     elapsed_s = time.perf_counter() - t_start
     peak_bytes = 0
@@ -1448,6 +1502,8 @@ def solve_p2_incremental(
             "n_corridors": len(cids),
             "pairs_checked": pairs_checked,
             "pairs_total": pairs_total,
+            "triples_checked": triples_checked,
+            "triples_total": triples_total,
         },
     )
     hg.build_indices()
@@ -2005,12 +2061,25 @@ def solve_p3_general(
     return hg
 
 
+def _pareto_filter_nd(pts: list[tuple[int, ...]]) -> list[tuple[int, ...]]:
+    """Return strictly Pareto-minimal d-dimensional integer tuples sorted lexicographically."""
+    if not pts:
+        return []
+    uniq = sorted(set(pts))
+    out: list[tuple[int, ...]] = []
+    for p in uniq:
+        if any(all(q[i] <= p[i] for i in range(len(p))) for q in out):
+            continue
+        out.append(p)
+    return out
+
+
 def _pareto_filter_profile_map(
     raw: dict[tuple[int, ...], list[tuple[int, ...]]],
     *,
     baseline_feasible: bool,
 ) -> dict[tuple[int, ...], list[tuple[int, ...]]]:
-    """Extract strictly Pareto-minimal unlock profiles across |S|=0, 1, 2."""
+    """Extract strictly Pareto-minimal unlock profiles across |S|=0, 1, 2, 3, ..."""
     if baseline_feasible:
         return {(): [()]}
     out: dict[tuple[int, ...], list[tuple[int, ...]]] = {}
@@ -2030,6 +2099,33 @@ def _pareto_filter_profile_map(
             pf = _pareto_filter_2d(filt)
             if pf:
                 out[S] = pf
+    # Generalize cleanly for |S| >= 3: prune any point dominated by any proper subset profile in `out`
+    max_sz = max((len(S) for S in raw), default=0)
+    for sz in range(3, max_sz + 1):
+        for S, pts in raw.items():
+            if len(S) != sz:
+                continue
+            pos = {c: i for i, c in enumerate(S)}
+            # Collect proper subset profiles already accepted in `out`
+            sub_profiles: list[tuple[tuple[int, ...], list[tuple[int, ...]]]] = []
+            for S_sub, sub_pts in out.items():
+                if len(S_sub) < sz and all(c in pos for c in S_sub):
+                    sub_profiles.append((tuple(pos[c] for c in S_sub), sub_pts))
+            filt_nd: list[tuple[int, ...]] = []
+            for p in pts:
+                dominated = False
+                for idxs, sub_pts in sub_profiles:
+                    for sp in sub_pts:
+                        if all(sp[j] <= p[idxs[j]] for j in range(len(idxs))):
+                            dominated = True
+                            break
+                    if dominated:
+                        break
+                if not dominated:
+                    filt_nd.append(p)
+            pf_nd = _pareto_filter_nd(filt_nd)
+            if pf_nd:
+                out[S] = pf_nd
     return out
 
 
@@ -2092,6 +2188,8 @@ def solve_p3_prefix(
     f1_node: list[dict[int, list[tuple[int, int]]]] = [{} for _ in range(N)]
     f2_edge: list[dict[tuple[int, int], list[tuple[int, int, int]]]] = [{} for _ in range(E)]
     f2_node: list[dict[tuple[int, int], list[tuple[int, int, int]]]] = [{} for _ in range(N)]
+    f3_edge: list[dict[tuple[int, int, int], list[tuple[int, int, int, int]]]] = [{} for _ in range(E)] if k >= 3 else []
+    f3_node: list[dict[tuple[int, int, int], list[tuple[int, int, int, int]]]] = [{} for _ in range(N)] if k >= 3 else []
 
     def _f1_best_delta_at(e: int, c: int, t: int) -> int:
         """Smallest delta in f1_edge[e][c] with arrival <= t, or INF_TIME."""
@@ -2107,7 +2205,19 @@ def solve_p3_prefix(
                 break
         return best
 
-    f2_seeds: list[tuple[int, int, int, int, int, int]] = []  # (t, d1+d2, d1, d2, e, pair_idx)
+    def _f2_dom_at(e: int, pair: tuple[int, int], t: int, da: int, db: int) -> bool:
+        lst = f2_edge[e].get(pair)
+        if not lst:
+            return False
+        for ti, d1, d2 in lst:
+            if ti > t:
+                break
+            if d1 <= da and d2 <= db:
+                return True
+        return False
+
+    f2_seeds: list[tuple[int, int, int, int, int, tuple[int, int]]] = []
+    f3_seeds: list[tuple[int, int, int, int, int, int, tuple[int, int, int]]] = []
 
     if depot_ok and k >= 1:
         f1_best_d: dict[tuple[int, int], int] = {}
@@ -2233,13 +2343,79 @@ def solve_p3_prefix(
                             nd2 = max(d2, dj) if cj == c2 else d2
                             heapq.heappush(f2_pq, (arr, nd1 + nd2, nd1, nd2, j, pair))
                             pushes += 1
+                    elif k >= 3 and cj is not None:
+                        dj = t - bj + 1
+                        if dj <= delta_cap:
+                            if cj < c1:
+                                tri, dt = (cj, c1, c2), (dj, d1, d2)
+                            elif cj < c2:
+                                tri, dt = (c1, cj, c2), (d1, dj, d2)
+                            else:
+                                tri, dt = (c1, c2, cj), (d1, d2, dj)
+                            f3_seeds.append((arr, dt[0] + dt[1] + dt[2], dt[0], dt[1], dt[2], j, tri))
 
-    # --- Step 2: Backward Pass (Layer 0, 1, 2) from Shelters ---
+    # Layer 3 forward (exact 3-token propagation)
+    if depot_ok and k >= 3 and f3_seeds:
+        f3_pq = f3_seeds
+        heapq.heapify(f3_pq)
+        pushes += len(f3_pq)
+        f3_sky: dict[tuple[int, tuple[int, int, int]], list[tuple[int, int, int]]] = {}
+        while f3_pq:
+            t, _, d1, d2, d3, e, tri = heapq.heappop(f3_pq)
+            pops += 1
+            if t >= t0_edge[e]:
+                pruned += 1
+                continue
+            c1, c2, c3 = tri
+            if (
+                _f1_best_delta_at(e, c1, t) <= d1
+                or _f1_best_delta_at(e, c2, t) <= d2
+                or _f1_best_delta_at(e, c3, t) <= d3
+                or _f2_dom_at(e, (c1, c2), t, d1, d2)
+                or _f2_dom_at(e, (c1, c3), t, d1, d3)
+                or _f2_dom_at(e, (c2, c3), t, d2, d3)
+            ):
+                pruned += 1
+                continue
+            sky3 = f3_sky.get((e, tri))
+            if sky3 is not None and any(s1 <= d1 and s2 <= d2 and s3 <= d3 for s1, s2, s3 in sky3):
+                pruned += 1
+                continue
+            if sky3 is None:
+                f3_sky[(e, tri)] = [(d1, d2, d3)]
+            else:
+                sky3[:] = [(s1, s2, s3) for s1, s2, s3 in sky3 if not (d1 <= s1 and d2 <= s2 and d3 <= s3)]
+                sky3.append((d1, d2, d3))
+            f3_edge[e].setdefault(tri, []).append((t, d1, d2, d3))
+            hv = head[e]
+            if t < t0_node[hv]:
+                f3_node[hv].setdefault(tri, []).append((t, d1, d2, d3))
+            for j in succ[e]:
+                arr = t + D[j]
+                if arr > H or arr >= t0_edge[j]:
+                    continue
+                bj = B_start[j]
+                if t < bj:
+                    heapq.heappush(f3_pq, (arr, d1 + d2 + d3, d1, d2, d3, j, tri))
+                    pushes += 1
+                elif bj > 0:
+                    cj = edge_cid[j]
+                    if cj == c1 or cj == c2 or cj == c3:
+                        dj = t - bj + 1
+                        if dj <= delta_cap:
+                            nd1 = max(d1, dj) if cj == c1 else d1
+                            nd2 = max(d2, dj) if cj == c2 else d2
+                            nd3 = max(d3, dj) if cj == c3 else d3
+                            heapq.heappush(f3_pq, (arr, nd1 + nd2 + nd3, nd1, nd2, nd3, j, tri))
+                            pushes += 1
+
+    # --- Step 2: Backward Pass (Layer 0, 1, 2, 3) from Shelters ---
     g0_back = _baseline_backward_permanent(g, shelters)
 
     # Layer 1 backward: b1_edge[e][c] = list of (hi, beta) (sorted by decreasing hi, strictly increasing beta)
     b1_edge: list[dict[int, list[tuple[int, int]]]] = [{} for _ in range(E)]
     b2_edge: list[dict[tuple[int, int], list[tuple[int, int, int]]]] = [{} for _ in range(E)]
+    b3_edge: list[dict[tuple[int, int, int], list[tuple[int, int, int, int]]]] = [{} for _ in range(E)] if k >= 3 else []
 
     def _b1_best_beta_at_hi(e: int, c: int, hi: int) -> int:
         """Largest beta in b1_edge[e][c] with label_hi >= hi, or -INF_TIME."""
@@ -2254,7 +2430,19 @@ def solve_p3_prefix(
                 break
         return best
 
+    def _b2_dom_at_hi(e: int, pair: tuple[int, int], hi: int, ba: int, bb: int) -> bool:
+        lst = b2_edge[e].get(pair)
+        if not lst:
+            return False
+        for h_i, b1, b2 in lst:
+            if h_i < hi:
+                break
+            if b1 >= ba and b2 >= bb:
+                return True
+        return False
+
     b2_seeds: list[tuple[int, int, int, int, tuple[int, int]]] = []  # (-hi, -b1, -b2, e, (c1, c2))
+    b3_seeds: list[tuple[int, int, int, int, int, tuple[int, int, int]]] = []
 
     if k >= 1:
         b1_best_beta: dict[tuple[int, int], int] = {}
@@ -2395,6 +2583,84 @@ def solve_p3_prefix(
                             if nhi > g0_back[p]:
                                 heapq.heappush(b2_pq, (-nhi, -cb1, -cb2, p, pair))
                                 pushes += 1
+                elif k >= 3 and ce is not None:
+                    be1 = be - 1
+                    if nhi > nb1 and nhi > nb2 and nhi > be1:
+                        if ce < c1:
+                            tri, bt = (ce, c1, c2), (be1, nb1, nb2)
+                        elif ce < c2:
+                            tri, bt = (c1, ce, c2), (nb1, be1, nb2)
+                        else:
+                            tri, bt = (c1, c2, ce), (nb1, nb2, be1)
+                        for p in pred[e]:
+                            if nhi > g0_back[p]:
+                                b3_seeds.append((-nhi, -bt[0], -bt[1], -bt[2], p, tri))
+
+    # Layer 3 backward (exact 3-token propagation)
+    if k >= 3 and b3_seeds:
+        b3_pq = b3_seeds
+        heapq.heapify(b3_pq)
+        pushes += len(b3_pq)
+        b3_sky: dict[tuple[int, tuple[int, int, int]], list[tuple[int, int, int]]] = {}
+        while b3_pq:
+            neg_hi, neg_b1, neg_b2, neg_b3, e, tri = heapq.heappop(b3_pq)
+            hi, b1, b2, b3 = -neg_hi, -neg_b1, -neg_b2, -neg_b3
+            pops += 1
+            if hi <= g0_back[e] or hi <= b1 or hi <= b2 or hi <= b3:
+                pruned += 1
+                continue
+            c1, c2, c3 = tri
+            if (
+                _b1_best_beta_at_hi(e, c1, hi) >= b1
+                or _b1_best_beta_at_hi(e, c2, hi) >= b2
+                or _b1_best_beta_at_hi(e, c3, hi) >= b3
+                or _b2_dom_at_hi(e, (c1, c2), hi, b1, b2)
+                or _b2_dom_at_hi(e, (c1, c3), hi, b1, b3)
+                or _b2_dom_at_hi(e, (c2, c3), hi, b2, b3)
+            ):
+                pruned += 1
+                continue
+            sky3 = b3_sky.get((e, tri))
+            if sky3 is not None and any(s1 >= b1 and s2 >= b2 and s3 >= b3 for s1, s2, s3 in sky3):
+                pruned += 1
+                continue
+            if sky3 is None:
+                b3_sky[(e, tri)] = [(b1, b2, b3)]
+            else:
+                sky3[:] = [(s1, s2, s3) for s1, s2, s3 in sky3 if not (b1 >= s1 and b2 >= s2 and b3 >= s3)]
+                sky3.append((b1, b2, b3))
+            b3_edge[e].setdefault(tri, []).append((hi, b1, b2, b3))
+
+            nhi = hi - D[e]
+            if nhi < 0:
+                continue
+            nb1, nb2, nb3 = b1 - D[e], b2 - D[e], b3 - D[e]
+            be = B_start[e]
+            if be == 0:
+                continue
+            if nhi < be:
+                if nhi > nb1 and nhi > nb2 and nhi > nb3:
+                    for p in pred[e]:
+                        if nhi > g0_back[p]:
+                            heapq.heappush(b3_pq, (-nhi, -nb1, -nb2, -nb3, p, tri))
+                            pushes += 1
+            else:
+                free_hi = be - 1
+                if free_hi >= 0 and free_hi > nb1 and free_hi > nb2 and free_hi > nb3:
+                    for p in pred[e]:
+                        if free_hi > g0_back[p]:
+                            heapq.heappush(b3_pq, (-free_hi, -nb1, -nb2, -nb3, p, tri))
+                            pushes += 1
+                ce = edge_cid[e]
+                if ce == c1 or ce == c2 or ce == c3:
+                    cb1 = min(nb1, be - 1) if ce == c1 else nb1
+                    cb2 = min(nb2, be - 1) if ce == c2 else nb2
+                    cb3 = min(nb3, be - 1) if ce == c3 else nb3
+                    if nhi > cb1 and nhi > cb2 and nhi > cb3:
+                        for p in pred[e]:
+                            if nhi > g0_back[p]:
+                                heapq.heappush(b3_pq, (-nhi, -cb1, -cb2, -cb3, p, tri))
+                                pushes += 1
 
     # --- Step 3: Forward-Backward Coupling at Every Village ---
     baseline_vdep: dict[int, list[tuple[int, int]]] = {}
@@ -2423,6 +2689,12 @@ def solve_p3_prefix(
                 tr = ta + task.tau_load
                 if tr <= v_hi_cap:
                     out_cands.append((tr, pair, (d1, d2)))
+        if k >= 3:
+            for tri, lst in f3_node[v].items():
+                for ta, d1, d2, d3 in lst:
+                    tr = ta + task.tau_load
+                    if tr <= v_hi_cap:
+                        out_cands.append((tr, tri, (d1, d2, d3)))
 
         # Inbound candidates: list of (hi, S_in_tuple, betas_in_tuple)
         in_base_hi = -1
@@ -2430,6 +2702,7 @@ def solve_p3_prefix(
             in_base_hi = max(in_base_hi, min(g.AN[v][0][1], v_hi_cap))
         in_cands_1: dict[int, list[tuple[int, int]]] = {}
         in_cands_2: dict[tuple[int, int], list[tuple[int, int, int]]] = {}
+        in_cands_3: dict[tuple[int, int, int], list[tuple[int, int, int, int]]] = {}
 
         for j in g.out[v]:
             bj = B_start[j]
@@ -2495,8 +2768,41 @@ def solve_p3_prefix(
                             cb2 = min(nb2, bj - 1) if cj == c2 else nb2
                             if nhi > cb1 and nhi > cb2:
                                 in_cands_2.setdefault(pair, []).append((nhi, cb1, cb2))
+                        elif k >= 3 and cj is not None:
+                            bj1 = bj - 1
+                            if nhi > nb1 and nhi > nb2 and nhi > bj1:
+                                if cj < c1:
+                                    tri, bt = (cj, c1, c2), (bj1, nb1, nb2)
+                                elif cj < c2:
+                                    tri, bt = (c1, cj, c2), (nb1, bj1, nb2)
+                                else:
+                                    tri, bt = (c1, c2, cj), (nb1, nb2, bj1)
+                                in_cands_3.setdefault(tri, []).append((nhi, bt[0], bt[1], bt[2]))
 
-        # Compress inbound Layer 1 and Layer 2 candidates per corridor/pair
+            # From Layer 3 b3_edge[j]
+            if k >= 3:
+                for tri, lst in b3_edge[j].items():
+                    c1, c2, c3 = tri
+                    for hi, b1, b2, b3 in lst:
+                        nhi = min(hi - dj, v_hi_cap)
+                        if nhi < 0:
+                            continue
+                        nb1, nb2, nb3 = b1 - dj, b2 - dj, b3 - dj
+                        if nhi < bj:
+                            if nhi > nb1 and nhi > nb2 and nhi > nb3:
+                                in_cands_3.setdefault(tri, []).append((nhi, nb1, nb2, nb3))
+                        else:
+                            fhi = min(nhi, bj - 1)
+                            if fhi >= 0 and fhi > nb1 and fhi > nb2 and fhi > nb3:
+                                in_cands_3.setdefault(tri, []).append((fhi, nb1, nb2, nb3))
+                            if cj == c1 or cj == c2 or cj == c3:
+                                cb1 = min(nb1, bj - 1) if cj == c1 else nb1
+                                cb2 = min(nb2, bj - 1) if cj == c2 else nb2
+                                cb3 = min(nb3, bj - 1) if cj == c3 else nb3
+                                if nhi > cb1 and nhi > cb2 and nhi > cb3:
+                                    in_cands_3.setdefault(tri, []).append((nhi, cb1, cb2, cb3))
+
+        # Compress inbound Layer 1, 2, 3 candidates per corridor/pair/triple
         in_all: list[tuple[int, tuple[int, ...], tuple[int, ...]]] = []
         if in_base_hi >= 0:
             in_all.append((in_base_hi, (), ()))
@@ -2521,6 +2827,17 @@ def solve_p3_prefix(
                 sky2[:] = [(sb1, sb2) for sb1, sb2 in sky2 if not (b1 >= sb1 and b2 >= sb2)]
                 sky2.append((b1, b2))
                 in_all.append((hi, pair, (b1, b2)))
+        for tri, lst in in_cands_3.items():
+            lst.sort(key=lambda x: (-x[0], -x[1], -x[2], -x[3]))
+            sky3_in: list[tuple[int, int, int]] = []
+            for hi, b1, b2, b3 in lst:
+                if hi <= in_base_hi or hi <= b1 or hi <= b2 or hi <= b3:
+                    continue
+                if any(s1 >= b1 and s2 >= b2 and s3 >= b3 for s1, s2, s3 in sky3_in):
+                    continue
+                sky3_in[:] = [(s1, s2, s3) for s1, s2, s3 in sky3_in if not (b1 >= s1 and b2 >= s2 and b3 >= s3)]
+                sky3_in.append((b1, b2, b3))
+                in_all.append((hi, tri, (b1, b2, b3)))
 
         # Baseline feasibility
         tr_base = (t0_node[v] + task.tau_load) if t0_node[v] < INF_TIME else INF_TIME
@@ -2629,6 +2946,27 @@ def solve_p3_prefix(
         _, peak_bytes = tracemalloc.get_traced_memory()
         tracemalloc.stop()
 
+    # Compute active Pareto frontier sizes across forward & backward edge tables
+    f1_cnt = sum(len(lst) for d in f1_edge for lst in d.values())
+    f2_cnt = sum(len(lst) for d in f2_edge for lst in d.values())
+    f3_cnt = sum(len(lst) for d in f3_edge for lst in d.values()) if k >= 3 else 0
+    b1_cnt = sum(len(lst) for d in b1_edge for lst in d.values())
+    b2_cnt = sum(len(lst) for d in b2_edge for lst in d.values())
+    b3_cnt = sum(len(lst) for d in b3_edge for lst in d.values()) if k >= 3 else 0
+    max_per_edge = 0
+    for e_i in range(E):
+        ec = (
+            sum(len(lst) for lst in f1_edge[e_i].values())
+            + sum(len(lst) for lst in f2_edge[e_i].values())
+            + (sum(len(lst) for lst in f3_edge[e_i].values()) if k >= 3 else 0)
+            + sum(len(lst) for lst in b1_edge[e_i].values())
+            + sum(len(lst) for lst in b2_edge[e_i].values())
+            + (sum(len(lst) for lst in b3_edge[e_i].values()) if k >= 3 else 0)
+        )
+        if ec > max_per_edge:
+            max_per_edge = ec
+    total_frontier = f1_cnt + f2_cnt + f3_cnt + b1_cnt + b2_cnt + b3_cnt
+
     hg = BlockingCorridorHypergraph(
         method="P3_prefix",
         k=k,
@@ -2644,6 +2982,13 @@ def solve_p3_prefix(
             "pops": pops,
             "pruned": pruned,
             "n_corridors": len(g.defendable_corridor_ids()),
+            "active_frontier_labels_total": total_frontier,
+            "active_frontier_max_per_edge": max_per_edge,
+            "active_frontier_mean_per_edge": round(total_frontier / max(1, E), 4),
+            "active_frontier_by_layer": {
+                "f1": f1_cnt, "f2": f2_cnt, "f3": f3_cnt,
+                "b1": b1_cnt, "b2": b2_cnt, "b3": b3_cnt,
+            },
         },
     )
     hg.build_indices()
@@ -2660,7 +3005,7 @@ def solve_p3_parametric(
     track_memory: bool = False,
 ) -> BlockingCorridorHypergraph:
     """Unified P3 entry point: automatically dispatches to P3-Prefix under permanent blocking
-    M1-M4 (when villages are waitable), and P3-General otherwise."""
-    if not force_general and _can_use_perm_shortcut(g, task) and task.village_shelters is None:
+    M1-M4 (when villages are waitable and k <= 3), and P3-General otherwise."""
+    if not force_general and k <= 3 and _can_use_perm_shortcut(g, task) and task.village_shelters is None:
         return solve_p3_prefix(g, task, k=k, max_delta=max_delta, track_memory=track_memory)
     return solve_p3_general(g, task, k=k, max_delta=max_delta, track_memory=track_memory)

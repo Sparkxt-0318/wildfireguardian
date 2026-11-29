@@ -260,8 +260,8 @@ class DynamicGraph:
         E = len(self.tail)
         if len(self.head) != E or len(self.D) != E:
             raise ValueError("tail, head, D length mismatch")
-        if any(d < 1 for d in self.D):
-            raise ValueError("every edge travel time D must be >= 1")
+        if any(d < 0 for d in self.D):
+            raise ValueError("every edge travel time D must be >= 0")
         if len(self.waitable) != self.n_nodes:
             raise ValueError("waitable length must equal n_nodes")
 

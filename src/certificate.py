@@ -134,6 +134,9 @@ def build_full_loop_certificate(
     police_factor: float = 1.2,
     police_reach_buffer_s: int = 600,
     police_peak_deadline_s: int | None = 3600,
+    ground_infeasibility: dict | None = None,
+    extra_corridor_ids: list[int] | None = None,
+    extra_police_pids: list[int] | None = None,
     tier3_aviation: dict | None = None,
     tier3_tra: dict | None = None,
     node_coords: dict[int, tuple[float, float]] | None = None,
@@ -142,12 +145,16 @@ def build_full_loop_certificate(
     snapshot: str = "",
     is_exact_minimal_delta: bool = False,
     include_abort_safety: bool = False,
+    include_length_m: bool = True,
+    precomputed_base_gdict: dict | None = None,
+    precomputed_base_ivs: list[tuple[int, int]] | None = None,
+    precomputed_oracle_base=None,
     metadata: dict | None = None,
 ) -> dict:
     """Build a standalone JSON certificate conforming to `wfg-coupled-defense-cert-v1`
-    with Part (v) `full_loop_escalation` covering Tier 1, Tier 2 Police contraflow,
-    Joint Tier 1+2 synergy, Tier 3 flyable Helicopter, Tier 3 grounded -> TRA fallback,
-    or honest PRE_FIRE_EVAC_REQUIRED proof."""
+    with Part (v) `full_loop_escalation` covering Tier 0, Tier 1, Tier 2 Police contraflow,
+    Joint Tier 1+2 synergy, Ground Tiers 0-2 infeasibility proof, Tier 3 flyable Helicopter,
+    Tier 3 grounded -> TRA fallback, or honest PRE_FIRE_EVAC_REQUIRED proof."""
     from .traffic_contraflow import apply_police_contraflow
 
     shelters = list(
@@ -163,7 +170,11 @@ def build_full_loop_certificate(
         shelters=shelters,
     )
 
-    base_ivs = eval_round_trip_all_villages(g_cong, single_task)[village]
+    base_ivs = (
+        precomputed_base_ivs
+        if precomputed_base_ivs is not None
+        else eval_round_trip_all_villages(g_cong, single_task)[village]
+    )
     if base_ivs:
         T0 = base_ivs[-1][1]
         wit0 = reconstruct_round_trip_witness(g_cong, single_task, village, prefer_latest_vdep=True, target_vdep=T0)
@@ -173,22 +184,36 @@ def build_full_loop_certificate(
 
     holds = {int(k): int(v) for k, v in (corridor_holds or {}).items() if int(v) > 0}
     act_pids = [int(p) for p in (active_police_pids or [])]
+    all_cids = sorted(set(holds.keys()) | set(int(c) for c in (extra_corridor_ids or [])))
+    all_pids = sorted(set(act_pids) | set(int(p) for p in (extra_police_pids or [])))
 
-    gdict = serialize_graph_for_certificate(g_cong, corridor_ids=list(holds.keys()))
-    gdict["D_free"] = [int(x) for x in D_free]
-    gdict["length_m"] = [round(float(x), 2) for x in g_cong.length_m]
+    if precomputed_base_gdict is not None:
+        gdict = dict(precomputed_base_gdict)
+        corridors_map: dict[str, list[int]] = {}
+        for cid in all_cids:
+            if cid in g_cong.corridors:
+                corridors_map[str(cid)] = list(g_cong.corridors[cid].edges)
+            else:
+                corridors_map[str(cid)] = [e for e, ec in enumerate(g_cong.corridor_of_edge) if ec == cid]
+        gdict["corridors"] = corridors_map
+    else:
+        gdict = serialize_graph_for_certificate(g_cong, corridor_ids=all_cids)
+        gdict["D_free"] = [int(x) for x in D_free]
+        if include_length_m:
+            gdict["length_m"] = [round(float(x), 2) for x in g_cong.length_m]
 
     pol_map: dict[str, list[int]] = {}
     pol_margins: dict[str, dict] = {}
-    if police_corridors and act_pids:
-        for pid in act_pids:
+    if police_corridors and all_pids:
+        for pid in all_pids:
             pinfo = police_corridors[pid]
             pol_map[str(pid)] = list(pinfo.edges)
-            pol_margins[str(pid)] = {
-                "police_travel_s": pinfo.police_travel_s,
-                "earliest_block_s": pinfo.earliest_block_s,
-                "peak_deadline_s": min(g_cong.H, police_peak_deadline_s) if police_peak_deadline_s is not None else g_cong.H,
-            }
+            if pid in act_pids:
+                pol_margins[str(pid)] = {
+                    "police_travel_s": pinfo.police_travel_s,
+                    "earliest_block_s": pinfo.earliest_block_s,
+                    "peak_deadline_s": min(g_cong.H, police_peak_deadline_s) if police_peak_deadline_s is not None else g_cong.H,
+                }
     if pol_map:
         gdict["police_corridors"] = pol_map
 
@@ -201,17 +226,23 @@ def build_full_loop_certificate(
             if v is not None
         }
 
-    is_tier3_only = resolution_tier in ("TIER_3_HELICOPTER", "TIER_3_LOCAL_TRA", "PRE_FIRE_EVAC_REQUIRED")
+    is_no_ground_witness = resolution_tier in (
+        "GROUND_INFEASIBLE_TIERS_0_2",
+        "TIER_3_HELICOPTER",
+        "TIER_3_LOCAL_TRA",
+        "PRE_FIRE_EVAC_REQUIRED",
+    )
     wit_def = None
     g_def = g_cong
-    if not is_tier3_only:
+    if not is_no_ground_witness:
         g_pol = (
             apply_police_contraflow(g_cong, D_free, police_corridors, act_pids, factor=police_factor)
             if (police_corridors and act_pids)
             else g_cong
         )
         g_def = g_pol.apply_defense(holds) if holds else g_pol
-        prefer_latest = bool(base_ivs)
+        # For TIER_0_BASELINE, reconstruct earliest operational dispatch witness (so PNR reflects real dispatch!)
+        prefer_latest = bool(base_ivs) and (resolution_tier != "TIER_0_BASELINE")
         wit_def = reconstruct_round_trip_witness(g_def, single_task, village, prefer_latest_vdep=prefer_latest)
         if wit_def is None:
             raise ValueError(
@@ -229,6 +260,8 @@ def build_full_loop_certificate(
             "police_reach_buffer_s": int(police_reach_buffer_s),
             "corridor_margins": pol_margins,
         }
+    if ground_infeasibility is not None:
+        fl_block["ground_infeasibility"] = dict(ground_infeasibility)
     if tier3_aviation is not None:
         fl_block["tier3_aviation"] = tier3_aviation
     if tier3_tra is not None:
@@ -262,7 +295,8 @@ def build_full_loop_certificate(
             if (police_corridors and act_pids)
             else g_cong
         )
-        ab = analyze_trip_abort_safety(g_esc, g_def, wit_def, shelters)
+        oracle_arg = precomputed_oracle_base if (not act_pids and precomputed_oracle_base is not None) else None
+        ab = analyze_trip_abort_safety(g_esc, g_def, wit_def, shelters, oracle_base=oracle_arg)
         if act_pids:
             ab["escape_graph_mode"] = "with_police"
         cert["abort_safety"] = ab
