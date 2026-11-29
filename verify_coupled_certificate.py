@@ -210,7 +210,15 @@ def _safe_dwell_starts(vblock, tau_load, H):
 # ---------------------------------------------------------------------------
 
 class StandaloneGraph:
-    def __init__(self, gdict, holds=None, police_corridors_active=None, police_factor=1.2, use_D_free=False):
+    def __init__(
+        self,
+        gdict,
+        holds=None,
+        police_corridors_active=None,
+        police_factor=1.2,
+        use_D_free=False,
+        d_td_override=None,
+    ):
         self.H = int(gdict["H"])
         self.n_nodes = int(gdict["n_nodes"])
         edges = gdict["edges"]
@@ -231,6 +239,38 @@ class StandaloneGraph:
                 self.D = list(self.D_free)
         else:
             self.D_free = list(self.D)
+
+        # Optional strictly-FIFO integer piecewise-linear time-dependent travel-time profile D_td
+        self.has_td = False
+        self.td_step_s = 300
+        self.td_profiles: dict[int, list[int]] = {}
+        td_src = d_td_override if d_td_override is not None else (None if use_D_free else gdict.get("D_td"))
+        if td_src is not None:
+            step_s = int(td_src["step_s"])
+            if step_s <= 0:
+                raise ValueError(f"Invalid D_td.step_s={step_s} (must be > 0)")
+            exp_knots = (self.H + step_s - 1) // step_s + 1
+            raw_profs = td_src.get("profiles", {})
+            parsed_profs: dict[int, list[int]] = {}
+            for ek, vals_raw in raw_profs.items():
+                e_idx = int(ek)
+                if not (0 <= e_idx < self.n_edges):
+                    raise ValueError(f"D_td edge index {e_idx} out of range [0, {self.n_edges})")
+                vals = [int(v) for v in vals_raw]
+                if len(vals) != exp_knots:
+                    raise ValueError(f"D_td edge {e_idx} knot length {len(vals)} != expected {exp_knots}")
+                if any(v < 0 for v in vals):
+                    raise ValueError(f"D_td edge {e_idx} contains negative travel time")
+                for m_i in range(exp_knots - 1):
+                    if vals[m_i + 1] < vals[m_i] - step_s:
+                        raise ValueError(
+                            f"Non-FIFO D_td profile on edge {e_idx} at knot {m_i}: "
+                            f"d[{m_i+1}]={vals[m_i+1]} < d[{m_i}] - step_s = {vals[m_i] - step_s}"
+                        )
+                parsed_profs[e_idx] = vals
+            self.has_td = True
+            self.td_step_s = step_s
+            self.td_profiles = parsed_profs
 
         if "length_m" in gdict and gdict["length_m"] is not None:
             self.length_m = [float(x) for x in gdict["length_m"]]
@@ -326,10 +366,64 @@ class StandaloneGraph:
             self.out[self.tail[e]].append(e)
             self.inc[self.head[e]].append(e)
 
+    def d_at(self, e: int, t: int) -> int:
+        if not self.has_td:
+            return self.D[e]
+        prof = self.td_profiles.get(e)
+        if prof is None:
+            return self.D[e]
+        if t <= 0:
+            return prof[0]
+        step = self.td_step_s
+        idx = t // step
+        last = len(prof) - 1
+        if idx >= last:
+            return prof[last]
+        r = t - idx * step
+        if r == 0:
+            return prof[idx]
+        d0 = prof[idx]
+        return d0 + (r * (prof[idx + 1] - d0)) // step
+
+    def latest_dep(self, e: int, max_arr_t: int) -> int:
+        if not self.has_td:
+            dep = max_arr_t - self.D[e]
+            return dep if dep >= 0 else -1
+        prof = self.td_profiles.get(e)
+        if prof is None:
+            dep = max_arr_t - self.D[e]
+            return dep if dep >= 0 else -1
+        if max_arr_t < prof[0]:
+            return -1
+        hi_cap = min(self.H, max_arr_t)
+        if hi_cap + self.d_at(e, hi_cap) <= max_arr_t:
+            return hi_cap
+        step = self.td_step_s
+        last = len(prof) - 1
+        lo_k = 0
+        hi_k = min(last, hi_cap // step + 1)
+        while lo_k < hi_k:
+            mid_k = (lo_k + hi_k + 1) // 2
+            tk = min(self.H, mid_k * step)
+            if tk + prof[mid_k] <= max_arr_t:
+                lo_k = mid_k
+            else:
+                hi_k = mid_k - 1
+        lo_t = min(hi_cap, lo_k * step)
+        hi_t = min(hi_cap, (lo_k + 1) * step)
+        while lo_t < hi_t:
+            mid_t = (lo_t + hi_t + 1) // 2
+            if mid_t + self.d_at(e, mid_t) <= max_arr_t:
+                lo_t = mid_t
+            else:
+                hi_t = mid_t - 1
+        return lo_t if (lo_t + self.d_at(e, lo_t) <= max_arr_t) else -1
+
     def is_permanent(self):
         H = self.H
         for e in range(self.n_edges):
-            if self.B[e] and (len(self.B[e]) > 1 or self.B[e][0][1] < H - self.D[e]):
+            d_min = min(self.td_profiles[e]) if (self.has_td and e in self.td_profiles) else self.D[e]
+            if self.B[e] and (len(self.B[e]) > 1 or self.B[e][0][1] < H - d_min):
                 return False
             if self.A[e] and (len(self.A[e]) > 1 or self.A[e][0][0] != 0):
                 return False
@@ -346,8 +440,9 @@ class StandaloneGraph:
     def edge_ok(self, last, j, t):
         if last is not None and (last, j) in self.forbidden:
             return f"forbidden turn ({last} -> {j})"
-        if t < 0 or t + self.D[j] > self.H:
-            return f"edge {j} [{t}, {t + self.D[j]}] outside [0, H={self.H}]"
+        dt = self.d_at(j, t)
+        if t < 0 or t + dt > self.H:
+            return f"edge {j} [{t}, {t + dt}] outside [0, H={self.H}]"
         if _contains(self.B[j], t):
             return f"edge {j} is blocked at start second {t}"
         return None
@@ -388,8 +483,9 @@ def _check_leg_sequence(
                 return False, f"leg {idx}: invalid edge index {x}", node, t, last
             if g.tail[x] != node:
                 return False, f"leg {idx}: edge {x} leaves node {g.tail[x]}, vehicle is at {node}", node, t, last
-            if b != a + g.D[x]:
-                return False, f"leg {idx}: edge {x} duration {b - a} != D={g.D[x]}", node, t, last
+            exp_dt = g.d_at(x, a)
+            if b != a + exp_dt:
+                return False, f"leg {idx}: edge {x} duration {b - a} != D({a})={exp_dt}", node, t, last
             err = g.edge_ok(last, x, a)
             if err:
                 return False, f"leg {idx}: {err}", node, t, last
@@ -538,8 +634,8 @@ def _feasible_round_trip_vdep_intervals(g: StandaloneGraph, task: dict) -> list[
         pq = []
         for j in g.out[depot]:
             bj = g.B[j][0][0] if g.B[j] else INF
-            if t0 < bj and t0 + g.D[j] <= H:
-                arr = t0 + g.D[j]
+            arr = t0 + g.d_at(j, t0)
+            if t0 < bj and arr <= H:
                 earliest_edge[j] = arr
                 if arr < earliest_node[g.head[j]]:
                     earliest_node[g.head[j]] = arr
@@ -553,9 +649,9 @@ def _feasible_round_trip_vdep_intervals(g: StandaloneGraph, task: dict) -> list[
                 if (e, j) in g.forbidden:
                     continue
                 bj = g.B[j][0][0] if g.B[j] else INF
-                if t < bj and t + g.D[j] <= H:
-                    arr = t + g.D[j]
-                    if arr < earliest_edge[j]:
+                if t < bj:
+                    arr = t + g.d_at(j, t)
+                    if arr <= H and arr < earliest_edge[j]:
                         earliest_edge[j] = arr
                         if arr < earliest_node[g.head[j]]:
                             earliest_node[g.head[j]] = arr
@@ -583,7 +679,10 @@ def _feasible_round_trip_vdep_intervals(g: StandaloneGraph, task: dict) -> list[
             k = -neg_k
             if k != best_g[j]:
                 continue
-            base = min(k - g.D[j], lo_b[j] - 1)
+            dep_lim = g.latest_dep(j, k)
+            if dep_lim < 0:
+                continue
+            base = min(dep_lim, lo_b[j] - 1)
             if base < 0:
                 continue
             for p in pred[j]:
@@ -596,9 +695,11 @@ def _feasible_round_trip_vdep_intervals(g: StandaloneGraph, task: dict) -> list[
             max_vdep = max(max_vdep, g.AN[village][0][1])
         for j in g.out[village]:
             if best_g[j] >= 0:
-                cand = min(best_g[j] - g.D[j], lo_b[j] - 1)
-                if cand > max_vdep:
-                    max_vdep = cand
+                dep_lim = g.latest_dep(j, best_g[j])
+                if dep_lim >= 0:
+                    cand = min(dep_lim, lo_b[j] - 1)
+                    if cand > max_vdep:
+                        max_vdep = cand
         if vb_v < INF:
             max_vdep = min(max_vdep, vb_v - 1)
         if max_vdep < load_end:
@@ -763,7 +864,10 @@ def _compute_backward_escape_table(g: StandaloneGraph, shelters: set[int]):
             k = -neg_k
             if k != best_g[j]:
                 continue
-            base = min(k - g.D[j], lo_b[j] - 1)
+            dep_lim = g.latest_dep(j, k)
+            if dep_lim < 0:
+                continue
+            base = min(dep_lim, lo_b[j] - 1)
             if base < 0:
                 continue
             for p in pred[j]:
@@ -826,7 +930,7 @@ def _can_escape_from_state(
         for j in g.out[node]:
             if last_edge is not None and (last_edge, j) in g.forbidden:
                 continue
-            if best_g[j] >= 0 and t < lo_b[j] and t + g.D[j] <= best_g[j]:
+            if best_g[j] >= 0 and t < lo_b[j] and t + g.d_at(j, t) <= best_g[j]:
                 return True
         return False
     G_back = back_table[1]
@@ -1377,6 +1481,74 @@ def verify_full_loop_escalation_block(
     return True, ", ".join(details)
 
 
+def verify_exp2_physics_ensemble_block(exp2: dict) -> tuple[bool, str]:
+    """Independently verify optional Part (vi) Experiment II CTM queue-spillback,
+    smoke-visibility slowdown ring, and chance-constrained stochastic ensemble metadata."""
+    if not isinstance(exp2, dict):
+        return False, "exp2_physics_ensemble must be a dict"
+    parts: list[str] = []
+
+    ctm = exp2.get("ctm_traffic")
+    if ctm is not None:
+        if not isinstance(ctm, dict):
+            return False, "ctm_traffic must be a dict"
+        dt_s = int(ctm.get("dt_s", 0))
+        setup_s = int(ctm.get("setup_delay_s", -1))
+        n_cells = int(ctm.get("n_cells", -1))
+        mass_err = float(ctm.get("max_mass_conservation_rel_err", 1.0))
+        if dt_s <= 0:
+            return False, f"ctm_traffic.dt_s={dt_s} must be > 0"
+        if setup_s < 0:
+            return False, f"ctm_traffic.setup_delay_s={setup_s} must be >= 0"
+        if n_cells < 0:
+            return False, f"ctm_traffic.n_cells={n_cells} must be >= 0"
+        if mass_err > 1e-6 or mass_err < 0.0:
+            return False, f"ctm_traffic mass conservation error {mass_err:.3e} exceeds 1e-6"
+        parts.append(f"ctm(cells={n_cells},setup={setup_s}s,mass_err={mass_err:.1e})")
+
+    sm = exp2.get("smoke_ring")
+    if sm is not None:
+        if not isinstance(sm, dict):
+            return False, "smoke_ring must be a dict"
+        sf = float(sm.get("smoke_speed_factor", 0.0))
+        lead_s = int(sm.get("smoke_lead_s", -1))
+        dist_m = float(sm.get("smoke_dist_m", -1.0))
+        if not (0.0 < sf <= 1.0):
+            return False, f"smoke_ring.smoke_speed_factor={sf} outside (0, 1]"
+        if lead_s < 0 or dist_m < 0.0:
+            return False, f"smoke_ring lead_s={lead_s} or dist_m={dist_m} negative"
+        parts.append(f"smoke(spd={sf:.2f}x,lead={lead_s}s,dist={dist_m:.0f}m)")
+
+    ens = exp2.get("ensemble_certification")
+    if ens is not None:
+        if not isinstance(ens, dict):
+            return False, "ensemble_certification must be a dict"
+        nm = int(ens.get("n_members", 0))
+        ze_w = int(ens.get("zero_entrapment_worlds", -1))
+        cr_w = int(ens.get("crew_reachable_worlds", -1))
+        if nm < 1:
+            return False, f"ensemble_certification.n_members={nm} must be >= 1"
+        if not (0 <= ze_w <= nm):
+            return False, f"zero_entrapment_worlds={ze_w} outside [0, {nm}]"
+        if not (0 <= cr_w <= nm):
+            return False, f"crew_reachable_worlds={cr_w} outside [0, {nm}]"
+        if "zero_entrapment_rate" in ens:
+            r_cl = float(ens["zero_entrapment_rate"])
+            r_ex = ze_w / float(nm)
+            if abs(r_cl - r_ex) > 1e-3:
+                return False, f"zero_entrapment_rate={r_cl} inconsistent with {ze_w}/{nm}={r_ex:.5f}"
+        if "zero_entrapment_ci95" in ens and ens["zero_entrapment_ci95"] is not None:
+            lo, hi = [float(x) for x in ens["zero_entrapment_ci95"]]
+            r_ex = ze_w / float(nm)
+            if not (0.0 <= lo <= r_ex + 1e-4 and r_ex - 1e-4 <= hi <= 1.0 + 1e-9):
+                return False, f"zero_entrapment_ci95=[{lo}, {hi}] inconsistent with rate {r_ex:.5f}"
+        parts.append(f"ensemble(ZE={ze_w}/{nm},crew={cr_w}/{nm})")
+
+    if not parts:
+        return False, "exp2_physics_ensemble block is empty"
+    return True, ", ".join(parts)
+
+
 def verify_certificate(cert: dict, *, check_minimality: bool = True) -> tuple[bool, list[str]]:
     """Verify a complete coupled-defense (or full-loop escalation) certificate dict. Returns (passed, messages)."""
     msgs: list[str] = []
@@ -1444,12 +1616,14 @@ def verify_certificate(cert: dict, *, check_minimality: bool = True) -> tuple[bo
             return False, [f"Resolution tier={fl.get('resolution_tier')} must have witness_round_trip=None"]
         msgs.append(f"PASS (ii): Ground round-trip absent as claimed ({fl.get('resolution_tier')}).")
     else:
+        d_td_def = def_claim.get("D_td_defended")
         try:
             g_def = StandaloneGraph(
                 gdict,
                 holds=holds,
                 police_corridors_active=active_pids or None,
                 police_factor=police_factor,
+                d_td_override=d_td_def,
             )
         except ValueError as exc:
             return False, [f"Invalid defense/police graph: {exc}"]
@@ -1493,6 +1667,7 @@ def verify_certificate(cert: dict, *, check_minimality: bool = True) -> tuple[bo
                     holds=reduced,
                     police_corridors_active=active_pids or None,
                     police_factor=police_factor,
+                    d_td_override=d_td_def,
                 )
                 red_ivs = _feasible_round_trip_vdep_intervals(g_red, task)
                 if target_min_t is None:
@@ -1512,8 +1687,11 @@ def verify_certificate(cert: dict, *, check_minimality: bool = True) -> tuple[bo
         # --- Part (iv): Verify optional abort_safety / Point-of-No-Return (PNR) certification on unheld g0 ---
         if cert.get("abort_safety") is not None:
             g_esc = (
-                StandaloneGraph(gdict, holds=None, police_corridors_active=active_pids, police_factor=police_factor)
-                if (active_pids and cert["abort_safety"].get("escape_graph_mode") == "with_police")
+                StandaloneGraph(
+                    gdict, holds=None, police_corridors_active=active_pids,
+                    police_factor=police_factor, d_td_override=d_td_def,
+                )
+                if ((active_pids or d_td_def is not None) and cert["abort_safety"].get("escape_graph_mode") == "with_police")
                 else g0
             )
             ok_ab, msg_ab = verify_abort_safety_block(
@@ -1529,6 +1707,13 @@ def verify_certificate(cert: dict, *, check_minimality: bool = True) -> tuple[bo
         if not ok_fl:
             return False, [f"Full-loop escalation verification failed: {msg_fl}"]
         msgs.append(f"PASS (v): Full-loop escalation verified ({msg_fl}).")
+
+    # --- Part (vi): Verify optional Experiment II CTM / smoke / ensemble metadata ---
+    if cert.get("exp2_physics_ensemble") is not None:
+        ok_e2, msg_e2 = verify_exp2_physics_ensemble_block(cert["exp2_physics_ensemble"])
+        if not ok_e2:
+            return False, [f"Exp2 physics/ensemble verification failed: {msg_e2}"]
+        msgs.append(f"PASS (vi): Exp2 physics & ensemble verified ({msg_e2}).")
 
     return True, msgs
 

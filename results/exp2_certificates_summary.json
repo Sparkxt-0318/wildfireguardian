@@ -1,0 +1,351 @@
+{
+  "experiment": "Experiment II Part D: Standalone CTM + Smoke + Ensemble Certificates",
+  "total": 14,
+  "passed": 14,
+  "failed": 0,
+  "wall_s": 36.152,
+  "certificates": [
+    {
+      "file": "results/certificates/exp2__uiseong_fire_discs_20250324T1500Z_0000KST__setup0s__tier_0_baseline__v6718.json",
+      "snapshot_id": "uiseong_fire_discs_20250324T1500Z_0000KST",
+      "setup_delay_s": 0,
+      "village": 6718,
+      "village_name": "\ud558\ud654\ub9ac",
+      "tier": "TIER_0_BASELINE",
+      "holds": {},
+      "police": [],
+      "pnr_phase": "full_abort_safe",
+      "pnr_s": 2873,
+      "exposure_s": 0,
+      "verified": true,
+      "verify_s": 0.7229,
+      "bytes": 9533727,
+      "messages": [
+        "PASS (i): Baseline round-trip independently confirmed to expire at exact T_0=4357s.",
+        "PASS (ii): Delayed graph witness verified (valid round-trip: depot 13953@0 -> village 6718@2273..load..2873 -> shelter 7176@5222) under holds={}, police=[].",
+        "PASS (iv): Abort-safety / PNR verified on unheld baseline g0 (phase=full_abort_safe, pnr_s=2873, exposure_s=0, escape_shelter=7176@5222s).",
+        "PASS (v): Full-loop escalation verified (tier=TIER_0_BASELINE, cause=OPEN_TIER0).",
+        "PASS (vi): Exp2 physics & ensemble verified (ctm(cells=1002,setup=0s,mass_err=1.6e-14), smoke(spd=0.50x,lead=900s,dist=500m), ensemble(ZE=25/25,crew=25/25))."
+      ]
+    },
+    {
+      "file": "results/certificates/exp2__uiseong_fire_discs_20250324T1500Z_0000KST__setup600s__tier_0_baseline__v6718.json",
+      "snapshot_id": "uiseong_fire_discs_20250324T1500Z_0000KST",
+      "setup_delay_s": 600,
+      "village": 6718,
+      "village_name": "\ud558\ud654\ub9ac",
+      "tier": "TIER_0_BASELINE",
+      "holds": {},
+      "police": [],
+      "pnr_phase": "full_abort_safe",
+      "pnr_s": 2873,
+      "exposure_s": 0,
+      "verified": true,
+      "verify_s": 0.7241,
+      "bytes": 9533729,
+      "messages": [
+        "PASS (i): Baseline round-trip independently confirmed to expire at exact T_0=4357s.",
+        "PASS (ii): Delayed graph witness verified (valid round-trip: depot 13953@0 -> village 6718@2273..load..2873 -> shelter 7176@5222) under holds={}, police=[].",
+        "PASS (iv): Abort-safety / PNR verified on unheld baseline g0 (phase=full_abort_safe, pnr_s=2873, exposure_s=0, escape_shelter=7176@5222s).",
+        "PASS (v): Full-loop escalation verified (tier=TIER_0_BASELINE, cause=OPEN_TIER0).",
+        "PASS (vi): Exp2 physics & ensemble verified (ctm(cells=1002,setup=600s,mass_err=1.6e-14), smoke(spd=0.50x,lead=900s,dist=500m), ensemble(ZE=25/25,crew=25/25))."
+      ]
+    },
+    {
+      "file": "results/certificates/exp2__uiseong_fire_discs_20250325T0300Z_1200KST__setup0s__tier_1_forest_ctm_smoke__v23042.json",
+      "snapshot_id": "uiseong_fire_discs_20250325T0300Z_1200KST",
+      "setup_delay_s": 0,
+      "village": 23042,
+      "village_name": "\uad00\ub355\ub9ac",
+      "tier": "TIER_1_FOREST_CTM_SMOKE",
+      "holds": {
+        "7": 435
+      },
+      "police": [],
+      "pnr_phase": "outbound",
+      "pnr_s": 2241,
+      "exposure_s": 741,
+      "verified": true,
+      "verify_s": 1.0234,
+      "bytes": 10490748,
+      "messages": [
+        "PASS (i): Baseline round-trip independently proven infeasible.",
+        "PASS (ii): Delayed graph witness verified (valid round-trip: depot 13953@0 -> village 23042@2382..load..2982 -> shelter 7176@5466) under holds={7: 435}, police=[].",
+        "PASS (iii): Exact 1-second minimality of Delta_t* confirmed for all 1 held corridor(s).",
+        "PASS (iv): Abort-safety / PNR verified on unheld baseline g0 (phase=outbound, pnr_s=2241, exposure_s=741, escape_shelter=7176@4586s).",
+        "PASS (vi): Exp2 physics & ensemble verified (ctm(cells=990,setup=0s,mass_err=1.6e-14), smoke(spd=0.50x,lead=900s,dist=500m), ensemble(ZE=25/25,crew=25/25))."
+      ]
+    },
+    {
+      "file": "results/certificates/exp2__uiseong_fire_discs_20250325T0300Z_1200KST__setup600s__tier_1_forest_ctm_smoke__v23042.json",
+      "snapshot_id": "uiseong_fire_discs_20250325T0300Z_1200KST",
+      "setup_delay_s": 600,
+      "village": 23042,
+      "village_name": "\uad00\ub355\ub9ac",
+      "tier": "TIER_1_FOREST_CTM_SMOKE",
+      "holds": {
+        "7": 435
+      },
+      "police": [],
+      "pnr_phase": "outbound",
+      "pnr_s": 2241,
+      "exposure_s": 741,
+      "verified": true,
+      "verify_s": 1.0219,
+      "bytes": 10490750,
+      "messages": [
+        "PASS (i): Baseline round-trip independently proven infeasible.",
+        "PASS (ii): Delayed graph witness verified (valid round-trip: depot 13953@0 -> village 23042@2382..load..2982 -> shelter 7176@5466) under holds={7: 435}, police=[].",
+        "PASS (iii): Exact 1-second minimality of Delta_t* confirmed for all 1 held corridor(s).",
+        "PASS (iv): Abort-safety / PNR verified on unheld baseline g0 (phase=outbound, pnr_s=2241, exposure_s=741, escape_shelter=7176@4586s).",
+        "PASS (vi): Exp2 physics & ensemble verified (ctm(cells=990,setup=600s,mass_err=1.6e-14), smoke(spd=0.50x,lead=900s,dist=500m), ensemble(ZE=25/25,crew=25/25))."
+      ]
+    },
+    {
+      "file": "results/certificates/exp2__uiseong_fire_discs_20250325T0300Z_1200KST__setup1200s__tier_1_forest_ctm_smoke__v23042.json",
+      "snapshot_id": "uiseong_fire_discs_20250325T0300Z_1200KST",
+      "setup_delay_s": 1200,
+      "village": 23042,
+      "village_name": "\uad00\ub355\ub9ac",
+      "tier": "TIER_1_FOREST_CTM_SMOKE",
+      "holds": {
+        "7": 435
+      },
+      "police": [],
+      "pnr_phase": "outbound",
+      "pnr_s": 2241,
+      "exposure_s": 741,
+      "verified": true,
+      "verify_s": 0.9416,
+      "bytes": 10490751,
+      "messages": [
+        "PASS (i): Baseline round-trip independently proven infeasible.",
+        "PASS (ii): Delayed graph witness verified (valid round-trip: depot 13953@0 -> village 23042@2382..load..2982 -> shelter 7176@5466) under holds={7: 435}, police=[].",
+        "PASS (iii): Exact 1-second minimality of Delta_t* confirmed for all 1 held corridor(s).",
+        "PASS (iv): Abort-safety / PNR verified on unheld baseline g0 (phase=outbound, pnr_s=2241, exposure_s=741, escape_shelter=7176@4586s).",
+        "PASS (vi): Exp2 physics & ensemble verified (ctm(cells=990,setup=1200s,mass_err=1.6e-14), smoke(spd=0.50x,lead=900s,dist=500m), ensemble(ZE=25/25,crew=25/25))."
+      ]
+    },
+    {
+      "file": "results/certificates/exp2__uiseong_fire_discs_20250325T0500Z_1400KST__setup600s__tier_2_police_ctm_smoke__v1018.json",
+      "snapshot_id": "uiseong_fire_discs_20250325T0500Z_1400KST",
+      "setup_delay_s": 600,
+      "village": 1018,
+      "village_name": "\ud6c4\ud3c9\ub9ac",
+      "tier": "TIER_2_POLICE_CTM_SMOKE",
+      "holds": {},
+      "police": [
+        0,
+        1
+      ],
+      "pnr_phase": "outbound",
+      "pnr_s": 2563,
+      "exposure_s": 727,
+      "verified": true,
+      "verify_s": 0.5729,
+      "bytes": 19563099,
+      "messages": [
+        "PASS (i): Baseline round-trip independently proven infeasible.",
+        "PASS (ii): Delayed graph witness verified (valid round-trip: depot 13953@0 -> village 1018@2690..load..3290 -> shelter 7176@4156) under holds={}, police=[].",
+        "PASS (iv): Abort-safety / PNR verified on unheld baseline g0 (phase=outbound, pnr_s=2563, exposure_s=727, escape_shelter=7176@4639s).",
+        "PASS (vi): Exp2 physics & ensemble verified (ctm(cells=1026,setup=600s,mass_err=8.4e-15), smoke(spd=0.50x,lead=900s,dist=500m), ensemble(ZE=25/25,crew=25/25))."
+      ]
+    },
+    {
+      "file": "results/certificates/exp2__uiseong_choi_raster_20250325T0900Z_1800KST__setup600s__tier_0_baseline__v23042.json",
+      "snapshot_id": "uiseong_choi_raster_20250325T0900Z_1800KST",
+      "setup_delay_s": 600,
+      "village": 23042,
+      "village_name": "\uad00\ub355\ub9ac",
+      "tier": "TIER_0_BASELINE",
+      "holds": {},
+      "police": [],
+      "pnr_phase": "outbound",
+      "pnr_s": 3523,
+      "exposure_s": 643,
+      "verified": true,
+      "verify_s": 0.6209,
+      "bytes": 10036376,
+      "messages": [
+        "PASS (i): Baseline round-trip independently confirmed to expire at exact T_0=6299s.",
+        "PASS (ii): Delayed graph witness verified (valid round-trip: depot 13953@0 -> village 23042@3566..load..4166 -> shelter 7176@6616) under holds={}, police=[].",
+        "PASS (iv): Abort-safety / PNR verified on unheld baseline g0 (phase=outbound, pnr_s=3523, exposure_s=643, escape_shelter=7176@5947s).",
+        "PASS (v): Full-loop escalation verified (tier=TIER_0_BASELINE, cause=OPEN_TIER0).",
+        "PASS (vi): Exp2 physics & ensemble verified (ctm(cells=979,setup=600s,mass_err=1.7e-14), smoke(spd=0.50x,lead=900s,dist=500m), ensemble(ZE=25/25,crew=25/25))."
+      ]
+    },
+    {
+      "file": "results/certificates/exp2__camp_20181108_0730PST__setup600s__tier_1_forest_ctm_smoke__v14024.json",
+      "snapshot_id": "camp_20181108_0730PST",
+      "setup_delay_s": 600,
+      "village": 14024,
+      "village_name": "Hoffman Road / Jordan Hill Road",
+      "tier": "TIER_1_FOREST_CTM_SMOKE",
+      "holds": {
+        "845": 2324
+      },
+      "police": [],
+      "pnr_phase": "outbound",
+      "pnr_s": 2470,
+      "exposure_s": 2466,
+      "verified": true,
+      "verify_s": 0.2785,
+      "bytes": 3818099,
+      "messages": [
+        "PASS (i): Baseline round-trip independently proven infeasible.",
+        "PASS (ii): Delayed graph witness verified (valid round-trip: depot 9285@0 -> village 14024@4336..load..4936 -> shelter 11686@7380) under holds={845: 2324}, police=[].",
+        "PASS (iii): Exact 1-second minimality of Delta_t* confirmed for all 1 held corridor(s).",
+        "PASS (iv): Abort-safety / PNR verified on unheld baseline g0 (phase=outbound, pnr_s=2470, exposure_s=2466, escape_shelter=11686@3448s).",
+        "PASS (vi): Exp2 physics & ensemble verified (ctm(cells=701,setup=600s,mass_err=5.7e-15), smoke(spd=0.50x,lead=900s,dist=500m), ensemble(ZE=25/25,crew=25/25))."
+      ]
+    },
+    {
+      "file": "results/certificates/exp2__camp_20181108_0800PST__setup0s__tier_1_forest_ctm_smoke__v13923.json",
+      "snapshot_id": "camp_20181108_0800PST",
+      "setup_delay_s": 0,
+      "village": 13923,
+      "village_name": "Genevieve Lane / Lovett Lane",
+      "tier": "TIER_1_FOREST_CTM_SMOKE",
+      "holds": {
+        "8": 217
+      },
+      "police": [],
+      "pnr_phase": "outbound",
+      "pnr_s": 2579,
+      "exposure_s": 677,
+      "verified": true,
+      "verify_s": 0.434,
+      "bytes": 3904290,
+      "messages": [
+        "PASS (i): Baseline round-trip independently proven infeasible.",
+        "PASS (ii): Delayed graph witness verified (valid round-trip: depot 9285@0 -> village 13923@2656..load..3256 -> shelter 9482@5200) under holds={8: 217}, police=[].",
+        "PASS (iii): Exact 1-second minimality of Delta_t* confirmed for all 1 held corridor(s).",
+        "PASS (iv): Abort-safety / PNR verified on unheld baseline g0 (phase=outbound, pnr_s=2579, exposure_s=677, escape_shelter=11686@4552s).",
+        "PASS (vi): Exp2 physics & ensemble verified (ctm(cells=706,setup=0s,mass_err=5.3e-15), smoke(spd=0.50x,lead=900s,dist=500m), ensemble(ZE=25/25,crew=24/25))."
+      ]
+    },
+    {
+      "file": "results/certificates/exp2__camp_20181108_0800PST__setup600s__tier_1_forest_ctm_smoke__v13923.json",
+      "snapshot_id": "camp_20181108_0800PST",
+      "setup_delay_s": 600,
+      "village": 13923,
+      "village_name": "Genevieve Lane / Lovett Lane",
+      "tier": "TIER_1_FOREST_CTM_SMOKE",
+      "holds": {
+        "8": 217
+      },
+      "police": [],
+      "pnr_phase": "outbound",
+      "pnr_s": 2579,
+      "exposure_s": 677,
+      "verified": true,
+      "verify_s": 0.4308,
+      "bytes": 3904292,
+      "messages": [
+        "PASS (i): Baseline round-trip independently proven infeasible.",
+        "PASS (ii): Delayed graph witness verified (valid round-trip: depot 9285@0 -> village 13923@2656..load..3256 -> shelter 9482@5200) under holds={8: 217}, police=[].",
+        "PASS (iii): Exact 1-second minimality of Delta_t* confirmed for all 1 held corridor(s).",
+        "PASS (iv): Abort-safety / PNR verified on unheld baseline g0 (phase=outbound, pnr_s=2579, exposure_s=677, escape_shelter=11686@4552s).",
+        "PASS (vi): Exp2 physics & ensemble verified (ctm(cells=706,setup=600s,mass_err=5.3e-15), smoke(spd=0.50x,lead=900s,dist=500m), ensemble(ZE=25/25,crew=24/25))."
+      ]
+    },
+    {
+      "file": "results/certificates/exp2__camp_20181108_0830PST__setup0s__tier_2_police_ctm_smoke__v12536.json",
+      "snapshot_id": "camp_20181108_0830PST",
+      "setup_delay_s": 0,
+      "village": 12536,
+      "village_name": "Pentz Road / Sweetbriar Lane",
+      "tier": "TIER_2_POLICE_CTM_SMOKE",
+      "holds": {},
+      "police": [
+        0,
+        2
+      ],
+      "pnr_phase": "full_abort_safe",
+      "pnr_s": 3439,
+      "exposure_s": 0,
+      "verified": true,
+      "verify_s": 0.3104,
+      "bytes": 6501346,
+      "messages": [
+        "PASS (i): Baseline round-trip independently proven infeasible.",
+        "PASS (ii): Delayed graph witness verified (valid round-trip: depot 9285@0 -> village 12536@2839..load..3439 -> shelter 11686@4111) under holds={}, police=[].",
+        "PASS (iv): Abort-safety / PNR verified on unheld baseline g0 (phase=full_abort_safe, pnr_s=3439, exposure_s=0, escape_shelter=11686@4839s).",
+        "PASS (vi): Exp2 physics & ensemble verified (ctm(cells=706,setup=0s,mass_err=6.2e-15), smoke(spd=0.50x,lead=900s,dist=500m), ensemble(ZE=25/25,crew=25/25))."
+      ]
+    },
+    {
+      "file": "results/certificates/exp2__camp_20181108_0830PST__setup600s__tier_1_forest_ctm_smoke__v12606.json",
+      "snapshot_id": "camp_20181108_0830PST",
+      "setup_delay_s": 600,
+      "village": 12606,
+      "village_name": "Eden Roc Drive",
+      "tier": "TIER_1_FOREST_CTM_SMOKE",
+      "holds": {
+        "839": 2116
+      },
+      "police": [],
+      "pnr_phase": "outbound",
+      "pnr_s": 2626,
+      "exposure_s": 985,
+      "verified": true,
+      "verify_s": 0.4223,
+      "bytes": 3958799,
+      "messages": [
+        "PASS (i): Baseline round-trip independently proven infeasible.",
+        "PASS (ii): Delayed graph witness verified (valid round-trip: depot 9285@0 -> village 12606@3011..load..3611 -> shelter 9482@5536) under holds={839: 2116}, police=[].",
+        "PASS (iii): Exact 1-second minimality of Delta_t* confirmed for all 1 held corridor(s).",
+        "PASS (iv): Abort-safety / PNR verified on unheld baseline g0 (phase=outbound, pnr_s=2626, exposure_s=985, escape_shelter=11686@4708s).",
+        "PASS (vi): Exp2 physics & ensemble verified (ctm(cells=706,setup=600s,mass_err=5.2e-15), smoke(spd=0.50x,lead=900s,dist=500m), ensemble(ZE=25/25,crew=25/25))."
+      ]
+    },
+    {
+      "file": "results/certificates/exp2__camp_20181108_0830PST__setup1200s__tier_1_forest_ctm_smoke__v12606.json",
+      "snapshot_id": "camp_20181108_0830PST",
+      "setup_delay_s": 1200,
+      "village": 12606,
+      "village_name": "Eden Roc Drive",
+      "tier": "TIER_1_FOREST_CTM_SMOKE",
+      "holds": {
+        "839": 2116
+      },
+      "police": [],
+      "pnr_phase": "outbound",
+      "pnr_s": 2626,
+      "exposure_s": 985,
+      "verified": true,
+      "verify_s": 0.2816,
+      "bytes": 3958800,
+      "messages": [
+        "PASS (i): Baseline round-trip independently proven infeasible.",
+        "PASS (ii): Delayed graph witness verified (valid round-trip: depot 9285@0 -> village 12606@3011..load..3611 -> shelter 9482@5536) under holds={839: 2116}, police=[].",
+        "PASS (iii): Exact 1-second minimality of Delta_t* confirmed for all 1 held corridor(s).",
+        "PASS (iv): Abort-safety / PNR verified on unheld baseline g0 (phase=outbound, pnr_s=2626, exposure_s=985, escape_shelter=11686@4708s).",
+        "PASS (vi): Exp2 physics & ensemble verified (ctm(cells=706,setup=1200s,mass_err=5.2e-15), smoke(spd=0.50x,lead=900s,dist=500m), ensemble(ZE=25/25,crew=25/25))."
+      ]
+    },
+    {
+      "file": "results/certificates/exp2__camp_20181108_0900PST__setup600s__tier_0_baseline__v11790.json",
+      "snapshot_id": "camp_20181108_0900PST",
+      "setup_delay_s": 600,
+      "village": 11790,
+      "village_name": "Bille Road / Bowman Drive",
+      "tier": "TIER_0_BASELINE",
+      "holds": {},
+      "police": [],
+      "pnr_phase": "full_abort_safe",
+      "pnr_s": 3107,
+      "exposure_s": 0,
+      "verified": true,
+      "verify_s": 0.4049,
+      "bytes": 4002298,
+      "messages": [
+        "PASS (i): Baseline round-trip independently confirmed to expire at exact T_0=3461s.",
+        "PASS (ii): Delayed graph witness verified (valid round-trip: depot 9285@0 -> village 11790@2507..load..3107 -> shelter 11686@4883) under holds={}, police=[].",
+        "PASS (iv): Abort-safety / PNR verified on unheld baseline g0 (phase=full_abort_safe, pnr_s=3107, exposure_s=0, escape_shelter=11686@4883s).",
+        "PASS (v): Full-loop escalation verified (tier=TIER_0_BASELINE, cause=OPEN_TIER0).",
+        "PASS (vi): Exp2 physics & ensemble verified (ctm(cells=707,setup=600s,mass_err=3.4e-15), smoke(spd=0.50x,lead=900s,dist=500m), ensemble(ZE=25/25,crew=25/25))."
+      ]
+    }
+  ]
+}

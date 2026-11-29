@@ -1,0 +1,5867 @@
+{
+  "experiment": "Experiment II Part C: Physical Breakdown Threshold Sweep (Spotting Distance x Smoke Slowdown)",
+  "spotting_distances_m": [
+    500,
+    1000,
+    1500,
+    2000
+  ],
+  "smoke_speed_factors": [
+    1.0,
+    0.75,
+    0.5,
+    0.3
+  ],
+  "snapshots": [
+    "uiseong_2025-03-25T03:00:00+00:00",
+    "uiseong_2025-03-25T07:00:00+00:00",
+    "camp_08:00",
+    "camp_08:30"
+  ],
+  "wall_s": 520.477,
+  "max_worker_peak_rss_mb": 3734.0,
+  "grid": [
+    {
+      "spot_dist_m": 500,
+      "smoke_speed_factor": 1.0,
+      "smoke_reduction_pct": 0,
+      "calibration_100w": {
+        "E1_det_nominal": {
+          "worlds": 100,
+          "entrapped_worlds": 80,
+          "entrapment_prob": 0.8,
+          "entrapment_ci95": [
+            0.71117,
+            0.86663
+          ],
+          "entrapment_events": 119,
+          "realized_residents_sum_4snaps": 83.84
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 100,
+          "entrapped_worlds": 9,
+          "entrapment_prob": 0.09,
+          "entrapment_ci95": [
+            0.04807,
+            0.16226
+          ],
+          "entrapment_events": 9,
+          "realized_residents_sum_4snaps": 212.2
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 100,
+          "entrapped_worlds": 1,
+          "entrapment_prob": 0.01,
+          "entrapment_ci95": [
+            0.00177,
+            0.05449
+          ],
+          "entrapment_events": 1,
+          "realized_residents_sum_4snaps": 199.04
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 100,
+          "entrapped_worlds": 0,
+          "entrapment_prob": 0.0,
+          "entrapment_ci95": [
+            0.0,
+            0.03699
+          ],
+          "entrapment_events": 0,
+          "realized_residents_sum_4snaps": 256.0
+        }
+      },
+      "oos_100w": {
+        "E1_det_nominal": {
+          "worlds": 100,
+          "entrapped_worlds": 81,
+          "entrapment_prob": 0.81,
+          "entrapment_ci95": [
+            0.72221,
+            0.87485
+          ],
+          "entrapment_events": 122,
+          "realized_residents_sum_4snaps": 87.84
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 100,
+          "entrapped_worlds": 8,
+          "entrapment_prob": 0.08,
+          "entrapment_ci95": [
+            0.04109,
+            0.14998
+          ],
+          "entrapment_events": 8,
+          "realized_residents_sum_4snaps": 214.12
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 100,
+          "entrapped_worlds": 3,
+          "entrapment_prob": 0.03,
+          "entrapment_ci95": [
+            0.01025,
+            0.08452
+          ],
+          "entrapment_events": 3,
+          "realized_residents_sum_4snaps": 198.08
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 100,
+          "entrapped_worlds": 1,
+          "entrapment_prob": 0.01,
+          "entrapment_ci95": [
+            0.00177,
+            0.05449
+          ],
+          "entrapment_events": 1,
+          "realized_residents_sum_4snaps": 254.72
+        }
+      }
+    },
+    {
+      "spot_dist_m": 500,
+      "smoke_speed_factor": 0.75,
+      "smoke_reduction_pct": 25,
+      "calibration_100w": {
+        "E1_det_nominal": {
+          "worlds": 100,
+          "entrapped_worlds": 75,
+          "entrapment_prob": 0.75,
+          "entrapment_ci95": [
+            0.65696,
+            0.82455
+          ],
+          "entrapment_events": 116,
+          "realized_residents_sum_4snaps": 91.84
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 100,
+          "entrapped_worlds": 15,
+          "entrapment_prob": 0.15,
+          "entrapment_ci95": [
+            0.09306,
+            0.23284
+          ],
+          "entrapment_events": 15,
+          "realized_residents_sum_4snaps": 202.92
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 100,
+          "entrapped_worlds": 0,
+          "entrapment_prob": 0.0,
+          "entrapment_ci95": [
+            0.0,
+            0.03699
+          ],
+          "entrapment_events": 0,
+          "realized_residents_sum_4snaps": 208.68
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 100,
+          "entrapped_worlds": 0,
+          "entrapment_prob": 0.0,
+          "entrapment_ci95": [
+            0.0,
+            0.03699
+          ],
+          "entrapment_events": 0,
+          "realized_residents_sum_4snaps": 256.0
+        }
+      },
+      "oos_100w": {
+        "E1_det_nominal": {
+          "worlds": 100,
+          "entrapped_worlds": 81,
+          "entrapment_prob": 0.81,
+          "entrapment_ci95": [
+            0.72221,
+            0.87485
+          ],
+          "entrapment_events": 122,
+          "realized_residents_sum_4snaps": 84.0
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 100,
+          "entrapped_worlds": 14,
+          "entrapment_prob": 0.14,
+          "entrapment_ci95": [
+            0.08526,
+            0.22137
+          ],
+          "entrapment_events": 14,
+          "realized_residents_sum_4snaps": 205.32
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 100,
+          "entrapped_worlds": 1,
+          "entrapment_prob": 0.01,
+          "entrapment_ci95": [
+            0.00177,
+            0.05449
+          ],
+          "entrapment_events": 1,
+          "realized_residents_sum_4snaps": 207.08
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 100,
+          "entrapped_worlds": 0,
+          "entrapment_prob": 0.0,
+          "entrapment_ci95": [
+            0.0,
+            0.03699
+          ],
+          "entrapment_events": 0,
+          "realized_residents_sum_4snaps": 255.36
+        }
+      }
+    },
+    {
+      "spot_dist_m": 500,
+      "smoke_speed_factor": 0.5,
+      "smoke_reduction_pct": 50,
+      "calibration_100w": {
+        "E1_det_nominal": {
+          "worlds": 100,
+          "entrapped_worlds": 82,
+          "entrapment_prob": 0.82,
+          "entrapment_ci95": [
+            0.73333,
+            0.883
+          ],
+          "entrapment_events": 123,
+          "realized_residents_sum_4snaps": 82.4
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 100,
+          "entrapped_worlds": 22,
+          "entrapment_prob": 0.22,
+          "entrapment_ci95": [
+            0.15001,
+            0.3107
+          ],
+          "entrapment_events": 23,
+          "realized_residents_sum_4snaps": 190.28
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 100,
+          "entrapped_worlds": 1,
+          "entrapment_prob": 0.01,
+          "entrapment_ci95": [
+            0.00177,
+            0.05449
+          ],
+          "entrapment_events": 2,
+          "realized_residents_sum_4snaps": 200.36
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 100,
+          "entrapped_worlds": 0,
+          "entrapment_prob": 0.0,
+          "entrapment_ci95": [
+            0.0,
+            0.03699
+          ],
+          "entrapment_events": 0,
+          "realized_residents_sum_4snaps": 224.0
+        }
+      },
+      "oos_100w": {
+        "E1_det_nominal": {
+          "worlds": 100,
+          "entrapped_worlds": 81,
+          "entrapment_prob": 0.81,
+          "entrapment_ci95": [
+            0.72221,
+            0.87485
+          ],
+          "entrapment_events": 123,
+          "realized_residents_sum_4snaps": 89.76
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 100,
+          "entrapped_worlds": 15,
+          "entrapment_prob": 0.15,
+          "entrapment_ci95": [
+            0.09306,
+            0.23284
+          ],
+          "entrapment_events": 15,
+          "realized_residents_sum_4snaps": 202.92
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 100,
+          "entrapped_worlds": 1,
+          "entrapment_prob": 0.01,
+          "entrapment_ci95": [
+            0.00177,
+            0.05449
+          ],
+          "entrapment_events": 1,
+          "realized_residents_sum_4snaps": 200.68
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 100,
+          "entrapped_worlds": 1,
+          "entrapment_prob": 0.01,
+          "entrapment_ci95": [
+            0.00177,
+            0.05449
+          ],
+          "entrapment_events": 1,
+          "realized_residents_sum_4snaps": 222.72
+        }
+      }
+    },
+    {
+      "spot_dist_m": 500,
+      "smoke_speed_factor": 0.3,
+      "smoke_reduction_pct": 70,
+      "calibration_100w": {
+        "E1_det_nominal": {
+          "worlds": 100,
+          "entrapped_worlds": 85,
+          "entrapment_prob": 0.85,
+          "entrapment_ci95": [
+            0.76716,
+            0.90694
+          ],
+          "entrapment_events": 129,
+          "realized_residents_sum_4snaps": 72.32
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 100,
+          "entrapped_worlds": 17,
+          "entrapment_prob": 0.17,
+          "entrapment_ci95": [
+            0.10894,
+            0.25548
+          ],
+          "entrapment_events": 20,
+          "realized_residents_sum_4snaps": 200.2
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 100,
+          "entrapped_worlds": 0,
+          "entrapment_prob": 0.0,
+          "entrapment_ci95": [
+            0.0,
+            0.03699
+          ],
+          "entrapment_events": 0,
+          "realized_residents_sum_4snaps": 184.04
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 100,
+          "entrapped_worlds": 0,
+          "entrapment_prob": 0.0,
+          "entrapment_ci95": [
+            0.0,
+            0.03699
+          ],
+          "entrapment_events": 0,
+          "realized_residents_sum_4snaps": 220.0
+        }
+      },
+      "oos_100w": {
+        "E1_det_nominal": {
+          "worlds": 100,
+          "entrapped_worlds": 82,
+          "entrapment_prob": 0.82,
+          "entrapment_ci95": [
+            0.73333,
+            0.883
+          ],
+          "entrapment_events": 123,
+          "realized_residents_sum_4snaps": 78.08
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 100,
+          "entrapped_worlds": 22,
+          "entrapment_prob": 0.22,
+          "entrapment_ci95": [
+            0.15001,
+            0.3107
+          ],
+          "entrapment_events": 22,
+          "realized_residents_sum_4snaps": 192.2
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 100,
+          "entrapped_worlds": 0,
+          "entrapment_prob": 0.0,
+          "entrapment_ci95": [
+            0.0,
+            0.03699
+          ],
+          "entrapment_events": 0,
+          "realized_residents_sum_4snaps": 183.72
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 100,
+          "entrapped_worlds": 0,
+          "entrapment_prob": 0.0,
+          "entrapment_ci95": [
+            0.0,
+            0.03699
+          ],
+          "entrapment_events": 0,
+          "realized_residents_sum_4snaps": 219.68
+        }
+      }
+    },
+    {
+      "spot_dist_m": 1000,
+      "smoke_speed_factor": 1.0,
+      "smoke_reduction_pct": 0,
+      "calibration_100w": {
+        "E1_det_nominal": {
+          "worlds": 100,
+          "entrapped_worlds": 82,
+          "entrapment_prob": 0.82,
+          "entrapment_ci95": [
+            0.73333,
+            0.883
+          ],
+          "entrapment_events": 123,
+          "realized_residents_sum_4snaps": 85.12
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 100,
+          "entrapped_worlds": 16,
+          "entrapment_prob": 0.16,
+          "entrapment_ci95": [
+            0.10095,
+            0.2442
+          ],
+          "entrapment_events": 16,
+          "realized_residents_sum_4snaps": 201.64
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 100,
+          "entrapped_worlds": 1,
+          "entrapment_prob": 0.01,
+          "entrapment_ci95": [
+            0.00177,
+            0.05449
+          ],
+          "entrapment_events": 1,
+          "realized_residents_sum_4snaps": 194.76
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 100,
+          "entrapped_worlds": 0,
+          "entrapment_prob": 0.0,
+          "entrapment_ci95": [
+            0.0,
+            0.03699
+          ],
+          "entrapment_events": 0,
+          "realized_residents_sum_4snaps": 240.0
+        }
+      },
+      "oos_100w": {
+        "E1_det_nominal": {
+          "worlds": 100,
+          "entrapped_worlds": 77,
+          "entrapment_prob": 0.77,
+          "entrapment_ci95": [
+            0.67846,
+            0.84157
+          ],
+          "entrapment_events": 118,
+          "realized_residents_sum_4snaps": 93.12
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 100,
+          "entrapped_worlds": 14,
+          "entrapment_prob": 0.14,
+          "entrapment_ci95": [
+            0.08526,
+            0.22137
+          ],
+          "entrapment_events": 14,
+          "realized_residents_sum_4snaps": 205.16
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 100,
+          "entrapped_worlds": 2,
+          "entrapment_prob": 0.02,
+          "entrapment_ci95": [
+            0.0055,
+            0.07001
+          ],
+          "entrapment_events": 2,
+          "realized_residents_sum_4snaps": 193.16
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 100,
+          "entrapped_worlds": 1,
+          "entrapment_prob": 0.01,
+          "entrapment_ci95": [
+            0.00177,
+            0.05449
+          ],
+          "entrapment_events": 1,
+          "realized_residents_sum_4snaps": 238.08
+        }
+      }
+    },
+    {
+      "spot_dist_m": 1000,
+      "smoke_speed_factor": 0.75,
+      "smoke_reduction_pct": 25,
+      "calibration_100w": {
+        "E1_det_nominal": {
+          "worlds": 100,
+          "entrapped_worlds": 80,
+          "entrapment_prob": 0.8,
+          "entrapment_ci95": [
+            0.71117,
+            0.86663
+          ],
+          "entrapment_events": 125,
+          "realized_residents_sum_4snaps": 79.84
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 100,
+          "entrapped_worlds": 16,
+          "entrapment_prob": 0.16,
+          "entrapment_ci95": [
+            0.10095,
+            0.2442
+          ],
+          "entrapment_events": 16,
+          "realized_residents_sum_4snaps": 201.0
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 100,
+          "entrapped_worlds": 1,
+          "entrapment_prob": 0.01,
+          "entrapment_ci95": [
+            0.00177,
+            0.05449
+          ],
+          "entrapment_events": 1,
+          "realized_residents_sum_4snaps": 191.4
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 100,
+          "entrapped_worlds": 0,
+          "entrapment_prob": 0.0,
+          "entrapment_ci95": [
+            0.0,
+            0.03699
+          ],
+          "entrapment_events": 0,
+          "realized_residents_sum_4snaps": 240.0
+        }
+      },
+      "oos_100w": {
+        "E1_det_nominal": {
+          "worlds": 100,
+          "entrapped_worlds": 81,
+          "entrapment_prob": 0.81,
+          "entrapment_ci95": [
+            0.72221,
+            0.87485
+          ],
+          "entrapment_events": 122,
+          "realized_residents_sum_4snaps": 74.08
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 100,
+          "entrapped_worlds": 15,
+          "entrapment_prob": 0.15,
+          "entrapment_ci95": [
+            0.09306,
+            0.23284
+          ],
+          "entrapment_events": 15,
+          "realized_residents_sum_4snaps": 202.6
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 100,
+          "entrapped_worlds": 1,
+          "entrapment_prob": 0.01,
+          "entrapment_ci95": [
+            0.00177,
+            0.05449
+          ],
+          "entrapment_events": 1,
+          "realized_residents_sum_4snaps": 190.44
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 100,
+          "entrapped_worlds": 1,
+          "entrapment_prob": 0.01,
+          "entrapment_ci95": [
+            0.00177,
+            0.05449
+          ],
+          "entrapment_events": 1,
+          "realized_residents_sum_4snaps": 238.72
+        }
+      }
+    },
+    {
+      "spot_dist_m": 1000,
+      "smoke_speed_factor": 0.5,
+      "smoke_reduction_pct": 50,
+      "calibration_100w": {
+        "E1_det_nominal": {
+          "worlds": 100,
+          "entrapped_worlds": 83,
+          "entrapment_prob": 0.83,
+          "entrapment_ci95": [
+            0.74452,
+            0.89106
+          ],
+          "entrapment_events": 126,
+          "realized_residents_sum_4snaps": 73.6
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 100,
+          "entrapped_worlds": 18,
+          "entrapment_prob": 0.18,
+          "entrapment_ci95": [
+            0.117,
+            0.26667
+          ],
+          "entrapment_events": 18,
+          "realized_residents_sum_4snaps": 198.76
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 100,
+          "entrapped_worlds": 1,
+          "entrapment_prob": 0.01,
+          "entrapment_ci95": [
+            0.00177,
+            0.05449
+          ],
+          "entrapment_events": 1,
+          "realized_residents_sum_4snaps": 192.68
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 100,
+          "entrapped_worlds": 0,
+          "entrapment_prob": 0.0,
+          "entrapment_ci95": [
+            0.0,
+            0.03699
+          ],
+          "entrapment_events": 0,
+          "realized_residents_sum_4snaps": 236.0
+        }
+      },
+      "oos_100w": {
+        "E1_det_nominal": {
+          "worlds": 100,
+          "entrapped_worlds": 84,
+          "entrapment_prob": 0.84,
+          "entrapment_ci95": [
+            0.7558,
+            0.89905
+          ],
+          "entrapment_events": 129,
+          "realized_residents_sum_4snaps": 72.96
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 100,
+          "entrapped_worlds": 17,
+          "entrapment_prob": 0.17,
+          "entrapment_ci95": [
+            0.10894,
+            0.25548
+          ],
+          "entrapment_events": 17,
+          "realized_residents_sum_4snaps": 200.2
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 100,
+          "entrapped_worlds": 1,
+          "entrapment_prob": 0.01,
+          "entrapment_ci95": [
+            0.00177,
+            0.05449
+          ],
+          "entrapment_events": 2,
+          "realized_residents_sum_4snaps": 192.04
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 100,
+          "entrapped_worlds": 0,
+          "entrapment_prob": 0.0,
+          "entrapment_ci95": [
+            0.0,
+            0.03699
+          ],
+          "entrapment_events": 0,
+          "realized_residents_sum_4snaps": 234.72
+        }
+      }
+    },
+    {
+      "spot_dist_m": 1000,
+      "smoke_speed_factor": 0.3,
+      "smoke_reduction_pct": 70,
+      "calibration_100w": {
+        "E1_det_nominal": {
+          "worlds": 100,
+          "entrapped_worlds": 86,
+          "entrapment_prob": 0.86,
+          "entrapment_ci95": [
+            0.77863,
+            0.91474
+          ],
+          "entrapment_events": 129,
+          "realized_residents_sum_4snaps": 70.72
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 100,
+          "entrapped_worlds": 20,
+          "entrapment_prob": 0.2,
+          "entrapment_ci95": [
+            0.13337,
+            0.28883
+          ],
+          "entrapment_events": 20,
+          "realized_residents_sum_4snaps": 196.04
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 100,
+          "entrapped_worlds": 0,
+          "entrapment_prob": 0.0,
+          "entrapment_ci95": [
+            0.0,
+            0.03699
+          ],
+          "entrapment_events": 0,
+          "realized_residents_sum_4snaps": 188.0
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 100,
+          "entrapped_worlds": 0,
+          "entrapment_prob": 0.0,
+          "entrapment_ci95": [
+            0.0,
+            0.03699
+          ],
+          "entrapment_events": 0,
+          "realized_residents_sum_4snaps": 244.0
+        }
+      },
+      "oos_100w": {
+        "E1_det_nominal": {
+          "worlds": 100,
+          "entrapped_worlds": 87,
+          "entrapment_prob": 0.87,
+          "entrapment_ci95": [
+            0.7902,
+            0.92243
+          ],
+          "entrapment_events": 131,
+          "realized_residents_sum_4snaps": 70.4
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 100,
+          "entrapped_worlds": 18,
+          "entrapment_prob": 0.18,
+          "entrapment_ci95": [
+            0.117,
+            0.26667
+          ],
+          "entrapment_events": 18,
+          "realized_residents_sum_4snaps": 197.96
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 100,
+          "entrapped_worlds": 0,
+          "entrapment_prob": 0.0,
+          "entrapment_ci95": [
+            0.0,
+            0.03699
+          ],
+          "entrapment_events": 0,
+          "realized_residents_sum_4snaps": 187.68
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 100,
+          "entrapped_worlds": 0,
+          "entrapment_prob": 0.0,
+          "entrapment_ci95": [
+            0.0,
+            0.03699
+          ],
+          "entrapment_events": 0,
+          "realized_residents_sum_4snaps": 243.68
+        }
+      }
+    },
+    {
+      "spot_dist_m": 1500,
+      "smoke_speed_factor": 1.0,
+      "smoke_reduction_pct": 0,
+      "calibration_100w": {
+        "E1_det_nominal": {
+          "worlds": 100,
+          "entrapped_worlds": 82,
+          "entrapment_prob": 0.82,
+          "entrapment_ci95": [
+            0.73333,
+            0.883
+          ],
+          "entrapment_events": 124,
+          "realized_residents_sum_4snaps": 79.68
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 100,
+          "entrapped_worlds": 16,
+          "entrapment_prob": 0.16,
+          "entrapment_ci95": [
+            0.10095,
+            0.2442
+          ],
+          "entrapment_events": 16,
+          "realized_residents_sum_4snaps": 202.28
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 100,
+          "entrapped_worlds": 1,
+          "entrapment_prob": 0.01,
+          "entrapment_ci95": [
+            0.00177,
+            0.05449
+          ],
+          "entrapment_events": 1,
+          "realized_residents_sum_4snaps": 211.36
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 100,
+          "entrapped_worlds": 0,
+          "entrapment_prob": 0.0,
+          "entrapment_ci95": [
+            0.0,
+            0.03699
+          ],
+          "entrapment_events": 0,
+          "realized_residents_sum_4snaps": 248.0
+        }
+      },
+      "oos_100w": {
+        "E1_det_nominal": {
+          "worlds": 100,
+          "entrapped_worlds": 81,
+          "entrapment_prob": 0.81,
+          "entrapment_ci95": [
+            0.72221,
+            0.87485
+          ],
+          "entrapment_events": 121,
+          "realized_residents_sum_4snaps": 85.12
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 100,
+          "entrapped_worlds": 15,
+          "entrapment_prob": 0.15,
+          "entrapment_ci95": [
+            0.09306,
+            0.23284
+          ],
+          "entrapment_events": 15,
+          "realized_residents_sum_4snaps": 203.56
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 100,
+          "entrapped_worlds": 3,
+          "entrapment_prob": 0.03,
+          "entrapment_ci95": [
+            0.01025,
+            0.08452
+          ],
+          "entrapment_events": 3,
+          "realized_residents_sum_4snaps": 210.08
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 100,
+          "entrapped_worlds": 1,
+          "entrapment_prob": 0.01,
+          "entrapment_ci95": [
+            0.00177,
+            0.05449
+          ],
+          "entrapment_events": 1,
+          "realized_residents_sum_4snaps": 246.72
+        }
+      }
+    },
+    {
+      "spot_dist_m": 1500,
+      "smoke_speed_factor": 0.75,
+      "smoke_reduction_pct": 25,
+      "calibration_100w": {
+        "E1_det_nominal": {
+          "worlds": 100,
+          "entrapped_worlds": 80,
+          "entrapment_prob": 0.8,
+          "entrapment_ci95": [
+            0.71117,
+            0.86663
+          ],
+          "entrapment_events": 121,
+          "realized_residents_sum_4snaps": 79.52
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 100,
+          "entrapped_worlds": 20,
+          "entrapment_prob": 0.2,
+          "entrapment_ci95": [
+            0.13337,
+            0.28883
+          ],
+          "entrapment_events": 20,
+          "realized_residents_sum_4snaps": 196.2
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 100,
+          "entrapped_worlds": 1,
+          "entrapment_prob": 0.01,
+          "entrapment_ci95": [
+            0.00177,
+            0.05449
+          ],
+          "entrapment_events": 1,
+          "realized_residents_sum_4snaps": 208.04
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 100,
+          "entrapped_worlds": 0,
+          "entrapment_prob": 0.0,
+          "entrapment_ci95": [
+            0.0,
+            0.03699
+          ],
+          "entrapment_events": 0,
+          "realized_residents_sum_4snaps": 240.0
+        }
+      },
+      "oos_100w": {
+        "E1_det_nominal": {
+          "worlds": 100,
+          "entrapped_worlds": 79,
+          "entrapment_prob": 0.79,
+          "entrapment_ci95": [
+            0.7002,
+            0.85834
+          ],
+          "entrapment_events": 122,
+          "realized_residents_sum_4snaps": 77.44
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 100,
+          "entrapped_worlds": 16,
+          "entrapment_prob": 0.16,
+          "entrapment_ci95": [
+            0.10095,
+            0.2442
+          ],
+          "entrapment_events": 16,
+          "realized_residents_sum_4snaps": 201.96
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 100,
+          "entrapped_worlds": 1,
+          "entrapment_prob": 0.01,
+          "entrapment_ci95": [
+            0.00177,
+            0.05449
+          ],
+          "entrapment_events": 1,
+          "realized_residents_sum_4snaps": 207.4
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 100,
+          "entrapped_worlds": 0,
+          "entrapment_prob": 0.0,
+          "entrapment_ci95": [
+            0.0,
+            0.03699
+          ],
+          "entrapment_events": 0,
+          "realized_residents_sum_4snaps": 240.0
+        }
+      }
+    },
+    {
+      "spot_dist_m": 1500,
+      "smoke_speed_factor": 0.5,
+      "smoke_reduction_pct": 50,
+      "calibration_100w": {
+        "E1_det_nominal": {
+          "worlds": 100,
+          "entrapped_worlds": 84,
+          "entrapment_prob": 0.84,
+          "entrapment_ci95": [
+            0.7558,
+            0.89905
+          ],
+          "entrapment_events": 126,
+          "realized_residents_sum_4snaps": 74.88
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 100,
+          "entrapped_worlds": 22,
+          "entrapment_prob": 0.22,
+          "entrapment_ci95": [
+            0.15001,
+            0.3107
+          ],
+          "entrapment_events": 23,
+          "realized_residents_sum_4snaps": 193.48
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 100,
+          "entrapped_worlds": 1,
+          "entrapment_prob": 0.01,
+          "entrapment_ci95": [
+            0.00177,
+            0.05449
+          ],
+          "entrapment_events": 2,
+          "realized_residents_sum_4snaps": 210.4
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 100,
+          "entrapped_worlds": 0,
+          "entrapment_prob": 0.0,
+          "entrapment_ci95": [
+            0.0,
+            0.03699
+          ],
+          "entrapment_events": 0,
+          "realized_residents_sum_4snaps": 224.0
+        }
+      },
+      "oos_100w": {
+        "E1_det_nominal": {
+          "worlds": 100,
+          "entrapped_worlds": 82,
+          "entrapment_prob": 0.82,
+          "entrapment_ci95": [
+            0.73333,
+            0.883
+          ],
+          "entrapment_events": 126,
+          "realized_residents_sum_4snaps": 73.44
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 100,
+          "entrapped_worlds": 20,
+          "entrapment_prob": 0.2,
+          "entrapment_ci95": [
+            0.13337,
+            0.28883
+          ],
+          "entrapment_events": 20,
+          "realized_residents_sum_4snaps": 194.28
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 100,
+          "entrapped_worlds": 1,
+          "entrapment_prob": 0.01,
+          "entrapment_ci95": [
+            0.00177,
+            0.05449
+          ],
+          "entrapment_events": 1,
+          "realized_residents_sum_4snaps": 211.36
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 100,
+          "entrapped_worlds": 0,
+          "entrapment_prob": 0.0,
+          "entrapment_ci95": [
+            0.0,
+            0.03699
+          ],
+          "entrapment_events": 0,
+          "realized_residents_sum_4snaps": 224.0
+        }
+      }
+    },
+    {
+      "spot_dist_m": 1500,
+      "smoke_speed_factor": 0.3,
+      "smoke_reduction_pct": 70,
+      "calibration_100w": {
+        "E1_det_nominal": {
+          "worlds": 100,
+          "entrapped_worlds": 84,
+          "entrapment_prob": 0.84,
+          "entrapment_ci95": [
+            0.7558,
+            0.89905
+          ],
+          "entrapment_events": 125,
+          "realized_residents_sum_4snaps": 74.24
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 100,
+          "entrapped_worlds": 23,
+          "entrapment_prob": 0.23,
+          "entrapment_ci95": [
+            0.15843,
+            0.32154
+          ],
+          "entrapment_events": 24,
+          "realized_residents_sum_4snaps": 191.88
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 100,
+          "entrapped_worlds": 1,
+          "entrapment_prob": 0.01,
+          "entrapment_ci95": [
+            0.00177,
+            0.05449
+          ],
+          "entrapment_events": 1,
+          "realized_residents_sum_4snaps": 183.72
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 100,
+          "entrapped_worlds": 0,
+          "entrapment_prob": 0.0,
+          "entrapment_ci95": [
+            0.0,
+            0.03699
+          ],
+          "entrapment_events": 0,
+          "realized_residents_sum_4snaps": 228.0
+        }
+      },
+      "oos_100w": {
+        "E1_det_nominal": {
+          "worlds": 100,
+          "entrapped_worlds": 89,
+          "entrapment_prob": 0.89,
+          "entrapment_ci95": [
+            0.81369,
+            0.93746
+          ],
+          "entrapment_events": 133,
+          "realized_residents_sum_4snaps": 67.2
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 100,
+          "entrapped_worlds": 23,
+          "entrapment_prob": 0.23,
+          "entrapment_ci95": [
+            0.15843,
+            0.32154
+          ],
+          "entrapment_events": 23,
+          "realized_residents_sum_4snaps": 192.04
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 100,
+          "entrapped_worlds": 0,
+          "entrapment_prob": 0.0,
+          "entrapment_ci95": [
+            0.0,
+            0.03699
+          ],
+          "entrapment_events": 0,
+          "realized_residents_sum_4snaps": 184.68
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 100,
+          "entrapped_worlds": 0,
+          "entrapment_prob": 0.0,
+          "entrapment_ci95": [
+            0.0,
+            0.03699
+          ],
+          "entrapment_events": 0,
+          "realized_residents_sum_4snaps": 227.68
+        }
+      }
+    },
+    {
+      "spot_dist_m": 2000,
+      "smoke_speed_factor": 1.0,
+      "smoke_reduction_pct": 0,
+      "calibration_100w": {
+        "E1_det_nominal": {
+          "worlds": 100,
+          "entrapped_worlds": 82,
+          "entrapment_prob": 0.82,
+          "entrapment_ci95": [
+            0.73333,
+            0.883
+          ],
+          "entrapment_events": 125,
+          "realized_residents_sum_4snaps": 77.44
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 100,
+          "entrapped_worlds": 14,
+          "entrapment_prob": 0.14,
+          "entrapment_ci95": [
+            0.08526,
+            0.22137
+          ],
+          "entrapment_events": 14,
+          "realized_residents_sum_4snaps": 206.12
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 100,
+          "entrapped_worlds": 1,
+          "entrapment_prob": 0.01,
+          "entrapment_ci95": [
+            0.00177,
+            0.05449
+          ],
+          "entrapment_events": 1,
+          "realized_residents_sum_4snaps": 230.76
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 100,
+          "entrapped_worlds": 0,
+          "entrapment_prob": 0.0,
+          "entrapment_ci95": [
+            0.0,
+            0.03699
+          ],
+          "entrapment_events": 0,
+          "realized_residents_sum_4snaps": 244.0
+        }
+      },
+      "oos_100w": {
+        "E1_det_nominal": {
+          "worlds": 100,
+          "entrapped_worlds": 79,
+          "entrapment_prob": 0.79,
+          "entrapment_ci95": [
+            0.7002,
+            0.85834
+          ],
+          "entrapment_events": 122,
+          "realized_residents_sum_4snaps": 84.32
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 100,
+          "entrapped_worlds": 18,
+          "entrapment_prob": 0.18,
+          "entrapment_ci95": [
+            0.117,
+            0.26667
+          ],
+          "entrapment_events": 18,
+          "realized_residents_sum_4snaps": 198.44
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 100,
+          "entrapped_worlds": 3,
+          "entrapment_prob": 0.03,
+          "entrapment_ci95": [
+            0.01025,
+            0.08452
+          ],
+          "entrapment_events": 3,
+          "realized_residents_sum_4snaps": 230.04
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 100,
+          "entrapped_worlds": 2,
+          "entrapment_prob": 0.02,
+          "entrapment_ci95": [
+            0.0055,
+            0.07001
+          ],
+          "entrapment_events": 2,
+          "realized_residents_sum_4snaps": 243.36
+        }
+      }
+    },
+    {
+      "spot_dist_m": 2000,
+      "smoke_speed_factor": 0.75,
+      "smoke_reduction_pct": 25,
+      "calibration_100w": {
+        "E1_det_nominal": {
+          "worlds": 100,
+          "entrapped_worlds": 84,
+          "entrapment_prob": 0.84,
+          "entrapment_ci95": [
+            0.7558,
+            0.89905
+          ],
+          "entrapment_events": 128,
+          "realized_residents_sum_4snaps": 77.12
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 100,
+          "entrapped_worlds": 15,
+          "entrapment_prob": 0.15,
+          "entrapment_ci95": [
+            0.09306,
+            0.23284
+          ],
+          "entrapment_events": 15,
+          "realized_residents_sum_4snaps": 204.2
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 100,
+          "entrapped_worlds": 2,
+          "entrapment_prob": 0.02,
+          "entrapment_ci95": [
+            0.0055,
+            0.07001
+          ],
+          "entrapment_events": 2,
+          "realized_residents_sum_4snaps": 209.44
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 100,
+          "entrapped_worlds": 0,
+          "entrapment_prob": 0.0,
+          "entrapment_ci95": [
+            0.0,
+            0.03699
+          ],
+          "entrapment_events": 0,
+          "realized_residents_sum_4snaps": 248.0
+        }
+      },
+      "oos_100w": {
+        "E1_det_nominal": {
+          "worlds": 100,
+          "entrapped_worlds": 79,
+          "entrapment_prob": 0.79,
+          "entrapment_ci95": [
+            0.7002,
+            0.85834
+          ],
+          "entrapment_events": 118,
+          "realized_residents_sum_4snaps": 81.44
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 100,
+          "entrapped_worlds": 16,
+          "entrapment_prob": 0.16,
+          "entrapment_ci95": [
+            0.10095,
+            0.2442
+          ],
+          "entrapment_events": 16,
+          "realized_residents_sum_4snaps": 202.28
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 100,
+          "entrapped_worlds": 2,
+          "entrapment_prob": 0.02,
+          "entrapment_ci95": [
+            0.0055,
+            0.07001
+          ],
+          "entrapment_events": 2,
+          "realized_residents_sum_4snaps": 210.08
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 100,
+          "entrapped_worlds": 0,
+          "entrapment_prob": 0.0,
+          "entrapment_ci95": [
+            0.0,
+            0.03699
+          ],
+          "entrapment_events": 0,
+          "realized_residents_sum_4snaps": 248.0
+        }
+      }
+    },
+    {
+      "spot_dist_m": 2000,
+      "smoke_speed_factor": 0.5,
+      "smoke_reduction_pct": 50,
+      "calibration_100w": {
+        "E1_det_nominal": {
+          "worlds": 100,
+          "entrapped_worlds": 84,
+          "entrapment_prob": 0.84,
+          "entrapment_ci95": [
+            0.7558,
+            0.89905
+          ],
+          "entrapment_events": 122,
+          "realized_residents_sum_4snaps": 83.36
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 100,
+          "entrapped_worlds": 17,
+          "entrapment_prob": 0.17,
+          "entrapment_ci95": [
+            0.10894,
+            0.25548
+          ],
+          "entrapment_events": 17,
+          "realized_residents_sum_4snaps": 201.96
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 100,
+          "entrapped_worlds": 2,
+          "entrapment_prob": 0.02,
+          "entrapment_ci95": [
+            0.0055,
+            0.07001
+          ],
+          "entrapment_events": 2,
+          "realized_residents_sum_4snaps": 215.72
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 100,
+          "entrapped_worlds": 0,
+          "entrapment_prob": 0.0,
+          "entrapment_ci95": [
+            0.0,
+            0.03699
+          ],
+          "entrapment_events": 0,
+          "realized_residents_sum_4snaps": 241.0
+        }
+      },
+      "oos_100w": {
+        "E1_det_nominal": {
+          "worlds": 100,
+          "entrapped_worlds": 82,
+          "entrapment_prob": 0.82,
+          "entrapment_ci95": [
+            0.73333,
+            0.883
+          ],
+          "entrapment_events": 125,
+          "realized_residents_sum_4snaps": 76.16
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 100,
+          "entrapped_worlds": 17,
+          "entrapment_prob": 0.17,
+          "entrapment_ci95": [
+            0.10894,
+            0.25548
+          ],
+          "entrapment_events": 17,
+          "realized_residents_sum_4snaps": 201.32
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 100,
+          "entrapped_worlds": 3,
+          "entrapment_prob": 0.03,
+          "entrapment_ci95": [
+            0.01025,
+            0.08452
+          ],
+          "entrapment_events": 4,
+          "realized_residents_sum_4snaps": 212.2
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 100,
+          "entrapped_worlds": 0,
+          "entrapment_prob": 0.0,
+          "entrapment_ci95": [
+            0.0,
+            0.03699
+          ],
+          "entrapment_events": 0,
+          "realized_residents_sum_4snaps": 240.68
+        }
+      }
+    },
+    {
+      "spot_dist_m": 2000,
+      "smoke_speed_factor": 0.3,
+      "smoke_reduction_pct": 70,
+      "calibration_100w": {
+        "E1_det_nominal": {
+          "worlds": 100,
+          "entrapped_worlds": 81,
+          "entrapment_prob": 0.81,
+          "entrapment_ci95": [
+            0.72221,
+            0.87485
+          ],
+          "entrapment_events": 120,
+          "realized_residents_sum_4snaps": 79.36
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 100,
+          "entrapped_worlds": 22,
+          "entrapment_prob": 0.22,
+          "entrapment_ci95": [
+            0.15001,
+            0.3107
+          ],
+          "entrapment_events": 23,
+          "realized_residents_sum_4snaps": 191.88
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 100,
+          "entrapped_worlds": 3,
+          "entrapment_prob": 0.03,
+          "entrapment_ci95": [
+            0.01025,
+            0.08452
+          ],
+          "entrapment_events": 3,
+          "realized_residents_sum_4snaps": 205.92
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 100,
+          "entrapped_worlds": 0,
+          "entrapment_prob": 0.0,
+          "entrapment_ci95": [
+            0.0,
+            0.03699
+          ],
+          "entrapment_events": 0,
+          "realized_residents_sum_4snaps": 225.0
+        }
+      },
+      "oos_100w": {
+        "E1_det_nominal": {
+          "worlds": 100,
+          "entrapped_worlds": 86,
+          "entrapment_prob": 0.86,
+          "entrapment_ci95": [
+            0.77863,
+            0.91474
+          ],
+          "entrapment_events": 130,
+          "realized_residents_sum_4snaps": 68.48
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 100,
+          "entrapped_worlds": 24,
+          "entrapment_prob": 0.24,
+          "entrapment_ci95": [
+            0.16691,
+            0.33232
+          ],
+          "entrapment_events": 25,
+          "realized_residents_sum_4snaps": 189.64
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 100,
+          "entrapped_worlds": 2,
+          "entrapment_prob": 0.02,
+          "entrapment_ci95": [
+            0.0055,
+            0.07001
+          ],
+          "entrapment_events": 2,
+          "realized_residents_sum_4snaps": 207.08
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 100,
+          "entrapped_worlds": 0,
+          "entrapment_prob": 0.0,
+          "entrapment_ci95": [
+            0.0,
+            0.03699
+          ],
+          "entrapment_events": 0,
+          "realized_residents_sum_4snaps": 225.0
+        }
+      }
+    }
+  ],
+  "per_snapshot_cells": [
+    {
+      "snapshot_id": "uiseong_fire_discs_20250325T0300Z_1200KST",
+      "spot_dist_m": 500,
+      "smoke_speed_factor": 1.0,
+      "smoke_reduction_pct": 0,
+      "calibration": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 24,
+          "entrapment_events": 43,
+          "mean_residents": 12.48,
+          "planned_residents": 68
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 33.0,
+          "planned_residents": 33
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 1,
+          "entrapment_events": 1,
+          "mean_residents": 43.68,
+          "planned_residents": 44
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 44.0,
+          "planned_residents": 44
+        }
+      },
+      "oos": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 25,
+          "entrapment_events": 45,
+          "mean_residents": 10.08,
+          "planned_residents": 68
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 33.0,
+          "planned_residents": 33
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 1,
+          "entrapment_events": 1,
+          "mean_residents": 43.68,
+          "planned_residents": 44
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 44.0,
+          "planned_residents": 44
+        }
+      },
+      "worker_peak_rss_mb": 1178.47
+    },
+    {
+      "snapshot_id": "uiseong_fire_discs_20250325T0700Z_1600KST",
+      "spot_dist_m": 500,
+      "smoke_speed_factor": 1.0,
+      "smoke_reduction_pct": 0,
+      "calibration": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 19,
+          "entrapment_events": 19,
+          "mean_residents": 24.32,
+          "planned_residents": 88
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 68.0,
+          "planned_residents": 68
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 56.0,
+          "planned_residents": 56
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 80.0,
+          "planned_residents": 80
+        }
+      },
+      "oos": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 19,
+          "entrapment_events": 19,
+          "mean_residents": 25.92,
+          "planned_residents": 88
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 67.68,
+          "planned_residents": 68
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 1,
+          "entrapment_events": 1,
+          "mean_residents": 55.68,
+          "planned_residents": 56
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 80.0,
+          "planned_residents": 80
+        }
+      },
+      "worker_peak_rss_mb": 1318.39
+    },
+    {
+      "snapshot_id": "camp_20181108_0800PST",
+      "spot_dist_m": 500,
+      "smoke_speed_factor": 1.0,
+      "smoke_reduction_pct": 0,
+      "calibration": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 23,
+          "entrapment_events": 43,
+          "mean_residents": 15.36,
+          "planned_residents": 96
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 9,
+          "entrapment_events": 9,
+          "mean_residents": 39.2,
+          "planned_residents": 60
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 44.0,
+          "planned_residents": 44
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 68.0,
+          "planned_residents": 68
+        }
+      },
+      "oos": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 23,
+          "entrapment_events": 44,
+          "mean_residents": 15.68,
+          "planned_residents": 96
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 8,
+          "entrapment_events": 8,
+          "mean_residents": 41.44,
+          "planned_residents": 60
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 44.0,
+          "planned_residents": 44
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 68.0,
+          "planned_residents": 68
+        }
+      },
+      "worker_peak_rss_mb": 1090.66
+    },
+    {
+      "snapshot_id": "camp_20181108_0830PST",
+      "spot_dist_m": 500,
+      "smoke_speed_factor": 1.0,
+      "smoke_reduction_pct": 0,
+      "calibration": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 14,
+          "entrapment_events": 14,
+          "mean_residents": 31.68,
+          "planned_residents": 72
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 72.0,
+          "planned_residents": 72
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 55.36,
+          "planned_residents": 56
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 64.0,
+          "planned_residents": 64
+        }
+      },
+      "oos": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 14,
+          "entrapment_events": 14,
+          "mean_residents": 36.16,
+          "planned_residents": 72
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 72.0,
+          "planned_residents": 72
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 1,
+          "entrapment_events": 1,
+          "mean_residents": 54.72,
+          "planned_residents": 56
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 1,
+          "entrapment_events": 1,
+          "mean_residents": 62.72,
+          "planned_residents": 64
+        }
+      },
+      "worker_peak_rss_mb": 903.03
+    },
+    {
+      "snapshot_id": "uiseong_fire_discs_20250325T0300Z_1200KST",
+      "spot_dist_m": 500,
+      "smoke_speed_factor": 0.75,
+      "smoke_reduction_pct": 25,
+      "calibration": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 23,
+          "entrapment_events": 43,
+          "mean_residents": 12.16,
+          "planned_residents": 68
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 33.0,
+          "planned_residents": 33
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 45.0,
+          "planned_residents": 45
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 44.0,
+          "planned_residents": 44
+        }
+      },
+      "oos": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 24,
+          "entrapment_events": 45,
+          "mean_residents": 10.08,
+          "planned_residents": 68
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 33.0,
+          "planned_residents": 33
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 45.0,
+          "planned_residents": 45
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 44.0,
+          "planned_residents": 44
+        }
+      },
+      "worker_peak_rss_mb": 1298.55
+    },
+    {
+      "snapshot_id": "uiseong_fire_discs_20250325T0700Z_1600KST",
+      "spot_dist_m": 500,
+      "smoke_speed_factor": 0.75,
+      "smoke_reduction_pct": 25,
+      "calibration": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 18,
+          "entrapment_events": 18,
+          "mean_residents": 26.24,
+          "planned_residents": 88
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 68.0,
+          "planned_residents": 68
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 55.68,
+          "planned_residents": 56
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 80.0,
+          "planned_residents": 80
+        }
+      },
+      "oos": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 19,
+          "entrapment_events": 19,
+          "mean_residents": 26.56,
+          "planned_residents": 88
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 1,
+          "entrapment_events": 1,
+          "mean_residents": 67.52,
+          "planned_residents": 68
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 1,
+          "entrapment_events": 1,
+          "mean_residents": 54.72,
+          "planned_residents": 56
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 79.36,
+          "planned_residents": 80
+        }
+      },
+      "worker_peak_rss_mb": 2041.59
+    },
+    {
+      "snapshot_id": "camp_20181108_0800PST",
+      "spot_dist_m": 500,
+      "smoke_speed_factor": 0.75,
+      "smoke_reduction_pct": 25,
+      "calibration": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 23,
+          "entrapment_events": 44,
+          "mean_residents": 17.92,
+          "planned_residents": 96
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 15,
+          "entrapment_events": 15,
+          "mean_residents": 29.92,
+          "planned_residents": 60
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 52.0,
+          "planned_residents": 52
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 68.0,
+          "planned_residents": 68
+        }
+      },
+      "oos": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 24,
+          "entrapment_events": 44,
+          "mean_residents": 13.76,
+          "planned_residents": 96
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 13,
+          "entrapment_events": 13,
+          "mean_residents": 32.8,
+          "planned_residents": 60
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 52.0,
+          "planned_residents": 52
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 68.0,
+          "planned_residents": 68
+        }
+      },
+      "worker_peak_rss_mb": 1273.3
+    },
+    {
+      "snapshot_id": "camp_20181108_0830PST",
+      "spot_dist_m": 500,
+      "smoke_speed_factor": 0.75,
+      "smoke_reduction_pct": 25,
+      "calibration": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 11,
+          "entrapment_events": 11,
+          "mean_residents": 35.52,
+          "planned_residents": 72
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 72.0,
+          "planned_residents": 72
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 56.0,
+          "planned_residents": 56
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 64.0,
+          "planned_residents": 64
+        }
+      },
+      "oos": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 14,
+          "entrapment_events": 14,
+          "mean_residents": 33.6,
+          "planned_residents": 72
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 72.0,
+          "planned_residents": 72
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 55.36,
+          "planned_residents": 56
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 64.0,
+          "planned_residents": 64
+        }
+      },
+      "worker_peak_rss_mb": 1228.69
+    },
+    {
+      "snapshot_id": "uiseong_fire_discs_20250325T0300Z_1200KST",
+      "spot_dist_m": 500,
+      "smoke_speed_factor": 0.5,
+      "smoke_reduction_pct": 50,
+      "calibration": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 24,
+          "entrapment_events": 45,
+          "mean_residents": 9.76,
+          "planned_residents": 68
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 33.0,
+          "planned_residents": 33
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 45.0,
+          "planned_residents": 45
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 44.0,
+          "planned_residents": 44
+        }
+      },
+      "oos": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 24,
+          "entrapment_events": 45,
+          "mean_residents": 9.76,
+          "planned_residents": 68
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 33.0,
+          "planned_residents": 33
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 45.0,
+          "planned_residents": 45
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 44.0,
+          "planned_residents": 44
+        }
+      },
+      "worker_peak_rss_mb": 2239.81
+    },
+    {
+      "snapshot_id": "uiseong_fire_discs_20250325T0700Z_1600KST",
+      "spot_dist_m": 500,
+      "smoke_speed_factor": 0.5,
+      "smoke_reduction_pct": 50,
+      "calibration": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 20,
+          "entrapment_events": 20,
+          "mean_residents": 23.68,
+          "planned_residents": 88
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 2,
+          "entrapment_events": 3,
+          "mean_residents": 67.2,
+          "planned_residents": 68
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 1,
+          "entrapment_events": 2,
+          "mean_residents": 55.36,
+          "planned_residents": 56
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 64.0,
+          "planned_residents": 64
+        }
+      },
+      "oos": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 19,
+          "entrapment_events": 19,
+          "mean_residents": 27.52,
+          "planned_residents": 88
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 2,
+          "entrapment_events": 2,
+          "mean_residents": 67.36,
+          "planned_residents": 68
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 1,
+          "entrapment_events": 1,
+          "mean_residents": 55.68,
+          "planned_residents": 56
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 64.0,
+          "planned_residents": 64
+        }
+      },
+      "worker_peak_rss_mb": 1969.3
+    },
+    {
+      "snapshot_id": "camp_20181108_0800PST",
+      "spot_dist_m": 500,
+      "smoke_speed_factor": 0.5,
+      "smoke_reduction_pct": 50,
+      "calibration": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 24,
+          "entrapment_events": 44,
+          "mean_residents": 15.68,
+          "planned_residents": 96
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 20,
+          "entrapment_events": 20,
+          "mean_residents": 18.4,
+          "planned_residents": 60
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 52.0,
+          "planned_residents": 52
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 60.0,
+          "planned_residents": 60
+        }
+      },
+      "oos": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 23,
+          "entrapment_events": 44,
+          "mean_residents": 18.56,
+          "planned_residents": 96
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 13,
+          "entrapment_events": 13,
+          "mean_residents": 30.56,
+          "planned_residents": 60
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 52.0,
+          "planned_residents": 52
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 1,
+          "entrapment_events": 1,
+          "mean_residents": 58.72,
+          "planned_residents": 60
+        }
+      },
+      "worker_peak_rss_mb": 1245.92
+    },
+    {
+      "snapshot_id": "camp_20181108_0830PST",
+      "spot_dist_m": 500,
+      "smoke_speed_factor": 0.5,
+      "smoke_reduction_pct": 50,
+      "calibration": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 14,
+          "entrapment_events": 14,
+          "mean_residents": 33.28,
+          "planned_residents": 72
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 71.68,
+          "planned_residents": 72
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 48.0,
+          "planned_residents": 48
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 56.0,
+          "planned_residents": 56
+        }
+      },
+      "oos": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 15,
+          "entrapment_events": 15,
+          "mean_residents": 33.92,
+          "planned_residents": 72
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 72.0,
+          "planned_residents": 72
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 48.0,
+          "planned_residents": 48
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 56.0,
+          "planned_residents": 56
+        }
+      },
+      "worker_peak_rss_mb": 1199.2
+    },
+    {
+      "snapshot_id": "uiseong_fire_discs_20250325T0300Z_1200KST",
+      "spot_dist_m": 500,
+      "smoke_speed_factor": 0.3,
+      "smoke_reduction_pct": 70,
+      "calibration": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 25,
+          "entrapment_events": 46,
+          "mean_residents": 8.32,
+          "planned_residents": 68
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 33.0,
+          "planned_residents": 33
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 37.0,
+          "planned_residents": 37
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 40.0,
+          "planned_residents": 40
+        }
+      },
+      "oos": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 25,
+          "entrapment_events": 46,
+          "mean_residents": 8.64,
+          "planned_residents": 68
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 33.0,
+          "planned_residents": 33
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 37.0,
+          "planned_residents": 37
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 40.0,
+          "planned_residents": 40
+        }
+      },
+      "worker_peak_rss_mb": 2304.28
+    },
+    {
+      "snapshot_id": "uiseong_fire_discs_20250325T0700Z_1600KST",
+      "spot_dist_m": 500,
+      "smoke_speed_factor": 0.3,
+      "smoke_reduction_pct": 70,
+      "calibration": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 19,
+          "entrapment_events": 20,
+          "mean_residents": 20.8,
+          "planned_residents": 88
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 3,
+          "entrapment_events": 6,
+          "mean_residents": 66.56,
+          "planned_residents": 68
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 40.0,
+          "planned_residents": 40
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 56.0,
+          "planned_residents": 56
+        }
+      },
+      "oos": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 20,
+          "entrapment_events": 21,
+          "mean_residents": 22.08,
+          "planned_residents": 88
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 2,
+          "entrapment_events": 2,
+          "mean_residents": 67.2,
+          "planned_residents": 68
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 39.68,
+          "planned_residents": 40
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 55.68,
+          "planned_residents": 56
+        }
+      },
+      "worker_peak_rss_mb": 1956.28
+    },
+    {
+      "snapshot_id": "camp_20181108_0800PST",
+      "spot_dist_m": 500,
+      "smoke_speed_factor": 0.3,
+      "smoke_reduction_pct": 70,
+      "calibration": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 25,
+          "entrapment_events": 47,
+          "mean_residents": 10.56,
+          "planned_residents": 96
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 14,
+          "entrapment_events": 14,
+          "mean_residents": 28.64,
+          "planned_residents": 60
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 52.0,
+          "planned_residents": 52
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 68.0,
+          "planned_residents": 68
+        }
+      },
+      "oos": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 23,
+          "entrapment_events": 42,
+          "mean_residents": 15.04,
+          "planned_residents": 96
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 20,
+          "entrapment_events": 20,
+          "mean_residents": 20.0,
+          "planned_residents": 60
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 52.0,
+          "planned_residents": 52
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 68.0,
+          "planned_residents": 68
+        }
+      },
+      "worker_peak_rss_mb": 1199.2
+    },
+    {
+      "snapshot_id": "camp_20181108_0830PST",
+      "spot_dist_m": 500,
+      "smoke_speed_factor": 0.3,
+      "smoke_reduction_pct": 70,
+      "calibration": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 16,
+          "entrapment_events": 16,
+          "mean_residents": 32.64,
+          "planned_residents": 72
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 72.0,
+          "planned_residents": 72
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 55.04,
+          "planned_residents": 56
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 56.0,
+          "planned_residents": 56
+        }
+      },
+      "oos": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 14,
+          "entrapment_events": 14,
+          "mean_residents": 32.32,
+          "planned_residents": 72
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 72.0,
+          "planned_residents": 72
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 55.04,
+          "planned_residents": 56
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 56.0,
+          "planned_residents": 56
+        }
+      },
+      "worker_peak_rss_mb": 1228.69
+    },
+    {
+      "snapshot_id": "uiseong_fire_discs_20250325T0300Z_1200KST",
+      "spot_dist_m": 1000,
+      "smoke_speed_factor": 1.0,
+      "smoke_reduction_pct": 0,
+      "calibration": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 25,
+          "entrapment_events": 44,
+          "mean_residents": 11.2,
+          "planned_residents": 68
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 33.0,
+          "planned_residents": 33
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 41.0,
+          "planned_residents": 41
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 44.0,
+          "planned_residents": 44
+        }
+      },
+      "oos": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 23,
+          "entrapment_events": 44,
+          "mean_residents": 11.52,
+          "planned_residents": 68
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 33.0,
+          "planned_residents": 33
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 41.0,
+          "planned_residents": 41
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 44.0,
+          "planned_residents": 44
+        }
+      },
+      "worker_peak_rss_mb": 1378.53
+    },
+    {
+      "snapshot_id": "uiseong_fire_discs_20250325T0700Z_1600KST",
+      "spot_dist_m": 1000,
+      "smoke_speed_factor": 1.0,
+      "smoke_reduction_pct": 0,
+      "calibration": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 20,
+          "entrapment_events": 20,
+          "mean_residents": 25.28,
+          "planned_residents": 88
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 68.0,
+          "planned_residents": 68
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 55.68,
+          "planned_residents": 56
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 72.0,
+          "planned_residents": 72
+        }
+      },
+      "oos": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 20,
+          "entrapment_events": 20,
+          "mean_residents": 23.36,
+          "planned_residents": 88
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 68.0,
+          "planned_residents": 68
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 55.68,
+          "planned_residents": 56
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 72.0,
+          "planned_residents": 72
+        }
+      },
+      "worker_peak_rss_mb": 1273.94
+    },
+    {
+      "snapshot_id": "camp_20181108_0800PST",
+      "spot_dist_m": 1000,
+      "smoke_speed_factor": 1.0,
+      "smoke_reduction_pct": 0,
+      "calibration": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 23,
+          "entrapment_events": 45,
+          "mean_residents": 18.24,
+          "planned_residents": 96
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 16,
+          "entrapment_events": 16,
+          "mean_residents": 28.64,
+          "planned_residents": 60
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 44.0,
+          "planned_residents": 44
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 60.0,
+          "planned_residents": 60
+        }
+      },
+      "oos": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 22,
+          "entrapment_events": 42,
+          "mean_residents": 21.12,
+          "planned_residents": 96
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 14,
+          "entrapment_events": 14,
+          "mean_residents": 32.16,
+          "planned_residents": 60
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 44.0,
+          "planned_residents": 44
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 59.36,
+          "planned_residents": 60
+        }
+      },
+      "worker_peak_rss_mb": 1228.69
+    },
+    {
+      "snapshot_id": "camp_20181108_0830PST",
+      "spot_dist_m": 1000,
+      "smoke_speed_factor": 1.0,
+      "smoke_reduction_pct": 0,
+      "calibration": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 14,
+          "entrapment_events": 14,
+          "mean_residents": 30.4,
+          "planned_residents": 72
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 72.0,
+          "planned_residents": 72
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 1,
+          "entrapment_events": 1,
+          "mean_residents": 54.08,
+          "planned_residents": 56
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 64.0,
+          "planned_residents": 64
+        }
+      },
+      "oos": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 12,
+          "entrapment_events": 12,
+          "mean_residents": 37.12,
+          "planned_residents": 72
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 72.0,
+          "planned_residents": 72
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 2,
+          "entrapment_events": 2,
+          "mean_residents": 52.48,
+          "planned_residents": 56
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 1,
+          "entrapment_events": 1,
+          "mean_residents": 62.72,
+          "planned_residents": 64
+        }
+      },
+      "worker_peak_rss_mb": 1199.2
+    },
+    {
+      "snapshot_id": "uiseong_fire_discs_20250325T0300Z_1200KST",
+      "spot_dist_m": 1000,
+      "smoke_speed_factor": 0.75,
+      "smoke_reduction_pct": 25,
+      "calibration": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 24,
+          "entrapment_events": 46,
+          "mean_residents": 9.12,
+          "planned_residents": 68
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 33.0,
+          "planned_residents": 33
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 37.0,
+          "planned_residents": 37
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 44.0,
+          "planned_residents": 44
+        }
+      },
+      "oos": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 25,
+          "entrapment_events": 44,
+          "mean_residents": 11.04,
+          "planned_residents": 68
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 33.0,
+          "planned_residents": 33
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 37.0,
+          "planned_residents": 37
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 44.0,
+          "planned_residents": 44
+        }
+      },
+      "worker_peak_rss_mb": 1410.27
+    },
+    {
+      "snapshot_id": "uiseong_fire_discs_20250325T0700Z_1600KST",
+      "spot_dist_m": 1000,
+      "smoke_speed_factor": 0.75,
+      "smoke_reduction_pct": 25,
+      "calibration": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 19,
+          "entrapment_events": 19,
+          "mean_residents": 24.0,
+          "planned_residents": 88
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 68.0,
+          "planned_residents": 68
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 55.68,
+          "planned_residents": 56
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 72.0,
+          "planned_residents": 72
+        }
+      },
+      "oos": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 18,
+          "entrapment_events": 18,
+          "mean_residents": 23.68,
+          "planned_residents": 88
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 68.0,
+          "planned_residents": 68
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 1,
+          "entrapment_events": 1,
+          "mean_residents": 54.08,
+          "planned_residents": 56
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 1,
+          "entrapment_events": 1,
+          "mean_residents": 70.72,
+          "planned_residents": 72
+        }
+      },
+      "worker_peak_rss_mb": 2097.2
+    },
+    {
+      "snapshot_id": "camp_20181108_0800PST",
+      "spot_dist_m": 1000,
+      "smoke_speed_factor": 0.75,
+      "smoke_reduction_pct": 25,
+      "calibration": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 25,
+          "entrapment_events": 48,
+          "mean_residents": 11.52,
+          "planned_residents": 96
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 16,
+          "entrapment_events": 16,
+          "mean_residents": 28.0,
+          "planned_residents": 60
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 44.0,
+          "planned_residents": 44
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 68.0,
+          "planned_residents": 68
+        }
+      },
+      "oos": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 25,
+          "entrapment_events": 47,
+          "mean_residents": 8.0,
+          "planned_residents": 96
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 15,
+          "entrapment_events": 15,
+          "mean_residents": 29.6,
+          "planned_residents": 60
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 44.0,
+          "planned_residents": 44
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 68.0,
+          "planned_residents": 68
+        }
+      },
+      "worker_peak_rss_mb": 1228.69
+    },
+    {
+      "snapshot_id": "camp_20181108_0830PST",
+      "spot_dist_m": 1000,
+      "smoke_speed_factor": 0.75,
+      "smoke_reduction_pct": 25,
+      "calibration": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 12,
+          "entrapment_events": 12,
+          "mean_residents": 35.2,
+          "planned_residents": 72
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 72.0,
+          "planned_residents": 72
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 1,
+          "entrapment_events": 1,
+          "mean_residents": 54.72,
+          "planned_residents": 56
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 56.0,
+          "planned_residents": 56
+        }
+      },
+      "oos": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 13,
+          "entrapment_events": 13,
+          "mean_residents": 31.36,
+          "planned_residents": 72
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 72.0,
+          "planned_residents": 72
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 55.36,
+          "planned_residents": 56
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 56.0,
+          "planned_residents": 56
+        }
+      },
+      "worker_peak_rss_mb": 1298.55
+    },
+    {
+      "snapshot_id": "uiseong_fire_discs_20250325T0300Z_1200KST",
+      "spot_dist_m": 1000,
+      "smoke_speed_factor": 0.5,
+      "smoke_reduction_pct": 50,
+      "calibration": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 25,
+          "entrapment_events": 47,
+          "mean_residents": 7.68,
+          "planned_residents": 68
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 33.0,
+          "planned_residents": 33
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 45.0,
+          "planned_residents": 45
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 40.0,
+          "planned_residents": 40
+        }
+      },
+      "oos": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 25,
+          "entrapment_events": 45,
+          "mean_residents": 9.6,
+          "planned_residents": 68
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 33.0,
+          "planned_residents": 33
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 45.0,
+          "planned_residents": 45
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 40.0,
+          "planned_residents": 40
+        }
+      },
+      "worker_peak_rss_mb": 1792.92
+    },
+    {
+      "snapshot_id": "uiseong_fire_discs_20250325T0700Z_1600KST",
+      "spot_dist_m": 1000,
+      "smoke_speed_factor": 0.5,
+      "smoke_reduction_pct": 50,
+      "calibration": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 20,
+          "entrapment_events": 20,
+          "mean_residents": 23.04,
+          "planned_residents": 88
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 1,
+          "entrapment_events": 1,
+          "mean_residents": 67.68,
+          "planned_residents": 68
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 1,
+          "entrapment_events": 1,
+          "mean_residents": 55.68,
+          "planned_residents": 56
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 80.0,
+          "planned_residents": 80
+        }
+      },
+      "oos": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 21,
+          "entrapment_events": 21,
+          "mean_residents": 20.48,
+          "planned_residents": 88
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 1,
+          "entrapment_events": 1,
+          "mean_residents": 67.52,
+          "planned_residents": 68
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 1,
+          "entrapment_events": 2,
+          "mean_residents": 55.04,
+          "planned_residents": 56
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 79.04,
+          "planned_residents": 80
+        }
+      },
+      "worker_peak_rss_mb": 2239.81
+    },
+    {
+      "snapshot_id": "camp_20181108_0800PST",
+      "spot_dist_m": 1000,
+      "smoke_speed_factor": 0.5,
+      "smoke_reduction_pct": 50,
+      "calibration": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 25,
+          "entrapment_events": 46,
+          "mean_residents": 8.32,
+          "planned_residents": 96
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 17,
+          "entrapment_events": 17,
+          "mean_residents": 26.4,
+          "planned_residents": 60
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 44.0,
+          "planned_residents": 44
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 60.0,
+          "planned_residents": 60
+        }
+      },
+      "oos": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 25,
+          "entrapment_events": 49,
+          "mean_residents": 10.24,
+          "planned_residents": 96
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 16,
+          "entrapment_events": 16,
+          "mean_residents": 28.0,
+          "planned_residents": 60
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 44.0,
+          "planned_residents": 44
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 59.68,
+          "planned_residents": 60
+        }
+      },
+      "worker_peak_rss_mb": 2304.28
+    },
+    {
+      "snapshot_id": "camp_20181108_0830PST",
+      "spot_dist_m": 1000,
+      "smoke_speed_factor": 0.5,
+      "smoke_reduction_pct": 50,
+      "calibration": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 13,
+          "entrapment_events": 13,
+          "mean_residents": 34.56,
+          "planned_residents": 72
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 71.68,
+          "planned_residents": 72
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 48.0,
+          "planned_residents": 48
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 56.0,
+          "planned_residents": 56
+        }
+      },
+      "oos": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 13,
+          "entrapment_events": 14,
+          "mean_residents": 32.64,
+          "planned_residents": 72
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 71.68,
+          "planned_residents": 72
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 48.0,
+          "planned_residents": 48
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 56.0,
+          "planned_residents": 56
+        }
+      },
+      "worker_peak_rss_mb": 1298.55
+    },
+    {
+      "snapshot_id": "uiseong_fire_discs_20250325T0300Z_1200KST",
+      "spot_dist_m": 1000,
+      "smoke_speed_factor": 0.3,
+      "smoke_reduction_pct": 70,
+      "calibration": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 25,
+          "entrapment_events": 47,
+          "mean_residents": 7.36,
+          "planned_residents": 68
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 33.0,
+          "planned_residents": 33
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 40.0,
+          "planned_residents": 40
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 40.0,
+          "planned_residents": 40
+        }
+      },
+      "oos": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 25,
+          "entrapment_events": 46,
+          "mean_residents": 8.64,
+          "planned_residents": 68
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 33.0,
+          "planned_residents": 33
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 40.0,
+          "planned_residents": 40
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 40.0,
+          "planned_residents": 40
+        }
+      },
+      "worker_peak_rss_mb": 1837.22
+    },
+    {
+      "snapshot_id": "uiseong_fire_discs_20250325T0700Z_1600KST",
+      "spot_dist_m": 1000,
+      "smoke_speed_factor": 0.3,
+      "smoke_reduction_pct": 70,
+      "calibration": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 20,
+          "entrapment_events": 21,
+          "mean_residents": 22.72,
+          "planned_residents": 88
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 2,
+          "entrapment_events": 2,
+          "mean_residents": 67.2,
+          "planned_residents": 68
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 48.0,
+          "planned_residents": 48
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 80.0,
+          "planned_residents": 80
+        }
+      },
+      "oos": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 20,
+          "entrapment_events": 21,
+          "mean_residents": 21.44,
+          "planned_residents": 88
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 1,
+          "entrapment_events": 1,
+          "mean_residents": 67.52,
+          "planned_residents": 68
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 47.68,
+          "planned_residents": 48
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 79.68,
+          "planned_residents": 80
+        }
+      },
+      "worker_peak_rss_mb": 2304.28
+    },
+    {
+      "snapshot_id": "camp_20181108_0800PST",
+      "spot_dist_m": 1000,
+      "smoke_speed_factor": 0.3,
+      "smoke_reduction_pct": 70,
+      "calibration": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 24,
+          "entrapment_events": 43,
+          "mean_residents": 10.88,
+          "planned_residents": 96
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 18,
+          "entrapment_events": 18,
+          "mean_residents": 23.84,
+          "planned_residents": 60
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 52.0,
+          "planned_residents": 52
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 68.0,
+          "planned_residents": 68
+        }
+      },
+      "oos": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 25,
+          "entrapment_events": 47,
+          "mean_residents": 8.0,
+          "planned_residents": 96
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 17,
+          "entrapment_events": 17,
+          "mean_residents": 25.44,
+          "planned_residents": 60
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 52.0,
+          "planned_residents": 52
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 68.0,
+          "planned_residents": 68
+        }
+      },
+      "worker_peak_rss_mb": 1298.55
+    },
+    {
+      "snapshot_id": "camp_20181108_0830PST",
+      "spot_dist_m": 1000,
+      "smoke_speed_factor": 0.3,
+      "smoke_reduction_pct": 70,
+      "calibration": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 17,
+          "entrapment_events": 18,
+          "mean_residents": 29.76,
+          "planned_residents": 72
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 72.0,
+          "planned_residents": 72
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 48.0,
+          "planned_residents": 48
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 56.0,
+          "planned_residents": 56
+        }
+      },
+      "oos": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 17,
+          "entrapment_events": 17,
+          "mean_residents": 32.32,
+          "planned_residents": 72
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 72.0,
+          "planned_residents": 72
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 48.0,
+          "planned_residents": 48
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 56.0,
+          "planned_residents": 56
+        }
+      },
+      "worker_peak_rss_mb": 1318.39
+    },
+    {
+      "snapshot_id": "uiseong_fire_discs_20250325T0300Z_1200KST",
+      "spot_dist_m": 1500,
+      "smoke_speed_factor": 1.0,
+      "smoke_reduction_pct": 0,
+      "calibration": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 25,
+          "entrapment_events": 47,
+          "mean_residents": 8.32,
+          "planned_residents": 68
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 33.0,
+          "planned_residents": 33
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 1,
+          "entrapment_events": 1,
+          "mean_residents": 39.68,
+          "planned_residents": 40
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 44.0,
+          "planned_residents": 44
+        }
+      },
+      "oos": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 23,
+          "entrapment_events": 42,
+          "mean_residents": 13.76,
+          "planned_residents": 68
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 33.0,
+          "planned_residents": 33
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 3,
+          "entrapment_events": 3,
+          "mean_residents": 39.04,
+          "planned_residents": 40
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 44.0,
+          "planned_residents": 44
+        }
+      },
+      "worker_peak_rss_mb": 1410.27
+    },
+    {
+      "snapshot_id": "uiseong_fire_discs_20250325T0700Z_1600KST",
+      "spot_dist_m": 1500,
+      "smoke_speed_factor": 1.0,
+      "smoke_reduction_pct": 0,
+      "calibration": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 21,
+          "entrapment_events": 21,
+          "mean_residents": 24.32,
+          "planned_residents": 88
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 68.0,
+          "planned_residents": 68
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 56.0,
+          "planned_residents": 56
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 80.0,
+          "planned_residents": 80
+        }
+      },
+      "oos": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 21,
+          "entrapment_events": 21,
+          "mean_residents": 24.64,
+          "planned_residents": 88
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 67.68,
+          "planned_residents": 68
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 55.36,
+          "planned_residents": 56
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 1,
+          "entrapment_events": 1,
+          "mean_residents": 78.72,
+          "planned_residents": 80
+        }
+      },
+      "worker_peak_rss_mb": 1298.55
+    },
+    {
+      "snapshot_id": "camp_20181108_0800PST",
+      "spot_dist_m": 1500,
+      "smoke_speed_factor": 1.0,
+      "smoke_reduction_pct": 0,
+      "calibration": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 24,
+          "entrapment_events": 44,
+          "mean_residents": 12.16,
+          "planned_residents": 96
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 16,
+          "entrapment_events": 16,
+          "mean_residents": 29.28,
+          "planned_residents": 60
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 59.68,
+          "planned_residents": 60
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 60.0,
+          "planned_residents": 60
+        }
+      },
+      "oos": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 25,
+          "entrapment_events": 46,
+          "mean_residents": 11.52,
+          "planned_residents": 96
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 15,
+          "entrapment_events": 15,
+          "mean_residents": 30.88,
+          "planned_residents": 60
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 60.0,
+          "planned_residents": 60
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 60.0,
+          "planned_residents": 60
+        }
+      },
+      "worker_peak_rss_mb": 1318.39
+    },
+    {
+      "snapshot_id": "camp_20181108_0830PST",
+      "spot_dist_m": 1500,
+      "smoke_speed_factor": 1.0,
+      "smoke_reduction_pct": 0,
+      "calibration": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 12,
+          "entrapment_events": 12,
+          "mean_residents": 34.88,
+          "planned_residents": 72
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 72.0,
+          "planned_residents": 72
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 56.0,
+          "planned_residents": 56
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 64.0,
+          "planned_residents": 64
+        }
+      },
+      "oos": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 12,
+          "entrapment_events": 12,
+          "mean_residents": 35.2,
+          "planned_residents": 72
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 72.0,
+          "planned_residents": 72
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 55.68,
+          "planned_residents": 56
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 64.0,
+          "planned_residents": 64
+        }
+      },
+      "worker_peak_rss_mb": 1792.92
+    },
+    {
+      "snapshot_id": "uiseong_fire_discs_20250325T0300Z_1200KST",
+      "spot_dist_m": 1500,
+      "smoke_speed_factor": 0.75,
+      "smoke_reduction_pct": 25,
+      "calibration": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 24,
+          "entrapment_events": 46,
+          "mean_residents": 9.12,
+          "planned_residents": 68
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 33.0,
+          "planned_residents": 33
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 37.0,
+          "planned_residents": 37
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 44.0,
+          "planned_residents": 44
+        }
+      },
+      "oos": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 25,
+          "entrapment_events": 47,
+          "mean_residents": 8.0,
+          "planned_residents": 68
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 33.0,
+          "planned_residents": 33
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 37.0,
+          "planned_residents": 37
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 44.0,
+          "planned_residents": 44
+        }
+      },
+      "worker_peak_rss_mb": 1412.11
+    },
+    {
+      "snapshot_id": "uiseong_fire_discs_20250325T0700Z_1600KST",
+      "spot_dist_m": 1500,
+      "smoke_speed_factor": 0.75,
+      "smoke_reduction_pct": 25,
+      "calibration": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 19,
+          "entrapment_events": 19,
+          "mean_residents": 23.68,
+          "planned_residents": 88
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 1,
+          "entrapment_events": 1,
+          "mean_residents": 67.68,
+          "planned_residents": 68
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 1,
+          "entrapment_events": 1,
+          "mean_residents": 55.68,
+          "planned_residents": 56
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 72.0,
+          "planned_residents": 72
+        }
+      },
+      "oos": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 19,
+          "entrapment_events": 19,
+          "mean_residents": 24.32,
+          "planned_residents": 88
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 68.0,
+          "planned_residents": 68
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 1,
+          "entrapment_events": 1,
+          "mean_residents": 55.68,
+          "planned_residents": 56
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 72.0,
+          "planned_residents": 72
+        }
+      },
+      "worker_peak_rss_mb": 2155.67
+    },
+    {
+      "snapshot_id": "camp_20181108_0800PST",
+      "spot_dist_m": 1500,
+      "smoke_speed_factor": 0.75,
+      "smoke_reduction_pct": 25,
+      "calibration": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 23,
+          "entrapment_events": 42,
+          "mean_residents": 13.76,
+          "planned_residents": 96
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 19,
+          "entrapment_events": 19,
+          "mean_residents": 23.52,
+          "planned_residents": 60
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 60.0,
+          "planned_residents": 60
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 60.0,
+          "planned_residents": 60
+        }
+      },
+      "oos": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 24,
+          "entrapment_events": 45,
+          "mean_residents": 12.16,
+          "planned_residents": 96
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 16,
+          "entrapment_events": 16,
+          "mean_residents": 29.28,
+          "planned_residents": 60
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 60.0,
+          "planned_residents": 60
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 60.0,
+          "planned_residents": 60
+        }
+      },
+      "worker_peak_rss_mb": 1318.39
+    },
+    {
+      "snapshot_id": "camp_20181108_0830PST",
+      "spot_dist_m": 1500,
+      "smoke_speed_factor": 0.75,
+      "smoke_reduction_pct": 25,
+      "calibration": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 14,
+          "entrapment_events": 14,
+          "mean_residents": 32.96,
+          "planned_residents": 72
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 72.0,
+          "planned_residents": 72
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 55.36,
+          "planned_residents": 56
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 64.0,
+          "planned_residents": 64
+        }
+      },
+      "oos": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 11,
+          "entrapment_events": 11,
+          "mean_residents": 32.96,
+          "planned_residents": 72
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 71.68,
+          "planned_residents": 72
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 54.72,
+          "planned_residents": 56
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 64.0,
+          "planned_residents": 64
+        }
+      },
+      "worker_peak_rss_mb": 1837.22
+    },
+    {
+      "snapshot_id": "uiseong_fire_discs_20250325T0300Z_1200KST",
+      "spot_dist_m": 1500,
+      "smoke_speed_factor": 0.5,
+      "smoke_reduction_pct": 50,
+      "calibration": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 25,
+          "entrapment_events": 47,
+          "mean_residents": 7.68,
+          "planned_residents": 68
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 33.0,
+          "planned_residents": 33
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 40.0,
+          "planned_residents": 40
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 44.0,
+          "planned_residents": 44
+        }
+      },
+      "oos": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 24,
+          "entrapment_events": 46,
+          "mean_residents": 8.8,
+          "planned_residents": 68
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 33.0,
+          "planned_residents": 33
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 40.0,
+          "planned_residents": 40
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 44.0,
+          "planned_residents": 44
+        }
+      },
+      "worker_peak_rss_mb": 2041.59
+    },
+    {
+      "snapshot_id": "uiseong_fire_discs_20250325T0700Z_1600KST",
+      "spot_dist_m": 1500,
+      "smoke_speed_factor": 0.5,
+      "smoke_reduction_pct": 50,
+      "calibration": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 21,
+          "entrapment_events": 21,
+          "mean_residents": 20.8,
+          "planned_residents": 88
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 1,
+          "entrapment_events": 2,
+          "mean_residents": 67.2,
+          "planned_residents": 68
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 1,
+          "entrapment_events": 2,
+          "mean_residents": 55.04,
+          "planned_residents": 56
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 64.0,
+          "planned_residents": 64
+        }
+      },
+      "oos": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 21,
+          "entrapment_events": 21,
+          "mean_residents": 20.16,
+          "planned_residents": 88
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 1,
+          "entrapment_events": 1,
+          "mean_residents": 67.68,
+          "planned_residents": 68
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 1,
+          "entrapment_events": 1,
+          "mean_residents": 55.68,
+          "planned_residents": 56
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 64.0,
+          "planned_residents": 64
+        }
+      },
+      "worker_peak_rss_mb": 1969.3
+    },
+    {
+      "snapshot_id": "camp_20181108_0800PST",
+      "spot_dist_m": 1500,
+      "smoke_speed_factor": 0.5,
+      "smoke_reduction_pct": 50,
+      "calibration": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 24,
+          "entrapment_events": 44,
+          "mean_residents": 12.8,
+          "planned_residents": 96
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 20,
+          "entrapment_events": 20,
+          "mean_residents": 21.6,
+          "planned_residents": 60
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 59.68,
+          "planned_residents": 60
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 60.0,
+          "planned_residents": 60
+        }
+      },
+      "oos": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 23,
+          "entrapment_events": 44,
+          "mean_residents": 13.44,
+          "planned_residents": 96
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 19,
+          "entrapment_events": 19,
+          "mean_residents": 21.6,
+          "planned_residents": 60
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 59.68,
+          "planned_residents": 60
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 60.0,
+          "planned_residents": 60
+        }
+      },
+      "worker_peak_rss_mb": 1410.27
+    },
+    {
+      "snapshot_id": "camp_20181108_0830PST",
+      "spot_dist_m": 1500,
+      "smoke_speed_factor": 0.5,
+      "smoke_reduction_pct": 50,
+      "calibration": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 14,
+          "entrapment_events": 14,
+          "mean_residents": 33.6,
+          "planned_residents": 72
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 1,
+          "entrapment_events": 1,
+          "mean_residents": 71.68,
+          "planned_residents": 72
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 55.68,
+          "planned_residents": 56
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 56.0,
+          "planned_residents": 56
+        }
+      },
+      "oos": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 14,
+          "entrapment_events": 15,
+          "mean_residents": 31.04,
+          "planned_residents": 72
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 72.0,
+          "planned_residents": 72
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 56.0,
+          "planned_residents": 56
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 56.0,
+          "planned_residents": 56
+        }
+      },
+      "worker_peak_rss_mb": 1837.22
+    },
+    {
+      "snapshot_id": "uiseong_fire_discs_20250325T0300Z_1200KST",
+      "spot_dist_m": 1500,
+      "smoke_speed_factor": 0.3,
+      "smoke_reduction_pct": 70,
+      "calibration": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 25,
+          "entrapment_events": 47,
+          "mean_residents": 7.68,
+          "planned_residents": 68
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 33.0,
+          "planned_residents": 33
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 45.0,
+          "planned_residents": 45
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 40.0,
+          "planned_residents": 40
+        }
+      },
+      "oos": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 25,
+          "entrapment_events": 46,
+          "mean_residents": 8.32,
+          "planned_residents": 68
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 33.0,
+          "planned_residents": 33
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 45.0,
+          "planned_residents": 45
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 40.0,
+          "planned_residents": 40
+        }
+      },
+      "worker_peak_rss_mb": 1318.39
+    },
+    {
+      "snapshot_id": "uiseong_fire_discs_20250325T0700Z_1600KST",
+      "spot_dist_m": 1500,
+      "smoke_speed_factor": 0.3,
+      "smoke_reduction_pct": 70,
+      "calibration": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 22,
+          "entrapment_events": 23,
+          "mean_residents": 17.28,
+          "planned_residents": 88
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 2,
+          "entrapment_events": 3,
+          "mean_residents": 67.2,
+          "planned_residents": 68
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 1,
+          "entrapment_events": 1,
+          "mean_residents": 46.72,
+          "planned_residents": 48
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 64.0,
+          "planned_residents": 64
+        }
+      },
+      "oos": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 22,
+          "entrapment_events": 23,
+          "mean_residents": 19.2,
+          "planned_residents": 88
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 2,
+          "entrapment_events": 2,
+          "mean_residents": 67.36,
+          "planned_residents": 68
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 47.68,
+          "planned_residents": 48
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 63.68,
+          "planned_residents": 64
+        }
+      },
+      "worker_peak_rss_mb": 2988.61
+    },
+    {
+      "snapshot_id": "camp_20181108_0800PST",
+      "spot_dist_m": 1500,
+      "smoke_speed_factor": 0.3,
+      "smoke_reduction_pct": 70,
+      "calibration": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 23,
+          "entrapment_events": 41,
+          "mean_residents": 14.72,
+          "planned_residents": 96
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 21,
+          "entrapment_events": 21,
+          "mean_residents": 19.68,
+          "planned_residents": 60
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 44.0,
+          "planned_residents": 44
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 60.0,
+          "planned_residents": 60
+        }
+      },
+      "oos": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 25,
+          "entrapment_events": 47,
+          "mean_residents": 9.6,
+          "planned_residents": 96
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 21,
+          "entrapment_events": 21,
+          "mean_residents": 19.68,
+          "planned_residents": 60
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 44.0,
+          "planned_residents": 44
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 60.0,
+          "planned_residents": 60
+        }
+      },
+      "worker_peak_rss_mb": 1410.27
+    },
+    {
+      "snapshot_id": "camp_20181108_0830PST",
+      "spot_dist_m": 1500,
+      "smoke_speed_factor": 0.3,
+      "smoke_reduction_pct": 70,
+      "calibration": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 14,
+          "entrapment_events": 14,
+          "mean_residents": 34.56,
+          "planned_residents": 72
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 72.0,
+          "planned_residents": 72
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 48.0,
+          "planned_residents": 48
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 64.0,
+          "planned_residents": 64
+        }
+      },
+      "oos": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 17,
+          "entrapment_events": 17,
+          "mean_residents": 30.08,
+          "planned_residents": 72
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 72.0,
+          "planned_residents": 72
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 48.0,
+          "planned_residents": 48
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 64.0,
+          "planned_residents": 64
+        }
+      },
+      "worker_peak_rss_mb": 1837.22
+    },
+    {
+      "snapshot_id": "uiseong_fire_discs_20250325T0300Z_1200KST",
+      "spot_dist_m": 2000,
+      "smoke_speed_factor": 1.0,
+      "smoke_reduction_pct": 0,
+      "calibration": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 23,
+          "entrapment_events": 46,
+          "mean_residents": 10.24,
+          "planned_residents": 68
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 33.0,
+          "planned_residents": 33
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 45.0,
+          "planned_residents": 45
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 40.0,
+          "planned_residents": 40
+        }
+      },
+      "oos": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 24,
+          "entrapment_events": 46,
+          "mean_residents": 10.08,
+          "planned_residents": 68
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 33.0,
+          "planned_residents": 33
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 2,
+          "entrapment_events": 2,
+          "mean_residents": 43.96,
+          "planned_residents": 45
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 2,
+          "entrapment_events": 2,
+          "mean_residents": 39.36,
+          "planned_residents": 40
+        }
+      },
+      "worker_peak_rss_mb": 1412.11
+    },
+    {
+      "snapshot_id": "uiseong_fire_discs_20250325T0700Z_1600KST",
+      "spot_dist_m": 2000,
+      "smoke_speed_factor": 1.0,
+      "smoke_reduction_pct": 0,
+      "calibration": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 20,
+          "entrapment_events": 20,
+          "mean_residents": 24.32,
+          "planned_residents": 88
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 68.0,
+          "planned_residents": 68
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 63.68,
+          "planned_residents": 64
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 80.0,
+          "planned_residents": 80
+        }
+      },
+      "oos": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 18,
+          "entrapment_events": 18,
+          "mean_residents": 29.76,
+          "planned_residents": 88
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 68.0,
+          "planned_residents": 68
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 63.68,
+          "planned_residents": 64
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 80.0,
+          "planned_residents": 80
+        }
+      },
+      "worker_peak_rss_mb": 2097.2
+    },
+    {
+      "snapshot_id": "camp_20181108_0800PST",
+      "spot_dist_m": 2000,
+      "smoke_speed_factor": 1.0,
+      "smoke_reduction_pct": 0,
+      "calibration": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 24,
+          "entrapment_events": 44,
+          "mean_residents": 12.16,
+          "planned_residents": 96
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 14,
+          "entrapment_events": 14,
+          "mean_residents": 33.12,
+          "planned_residents": 60
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 60.0,
+          "planned_residents": 60
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 60.0,
+          "planned_residents": 60
+        }
+      },
+      "oos": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 25,
+          "entrapment_events": 46,
+          "mean_residents": 12.16,
+          "planned_residents": 96
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 18,
+          "entrapment_events": 18,
+          "mean_residents": 25.44,
+          "planned_residents": 60
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 59.68,
+          "planned_residents": 60
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 60.0,
+          "planned_residents": 60
+        }
+      },
+      "worker_peak_rss_mb": 1410.27
+    },
+    {
+      "snapshot_id": "camp_20181108_0830PST",
+      "spot_dist_m": 2000,
+      "smoke_speed_factor": 1.0,
+      "smoke_reduction_pct": 0,
+      "calibration": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 15,
+          "entrapment_events": 15,
+          "mean_residents": 30.72,
+          "planned_residents": 72
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 72.0,
+          "planned_residents": 72
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 1,
+          "entrapment_events": 1,
+          "mean_residents": 62.08,
+          "planned_residents": 64
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 64.0,
+          "planned_residents": 64
+        }
+      },
+      "oos": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 12,
+          "entrapment_events": 12,
+          "mean_residents": 32.32,
+          "planned_residents": 72
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 72.0,
+          "planned_residents": 72
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 1,
+          "entrapment_events": 1,
+          "mean_residents": 62.72,
+          "planned_residents": 64
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 64.0,
+          "planned_residents": 64
+        }
+      },
+      "worker_peak_rss_mb": 1837.22
+    },
+    {
+      "snapshot_id": "uiseong_fire_discs_20250325T0300Z_1200KST",
+      "spot_dist_m": 2000,
+      "smoke_speed_factor": 0.75,
+      "smoke_reduction_pct": 25,
+      "calibration": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 25,
+          "entrapment_events": 48,
+          "mean_residents": 7.04,
+          "planned_residents": 68
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 33.0,
+          "planned_residents": 33
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 1,
+          "entrapment_events": 1,
+          "mean_residents": 39.68,
+          "planned_residents": 40
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 44.0,
+          "planned_residents": 44
+        }
+      },
+      "oos": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 22,
+          "entrapment_events": 44,
+          "mean_residents": 11.36,
+          "planned_residents": 68
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 33.0,
+          "planned_residents": 33
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 2,
+          "entrapment_events": 2,
+          "mean_residents": 39.36,
+          "planned_residents": 40
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 44.0,
+          "planned_residents": 44
+        }
+      },
+      "worker_peak_rss_mb": 2239.81
+    },
+    {
+      "snapshot_id": "uiseong_fire_discs_20250325T0700Z_1600KST",
+      "spot_dist_m": 2000,
+      "smoke_speed_factor": 0.75,
+      "smoke_reduction_pct": 25,
+      "calibration": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 20,
+          "entrapment_events": 20,
+          "mean_residents": 25.28,
+          "planned_residents": 88
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 68.0,
+          "planned_residents": 68
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 1,
+          "entrapment_events": 1,
+          "mean_residents": 54.4,
+          "planned_residents": 56
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 80.0,
+          "planned_residents": 80
+        }
+      },
+      "oos": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 20,
+          "entrapment_events": 20,
+          "mean_residents": 21.12,
+          "planned_residents": 88
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 68.0,
+          "planned_residents": 68
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 55.68,
+          "planned_residents": 56
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 80.0,
+          "planned_residents": 80
+        }
+      },
+      "worker_peak_rss_mb": 3023.12
+    },
+    {
+      "snapshot_id": "camp_20181108_0800PST",
+      "spot_dist_m": 2000,
+      "smoke_speed_factor": 0.75,
+      "smoke_reduction_pct": 25,
+      "calibration": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 24,
+          "entrapment_events": 45,
+          "mean_residents": 11.84,
+          "planned_residents": 96
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 15,
+          "entrapment_events": 15,
+          "mean_residents": 31.2,
+          "planned_residents": 60
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 60.0,
+          "planned_residents": 60
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 60.0,
+          "planned_residents": 60
+        }
+      },
+      "oos": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 22,
+          "entrapment_events": 39,
+          "mean_residents": 16.64,
+          "planned_residents": 96
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 16,
+          "entrapment_events": 16,
+          "mean_residents": 29.28,
+          "planned_residents": 60
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 60.0,
+          "planned_residents": 60
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 60.0,
+          "planned_residents": 60
+        }
+      },
+      "worker_peak_rss_mb": 1410.27
+    },
+    {
+      "snapshot_id": "camp_20181108_0830PST",
+      "spot_dist_m": 2000,
+      "smoke_speed_factor": 0.75,
+      "smoke_reduction_pct": 25,
+      "calibration": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 15,
+          "entrapment_events": 15,
+          "mean_residents": 32.96,
+          "planned_residents": 72
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 72.0,
+          "planned_residents": 72
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 55.36,
+          "planned_residents": 56
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 64.0,
+          "planned_residents": 64
+        }
+      },
+      "oos": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 15,
+          "entrapment_events": 15,
+          "mean_residents": 32.32,
+          "planned_residents": 72
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 72.0,
+          "planned_residents": 72
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 55.04,
+          "planned_residents": 56
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 64.0,
+          "planned_residents": 64
+        }
+      },
+      "worker_peak_rss_mb": 1837.22
+    },
+    {
+      "snapshot_id": "uiseong_fire_discs_20250325T0300Z_1200KST",
+      "spot_dist_m": 2000,
+      "smoke_speed_factor": 0.5,
+      "smoke_reduction_pct": 50,
+      "calibration": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 24,
+          "entrapment_events": 44,
+          "mean_residents": 10.72,
+          "planned_residents": 68
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 33.0,
+          "planned_residents": 33
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 37.0,
+          "planned_residents": 37
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 37.0,
+          "planned_residents": 37
+        }
+      },
+      "oos": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 25,
+          "entrapment_events": 49,
+          "mean_residents": 5.76,
+          "planned_residents": 68
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 33.0,
+          "planned_residents": 33
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 37.0,
+          "planned_residents": 37
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 37.0,
+          "planned_residents": 37
+        }
+      },
+      "worker_peak_rss_mb": 2281.12
+    },
+    {
+      "snapshot_id": "uiseong_fire_discs_20250325T0700Z_1600KST",
+      "spot_dist_m": 2000,
+      "smoke_speed_factor": 0.5,
+      "smoke_reduction_pct": 50,
+      "calibration": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 20,
+          "entrapment_events": 20,
+          "mean_residents": 24.96,
+          "planned_residents": 88
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 1,
+          "entrapment_events": 1,
+          "mean_residents": 67.68,
+          "planned_residents": 68
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 2,
+          "entrapment_events": 2,
+          "mean_residents": 62.72,
+          "planned_residents": 64
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 80.0,
+          "planned_residents": 80
+        }
+      },
+      "oos": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 20,
+          "entrapment_events": 20,
+          "mean_residents": 25.28,
+          "planned_residents": 88
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 2,
+          "entrapment_events": 2,
+          "mean_residents": 67.04,
+          "planned_residents": 68
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 3,
+          "entrapment_events": 4,
+          "mean_residents": 59.52,
+          "planned_residents": 64
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 79.68,
+          "planned_residents": 80
+        }
+      },
+      "worker_peak_rss_mb": 3734.0
+    },
+    {
+      "snapshot_id": "camp_20181108_0800PST",
+      "spot_dist_m": 2000,
+      "smoke_speed_factor": 0.5,
+      "smoke_reduction_pct": 50,
+      "calibration": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 23,
+          "entrapment_events": 41,
+          "mean_residents": 13.76,
+          "planned_residents": 96
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 16,
+          "entrapment_events": 16,
+          "mean_residents": 29.28,
+          "planned_residents": 60
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 60.0,
+          "planned_residents": 60
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 60.0,
+          "planned_residents": 60
+        }
+      },
+      "oos": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 24,
+          "entrapment_events": 43,
+          "mean_residents": 13.12,
+          "planned_residents": 96
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 15,
+          "entrapment_events": 15,
+          "mean_residents": 29.6,
+          "planned_residents": 60
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 60.0,
+          "planned_residents": 60
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 60.0,
+          "planned_residents": 60
+        }
+      },
+      "worker_peak_rss_mb": 1410.27
+    },
+    {
+      "snapshot_id": "camp_20181108_0830PST",
+      "spot_dist_m": 2000,
+      "smoke_speed_factor": 0.5,
+      "smoke_reduction_pct": 50,
+      "calibration": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 17,
+          "entrapment_events": 17,
+          "mean_residents": 33.92,
+          "planned_residents": 72
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 72.0,
+          "planned_residents": 72
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 56.0,
+          "planned_residents": 56
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 64.0,
+          "planned_residents": 64
+        }
+      },
+      "oos": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 13,
+          "entrapment_events": 13,
+          "mean_residents": 32.0,
+          "planned_residents": 72
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 71.68,
+          "planned_residents": 72
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 55.68,
+          "planned_residents": 56
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 64.0,
+          "planned_residents": 64
+        }
+      },
+      "worker_peak_rss_mb": 1837.22
+    },
+    {
+      "snapshot_id": "uiseong_fire_discs_20250325T0300Z_1200KST",
+      "spot_dist_m": 2000,
+      "smoke_speed_factor": 0.3,
+      "smoke_reduction_pct": 70,
+      "calibration": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 25,
+          "entrapment_events": 48,
+          "mean_residents": 6.4,
+          "planned_residents": 68
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 33.0,
+          "planned_residents": 33
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 1,
+          "entrapment_events": 1,
+          "mean_residents": 44.48,
+          "planned_residents": 45
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 37.0,
+          "planned_residents": 37
+        }
+      },
+      "oos": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 25,
+          "entrapment_events": 48,
+          "mean_residents": 6.4,
+          "planned_residents": 68
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 33.0,
+          "planned_residents": 33
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 45.0,
+          "planned_residents": 45
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 37.0,
+          "planned_residents": 37
+        }
+      },
+      "worker_peak_rss_mb": 1899.36
+    },
+    {
+      "snapshot_id": "uiseong_fire_discs_20250325T0700Z_1600KST",
+      "spot_dist_m": 2000,
+      "smoke_speed_factor": 0.3,
+      "smoke_reduction_pct": 70,
+      "calibration": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 20,
+          "entrapment_events": 21,
+          "mean_residents": 22.4,
+          "planned_residents": 88
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 1,
+          "entrapment_events": 2,
+          "mean_residents": 67.52,
+          "planned_residents": 68
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 1,
+          "entrapment_events": 1,
+          "mean_residents": 54.72,
+          "planned_residents": 56
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 72.0,
+          "planned_residents": 72
+        }
+      },
+      "oos": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 20,
+          "entrapment_events": 21,
+          "mean_residents": 20.16,
+          "planned_residents": 88
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 2,
+          "entrapment_events": 3,
+          "mean_residents": 66.88,
+          "planned_residents": 68
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 2,
+          "entrapment_events": 2,
+          "mean_residents": 54.08,
+          "planned_residents": 56
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 72.0,
+          "planned_residents": 72
+        }
+      },
+      "worker_peak_rss_mb": 3686.72
+    },
+    {
+      "snapshot_id": "camp_20181108_0800PST",
+      "spot_dist_m": 2000,
+      "smoke_speed_factor": 0.3,
+      "smoke_reduction_pct": 70,
+      "calibration": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 23,
+          "entrapment_events": 38,
+          "mean_residents": 16.64,
+          "planned_residents": 96
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 21,
+          "entrapment_events": 21,
+          "mean_residents": 19.68,
+          "planned_residents": 60
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 60.0,
+          "planned_residents": 60
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 60.0,
+          "planned_residents": 60
+        }
+      },
+      "oos": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 24,
+          "entrapment_events": 44,
+          "mean_residents": 11.52,
+          "planned_residents": 96
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 22,
+          "entrapment_events": 22,
+          "mean_residents": 17.76,
+          "planned_residents": 60
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 60.0,
+          "planned_residents": 60
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 60.0,
+          "planned_residents": 60
+        }
+      },
+      "worker_peak_rss_mb": 1837.22
+    },
+    {
+      "snapshot_id": "camp_20181108_0830PST",
+      "spot_dist_m": 2000,
+      "smoke_speed_factor": 0.3,
+      "smoke_reduction_pct": 70,
+      "calibration": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 13,
+          "entrapment_events": 13,
+          "mean_residents": 33.92,
+          "planned_residents": 72
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 71.68,
+          "planned_residents": 72
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 1,
+          "entrapment_events": 1,
+          "mean_residents": 46.72,
+          "planned_residents": 48
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 56.0,
+          "planned_residents": 56
+        }
+      },
+      "oos": {
+        "E1_det_nominal": {
+          "worlds": 25,
+          "entrapped_worlds": 17,
+          "entrapment_events": 17,
+          "mean_residents": 30.4,
+          "planned_residents": 72
+        },
+        "E2_sprint6_static_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 72.0,
+          "planned_residents": 72
+        },
+        "E3_ens_pnr_no_green": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 48.0,
+          "planned_residents": 48
+        },
+        "E3_green_plus_ens_pnr": {
+          "worlds": 25,
+          "entrapped_worlds": 0,
+          "entrapment_events": 0,
+          "mean_residents": 56.0,
+          "planned_residents": 56
+        }
+      },
+      "worker_peak_rss_mb": 1410.27
+    }
+  ]
+}

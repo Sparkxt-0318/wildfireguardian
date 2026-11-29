@@ -561,24 +561,25 @@ def _reconstruct_inbound_perm(
     if village in shelters and g.AN.get(village) and contains_iv(g.AN[village], t_vdep):
         return [], village, t_vdep
     B_start = [g.B[e][0][0] if g.B[e] else INF_TIME for e in range(g.n_edges)]
-    # A* / Dijkstra restricted to feasible states best_g[j] >= arr
-    pq: list[tuple[int, int, int, int]] = []
-    parent: dict[tuple[int, int], tuple[tuple[int, int] | None, list]] = {}
-    seq = 0
+    # Exact earliest-arrival Dijkstra restricted to feasible states best_g[j] >= arr.
+    # Under permanent blocking + downward-closed shelter intervals, arriving earlier at
+    # edge j strictly dominates any later arrival at j.
+    dist = [INF_TIME] * g.n_edges
+    parent: dict[int, tuple[int | None, list]] = {}
+    pq: list[tuple[int, int]] = []
     for j in g.out[village]:
         arr = t_vdep + g.D[j]
-        if t_vdep < B_start[j] and arr <= g.H and best_g[j] >= arr:
-            st = (j, arr)
-            if st not in parent:
-                parent[st] = (None, ["EDGE", j, t_vdep, arr])
-                heapq.heappush(pq, (arr, seq, j, arr))
-                seq += 1
+        if t_vdep < B_start[j] and arr <= g.H and best_g[j] >= arr and arr < dist[j]:
+            dist[j] = arr
+            parent[j] = (None, ["EDGE", j, t_vdep, arr])
+            heapq.heappush(pq, (arr, j))
     while pq:
-        t, _, e, _ = heapq.heappop(pq)
-        st = (e, t)
+        t, e = heapq.heappop(pq)
+        if t > dist[e]:
+            continue
         if g.head[e] in shelters and contains_iv(g.A[e], t):
             legs = []
-            cur: tuple[int, int] | None = st
+            cur: int | None = e
             while cur is not None:
                 prev, leg = parent[cur]
                 legs.append(leg)
@@ -587,12 +588,10 @@ def _reconstruct_inbound_perm(
             return legs, g.head[e], t
         for j in g.succ_edges[e]:
             arr = t + g.D[j]
-            if t < B_start[j] and arr <= g.H and best_g[j] >= arr:
-                nst = (j, arr)
-                if nst not in parent:
-                    parent[nst] = (st, ["EDGE", j, t, arr])
-                    heapq.heappush(pq, (arr, seq, j, arr))
-                    seq += 1
+            if t < B_start[j] and arr <= g.H and best_g[j] >= arr and arr < dist[j]:
+                dist[j] = arr
+                parent[j] = (e, ["EDGE", j, t, arr])
+                heapq.heappush(pq, (arr, j))
     return None, None, None
 
 

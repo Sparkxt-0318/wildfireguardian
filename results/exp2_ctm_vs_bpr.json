@@ -1,0 +1,1605 @@
+{
+  "experiment": "Experiment II Part A: Static BPR (4x/6x) vs Dynamic CTM Queue Spillback",
+  "aggregate": {
+    "total_snapshots": 12,
+    "total_threatened_villages": 997,
+    "max_mass_conservation_rel_err": 1.8028908629113755e-14,
+    "total_spillback_junction_steps": 863555,
+    "bpr_4x_vs_ctm_leave_by": {
+      "overestimates_count": 11,
+      "overestimates_pct": 1.1,
+      "underestimates_count": 520,
+      "underestimates_pct": 52.16,
+      "bpr_feas_but_ctm_infeas": 0,
+      "ctm_feas_but_bpr_infeas": 48
+    },
+    "bpr_6x_vs_ctm_leave_by": {
+      "overestimates_count": 7,
+      "overestimates_pct": 0.7,
+      "underestimates_count": 574,
+      "underestimates_pct": 57.57
+    },
+    "total_pickups_across_12_snapshots": {
+      "bpr_4x_base": 1197,
+      "bpr_4x_police": 1253,
+      "bpr_6x_base": 1192,
+      "bpr_6x_police": 1272,
+      "ctm_base": 1568,
+      "ctm_police_setup_0s": 1693,
+      "ctm_police_setup_600s": 1685,
+      "ctm_police_setup_1200s": 1645
+    },
+    "mean_peak_queue_reduction_pct": {
+      "0": 11.92,
+      "600": 9.45,
+      "1200": 4.13
+    },
+    "pnr_entrapment_discrepancy_4x_vs_ctm_1_5x_shock": {
+      "checked": 762,
+      "bpr_4x_safe_but_ctm_exposed": 48,
+      "bpr_4x_exposed_but_ctm_safe": 57,
+      "bpr_overestimates_pnr_gt60s": 599,
+      "bpr_underestimates_pnr_gt60s": 25
+    },
+    "replay_bpr4x_fleet_on_ctm": {
+      "planned_trips": 150,
+      "planned_residents": 1197,
+      "completed_trips": 137,
+      "completed_residents": 1093,
+      "safe_aborts": 1,
+      "entrapments": 4
+    },
+    "wall_s": 11.09,
+    "max_worker_peak_rss_mb": 559.2
+  },
+  "snapshots": [
+    {
+      "snapshot_id": "uiseong_fire_discs_20250324T1500Z_0000KST",
+      "event": "uiseong_andong_2025",
+      "issue_label": "2025-03-25 00:00 KST (fire_discs)",
+      "n_threatened": 65,
+      "police_corridors_selected": [
+        0,
+        1
+      ],
+      "ctm_physics_base": {
+        "n_cells": 1002,
+        "total_demand_vehicles": 21555.86,
+        "total_injected_vehicles": 19655.46,
+        "total_arrived_vehicles": 17658.25,
+        "fire_stranded_vehicles": 1854.32,
+        "max_mass_conservation_rel_err": 1.5732431234261233e-14,
+        "spillback_junction_steps": 95011,
+        "spillback_cells_count": 250,
+        "peak_network_queue_vehicles": 11041.38,
+        "peak_queue_time_s": 2970,
+        "mean_peak_multiplier_loaded": 5.861,
+        "max_travel_time_multiplier": 8.0,
+        "ctm_wall_s": 0.4092
+      },
+      "feasibility_counts": {
+        "free_flow": 48,
+        "bpr_4x_base": 48,
+        "bpr_4x_police": 48,
+        "bpr_6x_base": 48,
+        "bpr_6x_police": 48,
+        "ctm_base": 48
+      },
+      "pickups_residents": {
+        "bpr_4x_base": 104,
+        "bpr_4x_police": 104,
+        "bpr_4x_police_raw_greedy": 104,
+        "bpr_4x_police_gain": 0,
+        "bpr_6x_base": 80,
+        "bpr_6x_police": 96,
+        "bpr_6x_police_raw_greedy": 96,
+        "bpr_6x_police_gain": 16,
+        "ctm_base": 128
+      },
+      "ctm_police_setup_delays": {
+        "0": {
+          "setup_delay_s": 0,
+          "peak_queue_vehicles": 9948.75,
+          "peak_queue_reduction_pct": 9.9,
+          "arrived_vehicles": 17658.25,
+          "spillback_junction_steps": 51714,
+          "mass_err": 4.997360509706509e-15,
+          "feasible_threatened": 48,
+          "unlocked_vs_ctm_base": 0,
+          "pickups_residents": 128,
+          "pickups_residents_raw_greedy": 128,
+          "police_gain_residents": 0
+        },
+        "600": {
+          "setup_delay_s": 600,
+          "peak_queue_vehicles": 10051.25,
+          "peak_queue_reduction_pct": 8.97,
+          "arrived_vehicles": 17658.25,
+          "spillback_junction_steps": 53134,
+          "mass_err": 6.292972493704494e-15,
+          "feasible_threatened": 48,
+          "unlocked_vs_ctm_base": 0,
+          "pickups_residents": 128,
+          "pickups_residents_raw_greedy": 128,
+          "police_gain_residents": 0
+        },
+        "1200": {
+          "setup_delay_s": 1200,
+          "peak_queue_vehicles": 10280.4,
+          "peak_queue_reduction_pct": 6.89,
+          "arrived_vehicles": 17658.25,
+          "spillback_junction_steps": 55156,
+          "mass_err": 7.403497051417052e-15,
+          "feasible_threatened": 48,
+          "unlocked_vs_ctm_base": 0,
+          "pickups_residents": 128,
+          "pickups_residents_raw_greedy": 128,
+          "police_gain_residents": 0
+        }
+      },
+      "leave_by_vs_ctm": {
+        "bpr_4x": {
+          "n_threatened": 65,
+          "bpr_overestimates_leave_by": 1,
+          "bpr_underestimates_leave_by": 39,
+          "within_60s_or_both_infeas": 25,
+          "bpr_feas_but_ctm_infeas": 0,
+          "ctm_feas_but_bpr_infeas": 0,
+          "median_abs_err_min": 5.82,
+          "p95_abs_err_min": 23.22,
+          "max_overestimate_min": 7.38,
+          "max_underestimate_min": 27.9
+        },
+        "bpr_6x": {
+          "n_threatened": 65,
+          "bpr_overestimates_leave_by": 1,
+          "bpr_underestimates_leave_by": 40,
+          "within_60s_or_both_infeas": 24,
+          "bpr_feas_but_ctm_infeas": 0,
+          "ctm_feas_but_bpr_infeas": 0,
+          "median_abs_err_min": 7.7,
+          "p95_abs_err_min": 37.39,
+          "max_overestimate_min": 7.22,
+          "max_underestimate_min": 42.1
+        }
+      },
+      "pnr_risk_discrepancy_4x_vs_ctm": {
+        "bpr_4x_feasible_checked": 48,
+        "bpr_4x_safe_but_ctm_exposed": 0,
+        "bpr_4x_exposed_but_ctm_safe": 2,
+        "bpr_overestimates_pnr_gt60s": 44,
+        "bpr_underestimates_pnr_gt60s": 0,
+        "median_hidden_exposure_s": 0.0
+      },
+      "replay_bpr4x_fleet_on_ctm": {
+        "planned_trips": 13,
+        "planned_residents": 104,
+        "completed_trips": 13,
+        "completed_residents": 104,
+        "safe_aborts": 0,
+        "entrapments": 0
+      },
+      "wall_s": 9.836,
+      "worker_peak_rss_mb": 510.84
+    },
+    {
+      "snapshot_id": "uiseong_fire_discs_20250324T1600Z_0100KST",
+      "event": "uiseong_andong_2025",
+      "issue_label": "2025-03-25 01:00 KST (fire_discs)",
+      "n_threatened": 65,
+      "police_corridors_selected": [
+        0,
+        1
+      ],
+      "ctm_physics_base": {
+        "n_cells": 1002,
+        "total_demand_vehicles": 21555.86,
+        "total_injected_vehicles": 19655.46,
+        "total_arrived_vehicles": 17658.25,
+        "fire_stranded_vehicles": 1854.32,
+        "max_mass_conservation_rel_err": 1.5732431234261233e-14,
+        "spillback_junction_steps": 95011,
+        "spillback_cells_count": 250,
+        "peak_network_queue_vehicles": 11041.38,
+        "peak_queue_time_s": 2970,
+        "mean_peak_multiplier_loaded": 5.861,
+        "max_travel_time_multiplier": 8.0,
+        "ctm_wall_s": 0.4132
+      },
+      "feasibility_counts": {
+        "free_flow": 48,
+        "bpr_4x_base": 48,
+        "bpr_4x_police": 48,
+        "bpr_6x_base": 48,
+        "bpr_6x_police": 48,
+        "ctm_base": 48
+      },
+      "pickups_residents": {
+        "bpr_4x_base": 104,
+        "bpr_4x_police": 104,
+        "bpr_4x_police_raw_greedy": 104,
+        "bpr_4x_police_gain": 0,
+        "bpr_6x_base": 80,
+        "bpr_6x_police": 96,
+        "bpr_6x_police_raw_greedy": 96,
+        "bpr_6x_police_gain": 16,
+        "ctm_base": 128
+      },
+      "ctm_police_setup_delays": {
+        "0": {
+          "setup_delay_s": 0,
+          "peak_queue_vehicles": 9948.75,
+          "peak_queue_reduction_pct": 9.9,
+          "arrived_vehicles": 17658.25,
+          "spillback_junction_steps": 51714,
+          "mass_err": 4.997360509706509e-15,
+          "feasible_threatened": 48,
+          "unlocked_vs_ctm_base": 0,
+          "pickups_residents": 128,
+          "pickups_residents_raw_greedy": 128,
+          "police_gain_residents": 0
+        },
+        "600": {
+          "setup_delay_s": 600,
+          "peak_queue_vehicles": 10051.25,
+          "peak_queue_reduction_pct": 8.97,
+          "arrived_vehicles": 17658.25,
+          "spillback_junction_steps": 53134,
+          "mass_err": 6.292972493704494e-15,
+          "feasible_threatened": 48,
+          "unlocked_vs_ctm_base": 0,
+          "pickups_residents": 128,
+          "pickups_residents_raw_greedy": 128,
+          "police_gain_residents": 0
+        },
+        "1200": {
+          "setup_delay_s": 1200,
+          "peak_queue_vehicles": 10280.4,
+          "peak_queue_reduction_pct": 6.89,
+          "arrived_vehicles": 17658.25,
+          "spillback_junction_steps": 55156,
+          "mass_err": 7.403497051417052e-15,
+          "feasible_threatened": 48,
+          "unlocked_vs_ctm_base": 0,
+          "pickups_residents": 128,
+          "pickups_residents_raw_greedy": 128,
+          "police_gain_residents": 0
+        }
+      },
+      "leave_by_vs_ctm": {
+        "bpr_4x": {
+          "n_threatened": 65,
+          "bpr_overestimates_leave_by": 1,
+          "bpr_underestimates_leave_by": 39,
+          "within_60s_or_both_infeas": 25,
+          "bpr_feas_but_ctm_infeas": 0,
+          "ctm_feas_but_bpr_infeas": 0,
+          "median_abs_err_min": 5.82,
+          "p95_abs_err_min": 23.22,
+          "max_overestimate_min": 7.38,
+          "max_underestimate_min": 27.9
+        },
+        "bpr_6x": {
+          "n_threatened": 65,
+          "bpr_overestimates_leave_by": 1,
+          "bpr_underestimates_leave_by": 40,
+          "within_60s_or_both_infeas": 24,
+          "bpr_feas_but_ctm_infeas": 0,
+          "ctm_feas_but_bpr_infeas": 0,
+          "median_abs_err_min": 7.7,
+          "p95_abs_err_min": 37.39,
+          "max_overestimate_min": 7.22,
+          "max_underestimate_min": 42.1
+        }
+      },
+      "pnr_risk_discrepancy_4x_vs_ctm": {
+        "bpr_4x_feasible_checked": 48,
+        "bpr_4x_safe_but_ctm_exposed": 0,
+        "bpr_4x_exposed_but_ctm_safe": 2,
+        "bpr_overestimates_pnr_gt60s": 44,
+        "bpr_underestimates_pnr_gt60s": 0,
+        "median_hidden_exposure_s": 0.0
+      },
+      "replay_bpr4x_fleet_on_ctm": {
+        "planned_trips": 13,
+        "planned_residents": 104,
+        "completed_trips": 13,
+        "completed_residents": 104,
+        "safe_aborts": 0,
+        "entrapments": 0
+      },
+      "wall_s": 9.933,
+      "worker_peak_rss_mb": 520.7
+    },
+    {
+      "snapshot_id": "uiseong_fire_discs_20250325T0300Z_1200KST",
+      "event": "uiseong_andong_2025",
+      "issue_label": "2025-03-25 12:00 KST (fire_discs)",
+      "n_threatened": 60,
+      "police_corridors_selected": [
+        0,
+        1
+      ],
+      "ctm_physics_base": {
+        "n_cells": 990,
+        "total_demand_vehicles": 21555.86,
+        "total_injected_vehicles": 19260.07,
+        "total_arrived_vehicles": 17658.25,
+        "fire_stranded_vehicles": 1435.64,
+        "max_mass_conservation_rel_err": 1.5866513300446195e-14,
+        "spillback_junction_steps": 92645,
+        "spillback_cells_count": 242,
+        "peak_network_queue_vehicles": 10805.95,
+        "peak_queue_time_s": 2970,
+        "mean_peak_multiplier_loaded": 5.872,
+        "max_travel_time_multiplier": 8.0,
+        "ctm_wall_s": 0.4122
+      },
+      "feasibility_counts": {
+        "free_flow": 45,
+        "bpr_4x_base": 43,
+        "bpr_4x_police": 43,
+        "bpr_6x_base": 43,
+        "bpr_6x_police": 43,
+        "ctm_base": 45
+      },
+      "pickups_residents": {
+        "bpr_4x_base": 96,
+        "bpr_4x_police": 96,
+        "bpr_4x_police_raw_greedy": 88,
+        "bpr_4x_police_gain": 0,
+        "bpr_6x_base": 80,
+        "bpr_6x_police": 104,
+        "bpr_6x_police_raw_greedy": 104,
+        "bpr_6x_police_gain": 24,
+        "ctm_base": 136
+      },
+      "ctm_police_setup_delays": {
+        "0": {
+          "setup_delay_s": 0,
+          "peak_queue_vehicles": 9717.75,
+          "peak_queue_reduction_pct": 10.07,
+          "arrived_vehicles": 17658.25,
+          "spillback_junction_steps": 49355,
+          "mass_err": 5.477724829915948e-15,
+          "feasible_threatened": 45,
+          "unlocked_vs_ctm_base": 0,
+          "pickups_residents": 144,
+          "pickups_residents_raw_greedy": 144,
+          "police_gain_residents": 8
+        },
+        "600": {
+          "setup_delay_s": 600,
+          "peak_queue_vehicles": 9819.72,
+          "peak_queue_reduction_pct": 9.13,
+          "arrived_vehicles": 17658.25,
+          "spillback_junction_steps": 50777,
+          "mass_err": 6.611047208519248e-15,
+          "feasible_threatened": 45,
+          "unlocked_vs_ctm_base": 0,
+          "pickups_residents": 136,
+          "pickups_residents_raw_greedy": 136,
+          "police_gain_residents": 0
+        },
+        "1200": {
+          "setup_delay_s": 1200,
+          "peak_queue_vehicles": 10049.07,
+          "peak_queue_reduction_pct": 7.0,
+          "arrived_vehicles": 17658.25,
+          "spillback_junction_steps": 52793,
+          "mass_err": 6.988821334720348e-15,
+          "feasible_threatened": 45,
+          "unlocked_vs_ctm_base": 0,
+          "pickups_residents": 136,
+          "pickups_residents_raw_greedy": 136,
+          "police_gain_residents": 0
+        }
+      },
+      "leave_by_vs_ctm": {
+        "bpr_4x": {
+          "n_threatened": 60,
+          "bpr_overestimates_leave_by": 1,
+          "bpr_underestimates_leave_by": 36,
+          "within_60s_or_both_infeas": 23,
+          "bpr_feas_but_ctm_infeas": 0,
+          "ctm_feas_but_bpr_infeas": 2,
+          "median_abs_err_min": 5.72,
+          "p95_abs_err_min": 19.23,
+          "max_overestimate_min": 7.38,
+          "max_underestimate_min": 27.9
+        },
+        "bpr_6x": {
+          "n_threatened": 60,
+          "bpr_overestimates_leave_by": 1,
+          "bpr_underestimates_leave_by": 39,
+          "within_60s_or_both_infeas": 20,
+          "bpr_feas_but_ctm_infeas": 0,
+          "ctm_feas_but_bpr_infeas": 2,
+          "median_abs_err_min": 7.33,
+          "p95_abs_err_min": 27.64,
+          "max_overestimate_min": 7.22,
+          "max_underestimate_min": 42.1
+        }
+      },
+      "pnr_risk_discrepancy_4x_vs_ctm": {
+        "bpr_4x_feasible_checked": 43,
+        "bpr_4x_safe_but_ctm_exposed": 0,
+        "bpr_4x_exposed_but_ctm_safe": 2,
+        "bpr_overestimates_pnr_gt60s": 38,
+        "bpr_underestimates_pnr_gt60s": 2,
+        "median_hidden_exposure_s": 0.0
+      },
+      "replay_bpr4x_fleet_on_ctm": {
+        "planned_trips": 12,
+        "planned_residents": 96,
+        "completed_trips": 12,
+        "completed_residents": 96,
+        "safe_aborts": 0,
+        "entrapments": 0
+      },
+      "wall_s": 9.536,
+      "worker_peak_rss_mb": 548.28
+    },
+    {
+      "snapshot_id": "uiseong_fire_discs_20250325T0500Z_1400KST",
+      "event": "uiseong_andong_2025",
+      "issue_label": "2025-03-25 14:00 KST (fire_discs)",
+      "n_threatened": 55,
+      "police_corridors_selected": [
+        0,
+        1
+      ],
+      "ctm_physics_base": {
+        "n_cells": 1026,
+        "total_demand_vehicles": 21555.86,
+        "total_injected_vehicles": 18707.55,
+        "total_arrived_vehicles": 17789.89,
+        "fire_stranded_vehicles": 757.2,
+        "max_mass_conservation_rel_err": 1.6918528133185487e-14,
+        "spillback_junction_steps": 94160,
+        "spillback_cells_count": 225,
+        "peak_network_queue_vehicles": 10497.52,
+        "peak_queue_time_s": 2955,
+        "mean_peak_multiplier_loaded": 5.944,
+        "max_travel_time_multiplier": 8.0,
+        "ctm_wall_s": 0.4242
+      },
+      "feasibility_counts": {
+        "free_flow": 44,
+        "bpr_4x_base": 42,
+        "bpr_4x_police": 42,
+        "bpr_6x_base": 42,
+        "bpr_6x_police": 42,
+        "ctm_base": 43
+      },
+      "pickups_residents": {
+        "bpr_4x_base": 120,
+        "bpr_4x_police": 120,
+        "bpr_4x_police_raw_greedy": 120,
+        "bpr_4x_police_gain": 0,
+        "bpr_6x_base": 112,
+        "bpr_6x_police": 112,
+        "bpr_6x_police_raw_greedy": 112,
+        "bpr_6x_police_gain": 0,
+        "ctm_base": 144
+      },
+      "ctm_police_setup_delays": {
+        "0": {
+          "setup_delay_s": 0,
+          "peak_queue_vehicles": 9370.7,
+          "peak_queue_reduction_pct": 10.73,
+          "arrived_vehicles": 17789.89,
+          "spillback_junction_steps": 47825,
+          "mass_err": 7.58416778384177e-15,
+          "feasible_threatened": 44,
+          "unlocked_vs_ctm_base": 1,
+          "pickups_residents": 157,
+          "pickups_residents_raw_greedy": 157,
+          "police_gain_residents": 13
+        },
+        "600": {
+          "setup_delay_s": 600,
+          "peak_queue_vehicles": 9471.14,
+          "peak_queue_reduction_pct": 9.78,
+          "arrived_vehicles": 17789.89,
+          "spillback_junction_steps": 49240,
+          "mass_err": 8.36203114628708e-15,
+          "feasible_threatened": 44,
+          "unlocked_vs_ctm_base": 1,
+          "pickups_residents": 157,
+          "pickups_residents_raw_greedy": 157,
+          "police_gain_residents": 13
+        },
+        "1200": {
+          "setup_delay_s": 1200,
+          "peak_queue_vehicles": 9695.78,
+          "peak_queue_reduction_pct": 7.64,
+          "arrived_vehicles": 17789.89,
+          "spillback_junction_steps": 51368,
+          "mass_err": 9.13989450873239e-15,
+          "feasible_threatened": 44,
+          "unlocked_vs_ctm_base": 1,
+          "pickups_residents": 157,
+          "pickups_residents_raw_greedy": 157,
+          "police_gain_residents": 13
+        }
+      },
+      "leave_by_vs_ctm": {
+        "bpr_4x": {
+          "n_threatened": 55,
+          "bpr_overestimates_leave_by": 0,
+          "bpr_underestimates_leave_by": 33,
+          "within_60s_or_both_infeas": 22,
+          "bpr_feas_but_ctm_infeas": 0,
+          "ctm_feas_but_bpr_infeas": 1,
+          "median_abs_err_min": 4.64,
+          "p95_abs_err_min": 19.33,
+          "max_overestimate_min": 0.0,
+          "max_underestimate_min": 27.9
+        },
+        "bpr_6x": {
+          "n_threatened": 55,
+          "bpr_overestimates_leave_by": 0,
+          "bpr_underestimates_leave_by": 37,
+          "within_60s_or_both_infeas": 18,
+          "bpr_feas_but_ctm_infeas": 0,
+          "ctm_feas_but_bpr_infeas": 1,
+          "median_abs_err_min": 6.08,
+          "p95_abs_err_min": 27.73,
+          "max_overestimate_min": 0.0,
+          "max_underestimate_min": 42.1
+        }
+      },
+      "pnr_risk_discrepancy_4x_vs_ctm": {
+        "bpr_4x_feasible_checked": 42,
+        "bpr_4x_safe_but_ctm_exposed": 0,
+        "bpr_4x_exposed_but_ctm_safe": 2,
+        "bpr_overestimates_pnr_gt60s": 37,
+        "bpr_underestimates_pnr_gt60s": 2,
+        "median_hidden_exposure_s": 0.0
+      },
+      "replay_bpr4x_fleet_on_ctm": {
+        "planned_trips": 15,
+        "planned_residents": 120,
+        "completed_trips": 13,
+        "completed_residents": 104,
+        "safe_aborts": 0,
+        "entrapments": 1
+      },
+      "wall_s": 10.118,
+      "worker_peak_rss_mb": 544.53
+    },
+    {
+      "snapshot_id": "uiseong_fire_discs_20250325T0600Z_1500KST",
+      "event": "uiseong_andong_2025",
+      "issue_label": "2025-03-25 15:00 KST (fire_discs)",
+      "n_threatened": 49,
+      "police_corridors_selected": [
+        0,
+        3
+      ],
+      "ctm_physics_base": {
+        "n_cells": 1066,
+        "total_demand_vehicles": 21555.86,
+        "total_injected_vehicles": 17257.07,
+        "total_arrived_vehicles": 15095.93,
+        "fire_stranded_vehicles": 1967.91,
+        "max_mass_conservation_rel_err": 7.378380146608923e-15,
+        "spillback_junction_steps": 96824,
+        "spillback_cells_count": 256,
+        "peak_network_queue_vehicles": 9374.66,
+        "peak_queue_time_s": 2835,
+        "mean_peak_multiplier_loaded": 5.509,
+        "max_travel_time_multiplier": 8.0,
+        "ctm_wall_s": 0.4169
+      },
+      "feasibility_counts": {
+        "free_flow": 35,
+        "bpr_4x_base": 35,
+        "bpr_4x_police": 35,
+        "bpr_6x_base": 34,
+        "bpr_6x_police": 34,
+        "ctm_base": 35
+      },
+      "pickups_residents": {
+        "bpr_4x_base": 88,
+        "bpr_4x_police": 88,
+        "bpr_4x_police_raw_greedy": 88,
+        "bpr_4x_police_gain": 0,
+        "bpr_6x_base": 120,
+        "bpr_6x_police": 120,
+        "bpr_6x_police_raw_greedy": 96,
+        "bpr_6x_police_gain": 0,
+        "ctm_base": 160
+      },
+      "ctm_police_setup_delays": {
+        "0": {
+          "setup_delay_s": 0,
+          "peak_queue_vehicles": 8849.95,
+          "peak_queue_reduction_pct": 5.6,
+          "arrived_vehicles": 15095.93,
+          "spillback_junction_steps": 81989,
+          "mass_err": 4.005406365301986e-15,
+          "feasible_threatened": 35,
+          "unlocked_vs_ctm_base": 0,
+          "pickups_residents": 160,
+          "pickups_residents_raw_greedy": 144,
+          "police_gain_residents": 0
+        },
+        "600": {
+          "setup_delay_s": 600,
+          "peak_queue_vehicles": 8918.32,
+          "peak_queue_reduction_pct": 4.87,
+          "arrived_vehicles": 15095.93,
+          "spillback_junction_steps": 82649,
+          "mass_err": 4.4270280879653534e-15,
+          "feasible_threatened": 35,
+          "unlocked_vs_ctm_base": 0,
+          "pickups_residents": 160,
+          "pickups_residents_raw_greedy": 152,
+          "police_gain_residents": 0
+        },
+        "1200": {
+          "setup_delay_s": 1200,
+          "peak_queue_vehicles": 9045.06,
+          "peak_queue_reduction_pct": 3.52,
+          "arrived_vehicles": 15095.93,
+          "spillback_junction_steps": 83608,
+          "mass_err": 5.059460671960403e-15,
+          "feasible_threatened": 35,
+          "unlocked_vs_ctm_base": 0,
+          "pickups_residents": 160,
+          "pickups_residents_raw_greedy": 152,
+          "police_gain_residents": 0
+        }
+      },
+      "leave_by_vs_ctm": {
+        "bpr_4x": {
+          "n_threatened": 49,
+          "bpr_overestimates_leave_by": 3,
+          "bpr_underestimates_leave_by": 20,
+          "within_60s_or_both_infeas": 26,
+          "bpr_feas_but_ctm_infeas": 0,
+          "ctm_feas_but_bpr_infeas": 0,
+          "median_abs_err_min": 2.87,
+          "p95_abs_err_min": 24.01,
+          "max_overestimate_min": 15.3,
+          "max_underestimate_min": 38.0
+        },
+        "bpr_6x": {
+          "n_threatened": 49,
+          "bpr_overestimates_leave_by": 2,
+          "bpr_underestimates_leave_by": 21,
+          "within_60s_or_both_infeas": 26,
+          "bpr_feas_but_ctm_infeas": 0,
+          "ctm_feas_but_bpr_infeas": 1,
+          "median_abs_err_min": 4.13,
+          "p95_abs_err_min": 40.93,
+          "max_overestimate_min": 15.3,
+          "max_underestimate_min": 56.97
+        }
+      },
+      "pnr_risk_discrepancy_4x_vs_ctm": {
+        "bpr_4x_feasible_checked": 35,
+        "bpr_4x_safe_but_ctm_exposed": 0,
+        "bpr_4x_exposed_but_ctm_safe": 1,
+        "bpr_overestimates_pnr_gt60s": 29,
+        "bpr_underestimates_pnr_gt60s": 4,
+        "median_hidden_exposure_s": 0.0
+      },
+      "replay_bpr4x_fleet_on_ctm": {
+        "planned_trips": 11,
+        "planned_residents": 88,
+        "completed_trips": 3,
+        "completed_residents": 24,
+        "safe_aborts": 0,
+        "entrapments": 2
+      },
+      "wall_s": 7.949,
+      "worker_peak_rss_mb": 537.23
+    },
+    {
+      "snapshot_id": "uiseong_fire_discs_20250325T0700Z_1600KST",
+      "event": "uiseong_andong_2025",
+      "issue_label": "2025-03-25 16:00 KST (fire_discs)",
+      "n_threatened": 36,
+      "police_corridors_selected": [
+        1,
+        0
+      ],
+      "ctm_physics_base": {
+        "n_cells": 1011,
+        "total_demand_vehicles": 21555.86,
+        "total_injected_vehicles": 15180.43,
+        "total_arrived_vehicles": 13287.08,
+        "fire_stranded_vehicles": 1590.65,
+        "max_mass_conservation_rel_err": 1.1862635670088745e-14,
+        "spillback_junction_steps": 47619,
+        "spillback_cells_count": 201,
+        "peak_network_queue_vehicles": 8228.17,
+        "peak_queue_time_s": 2565,
+        "mean_peak_multiplier_loaded": 5.482,
+        "max_travel_time_multiplier": 8.0,
+        "ctm_wall_s": 0.4197
+      },
+      "feasibility_counts": {
+        "free_flow": 24,
+        "bpr_4x_base": 24,
+        "bpr_4x_police": 24,
+        "bpr_6x_base": 22,
+        "bpr_6x_police": 23,
+        "ctm_base": 24
+      },
+      "pickups_residents": {
+        "bpr_4x_base": 88,
+        "bpr_4x_police": 88,
+        "bpr_4x_police_raw_greedy": 88,
+        "bpr_4x_police_gain": 0,
+        "bpr_6x_base": 88,
+        "bpr_6x_police": 88,
+        "bpr_6x_police_raw_greedy": 24,
+        "bpr_6x_police_gain": 0,
+        "ctm_base": 104
+      },
+      "ctm_police_setup_delays": {
+        "0": {
+          "setup_delay_s": 0,
+          "peak_queue_vehicles": 7362.9,
+          "peak_queue_reduction_pct": 10.52,
+          "arrived_vehicles": 13733.28,
+          "spillback_junction_steps": 29703,
+          "mass_err": 5.032633314583104e-15,
+          "feasible_threatened": 24,
+          "unlocked_vs_ctm_base": 0,
+          "pickups_residents": 104,
+          "pickups_residents_raw_greedy": 96,
+          "police_gain_residents": 0
+        },
+        "600": {
+          "setup_delay_s": 600,
+          "peak_queue_vehicles": 7552.11,
+          "peak_queue_reduction_pct": 8.22,
+          "arrived_vehicles": 13589.28,
+          "spillback_junction_steps": 31165,
+          "mass_err": 3.714562684573243e-15,
+          "feasible_threatened": 24,
+          "unlocked_vs_ctm_base": 0,
+          "pickups_residents": 104,
+          "pickups_residents_raw_greedy": 96,
+          "police_gain_residents": 0
+        },
+        "1200": {
+          "setup_delay_s": 1200,
+          "peak_queue_vehicles": 7871.14,
+          "peak_queue_reduction_pct": 4.34,
+          "arrived_vehicles": 13445.18,
+          "spillback_junction_steps": 32555,
+          "mass_err": 2.396492054563383e-15,
+          "feasible_threatened": 24,
+          "unlocked_vs_ctm_base": 0,
+          "pickups_residents": 104,
+          "pickups_residents_raw_greedy": 104,
+          "police_gain_residents": 0
+        }
+      },
+      "leave_by_vs_ctm": {
+        "bpr_4x": {
+          "n_threatened": 36,
+          "bpr_overestimates_leave_by": 2,
+          "bpr_underestimates_leave_by": 6,
+          "within_60s_or_both_infeas": 28,
+          "bpr_feas_but_ctm_infeas": 0,
+          "ctm_feas_but_bpr_infeas": 0,
+          "median_abs_err_min": 0.45,
+          "p95_abs_err_min": 3.55,
+          "max_overestimate_min": 3.55,
+          "max_underestimate_min": 5.0
+        },
+        "bpr_6x": {
+          "n_threatened": 36,
+          "bpr_overestimates_leave_by": 0,
+          "bpr_underestimates_leave_by": 10,
+          "within_60s_or_both_infeas": 26,
+          "bpr_feas_but_ctm_infeas": 0,
+          "ctm_feas_but_bpr_infeas": 2,
+          "median_abs_err_min": 0.46,
+          "p95_abs_err_min": 4.21,
+          "max_overestimate_min": 0.0,
+          "max_underestimate_min": 8.33
+        }
+      },
+      "pnr_risk_discrepancy_4x_vs_ctm": {
+        "bpr_4x_feasible_checked": 24,
+        "bpr_4x_safe_but_ctm_exposed": 0,
+        "bpr_4x_exposed_but_ctm_safe": 1,
+        "bpr_overestimates_pnr_gt60s": 22,
+        "bpr_underestimates_pnr_gt60s": 0,
+        "median_hidden_exposure_s": 0.0
+      },
+      "replay_bpr4x_fleet_on_ctm": {
+        "planned_trips": 11,
+        "planned_residents": 88,
+        "completed_trips": 11,
+        "completed_residents": 88,
+        "safe_aborts": 0,
+        "entrapments": 0
+      },
+      "wall_s": 7.777,
+      "worker_peak_rss_mb": 559.2
+    },
+    {
+      "snapshot_id": "uiseong_choi_raster_20250325T0900Z_1800KST",
+      "event": "uiseong_andong_2025",
+      "issue_label": "2025-03-25 18:00 KST (choi_raster)",
+      "n_threatened": 53,
+      "police_corridors_selected": [
+        0,
+        1
+      ],
+      "ctm_physics_base": {
+        "n_cells": 979,
+        "total_demand_vehicles": 21555.86,
+        "total_injected_vehicles": 18386.7,
+        "total_arrived_vehicles": 17514.17,
+        "fire_stranded_vehicles": 419.88,
+        "max_mass_conservation_rel_err": 1.681803994263064e-14,
+        "spillback_junction_steps": 112447,
+        "spillback_cells_count": 217,
+        "peak_network_queue_vehicles": 10613.99,
+        "peak_queue_time_s": 2955,
+        "mean_peak_multiplier_loaded": 5.95,
+        "max_travel_time_multiplier": 8.0,
+        "ctm_wall_s": 0.4094
+      },
+      "feasibility_counts": {
+        "free_flow": 43,
+        "bpr_4x_base": 42,
+        "bpr_4x_police": 43,
+        "bpr_6x_base": 42,
+        "bpr_6x_police": 42,
+        "ctm_base": 43
+      },
+      "pickups_residents": {
+        "bpr_4x_base": 117,
+        "bpr_4x_police": 117,
+        "bpr_4x_police_raw_greedy": 85,
+        "bpr_4x_police_gain": 0,
+        "bpr_6x_base": 112,
+        "bpr_6x_police": 112,
+        "bpr_6x_police_raw_greedy": 104,
+        "bpr_6x_police_gain": 0,
+        "ctm_base": 168
+      },
+      "ctm_police_setup_delays": {
+        "0": {
+          "setup_delay_s": 0,
+          "peak_queue_vehicles": 9503.9,
+          "peak_queue_reduction_pct": 10.46,
+          "arrived_vehicles": 17514.17,
+          "spillback_junction_steps": 64770,
+          "mass_err": 6.331497390166829e-15,
+          "feasible_threatened": 43,
+          "unlocked_vs_ctm_base": 0,
+          "pickups_residents": 184,
+          "pickups_residents_raw_greedy": 184,
+          "police_gain_residents": 16
+        },
+        "600": {
+          "setup_delay_s": 600,
+          "peak_queue_vehicles": 9607.56,
+          "peak_queue_reduction_pct": 9.48,
+          "arrived_vehicles": 17514.17,
+          "spillback_junction_steps": 66200,
+          "mass_err": 8.70580891147939e-15,
+          "feasible_threatened": 43,
+          "unlocked_vs_ctm_base": 0,
+          "pickups_residents": 184,
+          "pickups_residents_raw_greedy": 184,
+          "police_gain_residents": 16
+        },
+        "1200": {
+          "setup_delay_s": 1200,
+          "peak_queue_vehicles": 9828.53,
+          "peak_queue_reduction_pct": 7.4,
+          "arrived_vehicles": 17514.17,
+          "spillback_junction_steps": 68285,
+          "mass_err": 7.320793857380396e-15,
+          "feasible_threatened": 43,
+          "unlocked_vs_ctm_base": 0,
+          "pickups_residents": 168,
+          "pickups_residents_raw_greedy": 160,
+          "police_gain_residents": 0
+        }
+      },
+      "leave_by_vs_ctm": {
+        "bpr_4x": {
+          "n_threatened": 53,
+          "bpr_overestimates_leave_by": 0,
+          "bpr_underestimates_leave_by": 36,
+          "within_60s_or_both_infeas": 17,
+          "bpr_feas_but_ctm_infeas": 0,
+          "ctm_feas_but_bpr_infeas": 1,
+          "median_abs_err_min": 5.78,
+          "p95_abs_err_min": 22.44,
+          "max_overestimate_min": 0.0,
+          "max_underestimate_min": 27.9
+        },
+        "bpr_6x": {
+          "n_threatened": 53,
+          "bpr_overestimates_leave_by": 0,
+          "bpr_underestimates_leave_by": 39,
+          "within_60s_or_both_infeas": 14,
+          "bpr_feas_but_ctm_infeas": 0,
+          "ctm_feas_but_bpr_infeas": 1,
+          "median_abs_err_min": 8.06,
+          "p95_abs_err_min": 37.22,
+          "max_overestimate_min": 0.0,
+          "max_underestimate_min": 42.1
+        }
+      },
+      "pnr_risk_discrepancy_4x_vs_ctm": {
+        "bpr_4x_feasible_checked": 42,
+        "bpr_4x_safe_but_ctm_exposed": 0,
+        "bpr_4x_exposed_but_ctm_safe": 1,
+        "bpr_overestimates_pnr_gt60s": 39,
+        "bpr_underestimates_pnr_gt60s": 0,
+        "median_hidden_exposure_s": 0.0
+      },
+      "replay_bpr4x_fleet_on_ctm": {
+        "planned_trips": 15,
+        "planned_residents": 117,
+        "completed_trips": 15,
+        "completed_residents": 117,
+        "safe_aborts": 0,
+        "entrapments": 0
+      },
+      "wall_s": 10.499,
+      "worker_peak_rss_mb": 440.91
+    },
+    {
+      "snapshot_id": "uiseong_choi_raster_20250325T1200Z_2100KST",
+      "event": "uiseong_andong_2025",
+      "issue_label": "2025-03-25 21:00 KST (choi_raster)",
+      "n_threatened": 50,
+      "police_corridors_selected": [
+        0,
+        3
+      ],
+      "ctm_physics_base": {
+        "n_cells": 1021,
+        "total_demand_vehicles": 21555.86,
+        "total_injected_vehicles": 18160.73,
+        "total_arrived_vehicles": 17300.41,
+        "fire_stranded_vehicles": 186.44,
+        "max_mass_conservation_rel_err": 1.8028908629113755e-14,
+        "spillback_junction_steps": 125836,
+        "spillback_cells_count": 244,
+        "peak_network_queue_vehicles": 10479.08,
+        "peak_queue_time_s": 2955,
+        "mean_peak_multiplier_loaded": 5.986,
+        "max_travel_time_multiplier": 8.0,
+        "ctm_wall_s": 0.4098
+      },
+      "feasibility_counts": {
+        "free_flow": 42,
+        "bpr_4x_base": 41,
+        "bpr_4x_police": 41,
+        "bpr_6x_base": 40,
+        "bpr_6x_police": 40,
+        "ctm_base": 42
+      },
+      "pickups_residents": {
+        "bpr_4x_base": 104,
+        "bpr_4x_police": 104,
+        "bpr_4x_police_raw_greedy": 104,
+        "bpr_4x_police_gain": 0,
+        "bpr_6x_base": 104,
+        "bpr_6x_police": 104,
+        "bpr_6x_police_raw_greedy": 88,
+        "bpr_6x_police_gain": 0,
+        "ctm_base": 160
+      },
+      "ctm_police_setup_delays": {
+        "0": {
+          "setup_delay_s": 0,
+          "peak_queue_vehicles": 9937.97,
+          "peak_queue_reduction_pct": 5.16,
+          "arrived_vehicles": 17300.41,
+          "spillback_junction_steps": 110461,
+          "mass_err": 1.2620236040379629e-14,
+          "feasible_threatened": 42,
+          "unlocked_vs_ctm_base": 0,
+          "pickups_residents": 160,
+          "pickups_residents_raw_greedy": 144,
+          "police_gain_residents": 0
+        },
+        "600": {
+          "setup_delay_s": 600,
+          "peak_queue_vehicles": 10007.67,
+          "peak_queue_reduction_pct": 4.5,
+          "arrived_vehicles": 17300.41,
+          "spillback_junction_steps": 111119,
+          "mass_err": 1.2620236040379629e-14,
+          "feasible_threatened": 42,
+          "unlocked_vs_ctm_base": 0,
+          "pickups_residents": 160,
+          "pickups_residents_raw_greedy": 144,
+          "police_gain_residents": 0
+        },
+        "1200": {
+          "setup_delay_s": 1200,
+          "peak_queue_vehicles": 10134.61,
+          "peak_queue_reduction_pct": 3.29,
+          "arrived_vehicles": 17300.41,
+          "spillback_junction_steps": 112080,
+          "mass_err": 1.2419914833389475e-14,
+          "feasible_threatened": 42,
+          "unlocked_vs_ctm_base": 0,
+          "pickups_residents": 160,
+          "pickups_residents_raw_greedy": 160,
+          "police_gain_residents": 0
+        }
+      },
+      "leave_by_vs_ctm": {
+        "bpr_4x": {
+          "n_threatened": 50,
+          "bpr_overestimates_leave_by": 0,
+          "bpr_underestimates_leave_by": 24,
+          "within_60s_or_both_infeas": 26,
+          "bpr_feas_but_ctm_infeas": 0,
+          "ctm_feas_but_bpr_infeas": 1,
+          "median_abs_err_min": 1.5,
+          "p95_abs_err_min": 46.58,
+          "max_overestimate_min": 0.0,
+          "max_underestimate_min": 52.45
+        },
+        "bpr_6x": {
+          "n_threatened": 50,
+          "bpr_overestimates_leave_by": 0,
+          "bpr_underestimates_leave_by": 29,
+          "within_60s_or_both_infeas": 21,
+          "bpr_feas_but_ctm_infeas": 0,
+          "ctm_feas_but_bpr_infeas": 2,
+          "median_abs_err_min": 3.17,
+          "p95_abs_err_min": 70.07,
+          "max_overestimate_min": 0.0,
+          "max_underestimate_min": 80.35
+        }
+      },
+      "pnr_risk_discrepancy_4x_vs_ctm": {
+        "bpr_4x_feasible_checked": 41,
+        "bpr_4x_safe_but_ctm_exposed": 0,
+        "bpr_4x_exposed_but_ctm_safe": 0,
+        "bpr_overestimates_pnr_gt60s": 36,
+        "bpr_underestimates_pnr_gt60s": 3,
+        "median_hidden_exposure_s": 0.0
+      },
+      "replay_bpr4x_fleet_on_ctm": {
+        "planned_trips": 13,
+        "planned_residents": 104,
+        "completed_trips": 10,
+        "completed_residents": 80,
+        "safe_aborts": 1,
+        "entrapments": 1
+      },
+      "wall_s": 9.64,
+      "worker_peak_rss_mb": 427.38
+    },
+    {
+      "snapshot_id": "camp_20181108_0730PST",
+      "event": "camp_fire_2018",
+      "issue_label": "2018-11-08 07:30 PST",
+      "n_threatened": 144,
+      "police_corridors_selected": [
+        0,
+        2
+      ],
+      "ctm_physics_base": {
+        "n_cells": 701,
+        "total_demand_vehicles": 12027.27,
+        "total_injected_vehicles": 11475.33,
+        "total_arrived_vehicles": 11173.72,
+        "fire_stranded_vehicles": 301.61,
+        "max_mass_conservation_rel_err": 5.706468730508955e-15,
+        "spillback_junction_steps": 19860,
+        "spillback_cells_count": 101,
+        "peak_network_queue_vehicles": 2750.69,
+        "peak_queue_time_s": 2520,
+        "mean_peak_multiplier_loaded": 6.144,
+        "max_travel_time_multiplier": 8.0,
+        "ctm_wall_s": 0.2172
+      },
+      "feasibility_counts": {
+        "free_flow": 139,
+        "bpr_4x_base": 136,
+        "bpr_4x_police": 136,
+        "bpr_6x_base": 135,
+        "bpr_6x_police": 135,
+        "ctm_base": 136
+      },
+      "pickups_residents": {
+        "bpr_4x_base": 96,
+        "bpr_4x_police": 112,
+        "bpr_4x_police_raw_greedy": 112,
+        "bpr_4x_police_gain": 16,
+        "bpr_6x_base": 112,
+        "bpr_6x_police": 112,
+        "bpr_6x_police_raw_greedy": 112,
+        "bpr_6x_police_gain": 0,
+        "ctm_base": 120
+      },
+      "ctm_police_setup_delays": {
+        "0": {
+          "setup_delay_s": 0,
+          "peak_queue_vehicles": 2048.32,
+          "peak_queue_reduction_pct": 25.53,
+          "arrived_vehicles": 11173.72,
+          "spillback_junction_steps": 12746,
+          "mass_err": 3.962825507297885e-15,
+          "feasible_threatened": 136,
+          "unlocked_vs_ctm_base": 0,
+          "pickups_residents": 120,
+          "pickups_residents_raw_greedy": 104,
+          "police_gain_residents": 0
+        },
+        "600": {
+          "setup_delay_s": 600,
+          "peak_queue_vehicles": 2245.32,
+          "peak_queue_reduction_pct": 18.37,
+          "arrived_vehicles": 11173.72,
+          "spillback_junction_steps": 13912,
+          "mass_err": 4.121338527589801e-15,
+          "feasible_threatened": 136,
+          "unlocked_vs_ctm_base": 0,
+          "pickups_residents": 120,
+          "pickups_residents_raw_greedy": 104,
+          "police_gain_residents": 0
+        },
+        "1200": {
+          "setup_delay_s": 1200,
+          "peak_queue_vehicles": 2736.27,
+          "peak_queue_reduction_pct": 0.52,
+          "arrived_vehicles": 11173.72,
+          "spillback_junction_steps": 14862,
+          "mass_err": 4.121338527589801e-15,
+          "feasible_threatened": 136,
+          "unlocked_vs_ctm_base": 0,
+          "pickups_residents": 120,
+          "pickups_residents_raw_greedy": 96,
+          "police_gain_residents": 0
+        }
+      },
+      "leave_by_vs_ctm": {
+        "bpr_4x": {
+          "n_threatened": 144,
+          "bpr_overestimates_leave_by": 0,
+          "bpr_underestimates_leave_by": 71,
+          "within_60s_or_both_infeas": 73,
+          "bpr_feas_but_ctm_infeas": 0,
+          "ctm_feas_but_bpr_infeas": 0,
+          "median_abs_err_min": 1.31,
+          "p95_abs_err_min": 13.8,
+          "max_overestimate_min": 0.0,
+          "max_underestimate_min": 28.0
+        },
+        "bpr_6x": {
+          "n_threatened": 144,
+          "bpr_overestimates_leave_by": 0,
+          "bpr_underestimates_leave_by": 77,
+          "within_60s_or_both_infeas": 67,
+          "bpr_feas_but_ctm_infeas": 0,
+          "ctm_feas_but_bpr_infeas": 1,
+          "median_abs_err_min": 2.73,
+          "p95_abs_err_min": 18.7,
+          "max_overestimate_min": 0.0,
+          "max_underestimate_min": 42.87
+        }
+      },
+      "pnr_risk_discrepancy_4x_vs_ctm": {
+        "bpr_4x_feasible_checked": 136,
+        "bpr_4x_safe_but_ctm_exposed": 0,
+        "bpr_4x_exposed_but_ctm_safe": 1,
+        "bpr_overestimates_pnr_gt60s": 62,
+        "bpr_underestimates_pnr_gt60s": 14,
+        "median_hidden_exposure_s": 0.0
+      },
+      "replay_bpr4x_fleet_on_ctm": {
+        "planned_trips": 12,
+        "planned_residents": 96,
+        "completed_trips": 12,
+        "completed_residents": 96,
+        "safe_aborts": 0,
+        "entrapments": 0
+      },
+      "wall_s": 10.225,
+      "worker_peak_rss_mb": 355.5
+    },
+    {
+      "snapshot_id": "camp_20181108_0800PST",
+      "event": "camp_fire_2018",
+      "issue_label": "2018-11-08 08:00 PST",
+      "n_threatened": 141,
+      "police_corridors_selected": [
+        0,
+        2
+      ],
+      "ctm_physics_base": {
+        "n_cells": 706,
+        "total_demand_vehicles": 12027.27,
+        "total_injected_vehicles": 11349.87,
+        "total_arrived_vehicles": 10267.0,
+        "fire_stranded_vehicles": 883.24,
+        "max_mass_conservation_rel_err": 5.288753387476537e-15,
+        "spillback_junction_steps": 26691,
+        "spillback_cells_count": 112,
+        "peak_network_queue_vehicles": 3135.93,
+        "peak_queue_time_s": 2670,
+        "mean_peak_multiplier_loaded": 5.945,
+        "max_travel_time_multiplier": 8.0,
+        "ctm_wall_s": 0.2205
+      },
+      "feasibility_counts": {
+        "free_flow": 135,
+        "bpr_4x_base": 120,
+        "bpr_4x_police": 128,
+        "bpr_6x_base": 99,
+        "bpr_6x_police": 121,
+        "ctm_base": 135
+      },
+      "pickups_residents": {
+        "bpr_4x_base": 104,
+        "bpr_4x_police": 120,
+        "bpr_4x_police_raw_greedy": 120,
+        "bpr_4x_police_gain": 16,
+        "bpr_6x_base": 120,
+        "bpr_6x_police": 120,
+        "bpr_6x_police_raw_greedy": 112,
+        "bpr_6x_police_gain": 0,
+        "ctm_base": 160
+      },
+      "ctm_police_setup_delays": {
+        "0": {
+          "setup_delay_s": 0,
+          "peak_queue_vehicles": 2433.66,
+          "peak_queue_reduction_pct": 22.39,
+          "arrived_vehicles": 10267.0,
+          "spillback_junction_steps": 20351,
+          "mass_err": 4.968222879144626e-15,
+          "feasible_threatened": 135,
+          "unlocked_vs_ctm_base": 0,
+          "pickups_residents": 160,
+          "pickups_residents_raw_greedy": 152,
+          "police_gain_residents": 0
+        },
+        "600": {
+          "setup_delay_s": 600,
+          "peak_queue_vehicles": 2612.58,
+          "peak_queue_reduction_pct": 16.69,
+          "arrived_vehicles": 10267.0,
+          "spillback_junction_steps": 21494,
+          "mass_err": 4.968222879144626e-15,
+          "feasible_threatened": 135,
+          "unlocked_vs_ctm_base": 0,
+          "pickups_residents": 160,
+          "pickups_residents_raw_greedy": 152,
+          "police_gain_residents": 0
+        },
+        "1200": {
+          "setup_delay_s": 1200,
+          "peak_queue_vehicles": 3112.6,
+          "peak_queue_reduction_pct": 0.74,
+          "arrived_vehicles": 10267.0,
+          "spillback_junction_steps": 22330,
+          "mass_err": 4.968222879144626e-15,
+          "feasible_threatened": 135,
+          "unlocked_vs_ctm_base": 0,
+          "pickups_residents": 160,
+          "pickups_residents_raw_greedy": 152,
+          "police_gain_residents": 0
+        }
+      },
+      "leave_by_vs_ctm": {
+        "bpr_4x": {
+          "n_threatened": 141,
+          "bpr_overestimates_leave_by": 1,
+          "bpr_underestimates_leave_by": 80,
+          "within_60s_or_both_infeas": 60,
+          "bpr_feas_but_ctm_infeas": 0,
+          "ctm_feas_but_bpr_infeas": 15,
+          "median_abs_err_min": 1.88,
+          "p95_abs_err_min": 14.28,
+          "max_overestimate_min": 2.78,
+          "max_underestimate_min": 28.0
+        },
+        "bpr_6x": {
+          "n_threatened": 141,
+          "bpr_overestimates_leave_by": 1,
+          "bpr_underestimates_leave_by": 93,
+          "within_60s_or_both_infeas": 47,
+          "bpr_feas_but_ctm_infeas": 0,
+          "ctm_feas_but_bpr_infeas": 36,
+          "median_abs_err_min": 3.65,
+          "p95_abs_err_min": 14.96,
+          "max_overestimate_min": 1.35,
+          "max_underestimate_min": 16.4
+        }
+      },
+      "pnr_risk_discrepancy_4x_vs_ctm": {
+        "bpr_4x_feasible_checked": 120,
+        "bpr_4x_safe_but_ctm_exposed": 48,
+        "bpr_4x_exposed_but_ctm_safe": 0,
+        "bpr_overestimates_pnr_gt60s": 102,
+        "bpr_underestimates_pnr_gt60s": 0,
+        "median_hidden_exposure_s": 1932.5
+      },
+      "replay_bpr4x_fleet_on_ctm": {
+        "planned_trips": 13,
+        "planned_residents": 104,
+        "completed_trips": 13,
+        "completed_residents": 104,
+        "safe_aborts": 0,
+        "entrapments": 0
+      },
+      "wall_s": 10.009,
+      "worker_peak_rss_mb": 359.52
+    },
+    {
+      "snapshot_id": "camp_20181108_0830PST",
+      "event": "camp_fire_2018",
+      "issue_label": "2018-11-08 08:30 PST",
+      "n_threatened": 141,
+      "police_corridors_selected": [
+        0,
+        2
+      ],
+      "ctm_physics_base": {
+        "n_cells": 706,
+        "total_demand_vehicles": 12027.27,
+        "total_injected_vehicles": 11175.18,
+        "total_arrived_vehicles": 9339.42,
+        "fire_stranded_vehicles": 1747.74,
+        "max_mass_conservation_rel_err": 5.208657371239406e-15,
+        "spillback_junction_steps": 30460,
+        "spillback_cells_count": 122,
+        "peak_network_queue_vehicles": 3332.54,
+        "peak_queue_time_s": 2595,
+        "mean_peak_multiplier_loaded": 6.055,
+        "max_travel_time_multiplier": 8.0,
+        "ctm_wall_s": 0.2229
+      },
+      "feasibility_counts": {
+        "free_flow": 129,
+        "bpr_4x_base": 96,
+        "bpr_4x_police": 97,
+        "bpr_6x_base": 93,
+        "bpr_6x_police": 96,
+        "ctm_base": 117
+      },
+      "pickups_residents": {
+        "bpr_4x_base": 96,
+        "bpr_4x_police": 96,
+        "bpr_4x_police_raw_greedy": 88,
+        "bpr_4x_police_gain": 0,
+        "bpr_6x_base": 80,
+        "bpr_6x_police": 104,
+        "bpr_6x_police_raw_greedy": 104,
+        "bpr_6x_police_gain": 24,
+        "ctm_base": 48
+      },
+      "ctm_police_setup_delays": {
+        "0": {
+          "setup_delay_s": 0,
+          "peak_queue_vehicles": 2667.54,
+          "peak_queue_reduction_pct": 19.95,
+          "arrived_vehicles": 9339.42,
+          "spillback_junction_steps": 25435,
+          "mass_err": 6.1852806283467945e-15,
+          "feasible_threatened": 118,
+          "unlocked_vs_ctm_base": 1,
+          "pickups_residents": 128,
+          "pickups_residents_raw_greedy": 128,
+          "police_gain_residents": 80
+        },
+        "600": {
+          "setup_delay_s": 600,
+          "peak_queue_vehicles": 2850.99,
+          "peak_queue_reduction_pct": 14.45,
+          "arrived_vehicles": 9339.42,
+          "spillback_junction_steps": 26469,
+          "mass_err": 5.045886828388174e-15,
+          "feasible_threatened": 118,
+          "unlocked_vs_ctm_base": 1,
+          "pickups_residents": 128,
+          "pickups_residents_raw_greedy": 128,
+          "police_gain_residents": 80
+        },
+        "1200": {
+          "setup_delay_s": 1200,
+          "peak_queue_vehicles": 3287.07,
+          "peak_queue_reduction_pct": 1.36,
+          "arrived_vehicles": 9339.42,
+          "spillback_junction_steps": 27194,
+          "mass_err": 6.510821714049258e-15,
+          "feasible_threatened": 117,
+          "unlocked_vs_ctm_base": 0,
+          "pickups_residents": 112,
+          "pickups_residents_raw_greedy": 112,
+          "police_gain_residents": 64
+        }
+      },
+      "leave_by_vs_ctm": {
+        "bpr_4x": {
+          "n_threatened": 141,
+          "bpr_overestimates_leave_by": 1,
+          "bpr_underestimates_leave_by": 75,
+          "within_60s_or_both_infeas": 65,
+          "bpr_feas_but_ctm_infeas": 0,
+          "ctm_feas_but_bpr_infeas": 21,
+          "median_abs_err_min": 2.92,
+          "p95_abs_err_min": 12.63,
+          "max_overestimate_min": 5.68,
+          "max_underestimate_min": 14.18
+        },
+        "bpr_6x": {
+          "n_threatened": 141,
+          "bpr_overestimates_leave_by": 1,
+          "bpr_underestimates_leave_by": 81,
+          "within_60s_or_both_infeas": 59,
+          "bpr_feas_but_ctm_infeas": 0,
+          "ctm_feas_but_bpr_infeas": 24,
+          "median_abs_err_min": 4.63,
+          "p95_abs_err_min": 15.53,
+          "max_overestimate_min": 4.25,
+          "max_underestimate_min": 16.8
+        }
+      },
+      "pnr_risk_discrepancy_4x_vs_ctm": {
+        "bpr_4x_feasible_checked": 96,
+        "bpr_4x_safe_but_ctm_exposed": 0,
+        "bpr_4x_exposed_but_ctm_safe": 23,
+        "bpr_overestimates_pnr_gt60s": 77,
+        "bpr_underestimates_pnr_gt60s": 0,
+        "median_hidden_exposure_s": 0.0
+      },
+      "replay_bpr4x_fleet_on_ctm": {
+        "planned_trips": 12,
+        "planned_residents": 96,
+        "completed_trips": 12,
+        "completed_residents": 96,
+        "safe_aborts": 0,
+        "entrapments": 0
+      },
+      "wall_s": 7.404,
+      "worker_peak_rss_mb": 352.56
+    },
+    {
+      "snapshot_id": "camp_20181108_0900PST",
+      "event": "camp_fire_2018",
+      "issue_label": "2018-11-08 09:00 PST",
+      "n_threatened": 138,
+      "police_corridors_selected": [
+        0,
+        2
+      ],
+      "ctm_physics_base": {
+        "n_cells": 707,
+        "total_demand_vehicles": 12027.27,
+        "total_injected_vehicles": 10828.99,
+        "total_arrived_vehicles": 8133.27,
+        "fire_stranded_vehicles": 2582.39,
+        "max_mass_conservation_rel_err": 3.3594812121070215e-15,
+        "spillback_junction_steps": 26991,
+        "spillback_cells_count": 116,
+        "peak_network_queue_vehicles": 3198.82,
+        "peak_queue_time_s": 2640,
+        "mean_peak_multiplier_loaded": 6.255,
+        "max_travel_time_multiplier": 8.0,
+        "ctm_wall_s": 0.2205
+      },
+      "feasibility_counts": {
+        "free_flow": 96,
+        "bpr_4x_base": 87,
+        "bpr_4x_police": 87,
+        "bpr_6x_base": 73,
+        "bpr_6x_police": 81,
+        "ctm_base": 94
+      },
+      "pickups_residents": {
+        "bpr_4x_base": 80,
+        "bpr_4x_police": 104,
+        "bpr_4x_police_raw_greedy": 104,
+        "bpr_4x_police_gain": 24,
+        "bpr_6x_base": 104,
+        "bpr_6x_police": 104,
+        "bpr_6x_police_raw_greedy": 88,
+        "bpr_6x_police_gain": 0,
+        "ctm_base": 112
+      },
+      "ctm_police_setup_delays": {
+        "0": {
+          "setup_delay_s": 0,
+          "peak_queue_vehicles": 3109.76,
+          "peak_queue_reduction_pct": 2.78,
+          "arrived_vehicles": 8142.35,
+          "spillback_junction_steps": 24434,
+          "mass_err": 3.0235330908963194e-15,
+          "feasible_threatened": 94,
+          "unlocked_vs_ctm_base": 0,
+          "pickups_residents": 120,
+          "pickups_residents_raw_greedy": 120,
+          "police_gain_residents": 8
+        },
+        "600": {
+          "setup_delay_s": 600,
+          "peak_queue_vehicles": 3198.82,
+          "peak_queue_reduction_pct": 0.0,
+          "arrived_vehicles": 8142.35,
+          "spillback_junction_steps": 24960,
+          "mass_err": 3.3594812121070215e-15,
+          "feasible_threatened": 94,
+          "unlocked_vs_ctm_base": 0,
+          "pickups_residents": 120,
+          "pickups_residents_raw_greedy": 120,
+          "police_gain_residents": 8
+        },
+        "1200": {
+          "setup_delay_s": 1200,
+          "peak_queue_vehicles": 3198.82,
+          "peak_queue_reduction_pct": 0.0,
+          "arrived_vehicles": 8142.35,
+          "spillback_junction_steps": 25516,
+          "mass_err": 3.3594812121070215e-15,
+          "feasible_threatened": 94,
+          "unlocked_vs_ctm_base": 0,
+          "pickups_residents": 112,
+          "pickups_residents_raw_greedy": 96,
+          "police_gain_residents": 0
+        }
+      },
+      "leave_by_vs_ctm": {
+        "bpr_4x": {
+          "n_threatened": 138,
+          "bpr_overestimates_leave_by": 1,
+          "bpr_underestimates_leave_by": 61,
+          "within_60s_or_both_infeas": 76,
+          "bpr_feas_but_ctm_infeas": 0,
+          "ctm_feas_but_bpr_infeas": 7,
+          "median_abs_err_min": 3.32,
+          "p95_abs_err_min": 13.9,
+          "max_overestimate_min": 5.68,
+          "max_underestimate_min": 15.23
+        },
+        "bpr_6x": {
+          "n_threatened": 138,
+          "bpr_overestimates_leave_by": 0,
+          "bpr_underestimates_leave_by": 68,
+          "within_60s_or_both_infeas": 70,
+          "bpr_feas_but_ctm_infeas": 0,
+          "ctm_feas_but_bpr_infeas": 21,
+          "median_abs_err_min": 4.63,
+          "p95_abs_err_min": 16.68,
+          "max_overestimate_min": 0.0,
+          "max_underestimate_min": 17.53
+        }
+      },
+      "pnr_risk_discrepancy_4x_vs_ctm": {
+        "bpr_4x_feasible_checked": 87,
+        "bpr_4x_safe_but_ctm_exposed": 0,
+        "bpr_4x_exposed_but_ctm_safe": 22,
+        "bpr_overestimates_pnr_gt60s": 69,
+        "bpr_underestimates_pnr_gt60s": 0,
+        "median_hidden_exposure_s": 0.0
+      },
+      "replay_bpr4x_fleet_on_ctm": {
+        "planned_trips": 10,
+        "planned_residents": 80,
+        "completed_trips": 10,
+        "completed_residents": 80,
+        "safe_aborts": 0,
+        "entrapments": 0
+      },
+      "wall_s": 6.644,
+      "worker_peak_rss_mb": 344.64
+    }
+  ]
+}
