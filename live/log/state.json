@@ -65,7 +65,8 @@
    "11": [],
    "12": [],
    "13": [],
-   "14": []
+   "14": [],
+   "15": []
   },
   "single_exit_by_cell": {
    "36.0,129.25": [],
@@ -667,6 +668,17 @@
      "status": "not_reported",
      "text": null,
      "utc": "2026-11-29T05:38:00Z"
+    }
+   ]
+  },
+  "518504": {
+   "first_seen_utc": "2026-11-29T06:07:00Z",
+   "history": [
+    {
+     "ignition_points": null,
+     "status": "not_reported",
+     "text": null,
+     "utc": "2026-11-29T06:07:00Z"
     }
    ]
   }
