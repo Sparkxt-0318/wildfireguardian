@@ -115,7 +115,8 @@ def run_h2_village_entrance(ctx: FleetContext) -> FleetScheduleResult:
 def run_h3_siloed_agencies(ctx: FleetContext) -> FleetScheduleResult:
     """H3 (Siloed Agencies): Forest Service defends top-K admissible corridors minimizing
     total blocked road length (longest threatened road corridors); Fire independently
-    schedules pickup vans using earliest-leave-by greedy (EDF)."""
+    schedules pickup vans on the remaining open roads (using exact MILP when configured,
+    or legacy EDF when dispatcher=='edf')."""
     t0 = time.perf_counter()
     K = ctx.cfg.K
     H_cap = ctx.cfg.max_hold_s
@@ -130,7 +131,8 @@ def run_h3_siloed_agencies(ctx: FleetContext) -> FleetScheduleResult:
 
     chosen = [cid for _, _, cid in scored[:K]]
     holds = {cid: H_cap for cid in chosen}
-    res = ctx.certify_schedule(holds, mode="edf", compute_exact_marginal_wasted=True)
+    dispatch_mode = "coupled" if ctx.cfg.dispatcher == "milp" else "edf"
+    res = ctx.certify_schedule(holds, mode=dispatch_mode, compute_exact_marginal_wasted=True)
     res.wall_s = round(time.perf_counter() - t0, 4)
     res.extra["algorithm"] = "H3_siloed_agencies"
     return res
