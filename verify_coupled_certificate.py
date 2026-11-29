@@ -23,11 +23,30 @@ from __future__ import annotations
 import argparse
 import heapq
 import json
+import math
 import sys
 from bisect import bisect_left, bisect_right
 from pathlib import Path
 
 INF = 1 << 50
+EARTH_RADIUS_M = 6371008.8
+NIGHT_VFR_HOURS = frozenset({0, 1, 2, 3, 4, 5, 20, 21, 22, 23})
+VALID_CAUSES = frozenset({
+    "OPEN_TIER0",
+    "CAUSE_CONGESTION_ONLY",
+    "CAUSE_FIRE_HOLDABLE",
+    "CAUSE_JOINT_FIRE_AND_CONGESTION",
+    "CAUSE_UNHOLDABLE_CUTOFF",
+})
+VALID_TIERS = frozenset({
+    "TIER_0_BASELINE",
+    "TIER_1_FOREST",
+    "TIER_2_POLICE",
+    "JOINT_TIER_1_2",
+    "TIER_3_HELICOPTER",
+    "TIER_3_LOCAL_TRA",
+    "PRE_FIRE_EVAC_REQUIRED",
+})
 
 
 # ---------------------------------------------------------------------------
@@ -188,7 +207,7 @@ def _safe_dwell_starts(vblock, tau_load, H):
 # ---------------------------------------------------------------------------
 
 class StandaloneGraph:
-    def __init__(self, gdict, holds=None):
+    def __init__(self, gdict, holds=None, police_corridors_active=None, police_factor=1.2, use_D_free=False):
         self.H = int(gdict["H"])
         self.n_nodes = int(gdict["n_nodes"])
         edges = gdict["edges"]
@@ -198,6 +217,24 @@ class StandaloneGraph:
         self.D = [int(e[2]) for e in edges]
         if any(d < 1 for d in self.D):
             raise ValueError("All edge travel times D must be >= 1")
+
+        if "D_free" in gdict and gdict["D_free"] is not None:
+            self.D_free = [int(x) for x in gdict["D_free"]]
+            if len(self.D_free) != self.n_edges:
+                raise ValueError("D_free length mismatch")
+            if any(df < 1 or df > dc for df, dc in zip(self.D_free, self.D)):
+                raise ValueError("Invalid D_free: must satisfy 1 <= D_free[e] <= D[e] for all edges")
+            if use_D_free:
+                self.D = list(self.D_free)
+        else:
+            self.D_free = list(self.D)
+
+        if "length_m" in gdict and gdict["length_m"] is not None:
+            self.length_m = [float(x) for x in gdict["length_m"]]
+            if len(self.length_m) != self.n_edges:
+                raise ValueError("length_m length mismatch")
+        else:
+            self.length_m = [float(d * 10.0) for d in self.D]
 
         wt_raw = gdict.get("waitable", [])
         if isinstance(wt_raw, list) and len(wt_raw) == self.n_nodes and all(isinstance(x, bool) for x in wt_raw):
@@ -248,6 +285,23 @@ class StandaloneGraph:
         self.AN = {int(k): _norm(v, 0, self.H) for k, v in AN_raw.items()}
 
         self.corridors = {int(k): [int(e) for e in v] for k, v in gdict.get("corridors", {}).items()}
+        self.police_corridors = {int(k): [int(e) for e in v] for k, v in gdict.get("police_corridors", {}).items()}
+        self.node_coords = {int(k): (float(v[0]), float(v[1])) for k, v in gdict.get("node_coords", {}).items()}
+        self.node_fire_arrival_s = {
+            int(k): (None if v is None else int(v))
+            for k, v in gdict.get("node_fire_arrival_s", {}).items()
+        }
+
+        if police_corridors_active and not use_D_free:
+            if float(police_factor) < 1.0:
+                raise ValueError(f"Invalid police_factor={police_factor} (< 1.0)")
+            for pid_raw in police_corridors_active:
+                pid = int(pid_raw)
+                if pid not in self.police_corridors:
+                    raise ValueError(f"Police corridor {pid} not defined in graph.police_corridors")
+                for e in self.police_corridors[pid]:
+                    target = max(self.D_free[e], int(round(float(police_factor) * self.D_free[e])))
+                    self.D[e] = min(self.D[e], target)
 
         if holds:
             for cid_raw, delta_raw in holds.items():
@@ -911,8 +965,353 @@ def verify_abort_safety_block(
     return True, f"phase={phase}, pnr_s={pnr_t}, exposure_s={exp_s}, escape_shelter={sh_n}@{sh_t}s"
 
 
+def _haversine_m(c1, c2):
+    lon1, lat1 = math.radians(c1[0]), math.radians(c1[1])
+    lon2, lat2 = math.radians(c2[0]), math.radians(c2[1])
+    dlon = lon2 - lon1
+    dlat = lat2 - lat1
+    a = math.sin(dlat * 0.5) ** 2 + math.cos(lat1) * math.cos(lat2) * (math.sin(dlon * 0.5) ** 2)
+    return 2.0 * EARTH_RADIUS_M * math.asin(min(1.0, math.sqrt(max(0.0, a))))
+
+
+def _flight_s(c1, c2, cruise_kmh, use_geodetic):
+    dm = _haversine_m(c1, c2) if use_geodetic else math.hypot(c2[0] - c1[0], c2[1] - c1[1])
+    if dm <= 1e-6:
+        return 0
+    return max(1, int(math.ceil(dm / (cruise_kmh * 1000.0 / 3600.0))))
+
+
+def _node_fa_conservative(g: StandaloneGraph, u: int):
+    fa = g.node_fire_arrival_s.get(u)
+    if g.VBlock[u]:
+        b0 = g.VBlock[u][0][0]
+        fa = b0 if fa is None else min(fa, b0)
+    return fa
+
+
+def _standalone_local_tra_exists(g: StandaloneGraph, village: int, candidate_nodes: set[int], max_radius_m: float, walk_speed_ms: float) -> bool:
+    """Independently check whether ANY unburned node in `candidate_nodes` is reachable from `village`
+    within `max_radius_m` road distance via foot walk (`walk_speed_ms`) OR local shuttle (`g.D`)."""
+    fa_v = _node_fa_conservative(g, village)
+    if fa_v is not None and fa_v == 0:
+        return False
+    valid_cands = {u for u in candidate_nodes if 0 <= u < g.n_nodes and _node_fa_conservative(g, u) is None}
+    if not valid_cands:
+        return False
+    if village in valid_cands:
+        return True
+    B_start = [g.B[e][0][0] if g.B[e] else INF for e in range(g.n_edges)]
+
+    for mode in ("walk", "local_shuttle"):
+        labels = {village: [(0.0, 0)]}
+        pq = [(0, 0.0, village)]
+        while pq:
+            t_cur, d_cur, u = heapq.heappop(pq)
+            if any(ld <= d_cur + 1e-6 and lt < t_cur for ld, lt in labels.get(u, ())):
+                continue
+            if u != village and u in valid_cands:
+                return True
+            fa_u = _node_fa_conservative(g, u)
+            if fa_u is not None and t_cur >= fa_u:
+                continue
+            for e in g.out[u]:
+                nd = d_cur + g.length_m[e]
+                if nd > max_radius_m + 1e-9:
+                    continue
+                dt = max(1, int(math.ceil(max(0.0, g.length_m[e]) / walk_speed_ms))) if mode == "walk" else g.D[e]
+                nt = t_cur + dt
+                if nt > g.H or t_cur >= B_start[e]:
+                    continue
+                if mode == "walk" and B_start[e] < INF and nt > B_start[e] + g.D[e]:
+                    continue
+                w = g.head[e]
+                fa_w = _node_fa_conservative(g, w)
+                if fa_w is not None and nt >= fa_w:
+                    continue
+                cur_labs = labels.get(w, [])
+                if any(ld <= nd + 1e-6 and lt <= nt for ld, lt in cur_labs):
+                    continue
+                labels[w] = [(ld, lt) for ld, lt in cur_labs if not (nd <= ld + 1e-6 and nt <= lt)] + [(nd, nt)]
+                heapq.heappush(pq, (nt, nd, w))
+    return False
+
+
+def verify_full_loop_escalation_block(
+    gdict: dict,
+    g0: StandaloneGraph,
+    base_ivs: list[tuple[int, int]],
+    task: dict,
+    holds: dict[int, int],
+    fl: dict,
+) -> tuple[bool, str]:
+    """Independently verify optional Part (v) Full-Loop Escalation block:
+      - Failure-cause diagnosis consistency against g_cong and g_free
+      - Tier 2 Police priority-lane speed restoration and 10-min safety margins
+      - Tier 3 Aviation wind/night grounding gate & straight-line sortie timing OR local TRA / pre-fire proof.
+    """
+    tier = fl.get("resolution_tier")
+    if tier not in VALID_TIERS:
+        return False, f"unknown resolution_tier={tier!r}"
+
+    village = int(task["village"])
+    shelters = {int(s) for s in task["shelters"]}
+    details: list[str] = [f"tier={tier}"]
+
+    # 1. Failure-cause diagnosis verification
+    diag = fl.get("diagnosis")
+    if diag is not None:
+        cause = diag.get("cause")
+        if cause not in VALID_CAUSES:
+            return False, f"unknown diagnosis cause={cause!r}"
+        actual_cong = bool(base_ivs)
+        if bool(diag.get("feasible_on_g_cong")) != actual_cong:
+            return False, f"diagnosis feasible_on_g_cong={diag.get('feasible_on_g_cong')} != actual {actual_cong}"
+        g_free = StandaloneGraph(gdict, holds=None, use_D_free=True)
+        free_ivs = _feasible_round_trip_vdep_intervals(g_free, task)
+        actual_free = bool(free_ivs)
+        if bool(diag.get("feasible_on_g_free")) != actual_free:
+            return False, f"diagnosis feasible_on_g_free={diag.get('feasible_on_g_free')} != actual {actual_free}"
+
+        if cause == "OPEN_TIER0" and not actual_cong:
+            return False, "OPEN_TIER0 claimed but g_cong is infeasible"
+        if cause == "CAUSE_CONGESTION_ONLY" and (actual_cong or not actual_free):
+            return False, f"CAUSE_CONGESTION_ONLY requires cong=False & free=True, got cong={actual_cong}, free={actual_free}"
+        if cause in ("CAUSE_FIRE_HOLDABLE", "CAUSE_JOINT_FIRE_AND_CONGESTION", "CAUSE_UNHOLDABLE_CUTOFF"):
+            if actual_cong or actual_free:
+                return False, f"{cause} requires cong=False & free=False, got cong={actual_cong}, free={actual_free}"
+        if cause == "CAUSE_JOINT_FIRE_AND_CONGESTION" and diag.get("verify_single_agency_infeasible", False):
+            # Prove neither Forest holds alone (no Police) nor Police alone (no Forest holds) suffices!
+            t2 = fl.get("tier2_police") or {}
+            active_pids = [int(p) for p in t2.get("active_police_corridors", [])]
+            pf = float(t2.get("emergency_lane_factor", 1.2))
+            if not holds or not active_pids:
+                return False, "CAUSE_JOINT_FIRE_AND_CONGESTION verification requires non-empty forest holds AND police corridors"
+            g_f_only = StandaloneGraph(gdict, holds=holds)
+            if _feasible_round_trip_vdep_intervals(g_f_only, task):
+                return False, "CAUSE_JOINT_FIRE_AND_CONGESTION failed: Forest holds alone already unlock village on g_cong"
+            g_p_only = StandaloneGraph(gdict, holds=None, police_corridors_active=active_pids, police_factor=pf)
+            if _feasible_round_trip_vdep_intervals(g_p_only, task):
+                return False, "CAUSE_JOINT_FIRE_AND_CONGESTION failed: Police contraflow alone already unlocks village"
+        details.append(f"cause={cause}")
+
+    # 2. Tier 2 Police priority-lane consistency
+    t2 = fl.get("tier2_police")
+    if t2 is not None:
+        active_pids = [int(p) for p in t2.get("active_police_corridors", [])]
+        pf = float(t2.get("emergency_lane_factor", 1.2))
+        if pf < 1.0:
+            return False, f"invalid emergency_lane_factor={pf} (< 1.0)"
+        buf_s = int(t2.get("police_reach_buffer_s", 600))
+        if tier in ("TIER_2_POLICE", "JOINT_TIER_1_2") and not active_pids:
+            return False, f"resolution_tier={tier} requires at least one active police corridor"
+        if tier == "JOINT_TIER_1_2" and not holds:
+            return False, "resolution_tier=JOINT_TIER_1_2 requires non-empty forest corridor_holds"
+        if active_pids:
+            if "D_free" not in gdict or gdict["D_free"] is None:
+                return False, "Tier 2 police verification requires graph.D_free"
+            margins = t2.get("corridor_margins", {})
+            for pid in active_pids:
+                if pid not in g0.police_corridors:
+                    return False, f"active police corridor {pid} missing from graph.police_corridors"
+                edges_p = g0.police_corridors[pid]
+                if not any(
+                    min(g0.D[e], max(g0.D_free[e], int(round(pf * g0.D_free[e])))) < g0.D[e]
+                    for e in edges_p
+                ):
+                    return False, f"police corridor {pid} has zero speed restoration (no congested edges)"
+                m_info = margins.get(str(pid))
+                if m_info is not None:
+                    pt = m_info.get("police_travel_s")
+                    if pt is None:
+                        return False, f"police corridor {pid} unreachable (police_travel_s=None)"
+                    pt = int(pt)
+                    eb = m_info.get("earliest_block_s")
+                    if eb is not None:
+                        if int(eb) <= 0 or pt + buf_s > int(eb):
+                            return False, f"police corridor {pid} violates 10-min fire margin: {pt}+{buf_s} > {eb}"
+                    pdl = m_info.get("peak_deadline_s")
+                    if pdl is not None and pt + buf_s > int(pdl):
+                        return False, f"police corridor {pid} violates peak deadline: {pt}+{buf_s} > {pdl}"
+            details.append(f"police={active_pids}")
+
+    # 3. Tier 3 Aviation grounding gate & helicopter sortie verification
+    t3_av = fl.get("tier3_aviation")
+    av_flyable = None
+    if t3_av is not None:
+        gate = t3_av.get("gate")
+        if not isinstance(gate, dict):
+            return False, "tier3_aviation missing gate dict"
+        w_ms = gate.get("wind_ms")
+        w_ceil = float(gate["wind_ceiling_ms"])
+        l_hr = int(gate["local_hour"]) % 24
+        nvg = bool(gate["nvg_enabled"])
+        lz_margin = int(gate.get("lz_margin_s", 300))
+        exp_night = l_hr in NIGHT_VFR_HOURS
+        if bool(gate.get("is_night")) != exp_night:
+            return False, f"aviation gate is_night={gate.get('is_night')} != expected {exp_night} for hour {l_hr}"
+        if w_ms is None:
+            exp_status = "GROUNDED_MISSING_WEATHER"
+        else:
+            w_fail = float(w_ms) > w_ceil
+            n_fail = exp_night and (not nvg)
+            if w_fail and n_fail:
+                exp_status = "GROUNDED_HIGH_WIND_AND_NIGHT"
+            elif w_fail:
+                exp_status = "GROUNDED_HIGH_WIND"
+            elif n_fail:
+                exp_status = "GROUNDED_NIGHT_VFR"
+            else:
+                exp_status = "FLYABLE"
+        exp_flyable = (exp_status == "FLYABLE")
+        if gate.get("status") != exp_status or bool(gate.get("flyable")) != exp_flyable or bool(gate.get("grounded")) != (not exp_flyable):
+            return False, (
+                f"aviation gate inconsistent: claimed ({gate.get('status')}, flyable={gate.get('flyable')}), "
+                f"expected ({exp_status}, flyable={exp_flyable})"
+            )
+        av_flyable = exp_flyable
+        details.append(f"aviation={exp_status}")
+
+        if tier == "TIER_3_HELICOPTER":
+            if not exp_flyable:
+                return False, f"TIER_3_HELICOPTER claimed while aviation gate is {exp_status}"
+            sw = t3_av.get("sortie_witness")
+            if not isinstance(sw, dict):
+                return False, "TIER_3_HELICOPTER missing sortie_witness"
+            use_geo = bool(t3_av.get("use_geodetic", True))
+            cruise_kmh = float(t3_av.get("cruise_speed_kmh", 180.0))
+            heli_cap = int(t3_av.get("heli_capacity", 6))
+            load_dw = int(t3_av.get("load_dwell_s", 480))
+            unld_dw = int(t3_av.get("unload_dwell_s", 300))
+
+            s_node = int(sw["start_node"])
+            v_node = int(sw["village"])
+            sh_node = int(sw["shelter"])
+            if v_node != village:
+                return False, f"helicopter sortie village={v_node} != task village={village}"
+            if sh_node not in shelters:
+                return False, f"helicopter sortie shelter={sh_node} not in task shelters"
+            res_n = int(sw["residents_transported"])
+            if not (1 <= res_n <= heli_cap):
+                return False, f"helicopter residents_transported={res_n} outside [1, {heli_cap}]"
+            for nd in (s_node, v_node, sh_node):
+                if nd not in g0.node_coords:
+                    return False, f"helicopter verification requires graph.node_coords[{nd}]"
+
+            exp_fl_out = _flight_s(g0.node_coords[s_node], g0.node_coords[v_node], cruise_kmh, use_geo)
+            exp_fl_in = _flight_s(g0.node_coords[v_node], g0.node_coords[sh_node], cruise_kmh, use_geo)
+            if int(sw["flight_out_s"]) != exp_fl_out:
+                return False, f"helicopter flight_out_s={sw['flight_out_s']} != exact {exp_fl_out}"
+            if int(sw["flight_in_s"]) != exp_fl_in:
+                return False, f"helicopter flight_in_s={sw['flight_in_s']} != exact {exp_fl_in}"
+            dep_s = int(sw["depart_start_t"])
+            arr_v = int(sw["arrive_village_t"])
+            dep_v = int(sw["depart_village_t"])
+            arr_sh = int(sw["arrive_shelter_t"])
+            unld_t = int(sw["unload_complete_t"])
+            if dep_s < 0 or arr_v != dep_s + exp_fl_out or dep_v != arr_v + load_dw:
+                return False, "helicopter outbound / loading timestamps inconsistent"
+            if arr_sh != dep_v + exp_fl_in or unld_t != arr_sh + unld_dw or unld_t > g0.H:
+                return False, "helicopter inbound / unload timestamps inconsistent or exceed H"
+
+            # LZ fire-arrival safety margin checks (village LZ and shelter LZ)
+            fa_v = g0.node_fire_arrival_s.get(v_node)
+            if g0.VBlock[v_node]:
+                fa_v = g0.VBlock[v_node][0][0] if fa_v is None else min(fa_v, g0.VBlock[v_node][0][0])
+            if fa_v is not None:
+                if fa_v == 0 or dep_v + lz_margin > fa_v:
+                    return False, f"village LZ safety violated: dep_v={dep_v}+margin={lz_margin} > fa_v={fa_v}"
+            fa_sh = g0.node_fire_arrival_s.get(sh_node)
+            if g0.VBlock[sh_node]:
+                fa_sh = g0.VBlock[sh_node][0][0] if fa_sh is None else min(fa_sh, g0.VBlock[sh_node][0][0])
+            if fa_sh is not None:
+                if fa_sh == 0 or unld_t + lz_margin > fa_sh:
+                    return False, f"shelter LZ safety violated: unld_t={unld_t}+margin={lz_margin} > fa_sh={fa_sh}"
+            details.append(f"heli_sortie={s_node}->{v_node}@{arr_v}..{dep_v}->{sh_node}@{arr_sh}({res_n}r)")
+
+    # 4. Tier 3 Local TRA / Pre-Fire Evac Required verification
+    t3_tra = fl.get("tier3_tra")
+    if tier in ("TIER_3_LOCAL_TRA", "PRE_FIRE_EVAC_REQUIRED"):
+        if not isinstance(t3_tra, dict):
+            return False, f"{tier} requires tier3_tra block"
+        max_rad = float(t3_tra.get("max_radius_m", 2000.0))
+        walk_spd = float(t3_tra.get("walk_speed_ms", 1.2))
+        if tier == "TIER_3_LOCAL_TRA":
+            if t3_tra.get("status") != "TRA_CERTIFIED":
+                return False, f"TIER_3_LOCAL_TRA requires tier3_tra.status=TRA_CERTIFIED, got {t3_tra.get('status')}"
+            mode = t3_tra.get("mode")
+            if mode not in ("walk", "local_shuttle"):
+                return False, f"invalid TRA mode={mode!r}"
+            tra_node = int(t3_tra["tra_node"])
+            fa_v0 = _node_fa_conservative(g0, village)
+            if fa_v0 is not None and fa_v0 == 0:
+                return False, f"village {village} is already burning at t=0; cannot certify TRA egress"
+            if _node_fa_conservative(g0, tra_node) is not None:
+                return False, f"TRA node {tra_node} is NOT unburned through H"
+            legs = t3_tra.get("witness_legs", [])
+            cur = village
+            t_cur = 0
+            tot_dist = 0.0
+            B_start = [g0.B[e][0][0] if g0.B[e] else INF for e in range(g0.n_edges)]
+            for idx, leg in enumerate(legs):
+                if not isinstance(leg, (list, tuple)) or len(leg) != 4 or leg[0] != "EDGE":
+                    return False, f"TRA witness leg {idx} malformed: {leg!r}"
+                eid, a, b = int(leg[1]), int(leg[2]), int(leg[3])
+                if not (0 <= eid < g0.n_edges) or g0.tail[eid] != cur or a != t_cur:
+                    return False, f"TRA leg {idx} discontinuity at node={cur}, t={t_cur}"
+                exp_dt = max(1, int(math.ceil(max(0.0, g0.length_m[eid]) / walk_spd))) if mode == "walk" else g0.D[eid]
+                if b != a + exp_dt or b > g0.H:
+                    return False, f"TRA leg {idx} duration {b - a} != expected {exp_dt} (mode={mode})"
+                if a >= B_start[eid]:
+                    return False, f"TRA leg {idx}: edge {eid} blocked at {B_start[eid]} <= {a}"
+                if mode == "walk" and B_start[eid] < INF and b > B_start[eid] + g0.D[eid]:
+                    return False, f"TRA walk leg {idx}: walk finishes at {b} past edge fire arrival {B_start[eid] + g0.D[eid]}"
+                fa_u = _node_fa_conservative(g0, cur)
+                if fa_u is not None and a >= fa_u:
+                    return False, f"TRA leg {idx}: origin node {cur} burns at {fa_u} <= {a}"
+                nxt = g0.head[eid]
+                fa_w = _node_fa_conservative(g0, nxt)
+                if fa_w is not None and b >= fa_w:
+                    return False, f"TRA leg {idx}: head node {nxt} burns at {fa_w} <= {b}"
+                tot_dist += g0.length_m[eid]
+                cur = nxt
+                t_cur = b
+            if cur != tra_node:
+                return False, f"TRA witness ends at {cur}, expected {tra_node}"
+            if tot_dist > max_rad + 1e-6:
+                return False, f"TRA witness road distance {tot_dist:.1f}m exceeds max_radius_m={max_rad:.1f}m"
+            if abs(tot_dist - float(t3_tra["road_distance_m"])) > 0.6:
+                return False, f"TRA road_distance_m mismatch: computed {tot_dist:.1f} vs claimed {t3_tra['road_distance_m']}"
+            if t_cur != int(t3_tra["travel_time_s"]):
+                return False, f"TRA travel_time_s mismatch: computed {t_cur} vs claimed {t3_tra['travel_time_s']}"
+            details.append(f"tra={tra_node}({mode},{tot_dist:.0f}m,{t_cur}s)")
+        else:  # PRE_FIRE_EVAC_REQUIRED
+            if t3_tra.get("status") != "PRE_FIRE_EVAC_REQUIRED":
+                return False, f"PRE_FIRE_EVAC_REQUIRED requires tier3_tra.status=PRE_FIRE_EVAC_REQUIRED"
+            if av_flyable is True:
+                # If aviation was flyable, village LZ must be proven infeasible for helicopter pickup!
+                fa_v = _node_fa_conservative(g0, village)
+                lz_m = int((t3_av.get("gate") or {}).get("lz_margin_s", 300))
+                ld_dw = int(t3_av.get("load_dwell_s", 480))
+                if fa_v is None:
+                    return False, "PRE_FIRE_EVAC_REQUIRED claimed while aviation is FLYABLE and village never burns"
+                if fa_v > 0:
+                    dep_node = int(task["depot"])
+                    use_geo = bool(t3_av.get("use_geodetic", True))
+                    ckmh = float(t3_av.get("cruise_speed_kmh", 180.0))
+                    if dep_node in g0.node_coords and village in g0.node_coords:
+                        min_fl = _flight_s(g0.node_coords[dep_node], g0.node_coords[village], ckmh, use_geo)
+                        if min_fl + ld_dw + lz_m <= fa_v:
+                            return False, "PRE_FIRE_EVAC_REQUIRED failed: flyable helicopter CAN reach village LZ in time"
+            cand_nodes = {int(u) for u in t3_tra.get("candidate_tra_nodes", [])}
+            if _standalone_local_tra_exists(g0, village, cand_nodes, max_rad, walk_spd):
+                return False, "PRE_FIRE_EVAC_REQUIRED failed: a safe unburned local TRA IS reachable within max_radius_m"
+            details.append("pre_fire_evac_proven")
+
+    return True, ", ".join(details)
+
+
 def verify_certificate(cert: dict, *, check_minimality: bool = True) -> tuple[bool, list[str]]:
-    """Verify a complete coupled-defense certificate dict. Returns (passed, messages)."""
+    """Verify a complete coupled-defense (or full-loop escalation) certificate dict. Returns (passed, messages)."""
     msgs: list[str] = []
     if cert.get("schema") != "wfg-coupled-defense-cert-v1":
         return False, [f"Unsupported schema: {cert.get('schema')!r}"]
@@ -921,9 +1320,13 @@ def verify_certificate(cert: dict, *, check_minimality: bool = True) -> tuple[bo
     task = cert["task"]
     base_claim = cert["baseline_claim"]
     def_claim = cert["defense_claim"]
+    fl = cert.get("full_loop_escalation")
 
     # --- Part (i): Verify baseline infeasibility or exact expiry T_0 ---
-    g0 = StandaloneGraph(gdict, holds=None)
+    try:
+        g0 = StandaloneGraph(gdict, holds=None)
+    except ValueError as exc:
+        return False, [f"Invalid baseline graph: {exc}"]
     base_ivs = _feasible_round_trip_vdep_intervals(g0, task)
     claimed_base_feas = bool(base_claim["feasible"])
 
@@ -943,63 +1346,107 @@ def verify_certificate(cert: dict, *, check_minimality: bool = True) -> tuple[bo
             if not ok_w0:
                 return False, [f"Baseline witness_at_T0 invalid: {msg_w0}"]
             if int(base_claim["witness_at_T0"]["village_depart_t"]) != T0:
-                return False, f"Baseline witness village_depart_t != T_0={T0}"
+                return False, [f"Baseline witness village_depart_t != T_0={T0}"]
         msgs.append(f"PASS (i): Baseline round-trip independently confirmed to expire at exact T_0={T0}s.")
 
-    # --- Part (ii): Verify delayed graph witness round-trip ---
+    # Extract optional Tier 2 police contraflow parameters when full_loop_escalation is present
+    active_pids: list[int] = []
+    police_factor = 1.2
+    is_tier3_only = False
+    if fl is not None:
+        tier = fl.get("resolution_tier")
+        is_tier3_only = tier in ("TIER_3_HELICOPTER", "TIER_3_LOCAL_TRA", "PRE_FIRE_EVAC_REQUIRED")
+        t2 = fl.get("tier2_police") or {}
+        active_pids = [int(p) for p in t2.get("active_police_corridors", [])]
+        police_factor = float(t2.get("emergency_lane_factor", 1.2))
+
+    # --- Part (ii): Verify delayed / contraflow graph witness round-trip (or Tier 3 ground-infeasibility) ---
     holds = {int(k): int(v) for k, v in def_claim["corridor_holds"].items()}
-    g_def = StandaloneGraph(gdict, holds=holds)
-    ok_wd, msg_wd = verify_round_trip_witness(g_def, task, def_claim["witness_round_trip"])
-    if not ok_wd:
-        return False, [f"Defense witness invalid: {msg_wd}"]
+    g_def = None
+    if is_tier3_only:
+        if claimed_base_feas:
+            return False, [f"Tier 3 resolution_tier={fl.get('resolution_tier')} requires baseline_claim.feasible=False"]
+        if def_claim.get("witness_round_trip") is not None:
+            return False, [f"Tier 3 resolution_tier={fl.get('resolution_tier')} must have witness_round_trip=None"]
+        msgs.append(f"PASS (ii): Escalated to {fl.get('resolution_tier')} (ground round-trip absent as claimed).")
+    else:
+        try:
+            g_def = StandaloneGraph(
+                gdict,
+                holds=holds,
+                police_corridors_active=active_pids or None,
+                police_factor=police_factor,
+            )
+        except ValueError as exc:
+            return False, [f"Invalid defense/police graph: {exc}"]
+        ok_wd, msg_wd = verify_round_trip_witness(g_def, task, def_claim["witness_round_trip"])
+        if not ok_wd:
+            return False, [f"Defense witness invalid: {msg_wd}"]
 
-    T1 = int(def_claim["witness_round_trip"]["village_depart_t"])
-    if def_claim.get("unlocked_departure_T1") is not None:
-        claimed_T1 = int(def_claim["unlocked_departure_T1"])
-        if T1 != claimed_T1:
-            return False, [f"Defense witness village_depart_t={T1} != claimed unlocked_departure_T1={claimed_T1}"]
-    if claimed_base_feas:
-        T0 = int(base_claim["expires_at_T0"])
-        if T1 <= T0:
-            return False, [f"Defense witness departure T1={T1} does not improve on baseline T_0={T0}"]
+        T1 = int(def_claim["witness_round_trip"]["village_depart_t"])
+        if def_claim.get("unlocked_departure_T1") is not None:
+            claimed_T1 = int(def_claim["unlocked_departure_T1"])
+            if T1 != claimed_T1:
+                return False, [f"Defense witness village_depart_t={T1} != claimed unlocked_departure_T1={claimed_T1}"]
+        if claimed_base_feas:
+            T0 = int(base_claim["expires_at_T0"])
+            if T1 <= T0:
+                return False, [f"Defense witness departure T1={T1} does not improve on baseline T_0={T0}"]
 
-    msgs.append(f"PASS (ii): Delayed graph witness verified ({msg_wd}) under holds={holds}.")
+        msgs.append(f"PASS (ii): Delayed graph witness verified ({msg_wd}) under holds={holds}, police={active_pids}.")
 
-    # --- Part (iii): Verify exact 1-second minimality of Delta_t* (if claimed) ---
-    if check_minimality and def_claim.get("is_exact_minimal_delta", False):
-        target_min_t = None if not claimed_base_feas else T1
-        for cid, delta in sorted(holds.items()):
-            if delta <= 0:
-                return False, [f"Non-positive hold {delta} listed in minimal corridor_holds for corridor {cid}"]
-            reduced = dict(holds)
-            if delta == 1:
-                del reduced[cid]
-            else:
-                reduced[cid] = delta - 1
-            g_red = StandaloneGraph(gdict, holds=reduced)
-            red_ivs = _feasible_round_trip_vdep_intervals(g_red, task)
-            if target_min_t is None:
-                if red_ivs:
-                    return False, [
-                        f"Minimality failed for corridor {cid}: reducing hold from {delta} to {delta - 1} "
-                        f"still leaves round-trip feasible ({red_ivs[:2]})"
-                    ]
-            else:
-                if red_ivs and red_ivs[-1][1] >= target_min_t:
-                    return False, [
-                        f"Minimality failed for corridor {cid}: reducing hold from {delta} to {delta - 1} "
-                        f"still achieves village_depart_t={red_ivs[-1][1]} >= target {target_min_t}"
-                    ]
-        msgs.append(f"PASS (iii): Exact 1-second minimality of Delta_t* confirmed for all {len(holds)} held corridor(s).")
+        # --- Part (iii): Verify exact 1-second minimality of Delta_t* (if claimed) ---
+        if check_minimality and def_claim.get("is_exact_minimal_delta", False) and holds:
+            target_min_t = None if not claimed_base_feas else T1
+            for cid, delta in sorted(holds.items()):
+                if delta <= 0:
+                    return False, [f"Non-positive hold {delta} listed in minimal corridor_holds for corridor {cid}"]
+                reduced = dict(holds)
+                if delta == 1:
+                    del reduced[cid]
+                else:
+                    reduced[cid] = delta - 1
+                g_red = StandaloneGraph(
+                    gdict,
+                    holds=reduced,
+                    police_corridors_active=active_pids or None,
+                    police_factor=police_factor,
+                )
+                red_ivs = _feasible_round_trip_vdep_intervals(g_red, task)
+                if target_min_t is None:
+                    if red_ivs:
+                        return False, [
+                            f"Minimality failed for corridor {cid}: reducing hold from {delta} to {delta - 1} "
+                            f"still leaves round-trip feasible ({red_ivs[:2]})"
+                        ]
+                else:
+                    if red_ivs and red_ivs[-1][1] >= target_min_t:
+                        return False, [
+                            f"Minimality failed for corridor {cid}: reducing hold from {delta} to {delta - 1} "
+                            f"still achieves village_depart_t={red_ivs[-1][1]} >= target {target_min_t}"
+                        ]
+            msgs.append(f"PASS (iii): Exact 1-second minimality of Delta_t* confirmed for all {len(holds)} held corridor(s).")
 
-    # --- Part (iv): Verify optional abort_safety / Point-of-No-Return (PNR) certification on unheld g0 ---
-    if cert.get("abort_safety") is not None:
-        ok_ab, msg_ab = verify_abort_safety_block(
-            g0, g_def, task, def_claim["witness_round_trip"], cert["abort_safety"]
-        )
-        if not ok_ab:
-            return False, [f"Abort-safety / PNR verification failed: {msg_ab}"]
-        msgs.append(f"PASS (iv): Abort-safety / PNR verified on unheld baseline g0 ({msg_ab}).")
+        # --- Part (iv): Verify optional abort_safety / Point-of-No-Return (PNR) certification on unheld g0 ---
+        if cert.get("abort_safety") is not None:
+            g_esc = (
+                StandaloneGraph(gdict, holds=None, police_corridors_active=active_pids, police_factor=police_factor)
+                if (active_pids and cert["abort_safety"].get("escape_graph_mode") == "with_police")
+                else g0
+            )
+            ok_ab, msg_ab = verify_abort_safety_block(
+                g_esc, g_def, task, def_claim["witness_round_trip"], cert["abort_safety"]
+            )
+            if not ok_ab:
+                return False, [f"Abort-safety / PNR verification failed: {msg_ab}"]
+            msgs.append(f"PASS (iv): Abort-safety / PNR verified on unheld baseline g0 ({msg_ab}).")
+
+    # --- Part (v): Verify optional full_loop_escalation block ---
+    if fl is not None:
+        ok_fl, msg_fl = verify_full_loop_escalation_block(gdict, g0, base_ivs, task, holds, fl)
+        if not ok_fl:
+            return False, [f"Full-loop escalation verification failed: {msg_fl}"]
+        msgs.append(f"PASS (v): Full-loop escalation verified ({msg_fl}).")
 
     return True, msgs
 

@@ -473,6 +473,15 @@ def load_uiseong_andong_snapshot(
     )
 
     snap_id = f"uiseong_{source}_{T.strftime('%Y%m%dT%H%MZ')}_{kst.strftime('%H%MKST')}"
+    node_fa = {u: int(close_s[node_cell[u]]) for u in range(n_nodes) if node_cell[u] in close_s}
+    fire_meta = dict(fire_meta)
+    fire_meta.update({
+        "wind_ms": float(ab_info["w850_ms"]) if (ab_info is not None and ab_info.get("w850_ms") is not None) else None,
+        "wind_source": "kcf_abstain_w850_ms",
+        "local_hour": int(kst.hour),
+        "local_tz": "KST",
+        "node_fire_arrival_s": node_fa,
+    })
     return RealSnapshot(
         event="uiseong_andong_2025",
         snapshot_id=snap_id,
@@ -707,6 +716,15 @@ def load_camp_fire_snapshot(
         if is_extreme
         else "post-initial-run late morning transition (lower spread rate; still reconstructed field)"
     )
+    # NIST TN 2135 Jarbo Gap RAWS gust estimates (50-52 mph = 22.4-23.2 m/s during 07:30-09:00 PST morning run)
+    camp_gust_ms = {
+        "07:30": 23.2,
+        "08:00": 23.2,
+        "08:30": 22.8,
+        "09:00": 22.4,
+        "11:00": 16.0,
+    }.get(issue_hhmm, 22.5)
+    node_fa = {u: int(close_s[node_cell[u]]) for u in range(n_nodes) if node_cell[u] in close_s}
 
     return RealSnapshot(
         event="camp_fire_2018",
@@ -722,5 +740,12 @@ def load_camp_fire_snapshot(
         fire_head_xy=fire_head_xy,
         human_review_required=is_extreme,
         human_review_reason=hr_reason,
-        extra={"issue_min_pst": tmin},
+        extra={
+            "issue_min_pst": tmin,
+            "wind_ms": float(camp_gust_ms),
+            "wind_source": "nist_tn2135_jarbo_gap_gust_ms",
+            "local_hour": int(tmin // 60),
+            "local_tz": "PST",
+            "node_fire_arrival_s": node_fa,
+        },
     )
