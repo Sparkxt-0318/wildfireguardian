@@ -32,6 +32,10 @@
    "518704": {
     "cut_utc": {},
     "first_sent": false
+   },
+   "518804": {
+    "cut_utc": {},
+    "first_sent": false
    }
   }
  },
@@ -77,7 +81,8 @@
    "19": [],
    "20": [],
    "21": [],
-   "22": []
+   "22": [],
+   "23": []
   },
   "single_exit_by_cell": {
    "36.0,129.25": [],
@@ -682,6 +687,17 @@
     }
    ]
   },
+  "518385": {
+   "first_seen_utc": "2026-11-29T14:08:00Z",
+   "history": [
+    {
+     "ignition_points": null,
+     "status": "not_reported",
+     "text": null,
+     "utc": "2026-11-29T14:08:00Z"
+    }
+   ]
+  },
   "518504": {
    "first_seen_utc": "2026-11-29T06:07:00Z",
    "history": [
@@ -712,6 +728,17 @@
      "status": "not_reported",
      "text": null,
      "utc": "2026-11-29T09:38:00Z"
+    }
+   ]
+  },
+  "518804": {
+   "first_seen_utc": "2026-11-29T14:08:00Z",
+   "history": [
+    {
+     "ignition_points": null,
+     "status": "not_reported",
+     "text": null,
+     "utc": "2026-11-29T14:08:00Z"
     }
    ]
   }

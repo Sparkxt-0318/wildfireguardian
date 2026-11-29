@@ -1,5 +1,5 @@
 {
- "ahi_ok": null,
+ "ahi_ok": true,
  "alerts": {
   "channels": [],
   "messages": [],
@@ -10,7 +10,7 @@
   "cells": [
    {
     "lat0": 35.5,
-    "level_g_k2_ms": 3.81,
+    "level_g_k2_ms": 4.0,
     "lon0": 127.0,
     "max_gust_ms": 4.1,
     "state": false
@@ -87,37 +87,37 @@
    },
    {
     "lat0": 35.75,
-    "level_g_k2_ms": 4.61,
+    "level_g_k2_ms": 4.9,
     "lon0": 127.0,
-    "max_gust_ms": 4.9,
+    "max_gust_ms": 7.0,
     "state": false
    },
    {
     "lat0": 35.75,
-    "level_g_k2_ms": 4.61,
+    "level_g_k2_ms": 4.9,
     "lon0": 127.25,
-    "max_gust_ms": 4.9,
+    "max_gust_ms": 7.0,
     "state": false
    },
    {
     "lat0": 35.75,
-    "level_g_k2_ms": 4.61,
+    "level_g_k2_ms": 4.9,
     "lon0": 127.5,
-    "max_gust_ms": 4.9,
+    "max_gust_ms": 5.2,
     "state": false
    },
    {
     "lat0": 35.75,
     "level_g_k2_ms": 2.91,
     "lon0": 127.75,
-    "max_gust_ms": 3.31,
+    "max_gust_ms": 3.4,
     "state": false
    },
    {
     "lat0": 35.75,
-    "level_g_k2_ms": 1.6,
+    "level_g_k2_ms": 1.52,
     "lon0": 128.0,
-    "max_gust_ms": 1.62,
+    "max_gust_ms": 1.7,
     "state": false
    },
    {
@@ -143,7 +143,7 @@
    },
    {
     "lat0": 35.75,
-    "level_g_k2_ms": 2.3,
+    "level_g_k2_ms": 1.92,
     "lon0": 129.0,
     "max_gust_ms": 2.62,
     "state": false
@@ -166,42 +166,42 @@
     "lat0": 36.0,
     "level_g_k2_ms": 5.51,
     "lon0": 127.0,
-    "max_gust_ms": 5.61,
+    "max_gust_ms": 7.0,
     "state": false
    },
    {
     "lat0": 36.0,
-    "level_g_k2_ms": 4.61,
+    "level_g_k2_ms": 4.9,
     "lon0": 127.25,
-    "max_gust_ms": 4.9,
+    "max_gust_ms": 7.0,
     "state": false
    },
    {
     "lat0": 36.0,
-    "level_g_k2_ms": 4.61,
+    "level_g_k2_ms": 4.9,
     "lon0": 127.5,
-    "max_gust_ms": 4.9,
+    "max_gust_ms": 5.2,
     "state": false
    },
    {
     "lat0": 36.0,
     "level_g_k2_ms": 2.91,
     "lon0": 127.75,
-    "max_gust_ms": 3.31,
+    "max_gust_ms": 3.4,
     "state": false
    },
    {
     "lat0": 36.0,
-    "level_g_k2_ms": 1.52,
+    "level_g_k2_ms": 1.51,
     "lon0": 128.0,
-    "max_gust_ms": 1.6,
+    "max_gust_ms": 1.9,
     "state": false
    },
    {
     "lat0": 36.0,
-    "level_g_k2_ms": 1.3,
+    "level_g_k2_ms": 1.1,
     "lon0": 128.25,
-    "max_gust_ms": 1.42,
+    "max_gust_ms": 1.9,
     "state": false
    },
    {
@@ -220,9 +220,9 @@
    },
    {
     "lat0": 36.0,
-    "level_g_k2_ms": 2.22,
+    "level_g_k2_ms": 2.12,
     "lon0": 129.0,
-    "max_gust_ms": 2.3,
+    "max_gust_ms": 2.22,
     "state": false
    },
    {
@@ -269,44 +269,44 @@
    },
    {
     "lat0": 36.25,
-    "level_g_k2_ms": 1.42,
+    "level_g_k2_ms": 1.5,
     "lon0": 128.0,
-    "max_gust_ms": 1.5,
-    "state": false
-   },
-   {
-    "lat0": 36.25,
-    "level_g_k2_ms": 1.41,
-    "lon0": 128.25,
-    "max_gust_ms": 1.6,
-    "state": false
-   },
-   {
-    "lat0": 36.25,
-    "level_g_k2_ms": 1.21,
-    "lon0": 128.5,
-    "max_gust_ms": 1.7,
-    "state": false
-   },
-   {
-    "lat0": 36.25,
-    "level_g_k2_ms": 1.32,
-    "lon0": 128.75,
     "max_gust_ms": 1.9,
     "state": false
    },
    {
     "lat0": 36.25,
-    "level_g_k2_ms": 12.41,
-    "lon0": 129.0,
-    "max_gust_ms": 13.5,
+    "level_g_k2_ms": 1.6,
+    "lon0": 128.25,
+    "max_gust_ms": 1.9,
     "state": false
    },
    {
     "lat0": 36.25,
-    "level_g_k2_ms": 12.41,
+    "level_g_k2_ms": 1.7,
+    "lon0": 128.5,
+    "max_gust_ms": 2.5,
+    "state": false
+   },
+   {
+    "lat0": 36.25,
+    "level_g_k2_ms": 1.9,
+    "lon0": 128.75,
+    "max_gust_ms": 2.6,
+    "state": false
+   },
+   {
+    "lat0": 36.25,
+    "level_g_k2_ms": 13.5,
+    "lon0": 129.0,
+    "max_gust_ms": 13.7,
+    "state": false
+   },
+   {
+    "lat0": 36.25,
+    "level_g_k2_ms": 13.5,
     "lon0": 129.25,
-    "max_gust_ms": 13.5,
+    "max_gust_ms": 13.7,
     "state": false
    },
    {
@@ -362,28 +362,28 @@
     "lat0": 36.5,
     "level_g_k2_ms": 1.9,
     "lon0": 128.5,
-    "max_gust_ms": 2.01,
+    "max_gust_ms": 2.5,
     "state": false
    },
    {
     "lat0": 36.5,
-    "level_g_k2_ms": 2.01,
+    "level_g_k2_ms": 8.9,
     "lon0": 128.75,
-    "max_gust_ms": 8.9,
+    "max_gust_ms": 9.5,
     "state": false
    },
    {
     "lat0": 36.5,
-    "level_g_k2_ms": 12.71,
+    "level_g_k2_ms": 13.5,
     "lon0": 129.0,
-    "max_gust_ms": 13.5,
+    "max_gust_ms": 13.7,
     "state": false
    },
    {
     "lat0": 36.5,
-    "level_g_k2_ms": 12.71,
+    "level_g_k2_ms": 13.5,
     "lon0": 129.25,
-    "max_gust_ms": 13.5,
+    "max_gust_ms": 13.7,
     "state": false
    },
    {
@@ -444,23 +444,23 @@
    },
    {
     "lat0": 36.75,
-    "level_g_k2_ms": 5.71,
+    "level_g_k2_ms": 8.9,
     "lon0": 128.75,
-    "max_gust_ms": 8.9,
+    "max_gust_ms": 9.5,
     "state": false
    },
    {
     "lat0": 36.75,
     "level_g_k2_ms": 12.41,
     "lon0": 129.0,
-    "max_gust_ms": 12.71,
+    "max_gust_ms": 13.4,
     "state": false
    },
    {
     "lat0": 36.75,
     "level_g_k2_ms": 12.41,
     "lon0": 129.25,
-    "max_gust_ms": 12.71,
+    "max_gust_ms": 13.4,
     "state": false
    },
    {
@@ -472,9 +472,9 @@
    },
    {
     "lat0": 37.0,
-    "level_g_k2_ms": 6.61,
+    "level_g_k2_ms": 7.2,
     "lon0": 127.0,
-    "max_gust_ms": 7.2,
+    "max_gust_ms": 7.5,
     "state": false
    },
    {
@@ -537,7 +537,7 @@
     "lat0": 37.0,
     "level_g_k2_ms": 8.72,
     "lon0": 129.25,
-    "max_gust_ms": 10.02,
+    "max_gust_ms": 10.4,
     "state": false
    },
    {
@@ -549,7 +549,7 @@
    },
    {
     "lat0": 37.25,
-    "level_g_k2_ms": 7.6,
+    "level_g_k2_ms": 7.32,
     "lon0": 127.0,
     "max_gust_ms": 8.02,
     "state": false
@@ -591,16 +591,16 @@
    },
    {
     "lat0": 37.25,
-    "level_g_k2_ms": 13.61,
+    "level_g_k2_ms": 14.3,
     "lon0": 128.5,
-    "max_gust_ms": 14.3,
+    "max_gust_ms": 14.8,
     "state": false
    },
    {
     "lat0": 37.25,
-    "level_g_k2_ms": 13.61,
+    "level_g_k2_ms": 14.3,
     "lon0": 128.75,
-    "max_gust_ms": 14.3,
+    "max_gust_ms": 14.8,
     "state": false
    },
    {
@@ -626,9 +626,9 @@
    },
    {
     "lat0": 37.5,
-    "level_g_k2_ms": 8.82,
+    "level_g_k2_ms": 7.72,
     "lon0": 127.0,
-    "max_gust_ms": 8.9,
+    "max_gust_ms": 8.82,
     "state": false
    },
    {
@@ -675,21 +675,21 @@
    },
    {
     "lat0": 37.5,
-    "level_g_k2_ms": 14.81,
+    "level_g_k2_ms": 15.4,
     "lon0": 128.75,
     "max_gust_ms": 15.4,
     "state": false
    },
    {
     "lat0": 37.5,
-    "level_g_k2_ms": 10.51,
+    "level_g_k2_ms": 12.1,
     "lon0": 129.0,
     "max_gust_ms": 12.1,
     "state": false
    },
    {
     "lat0": 37.5,
-    "level_g_k2_ms": 10.71,
+    "level_g_k2_ms": 12.1,
     "lon0": 129.25,
     "max_gust_ms": 12.1,
     "state": false
@@ -703,9 +703,9 @@
    },
    {
     "lat0": 37.75,
-    "level_g_k2_ms": 8.82,
+    "level_g_k2_ms": 7.72,
     "lon0": 127.0,
-    "max_gust_ms": 8.9,
+    "max_gust_ms": 8.82,
     "state": false
    },
    {
@@ -752,28 +752,28 @@
    },
    {
     "lat0": 37.75,
-    "level_g_k2_ms": 14.81,
+    "level_g_k2_ms": 15.4,
     "lon0": 128.75,
     "max_gust_ms": 15.4,
     "state": false
    },
    {
     "lat0": 37.75,
-    "level_g_k2_ms": 14.01,
+    "level_g_k2_ms": 14.9,
     "lon0": 129.0,
-    "max_gust_ms": 14.9,
+    "max_gust_ms": 15.0,
     "state": false
    },
    {
     "lat0": 37.75,
-    "level_g_k2_ms": 11.61,
+    "level_g_k2_ms": 12.1,
     "lon0": 129.25,
-    "max_gust_ms": 12.1,
+    "max_gust_ms": 12.6,
     "state": false
    },
    {
     "lat0": 37.75,
-    "level_g_k2_ms": 10.31,
+    "level_g_k2_ms": 11.2,
     "lon0": 129.5,
     "max_gust_ms": 11.6,
     "state": false
@@ -829,30 +829,30 @@
    },
    {
     "lat0": 38.0,
-    "level_g_k2_ms": 14.61,
+    "level_g_k2_ms": 14.9,
     "lon0": 128.75,
-    "max_gust_ms": 14.9,
+    "max_gust_ms": 15.0,
     "state": false
    },
    {
     "lat0": 38.0,
-    "level_g_k2_ms": 14.01,
+    "level_g_k2_ms": 14.9,
     "lon0": 129.0,
-    "max_gust_ms": 14.9,
+    "max_gust_ms": 15.0,
     "state": false
    },
    {
     "lat0": 38.0,
     "level_g_k2_ms": 11.6,
     "lon0": 129.25,
-    "max_gust_ms": 11.61,
+    "max_gust_ms": 12.6,
     "state": false
    },
    {
     "lat0": 38.0,
-    "level_g_k2_ms": 11.71,
+    "level_g_k2_ms": 11.8,
     "lon0": 129.5,
-    "max_gust_ms": 12.02,
+    "max_gust_ms": 12.4,
     "state": false
    },
    {
@@ -1011,7 +1011,7 @@
    }
   ],
   "gfs_cycle_utc": "2026-11-29T06:00:00Z",
-  "issue_hour_utc": "2026-11-29T13:00:00Z",
+  "issue_hour_utc": "2026-11-29T14:00:00Z",
   "n_cells": 143,
   "n_on": 0
  },
@@ -1385,14 +1385,149 @@
   "firms_all": 0,
   "firms_kept": 0
  },
- "fires": [],
+ "fires": [
+  {
+   "address": "강원특별자치도 평창군 방림면 계촌리",
+   "area": {
+    "centroid": {
+     "lat": 37.45721,
+     "lon": 128.35158,
+     "x": 1075314.9,
+     "y": 1940120.0
+    },
+    "discs": [
+     {
+      "r_m": 375.0,
+      "src": "KFS report",
+      "t_utc": "2026-11-29T13:23:46Z",
+      "x": 1075314.9,
+      "y": 1940120.0
+     }
+    ],
+    "evidence_age_min": 44.2,
+    "latest_member_utc": "2026-11-29T13:23:46Z",
+    "n_by_src": {
+     "KFS report": 1
+    },
+    "n_candidates": 0,
+    "n_ignored_far": 0,
+    "n_ignored_persistent": 0,
+    "n_members": 1
+   },
+   "cause": {
+    "changes": [],
+    "first_reported_utc": "2026-11-29T13:23:46Z",
+    "first_seen_utc": "2026-11-29T14:08:00Z",
+    "ignition_points": null,
+    "source_fields": [],
+    "status": "not_reported",
+    "status_word": null,
+    "text": null
+   },
+   "cause_history": {
+    "by_cause": {
+     "건축물 실화": 3,
+     "군사훈련": 1,
+     "기타": 7,
+     "방화": 1,
+     "쓰레기 태우기": 5,
+     "원인 미상": 4,
+     "입산자 실화": 10
+    },
+    "month": 11,
+    "n_fires": 31,
+    "province": "gangwon",
+    "retrieved": "2026-11-21",
+    "source": "산림청 국가산불정보시스템 산불통계 (selectStatallList.do)",
+    "source_page": "https://fd.forest.go.kr/ffas/pubConn/movePage/sub3.do",
+    "years": [
+     2016,
+     2025
+    ]
+   },
+   "flags": {
+    "gfs_complete": true,
+    "gfs_cycle_utc": "2026-11-29T06:00:00Z",
+    "gust": {
+     "level_g_k2_ms": 10.91,
+     "max_gust_ms": 11.2,
+     "reason": null,
+     "state": false,
+     "threshold_ms": 20.0
+    },
+    "issue_hour_utc": "2026-11-29T14:00:00Z",
+    "oor": {
+     "lowest_predictor": "w850_ms",
+     "p": {
+      "gust_ms": 0.11682226722818957,
+      "hdw": 0.9981847243282794,
+      "rhmin_pct": 0.9890698795537874,
+      "w850_ms": 0.00510204081632653
+     },
+     "partial": true,
+     "score": 0.00510204081632653,
+     "state": true,
+     "tau": 0.010728508563521567
+    },
+    "predictor_note": null,
+    "predictors": {
+     "gust_ms": 11.2013,
+     "hdw": 4.176,
+     "prior3_km": null,
+     "rhmin_pct": 60.3,
+     "w850_ms": 20.799
+    }
+   },
+   "id": "518804",
+   "margin": {
+    "arm": "MEASURED",
+    "class": "all",
+    "prior3_km": null,
+    "r5_km": 3.8,
+    "r8_km": 5.0
+   },
+   "point": {
+    "lat": 37.45721408291984,
+    "lon": 128.35157979513946
+   },
+   "publish_numbers": false,
+   "report_utc": "2026-11-29T13:23:46Z",
+   "villages_affected": 0,
+   "withheld": [
+    "FIRMS_MISSING",
+    "OUT_OF_RANGE"
+   ],
+   "zone": {
+    "regions_reached": []
+   }
+  }
+ ],
  "firms_ok": false,
  "gfs_ok": true,
  "inputs": {
+  "ahi": {
+   "bytes": 7190,
+   "bytes_downloaded": 85030272,
+   "error": null,
+   "fetched_utc": "2026-11-29T14:08:01Z",
+   "file": "ahi_pixels.json",
+   "http_status": 200,
+   "ok": true,
+   "scans_expected": 44,
+   "scans_missing": 2,
+   "scans_read": 42,
+   "sha256": "6e03540f34bb56645be205e6cc5637836e3e098e91eaaa2c05f5a275091723a0",
+   "source": "ahi",
+   "url": "https://noaa-himawari9.s3.amazonaws.com/AHI-L1b-Japan",
+   "window_utc": [
+    "2026-11-29T12:23:46Z",
+    "2026-11-29T14:08:00Z"
+   ]
+  },
   "firms:MODIS_NRT": {
    "bytes": null,
    "error": "no FIRMS map key (secret FIRMS_MAP_KEY empty, no key file)",
-   "fetched_utc": "2026-11-29T13:38:10Z",
+   "fetched_utc": "2026-11-29T14:08:01Z",
    "file": null,
    "http_status": 0,
    "ok": false,
@@ -1403,7 +1538,7 @@
   "firms:VIIRS_NOAA20_NRT": {
    "bytes": null,
    "error": "no FIRMS map key (secret FIRMS_MAP_KEY empty, no key file)",
-   "fetched_utc": "2026-11-29T13:38:10Z",
+   "fetched_utc": "2026-11-29T14:08:01Z",
    "file": null,
    "http_status": 0,
    "ok": false,
@@ -1414,7 +1549,7 @@
   "firms:VIIRS_NOAA21_NRT": {
    "bytes": null,
    "error": "no FIRMS map key (secret FIRMS_MAP_KEY empty, no key file)",
-   "fetched_utc": "2026-11-29T13:38:10Z",
+   "fetched_utc": "2026-11-29T14:08:01Z",
    "file": null,
    "http_status": 0,
    "ok": false,
@@ -1425,7 +1560,7 @@
   "firms:VIIRS_SNPP_NRT": {
    "bytes": null,
    "error": "no FIRMS map key (secret FIRMS_MAP_KEY empty, no key file)",
-   "fetched_utc": "2026-11-29T13:38:10Z",
+   "fetched_utc": "2026-11-29T14:08:01Z",
    "file": null,
    "http_status": 0,
    "ok": false,
@@ -1448,20 +1583,20 @@
    "url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.20261129/06/atmos/gfs.t06z.pgrb2.0p25.f006…f018"
   },
   "kfs": {
-   "bytes": 3945,
+   "bytes": 5095,
    "error": null,
-   "fetched_utc": "2026-11-29T13:38:09Z",
+   "fetched_utc": "2026-11-29T14:08:00Z",
    "file": "kfs.json",
    "http_status": 200,
    "ok": true,
-   "sha256": "d345d3d360df248e2d90cee5eb1880df43e83df567d2c7b1a124f620ef84659d",
+   "sha256": "463df99522ba1683cf0ad8b1f601b6e178c58e8de83f21ce731475931708f6b9",
    "source": "kfs",
    "url": "https://fd.forest.go.kr/ffas/pubConn/selectPublicFireShowList.do"
   }
  },
- "issue_hour_utc": "2026-11-29T13:00:00Z",
- "issue_kst": "2026-11-29 22:38",
- "issue_utc": "2026-11-29T13:38:00Z",
+ "issue_hour_utc": "2026-11-29T14:00:00Z",
+ "issue_kst": "2026-11-29 23:08",
+ "issue_utc": "2026-11-29T14:08:00Z",
  "kfs_ok": true,
  "listed": [
   {
@@ -1534,6 +1669,29 @@
    "step": "초기 대응"
   },
   {
+   "address": "경상남도 사천시 곤양면 흥사리",
+   "cause": {
+    "changes": [],
+    "first_reported_utc": "2026-11-29T13:41:06Z",
+    "first_seen_utc": "2026-11-29T14:08:00Z",
+    "ignition_points": null,
+    "source_fields": [],
+    "status": "not_reported",
+    "status_word": null,
+    "text": null
+   },
+   "contained_pct": null,
+   "id": "518385",
+   "in_scope": false,
+   "lat": 35.09754516067622,
+   "lgdng_cd": "4824035028",
+   "lon": 127.99960260312699,
+   "report_utc": "2026-11-29T13:41:06Z",
+   "status": "진화중",
+   "status_code": "02",
+   "step": "초기 대응"
+  },
+  {
    "address": "세종특별자치시  전의면 금사리",
    "cause": {
     "changes": [],
@@ -1601,6 +1759,29 @@
    "status": "진화완료",
    "status_code": "03",
    "step": "초기 대응"
+  },
+  {
+   "address": "강원특별자치도 평창군 방림면 계촌리",
+   "cause": {
+    "changes": [],
+    "first_reported_utc": "2026-11-29T13:23:46Z",
+    "first_seen_utc": "2026-11-29T14:08:00Z",
+    "ignition_points": null,
+    "source_fields": [],
+    "status": "not_reported",
+    "status_word": null,
+    "text": null
+   },
+   "contained_pct": null,
+   "id": "518804",
+   "in_scope": true,
+   "lat": 37.45721408291984,
+   "lgdng_cd": "5176032023",
+   "lon": 128.35157979513946,
+   "report_utc": "2026-11-29T13:23:46Z",
+   "status": "진화중",
+   "status_code": "02",
+   "step": "초기 대응"
   }
  ],
  "notice": {
@@ -1611,12 +1792,12 @@
  "regions": {},
  "run": {
   "commit": "d311d5f77e14fac91d5437302d9c1a19e965c4a4",
-  "compute_finished_utc": "2026-11-29T13:38:11Z",
+  "compute_finished_utc": "2026-11-29T14:08:39Z",
   "event": "workflow_dispatch",
-  "fetch_finished_utc": "2026-11-29T13:38:10Z",
+  "fetch_finished_utc": "2026-11-29T14:08:38Z",
   "replay": false,
   "trigger": "relay",
-  "workflow_run": "https://github.com/Sparkxt-0318/wildfireguardian/actions/runs/46268405445"
+  "workflow_run": "https://github.com/Sparkxt-0318/wildfireguardian/actions/runs/46271038858"
  },
  "schema": "wfg.live.record/1",
  "settings_sha256": "e7556c207f1f415fe51eee99cb1839c661b24c264c1f266a34e12b5f93161da1",
