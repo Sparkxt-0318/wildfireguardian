@@ -31,7 +31,7 @@ INF = 1 << 50
 
 
 # ---------------------------------------------------------------------------
-# Minimal self-contained closed integer interval helpers
+# Minimal self-contained inclusive integer interval helpers
 # ---------------------------------------------------------------------------
 
 def _norm(ivs, lo_clip=None, hi_clip=None):
@@ -305,10 +305,20 @@ class StandaloneGraph:
         return None
 
 
-def _check_leg_sequence(g: StandaloneGraph, start_node: int, start_t: int, legs, *, expect_end_node: int | None = None, check_shelter_accept: set[int] | None = None):
+def _check_leg_sequence(
+    g: StandaloneGraph,
+    start_node: int,
+    start_t: int,
+    legs,
+    *,
+    expect_end_node: int | None = None,
+    check_shelter_accept: set[int] | None = None,
+    initial_last_edge: int | None = None,
+    allow_direct_shelter_escape: bool = False,
+):
     node = start_node
     t = start_t
-    last = None
+    last = initial_last_edge
     admitted = False
     for idx, leg in enumerate(legs):
         if not isinstance(leg, (list, tuple)) or len(leg) != 4:
@@ -348,8 +358,13 @@ def _check_leg_sequence(g: StandaloneGraph, start_node: int, start_t: int, legs,
 
     if check_shelter_accept is not None:
         if not legs:
-            if node in check_shelter_accept and _contains(g.AN.get(node, []), t):
-                return True, f"origin {node} directly accepted at {t}", node, t, last
+            if node in check_shelter_accept:
+                if _contains(g.AN.get(node, []), t):
+                    return True, f"origin {node} directly accepted at {t}", node, t, last
+                if allow_direct_shelter_escape and not _contains(g.VBlock[node], t) and any(
+                    _contains(g.A[inc_e], t) for inc_e in g.inc[node]
+                ):
+                    return True, f"origin shelter {node} directly safe at {t}", node, t, last
             return False, f"empty inbound legs and node {node} not accepted at {t}", node, t, last
         if not admitted:
             return False, "inbound leg ends with WAIT; shelter acceptance requires arrival over EDGE", node, t, last
@@ -673,6 +688,229 @@ def _feasible_round_trip_vdep_intervals(g: StandaloneGraph, task: dict) -> list[
     return _intersect(post_load, in_feas)
 
 
+def _compute_backward_escape_table(g: StandaloneGraph, shelters: set[int]):
+    """Compute exact backward shelter-escape table on `g` (permanent fast path or general intervals)."""
+    H = g.H
+    pred = [[p for p in g.inc[g.tail[j]] if (p, j) not in g.forbidden] for j in range(g.n_edges)]
+    if g.is_permanent():
+        lo_b = [g.B[j][0][0] if g.B[j] else INF for j in range(g.n_edges)]
+        best_g = [-1] * g.n_edges
+        heap = []
+        for j in range(g.n_edges):
+            if g.head[j] in shelters and g.A[j]:
+                hi = g.A[j][0][1]
+                best_g[j] = hi
+                heapq.heappush(heap, (-hi, j))
+        while heap:
+            neg_k, j = heapq.heappop(heap)
+            k = -neg_k
+            if k != best_g[j]:
+                continue
+            base = min(k - g.D[j], lo_b[j] - 1)
+            if base < 0:
+                continue
+            for p in pred[j]:
+                if base > best_g[p]:
+                    best_g[p] = base
+                    heapq.heappush(heap, (-base, p))
+        return ("perm", best_g, lo_b)
+
+    R = [[] for _ in range(g.n_edges)]
+    bheap = []
+    A_filt = [g.A[j] if g.head[j] in shelters else [] for j in range(g.n_edges)]
+    for j in range(g.n_edges):
+        for lo, hi in A_filt[j]:
+            heapq.heappush(bheap, (-hi, j, lo, hi))
+    while bheap:
+        _, j, lo, hi = heapq.heappop(bheap)
+        a, b = max(lo - g.D[j], 0), hi - g.D[j]
+        if a > b:
+            continue
+        cand = _subtract_one((a, b), g.B[j])
+        if not cand:
+            continue
+        for s in pred[j]:
+            new_p = _subtract_all(cand, R[s])
+            if not new_p:
+                continue
+            hv = g.head[s]
+            if g.waitable[hv]:
+                ext = []
+                for p_lo, p_hi in new_p:
+                    w = _max_below(g.W[hv], p_lo)
+                    lo2 = 0 if w is None else max(w + 1, 0)
+                    ext.extend(_subtract_one((min(p_lo, lo2), p_hi), R[s]))
+                new_p = _subtract_all(_norm(ext, 0, H), R[s])
+            for p in new_p:
+                _add_inplace(R[s], p)
+                for q in _subtract_one(p, A_filt[s]):
+                    heapq.heappush(bheap, (-q[1], s, q[0], q[1]))
+    G_back = [_norm(R[j] + A_filt[j], 0, H) for j in range(g.n_edges)]
+    return ("gen", G_back, None)
+
+
+def _can_escape_from_state(
+    g: StandaloneGraph,
+    node: int,
+    t: int,
+    shelters: set[int],
+    last_edge: int | None,
+    back_table,
+) -> bool:
+    """Return True iff a vehicle at `(node, t, last_edge)` has a valid escape route to a task shelter on `g`."""
+    if t < 0 or t > g.H or _contains(g.VBlock[node], t):
+        return False
+    if node in shelters:
+        if _contains(g.AN.get(node, []), t) or any(_contains(g.A[inc_e], t) for inc_e in g.inc[node]):
+            return True
+    mode = back_table[0]
+    if mode == "perm":
+        best_g, lo_b = back_table[1], back_table[2]
+        for j in g.out[node]:
+            if last_edge is not None and (last_edge, j) in g.forbidden:
+                continue
+            if best_g[j] >= 0 and t < lo_b[j] and t + g.D[j] <= best_g[j]:
+                return True
+        return False
+    G_back = back_table[1]
+    in_feas = []
+    for j in g.out[node]:
+        if last_edge is not None and (last_edge, j) in g.forbidden:
+            continue
+        for lo, hi in G_back[j]:
+            a, b = max(lo - g.D[j], 0), hi - g.D[j]
+            if a <= b:
+                in_feas.extend(_subtract_one((a, b), g.B[j]))
+    in_feas = _norm(in_feas, 0, g.H)
+    if g.waitable[node] and in_feas:
+        ext_in = []
+        for lo, hi in in_feas:
+            w = _max_below(g.W[node], lo)
+            lo2 = 0 if w is None else max(w + 1, 0)
+            ext_in.append((min(lo, lo2), hi))
+        in_feas = _norm(ext_in, 0, g.H)
+    in_feas = _subtract_all(in_feas, g.VBlock[node])
+    return _contains(in_feas, t)
+
+
+def verify_abort_safety_block(
+    g0: StandaloneGraph,
+    g_def: StandaloneGraph,
+    task: dict,
+    witness: dict,
+    ab: dict,
+) -> tuple[bool, str]:
+    """Independently verify optional Part (iv) abort_safety / PNR certification on unheld baseline g0."""
+    depot = int(task["depot"])
+    village = int(task["village"])
+    shelters = {int(s) for s in task["shelters"]}
+    dep_t = int(witness["depot_depart_t"])
+    v_arr = int(witness["village_arrive_t"])
+    load_e = int(witness["load_end_t"])
+
+    # Reconstruct exact outbound checkpoints from the verified defense witness
+    out_ckpts: list[tuple[int, int, int | None]] = [(depot, dep_t, None)]
+    last_e: int | None = None
+    for leg in witness["outbound_legs"]:
+        kind, x, a, b = leg[0], int(leg[1]), int(leg[2]), int(leg[3])
+        if kind == "EDGE":
+            last_e = x
+            out_ckpts.append((g_def.head[x], b, last_e))
+        elif kind == "WAIT":
+            out_ckpts.append((x, b, last_e))
+    m = len(out_ckpts) - 1
+
+    phase = ab.get("pnr_phase")
+    if phase not in ("full_abort_safe", "loading", "outbound", "immediate_exposure"):
+        return False, f"unknown abort_safety pnr_phase={phase!r}"
+
+    pnr_s = ab.get("pnr_abort_hold_s")
+    pnr_node = ab.get("pnr_node")
+    exp_s = ab.get("entrapment_exposure_s")
+    ab_legs = ab.get("abort_witness_legs", [])
+    back_table = _compute_backward_escape_table(g0, shelters)
+
+    if phase == "immediate_exposure":
+        if pnr_s is not None:
+            return False, f"immediate_exposure requires pnr_abort_hold_s=None, got {pnr_s}"
+        if int(pnr_node) != depot:
+            return False, f"immediate_exposure requires pnr_node={depot}, got {pnr_node}"
+        if ab_legs:
+            return False, "immediate_exposure must have empty abort_witness_legs"
+        if int(exp_s) != max(0, load_e - dep_t):
+            return False, f"immediate_exposure entrapment_exposure_s={exp_s} != {max(0, load_e - dep_t)}"
+        if _can_escape_from_state(g0, depot, dep_t, shelters, None, back_table):
+            return False, f"immediate_exposure claimed, but (depot={depot}, t={dep_t}) IS escapable on unheld g0"
+        return True, f"phase=immediate_exposure, pnr_s=None, exposure_s={exp_s}"
+
+    if pnr_s is None:
+        return False, f"phase={phase} requires integer pnr_abort_hold_s, got None"
+    pnr_t = int(pnr_s)
+
+    if phase == "full_abort_safe":
+        if pnr_t != load_e or int(pnr_node) != village or int(exp_s) != 0:
+            return False, (
+                f"full_abort_safe mismatch: pnr_t={pnr_t} (exp {load_e}), "
+                f"pnr_node={pnr_node} (exp {village}), exposure_s={exp_s} (exp 0)"
+            )
+        for k in range(m + 1):
+            uk, tk, lek = out_ckpts[k]
+            if not _can_escape_from_state(g0, uk, tk, shelters, None if k == m else lek, back_table):
+                return False, f"full_abort_safe failed: outbound checkpoint {k} (node={uk}, t={tk}) not escapable on unheld g0"
+        ok_esc, msg_esc, sh_n, sh_t, _ = _check_leg_sequence(
+            g0, village, load_e, ab_legs,
+            check_shelter_accept=shelters, initial_last_edge=None, allow_direct_shelter_escape=True,
+        )
+        if not ok_esc:
+            return False, f"full_abort_safe abort_witness_legs invalid on unheld g0: {msg_esc}"
+    elif phase == "loading":
+        if not (v_arr <= pnr_t < load_e) or int(pnr_node) != village:
+            return False, f"loading PNR out of range: pnr_t={pnr_t} not in [{v_arr}, {load_e}) or node={pnr_node} != {village}"
+        if int(exp_s) != load_e - pnr_t:
+            return False, f"loading entrapment_exposure_s={exp_s} != {load_e - pnr_t}"
+        for k in range(m + 1):
+            uk, tk, lek = out_ckpts[k]
+            if not _can_escape_from_state(g0, uk, tk, shelters, None if k == m else lek, back_table):
+                return False, f"loading PNR failed: outbound checkpoint {k} (node={uk}, t={tk}) not escapable on unheld g0"
+        ok_esc, msg_esc, sh_n, sh_t, _ = _check_leg_sequence(
+            g0, village, pnr_t, ab_legs,
+            check_shelter_accept=shelters, initial_last_edge=None, allow_direct_shelter_escape=True,
+        )
+        if not ok_esc:
+            return False, f"loading abort_witness_legs invalid on unheld g0: {msg_esc}"
+        if _can_escape_from_state(g0, village, pnr_t + 1, shelters, None, back_table):
+            return False, f"loading PNR not tight: (village={village}, t={pnr_t + 1}) is STILL escapable on unheld g0"
+    else:  # phase == "outbound"
+        k_idx = ab.get("pnr_checkpoint_idx")
+        if k_idx is None or not (0 <= int(k_idx) < m):
+            return False, f"outbound PNR invalid pnr_checkpoint_idx={k_idx} (expected 0..{m - 1})"
+        k_idx = int(k_idx)
+        uk, tk, lek = out_ckpts[k_idx]
+        if int(pnr_node) != uk or pnr_t != tk:
+            return False, f"outbound PNR mismatch at idx={k_idx}: got (node={pnr_node}, t={pnr_t}), expected ({uk}, {tk})"
+        if int(exp_s) != max(0, load_e - pnr_t):
+            return False, f"outbound entrapment_exposure_s={exp_s} != {max(0, load_e - pnr_t)}"
+        for j in range(k_idx + 1):
+            uj, tj, lej = out_ckpts[j]
+            if not _can_escape_from_state(g0, uj, tj, shelters, lej, back_table):
+                return False, f"outbound PNR failed: earlier checkpoint {j} (node={uj}, t={tj}) not escapable on unheld g0"
+        ok_esc, msg_esc, sh_n, sh_t, _ = _check_leg_sequence(
+            g0, uk, tk, ab_legs,
+            check_shelter_accept=shelters, initial_last_edge=lek, allow_direct_shelter_escape=True,
+        )
+        if not ok_esc:
+            return False, f"outbound abort_witness_legs invalid on unheld g0: {msg_esc}"
+        un, tn, len_nxt = out_ckpts[k_idx + 1]
+        if _can_escape_from_state(g0, un, tn, shelters, None if (k_idx + 1) == m else len_nxt, back_table):
+            return False, f"outbound PNR not tight: next checkpoint {k_idx + 1} (node={un}, t={tn}) is STILL escapable on unheld g0"
+
+    if ab.get("abort_shelter_node") is not None and int(ab["abort_shelter_node"]) != sh_n:
+        return False, f"abort_shelter_node={ab['abort_shelter_node']} != witness shelter {sh_n}"
+    if ab.get("abort_shelter_arrive_t") is not None and int(ab["abort_shelter_arrive_t"]) != sh_t:
+        return False, f"abort_shelter_arrive_t={ab['abort_shelter_arrive_t']} != witness arrival {sh_t}"
+    return True, f"phase={phase}, pnr_s={pnr_t}, exposure_s={exp_s}, escape_shelter={sh_n}@{sh_t}s"
+
+
 def verify_certificate(cert: dict, *, check_minimality: bool = True) -> tuple[bool, list[str]]:
     """Verify a complete coupled-defense certificate dict. Returns (passed, messages)."""
     msgs: list[str] = []
@@ -753,6 +991,15 @@ def verify_certificate(cert: dict, *, check_minimality: bool = True) -> tuple[bo
                         f"still achieves village_depart_t={red_ivs[-1][1]} >= target {target_min_t}"
                     ]
         msgs.append(f"PASS (iii): Exact 1-second minimality of Delta_t* confirmed for all {len(holds)} held corridor(s).")
+
+    # --- Part (iv): Verify optional abort_safety / Point-of-No-Return (PNR) certification on unheld g0 ---
+    if cert.get("abort_safety") is not None:
+        ok_ab, msg_ab = verify_abort_safety_block(
+            g0, g_def, task, def_claim["witness_round_trip"], cert["abort_safety"]
+        )
+        if not ok_ab:
+            return False, [f"Abort-safety / PNR verification failed: {msg_ab}"]
+        msgs.append(f"PASS (iv): Abort-safety / PNR verified on unheld baseline g0 ({msg_ab}).")
 
     return True, msgs
 

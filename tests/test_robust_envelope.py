@@ -140,3 +140,89 @@ def test_robust_envelope_classifies_3of3_2of3_1of3_and_splits_green_red(tmp_path
     # Top robust corridor must have an independently verified certificate!
     certs = pkt["red_commander_signoff"]["certificates_verified"]
     assert len(certs) >= 1 and certs[0]["verified"] is True
+
+
+def test_parallel_vs_serial_3speed_equivalence(tmp_path):
+    """Verify ProcessPoolExecutor parallel 3-speed execution matches serial execution identically."""
+    snap = _make_3speed_test_snapshot()
+    pkt_ser = build_robust_envelope_packet(
+        snap, F=1, C_van=8, tau_load=700, K=1, max_hold_s=3600,
+        corr_L=1000.0, cert_dir=tmp_path / "ser", export_top_cert=False,
+        probe_road_keywords=("Robust_Highway", "Medium_Artery", "Fragile_Lane"),
+        parallel_speeds=False, use_union_target_pool=True,
+    )
+    pkt_par = build_robust_envelope_packet(
+        snap, F=1, C_van=8, tau_load=700, K=1, max_hold_s=3600,
+        corr_L=1000.0, cert_dir=tmp_path / "par", export_top_cert=False,
+        probe_road_keywords=("Robust_Highway", "Medium_Artery", "Fragile_Lane"),
+        parallel_speeds=True, use_union_target_pool=True,
+    )
+    assert pkt_ser["params"]["execution_mode"] == "serial"
+    assert pkt_par["params"]["execution_mode"] in ("parallel_3workers", "serial_fallback")
+    assert pkt_ser["robustness_counts"] == pkt_par["robustness_counts"]
+    for sp in ("1.0x", "1.5x", "2.0x"):
+        for k in ("base_pickups", "coupled_pickups", "villages_served", "residents_transported"):
+            assert pkt_ser["three_speed_independent_runs"][sp][k] == pkt_par["three_speed_independent_runs"][sp][k]
+    assert [
+        (c["corridor_ids"], c["robustness_class"], c["delta_t_robust_s"])
+        for c in pkt_ser["red_commander_signoff"]["ranked_robust_candidates"]
+    ] == [
+        (c["corridor_ids"], c["robustness_class"], c["delta_t_robust_s"])
+        for c in pkt_par["red_commander_signoff"]["ranked_robust_candidates"]
+    ]
+
+
+def test_union_target_pool_eliminates_cross_speed_perimeter_artifact():
+    """Construct a snapshot where village V2 is unthreatened at 1.0x (blocks after H)
+    but becomes threatened at 2.0x (blocks inside H). Without union target pool, 2.0x
+    baseline pickups can exceed 1.0x; with `use_union_target_pool=True`, baseline pickups
+    are strictly non-increasing in fire-spread speed (`1.0x >= 1.5x >= 2.0x`)."""
+    H = 3600
+    # Nodes: 0=depot, 1=V1 (threatened @ 1.0x), 2=V2 (blocks @ 5000s > H @ 1.0x, but 2500s < H @ 2.0x!), 3=shelter
+    tail = [0, 1, 0, 2, 3]
+    head = [1, 3, 2, 3, 0]
+    D = [120, 120, 120, 120, 120]
+    B = [
+        [],
+        [(2800, H)],  # V1 exit blocks inside leave-by at 1.0x
+        [],
+        [(3500, H)],  # V2 exit blocks at 3500s (> free_lb=3360 at 1.0x -> unthreatened; 1750s < 3360 at 2.0x -> threatened!)
+        [],
+    ]
+    A = [[(0, H - DWELL_SHELTER_S)] if h == 3 else [] for h in head]
+    g = DynamicGraph(
+        H=H, n_nodes=4, tail=tail, head=head, D=D, waitable=[True] * 4, B=B, A=A,
+        length_m=[500.0] * 5, edge_names=["", "R1", "", "R2", ""],
+        node_xy=[(0.0, 0.0), (100.0, 0.0), (200.0, 0.0), (150.0, 100.0)],
+    )
+    task = RoundTripTask(depot=0, villages=[1, 2], tau_load=300, depot_ready_t=0, shelters=[3])
+    vmeta = {
+        1: VillageMeta(1, "V1", "Near_Village", "Z1", 8, 50.0, 20.0, False, (0.0, 0.0), (100.0, 0.0), 3200),
+        2: VillageMeta(2, "V2", "Outer_Village", "Z2", 16, 100.0, 20.0, False, (0.0, 0.0), (200.0, 0.0), None),
+    }
+    smeta = {3: ShelterMeta(3, "S3", "Safe_Shelter", 100, (0.0, 0.0), (150.0, 100.0), None)}
+    snap = RealSnapshot(
+        event="union_pool_test", snapshot_id="union_pool", issue_label="test",
+        data_source="synthetic", graph=g, task=task, staging_depots=[0], staging_names={0: "Depot"},
+        village_meta=vmeta, shelter_meta=smeta, fire_head_xy=(100.0, 50.0),
+        human_review_required=False, human_review_reason="test",
+    )
+    # Without union pool: 1.0x only targets V1 (1 trip), 2.0x adds V2 (3 trips -> 1 -> 3 artifact!)
+    pkt_no_union = build_robust_envelope_packet(
+        snap, F=1, C_van=8, tau_load=300, K=1, max_hold_s=1800,
+        export_top_cert=False, parallel_speeds=False, use_union_target_pool=False,
+    )
+    b1_no = pkt_no_union["three_speed_independent_runs"]["1.0x"]["base_pickups"]
+    b2_no = pkt_no_union["three_speed_independent_runs"]["2.0x"]["base_pickups"]
+    assert b2_no > b1_no  # confirms the perimeter-expansion artifact exists when OFF
+
+    # With union pool ON: all 3 speeds share {V1, V2} -> strictly non-increasing!
+    pkt_union = build_robust_envelope_packet(
+        snap, F=1, C_van=8, tau_load=300, K=1, max_hold_s=1800,
+        export_top_cert=False, parallel_speeds=False, use_union_target_pool=True,
+    )
+    b1 = pkt_union["three_speed_independent_runs"]["1.0x"]["base_pickups"]
+    b15 = pkt_union["three_speed_independent_runs"]["1.5x"]["base_pickups"]
+    b2 = pkt_union["three_speed_independent_runs"]["2.0x"]["base_pickups"]
+    assert b1 >= b15 >= b2
+    assert pkt_union["params"]["union_target_pool_size"] == 2

@@ -51,6 +51,10 @@ class FleetConfig:
     dispatcher: str = "milp"             # "milp" (Exact Multi-Trip HiGHS MILP) or "edf" (legacy heuristic)
     milp_grid_step_s: int = 600          # Space-time hub grid resolution for large graphs
     milp_force_exact_continuous: bool = False
+    priority_mode: str = "throughput_first"  # "throughput_first" or "trapped_equity_first"
+    tail_completion: bool = True         # Post-MILP continuous-time tail pass over leftover slack
+    abort_safe_filter: bool = False      # Reject/reschedule trips exceeding max_entrapment_exposure_s
+    max_entrapment_exposure_s: int = 0   # Max allowed seconds past PNR when abort_safe_filter=True
 
 
 @dataclass
@@ -90,6 +94,9 @@ class FleetScheduleResult:
     per_corridor_additional_pickups: dict[int, int]
     strict_pickup_wasted_holds_count: int = 0
     strict_pickup_wasted_corridor_ids: list[int] = field(default_factory=list)
+    trapped_villages_rescued: set[int] = field(default_factory=set)
+    trapped_pickups: int = 0
+    trapped_residents_transported: int = 0
     wall_s: float = 0.0
     extra: dict = field(default_factory=dict)
 
@@ -184,6 +191,11 @@ class FleetContext:
         g_corr: DynamicGraph,
         hg: BlockingCorridorHypergraph,
         cfg: FleetConfig,
+        *,
+        override_threatened_villages: list[int] | None = None,
+        precomputed_baseline: FleetScheduleResult | None = None,
+        precomputed_baseline_meta: dict | None = None,
+        custom_abort_filter: tuple | None = None,
     ):
         self.snap = snap
         self.g = g_corr
@@ -214,17 +226,49 @@ class FleetContext:
         self.free_back = scache["free_back"]
         self.free_leave_by = scache["free_leave_by"]
 
-        # Threatened target set depends ONLY on baseline graph & fire arrival (100% invariant across G1-G4!)
-        self.threatened_villages: list[int] = []
-        for v in snap.task.villages:
-            vm = snap.village_meta[v]
-            if vm.fire_arrival_s == 0:
-                continue  # already burning at t=0
-            lb0 = hg.baseline_leave_by[v]
-            flb = self.free_leave_by[v]
-            is_cut = (lb0 is None) or (vm.fire_arrival_s is not None) or (flb is not None and lb0 < flb)
-            if is_cut:
-                self.threatened_villages.append(v)
+        # Threatened target set depends ONLY on baseline graph & fire arrival (or fixed union target pool!)
+        if override_threatened_villages is not None:
+            self.threatened_villages = [
+                v for v in override_threatened_villages
+                if v in snap.village_meta and snap.village_meta[v].fire_arrival_s != 0
+            ]
+        else:
+            self.threatened_villages = []
+            for v in snap.task.villages:
+                vm = snap.village_meta[v]
+                if vm.fire_arrival_s == 0:
+                    continue  # already burning at t=0
+                lb0 = hg.baseline_leave_by[v]
+                flb = self.free_leave_by[v]
+                is_cut = (lb0 is None) or (vm.fire_arrival_s is not None) or (flb is not None and lb0 < flb)
+                if is_cut:
+                    self.threatened_villages.append(v)
+
+        # Baseline-trapped villages: exact multi-depot check — zero feasible unassisted round-trip
+        # pickup from ANY active van staging depot under the unmodified baseline graph `g_corr`.
+        active_depots = sorted({snap.staging_depots[f % len(snap.staging_depots)] for f in range(cfg.F)})
+        B_base = [g_corr.B[e][0][0] if g_corr.B[e] else INF_TIME for e in range(g_corr.n_edges)]
+        bg_base = _baseline_backward_permanent(g_corr, set(snap.task.shelters))
+        dep_t0_base = {d: _baseline_forward_permanent(g_corr, d, 0)[1] for d in active_depots}
+        self.baseline_trapped_villages: set[int] = set()
+        self.baseline_oneway_trapped_villages: set[int] = set()
+        for v in self.threatened_villages:
+            vb = g_corr.VBlock[v][0][0] if g_corr.VBlock[v] else INF_TIME
+            lb = -1
+            for j in g_corr.out[v]:
+                if bg_base[j] >= 0:
+                    cand = min(bg_base[j] - g_corr.D[j], B_base[j] - 1)
+                    if cand > lb:
+                        lb = cand
+            if vb < INF_TIME:
+                lb = min(lb, vb - 1)
+            if lb < 0:
+                self.baseline_oneway_trapped_villages.add(v)
+                self.baseline_trapped_villages.add(v)
+            else:
+                min_ta = min(dep_t0_base[d][v] for d in active_depots)
+                if min_ta >= INF_TIME or min_ta + cfg.tau_load > lb or min_ta + cfg.tau_load >= vb:
+                    self.baseline_trapped_villages.add(v)
 
         # Crew reachability for every corridor
         self.crew_reach = compute_crew_reachability(g_corr, snap.staging_depots)
@@ -253,13 +297,21 @@ class FleetContext:
                 active_shelters.add(s)
 
         for hub in active_shelters:
-            if hub not in self.free_hub_to_v:
+            if hub not in self.free_hub_to_v or any(v not in self.free_hub_to_v[hub] for v in self.threatened_villages):
                 dist_h = self._static_dijkstra(hub)
                 self.free_hub_to_v[hub] = {v: dist_h[v] for v in self.threatened_villages if dist_h[v] < INF_TIME}
 
-        # Precompute baseline schedule once (for computing unlocked villages & additional pickups!)
+        # Precompute baseline schedule once (or reuse identical baseline from another corridor partition)
         self._cert_cache: dict[tuple[tuple[int, int], ...], FleetScheduleResult] = {}
-        self.baseline_schedule = self.certify_schedule({}, mode="coupled")
+        self._monotonic_incumbents: dict[tuple[tuple[int, int], ...], tuple[tuple[int, ...], list[CertifiedTrip]]] = {}
+        self._custom_abort_filter = custom_abort_filter
+        self._default_abort_filter: tuple | None = None
+        if precomputed_baseline is not None:
+            self.baseline_schedule = precomputed_baseline
+            if precomputed_baseline_meta is not None:
+                self._baseline_milp_meta = dict(precomputed_baseline_meta)
+        else:
+            self.baseline_schedule = self.certify_schedule({}, mode="coupled")
         self.baseline_edf_schedule = (
             self.certify_schedule({}, mode="edf") if cfg.dispatcher == "edf" else None
         )
@@ -409,14 +461,18 @@ class FleetContext:
                         heapq.heappush(pq, (arr, j))
         return None, None, []
 
-    def fast_surrogate_score(self, holds: dict[int, int]) -> tuple[int, int, int, float]:
+    def fast_surrogate_score(self, holds: dict[int, int]) -> tuple:
         """Ultra-fast (<0.2 ms) multi-trip fleet surrogate using exact P3 hypergraph leave-by bounds.
-        Returns (pickups, villages_served, residents, leave_by_gain_s)."""
+        Returns (pickups, villages_served, residents, leave_by_gain_s) in throughput_first mode,
+        or (trapped_villages, trapped_pickups, pickups, villages_served, residents, leave_by_gain_s)
+        in trapped_equity_first mode."""
         cfg = self.cfg
         hg = self.hg
         F = cfg.F
         C_van = cfg.C_van
         tau = cfg.tau_load
+        equity_mode = (cfg.priority_mode == "trapped_equity_first")
+        trapped_set = self.baseline_trapped_villages
 
         # Compute leave_by(v) and earliest_vdep(v) under `holds` directly from P3 hypergraph in O(|H_v|)
         v_lb: dict[int, int] = {}
@@ -443,9 +499,9 @@ class FleetContext:
                     lb_gain_s += float(best_lb - lb)
 
         if not v_lb:
-            return 0, 0, 0, 0.0
+            return (0, 0, 0, 0, 0, 0.0) if equity_mode else (0, 0, 0, 0.0)
 
-        # Simulate F vans using EDF + turnaround tie-break
+        # Simulate F vans using EDF + turnaround tie-break (prioritizing trapped villages if equity_mode)
         depots = self.snap.staging_depots
         van_heap: list[tuple[int, int, int]] = [(0, f, depots[f % len(depots)]) for f in range(F)]
         heapq.heapify(van_heap)
@@ -456,6 +512,8 @@ class FleetContext:
             else None
         )
         served_vs: set[int] = set()
+        trapped_served: set[int] = set()
+        trapped_pickups = 0
         pickups = 0
         residents = 0
 
@@ -477,7 +535,6 @@ class FleetContext:
                         t_vdep = v_ear[v]
                 if t_vdep > lb:
                     continue
-                # Pick nearest open shelter
                 chosen_s = None
                 dt_in = INF_TIME
                 for s, d_s in self.village_top_shelters.get(v, ()):
@@ -490,9 +547,13 @@ class FleetContext:
                 arr_sh = t_vdep + dt_in
                 if arr_sh + DWELL_SHELTER_S > self.H:
                     continue
-                # Priority: urgency (earliest leave-by), unserved village first, shorter turnaround
                 unserved_pri = 0 if v not in served_vs else 1
-                key = (lb, unserved_pri, arr_sh, -rem[v], v)
+                if equity_mode:
+                    tr_unserved_pri = 0 if (v in trapped_set and v not in trapped_served) else 1
+                    tr_pri = 0 if v in trapped_set else 1
+                    key = (tr_unserved_pri, tr_pri, lb, unserved_pri, arr_sh, -rem[v], v)
+                else:
+                    key = (lb, unserved_pri, arr_sh, -rem[v], v)
                 if best_choice is None or key < best_choice[0]:
                     best_choice = (key, v, chosen_s, arr_sh)
             if best_choice is None:
@@ -508,8 +569,13 @@ class FleetContext:
             pickups += 1
             residents += take
             served_vs.add(v)
+            if v in trapped_set:
+                trapped_served.add(v)
+                trapped_pickups += 1
             heapq.heappush(van_heap, (arr_sh + DWELL_SHELTER_S, fid, s))
 
+        if equity_mode:
+            return len(trapped_served), trapped_pickups, pickups, len(served_vs), residents, lb_gain_s
         return pickups, len(served_vs), residents, lb_gain_s
 
     def _simulate_certified_trips(
@@ -703,6 +769,32 @@ class FleetContext:
                 grid_step_s=cfg.milp_grid_step_s,
                 force_exact_continuous=cfg.milp_force_exact_continuous,
             )
+            abort_ok_fn = None
+            v_esc_lb = None
+            if cfg.abort_safe_filter:
+                if self._custom_abort_filter is not None:
+                    abort_ok_fn, v_esc_lb = self._custom_abort_filter
+                else:
+                    if self._default_abort_filter is None:
+                        from .abort_safety import make_abort_trip_filter
+                        self._default_abort_filter = make_abort_trip_filter(
+                            self.g,
+                            set(self.snap.task.shelters),
+                            self.threatened_villages,
+                            max_entrapment_exposure_s=cfg.max_entrapment_exposure_s,
+                        )
+                    abort_ok_fn, v_esc_lb = self._default_abort_filter
+            # Pick best verified subset-hold incumbent (baseline or any previously certified h_sub <= holds)
+            best_inc_trips = base_ref.trips if (holds and base_ref is not None) else None
+            inc_is_base = True
+            if holds and self._monotonic_incumbents:
+                best_inc_key = _sched_lex_key(self, base_ref) if base_ref is not None else None
+                for k_sub, (rk, tr_sub) in self._monotonic_incumbents.items():
+                    if all(holds.get(cid_s, 0) >= d_s for cid_s, d_s in k_sub):
+                        if best_inc_key is None or rk > best_inc_key:
+                            best_inc_key = rk
+                            best_inc_trips = tr_sub
+                            inc_is_base = False
             trips, served_vs, residents_total, milp_meta = solve_exact_fleet_milp(
                 self,
                 g_def,
@@ -711,8 +803,11 @@ class FleetContext:
                 v_lb_all,
                 fwd_cache,
                 cfg_milp=cfg_m,
-                baseline_incumbent=(base_ref.trips if (holds and base_ref is not None) else None),
-                baseline_meta=(getattr(self, "_baseline_milp_meta", None) if holds else None),
+                baseline_incumbent=best_inc_trips,
+                baseline_meta=(getattr(self, "_baseline_milp_meta", None) if (holds and inc_is_base) else None),
+                trapped_set=self.baseline_trapped_villages,
+                abort_trip_ok_fn=abort_ok_fn,
+                village_escape_lb=v_esc_lb,
             )
             if not holds:
                 self._baseline_milp_meta = dict(milp_meta)
@@ -770,12 +865,21 @@ class FleetContext:
             if need_s > 0 and need_s < 3600:
                 crew_min_saved += (3600.0 - need_s) / 60.0
 
-        # Wasted holds: report BOTH lexicographic wasted holds (pickups, villages_served, residents)
+        # Baseline-trapped rescue accounting
+        trapped_vs_rescued = served_vs & self.baseline_trapped_villages
+        trapped_p_cnt = sum(1 for tr in trips if tr.village in self.baseline_trapped_villages)
+        trapped_res_cnt = sum(tr.residents_transported for tr in trips if tr.village in self.baseline_trapped_villages)
+
+        # Wasted holds: report BOTH lexicographic wasted holds (matching priority_mode)
         # AND strict pickup-only wasted holds for full transparency.
         wasted_ids: list[int] = []
         strict_wasted_ids: list[int] = []
         per_corr_add: dict[int, int] = {}
-        cur_lex = (len(trips), len(served_vs), residents_total)
+        cur_lex = (
+            (len(trapped_vs_rescued), trapped_p_cnt, len(trips), len(served_vs), residents_total)
+            if cfg.priority_mode == "trapped_equity_first"
+            else (len(trips), len(served_vs), residents_total)
+        )
         if holds:
             for cid in sorted(holds):
                 if exact_min[cid] == 0:
@@ -790,7 +894,7 @@ class FleetContext:
                         sub_res = self.certify_schedule(sub_holds, mode=mode, compute_exact_marginal_wasted=False)
                     marg = len(trips) - sub_res.certified_pickups
                     per_corr_add[cid] = marg
-                    sub_lex = (sub_res.certified_pickups, len(sub_res.villages_served), sub_res.residents_transported)
+                    sub_lex = _sched_lex_key(self, sub_res)
                     if cur_lex <= sub_lex:
                         wasted_ids.append(cid)
                     if marg <= 0:
@@ -800,6 +904,11 @@ class FleetContext:
 
         extra_out = dict(milp_meta)
         extra_out["dispatcher"] = cfg.dispatcher if mode == "coupled" else "edf"
+        extra_out["priority_mode"] = cfg.priority_mode
+        if mode == "coupled" and holds and len(self._monotonic_incumbents) < 256:
+            hkey = tuple(sorted((int(k), int(v)) for k, v in holds.items() if v > 0))
+            if hkey:
+                self._monotonic_incumbents[hkey] = (cur_lex, list(trips))
         return FleetScheduleResult(
             selected_corridors=sorted(holds.keys()),
             budget_holds_s=dict(holds),
@@ -817,6 +926,9 @@ class FleetContext:
             per_corridor_additional_pickups=per_corr_add,
             strict_pickup_wasted_holds_count=len(strict_wasted_ids),
             strict_pickup_wasted_corridor_ids=strict_wasted_ids,
+            trapped_villages_rescued=trapped_vs_rescued,
+            trapped_pickups=trapped_p_cnt,
+            trapped_residents_transported=trapped_res_cnt,
             wall_s=round(time.perf_counter() - t0, 4),
             extra=extra_out,
         )
@@ -850,6 +962,18 @@ def _active_hypergraph_corridors(ctx: FleetContext) -> tuple[list[int], list[tup
     return sorted(cands_1), sorted(cands_2)
 
 
+def _sched_lex_key(ctx: FleetContext, r: FleetScheduleResult) -> tuple[int, ...]:
+    if ctx.cfg.priority_mode == "trapped_equity_first":
+        return (
+            len(r.trapped_villages_rescued),
+            r.trapped_pickups,
+            r.certified_pickups,
+            len(r.villages_served),
+            r.residents_transported,
+        )
+    return (r.certified_pickups, len(r.villages_served), r.residents_transported)
+
+
 def _cert_key(r: FleetScheduleResult) -> tuple[int, int, int, float, int]:
     return (
         r.certified_pickups,
@@ -879,37 +1003,29 @@ def _prune_wasted_holds(ctx: FleetContext, holds: dict[int, int]) -> FleetSchedu
     cur = dict(holds)
     res = _certify_cached(ctx, cur)
     base = ctx.baseline_schedule
-    if (res.certified_pickups, len(res.villages_served), res.residents_transported) < (
-        base.certified_pickups, len(base.villages_served), base.residents_transported
-    ):
+    if _sched_lex_key(ctx, res) < _sched_lex_key(ctx, base):
         return ctx.certify_schedule({}, mode="coupled", compute_exact_marginal_wasted=True)
 
     # First, strip any corridor with exact_min_holds_s[c] == 0 (provably unused by res.trips!)
     used_holds = {c: cur[c] for c in cur if res.exact_min_holds_s.get(c, 0) > 0}
     if len(used_holds) < len(cur):
-        # Try re-certifying on used_holds; if dispatcher finds an equally good or better schedule, use it,
-        # otherwise keep the already-certified trips (which are 100% valid under used_holds!).
         recert = _certify_cached(ctx, used_holds)
-        if (recert.certified_pickups, len(recert.villages_served), recert.residents_transported) >= (
-            res.certified_pickups, len(res.villages_served), res.residents_transported
-        ):
+        if _sched_lex_key(ctx, recert) >= _sched_lex_key(ctx, res):
             cur = used_holds
             res = recert
         else:
-            # Keep exact certified trips from `res`, trimming the unused corridor(s) from the hold plan
             exact_used = {c: res.exact_min_holds_s[c] for c in used_holds}
             crew_saved = sum((3600.0 - s) / 60.0 for s in exact_used.values() if 0 < s < 3600)
-            # Recompute exact marginal wasted check on surviving used corridors
             wasted_ids = []
             strict_wasted_ids = []
             per_corr_add = {}
-            cur_lex = (res.certified_pickups, len(res.villages_served), res.residents_transported)
+            cur_lex = _sched_lex_key(ctx, res)
             for cid in sorted(used_holds):
                 sub = {k: v for k, v in used_holds.items() if k != cid}
                 sub_r = _certify_cached(ctx, sub)
                 marg = res.certified_pickups - sub_r.certified_pickups
                 per_corr_add[cid] = marg
-                sub_lex = (sub_r.certified_pickups, len(sub_r.villages_served), sub_r.residents_transported)
+                sub_lex = _sched_lex_key(ctx, sub_r)
                 if cur_lex <= sub_lex:
                     wasted_ids.append(cid)
                 if marg <= 0:
@@ -931,20 +1047,21 @@ def _prune_wasted_holds(ctx: FleetContext, holds: dict[int, int]) -> FleetSchedu
                 per_corridor_additional_pickups=per_corr_add,
                 strict_pickup_wasted_holds_count=len(strict_wasted_ids),
                 strict_pickup_wasted_corridor_ids=strict_wasted_ids,
+                trapped_villages_rescued=set(res.trapped_villages_rescued),
+                trapped_pickups=res.trapped_pickups,
+                trapped_residents_transported=res.trapped_residents_transported,
                 wall_s=res.wall_s,
                 extra=dict(res.extra),
             )
 
-    # Second, check if dropping any remaining corridor keeps (pickups, villages, residents) unchanged
+    # Second, check if dropping any remaining corridor keeps active lexicographic key unchanged
     changed = True
     while changed and cur:
         changed = False
         for c in list(sorted(cur)):
             sub = {k: v for k, v in cur.items() if k != c}
             sub_res = _certify_cached(ctx, sub)
-            if (sub_res.certified_pickups, len(sub_res.villages_served), sub_res.residents_transported) >= (
-                res.certified_pickups, len(res.villages_served), res.residents_transported
-            ):
+            if _sched_lex_key(ctx, sub_res) >= _sched_lex_key(ctx, res):
                 cur = sub
                 res = sub_res
                 changed = True
@@ -965,7 +1082,7 @@ def select_greedy(ctx: FleetContext) -> FleetScheduleResult:
     cur_res = ctx.baseline_schedule
 
     for _ in range(K):
-        cur_surr = ctx.fast_surrogate_score(cur_holds) if cur_holds else (0, 0, 0, 0.0)
+        cur_surr = ctx.fast_surrogate_score(cur_holds) if cur_holds else None
         # Rank all remaining singletons via fast surrogate, then certify top candidates on exact dynamic graph
         surr_ranked = []
         for c in cands_1:
@@ -974,7 +1091,7 @@ def select_greedy(ctx: FleetContext) -> FleetScheduleResult:
             ch = dict(cur_holds)
             ch[c] = H_cap
             sc = ctx.fast_surrogate_score(ch)
-            if cur_holds and sc[3] <= cur_surr[3] + 1e-6 and sc[:3] <= cur_surr[:3]:
+            if cur_surr is not None and sc[-1] <= cur_surr[-1] + 1e-6 and sc[:-1] <= cur_surr[:-1]:
                 continue
             surr_ranked.append((sc, c))
         surr_ranked.sort(reverse=True)
@@ -987,9 +1104,7 @@ def select_greedy(ctx: FleetContext) -> FleetScheduleResult:
             r = _certify_cached(ctx, ch)
             if r.exact_min_holds_s.get(c, 0) <= 0:
                 continue
-            if (r.certified_pickups, len(r.villages_served), r.residents_transported) > (
-                best_res.certified_pickups, len(best_res.villages_served), best_res.residents_transported
-            ):
+            if _sched_lex_key(ctx, r) > _sched_lex_key(ctx, best_res):
                 best_res = r
                 best_c = c
         if best_c is None:
@@ -1023,7 +1138,7 @@ def select_synergy(ctx: FleetContext) -> FleetScheduleResult:
     top_seq2 = 3 if ctx.cfg.dispatcher == "milp" else 4
 
     while rem_k > 0:
-        cur_surr = ctx.fast_surrogate_score(cur_holds) if cur_holds else (0, 0, 0, 0.0)
+        cur_surr = ctx.fast_surrogate_score(cur_holds) if cur_holds else None
         # 1. Top single-corridor candidates certified on exact dynamic graph
         surr_1 = []
         for c in cands_1:
@@ -1032,7 +1147,7 @@ def select_synergy(ctx: FleetContext) -> FleetScheduleResult:
             ch = dict(cur_holds)
             ch[c] = H_cap
             sc = ctx.fast_surrogate_score(ch)
-            if cur_holds and sc[3] <= cur_surr[3] + 1e-6 and sc[:3] <= cur_surr[:3]:
+            if cur_surr is not None and sc[-1] <= cur_surr[-1] + 1e-6 and sc[:-1] <= cur_surr[:-1]:
                 continue
             surr_1.append((sc, c))
         surr_1.sort(reverse=True)
@@ -1045,9 +1160,7 @@ def select_synergy(ctx: FleetContext) -> FleetScheduleResult:
             r = _certify_cached(ctx, ch)
             if r.exact_min_holds_s.get(c, 0) <= 0:
                 continue
-            if (r.certified_pickups, len(r.villages_served), r.residents_transported) > (
-                best_1_res.certified_pickups, len(best_1_res.villages_served), best_1_res.residents_transported
-            ):
+            if _sched_lex_key(ctx, r) > _sched_lex_key(ctx, best_1_res):
                 best_1_res = r
                 best_1_c = c
 
@@ -1063,7 +1176,7 @@ def select_synergy(ctx: FleetContext) -> FleetScheduleResult:
                 ch[c1] = H_cap
                 ch[c2] = H_cap
                 sc = ctx.fast_surrogate_score(ch)
-                if cur_holds and sc[3] <= cur_surr[3] + 1e-6 and sc[:3] <= cur_surr[:3]:
+                if cur_surr is not None and sc[-1] <= cur_surr[-1] + 1e-6 and sc[:-1] <= cur_surr[:-1]:
                     continue
                 surr_2.append((sc, (c1, c2)))
             surr_2.sort(reverse=True)
@@ -1074,9 +1187,7 @@ def select_synergy(ctx: FleetContext) -> FleetScheduleResult:
                 r = _certify_cached(ctx, ch)
                 if r.exact_min_holds_s.get(pair[0], 0) <= 0 and r.exact_min_holds_s.get(pair[1], 0) <= 0:
                     continue
-                if (r.certified_pickups, len(r.villages_served), r.residents_transported) > (
-                    best_2_res.certified_pickups, len(best_2_res.villages_served), best_2_res.residents_transported
-                ):
+                if _sched_lex_key(ctx, r) > _sched_lex_key(ctx, best_2_res):
                     best_2_res = r
                     best_2_pair = pair
 
@@ -1109,13 +1220,9 @@ def select_synergy(ctx: FleetContext) -> FleetScheduleResult:
                 r = _certify_cached(ctx, ch)
                 if r.exact_min_holds_s.get(c, 0) <= 0:
                     continue
-                if (r.certified_pickups, len(r.villages_served), r.residents_transported) > (
-                    best_seq2_res.certified_pickups, len(best_seq2_res.villages_served), best_seq2_res.residents_transported
-                ):
+                if _sched_lex_key(ctx, r) > _sched_lex_key(ctx, best_seq2_res):
                     best_seq2_res = r
-            if (best_2_res.certified_pickups, len(best_2_res.villages_served), best_2_res.residents_transported) > (
-                best_seq2_res.certified_pickups, len(best_seq2_res.villages_served), best_seq2_res.residents_transported
-            ):
+            if _sched_lex_key(ctx, best_2_res) > _sched_lex_key(ctx, best_seq2_res):
                 cur_holds[best_2_pair[0]] = H_cap
                 cur_holds[best_2_pair[1]] = H_cap
                 cur_res = best_2_res
@@ -1214,14 +1321,19 @@ def select_exact_ilp(ctx: FleetContext) -> FleetScheduleResult:
     ub_var = np.ones(n_vars, dtype=float)
     integrality = np.ones(n_vars, dtype=int)
 
+    equity_mode = (ctx.cfg.priority_mode == "trapped_equity_first")
     for v_i, v in enumerate(vs_list):
         dem = ctx.snap.village_meta[v].demand_residents
         max_t = math.ceil(dem / C_van)
         z_idx = n_c + n_opt + v_i
         u_idx = n_c + n_opt + n_v + v_i
         ub_var[z_idx] = float(max_t)
-        c_obj[z_idx] = -1000.0
-        c_obj[u_idx] = -100.0
+        if equity_mode and v in ctx.baseline_trapped_villages:
+            c_obj[z_idx] = -10000.0
+            c_obj[u_idx] = -100000.0
+        else:
+            c_obj[z_idx] = -1000.0
+            c_obj[u_idx] = -100.0
         for o_i in v_opt_indices[v]:
             _, S, lb_h, ear_h, _ = opt_list[o_i]
             base_lb = ctx.hg.baseline_leave_by[v]
@@ -1278,11 +1390,10 @@ def select_exact_ilp(ctx: FleetContext) -> FleetScheduleResult:
             if ilp_sol_corrs:
                 ilp_holds = {c: H_cap for c in ilp_sol_corrs}
                 r_ilp = _certify_cached(ctx, ilp_holds)
-                if (r_ilp.certified_pickups, len(r_ilp.villages_served), r_ilp.residents_transported) > (
-                    best_res.certified_pickups, len(best_res.villages_served), best_res.residents_transported
-                ):
-                    best_res = r_ilp
-                    best_holds = ilp_holds
+                if not all(r_ilp.exact_min_holds_s.get(c, 0) <= 0 for c in ilp_holds):
+                    if _sched_lex_key(ctx, r_ilp) > _sched_lex_key(ctx, best_res):
+                        best_res = r_ilp
+                        best_holds = ilp_holds
 
     # Step 2: Bounded exact branch-and-bound over top compressed corridors (surrogate screen + exact certify top-12)
     ranked_1 = sorted(((ctx.fast_surrogate_score({c: H_cap}), c) for c in cands_1), reverse=True)
@@ -1320,9 +1431,7 @@ def select_exact_ilp(ctx: FleetContext) -> FleetScheduleResult:
         certs_checked += 1
         if all(r.exact_min_holds_s.get(c, 0) <= 0 for c in comb):
             continue
-        if (r.certified_pickups, len(r.villages_served), r.residents_transported) > (
-            best_res.certified_pickups, len(best_res.villages_served), best_res.residents_transported
-        ):
+        if _sched_lex_key(ctx, r) > _sched_lex_key(ctx, best_res):
             best_res = r
             best_holds = ch
 
@@ -1331,9 +1440,7 @@ def select_exact_ilp(ctx: FleetContext) -> FleetScheduleResult:
         res = inc_res
     else:
         cand_pruned = _prune_wasted_holds(ctx, best_holds)
-        if (cand_pruned.certified_pickups, len(cand_pruned.villages_served), cand_pruned.residents_transported) >= (
-            inc_res.certified_pickups, len(inc_res.villages_served), inc_res.residents_transported
-        ):
+        if _sched_lex_key(ctx, cand_pruned) >= _sched_lex_key(ctx, inc_res):
             res = cand_pruned
         else:
             res = inc_res

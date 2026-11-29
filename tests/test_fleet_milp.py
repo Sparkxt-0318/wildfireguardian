@@ -378,3 +378,109 @@ def test_lexicographic_vs_strict_pickup_wasted_holds():
     assert res.wasted_holds_count == 0
     # Under strict pickup-only metric (+0 pickups), C0 IS flagged as strict pickup-only wasted!
     assert res.strict_pickup_wasted_holds_count == 1
+
+
+def test_milp_trapped_equity_matches_brute_force():
+    """Verify `priority_mode='trapped_equity_first'` matches exact brute-force multi-trip scheduling
+    on 20 small dynamic graphs where corridor holds unlock baseline-trapped villages (0 disagreements)."""
+    rng = random.Random(20261201)
+    disagreements = []
+    tested = 0
+
+    for idx in range(20):
+        F = 1 if idx < 12 else 2
+        n_v = rng.randint(3, 5 if F == 1 else 4)
+        n_s = rng.randint(1, 2)
+        sh_con = (idx % 3 == 0)
+        H = rng.randint(2000, 3400)
+        tau = rng.choice([180, 240, 300])
+        snap = _make_random_fleet_snapshot(
+            rng, n_villages=n_v, n_shelters=n_s, n_corridors=3, H=H, tau_load=tau, max_demand=12
+        )
+        # Ensure at least one village is baseline-trapped by tightening an early corridor block
+        if snap.graph.corridors:
+            cid0 = next(iter(snap.graph.corridors))
+            holds = {cid0: 1200}
+        else:
+            holds = {}
+        hg = solve_p3_parametric(snap.graph, snap.task, k=1)
+        cfg = FleetConfig(
+            F=F, C_van=8, tau_load=tau, shelter_constrained=sh_con,
+            K=1, max_hold_s=1200, crew_reachability_filter=False,
+            dispatcher="milp", milp_force_exact_continuous=True,
+            priority_mode="trapped_equity_first",
+        )
+        ctx = FleetContext(snap, snap.graph, hg, cfg)
+        assert len(ctx.baseline_schedule.trapped_villages_rescued) == 0
+
+        res = ctx.certify_schedule(holds, mode="coupled")
+        g_def = snap.graph.apply_defense(holds) if holds else snap.graph
+        B_def = [g_def.B[e][0][0] if g_def.B[e] else INF_TIME for e in range(g_def.n_edges)]
+        assert _verify_trips_valid_on_graph(g_def, B_def, res.trips)
+
+        milp_tuple = (
+            len(res.trapped_villages_rescued),
+            res.trapped_pickups,
+            res.certified_pickups,
+            len(res.villages_served),
+            res.residents_transported,
+        )
+        bf_tuple = solve_brute_force_multi_trip(ctx, g_def, trapped_set=ctx.baseline_trapped_villages)
+        tested += 1
+        if milp_tuple != bf_tuple[:5]:
+            disagreements.append((idx, F, n_v, sh_con, milp_tuple, bf_tuple[:5]))
+
+    assert tested == 20
+    assert not disagreements, f"Equity MILP vs Brute-Force disagreements ({len(disagreements)}): {disagreements[:5]}"
+
+
+def test_milp_trapped_equity_strict_monotonicity():
+    """Verify strict monotonicity under `priority_mode='trapped_equity_first'` (and tail_completion=True)
+    across 60 synthetic dynamic graphs: adding holds NEVER reduces the lexicographic equity objective."""
+    rng = random.Random(20261202)
+    violations = []
+
+    for idx in range(60):
+        F = rng.choice([1, 2])
+        n_v = rng.randint(3, 7)
+        n_s = rng.randint(1, 2)
+        sh_con = (idx % 4 == 0)
+        H = rng.randint(2400, 4800) if idx < 30 else rng.randint(9000, 14400)
+        tau = 300 if idx < 30 else 600
+        snap = _make_random_fleet_snapshot(
+            rng, n_villages=n_v, n_shelters=n_s, n_corridors=4, H=H, tau_load=tau, max_demand=14
+        )
+        if not snap.graph.corridors:
+            continue
+        hg = solve_p3_parametric(snap.graph, snap.task, k=1)
+        cfg = FleetConfig(
+            F=F, C_van=8, tau_load=tau, shelter_constrained=sh_con,
+            K=2, max_hold_s=1800, crew_reachability_filter=False,
+            dispatcher="milp", milp_grid_step_s=600,
+            priority_mode="trapped_equity_first", tail_completion=True,
+        )
+        ctx = FleetContext(snap, snap.graph, hg, cfg)
+        base = ctx.baseline_schedule
+        cids = list(snap.graph.corridors.keys())
+        c1 = rng.choice(cids)
+        h1 = {c1: rng.choice([600, 1200, 1800])}
+        r1 = ctx.certify_schedule(h1, mode="coupled")
+        h2 = dict(h1)
+        if len(cids) >= 2:
+            c2 = rng.choice([c for c in cids if c != c1])
+            h2[c2] = rng.choice([600, 1200, 1800])
+        else:
+            h2[c1] = h1[c1] + 600
+        r2 = ctx.certify_schedule(h2, mode="coupled")
+
+        def _k(r):
+            return (len(r.trapped_villages_rescued), r.trapped_pickups, r.certified_pickups)
+
+        if _k(r1) < _k(base):
+            violations.append((idx, "h1<base", _k(base), _k(r1)))
+        if _k(r2) < _k(base):
+            violations.append((idx, "h2<base", _k(base), _k(r2)))
+        if _k(r2) < _k(r1):
+            violations.append((idx, "h2<h1", _k(r1), _k(r2)))
+
+    assert not violations, f"Equity monotonicity violations ({len(violations)}): {violations[:5]}"

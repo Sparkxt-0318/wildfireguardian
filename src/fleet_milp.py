@@ -20,10 +20,11 @@ multi-trip evacuation scheduler supporting:
 from __future__ import annotations
 
 import bisect
+import heapq
 import math
 import time
 from dataclasses import dataclass
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Callable
 
 import numpy as np
 from scipy.optimize import Bounds, LinearConstraint, milp
@@ -35,6 +36,22 @@ from .solvers import _baseline_backward_permanent
 
 if TYPE_CHECKING:
     from .fleet import CertifiedTrip, FleetContext
+
+
+def trips_objective_key(
+    trips: list[CertifiedTrip],
+    trapped_set: set[int],
+    priority_mode: str = "throughput_first",
+) -> tuple[int, ...]:
+    """Exact lexicographic comparison tuple matching `priority_mode`."""
+    served_vs = {tr.village for tr in trips}
+    res_tot = sum(tr.residents_transported for tr in trips)
+    neg_arr = -sum(tr.arrive_shelter_t for tr in trips)
+    if priority_mode == "trapped_equity_first":
+        trapped_vs = {tr.village for tr in trips if tr.village in trapped_set}
+        trapped_p = sum(1 for tr in trips if tr.village in trapped_set)
+        return (len(trapped_vs), trapped_p, len(trips), len(served_vs), res_tot, neg_arr)
+    return (len(trips), len(served_vs), res_tot, neg_arr)
 
 
 @dataclass
@@ -183,6 +200,8 @@ def _solve_space_time_milp_core(
     init_step_s: int,
     cfg_milp: MILPDispatcherConfig,
     min_p_for_stage2: int = 0,
+    trapped_set: set[int] | None = None,
+    abort_trip_ok_fn: Callable | None = None,
 ) -> tuple[list[CertifiedTrip], set[int], int, dict]:
     """Core space-time hub network HiGHS MILP solver.
 
@@ -200,6 +219,14 @@ def _solve_space_time_milp_core(
     C_van = cfg.C_van
     tau = cfg.tau_load
     sh_con = cfg.shelter_constrained
+    trapped_s = trapped_set if trapped_set is not None else set()
+    equity_mode = (cfg.priority_mode == "trapped_equity_first") and any(v in trapped_s for v in act_vs)
+    blocked_trip_tuples: set[tuple[int, int, int, int]] = set()  # (h, t_start, v, s) rejected by abort_safe_filter
+    # Valid lazy chronological shelter-saturation cuts: (early_tuple, late_tuple, (v_early, s))
+    # forbidding `part_{v_early, s} == 1` when both `early_tuple` and `late_tuple` enter shelter `s`.
+    sh_order_cuts: list[tuple[tuple[int, int, int, int], tuple[int, int, int, int], tuple[int, int]]] = []
+    # Exact chronological shelter no-good cuts (used if realistic replay fails despite sh_order_cuts)
+    sh_nogood_cuts: list[tuple[tuple[int, int, int, int], ...]] = []
 
     # Dynamic monotone lower-bound travel time tables (non-decreasing in departure time t)
     out_lb_pts: dict[tuple[int, int], list[tuple[int, int]]] = {
@@ -393,6 +420,8 @@ def _solve_space_time_milp_core(
                                 if pos_up >= len(ts_s):
                                     continue
                                 t_land = ts_s[pos_up]
+                        if (h, t_start, v, s) in blocked_trip_tuples:
+                            continue
                         trip_arcs.append((u_id, node_ids[(s, t_land)], h, t_start, v, s, tv, ta))
         return sorted_times, node_ids, nodes_list, wait_arcs, trip_arcs
 
@@ -449,16 +478,26 @@ def _solve_space_time_milp_core(
             out_cols[u_id].append(col)
             in_cols[v_id].append(col)
 
-        # ---- STAGE 1: Pure integer max certified pickups P* ----
+        # ---- STAGE 0 (when priority_mode == "trapped_equity_first" and trapped villages are active):
+        #      Stage 0a: pure integer max unique baseline-trapped villages rescued T_U*
+        #      Stage 0b: pure integer max pickups from baseline-trapped villages T_P* (s.t. sum tu == T_U*)
+        # ---- STAGE 1: Pure integer max certified pickups P* (s.t. T_U*, T_P* if equity_mode) ----
         # Variables: trip_arcs [0..n_tr-1], wait_arcs [n_tr..n_tr+n_w-1],
-        # plus (if exact_sh_con) u_v, r_{v,s}, rem_used_v, and part_{v,s}
+        # plus (if exact_sh_con) u_v, r_{v,s}, rem_used_v, and part_{v,s},
+        # plus (if equity_mode and not exact_sh_con) tu_k for each active trapped village
+        trapped_vis = [vi for vi, v in enumerate(act_vs) if v in trapped_s] if equity_mode else []
+        n_tv = len(trapped_vis)
+        use_extra_tu = (n_tv > 0) and (not exact_sh_con)
+
         off_w = n_tr
         off_u1 = n_tr + n_w
         n_vs = len(vs_pairs)
         off_r1 = off_u1 + (n_v if exact_sh_con else 0)
         off_rem1 = off_r1 + (n_vs if exact_sh_con else 0)
         off_part1 = off_rem1 + (n_v if exact_sh_con else 0)
-        n_vars1 = off_part1 + (n_vs if exact_sh_con else 0)
+        off_remvs1 = off_part1 + (n_vs if exact_sh_con else 0)
+        off_tu1 = off_remvs1 + (n_vs if exact_sh_con else 0)
+        n_vars1 = off_tu1 + (n_tv if use_extra_tu else 0)
 
         c1 = np.zeros(n_vars1)
         lb1 = np.zeros(n_vars1)
@@ -474,9 +513,11 @@ def _solve_space_time_milp_core(
 
         if exact_sh_con:
             int1[off_u1:off_r1] = 1
-            int1[off_rem1:n_vars1] = 1
+            int1[off_rem1:off_tu1] = 1
             for idx_vs, (v, s) in enumerate(vs_pairs):
                 ub1[off_r1 + idx_vs] = float(min(ctx.snap.village_meta[v].demand_residents, ctx.snap.shelter_meta[s].capacity))
+        if use_extra_tu:
+            int1[off_tu1:n_vars1] = 1
 
         R, C, V = [], [], []
         rlb, rub = [], []
@@ -507,6 +548,15 @@ def _solve_space_time_milp_core(
             cols = v_tr_cols[vi]
             if cols:
                 _add([(col, 1.0) for col in cols], -np.inf, float(mv))
+
+        # Extra trapped-village indicators tu_k <= sum x_v when equity_mode and not exact_sh_con
+        if use_extra_tu:
+            for ti, vi in enumerate(trapped_vis):
+                cols_v = v_tr_cols[vi]
+                if cols_v:
+                    _add([(off_tu1 + ti, 1.0)] + [(col, -1.0) for col in cols_v], -np.inf, 0.0)
+                else:
+                    ub1[off_tu1 + ti] = 0.0
 
         # Fast pure-flow shelter trip cap for large fixed-grid graphs (every trip guaranteed >= 1 resident!)
         if fast_sh_con:
@@ -540,16 +590,15 @@ def _solve_space_time_milp_core(
                 # Remainder indicator rem_used_v == 1 iff sum x_v == mv (when dem % C_van != 0)
                 if rem_mod == 0:
                     ub1[off_rem1 + vi] = 0.0
+                    for ivs in v_vs_list:
+                        ub1[off_remvs1 + ivs] = 0.0
                     shortfall_rem = 0.0
                 else:
-                    # rem_used_v <= sum x_v - (mv - 1)  AND  sum x_v - (mv - 1) <= rem_used_v (for sum x_v <= mv)
-                    # Wait: only need upper bound on rem_used_v: mv * rem_used_v <= sum x_v!
                     _add([(off_rem1 + vi, float(mv))] + [(col, -1.0) for col in cols_v], -np.inf, 0.0)
+                    # At most one shelter receives village v's remainder trip (and only if rem_used_v == 1)
+                    _add([(off_remvs1 + ivs, 1.0) for ivs in v_vs_list] + [(off_rem1 + vi, -1.0)], -np.inf, 0.0)
                     shortfall_rem = float(C_van - rem_mod)
                 # Exact nominal load of village v across its trips:
-                # nom_v = C_van * sum x_v - shortfall_rem * rem_used_v
-                # Total shortfall at village v across its shelters is bounded by sum_{s} (min(dem, C_van) - 1) * part_{v,s}
-                # => C_van * sum x_v - shortfall_rem * rem_used_v - sum_s r_{v,s} - sum_s (min(dem,C_van)-1)*part_{v,s} <= 0
                 max_p_short = float(max(0, min(dem, C_van) - 1))
                 ent_nom = (
                     [(col, float(C_van)) for col in cols_v]
@@ -560,15 +609,29 @@ def _solve_space_time_milp_core(
                 _add(ent_nom, -np.inf, 0.0)
             for idx_vs, (v, s) in enumerate(vs_pairs):
                 cols_vs = vs_tr_cols[idx_vs]
+                dem_v = ctx.snap.village_meta[v].demand_residents
+                rem_mod_v = dem_v % C_van
+                sf_rem_v = float(C_van - rem_mod_v) if rem_mod_v > 0 else 0.0
                 if cols_vs:
                     _add([(off_r1 + idx_vs, 1.0)] + [(col, -float(C_van)) for col in cols_vs], -np.inf, 0.0)
-                    # part_{v,s} <= sum x_{v,s} (can only have partial trip on (v,s) if (v,s) is visited!)
+                    # part_{v,s} <= sum x_{v,s} and rem_{v,s} <= sum x_{v,s}
                     _add([(off_part1 + idx_vs, 1.0)] + [(col, -1.0) for col in cols_vs], -np.inf, 0.0)
-                    # If visited, carry at least 1 resident per trip? Already ensured for 1st trip by r_{v,s} >= part_{v,s}
+                    if sf_rem_v > 0:
+                        _add([(off_remvs1 + idx_vs, 1.0)] + [(col, -1.0) for col in cols_vs], -np.inf, 0.0)
+                    # If partial, carry at least 1 resident: part_{v,s} <= r_{v,s}
                     _add([(off_part1 + idx_vs, 1.0), (off_r1 + idx_vs, -1.0)], -np.inf, 0.0)
+                    # Per-(v,s) exact batch lower bound (prevents fake splitting like 6+6 across two shelters!):
+                    # C_van * sum x_{v,s} - sf_rem_v * rem_{v,s} - (C_van - 1) * part_{v,s} - r_{v,s} <= 0
+                    ent_vs_lb = (
+                        [(col, float(C_van)) for col in cols_vs]
+                        + ([(off_remvs1 + idx_vs, -sf_rem_v)] if sf_rem_v > 0 else [])
+                        + [(off_part1 + idx_vs, -float(C_van - 1)), (off_r1 + idx_vs, -1.0)]
+                    )
+                    _add(ent_vs_lb, -np.inf, 0.0)
                 else:
                     ub1[off_r1 + idx_vs] = 0.0
                     ub1[off_part1 + idx_vs] = 0.0
+                    ub1[off_remvs1 + idx_vs] = 0.0
             for s, ivs_list in sh_to_vs.items():
                 cap_s = ctx.snap.shelter_meta[s].capacity
                 _add([(off_r1 + ivs, 1.0) for ivs in ivs_list], -np.inf, float(cap_s))
@@ -577,6 +640,53 @@ def _solve_space_time_milp_core(
                 # Partial-load trip into shelter s ONLY allowed if shelter s is filled to 100% capacity!
                 # sum_v r_{v,s} >= cap_s * sum_v part_{v,s}  =>  cap_s * sum part - sum r <= 0
                 _add([(off_part1 + ivs, float(cap_s)) for ivs in ivs_list] + [(off_r1 + ivs, -1.0) for ivs in ivs_list], -np.inf, 0.0)
+            if sh_order_cuts or sh_nogood_cuts:
+                arc_key_to_col = {(tr[2], tr[3], tr[4], tr[5]): idx for idx, tr in enumerate(trip_arcs)}
+                for ek, lk, vs_k in sh_order_cuts:
+                    ec = arc_key_to_col.get(ek)
+                    lc = arc_key_to_col.get(lk)
+                    ivs = vs_to_idx.get(vs_k)
+                    if ec is not None and lc is not None and ivs is not None:
+                        _add([(ec, 1.0), (lc, 1.0), (off_part1 + ivs, 1.0)], -np.inf, 2.0)
+                for ng_arcs in sh_nogood_cuts:
+                    cols_ng = [arc_key_to_col.get(ak) for ak in ng_arcs]
+                    if all(c is not None for c in cols_ng):
+                        _add([(c, 1.0) for c in cols_ng], -np.inf, float(len(cols_ng) - 1))
+
+        # Stage 0a & 0b: Tier-0 trapped-village equity lock before maximizing total pickups
+        if n_tv > 0:
+            tu_cols = [
+                (off_u1 + vi) if exact_sh_con else (off_tu1 + ti)
+                for ti, vi in enumerate(trapped_vis)
+            ]
+            trapped_tr_cols = [col for vi in trapped_vis for col in v_tr_cols[vi]]
+            if trapped_tr_cols:
+                # Stage 0a: pure integer max unique baseline-trapped villages rescued
+                c0a = np.zeros(n_vars1)
+                for col in tu_cols:
+                    c0a[col] = -1.0
+                A0a = csc_matrix((V, (R, C)), shape=(rid, n_vars1))
+                res0a = milp(
+                    c=c0a, integrality=int1, bounds=Bounds(lb1, ub1),
+                    constraints=LinearConstraint(A0a, rlb, rub),
+                    options={"time_limit": max(0.5, cfg_milp.stage1_time_cap_s * 0.5)},
+                )
+                TU_star = int(round(sum(res0a.x[col] for col in tu_cols))) if res0a.x is not None else 0
+                if TU_star > 0:
+                    _add([(col, 1.0) for col in tu_cols], float(TU_star), np.inf)
+                    # Stage 0b: pure integer max trapped pickups s.t. sum tu >= TU_star
+                    c0b = np.zeros(n_vars1)
+                    for col in trapped_tr_cols:
+                        c0b[col] = -1.0
+                    A0b = csc_matrix((V, (R, C)), shape=(rid, n_vars1))
+                    res0b = milp(
+                        c=c0b, integrality=int1, bounds=Bounds(lb1, ub1),
+                        constraints=LinearConstraint(A0b, rlb, rub),
+                        options={"time_limit": max(0.5, cfg_milp.stage1_time_cap_s * 0.5)},
+                    )
+                    TP_star = int(round(sum(res0b.x[col] for col in trapped_tr_cols))) if res0b.x is not None else TU_star
+                    if TP_star > 0:
+                        _add([(col, 1.0) for col in trapped_tr_cols], float(TP_star), np.inf)
 
         A1 = csc_matrix((V, (R, C)), shape=(rid, n_vars1))
         res1 = milp(
@@ -636,23 +746,26 @@ def _solve_space_time_milp_core(
                 return res1.x[:n_tr + n_w], _extract_vs_alloc(res1), P_star, res1.status, res2.status
             alloc2 = _extract_vs_alloc(res2)
             if not round_up:
-                # Stage 3: minimize sum arrival times for fixed (v, s) visit counts
+                # Stage 3: minimize sum arrival times while preserving ALL exact shelter/ordering cuts
+                # and locking Stage 2's optimal (unique_villages, residents) and (v, s) visit counts!
                 vs_fix = [int(round(sum(res2.x[col] for col in vs_tr_cols[ivs]))) for ivs in range(n_vs)]
-                c3 = np.zeros(n_tr + n_w)
+                U_star = int(round(sum(res2.x[off_u1 + vi] for vi in range(n_v))))
+                R_star = int(round(sum(res2.x[off_r1 + ivs] for ivs in range(n_vs))))
+                c3 = np.zeros(n_vars1)
                 for idx, (_, _, _, _, _, _, _, ta) in enumerate(trip_arcs):
                     c3[idx] = float(ta) / float(max(1, H))
-                R3, C3, V3 = [], [], []
-                rlb3, rub3 = [], []
-                rid3 = 0
-                for nid, (h, t) in enumerate(nodes_list):
-                    if t == H:
-                        continue
-                    supply = float(depot_counts.get(h, 0)) if t == 0 else 0.0
-                    ent = [(col, 1.0) for col in out_cols[nid]] + [(col, -1.0) for col in in_cols[nid]]
-                    if ent or supply != 0.0:
-                        for col, val in ent:
-                            R3.append(rid3); C3.append(col); V3.append(val)
-                        rlb3.append(supply); rub3.append(supply); rid3 += 1
+                R3, C3, V3 = list(R2), list(C2), list(V2)
+                rlb3, rub3 = list(rlb2), list(rub2)
+                rid3 = rid + 1
+                # Lock sum u_v >= U_star
+                for vi in range(n_v):
+                    R3.append(rid3); C3.append(off_u1 + vi); V3.append(1.0)
+                rlb3.append(float(U_star)); rub3.append(np.inf); rid3 += 1
+                # Lock sum r_{v,s} >= R_star
+                for ivs in range(n_vs):
+                    R3.append(rid3); C3.append(off_r1 + ivs); V3.append(1.0)
+                rlb3.append(float(R_star)); rub3.append(np.inf); rid3 += 1
+                # Lock exact (v, s) visit counts
                 for ivs in range(n_vs):
                     cols = vs_tr_cols[ivs]
                     if not cols:
@@ -660,24 +773,23 @@ def _solve_space_time_milp_core(
                     for col in cols:
                         R3.append(rid3); C3.append(col); V3.append(1.0)
                     rlb3.append(float(vs_fix[ivs])); rub3.append(float(vs_fix[ivs])); rid3 += 1
-                A3 = csc_matrix((V3, (R3, C3)), shape=(rid3, n_tr + n_w))
+                A3 = csc_matrix((V3, (R3, C3)), shape=(rid3, n_vars1))
                 res3 = milp(
                     c=c3,
-                    integrality=int1[:n_tr + n_w],
-                    bounds=Bounds(np.zeros(n_tr + n_w), ub1[:n_tr + n_w]),
+                    integrality=int1,
+                    bounds=Bounds(lb1, ub1),
                     constraints=LinearConstraint(A3, rlb3, rub3),
                     options={"time_limit": 0.2},
                 )
                 if res3.x is not None:
-                    return res3.x[:n_tr + n_w], alloc2, P_star, res1.status, res2.status
+                    return res3.x[:n_tr + n_w], _extract_vs_alloc(res3), P_star, res1.status, res2.status
             return res2.x[:n_tr + n_w], alloc2, P_star, res1.status, res2.status
 
-        # Unbounded shelters: concave piecewise-linear continuous y_{v,k} in [0, 1] (ZERO extra integer variables!)
-        # Each village v's k-th trip has strictly decreasing marginal value (first trip gets W_VILL + min(dem, C_van),
-        # subsequent trips get min(C_van, remaining_dem)), so at any integer flow x_arc, optimal y_{v,k} is exact!
+        # Unbounded (or fast_sh_con) Stage 2: concave piecewise-linear continuous y_{v,k} in [0, 1]
+        # Keep any Stage-0 trapped-village variables [off_tu1..n_vars1-1] intact so R/C/V constraints stay valid!
         y_cols_by_v: list[list[int]] = [[] for _ in range(n_v)]
         y_weights: list[float] = []
-        off_y2 = n_tr + n_w
+        off_y2 = n_vars1
         for vi, v in enumerate(act_vs):
             dem = ctx.snap.village_meta[v].demand_residents
             mv = math.ceil(dem / C_van)
@@ -690,11 +802,16 @@ def _solve_space_time_milp_core(
         n_vars2 = off_y2 + n_y
         c2 = np.zeros(n_vars2)
         c2[off_y2:] = np.array(y_weights, dtype=float)
+        if round_up:
+            # Tiny earliest-arrival tie-break so Stage 2 maximizes leftover continuous tail slack
+            inv_H = 1e-4 / float(max(1, H * max(1, P_star)))
+            for idx, tr in enumerate(trip_arcs):
+                c2[idx] = float(tr[7]) * inv_H
         lb2 = np.zeros(n_vars2)
         ub2 = np.ones(n_vars2)
-        ub2[:n_tr + n_w] = ub1[:n_tr + n_w]
+        ub2[:n_vars1] = ub1[:n_vars1]
         int2 = np.zeros(n_vars2, dtype=int)
-        int2[:n_tr] = 1
+        int2[:n_vars1] = int1[:n_vars1]
 
         R2, C2, V2 = list(R), list(C), list(V)
         rlb2, rub2 = list(rlb), list(rub)
@@ -875,6 +992,12 @@ def _solve_space_time_milp_core(
                     in_lb_pts[(v, s)].append((load_end, di_dyn))
                     cuts_added += 1
                 out_e = ctx._extract_edge_seq(pinfo, v)
+                if abort_trip_ok_fn is not None and not abort_trip_ok_fn(cur, tc, out_e, v, ta, load_end, s, in_e, sh_arr):
+                    blocked_trip_tuples.add((cur, t_grid, v, s))
+                    blocked_trip_tuples.add((cur, tc, v, s))
+                    cuts_added += 1
+                    all_ok = False
+                    break
                 seq_cert.append((cur, tc, v, ta, load_end, s, sh_arr, out_e, in_e))
                 cur = s
                 tc = sh_arr + DWELL_SHELTER_S
@@ -973,17 +1096,68 @@ def _solve_space_time_milp_core(
         all_ok, cert_seqs, cuts_added = _replay_dynamic(check_items)
         total_cuts += cuts_added
 
-        # Record any partial valid trips as an emergency fallback incumbent
-        cand_trips, cand_vs, cand_res = _build_certified_trips_from_sequences(
-            ctx, g_def, cert_seqs, shelter_constrained=sh_con, vs_resident_alloc=vs_alloc
-        )
-        sum_arr = sum(tr.arrive_shelter_t for tr in cand_trips)
-        cand_key = (len(cand_trips), len(cand_vs), cand_res, -sum_arr)
+        # Check chronological realistic shelter loading when exact_sh_con is active (catches non-last partial trips!)
+        min_dem_act = min((ctx.snap.village_meta[v].demand_residents for v in act_vs), default=C_van)
+        is_exact_sh = sh_con and ((not round_up) or (min_dem_act < C_van))
+        if all_ok and is_exact_sh:
+            # Replay chronologically WITHOUT artificial vs_resident_alloc holding seats back
+            real_trips, real_vs, real_res = _build_certified_trips_from_sequences(
+                ctx, g_def, cert_seqs, shelter_constrained=True, vs_resident_alloc=None
+            )
+            v_trip_cnt: dict[int, int] = {}
+            v_trip_res: dict[int, int] = {}
+            for rt in real_trips:
+                v_trip_cnt[rt.village] = v_trip_cnt.get(rt.village, 0) + 1
+                v_trip_res[rt.village] = v_trip_res.get(rt.village, 0) + rt.residents_transported
+            anti_split_ok = all(
+                v_trip_res[v] >= C_van * (cnt - 1) + 1
+                for v, cnt in v_trip_cnt.items()
+                if cnt >= 2
+            )
+            if len(real_trips) < P_star or not anti_split_ok:
+                # Find the shelter where an earlier partial trip was scheduled before a later trip
+                sh_arc_events: dict[int, list[tuple[int, tuple[int, int, int, int]]]] = {}
+                for _, _, path in van_paths:
+                    for tr in path:
+                        sh_arc_events.setdefault(tr[5], []).append((tr[7], (tr[2], tr[3], tr[4], tr[5])))
+                sh_cuts_new = 0
+                for s_id, evs in sh_arc_events.items():
+                    evs.sort(key=lambda z: z[0])
+                    if len(evs) >= 2:
+                        for i_ev in range(len(evs) - 1):
+                            early_ev = evs[i_ev][1]
+                            for j_ev in range(i_ev + 1, len(evs)):
+                                late_ev = evs[j_ev][1]
+                                cut_item = (early_ev, late_ev, (early_ev[2], s_id))
+                                if cut_item not in sh_order_cuts:
+                                    sh_order_cuts.append(cut_item)
+                                    sh_cuts_new += 1
+                if sh_cuts_new == 0:
+                    sol_arcs_flat = tuple(sorted(
+                        (tr[2], tr[3], tr[4], tr[5]) for _, _, path in van_paths for tr in path
+                    ))
+                    if len(sol_arcs_flat) == len(set(sol_arcs_flat)) and sol_arcs_flat not in sh_nogood_cuts:
+                        sh_nogood_cuts.append(sol_arcs_flat)
+                        sh_cuts_new += 1
+                if sh_cuts_new > 0:
+                    total_cuts += sh_cuts_new
+                    # Still record valid realistic trips as fallback (only if anti-split compliant)
+                    if anti_split_ok:
+                        rk = trips_objective_key(real_trips, trapped_s, cfg.priority_mode)
+                        if best_cert_pack is None or rk > best_cert_pack[0]:
+                            best_cert_pack = (rk, real_trips, real_vs, real_res)
+                    continue
+            cand_trips, cand_vs, cand_res = real_trips, real_vs, real_res
+        else:
+            cand_trips, cand_vs, cand_res = _build_certified_trips_from_sequences(
+                ctx, g_def, cert_seqs, shelter_constrained=sh_con, vs_resident_alloc=(None if is_exact_sh else vs_alloc)
+            )
+        cand_key = trips_objective_key(cand_trips, trapped_s, cfg.priority_mode)
         if best_cert_pack is None or cand_key > best_cert_pack[0]:
             best_cert_pack = (cand_key, cand_trips, cand_vs, cand_res)
 
         if all_ok:
-            if round_up and not stage2_unlocked and P_star >= min_p_for_stage2:
+            if round_up and not stage2_unlocked and (P_star >= min_p_for_stage2 or equity_mode):
                 # Stage 1 dynamically certified! Now run Stage 2 ONCE for lexicographic polish
                 stage2_unlocked = True
                 x2, vs_alloc2, P2, _, st2_final = _solve_2stage_milp(
@@ -997,9 +1171,9 @@ def _solve_space_time_milp_core(
                     total_cuts += cuts2
                     if ok2:
                         t2, vs2, r2 = _build_certified_trips_from_sequences(
-                            ctx, g_def, seqs2, shelter_constrained=sh_con, vs_resident_alloc=vs_alloc2
+                            ctx, g_def, seqs2, shelter_constrained=sh_con, vs_resident_alloc=(None if is_exact_sh else vs_alloc2)
                         )
-                        k2 = (len(t2), len(vs2), r2, -sum(tr.arrive_shelter_t for tr in t2))
+                        k2 = trips_objective_key(t2, trapped_s, cfg.priority_mode)
                         if k2 > best_cert_pack[0]:
                             best_cert_pack = (k2, t2, vs2, r2)
                         break
@@ -1024,6 +1198,212 @@ def _solve_space_time_milp_core(
     return trips, served_vs, residents_total, meta
 
 
+def _complete_continuous_tail(
+    ctx: FleetContext,
+    g_def: DynamicGraph,
+    B_def: list[int],
+    best_g_all: list[int],
+    v_lb_all: dict[int, int],
+    act_vs: list[int],
+    v_opts: dict[int, list[tuple[int, int, int]]],
+    depots_f: list[int],
+    trips: list[CertifiedTrip],
+    served_vs: set[int],
+    residents_total: int,
+    get_fwd,
+    get_in,
+    *,
+    trapped_set: set[int],
+    abort_trip_ok_fn: Callable | None = None,
+) -> tuple[list[CertifiedTrip], set[int], int, int]:
+    """Post-MILP exact continuous-time 1-van tail completion over leftover horizon slack (H - tc).
+
+    Recovers continuous-time trips lost to fixed-grid (600s/900s) ceil rounding without expanding
+    MILP size. Uses exact dynamic forward/inbound routes and depth-2 lookahead per van, preserving
+    village demand, shelter capacities, priority_mode, and optional abort_safe_filter.
+    """
+    from .fleet import CertifiedTrip
+
+    cfg = ctx.cfg
+    H = g_def.H
+    F = cfg.F
+    C_van = cfg.C_van
+    tau = cfg.tau_load
+    sh_con = cfg.shelter_constrained
+    equity_mode = (cfg.priority_mode == "trapped_equity_first")
+    all_sh = set(ctx.snap.task.shelters)
+
+    rem_v = {v: ctx.snap.village_meta[v].demand_residents for v in ctx.threatened_villages}
+    sh_rem = (
+        {s: ctx.snap.shelter_meta[s].capacity for s in ctx.snap.task.shelters}
+        if sh_con
+        else None
+    )
+    van_state: list[list[int]] = [[0, depots_f[f], 0] for f in range(F)]  # [tc, cur_node, trip_cnt]
+    for tr in trips:
+        rem_v[tr.village] = max(0, rem_v.get(tr.village, 0) - tr.residents_transported)
+        if sh_rem is not None:
+            sh_rem[tr.shelter] = max(0, sh_rem.get(tr.shelter, 0) - tr.residents_transported)
+        t_fin = tr.arrive_shelter_t + DWELL_SHELTER_S
+        st = van_state[tr.van_id]
+        if t_fin > st[0] or tr.trip_index > st[2]:
+            st[0] = t_fin
+            st[1] = tr.shelter
+            st[2] = max(st[2], tr.trip_index)
+
+    out_trips = list(trips)
+    out_served = set(served_vs)
+    out_res = residents_total
+    added = 0
+
+    open_shelters = (
+        {s for s, r in sh_rem.items() if r > 0}
+        if sh_rem is not None
+        else set(all_sh)
+    )
+    if not open_shelters:
+        return out_trips, out_served, out_res, 0
+
+    def _feasible_next_trips(cur_node: int, tc: int, rem_v_map: dict[int, int], sh_rem_map: dict[int, int] | None, open_sh: set[int]):
+        if tc + tau + DWELL_SHELTER_S > H or not open_sh:
+            return []
+        tn, pinfo = get_fwd(cur_node, tc)
+        cands = []
+        bg_open = best_g_all if len(open_sh) == len(all_sh) else None
+        for v in act_vs:
+            if rem_v_map.get(v, 0) <= 0:
+                continue
+            ta = tn[v]
+            if ta >= INF_TIME:
+                continue
+            load_end = ta + tau
+            vb = g_def.VBlock[v][0][0] if g_def.VBlock[v] else INF_TIME
+            if load_end >= vb or load_end > H or load_end > v_lb_all.get(v, -1):
+                continue
+            # Check fastest open shelter for (v, load_end)
+            best_s = None
+            best_arr = INF_TIME
+            best_in_e: list[tuple[int, int]] = []
+            # First check pre-indexed v_opts[v] shelters (cached!)
+            for s, _, lb_s in v_opts.get(v, ()):
+                if s not in open_sh or load_end > lb_s:
+                    continue
+                sh_n, sh_a, in_e = get_in(v, load_end, s)
+                if sh_n is not None and sh_a is not None and sh_a + DWELL_SHELTER_S <= H and sh_a < best_arr:
+                    best_s, best_arr, best_in_e = sh_n, sh_a, in_e
+            # If shelter-constrained and none of v_opts[v] are open, dynamically search remaining open shelters!
+            if best_s is None and sh_rem_map is not None:
+                if bg_open is None:
+                    bg_open = _baseline_backward_permanent(g_def, open_sh)
+                sh_n, sh_a, in_e = ctx._dynamic_inbound_route(g_def, v, load_end, open_sh, bg_open)
+                if sh_n is not None and sh_a is not None and sh_a + DWELL_SHELTER_S <= H:
+                    best_s, best_arr, best_in_e = sh_n, sh_a, in_e
+            if best_s is None:
+                continue
+            cap_take = C_van if sh_rem_map is None else min(C_van, sh_rem_map.get(best_s, 0))
+            take = min(rem_v_map[v], cap_take)
+            if take <= 0:
+                continue
+            out_e = ctx._extract_edge_seq(pinfo, v)
+            if abort_trip_ok_fn is not None and not abort_trip_ok_fn(cur_node, tc, out_e, v, ta, load_end, best_s, best_in_e, best_arr):
+                continue
+            cands.append((v, best_s, ta, load_end, best_arr, take, out_e, best_in_e))
+        return cands
+
+    van_heap: list[tuple[int, int, int, int]] = [
+        (van_state[f][0], f, van_state[f][1], van_state[f][2]) for f in range(F)
+    ]
+    heapq.heapify(van_heap)
+
+    while van_heap:
+        tc, fid, cur_node, t_cnt = heapq.heappop(van_heap)
+        cands = _feasible_next_trips(cur_node, tc, rem_v, sh_rem, open_shelters)
+        if not cands:
+            continue
+        # Rank candidates by priority + earliest shelter arrival; run bounded depth-2 lookahead on top-6
+        cands.sort(
+            key=lambda r: (
+                0 if (equity_mode and r[0] in trapped_set and r[0] not in out_served) else 1,
+                0 if (equity_mode and r[0] in trapped_set) else 1,
+                r[4],  # earliest shelter arrival maximizes further tail trips!
+                0 if r[0] not in out_served else 1,
+                -r[5],
+                r[0],
+            )
+        )
+        best_choice = None
+        best_score = None
+        for r in cands[:6]:
+            v, s, ta, load_end, sh_arr, take, out_e, in_e = r
+            t_u_g = 1 if (v in trapped_set and v not in out_served) else 0
+            t_p_g = 1 if v in trapped_set else 0
+            v_g = 1 if v not in out_served else 0
+            # Depth-2 lookahead on this van's remaining slack
+            chain_len = 1
+            best_t_u2, best_t_p2, best_v2, best_r2 = t_u_g, t_p_g, v_g, take
+            tc2 = sh_arr + DWELL_SHELTER_S
+            if tc2 + tau + DWELL_SHELTER_S <= H:
+                rem_v2 = dict(rem_v)
+                rem_v2[v] -= take
+                sh_rem2 = dict(sh_rem) if sh_rem is not None else None
+                open2 = set(open_shelters)
+                if sh_rem2 is not None:
+                    sh_rem2[s] -= take
+                    if sh_rem2[s] <= 0:
+                        open2.discard(s)
+                cands2 = _feasible_next_trips(s, tc2, rem_v2, sh_rem2, open2)
+                if cands2:
+                    chain_len = 2
+                    for r2 in cands2:
+                        v2, _, _, _, _, take2, _, _ = r2
+                        tu2 = t_u_g + (1 if (v2 in trapped_set and v2 not in out_served and v2 != v) else 0)
+                        tp2 = t_p_g + (1 if v2 in trapped_set else 0)
+                        vg2 = v_g + (1 if (v2 not in out_served and v2 != v) else 0)
+                        if (tu2, tp2, vg2, take + take2) > (best_t_u2, best_t_p2, best_v2, best_r2):
+                            best_t_u2, best_t_p2, best_v2, best_r2 = tu2, tp2, vg2, take + take2
+            if equity_mode:
+                sc = (best_t_u2, best_t_p2, chain_len, best_v2, best_r2, -sh_arr, -v)
+            else:
+                sc = (chain_len, best_v2, best_r2, -sh_arr, -v)
+            if best_score is None or sc > best_score:
+                best_score = sc
+                best_choice = r
+
+        assert best_choice is not None
+        v, s, ta, load_end, sh_arr, take, out_e, in_e = best_choice
+        rem_v[v] -= take
+        if sh_rem is not None:
+            sh_rem[s] -= take
+            if sh_rem[s] <= 0:
+                open_shelters.discard(s)
+        t_cnt += 1
+        out_res += take
+        out_served.add(v)
+        added += 1
+        out_trips.append(
+            CertifiedTrip(
+                van_id=fid,
+                trip_index=t_cnt,
+                start_node=cur_node,
+                depart_t=tc,
+                village=v,
+                village_name=ctx.snap.village_meta[v].name,
+                arrive_village_t=ta,
+                load_end_t=load_end,
+                depart_village_t=load_end,
+                shelter=s,
+                shelter_name=ctx.snap.shelter_meta[s].name,
+                arrive_shelter_t=sh_arr,
+                residents_transported=take,
+                outbound_edges=out_e,
+                inbound_edges=in_e,
+            )
+        )
+        heapq.heappush(van_heap, (sh_arr + DWELL_SHELTER_S, fid, s, t_cnt))
+
+    return out_trips, out_served, out_res, added
+
+
 def solve_exact_fleet_milp(
     ctx: FleetContext,
     g_def: DynamicGraph,
@@ -1035,6 +1415,9 @@ def solve_exact_fleet_milp(
     cfg_milp: MILPDispatcherConfig | None = None,
     baseline_incumbent: list[CertifiedTrip] | None = None,
     baseline_meta: dict | None = None,
+    trapped_set: set[int] | None = None,
+    abort_trip_ok_fn: Callable | None = None,
+    village_escape_lb: dict[int, int] | None = None,
 ) -> tuple[list[CertifiedTrip], set[int], int, dict]:
     """Solve exact multi-trip van dispatch on `g_def` using HiGHS MILP + dynamic certification."""
     cfg_m = cfg_milp or MILPDispatcherConfig()
@@ -1091,8 +1474,13 @@ def solve_exact_fleet_milp(
     v_opts: dict[int, list[tuple[int, int, int]]] = {}
     sh_hubs_set: set[int] = set()
 
+    trapped_s = trapped_set if trapped_set is not None else getattr(ctx, "baseline_trapped_villages", set())
+
     for v in ctx.threatened_villages:
         lb_a = v_lb_all.get(v, -1)
+        if village_escape_lb is not None and cfg.abort_safe_filter:
+            esc_v = village_escape_lb.get(v, -1)
+            lb_a = min(lb_a, esc_v + cfg.max_entrapment_exposure_s) if esc_v >= 0 else -1
         if lb_a < 0:
             continue
         min_ta0 = min(depot_t0[d][v] for d in uniq_depots)
@@ -1119,6 +1507,9 @@ def solve_exact_fleet_milp(
         for s in cand_s_ids:
             bg_s = get_sh_bg(s)
             lb_s = _village_lb_from_bg(g_def, B_def, v, bg_s)
+            if village_escape_lb is not None and cfg.abort_safe_filter:
+                esc_v = village_escape_lb.get(v, -1)
+                lb_s = min(lb_s, esc_v + cfg.max_entrapment_exposure_s) if esc_v >= 0 else -1
             if lb_s < min_ta0 + tau:
                 continue
             _, arr_s, _ = get_in(v, min_ta0 + tau, s)
@@ -1132,7 +1523,7 @@ def solve_exact_fleet_milp(
             v_opts[v] = opts
 
     if not act_vs:
-        return [], set(), 0, {"milp_mode": "empty", "milp_iters": 0, "milp_cuts": 0, "milp_wall_s": 0.0}
+        return [], set(), 0, {"milp_mode": "empty", "milp_iters": 0, "milp_cuts": 0, "tail_trips_added": 0, "milp_wall_s": 0.0}
 
     all_hubs = sorted(sh_hubs_set | set(uniq_depots))
     hub_dt0 = {h: (depot_t0[h] if h in depot_t0 else get_fwd(h, 0)[0]) for h in all_hubs}
@@ -1145,11 +1536,16 @@ def solve_exact_fleet_milp(
         tuple((v, tuple(v_opts[v])) for v in act_vs),
         tuple(depot_t0[d][v] for d in uniq_depots for v in act_vs),
         tuple(hub_dt0[h][v] for h in all_hubs for v in act_vs),
+        cfg.priority_mode,
+        cfg.tail_completion,
+        cfg.abort_safe_filter,
     )
     if (
         baseline_incumbent is not None
         and baseline_meta is not None
+        and not cfg.abort_safe_filter
         and baseline_meta.get("milp_cuts", 1) == 0
+        and baseline_meta.get("tail_trips_added", 0) == 0
         and baseline_meta.get("_milp_sig") == milp_sig
         and _verify_trips_valid_on_graph(g_def, B_def, baseline_incumbent)
     ):
@@ -1159,6 +1555,7 @@ def solve_exact_fleet_milp(
             "milp_mode": baseline_meta.get("milp_mode", "exact_grid_600s_lazy"),
             "milp_iters": 0,
             "milp_cuts": 0,
+            "tail_trips_added": 0,
             "milp_stage1_status": 0,
             "milp_stage2_status": baseline_meta.get("milp_stage2_status", 0),
             "milp_wall_s": 0.0,
@@ -1180,7 +1577,10 @@ def solve_exact_fleet_milp(
             get_fwd, get_in,
             round_up=False, init_step_s=init_step, cfg_milp=cfg_m,
             min_p_for_stage2=0,
+            trapped_set=trapped_s,
+            abort_trip_ok_fn=abort_trip_ok_fn,
         )
+        meta["tail_trips_added"] = 0
     else:
         grid_step_eff = (
             max(cfg_m.grid_step_s, 900)
@@ -1193,21 +1593,40 @@ def solve_exact_fleet_milp(
             get_fwd, get_in,
             round_up=True, init_step_s=grid_step_eff, cfg_milp=cfg_m,
             min_p_for_stage2=min_p_s2,
+            trapped_set=trapped_s,
+            abort_trip_ok_fn=abort_trip_ok_fn,
         )
+        if cfg.tail_completion:
+            trips, served_vs, res_tot, tail_added = _complete_continuous_tail(
+                ctx, g_def, B_def, best_g_all, v_lb_all, act_vs, v_opts,
+                depots_f, trips, served_vs, res_tot, get_fwd, get_in,
+                trapped_set=trapped_s,
+                abort_trip_ok_fn=abort_trip_ok_fn,
+            )
+            meta["tail_trips_added"] = tail_added
+        else:
+            meta["tail_trips_added"] = 0
+
     if baseline_incumbent is None:
         meta["_milp_sig"] = milp_sig
 
-    # Mathematical monotonicity safety guard (if HiGHS time limit ever stopped short of baseline incumbent,
-    # baseline trips are 100% valid on g_def under monotone onset delays — verify & preserve!)
+    # Mathematical monotonicity safety guard (if HiGHS time limit or grid rounding ever stopped short
+    # of baseline incumbent, baseline trips are 100% valid on g_def under monotone onset delays — verify & preserve!)
     if baseline_incumbent:
-        base_vs = {tr.village for tr in baseline_incumbent}
-        base_res = sum(tr.residents_transported for tr in baseline_incumbent)
-        base_arr = sum(tr.arrive_shelter_t for tr in baseline_incumbent)
-        cur_key = (len(trips), len(served_vs), res_tot, -sum(tr.arrive_shelter_t for tr in trips))
-        base_key = (len(baseline_incumbent), len(base_vs), base_res, -base_arr)
+        cur_key = trips_objective_key(trips, trapped_s, cfg.priority_mode)
+        base_key = trips_objective_key(baseline_incumbent, trapped_s, cfg.priority_mode)
         if base_key > cur_key and _verify_trips_valid_on_graph(g_def, B_def, baseline_incumbent):
-            meta["monotonicity_guard_used"] = True
-            return list(baseline_incumbent), set(base_vs), base_res, meta
+            if abort_trip_ok_fn is None or all(
+                abort_trip_ok_fn(
+                    tr.start_node, tr.depart_t, tr.outbound_edges, tr.village,
+                    tr.arrive_village_t, tr.load_end_t, tr.shelter, tr.inbound_edges, tr.arrive_shelter_t
+                )
+                for tr in baseline_incumbent
+            ):
+                base_vs = {tr.village for tr in baseline_incumbent}
+                base_res = sum(tr.residents_transported for tr in baseline_incumbent)
+                meta["monotonicity_guard_used"] = True
+                return list(baseline_incumbent), set(base_vs), base_res, meta
     meta["monotonicity_guard_used"] = False
     return trips, served_vs, res_tot, meta
 
@@ -1219,16 +1638,21 @@ def solve_exact_fleet_milp(
 def solve_brute_force_multi_trip(
     ctx: FleetContext,
     g_def: DynamicGraph,
-) -> tuple[int, int, int, int]:
+    *,
+    trapped_set: set[int] | None = None,
+) -> tuple[int, ...]:
     """Exhaustive exact multi-trip scheduling oracle over all valid van-village-shelter
-    trip sequences on `g_def`. Returns exact optimal lexicographic tuple:
-    (certified_pickups, unique_villages_served, residents_transported, -total_arrival_time)."""
+    trip sequences on `g_def`. Returns exact optimal lexicographic tuple matching `ctx.cfg.priority_mode`:
+    - throughput_first:     (certified_pickups, unique_villages_served, residents_transported, -total_arrival_time)
+    - trapped_equity_first: (trapped_villages_rescued, trapped_pickups, certified_pickups, unique_villages_served, residents_transported, -total_arrival_time)."""
     cfg = ctx.cfg
     H = g_def.H
     F = cfg.F
     C_van = cfg.C_van
     tau = cfg.tau_load
     sh_con = cfg.shelter_constrained
+    equity_mode = (cfg.priority_mode == "trapped_equity_first")
+    trapped_s = trapped_set if trapped_set is not None else getattr(ctx, "baseline_trapped_villages", set())
     all_sh = sorted(ctx.snap.task.shelters)
     depots_f = [ctx.snap.staging_depots[f % len(ctx.snap.staging_depots)] for f in range(F)]
 
@@ -1251,12 +1675,15 @@ def solve_brute_force_multi_trip(
         return in_cache[k]
 
     vs = list(ctx.threatened_villages)
+    trapped_mask_all = sum((1 << vi) for vi, v in enumerate(vs) if v in trapped_s)
+    is_trapped_vi = [v in trapped_s for v in vs]
     init_rem_v = tuple(ctx.snap.village_meta[v].demand_residents for v in vs)
     max_visits_v = tuple(math.ceil(ctx.snap.village_meta[v].demand_residents / C_van) for v in vs)
     init_visits_v = tuple(0 for _ in vs)
     init_rem_s = tuple(ctx.snap.shelter_meta[s].capacity for s in all_sh) if sh_con else None
 
-    memo: dict[tuple, tuple[int, int, int, int]] = {}
+    memo: dict[tuple, tuple[int, ...]] = {}
+    neg_inf_ret = (-1, -1, -1, -1, -1, -INF_TIME) if equity_mode else (-1, -1, -1, -INF_TIME)
 
     def _dfs(
         vans: tuple[tuple[int, int], ...],
@@ -1264,7 +1691,7 @@ def solve_brute_force_multi_trip(
         visits_v: tuple[int, ...],
         rem_s: tuple[int, ...] | None,
         served_mask: int,
-    ) -> tuple[int, int, int, int]:
+    ) -> tuple[int, ...]:
         active_idx = -1
         best_t = H + 1
         for i, (t_r, _n) in enumerate(vans):
@@ -1272,12 +1699,13 @@ def solve_brute_force_multi_trip(
                 best_t = t_r
                 active_idx = i
         if active_idx == -1:
-            # Verify anti-splitting consistency: if visits_v[vi] >= 2, carried >= C_van*(visits-1)+1
             for vi in range(len(vs)):
                 if visits_v[vi] >= 2:
                     carried = init_rem_v[vi] - rem_v[vi]
                     if carried < C_van * (visits_v[vi] - 1) + 1:
-                        return (-1, -1, -1, -INF_TIME)
+                        return neg_inf_ret
+            if equity_mode:
+                return (bin(served_mask & trapped_mask_all).count("1"), 0, 0, bin(served_mask).count("1"), 0, 0)
             return (0, bin(served_mask).count("1"), 0, 0)
 
         key = (tuple(sorted(vans)), rem_v, visits_v, rem_s, served_mask)
@@ -1323,7 +1751,11 @@ def solve_brute_force_multi_trip(
                 sub = _dfs(tuple(nxt_vans), tuple(nxt_rem_v), tuple(nxt_vis), nxt_rem_s, served_mask | (1 << vi))
                 if sub[0] < 0:
                     continue
-                cand = (sub[0] + 1, sub[1], sub[2] + take, sub[3] - sh_arr)
+                if equity_mode:
+                    tp_inc = 1 if is_trapped_vi[vi] else 0
+                    cand = (sub[0], sub[1] + tp_inc, sub[2] + 1, sub[3], sub[4] + take, sub[5] - sh_arr)
+                else:
+                    cand = (sub[0] + 1, sub[1], sub[2] + take, sub[3] - sh_arr)
                 if cand > best_sub:
                     best_sub = cand
 

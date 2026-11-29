@@ -45,6 +45,9 @@ def build_coupled_certificate(
     is_exact_minimal_delta: bool = True,
     target_vdep: int | None = None,
     metadata: dict | None = None,
+    include_abort_safety: bool = False,
+    g_15x: DynamicGraph | None = None,
+    g_20x: DynamicGraph | None = None,
 ) -> dict:
     """Build a complete self-contained JSON certificate proving:
     (i)  baseline round-trip pickup is infeasible or expires at T_0, and
@@ -107,6 +110,11 @@ def build_coupled_certificate(
             "witness_round_trip": wit_def,
         },
     }
+    if include_abort_safety:
+        from .abort_safety import analyze_trip_abort_safety
+        cert["abort_safety"] = analyze_trip_abort_safety(
+            g, g_def, wit_def, shelters, g_15x=g_15x, g_20x=g_20x
+        )
     if metadata:
         cert["metadata"] = metadata
     return cert

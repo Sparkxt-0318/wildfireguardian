@@ -1,0 +1,4015 @@
+{
+  "schema": "wfg-part6-rolling-horizon-recourse-v1",
+  "total_wall_s": 554.4,
+  "n_snapshots": 8,
+  "n_surprise_scenarios_per_snapshot": 4,
+  "total_policy_runs": 32,
+  "aggregate_by_policy": {
+    "O1_static_nominal": {
+      "total_pickups": 390,
+      "total_residents": 2805,
+      "total_unique_villages": 270,
+      "total_trapped_rescued": 0,
+      "total_entrapped_vans": 34,
+      "scenarios_with_entrapment": 20,
+      "total_aborted_safely": 4,
+      "total_route_blocked_disruptions": 38
+    },
+    "O2_reactive_replan": {
+      "total_pickups": 588,
+      "total_residents": 4272,
+      "total_unique_villages": 396,
+      "total_trapped_rescued": 0,
+      "total_entrapped_vans": 2,
+      "scenarios_with_entrapment": 2,
+      "total_aborted_safely": 3,
+      "total_route_blocked_disruptions": 5
+    },
+    "O3_proactive_robust_pnr": {
+      "total_pickups": 556,
+      "total_residents": 4001,
+      "total_unique_villages": 372,
+      "total_trapped_rescued": 0,
+      "total_entrapped_vans": 0,
+      "scenarios_with_entrapment": 0,
+      "total_aborted_safely": 0,
+      "total_route_blocked_disruptions": 0
+    }
+  },
+  "aggregate_by_scenario": {
+    "S1a_accel_1.5x": {
+      "O1_static_nominal": {
+        "total_pickups": 51,
+        "total_residents": 388,
+        "total_entrapped_vans": 14,
+        "scenarios_with_entrapment": 8,
+        "total_aborted_safely": 2,
+        "total_route_blocked_disruptions": 16
+      },
+      "O2_reactive_replan": {
+        "total_pickups": 134,
+        "total_residents": 986,
+        "total_entrapped_vans": 0,
+        "scenarios_with_entrapment": 0,
+        "total_aborted_safely": 1,
+        "total_route_blocked_disruptions": 1
+      },
+      "O3_proactive_robust_pnr": {
+        "total_pickups": 134,
+        "total_residents": 971,
+        "total_entrapped_vans": 0,
+        "scenarios_with_entrapment": 0,
+        "total_aborted_safely": 0,
+        "total_route_blocked_disruptions": 0
+      }
+    },
+    "S1b_accel_2.0x": {
+      "O1_static_nominal": {
+        "total_pickups": 38,
+        "total_residents": 291,
+        "total_entrapped_vans": 16,
+        "scenarios_with_entrapment": 8,
+        "total_aborted_safely": 0,
+        "total_route_blocked_disruptions": 16
+      },
+      "O2_reactive_replan": {
+        "total_pickups": 109,
+        "total_residents": 825,
+        "total_entrapped_vans": 0,
+        "scenarios_with_entrapment": 0,
+        "total_aborted_safely": 1,
+        "total_route_blocked_disruptions": 1
+      },
+      "O3_proactive_robust_pnr": {
+        "total_pickups": 112,
+        "total_residents": 822,
+        "total_entrapped_vans": 0,
+        "scenarios_with_entrapment": 0,
+        "total_aborted_safely": 0,
+        "total_route_blocked_disruptions": 0
+      }
+    },
+    "S2_hold_collapse": {
+      "O1_static_nominal": {
+        "total_pickups": 171,
+        "total_residents": 1214,
+        "total_entrapped_vans": 1,
+        "scenarios_with_entrapment": 1,
+        "total_aborted_safely": 0,
+        "total_route_blocked_disruptions": 1
+      },
+      "O2_reactive_replan": {
+        "total_pickups": 172,
+        "total_residents": 1223,
+        "total_entrapped_vans": 1,
+        "scenarios_with_entrapment": 1,
+        "total_aborted_safely": 0,
+        "total_route_blocked_disruptions": 1
+      },
+      "O3_proactive_robust_pnr": {
+        "total_pickups": 136,
+        "total_residents": 966,
+        "total_entrapped_vans": 0,
+        "scenarios_with_entrapment": 0,
+        "total_aborted_safely": 0,
+        "total_route_blocked_disruptions": 0
+      }
+    },
+    "S3_early_block_20m": {
+      "O1_static_nominal": {
+        "total_pickups": 130,
+        "total_residents": 912,
+        "total_entrapped_vans": 3,
+        "scenarios_with_entrapment": 3,
+        "total_aborted_safely": 2,
+        "total_route_blocked_disruptions": 5
+      },
+      "O2_reactive_replan": {
+        "total_pickups": 173,
+        "total_residents": 1238,
+        "total_entrapped_vans": 1,
+        "scenarios_with_entrapment": 1,
+        "total_aborted_safely": 1,
+        "total_route_blocked_disruptions": 2
+      },
+      "O3_proactive_robust_pnr": {
+        "total_pickups": 174,
+        "total_residents": 1242,
+        "total_entrapped_vans": 0,
+        "scenarios_with_entrapment": 0,
+        "total_aborted_safely": 0,
+        "total_route_blocked_disruptions": 0
+      }
+    }
+  },
+  "runs_throughput_first": [
+    {
+      "event": "uiseong_andong_2025",
+      "snapshot_id": "uiseong_fire_discs_20250325T0300Z_1200KST",
+      "issue_label": "2025-03-25 12:00 KST (fire_discs)",
+      "human_review_required": true,
+      "priority_mode": "throughput_first",
+      "o1_o2_nominal_holds_s": {
+        "7": 363,
+        "45": 933
+      },
+      "o3_robust_holds_s": {
+        "81": 900,
+        "90": 1
+      },
+      "o3_robust_class": "ROBUST_3OF3",
+      "o3_prestage_hubs": [
+        7176,
+        13953
+      ],
+      "s3_surprise_corridor": {
+        "corridor_id": 0,
+        "name": "G3r_1000m:0",
+        "t_shock_s": 909
+      },
+      "pre_shock_pnr_summary": {
+        "nominal_trips": 15,
+        "nominal_exposed_hold_collapse_trips": 7,
+        "nominal_exposed_2_0x_trips": 14,
+        "nominal_max_exposure_hold_s": 1153,
+        "nominal_max_exposure_2_0x_s": 2209,
+        "o3_trips": 7,
+        "o3_exposed_hold_collapse_trips": 0,
+        "o3_exposed_2_0x_trips": 0,
+        "o3_max_exposure_hold_s": 0,
+        "o3_max_exposure_2_0x_s": 0
+      },
+      "scenarios": {
+        "S1a_accel_1.5x": {
+          "O1_static_nominal": {
+            "certified_pickups": 2,
+            "unique_villages_served": 2,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 16,
+            "entrapped_vans": 2,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 2,
+            "entrapment_events": [
+              {
+                "van_id": 0,
+                "phase": "blocked_load",
+                "node": 23042,
+                "t": 2834,
+                "village": "관덕리"
+              },
+              {
+                "van_id": 1,
+                "phase": "blocked_out",
+                "node": 6401,
+                "t": 6033,
+                "village": "장림리"
+              }
+            ],
+            "post_shock_replan_wall_s": 0.0,
+            "shock_meta": {
+              "surprise": "S1_accel_1.5x",
+              "t_shock": 1800,
+              "alpha": 1.5,
+              "surviving_holds": {
+                "7": 363,
+                "45": 933
+              },
+              "failed_holds": [],
+              "applicable": true
+            },
+            "deployed_holds_s": {
+              "7": 363,
+              "45": 933
+            },
+            "pre_shock_planned_trips": 15
+          },
+          "O2_reactive_replan": {
+            "certified_pickups": 11,
+            "unique_villages_served": 7,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 73,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 1,
+            "route_blocked_disruptions": 1,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 0.7266,
+            "shock_meta": {
+              "surprise": "S1_accel_1.5x",
+              "t_shock": 1800,
+              "alpha": 1.5,
+              "surviving_holds": {
+                "7": 363,
+                "45": 933
+              },
+              "failed_holds": [],
+              "applicable": true
+            },
+            "deployed_holds_s": {
+              "7": 363,
+              "45": 933
+            },
+            "pre_shock_planned_trips": 15
+          },
+          "O3_proactive_robust_pnr": {
+            "certified_pickups": 11,
+            "unique_villages_served": 7,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 72,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 0.7638,
+            "shock_meta": {
+              "surprise": "S1_accel_1.5x",
+              "t_shock": 1800,
+              "alpha": 1.5,
+              "surviving_holds": {
+                "81": 900,
+                "90": 1
+              },
+              "failed_holds": [],
+              "applicable": true
+            },
+            "deployed_holds_s": {
+              "81": 900,
+              "90": 1
+            },
+            "pre_shock_planned_trips": 7
+          }
+        },
+        "S1b_accel_2.0x": {
+          "O1_static_nominal": {
+            "certified_pickups": 2,
+            "unique_villages_served": 2,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 16,
+            "entrapped_vans": 2,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 2,
+            "entrapment_events": [
+              {
+                "van_id": 0,
+                "phase": "blocked_load",
+                "node": 23042,
+                "t": 2576,
+                "village": "관덕리"
+              },
+              {
+                "van_id": 1,
+                "phase": "blocked_out",
+                "node": 6387,
+                "t": 5983,
+                "village": "장림리"
+              }
+            ],
+            "post_shock_replan_wall_s": 0.0,
+            "shock_meta": {
+              "surprise": "S1_accel_2.0x",
+              "t_shock": 1800,
+              "alpha": 2.0,
+              "surviving_holds": {
+                "7": 363,
+                "45": 933
+              },
+              "failed_holds": [],
+              "applicable": true
+            },
+            "deployed_holds_s": {
+              "7": 363,
+              "45": 933
+            },
+            "pre_shock_planned_trips": 15
+          },
+          "O2_reactive_replan": {
+            "certified_pickups": 9,
+            "unique_villages_served": 7,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 64,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 1,
+            "route_blocked_disruptions": 1,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 0.6774,
+            "shock_meta": {
+              "surprise": "S1_accel_2.0x",
+              "t_shock": 1800,
+              "alpha": 2.0,
+              "surviving_holds": {
+                "7": 363,
+                "45": 933
+              },
+              "failed_holds": [],
+              "applicable": true
+            },
+            "deployed_holds_s": {
+              "7": 363,
+              "45": 933
+            },
+            "pre_shock_planned_trips": 15
+          },
+          "O3_proactive_robust_pnr": {
+            "certified_pickups": 9,
+            "unique_villages_served": 6,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 59,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 0.6663,
+            "shock_meta": {
+              "surprise": "S1_accel_2.0x",
+              "t_shock": 1800,
+              "alpha": 2.0,
+              "surviving_holds": {
+                "81": 900,
+                "90": 1
+              },
+              "failed_holds": [],
+              "applicable": true
+            },
+            "deployed_holds_s": {
+              "81": 900,
+              "90": 1
+            },
+            "pre_shock_planned_trips": 7
+          }
+        },
+        "S2_hold_collapse": {
+          "O1_static_nominal": {
+            "certified_pickups": 8,
+            "unique_villages_served": 7,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 57,
+            "entrapped_vans": 1,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 1,
+            "entrapment_events": [
+              {
+                "van_id": 0,
+                "phase": "blocked_in",
+                "node": 23040,
+                "t": 2949,
+                "village": "관덕리"
+              }
+            ],
+            "post_shock_replan_wall_s": 0.0,
+            "shock_meta": {
+              "surprise": "S2_hold_collapse",
+              "t_shock": 2769,
+              "collapsed_corridor": 7,
+              "collapsed_corridor_name": "G3r_1000m:7",
+              "nominal_hold_s": 363,
+              "collapsed_at_elapsed_hold_s": 182,
+              "applicable": true
+            },
+            "deployed_holds_s": {
+              "7": 363,
+              "45": 933
+            },
+            "pre_shock_planned_trips": 15
+          },
+          "O2_reactive_replan": {
+            "certified_pickups": 9,
+            "unique_villages_served": 7,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 65,
+            "entrapped_vans": 1,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 1,
+            "entrapment_events": [
+              {
+                "van_id": 0,
+                "phase": "in_transit_loading",
+                "node": 23042,
+                "t": 2769,
+                "village": "관덕리"
+              }
+            ],
+            "post_shock_replan_wall_s": 0.6988,
+            "shock_meta": {
+              "surprise": "S2_hold_collapse",
+              "t_shock": 2769,
+              "collapsed_corridor": 7,
+              "collapsed_corridor_name": "G3r_1000m:7",
+              "nominal_hold_s": 363,
+              "collapsed_at_elapsed_hold_s": 182,
+              "applicable": true
+            },
+            "deployed_holds_s": {
+              "7": 363,
+              "45": 933
+            },
+            "pre_shock_planned_trips": 15
+          },
+          "O3_proactive_robust_pnr": {
+            "certified_pickups": 11,
+            "unique_villages_served": 6,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 70,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 0.5234,
+            "shock_meta": {
+              "surprise": "S2_hold_collapse",
+              "t_shock": 12372,
+              "collapsed_corridor": 81,
+              "collapsed_corridor_name": "G3r_1000m:81",
+              "nominal_hold_s": 900,
+              "collapsed_at_elapsed_hold_s": 450,
+              "applicable": true
+            },
+            "deployed_holds_s": {
+              "81": 900,
+              "90": 1
+            },
+            "pre_shock_planned_trips": 9
+          }
+        },
+        "S3_early_block_20m": {
+          "O1_static_nominal": {
+            "certified_pickups": 7,
+            "unique_villages_served": 7,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 42,
+            "entrapped_vans": 1,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 1,
+            "entrapment_events": [
+              {
+                "van_id": 1,
+                "phase": "blocked_out",
+                "node": 6701,
+                "t": 1016,
+                "village": "하화리"
+              }
+            ],
+            "post_shock_replan_wall_s": 0.0,
+            "shock_meta": {
+              "surprise": "S3_early_block_20m",
+              "t_shock": 909,
+              "target_corridor": 0,
+              "target_corridor_name": "G3r_1000m:0",
+              "early_shift_s": 1200,
+              "applicable": true
+            },
+            "deployed_holds_s": {
+              "7": 363,
+              "45": 933
+            },
+            "pre_shock_planned_trips": 15
+          },
+          "O2_reactive_replan": {
+            "certified_pickups": 9,
+            "unique_villages_served": 6,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 61,
+            "entrapped_vans": 1,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 1,
+            "entrapment_events": [
+              {
+                "van_id": 1,
+                "phase": "in_transit_outbound",
+                "node": 6686,
+                "t": 912,
+                "village": "하화리"
+              }
+            ],
+            "post_shock_replan_wall_s": 0.7423,
+            "shock_meta": {
+              "surprise": "S3_early_block_20m",
+              "t_shock": 909,
+              "target_corridor": 0,
+              "target_corridor_name": "G3r_1000m:0",
+              "early_shift_s": 1200,
+              "applicable": true
+            },
+            "deployed_holds_s": {
+              "7": 363,
+              "45": 933
+            },
+            "pre_shock_planned_trips": 15
+          },
+          "O3_proactive_robust_pnr": {
+            "certified_pickups": 13,
+            "unique_villages_served": 8,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 85,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 0.8351,
+            "shock_meta": {
+              "surprise": "S3_early_block_20m",
+              "t_shock": 909,
+              "target_corridor": 0,
+              "target_corridor_name": "G3r_1000m:0",
+              "early_shift_s": 1200,
+              "applicable": true
+            },
+            "deployed_holds_s": {
+              "81": 900,
+              "90": 1
+            },
+            "pre_shock_planned_trips": 7
+          }
+        }
+      },
+      "wall_s": 17.25
+    },
+    {
+      "event": "uiseong_andong_2025",
+      "snapshot_id": "uiseong_fire_discs_20250325T0500Z_1400KST",
+      "issue_label": "2025-03-25 14:00 KST (fire_discs)",
+      "human_review_required": true,
+      "priority_mode": "throughput_first",
+      "o1_o2_nominal_holds_s": {},
+      "o3_robust_holds_s": {
+        "38": 900
+      },
+      "o3_robust_class": "ROBUST_3OF3",
+      "o3_prestage_hubs": [
+        7176,
+        13953
+      ],
+      "s3_surprise_corridor": {
+        "corridor_id": 22,
+        "name": "경북대로 (G3r_1000m:22)",
+        "t_shock_s": 2878
+      },
+      "pre_shock_pnr_summary": {
+        "nominal_trips": 15,
+        "nominal_exposed_hold_collapse_trips": 7,
+        "nominal_exposed_2_0x_trips": 13,
+        "nominal_max_exposure_hold_s": 1153,
+        "nominal_max_exposure_2_0x_s": 1587,
+        "o3_trips": 6,
+        "o3_exposed_hold_collapse_trips": 0,
+        "o3_exposed_2_0x_trips": 0,
+        "o3_max_exposure_hold_s": 0,
+        "o3_max_exposure_2_0x_s": 0
+      },
+      "scenarios": {
+        "S1a_accel_1.5x": {
+          "O1_static_nominal": {
+            "certified_pickups": 2,
+            "unique_villages_served": 2,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 16,
+            "entrapped_vans": 2,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 2,
+            "entrapment_events": [
+              {
+                "van_id": 0,
+                "phase": "blocked_in",
+                "node": 21674,
+                "t": 4807,
+                "village": "광연리"
+              },
+              {
+                "van_id": 1,
+                "phase": "blocked_in",
+                "node": 289,
+                "t": 3824,
+                "village": "세촌리"
+              }
+            ],
+            "post_shock_replan_wall_s": 0.0,
+            "shock_meta": {
+              "surprise": "S1_accel_1.5x",
+              "t_shock": 1800,
+              "alpha": 1.5,
+              "surviving_holds": {},
+              "failed_holds": [],
+              "applicable": true
+            },
+            "deployed_holds_s": {},
+            "pre_shock_planned_trips": 15
+          },
+          "O2_reactive_replan": {
+            "certified_pickups": 11,
+            "unique_villages_served": 8,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 80,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 0.7664,
+            "shock_meta": {
+              "surprise": "S1_accel_1.5x",
+              "t_shock": 1800,
+              "alpha": 1.5,
+              "surviving_holds": {},
+              "failed_holds": [],
+              "applicable": true
+            },
+            "deployed_holds_s": {},
+            "pre_shock_planned_trips": 15
+          },
+          "O3_proactive_robust_pnr": {
+            "certified_pickups": 11,
+            "unique_villages_served": 8,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 80,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 0.7492,
+            "shock_meta": {
+              "surprise": "S1_accel_1.5x",
+              "t_shock": 1800,
+              "alpha": 1.5,
+              "surviving_holds": {
+                "38": 900
+              },
+              "failed_holds": [],
+              "applicable": true
+            },
+            "deployed_holds_s": {
+              "38": 900
+            },
+            "pre_shock_planned_trips": 6
+          }
+        },
+        "S1b_accel_2.0x": {
+          "O1_static_nominal": {
+            "certified_pickups": 2,
+            "unique_villages_served": 2,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 16,
+            "entrapped_vans": 2,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 2,
+            "entrapment_events": [
+              {
+                "van_id": 0,
+                "phase": "blocked_out",
+                "node": 14991,
+                "t": 3975,
+                "village": "광연리"
+              },
+              {
+                "van_id": 1,
+                "phase": "blocked_in",
+                "node": 289,
+                "t": 3824,
+                "village": "세촌리"
+              }
+            ],
+            "post_shock_replan_wall_s": 0.0,
+            "shock_meta": {
+              "surprise": "S1_accel_2.0x",
+              "t_shock": 1800,
+              "alpha": 2.0,
+              "surviving_holds": {},
+              "failed_holds": [],
+              "applicable": true
+            },
+            "deployed_holds_s": {},
+            "pre_shock_planned_trips": 15
+          },
+          "O2_reactive_replan": {
+            "certified_pickups": 9,
+            "unique_villages_served": 7,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 68,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 0.7234,
+            "shock_meta": {
+              "surprise": "S1_accel_2.0x",
+              "t_shock": 1800,
+              "alpha": 2.0,
+              "surviving_holds": {},
+              "failed_holds": [],
+              "applicable": true
+            },
+            "deployed_holds_s": {},
+            "pre_shock_planned_trips": 15
+          },
+          "O3_proactive_robust_pnr": {
+            "certified_pickups": 10,
+            "unique_villages_served": 8,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 72,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 0.6017,
+            "shock_meta": {
+              "surprise": "S1_accel_2.0x",
+              "t_shock": 1800,
+              "alpha": 2.0,
+              "surviving_holds": {
+                "38": 900
+              },
+              "failed_holds": [],
+              "applicable": true
+            },
+            "deployed_holds_s": {
+              "38": 900
+            },
+            "pre_shock_planned_trips": 6
+          }
+        },
+        "S2_hold_collapse": {
+          "O1_static_nominal": {
+            "certified_pickups": 15,
+            "unique_villages_served": 8,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 94,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 0.0,
+            "shock_meta": {
+              "surprise": "S2_hold_collapse",
+              "t_shock": 1800,
+              "collapsed_corridor": null,
+              "collapsed_corridor_name": null,
+              "applicable": false
+            },
+            "deployed_holds_s": {},
+            "pre_shock_planned_trips": 15
+          },
+          "O2_reactive_replan": {
+            "certified_pickups": 15,
+            "unique_villages_served": 8,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 94,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 0.9139,
+            "shock_meta": {
+              "surprise": "S2_hold_collapse",
+              "t_shock": 1800,
+              "collapsed_corridor": null,
+              "collapsed_corridor_name": null,
+              "applicable": false
+            },
+            "deployed_holds_s": {},
+            "pre_shock_planned_trips": 15
+          },
+          "O3_proactive_robust_pnr": {
+            "certified_pickups": 11,
+            "unique_villages_served": 7,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 74,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 0.6217,
+            "shock_meta": {
+              "surprise": "S2_hold_collapse",
+              "t_shock": 6322,
+              "collapsed_corridor": 38,
+              "collapsed_corridor_name": "G3r_1000m:38",
+              "nominal_hold_s": 900,
+              "collapsed_at_elapsed_hold_s": 450,
+              "applicable": true
+            },
+            "deployed_holds_s": {
+              "38": 900
+            },
+            "pre_shock_planned_trips": 5
+          }
+        },
+        "S3_early_block_20m": {
+          "O1_static_nominal": {
+            "certified_pickups": 8,
+            "unique_villages_served": 7,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 51,
+            "entrapped_vans": 1,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 1,
+            "entrapment_events": [
+              {
+                "van_id": 1,
+                "phase": "blocked_in",
+                "node": 289,
+                "t": 3824,
+                "village": "세촌리"
+              }
+            ],
+            "post_shock_replan_wall_s": 0.0,
+            "shock_meta": {
+              "surprise": "S3_early_block_20m",
+              "t_shock": 2878,
+              "target_corridor": 22,
+              "target_corridor_name": "경북대로 (G3r_1000m:22)",
+              "early_shift_s": 1200,
+              "applicable": true
+            },
+            "deployed_holds_s": {},
+            "pre_shock_planned_trips": 15
+          },
+          "O2_reactive_replan": {
+            "certified_pickups": 14,
+            "unique_villages_served": 8,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 90,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 1,
+            "route_blocked_disruptions": 1,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 0.8891,
+            "shock_meta": {
+              "surprise": "S3_early_block_20m",
+              "t_shock": 2878,
+              "target_corridor": 22,
+              "target_corridor_name": "경북대로 (G3r_1000m:22)",
+              "early_shift_s": 1200,
+              "applicable": true
+            },
+            "deployed_holds_s": {},
+            "pre_shock_planned_trips": 15
+          },
+          "O3_proactive_robust_pnr": {
+            "certified_pickups": 14,
+            "unique_villages_served": 8,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 90,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 0.8755,
+            "shock_meta": {
+              "surprise": "S3_early_block_20m",
+              "t_shock": 2878,
+              "target_corridor": 22,
+              "target_corridor_name": "경북대로 (G3r_1000m:22)",
+              "early_shift_s": 1200,
+              "applicable": true
+            },
+            "deployed_holds_s": {
+              "38": 900
+            },
+            "pre_shock_planned_trips": 6
+          }
+        }
+      },
+      "wall_s": 14.95
+    },
+    {
+      "event": "uiseong_andong_2025",
+      "snapshot_id": "uiseong_choi_raster_20250325T0900Z_1800KST",
+      "issue_label": "2025-03-25 18:00 KST (choi_raster)",
+      "human_review_required": true,
+      "priority_mode": "throughput_first",
+      "o1_o2_nominal_holds_s": {},
+      "o3_robust_holds_s": {
+        "135": 1812
+      },
+      "o3_robust_class": "ROBUST_2OF3",
+      "o3_prestage_hubs": [
+        15486,
+        7176
+      ],
+      "s3_surprise_corridor": {
+        "corridor_id": 39,
+        "name": "경북대로 (G3r_1000m:39)",
+        "t_shock_s": 9062
+      },
+      "pre_shock_pnr_summary": {
+        "nominal_trips": 23,
+        "nominal_exposed_hold_collapse_trips": 2,
+        "nominal_exposed_2_0x_trips": 15,
+        "nominal_max_exposure_hold_s": 1152,
+        "nominal_max_exposure_2_0x_s": 2209,
+        "o3_trips": 14,
+        "o3_exposed_hold_collapse_trips": 0,
+        "o3_exposed_2_0x_trips": 0,
+        "o3_max_exposure_hold_s": 0,
+        "o3_max_exposure_2_0x_s": 0
+      },
+      "scenarios": {
+        "S1a_accel_1.5x": {
+          "O1_static_nominal": {
+            "certified_pickups": 10,
+            "unique_villages_served": 7,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 72,
+            "entrapped_vans": 2,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 2,
+            "entrapment_events": [
+              {
+                "van_id": 0,
+                "phase": "blocked_out",
+                "node": 22380,
+                "t": 14753,
+                "village": "신덕리"
+              },
+              {
+                "van_id": 1,
+                "phase": "blocked_load",
+                "node": 6657,
+                "t": 11007,
+                "village": "세촌리"
+              }
+            ],
+            "post_shock_replan_wall_s": 0.0,
+            "shock_meta": {
+              "surprise": "S1_accel_1.5x",
+              "t_shock": 1800,
+              "alpha": 1.5,
+              "surviving_holds": {},
+              "failed_holds": [],
+              "applicable": true
+            },
+            "deployed_holds_s": {},
+            "pre_shock_planned_trips": 23
+          },
+          "O2_reactive_replan": {
+            "certified_pickups": 18,
+            "unique_villages_served": 9,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 123,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 1.4446,
+            "shock_meta": {
+              "surprise": "S1_accel_1.5x",
+              "t_shock": 1800,
+              "alpha": 1.5,
+              "surviving_holds": {},
+              "failed_holds": [],
+              "applicable": true
+            },
+            "deployed_holds_s": {},
+            "pre_shock_planned_trips": 23
+          },
+          "O3_proactive_robust_pnr": {
+            "certified_pickups": 19,
+            "unique_villages_served": 10,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 131,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 0.8666,
+            "shock_meta": {
+              "surprise": "S1_accel_1.5x",
+              "t_shock": 1800,
+              "alpha": 1.5,
+              "surviving_holds": {
+                "135": 1812
+              },
+              "failed_holds": [],
+              "applicable": true
+            },
+            "deployed_holds_s": {
+              "135": 1812
+            },
+            "pre_shock_planned_trips": 14
+          }
+        },
+        "S1b_accel_2.0x": {
+          "O1_static_nominal": {
+            "certified_pickups": 8,
+            "unique_villages_served": 6,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 60,
+            "entrapped_vans": 2,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 2,
+            "entrapment_events": [
+              {
+                "van_id": 0,
+                "phase": "blocked_out",
+                "node": 10045,
+                "t": 11229,
+                "village": "동변리"
+              },
+              {
+                "van_id": 1,
+                "phase": "blocked_out",
+                "node": 4748,
+                "t": 8435,
+                "village": "명진리"
+              }
+            ],
+            "post_shock_replan_wall_s": 0.0,
+            "shock_meta": {
+              "surprise": "S1_accel_2.0x",
+              "t_shock": 1800,
+              "alpha": 2.0,
+              "surviving_holds": {},
+              "failed_holds": [],
+              "applicable": true
+            },
+            "deployed_holds_s": {},
+            "pre_shock_planned_trips": 23
+          },
+          "O2_reactive_replan": {
+            "certified_pickups": 15,
+            "unique_villages_served": 7,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 99,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 0.7117,
+            "shock_meta": {
+              "surprise": "S1_accel_2.0x",
+              "t_shock": 1800,
+              "alpha": 2.0,
+              "surviving_holds": {},
+              "failed_holds": [],
+              "applicable": true
+            },
+            "deployed_holds_s": {},
+            "pre_shock_planned_trips": 23
+          },
+          "O3_proactive_robust_pnr": {
+            "certified_pickups": 16,
+            "unique_villages_served": 8,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 110,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 0.814,
+            "shock_meta": {
+              "surprise": "S1_accel_2.0x",
+              "t_shock": 1800,
+              "alpha": 2.0,
+              "surviving_holds": {
+                "135": 1812
+              },
+              "failed_holds": [],
+              "applicable": true
+            },
+            "deployed_holds_s": {
+              "135": 1812
+            },
+            "pre_shock_planned_trips": 14
+          }
+        },
+        "S2_hold_collapse": {
+          "O1_static_nominal": {
+            "certified_pickups": 23,
+            "unique_villages_served": 11,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 151,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 0.0,
+            "shock_meta": {
+              "surprise": "S2_hold_collapse",
+              "t_shock": 1800,
+              "collapsed_corridor": null,
+              "collapsed_corridor_name": null,
+              "applicable": false
+            },
+            "deployed_holds_s": {},
+            "pre_shock_planned_trips": 23
+          },
+          "O2_reactive_replan": {
+            "certified_pickups": 23,
+            "unique_villages_served": 11,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 152,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 2.9251,
+            "shock_meta": {
+              "surprise": "S2_hold_collapse",
+              "t_shock": 1800,
+              "collapsed_corridor": null,
+              "collapsed_corridor_name": null,
+              "applicable": false
+            },
+            "deployed_holds_s": {},
+            "pre_shock_planned_trips": 23
+          },
+          "O3_proactive_robust_pnr": {
+            "certified_pickups": 21,
+            "unique_villages_served": 10,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 140,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 0.0,
+            "shock_meta": {
+              "surprise": "S2_hold_collapse",
+              "t_shock": 28977,
+              "collapsed_corridor": 135,
+              "collapsed_corridor_name": "경동로 (G3r_1000m:135)",
+              "nominal_hold_s": 1812,
+              "collapsed_at_elapsed_hold_s": 906,
+              "applicable": true
+            },
+            "deployed_holds_s": {
+              "135": 1812
+            },
+            "pre_shock_planned_trips": 21
+          }
+        },
+        "S3_early_block_20m": {
+          "O1_static_nominal": {
+            "certified_pickups": 23,
+            "unique_villages_served": 11,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 151,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 0.0,
+            "shock_meta": {
+              "surprise": "S3_early_block_20m",
+              "t_shock": 9062,
+              "target_corridor": 39,
+              "target_corridor_name": "경북대로 (G3r_1000m:39)",
+              "early_shift_s": 1200,
+              "applicable": true
+            },
+            "deployed_holds_s": {},
+            "pre_shock_planned_trips": 23
+          },
+          "O2_reactive_replan": {
+            "certified_pickups": 24,
+            "unique_villages_served": 13,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 163,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 1.1181,
+            "shock_meta": {
+              "surprise": "S3_early_block_20m",
+              "t_shock": 9062,
+              "target_corridor": 39,
+              "target_corridor_name": "경북대로 (G3r_1000m:39)",
+              "early_shift_s": 1200,
+              "applicable": true
+            },
+            "deployed_holds_s": {},
+            "pre_shock_planned_trips": 23
+          },
+          "O3_proactive_robust_pnr": {
+            "certified_pickups": 24,
+            "unique_villages_served": 12,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 161,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 0.5945,
+            "shock_meta": {
+              "surprise": "S3_early_block_20m",
+              "t_shock": 9062,
+              "target_corridor": 39,
+              "target_corridor_name": "경북대로 (G3r_1000m:39)",
+              "early_shift_s": 1200,
+              "applicable": true
+            },
+            "deployed_holds_s": {
+              "135": 1812
+            },
+            "pre_shock_planned_trips": 11
+          }
+        }
+      },
+      "wall_s": 33.02
+    },
+    {
+      "event": "uiseong_andong_2025",
+      "snapshot_id": "uiseong_choi_raster_20250325T1200Z_2100KST",
+      "issue_label": "2025-03-25 21:00 KST (choi_raster)",
+      "human_review_required": true,
+      "priority_mode": "throughput_first",
+      "o1_o2_nominal_holds_s": {},
+      "o3_robust_holds_s": {
+        "97": 900
+      },
+      "o3_robust_class": "ROBUST_3OF3",
+      "o3_prestage_hubs": [
+        2584,
+        13953
+      ],
+      "s3_surprise_corridor": {
+        "corridor_id": 111,
+        "name": "신흥길 (G3r_1000m:111)",
+        "t_shock_s": 16372
+      },
+      "pre_shock_pnr_summary": {
+        "nominal_trips": 30,
+        "nominal_exposed_hold_collapse_trips": 1,
+        "nominal_exposed_2_0x_trips": 18,
+        "nominal_max_exposure_hold_s": 714,
+        "nominal_max_exposure_2_0x_s": 1295,
+        "o3_trips": 16,
+        "o3_exposed_hold_collapse_trips": 0,
+        "o3_exposed_2_0x_trips": 0,
+        "o3_max_exposure_hold_s": 0,
+        "o3_max_exposure_2_0x_s": 0
+      },
+      "scenarios": {
+        "S1a_accel_1.5x": {
+          "O1_static_nominal": {
+            "certified_pickups": 19,
+            "unique_villages_served": 14,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 140,
+            "entrapped_vans": 2,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 2,
+            "entrapment_events": [
+              {
+                "van_id": 0,
+                "phase": "blocked_in",
+                "node": 9403,
+                "t": 14733,
+                "village": "원호리"
+              },
+              {
+                "van_id": 1,
+                "phase": "blocked_out",
+                "node": 15121,
+                "t": 14754,
+                "village": "광음리"
+              }
+            ],
+            "post_shock_replan_wall_s": 0.0,
+            "shock_meta": {
+              "surprise": "S1_accel_1.5x",
+              "t_shock": 1800,
+              "alpha": 1.5,
+              "surviving_holds": {},
+              "failed_holds": [],
+              "applicable": true
+            },
+            "deployed_holds_s": {},
+            "pre_shock_planned_trips": 30
+          },
+          "O2_reactive_replan": {
+            "certified_pickups": 22,
+            "unique_villages_served": 13,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 150,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 1.6486,
+            "shock_meta": {
+              "surprise": "S1_accel_1.5x",
+              "t_shock": 1800,
+              "alpha": 1.5,
+              "surviving_holds": {},
+              "failed_holds": [],
+              "applicable": true
+            },
+            "deployed_holds_s": {},
+            "pre_shock_planned_trips": 30
+          },
+          "O3_proactive_robust_pnr": {
+            "certified_pickups": 21,
+            "unique_villages_served": 12,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 136,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 1.4376,
+            "shock_meta": {
+              "surprise": "S1_accel_1.5x",
+              "t_shock": 1800,
+              "alpha": 1.5,
+              "surviving_holds": {
+                "97": 900
+              },
+              "failed_holds": [],
+              "applicable": true
+            },
+            "deployed_holds_s": {
+              "97": 900
+            },
+            "pre_shock_planned_trips": 16
+          }
+        },
+        "S1b_accel_2.0x": {
+          "O1_static_nominal": {
+            "certified_pickups": 16,
+            "unique_villages_served": 12,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 119,
+            "entrapped_vans": 2,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 2,
+            "entrapment_events": [
+              {
+                "van_id": 0,
+                "phase": "blocked_in",
+                "node": 16567,
+                "t": 12209,
+                "village": "조탑리"
+              },
+              {
+                "van_id": 1,
+                "phase": "blocked_out",
+                "node": 1461,
+                "t": 12403,
+                "village": "원림리"
+              }
+            ],
+            "post_shock_replan_wall_s": 0.0,
+            "shock_meta": {
+              "surprise": "S1_accel_2.0x",
+              "t_shock": 1800,
+              "alpha": 2.0,
+              "surviving_holds": {},
+              "failed_holds": [],
+              "applicable": true
+            },
+            "deployed_holds_s": {},
+            "pre_shock_planned_trips": 30
+          },
+          "O2_reactive_replan": {
+            "certified_pickups": 17,
+            "unique_villages_served": 13,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 126,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 1.0612,
+            "shock_meta": {
+              "surprise": "S1_accel_2.0x",
+              "t_shock": 1800,
+              "alpha": 2.0,
+              "surviving_holds": {},
+              "failed_holds": [],
+              "applicable": true
+            },
+            "deployed_holds_s": {},
+            "pre_shock_planned_trips": 30
+          },
+          "O3_proactive_robust_pnr": {
+            "certified_pickups": 17,
+            "unique_villages_served": 14,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 125,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 1.2485,
+            "shock_meta": {
+              "surprise": "S1_accel_2.0x",
+              "t_shock": 1800,
+              "alpha": 2.0,
+              "surviving_holds": {
+                "97": 900
+              },
+              "failed_holds": [],
+              "applicable": true
+            },
+            "deployed_holds_s": {
+              "97": 900
+            },
+            "pre_shock_planned_trips": 16
+          }
+        },
+        "S2_hold_collapse": {
+          "O1_static_nominal": {
+            "certified_pickups": 30,
+            "unique_villages_served": 16,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 192,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 0.0,
+            "shock_meta": {
+              "surprise": "S2_hold_collapse",
+              "t_shock": 1800,
+              "collapsed_corridor": null,
+              "collapsed_corridor_name": null,
+              "applicable": false
+            },
+            "deployed_holds_s": {},
+            "pre_shock_planned_trips": 30
+          },
+          "O2_reactive_replan": {
+            "certified_pickups": 30,
+            "unique_villages_served": 17,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 196,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 1.5935,
+            "shock_meta": {
+              "surprise": "S2_hold_collapse",
+              "t_shock": 1800,
+              "collapsed_corridor": null,
+              "collapsed_corridor_name": null,
+              "applicable": false
+            },
+            "deployed_holds_s": {},
+            "pre_shock_planned_trips": 30
+          },
+          "O3_proactive_robust_pnr": {
+            "certified_pickups": 30,
+            "unique_villages_served": 19,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 206,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 0.7129,
+            "shock_meta": {
+              "surprise": "S2_hold_collapse",
+              "t_shock": 17721,
+              "collapsed_corridor": 97,
+              "collapsed_corridor_name": "경동로 (G3r_1000m:97)",
+              "nominal_hold_s": 900,
+              "collapsed_at_elapsed_hold_s": 450,
+              "applicable": true
+            },
+            "deployed_holds_s": {
+              "97": 900
+            },
+            "pre_shock_planned_trips": 24
+          }
+        },
+        "S3_early_block_20m": {
+          "O1_static_nominal": {
+            "certified_pickups": 30,
+            "unique_villages_served": 16,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 192,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 0.0,
+            "shock_meta": {
+              "surprise": "S3_early_block_20m",
+              "t_shock": 16372,
+              "target_corridor": 111,
+              "target_corridor_name": "신흥길 (G3r_1000m:111)",
+              "early_shift_s": 1200,
+              "applicable": true
+            },
+            "deployed_holds_s": {},
+            "pre_shock_planned_trips": 30
+          },
+          "O2_reactive_replan": {
+            "certified_pickups": 31,
+            "unique_villages_served": 18,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 208,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 0.8219,
+            "shock_meta": {
+              "surprise": "S3_early_block_20m",
+              "t_shock": 16372,
+              "target_corridor": 111,
+              "target_corridor_name": "신흥길 (G3r_1000m:111)",
+              "early_shift_s": 1200,
+              "applicable": true
+            },
+            "deployed_holds_s": {},
+            "pre_shock_planned_trips": 30
+          },
+          "O3_proactive_robust_pnr": {
+            "certified_pickups": 31,
+            "unique_villages_served": 19,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 210,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 0.6179,
+            "shock_meta": {
+              "surprise": "S3_early_block_20m",
+              "t_shock": 16372,
+              "target_corridor": 111,
+              "target_corridor_name": "신흥길 (G3r_1000m:111)",
+              "early_shift_s": 1200,
+              "applicable": true
+            },
+            "deployed_holds_s": {
+              "97": 900
+            },
+            "pre_shock_planned_trips": 22
+          }
+        }
+      },
+      "wall_s": 43.73
+    },
+    {
+      "event": "camp_fire_2018",
+      "snapshot_id": "camp_20181108_0730PST",
+      "issue_label": "2018-11-08 07:30 PST",
+      "human_review_required": true,
+      "priority_mode": "throughput_first",
+      "o1_o2_nominal_holds_s": {},
+      "o3_robust_holds_s": {
+        "752": 900,
+        "771": 263
+      },
+      "o3_robust_class": "ROBUST_3OF3",
+      "o3_prestage_hubs": [
+        11686,
+        10755
+      ],
+      "s3_surprise_corridor": {
+        "corridor_id": 8,
+        "name": "Honey Run Road (G3r_1000m:8)",
+        "t_shock_s": 1671
+      },
+      "pre_shock_pnr_summary": {
+        "nominal_trips": 25,
+        "nominal_exposed_hold_collapse_trips": 10,
+        "nominal_exposed_2_0x_trips": 22,
+        "nominal_max_exposure_hold_s": 852,
+        "nominal_max_exposure_2_0x_s": 1742,
+        "o3_trips": 10,
+        "o3_exposed_hold_collapse_trips": 0,
+        "o3_exposed_2_0x_trips": 0,
+        "o3_max_exposure_hold_s": 0,
+        "o3_max_exposure_2_0x_s": 0
+      },
+      "scenarios": {
+        "S1a_accel_1.5x": {
+          "O1_static_nominal": {
+            "certified_pickups": 5,
+            "unique_villages_served": 5,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 40,
+            "entrapped_vans": 2,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 2,
+            "entrapment_events": [
+              {
+                "van_id": 0,
+                "phase": "blocked_load",
+                "node": 12503,
+                "t": 7416,
+                "village": "Pentz Road / Revere Court"
+              },
+              {
+                "van_id": 1,
+                "phase": "blocked_in",
+                "node": 12041,
+                "t": 6437,
+                "village": "Cole Miller Road / Stoney Brook Lane"
+              }
+            ],
+            "post_shock_replan_wall_s": 0.0,
+            "shock_meta": {
+              "surprise": "S1_accel_1.5x",
+              "t_shock": 1800,
+              "alpha": 1.5,
+              "surviving_holds": {},
+              "failed_holds": [],
+              "applicable": true
+            },
+            "deployed_holds_s": {},
+            "pre_shock_planned_trips": 25
+          },
+          "O2_reactive_replan": {
+            "certified_pickups": 19,
+            "unique_villages_served": 15,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 148,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 2.1115,
+            "shock_meta": {
+              "surprise": "S1_accel_1.5x",
+              "t_shock": 1800,
+              "alpha": 1.5,
+              "surviving_holds": {},
+              "failed_holds": [],
+              "applicable": true
+            },
+            "deployed_holds_s": {},
+            "pre_shock_planned_trips": 25
+          },
+          "O3_proactive_robust_pnr": {
+            "certified_pickups": 19,
+            "unique_villages_served": 13,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 140,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 2.3291,
+            "shock_meta": {
+              "surprise": "S1_accel_1.5x",
+              "t_shock": 1800,
+              "alpha": 1.5,
+              "surviving_holds": {
+                "752": 900,
+                "771": 263
+              },
+              "failed_holds": [],
+              "applicable": true
+            },
+            "deployed_holds_s": {
+              "752": 900,
+              "771": 263
+            },
+            "pre_shock_planned_trips": 10
+          }
+        },
+        "S1b_accel_2.0x": {
+          "O1_static_nominal": {
+            "certified_pickups": 2,
+            "unique_villages_served": 2,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 16,
+            "entrapped_vans": 2,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 2,
+            "entrapment_events": [
+              {
+                "van_id": 0,
+                "phase": "blocked_out",
+                "node": 10196,
+                "t": 2450,
+                "village": "Queen Drive / Violet Way"
+              },
+              {
+                "van_id": 1,
+                "phase": "blocked_in",
+                "node": 11820,
+                "t": 4054,
+                "village": "Ingalls Road / Nunneley Road"
+              }
+            ],
+            "post_shock_replan_wall_s": 0.0,
+            "shock_meta": {
+              "surprise": "S1_accel_2.0x",
+              "t_shock": 1800,
+              "alpha": 2.0,
+              "surviving_holds": {},
+              "failed_holds": [],
+              "applicable": true
+            },
+            "deployed_holds_s": {},
+            "pre_shock_planned_trips": 25
+          },
+          "O2_reactive_replan": {
+            "certified_pickups": 15,
+            "unique_villages_served": 13,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 120,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 1.1992,
+            "shock_meta": {
+              "surprise": "S1_accel_2.0x",
+              "t_shock": 1800,
+              "alpha": 2.0,
+              "surviving_holds": {},
+              "failed_holds": [],
+              "applicable": true
+            },
+            "deployed_holds_s": {},
+            "pre_shock_planned_trips": 25
+          },
+          "O3_proactive_robust_pnr": {
+            "certified_pickups": 17,
+            "unique_villages_served": 12,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 132,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 1.455,
+            "shock_meta": {
+              "surprise": "S1_accel_2.0x",
+              "t_shock": 1800,
+              "alpha": 2.0,
+              "surviving_holds": {
+                "752": 900,
+                "771": 263
+              },
+              "failed_holds": [],
+              "applicable": true
+            },
+            "deployed_holds_s": {
+              "752": 900,
+              "771": 263
+            },
+            "pre_shock_planned_trips": 10
+          }
+        },
+        "S2_hold_collapse": {
+          "O1_static_nominal": {
+            "certified_pickups": 25,
+            "unique_villages_served": 17,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 188,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 0.0,
+            "shock_meta": {
+              "surprise": "S2_hold_collapse",
+              "t_shock": 1800,
+              "collapsed_corridor": null,
+              "collapsed_corridor_name": null,
+              "applicable": false
+            },
+            "deployed_holds_s": {},
+            "pre_shock_planned_trips": 25
+          },
+          "O2_reactive_replan": {
+            "certified_pickups": 26,
+            "unique_villages_served": 18,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 196,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 3.821,
+            "shock_meta": {
+              "surprise": "S2_hold_collapse",
+              "t_shock": 1800,
+              "collapsed_corridor": null,
+              "collapsed_corridor_name": null,
+              "applicable": false
+            },
+            "deployed_holds_s": {},
+            "pre_shock_planned_trips": 25
+          },
+          "O3_proactive_robust_pnr": {
+            "certified_pickups": 18,
+            "unique_villages_served": 12,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 136,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 0.5188,
+            "shock_meta": {
+              "surprise": "S2_hold_collapse",
+              "t_shock": 26254,
+              "collapsed_corridor": 752,
+              "collapsed_corridor_name": "Clark Road (G3r_1000m:752)",
+              "nominal_hold_s": 900,
+              "collapsed_at_elapsed_hold_s": 450,
+              "applicable": true
+            },
+            "deployed_holds_s": {
+              "752": 900,
+              "771": 263
+            },
+            "pre_shock_planned_trips": 18
+          }
+        },
+        "S3_early_block_20m": {
+          "O1_static_nominal": {
+            "certified_pickups": 13,
+            "unique_villages_served": 8,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 96,
+            "entrapped_vans": 1,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 1,
+            "entrapment_events": [
+              {
+                "van_id": 0,
+                "phase": "blocked_out",
+                "node": 10196,
+                "t": 2450,
+                "village": "Queen Drive / Violet Way"
+              }
+            ],
+            "post_shock_replan_wall_s": 0.0,
+            "shock_meta": {
+              "surprise": "S3_early_block_20m",
+              "t_shock": 1671,
+              "target_corridor": 8,
+              "target_corridor_name": "Honey Run Road (G3r_1000m:8)",
+              "early_shift_s": 1200,
+              "applicable": true
+            },
+            "deployed_holds_s": {},
+            "pre_shock_planned_trips": 25
+          },
+          "O2_reactive_replan": {
+            "certified_pickups": 26,
+            "unique_villages_served": 18,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 196,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 2.8697,
+            "shock_meta": {
+              "surprise": "S3_early_block_20m",
+              "t_shock": 1671,
+              "target_corridor": 8,
+              "target_corridor_name": "Honey Run Road (G3r_1000m:8)",
+              "early_shift_s": 1200,
+              "applicable": true
+            },
+            "deployed_holds_s": {},
+            "pre_shock_planned_trips": 25
+          },
+          "O3_proactive_robust_pnr": {
+            "certified_pickups": 25,
+            "unique_villages_served": 19,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 188,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 7.3166,
+            "shock_meta": {
+              "surprise": "S3_early_block_20m",
+              "t_shock": 1671,
+              "target_corridor": 8,
+              "target_corridor_name": "Honey Run Road (G3r_1000m:8)",
+              "early_shift_s": 1200,
+              "applicable": true
+            },
+            "deployed_holds_s": {
+              "752": 900,
+              "771": 263
+            },
+            "pre_shock_planned_trips": 10
+          }
+        }
+      },
+      "wall_s": 74.1
+    },
+    {
+      "event": "camp_fire_2018",
+      "snapshot_id": "camp_20181108_0800PST",
+      "issue_label": "2018-11-08 08:00 PST",
+      "human_review_required": true,
+      "priority_mode": "throughput_first",
+      "o1_o2_nominal_holds_s": {},
+      "o3_robust_holds_s": {
+        "750": 896,
+        "751": 907
+      },
+      "o3_robust_class": "ROBUST_3OF3",
+      "o3_prestage_hubs": [
+        10755,
+        11686
+      ],
+      "s3_surprise_corridor": {
+        "corridor_id": 24,
+        "name": "Clark Road (G3r_1000m:24)",
+        "t_shock_s": 2740
+      },
+      "pre_shock_pnr_summary": {
+        "nominal_trips": 24,
+        "nominal_exposed_hold_collapse_trips": 7,
+        "nominal_exposed_2_0x_trips": 23,
+        "nominal_max_exposure_hold_s": 1054,
+        "nominal_max_exposure_2_0x_s": 1860,
+        "o3_trips": 11,
+        "o3_exposed_hold_collapse_trips": 0,
+        "o3_exposed_2_0x_trips": 0,
+        "o3_max_exposure_hold_s": 0,
+        "o3_max_exposure_2_0x_s": 0
+      },
+      "scenarios": {
+        "S1a_accel_1.5x": {
+          "O1_static_nominal": {
+            "certified_pickups": 3,
+            "unique_villages_served": 3,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 24,
+            "entrapped_vans": 1,
+            "aborted_safely_count": 1,
+            "route_blocked_disruptions": 2,
+            "entrapment_events": [
+              {
+                "van_id": 1,
+                "phase": "blocked_load",
+                "node": 11874,
+                "t": 3252,
+                "village": "American Way / Clark Road"
+              }
+            ],
+            "post_shock_replan_wall_s": 0.0,
+            "shock_meta": {
+              "surprise": "S1_accel_1.5x",
+              "t_shock": 1800,
+              "alpha": 1.5,
+              "surviving_holds": {},
+              "failed_holds": [],
+              "applicable": true
+            },
+            "deployed_holds_s": {},
+            "pre_shock_planned_trips": 24
+          },
+          "O2_reactive_replan": {
+            "certified_pickups": 19,
+            "unique_villages_served": 13,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 144,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 1.796,
+            "shock_meta": {
+              "surprise": "S1_accel_1.5x",
+              "t_shock": 1800,
+              "alpha": 1.5,
+              "surviving_holds": {},
+              "failed_holds": [],
+              "applicable": true
+            },
+            "deployed_holds_s": {},
+            "pre_shock_planned_trips": 24
+          },
+          "O3_proactive_robust_pnr": {
+            "certified_pickups": 19,
+            "unique_villages_served": 15,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 152,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 1.6494,
+            "shock_meta": {
+              "surprise": "S1_accel_1.5x",
+              "t_shock": 1800,
+              "alpha": 1.5,
+              "surviving_holds": {
+                "750": 896,
+                "751": 907
+              },
+              "failed_holds": [],
+              "applicable": true
+            },
+            "deployed_holds_s": {
+              "750": 896,
+              "751": 907
+            },
+            "pre_shock_planned_trips": 11
+          }
+        },
+        "S1b_accel_2.0x": {
+          "O1_static_nominal": {
+            "certified_pickups": 2,
+            "unique_villages_served": 2,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 16,
+            "entrapped_vans": 2,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 2,
+            "entrapment_events": [
+              {
+                "van_id": 0,
+                "phase": "blocked_in",
+                "node": 12887,
+                "t": 5111,
+                "village": "Kindig Drive / Montna Drive"
+              },
+              {
+                "van_id": 1,
+                "phase": "blocked_load",
+                "node": 11874,
+                "t": 2889,
+                "village": "American Way / Clark Road"
+              }
+            ],
+            "post_shock_replan_wall_s": 0.0,
+            "shock_meta": {
+              "surprise": "S1_accel_2.0x",
+              "t_shock": 1800,
+              "alpha": 2.0,
+              "surviving_holds": {},
+              "failed_holds": [],
+              "applicable": true
+            },
+            "deployed_holds_s": {},
+            "pre_shock_planned_trips": 24
+          },
+          "O2_reactive_replan": {
+            "certified_pickups": 15,
+            "unique_villages_served": 11,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 116,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 1.1058,
+            "shock_meta": {
+              "surprise": "S1_accel_2.0x",
+              "t_shock": 1800,
+              "alpha": 2.0,
+              "surviving_holds": {},
+              "failed_holds": [],
+              "applicable": true
+            },
+            "deployed_holds_s": {},
+            "pre_shock_planned_trips": 24
+          },
+          "O3_proactive_robust_pnr": {
+            "certified_pickups": 15,
+            "unique_villages_served": 10,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 112,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 1.053,
+            "shock_meta": {
+              "surprise": "S1_accel_2.0x",
+              "t_shock": 1800,
+              "alpha": 2.0,
+              "surviving_holds": {
+                "750": 896,
+                "751": 907
+              },
+              "failed_holds": [],
+              "applicable": true
+            },
+            "deployed_holds_s": {
+              "750": 896,
+              "751": 907
+            },
+            "pre_shock_planned_trips": 11
+          }
+        },
+        "S2_hold_collapse": {
+          "O1_static_nominal": {
+            "certified_pickups": 24,
+            "unique_villages_served": 17,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 180,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 0.0,
+            "shock_meta": {
+              "surprise": "S2_hold_collapse",
+              "t_shock": 1800,
+              "collapsed_corridor": null,
+              "collapsed_corridor_name": null,
+              "applicable": false
+            },
+            "deployed_holds_s": {},
+            "pre_shock_planned_trips": 24
+          },
+          "O2_reactive_replan": {
+            "certified_pickups": 24,
+            "unique_villages_served": 18,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 180,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 3.2477,
+            "shock_meta": {
+              "surprise": "S2_hold_collapse",
+              "t_shock": 1800,
+              "collapsed_corridor": null,
+              "collapsed_corridor_name": null,
+              "applicable": false
+            },
+            "deployed_holds_s": {},
+            "pre_shock_planned_trips": 24
+          },
+          "O3_proactive_robust_pnr": {
+            "certified_pickups": 14,
+            "unique_villages_served": 11,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 104,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 0.5074,
+            "shock_meta": {
+              "surprise": "S2_hold_collapse",
+              "t_shock": 25914,
+              "collapsed_corridor": 750,
+              "collapsed_corridor_name": "Coutolenc Road (G3r_1000m:750)",
+              "nominal_hold_s": 896,
+              "collapsed_at_elapsed_hold_s": 448,
+              "applicable": true
+            },
+            "deployed_holds_s": {
+              "750": 896,
+              "751": 907
+            },
+            "pre_shock_planned_trips": 14
+          }
+        },
+        "S3_early_block_20m": {
+          "O1_static_nominal": {
+            "certified_pickups": 14,
+            "unique_villages_served": 11,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 108,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 1,
+            "route_blocked_disruptions": 1,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 0.0,
+            "shock_meta": {
+              "surprise": "S3_early_block_20m",
+              "t_shock": 2740,
+              "target_corridor": 24,
+              "target_corridor_name": "Clark Road (G3r_1000m:24)",
+              "early_shift_s": 1200,
+              "applicable": true
+            },
+            "deployed_holds_s": {},
+            "pre_shock_planned_trips": 24
+          },
+          "O2_reactive_replan": {
+            "certified_pickups": 24,
+            "unique_villages_served": 18,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 180,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 1.4891,
+            "shock_meta": {
+              "surprise": "S3_early_block_20m",
+              "t_shock": 2740,
+              "target_corridor": 24,
+              "target_corridor_name": "Clark Road (G3r_1000m:24)",
+              "early_shift_s": 1200,
+              "applicable": true
+            },
+            "deployed_holds_s": {},
+            "pre_shock_planned_trips": 24
+          },
+          "O3_proactive_robust_pnr": {
+            "certified_pickups": 24,
+            "unique_villages_served": 16,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 180,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 1.5011,
+            "shock_meta": {
+              "surprise": "S3_early_block_20m",
+              "t_shock": 2740,
+              "target_corridor": 24,
+              "target_corridor_name": "Clark Road (G3r_1000m:24)",
+              "early_shift_s": 1200,
+              "applicable": true
+            },
+            "deployed_holds_s": {
+              "750": 896,
+              "751": 907
+            },
+            "pre_shock_planned_trips": 11
+          }
+        }
+      },
+      "wall_s": 54.02
+    },
+    {
+      "event": "camp_fire_2018",
+      "snapshot_id": "camp_20181108_0830PST",
+      "issue_label": "2018-11-08 08:30 PST",
+      "human_review_required": true,
+      "priority_mode": "throughput_first",
+      "o1_o2_nominal_holds_s": {},
+      "o3_robust_holds_s": {
+        "348": 978
+      },
+      "o3_robust_class": "ROBUST_3OF3",
+      "o3_prestage_hubs": [
+        14002,
+        11686
+      ],
+      "s3_surprise_corridor": {
+        "corridor_id": 1,
+        "name": "Clark Road (G3r_1000m:1)",
+        "t_shock_s": 940
+      },
+      "pre_shock_pnr_summary": {
+        "nominal_trips": 23,
+        "nominal_exposed_hold_collapse_trips": 9,
+        "nominal_exposed_2_0x_trips": 20,
+        "nominal_max_exposure_hold_s": 1054,
+        "nominal_max_exposure_2_0x_s": 1552,
+        "o3_trips": 10,
+        "o3_exposed_hold_collapse_trips": 0,
+        "o3_exposed_2_0x_trips": 0,
+        "o3_max_exposure_hold_s": 0,
+        "o3_max_exposure_2_0x_s": 0
+      },
+      "scenarios": {
+        "S1a_accel_1.5x": {
+          "O1_static_nominal": {
+            "certified_pickups": 6,
+            "unique_villages_served": 6,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 48,
+            "entrapped_vans": 2,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 2,
+            "entrapment_events": [
+              {
+                "van_id": 0,
+                "phase": "blocked_out",
+                "node": 13992,
+                "t": 7716,
+                "village": "Coutolenc Road / Doon Grade Road"
+              },
+              {
+                "van_id": 1,
+                "phase": "blocked_out",
+                "node": 11872,
+                "t": 7016,
+                "village": "Airport Road / Carousel Way"
+              }
+            ],
+            "post_shock_replan_wall_s": 0.0,
+            "shock_meta": {
+              "surprise": "S1_accel_1.5x",
+              "t_shock": 1800,
+              "alpha": 1.5,
+              "surviving_holds": {},
+              "failed_holds": [],
+              "applicable": true
+            },
+            "deployed_holds_s": {},
+            "pre_shock_planned_trips": 23
+          },
+          "O2_reactive_replan": {
+            "certified_pickups": 17,
+            "unique_villages_served": 12,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 132,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 1.0271,
+            "shock_meta": {
+              "surprise": "S1_accel_1.5x",
+              "t_shock": 1800,
+              "alpha": 1.5,
+              "surviving_holds": {},
+              "failed_holds": [],
+              "applicable": true
+            },
+            "deployed_holds_s": {},
+            "pre_shock_planned_trips": 23
+          },
+          "O3_proactive_robust_pnr": {
+            "certified_pickups": 17,
+            "unique_villages_served": 12,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 128,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 1.2077,
+            "shock_meta": {
+              "surprise": "S1_accel_1.5x",
+              "t_shock": 1800,
+              "alpha": 1.5,
+              "surviving_holds": {
+                "348": 978
+              },
+              "failed_holds": [],
+              "applicable": true
+            },
+            "deployed_holds_s": {
+              "348": 978
+            },
+            "pre_shock_planned_trips": 10
+          }
+        },
+        "S1b_accel_2.0x": {
+          "O1_static_nominal": {
+            "certified_pickups": 2,
+            "unique_villages_served": 2,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 16,
+            "entrapped_vans": 2,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 2,
+            "entrapment_events": [
+              {
+                "van_id": 0,
+                "phase": "blocked_in",
+                "node": 12991,
+                "t": 4881,
+                "village": "Restorer Place / Yeshua Way"
+              },
+              {
+                "van_id": 1,
+                "phase": "blocked_in",
+                "node": 12041,
+                "t": 3689,
+                "village": "Cole Miller Road / Stoney Brook Lane"
+              }
+            ],
+            "post_shock_replan_wall_s": 0.0,
+            "shock_meta": {
+              "surprise": "S1_accel_2.0x",
+              "t_shock": 1800,
+              "alpha": 2.0,
+              "surviving_holds": {},
+              "failed_holds": [],
+              "applicable": true
+            },
+            "deployed_holds_s": {},
+            "pre_shock_planned_trips": 23
+          },
+          "O2_reactive_replan": {
+            "certified_pickups": 14,
+            "unique_villages_served": 12,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 112,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 1.0001,
+            "shock_meta": {
+              "surprise": "S1_accel_2.0x",
+              "t_shock": 1800,
+              "alpha": 2.0,
+              "surviving_holds": {},
+              "failed_holds": [],
+              "applicable": true
+            },
+            "deployed_holds_s": {},
+            "pre_shock_planned_trips": 23
+          },
+          "O3_proactive_robust_pnr": {
+            "certified_pickups": 13,
+            "unique_villages_served": 11,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 100,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 1.0069,
+            "shock_meta": {
+              "surprise": "S1_accel_2.0x",
+              "t_shock": 1800,
+              "alpha": 2.0,
+              "surviving_holds": {
+                "348": 978
+              },
+              "failed_holds": [],
+              "applicable": true
+            },
+            "deployed_holds_s": {
+              "348": 978
+            },
+            "pre_shock_planned_trips": 10
+          }
+        },
+        "S2_hold_collapse": {
+          "O1_static_nominal": {
+            "certified_pickups": 23,
+            "unique_villages_served": 17,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 176,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 0.0,
+            "shock_meta": {
+              "surprise": "S2_hold_collapse",
+              "t_shock": 1800,
+              "collapsed_corridor": null,
+              "collapsed_corridor_name": null,
+              "applicable": false
+            },
+            "deployed_holds_s": {},
+            "pre_shock_planned_trips": 23
+          },
+          "O2_reactive_replan": {
+            "certified_pickups": 22,
+            "unique_villages_served": 16,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 168,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 1.7112,
+            "shock_meta": {
+              "surprise": "S2_hold_collapse",
+              "t_shock": 1800,
+              "collapsed_corridor": null,
+              "collapsed_corridor_name": null,
+              "applicable": false
+            },
+            "deployed_holds_s": {},
+            "pre_shock_planned_trips": 23
+          },
+          "O3_proactive_robust_pnr": {
+            "certified_pickups": 17,
+            "unique_villages_served": 14,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 132,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 0.7398,
+            "shock_meta": {
+              "surprise": "S2_hold_collapse",
+              "t_shock": 8979,
+              "collapsed_corridor": 348,
+              "collapsed_corridor_name": "Neal Road (G3r_1000m:348)",
+              "nominal_hold_s": 978,
+              "collapsed_at_elapsed_hold_s": 489,
+              "applicable": true
+            },
+            "deployed_holds_s": {
+              "348": 978
+            },
+            "pre_shock_planned_trips": 9
+          }
+        },
+        "S3_early_block_20m": {
+          "O1_static_nominal": {
+            "certified_pickups": 12,
+            "unique_villages_served": 10,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 96,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 1,
+            "route_blocked_disruptions": 1,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 0.0,
+            "shock_meta": {
+              "surprise": "S3_early_block_20m",
+              "t_shock": 940,
+              "target_corridor": 1,
+              "target_corridor_name": "Clark Road (G3r_1000m:1)",
+              "early_shift_s": 1200,
+              "applicable": true
+            },
+            "deployed_holds_s": {},
+            "pre_shock_planned_trips": 23
+          },
+          "O2_reactive_replan": {
+            "certified_pickups": 22,
+            "unique_villages_served": 16,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 168,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 1.8131,
+            "shock_meta": {
+              "surprise": "S3_early_block_20m",
+              "t_shock": 940,
+              "target_corridor": 1,
+              "target_corridor_name": "Clark Road (G3r_1000m:1)",
+              "early_shift_s": 1200,
+              "applicable": true
+            },
+            "deployed_holds_s": {},
+            "pre_shock_planned_trips": 23
+          },
+          "O3_proactive_robust_pnr": {
+            "certified_pickups": 21,
+            "unique_villages_served": 16,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 160,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 2.0502,
+            "shock_meta": {
+              "surprise": "S3_early_block_20m",
+              "t_shock": 940,
+              "target_corridor": 1,
+              "target_corridor_name": "Clark Road (G3r_1000m:1)",
+              "early_shift_s": 1200,
+              "applicable": true
+            },
+            "deployed_holds_s": {
+              "348": 978
+            },
+            "pre_shock_planned_trips": 10
+          }
+        }
+      },
+      "wall_s": 34.01
+    },
+    {
+      "event": "camp_fire_2018",
+      "snapshot_id": "camp_20181108_0900PST",
+      "issue_label": "2018-11-08 09:00 PST",
+      "human_review_required": true,
+      "priority_mode": "throughput_first",
+      "o1_o2_nominal_holds_s": {},
+      "o3_robust_holds_s": {
+        "589": 896,
+        "590": 900
+      },
+      "o3_robust_class": "ROBUST_3OF3",
+      "o3_prestage_hubs": [
+        10755,
+        11686
+      ],
+      "s3_surprise_corridor": {
+        "corridor_id": 12,
+        "name": "Lisa Lane (G3r_1000m:12)",
+        "t_shock_s": 1945
+      },
+      "pre_shock_pnr_summary": {
+        "nominal_trips": 23,
+        "nominal_exposed_hold_collapse_trips": 9,
+        "nominal_exposed_2_0x_trips": 19,
+        "nominal_max_exposure_hold_s": 1054,
+        "nominal_max_exposure_2_0x_s": 1552,
+        "o3_trips": 10,
+        "o3_exposed_hold_collapse_trips": 0,
+        "o3_exposed_2_0x_trips": 0,
+        "o3_max_exposure_hold_s": 0,
+        "o3_max_exposure_2_0x_s": 0
+      },
+      "scenarios": {
+        "S1a_accel_1.5x": {
+          "O1_static_nominal": {
+            "certified_pickups": 4,
+            "unique_villages_served": 4,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 32,
+            "entrapped_vans": 1,
+            "aborted_safely_count": 1,
+            "route_blocked_disruptions": 2,
+            "entrapment_events": [
+              {
+                "van_id": 1,
+                "phase": "blocked_load",
+                "node": 12113,
+                "t": 5356,
+                "village": "Airport Road / Carousel Way"
+              }
+            ],
+            "post_shock_replan_wall_s": 0.0,
+            "shock_meta": {
+              "surprise": "S1_accel_1.5x",
+              "t_shock": 1800,
+              "alpha": 1.5,
+              "surviving_holds": {},
+              "failed_holds": [],
+              "applicable": true
+            },
+            "deployed_holds_s": {},
+            "pre_shock_planned_trips": 23
+          },
+          "O2_reactive_replan": {
+            "certified_pickups": 17,
+            "unique_villages_served": 14,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 136,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 0.8681,
+            "shock_meta": {
+              "surprise": "S1_accel_1.5x",
+              "t_shock": 1800,
+              "alpha": 1.5,
+              "surviving_holds": {},
+              "failed_holds": [],
+              "applicable": true
+            },
+            "deployed_holds_s": {},
+            "pre_shock_planned_trips": 23
+          },
+          "O3_proactive_robust_pnr": {
+            "certified_pickups": 17,
+            "unique_villages_served": 14,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 132,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 1.2219,
+            "shock_meta": {
+              "surprise": "S1_accel_1.5x",
+              "t_shock": 1800,
+              "alpha": 1.5,
+              "surviving_holds": {
+                "589": 896,
+                "590": 900
+              },
+              "failed_holds": [],
+              "applicable": true
+            },
+            "deployed_holds_s": {
+              "589": 896,
+              "590": 900
+            },
+            "pre_shock_planned_trips": 10
+          }
+        },
+        "S1b_accel_2.0x": {
+          "O1_static_nominal": {
+            "certified_pickups": 4,
+            "unique_villages_served": 4,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 32,
+            "entrapped_vans": 2,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 2,
+            "entrapment_events": [
+              {
+                "van_id": 0,
+                "phase": "blocked_out",
+                "node": 13992,
+                "t": 5540,
+                "village": "Coutolenc Road / Doon Grade Road"
+              },
+              {
+                "van_id": 1,
+                "phase": "blocked_out",
+                "node": 11872,
+                "t": 4808,
+                "village": "Airport Road / Carousel Way"
+              }
+            ],
+            "post_shock_replan_wall_s": 0.0,
+            "shock_meta": {
+              "surprise": "S1_accel_2.0x",
+              "t_shock": 1800,
+              "alpha": 2.0,
+              "surviving_holds": {},
+              "failed_holds": [],
+              "applicable": true
+            },
+            "deployed_holds_s": {},
+            "pre_shock_planned_trips": 23
+          },
+          "O2_reactive_replan": {
+            "certified_pickups": 15,
+            "unique_villages_served": 11,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 120,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 1.0093,
+            "shock_meta": {
+              "surprise": "S1_accel_2.0x",
+              "t_shock": 1800,
+              "alpha": 2.0,
+              "surviving_holds": {},
+              "failed_holds": [],
+              "applicable": true
+            },
+            "deployed_holds_s": {},
+            "pre_shock_planned_trips": 23
+          },
+          "O3_proactive_robust_pnr": {
+            "certified_pickups": 15,
+            "unique_villages_served": 11,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 112,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 0.9559,
+            "shock_meta": {
+              "surprise": "S1_accel_2.0x",
+              "t_shock": 1800,
+              "alpha": 2.0,
+              "surviving_holds": {
+                "589": 896,
+                "590": 900
+              },
+              "failed_holds": [],
+              "applicable": true
+            },
+            "deployed_holds_s": {
+              "589": 896,
+              "590": 900
+            },
+            "pre_shock_planned_trips": 10
+          }
+        },
+        "S2_hold_collapse": {
+          "O1_static_nominal": {
+            "certified_pickups": 23,
+            "unique_villages_served": 16,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 176,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 0.0,
+            "shock_meta": {
+              "surprise": "S2_hold_collapse",
+              "t_shock": 1800,
+              "collapsed_corridor": null,
+              "collapsed_corridor_name": null,
+              "applicable": false
+            },
+            "deployed_holds_s": {},
+            "pre_shock_planned_trips": 23
+          },
+          "O2_reactive_replan": {
+            "certified_pickups": 23,
+            "unique_villages_served": 16,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 172,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 1.2914,
+            "shock_meta": {
+              "surprise": "S2_hold_collapse",
+              "t_shock": 1800,
+              "collapsed_corridor": null,
+              "collapsed_corridor_name": null,
+              "applicable": false
+            },
+            "deployed_holds_s": {},
+            "pre_shock_planned_trips": 23
+          },
+          "O3_proactive_robust_pnr": {
+            "certified_pickups": 14,
+            "unique_villages_served": 9,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 104,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 0.5612,
+            "shock_meta": {
+              "surprise": "S2_hold_collapse",
+              "t_shock": 22314,
+              "collapsed_corridor": 589,
+              "collapsed_corridor_name": "Coutolenc Road (G3r_1000m:589)",
+              "nominal_hold_s": 896,
+              "collapsed_at_elapsed_hold_s": 448,
+              "applicable": true
+            },
+            "deployed_holds_s": {
+              "589": 896,
+              "590": 900
+            },
+            "pre_shock_planned_trips": 14
+          }
+        },
+        "S3_early_block_20m": {
+          "O1_static_nominal": {
+            "certified_pickups": 23,
+            "unique_villages_served": 16,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 176,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 0.0,
+            "shock_meta": {
+              "surprise": "S3_early_block_20m",
+              "t_shock": 1945,
+              "target_corridor": 12,
+              "target_corridor_name": "Lisa Lane (G3r_1000m:12)",
+              "early_shift_s": 1200,
+              "applicable": true
+            },
+            "deployed_holds_s": {},
+            "pre_shock_planned_trips": 23
+          },
+          "O2_reactive_replan": {
+            "certified_pickups": 23,
+            "unique_villages_served": 16,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 172,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 1.2947,
+            "shock_meta": {
+              "surprise": "S3_early_block_20m",
+              "t_shock": 1945,
+              "target_corridor": 12,
+              "target_corridor_name": "Lisa Lane (G3r_1000m:12)",
+              "early_shift_s": 1200,
+              "applicable": true
+            },
+            "deployed_holds_s": {},
+            "pre_shock_planned_trips": 23
+          },
+          "O3_proactive_robust_pnr": {
+            "certified_pickups": 22,
+            "unique_villages_served": 15,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 168,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 1.8841,
+            "shock_meta": {
+              "surprise": "S3_early_block_20m",
+              "t_shock": 1945,
+              "target_corridor": 12,
+              "target_corridor_name": "Lisa Lane (G3r_1000m:12)",
+              "early_shift_s": 1200,
+              "applicable": true
+            },
+            "deployed_holds_s": {
+              "589": 896,
+              "590": 900
+            },
+            "pre_shock_planned_trips": 10
+          }
+        }
+      },
+      "wall_s": 27.36
+    }
+  ],
+  "runs_trapped_equity_first_targeted": [
+    {
+      "event": "uiseong_andong_2025",
+      "snapshot_id": "uiseong_fire_discs_20250325T0300Z_1200KST",
+      "issue_label": "2025-03-25 12:00 KST (fire_discs)",
+      "human_review_required": true,
+      "priority_mode": "trapped_equity_first",
+      "o1_o2_nominal_holds_s": {
+        "13": 1279,
+        "15": 1310
+      },
+      "o3_robust_holds_s": {
+        "81": 900,
+        "90": 1
+      },
+      "o3_robust_class": "ROBUST_3OF3",
+      "o3_prestage_hubs": [
+        7176,
+        13953
+      ],
+      "s3_surprise_corridor": {
+        "corridor_id": 13,
+        "name": "G3r_1000m:13",
+        "t_shock_s": 1658
+      },
+      "pre_shock_pnr_summary": {
+        "nominal_trips": 12,
+        "nominal_exposed_hold_collapse_trips": 6,
+        "nominal_exposed_2_0x_trips": 12,
+        "nominal_max_exposure_hold_s": 1153,
+        "nominal_max_exposure_2_0x_s": 2209,
+        "o3_trips": 7,
+        "o3_exposed_hold_collapse_trips": 0,
+        "o3_exposed_2_0x_trips": 0,
+        "o3_max_exposure_hold_s": 0,
+        "o3_max_exposure_2_0x_s": 0
+      },
+      "scenarios": {
+        "S1a_accel_1.5x": {
+          "O1_static_nominal": {
+            "certified_pickups": 0,
+            "unique_villages_served": 0,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 0,
+            "entrapped_vans": 2,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 2,
+            "entrapment_events": [
+              {
+                "van_id": 0,
+                "phase": "blocked_in",
+                "node": 8767,
+                "t": 3322,
+                "village": "사촌리"
+              },
+              {
+                "van_id": 1,
+                "phase": "blocked_out",
+                "node": 8526,
+                "t": 3353,
+                "village": "사촌리"
+              }
+            ],
+            "post_shock_replan_wall_s": 0.0,
+            "shock_meta": {
+              "surprise": "S1_accel_1.5x",
+              "t_shock": 1800,
+              "alpha": 1.5,
+              "surviving_holds": {},
+              "failed_holds": [
+                13,
+                15
+              ],
+              "applicable": true
+            },
+            "deployed_holds_s": {
+              "13": 1279,
+              "15": 1310
+            },
+            "pre_shock_planned_trips": 12
+          },
+          "O2_reactive_replan": {
+            "certified_pickups": 9,
+            "unique_villages_served": 5,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 57,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 2,
+            "route_blocked_disruptions": 2,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 0.6341,
+            "shock_meta": {
+              "surprise": "S1_accel_1.5x",
+              "t_shock": 1800,
+              "alpha": 1.5,
+              "surviving_holds": {},
+              "failed_holds": [
+                13,
+                15
+              ],
+              "applicable": true
+            },
+            "deployed_holds_s": {
+              "13": 1279,
+              "15": 1310
+            },
+            "pre_shock_planned_trips": 12
+          },
+          "O3_proactive_robust_pnr": {
+            "certified_pickups": 11,
+            "unique_villages_served": 7,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 72,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 0.6015,
+            "shock_meta": {
+              "surprise": "S1_accel_1.5x",
+              "t_shock": 1800,
+              "alpha": 1.5,
+              "surviving_holds": {
+                "81": 900,
+                "90": 1
+              },
+              "failed_holds": [],
+              "applicable": true
+            },
+            "deployed_holds_s": {
+              "81": 900,
+              "90": 1
+            },
+            "pre_shock_planned_trips": 7
+          }
+        },
+        "S1b_accel_2.0x": {
+          "O1_static_nominal": {
+            "certified_pickups": 0,
+            "unique_villages_served": 0,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 0,
+            "entrapped_vans": 2,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 2,
+            "entrapment_events": [
+              {
+                "van_id": 0,
+                "phase": "blocked_out",
+                "node": 8526,
+                "t": 2417,
+                "village": "사촌리"
+              },
+              {
+                "van_id": 1,
+                "phase": "blocked_out",
+                "node": 9032,
+                "t": 3233,
+                "village": "사촌리"
+              }
+            ],
+            "post_shock_replan_wall_s": 0.0,
+            "shock_meta": {
+              "surprise": "S1_accel_2.0x",
+              "t_shock": 1800,
+              "alpha": 2.0,
+              "surviving_holds": {},
+              "failed_holds": [
+                13,
+                15
+              ],
+              "applicable": true
+            },
+            "deployed_holds_s": {
+              "13": 1279,
+              "15": 1310
+            },
+            "pre_shock_planned_trips": 12
+          },
+          "O2_reactive_replan": {
+            "certified_pickups": 7,
+            "unique_villages_served": 4,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 45,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 2,
+            "route_blocked_disruptions": 2,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 0.7933,
+            "shock_meta": {
+              "surprise": "S1_accel_2.0x",
+              "t_shock": 1800,
+              "alpha": 2.0,
+              "surviving_holds": {},
+              "failed_holds": [
+                13,
+                15
+              ],
+              "applicable": true
+            },
+            "deployed_holds_s": {
+              "13": 1279,
+              "15": 1310
+            },
+            "pre_shock_planned_trips": 12
+          },
+          "O3_proactive_robust_pnr": {
+            "certified_pickups": 9,
+            "unique_villages_served": 6,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 59,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 0.8115,
+            "shock_meta": {
+              "surprise": "S1_accel_2.0x",
+              "t_shock": 1800,
+              "alpha": 2.0,
+              "surviving_holds": {
+                "81": 900,
+                "90": 1
+              },
+              "failed_holds": [],
+              "applicable": true
+            },
+            "deployed_holds_s": {
+              "81": 900,
+              "90": 1
+            },
+            "pre_shock_planned_trips": 7
+          }
+        },
+        "S2_hold_collapse": {
+          "O1_static_nominal": {
+            "certified_pickups": 6,
+            "unique_villages_served": 6,
+            "trapped_villages_rescued": 1,
+            "residents_transported": 37,
+            "entrapped_vans": 1,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 1,
+            "entrapment_events": [
+              {
+                "van_id": 1,
+                "phase": "blocked_in",
+                "node": 8767,
+                "t": 4258,
+                "village": "사촌리"
+              }
+            ],
+            "post_shock_replan_wall_s": 0.0,
+            "shock_meta": {
+              "surprise": "S2_hold_collapse",
+              "t_shock": 3498,
+              "collapsed_corridor": 13,
+              "collapsed_corridor_name": "G3r_1000m:13",
+              "nominal_hold_s": 1279,
+              "collapsed_at_elapsed_hold_s": 640,
+              "applicable": true
+            },
+            "deployed_holds_s": {
+              "13": 1279,
+              "15": 1310
+            },
+            "pre_shock_planned_trips": 12
+          },
+          "O2_reactive_replan": {
+            "certified_pickups": 8,
+            "unique_villages_served": 5,
+            "trapped_villages_rescued": 1,
+            "residents_transported": 53,
+            "entrapped_vans": 1,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 1,
+            "entrapment_events": [
+              {
+                "van_id": 1,
+                "phase": "in_transit_outbound",
+                "node": 8736,
+                "t": 3499,
+                "village": "사촌리"
+              }
+            ],
+            "post_shock_replan_wall_s": 0.5974,
+            "shock_meta": {
+              "surprise": "S2_hold_collapse",
+              "t_shock": 3498,
+              "collapsed_corridor": 13,
+              "collapsed_corridor_name": "G3r_1000m:13",
+              "nominal_hold_s": 1279,
+              "collapsed_at_elapsed_hold_s": 640,
+              "applicable": true
+            },
+            "deployed_holds_s": {
+              "13": 1279,
+              "15": 1310
+            },
+            "pre_shock_planned_trips": 12
+          },
+          "O3_proactive_robust_pnr": {
+            "certified_pickups": 11,
+            "unique_villages_served": 6,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 70,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 0.4333,
+            "shock_meta": {
+              "surprise": "S2_hold_collapse",
+              "t_shock": 12372,
+              "collapsed_corridor": 81,
+              "collapsed_corridor_name": "G3r_1000m:81",
+              "nominal_hold_s": 900,
+              "collapsed_at_elapsed_hold_s": 450,
+              "applicable": true
+            },
+            "deployed_holds_s": {
+              "81": 900,
+              "90": 1
+            },
+            "pre_shock_planned_trips": 9
+          }
+        },
+        "S3_early_block_20m": {
+          "O1_static_nominal": {
+            "certified_pickups": 0,
+            "unique_villages_served": 0,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 0,
+            "entrapped_vans": 2,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 2,
+            "entrapment_events": [
+              {
+                "van_id": 0,
+                "phase": "blocked_out",
+                "node": 8774,
+                "t": 2449,
+                "village": "사촌리"
+              },
+              {
+                "van_id": 1,
+                "phase": "blocked_out",
+                "node": 8774,
+                "t": 3385,
+                "village": "사촌리"
+              }
+            ],
+            "post_shock_replan_wall_s": 0.0,
+            "shock_meta": {
+              "surprise": "S3_early_block_20m",
+              "t_shock": 1658,
+              "target_corridor": 13,
+              "target_corridor_name": "G3r_1000m:13",
+              "early_shift_s": 1200,
+              "applicable": true
+            },
+            "deployed_holds_s": {
+              "13": 1279,
+              "15": 1310
+            },
+            "pre_shock_planned_trips": 12
+          },
+          "O2_reactive_replan": {
+            "certified_pickups": 12,
+            "unique_villages_served": 8,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 81,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 2,
+            "route_blocked_disruptions": 2,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 0.9671,
+            "shock_meta": {
+              "surprise": "S3_early_block_20m",
+              "t_shock": 1658,
+              "target_corridor": 13,
+              "target_corridor_name": "G3r_1000m:13",
+              "early_shift_s": 1200,
+              "applicable": true
+            },
+            "deployed_holds_s": {
+              "13": 1279,
+              "15": 1310
+            },
+            "pre_shock_planned_trips": 12
+          },
+          "O3_proactive_robust_pnr": {
+            "certified_pickups": 13,
+            "unique_villages_served": 8,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 85,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 0.9208,
+            "shock_meta": {
+              "surprise": "S3_early_block_20m",
+              "t_shock": 1658,
+              "target_corridor": 13,
+              "target_corridor_name": "G3r_1000m:13",
+              "early_shift_s": 1200,
+              "applicable": true
+            },
+            "deployed_holds_s": {
+              "81": 900,
+              "90": 1
+            },
+            "pre_shock_planned_trips": 7
+          }
+        }
+      }
+    },
+    {
+      "event": "camp_fire_2018",
+      "snapshot_id": "camp_20181108_0830PST",
+      "issue_label": "2018-11-08 08:30 PST",
+      "human_review_required": true,
+      "priority_mode": "trapped_equity_first",
+      "o1_o2_nominal_holds_s": {},
+      "o3_robust_holds_s": {
+        "348": 978
+      },
+      "o3_robust_class": "ROBUST_3OF3",
+      "o3_prestage_hubs": [
+        14002,
+        11686
+      ],
+      "s3_surprise_corridor": {
+        "corridor_id": 1,
+        "name": "Clark Road (G3r_1000m:1)",
+        "t_shock_s": 940
+      },
+      "pre_shock_pnr_summary": {
+        "nominal_trips": 23,
+        "nominal_exposed_hold_collapse_trips": 9,
+        "nominal_exposed_2_0x_trips": 20,
+        "nominal_max_exposure_hold_s": 1054,
+        "nominal_max_exposure_2_0x_s": 1552,
+        "o3_trips": 10,
+        "o3_exposed_hold_collapse_trips": 0,
+        "o3_exposed_2_0x_trips": 0,
+        "o3_max_exposure_hold_s": 0,
+        "o3_max_exposure_2_0x_s": 0
+      },
+      "scenarios": {
+        "S1a_accel_1.5x": {
+          "O1_static_nominal": {
+            "certified_pickups": 6,
+            "unique_villages_served": 6,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 48,
+            "entrapped_vans": 2,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 2,
+            "entrapment_events": [
+              {
+                "van_id": 0,
+                "phase": "blocked_out",
+                "node": 13992,
+                "t": 7716,
+                "village": "Coutolenc Road / Doon Grade Road"
+              },
+              {
+                "van_id": 1,
+                "phase": "blocked_out",
+                "node": 11872,
+                "t": 7016,
+                "village": "Airport Road / Carousel Way"
+              }
+            ],
+            "post_shock_replan_wall_s": 0.0,
+            "shock_meta": {
+              "surprise": "S1_accel_1.5x",
+              "t_shock": 1800,
+              "alpha": 1.5,
+              "surviving_holds": {},
+              "failed_holds": [],
+              "applicable": true
+            },
+            "deployed_holds_s": {},
+            "pre_shock_planned_trips": 23
+          },
+          "O2_reactive_replan": {
+            "certified_pickups": 17,
+            "unique_villages_served": 12,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 132,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 1.2495,
+            "shock_meta": {
+              "surprise": "S1_accel_1.5x",
+              "t_shock": 1800,
+              "alpha": 1.5,
+              "surviving_holds": {},
+              "failed_holds": [],
+              "applicable": true
+            },
+            "deployed_holds_s": {},
+            "pre_shock_planned_trips": 23
+          },
+          "O3_proactive_robust_pnr": {
+            "certified_pickups": 17,
+            "unique_villages_served": 12,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 128,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 1.0747,
+            "shock_meta": {
+              "surprise": "S1_accel_1.5x",
+              "t_shock": 1800,
+              "alpha": 1.5,
+              "surviving_holds": {
+                "348": 978
+              },
+              "failed_holds": [],
+              "applicable": true
+            },
+            "deployed_holds_s": {
+              "348": 978
+            },
+            "pre_shock_planned_trips": 10
+          }
+        },
+        "S1b_accel_2.0x": {
+          "O1_static_nominal": {
+            "certified_pickups": 2,
+            "unique_villages_served": 2,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 16,
+            "entrapped_vans": 2,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 2,
+            "entrapment_events": [
+              {
+                "van_id": 0,
+                "phase": "blocked_in",
+                "node": 12991,
+                "t": 4881,
+                "village": "Restorer Place / Yeshua Way"
+              },
+              {
+                "van_id": 1,
+                "phase": "blocked_in",
+                "node": 12041,
+                "t": 3689,
+                "village": "Cole Miller Road / Stoney Brook Lane"
+              }
+            ],
+            "post_shock_replan_wall_s": 0.0,
+            "shock_meta": {
+              "surprise": "S1_accel_2.0x",
+              "t_shock": 1800,
+              "alpha": 2.0,
+              "surviving_holds": {},
+              "failed_holds": [],
+              "applicable": true
+            },
+            "deployed_holds_s": {},
+            "pre_shock_planned_trips": 23
+          },
+          "O2_reactive_replan": {
+            "certified_pickups": 14,
+            "unique_villages_served": 12,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 112,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 0.7988,
+            "shock_meta": {
+              "surprise": "S1_accel_2.0x",
+              "t_shock": 1800,
+              "alpha": 2.0,
+              "surviving_holds": {},
+              "failed_holds": [],
+              "applicable": true
+            },
+            "deployed_holds_s": {},
+            "pre_shock_planned_trips": 23
+          },
+          "O3_proactive_robust_pnr": {
+            "certified_pickups": 13,
+            "unique_villages_served": 11,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 100,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 0.8156,
+            "shock_meta": {
+              "surprise": "S1_accel_2.0x",
+              "t_shock": 1800,
+              "alpha": 2.0,
+              "surviving_holds": {
+                "348": 978
+              },
+              "failed_holds": [],
+              "applicable": true
+            },
+            "deployed_holds_s": {
+              "348": 978
+            },
+            "pre_shock_planned_trips": 10
+          }
+        },
+        "S2_hold_collapse": {
+          "O1_static_nominal": {
+            "certified_pickups": 23,
+            "unique_villages_served": 17,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 176,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 0.0,
+            "shock_meta": {
+              "surprise": "S2_hold_collapse",
+              "t_shock": 1800,
+              "collapsed_corridor": null,
+              "collapsed_corridor_name": null,
+              "applicable": false
+            },
+            "deployed_holds_s": {},
+            "pre_shock_planned_trips": 23
+          },
+          "O2_reactive_replan": {
+            "certified_pickups": 22,
+            "unique_villages_served": 16,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 168,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 1.9061,
+            "shock_meta": {
+              "surprise": "S2_hold_collapse",
+              "t_shock": 1800,
+              "collapsed_corridor": null,
+              "collapsed_corridor_name": null,
+              "applicable": false
+            },
+            "deployed_holds_s": {},
+            "pre_shock_planned_trips": 23
+          },
+          "O3_proactive_robust_pnr": {
+            "certified_pickups": 17,
+            "unique_villages_served": 14,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 132,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 0.9664,
+            "shock_meta": {
+              "surprise": "S2_hold_collapse",
+              "t_shock": 8979,
+              "collapsed_corridor": 348,
+              "collapsed_corridor_name": "Neal Road (G3r_1000m:348)",
+              "nominal_hold_s": 978,
+              "collapsed_at_elapsed_hold_s": 489,
+              "applicable": true
+            },
+            "deployed_holds_s": {
+              "348": 978
+            },
+            "pre_shock_planned_trips": 9
+          }
+        },
+        "S3_early_block_20m": {
+          "O1_static_nominal": {
+            "certified_pickups": 12,
+            "unique_villages_served": 10,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 96,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 1,
+            "route_blocked_disruptions": 1,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 0.0,
+            "shock_meta": {
+              "surprise": "S3_early_block_20m",
+              "t_shock": 940,
+              "target_corridor": 1,
+              "target_corridor_name": "Clark Road (G3r_1000m:1)",
+              "early_shift_s": 1200,
+              "applicable": true
+            },
+            "deployed_holds_s": {},
+            "pre_shock_planned_trips": 23
+          },
+          "O2_reactive_replan": {
+            "certified_pickups": 22,
+            "unique_villages_served": 16,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 168,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 2.0105,
+            "shock_meta": {
+              "surprise": "S3_early_block_20m",
+              "t_shock": 940,
+              "target_corridor": 1,
+              "target_corridor_name": "Clark Road (G3r_1000m:1)",
+              "early_shift_s": 1200,
+              "applicable": true
+            },
+            "deployed_holds_s": {},
+            "pre_shock_planned_trips": 23
+          },
+          "O3_proactive_robust_pnr": {
+            "certified_pickups": 21,
+            "unique_villages_served": 16,
+            "trapped_villages_rescued": 0,
+            "residents_transported": 160,
+            "entrapped_vans": 0,
+            "aborted_safely_count": 0,
+            "route_blocked_disruptions": 0,
+            "entrapment_events": [],
+            "post_shock_replan_wall_s": 2.2937,
+            "shock_meta": {
+              "surprise": "S3_early_block_20m",
+              "t_shock": 940,
+              "target_corridor": 1,
+              "target_corridor_name": "Clark Road (G3r_1000m:1)",
+              "early_shift_s": 1200,
+              "applicable": true
+            },
+            "deployed_holds_s": {
+              "348": 978
+            },
+            "pre_shock_planned_trips": 10
+          }
+        }
+      }
+    }
+  ],
+  "pnr_certificates_verified": [
+    {
+      "file": "results/certificates/pnr__uiseong_0000_iljik__v5143.json",
+      "tag": "uiseong_0000_iljik",
+      "event": "uiseong_andong_2025",
+      "snapshot_id": "uiseong_fire_discs_20250324T1500Z_0000KST",
+      "issue_label": "2025-03-25 00:00 KST (fire_discs)",
+      "village_node": 5143,
+      "village_name": "기도리",
+      "baseline_feasible": true,
+      "corridors": {
+        "68": "G3r_1000m:68"
+      },
+      "holds_min": {
+        "68": 15.0
+      },
+      "is_exact_minimal_delta": false,
+      "trip_arrive_village_min": 47.8,
+      "trip_load_end_min": 57.8,
+      "trip_depart_village_min": 160.8,
+      "pnr_phase": "full_abort_safe",
+      "pnr_abort_hold_min": 57.8,
+      "pnr_accel_1_5x_min": 57.8,
+      "pnr_accel_2_0x_min": 57.8,
+      "entrapment_exposure_min": 0.0,
+      "entrapment_exposure_1_5x_min": 0.0,
+      "entrapment_exposure_2_0x_min": 0.0,
+      "abort_shelter_node": 7176,
+      "abort_shelter_name": "일직초등학교",
+      "abort_shelter_arrive_min": 86.1,
+      "abort_escape_edges_count": 581,
+      "verified": true,
+      "verify_messages": [
+        "PASS (i): Baseline round-trip independently confirmed to expire at exact T_0=8749s.",
+        "PASS (ii): Delayed graph witness verified (valid round-trip: depot 13953@0 -> village 5143@2869..load..9649 -> shelter 7176@11344) under holds={68: 900}.",
+        "PASS (iv): Abort-safety / PNR verified on unheld baseline g0 (phase=full_abort_safe, pnr_s=3469, exposure_s=0, escape_shelter=7176@5164s)."
+      ]
+    },
+    {
+      "file": "results/certificates/pnr__uiseong_1200_equity__v8726.json",
+      "tag": "uiseong_1200_equity",
+      "event": "uiseong_andong_2025",
+      "snapshot_id": "uiseong_fire_discs_20250325T0300Z_1200KST",
+      "issue_label": "2025-03-25 12:00 KST (fire_discs)",
+      "village_node": 8726,
+      "village_name": "사촌리",
+      "baseline_feasible": false,
+      "corridors": {
+        "13": "G3r_1000m:13",
+        "15": "점곡길 (G3r_1000m:15)"
+      },
+      "holds_min": {
+        "13": 5.72,
+        "15": 6.23
+      },
+      "is_exact_minimal_delta": true,
+      "trip_arrive_village_min": 43.3,
+      "trip_load_end_min": 53.3,
+      "trip_depart_village_min": 53.3,
+      "pnr_phase": "outbound",
+      "pnr_abort_hold_min": 41.6,
+      "pnr_accel_1_5x_min": 39.9,
+      "pnr_accel_2_0x_min": 38.1,
+      "entrapment_exposure_min": 11.7,
+      "entrapment_exposure_1_5x_min": 13.4,
+      "entrapment_exposure_2_0x_min": 15.2,
+      "abort_shelter_node": 15486,
+      "abort_shelter_name": "국립경국대학교 파워플랜트",
+      "abort_shelter_arrive_min": 74.5,
+      "abort_escape_edges_count": 525,
+      "verified": true,
+      "verify_messages": [
+        "PASS (i): Baseline round-trip independently proven infeasible.",
+        "PASS (ii): Delayed graph witness verified (valid round-trip: depot 13953@0 -> village 8726@2596..load..3196 -> shelter 15486@5190) under holds={13: 343, 15: 374}.",
+        "PASS (iii): Exact 1-second minimality of Delta_t* confirmed for all 2 held corridor(s).",
+        "PASS (iv): Abort-safety / PNR verified on unheld baseline g0 (phase=outbound, pnr_s=2495, exposure_s=701, escape_shelter=15486@4470s)."
+      ]
+    },
+    {
+      "file": "results/certificates/pnr__uiseong_1400_chumok__v6415.json",
+      "tag": "uiseong_1400_chumok",
+      "event": "uiseong_andong_2025",
+      "snapshot_id": "uiseong_fire_discs_20250325T0500Z_1400KST",
+      "issue_label": "2025-03-25 14:00 KST (fire_discs)",
+      "village_node": 6415,
+      "village_name": "장림리",
+      "baseline_feasible": true,
+      "corridors": {
+        "38": "G3r_1000m:38"
+      },
+      "holds_min": {
+        "38": 15.0
+      },
+      "is_exact_minimal_delta": false,
+      "trip_arrive_village_min": 40.9,
+      "trip_load_end_min": 50.9,
+      "trip_depart_village_min": 111.5,
+      "pnr_phase": "full_abort_safe",
+      "pnr_abort_hold_min": 50.9,
+      "pnr_accel_1_5x_min": 50.9,
+      "pnr_accel_2_0x_min": 47.5,
+      "entrapment_exposure_min": 0.0,
+      "entrapment_exposure_1_5x_min": 0.0,
+      "entrapment_exposure_2_0x_min": 3.4,
+      "abort_shelter_node": 7176,
+      "abort_shelter_name": "일직초등학교",
+      "abort_shelter_arrive_min": 72.5,
+      "abort_escape_edges_count": 251,
+      "verified": true,
+      "verify_messages": [
+        "PASS (i): Baseline round-trip independently confirmed to expire at exact T_0=5788s.",
+        "PASS (ii): Delayed graph witness verified (valid round-trip: depot 13953@0 -> village 6415@2454..load..6688 -> shelter 7176@8027) under holds={38: 900}.",
+        "PASS (iv): Abort-safety / PNR verified on unheld baseline g0 (phase=full_abort_safe, pnr_s=3054, exposure_s=0, escape_shelter=7176@4350s)."
+      ]
+    },
+    {
+      "file": "results/certificates/pnr__uiseong_2100_andong__v5406.json",
+      "tag": "uiseong_2100_andong",
+      "event": "uiseong_andong_2025",
+      "snapshot_id": "uiseong_choi_raster_20250325T1200Z_2100KST",
+      "issue_label": "2025-03-25 21:00 KST (choi_raster)",
+      "village_node": 5406,
+      "village_name": "평팔리",
+      "baseline_feasible": true,
+      "corridors": {
+        "33": "안동JCT8교 (G3r_1000m:33)",
+        "38": "G3r_1000m:38"
+      },
+      "holds_min": {
+        "33": 15.0,
+        "38": 15.0
+      },
+      "is_exact_minimal_delta": false,
+      "trip_arrive_village_min": 35.0,
+      "trip_load_end_min": 45.0,
+      "trip_depart_village_min": 152.3,
+      "pnr_phase": "outbound",
+      "pnr_abort_hold_min": 33.9,
+      "pnr_accel_1_5x_min": 33.9,
+      "pnr_accel_2_0x_min": 33.9,
+      "entrapment_exposure_min": 11.1,
+      "entrapment_exposure_1_5x_min": 11.1,
+      "entrapment_exposure_2_0x_min": 11.1,
+      "abort_shelter_node": 7176,
+      "abort_shelter_name": "일직초등학교",
+      "abort_shelter_arrive_min": 49.4,
+      "abort_escape_edges_count": 172,
+      "verified": true,
+      "verify_messages": [
+        "PASS (i): Baseline round-trip independently confirmed to expire at exact T_0=8238s.",
+        "PASS (ii): Delayed graph witness verified (valid round-trip: depot 13953@0 -> village 5406@2101..load..9138 -> shelter 7176@10065) under holds={33: 900, 38: 900}.",
+        "PASS (iv): Abort-safety / PNR verified on unheld baseline g0 (phase=outbound, pnr_s=2033, exposure_s=668, escape_shelter=7176@2964s)."
+      ]
+    },
+    {
+      "file": "results/certificates/pnr__camp_0800_skyway__v10116.json",
+      "tag": "camp_0800_skyway",
+      "event": "camp_fire_2018",
+      "snapshot_id": "camp_20181108_0800PST",
+      "issue_label": "2018-11-08 08:00 PST",
+      "village_node": 10116,
+      "village_name": "Flatiron Road",
+      "baseline_feasible": true,
+      "corridors": {
+        "361": "Circlewood Drive (G3r_1000m:361)",
+        "363": "Neal Road (G3r_1000m:363)"
+      },
+      "holds_min": {
+        "361": 15.0,
+        "363": 15.0
+      },
+      "is_exact_minimal_delta": false,
+      "trip_arrive_village_min": 18.9,
+      "trip_load_end_min": 28.9,
+      "trip_depart_village_min": 168.1,
+      "pnr_phase": "full_abort_safe",
+      "pnr_abort_hold_min": 28.9,
+      "pnr_accel_1_5x_min": 10.1,
+      "pnr_accel_2_0x_min": 10.1,
+      "entrapment_exposure_min": 0.0,
+      "entrapment_exposure_1_5x_min": 18.8,
+      "entrapment_exposure_2_0x_min": 18.8,
+      "abort_shelter_node": 11686,
+      "abort_shelter_name": "Upper Ridge Seventh-day Adventist Church",
+      "abort_shelter_arrive_min": 56.3,
+      "abort_escape_edges_count": 147,
+      "verified": true,
+      "verify_messages": [
+        "PASS (i): Baseline round-trip independently confirmed to expire at exact T_0=9188s.",
+        "PASS (ii): Delayed graph witness verified (valid round-trip: depot 9285@0 -> village 10116@1135..load..10088 -> shelter 9482@11905) under holds={361: 900, 363: 900}.",
+        "PASS (iv): Abort-safety / PNR verified on unheld baseline g0 (phase=full_abort_safe, pnr_s=1735, exposure_s=0, escape_shelter=11686@3380s)."
+      ]
+    },
+    {
+      "file": "results/certificates/pnr__camp_0800_concow_prepos__v14170.json",
+      "tag": "camp_0800_concow_prepos",
+      "event": "camp_fire_2018",
+      "snapshot_id": "camp_20181108_0800PST",
+      "issue_label": "2018-11-08 08:00 PST",
+      "village_node": 14170,
+      "village_name": "Concow Road / Jeffrey Pine Lane",
+      "baseline_feasible": false,
+      "corridors": {
+        "29": "Concow Road (G3r_1000m:29)",
+        "844": "Concow Road (G3r_1000m:844)"
+      },
+      "holds_min": {
+        "29": 11.83,
+        "844": 27.23
+      },
+      "is_exact_minimal_delta": true,
+      "trip_arrive_village_min": 66.8,
+      "trip_load_end_min": 76.8,
+      "trip_depart_village_min": 76.8,
+      "pnr_phase": "outbound",
+      "pnr_abort_hold_min": 61.7,
+      "pnr_accel_1_5x_min": 10.1,
+      "pnr_accel_2_0x_min": 10.1,
+      "entrapment_exposure_min": 15.2,
+      "entrapment_exposure_1_5x_min": 66.8,
+      "entrapment_exposure_2_0x_min": 66.8,
+      "abort_shelter_node": 14002,
+      "abort_shelter_name": "Spring Valley Elementary School",
+      "abort_shelter_arrive_min": 78.7,
+      "abort_escape_edges_count": 22,
+      "verified": true,
+      "verify_messages": [
+        "PASS (i): Baseline round-trip independently proven infeasible.",
+        "PASS (ii): Delayed graph witness verified (valid round-trip: depot 9285@0 -> village 14170@4010..load..4610 -> shelter 14002@5706) under holds={29: 710, 844: 1634}.",
+        "PASS (iii): Exact 1-second minimality of Delta_t* confirmed for all 2 held corridor(s).",
+        "PASS (iv): Abort-safety / PNR verified on unheld baseline g0 (phase=outbound, pnr_s=3700, exposure_s=910, escape_shelter=14002@4719s)."
+      ]
+    },
+    {
+      "file": "results/certificates/pnr__camp_0830_edenroc_prepos__v12606.json",
+      "tag": "camp_0830_edenroc_prepos",
+      "event": "camp_fire_2018",
+      "snapshot_id": "camp_20181108_0830PST",
+      "issue_label": "2018-11-08 08:30 PST",
+      "village_node": 12606,
+      "village_name": "Eden Roc Drive",
+      "baseline_feasible": false,
+      "corridors": {
+        "838": "Eden Roc Drive (G3r_1000m:838)"
+      },
+      "holds_min": {
+        "838": 23.17
+      },
+      "is_exact_minimal_delta": true,
+      "trip_arrive_village_min": 38.1,
+      "trip_load_end_min": 48.1,
+      "trip_depart_village_min": 48.1,
+      "pnr_phase": "outbound",
+      "pnr_abort_hold_min": 37.0,
+      "pnr_accel_1_5x_min": 37.0,
+      "pnr_accel_2_0x_min": 37.0,
+      "entrapment_exposure_min": 11.1,
+      "entrapment_exposure_1_5x_min": 11.1,
+      "entrapment_exposure_2_0x_min": 11.1,
+      "abort_shelter_node": 11686,
+      "abort_shelter_name": "Upper Ridge Seventh-day Adventist Church",
+      "abort_shelter_arrive_min": 55.4,
+      "abort_escape_edges_count": 110,
+      "verified": true,
+      "verify_messages": [
+        "PASS (i): Baseline round-trip independently proven infeasible.",
+        "PASS (ii): Delayed graph witness verified (valid round-trip: depot 9285@0 -> village 12606@2285..load..2885 -> shelter 11686@3952) under holds={838: 1390}.",
+        "PASS (iii): Exact 1-second minimality of Delta_t* confirmed for all 1 held corridor(s).",
+        "PASS (iv): Abort-safety / PNR verified on unheld baseline g0 (phase=outbound, pnr_s=2218, exposure_s=667, escape_shelter=11686@3321s)."
+      ]
+    },
+    {
+      "file": "results/certificates/pnr__camp_0900_clark_prepos__v11024.json",
+      "tag": "camp_0900_clark_prepos",
+      "event": "camp_fire_2018",
+      "snapshot_id": "camp_20181108_0900PST",
+      "issue_label": "2018-11-08 09:00 PST",
+      "village_node": 11024,
+      "village_name": "Adobe Lane / Minner Mountain Road",
+      "baseline_feasible": false,
+      "corridors": {
+        "688": "Clark Road (G3r_1000m:688)",
+        "692": "Big Sky Drive (G3r_1000m:692)"
+      },
+      "holds_min": {
+        "688": 29.2,
+        "692": 29.32
+      },
+      "is_exact_minimal_delta": true,
+      "trip_arrive_village_min": 42.8,
+      "trip_load_end_min": 52.8,
+      "trip_depart_village_min": 52.8,
+      "pnr_phase": "outbound",
+      "pnr_abort_hold_min": 34.0,
+      "pnr_accel_1_5x_min": 34.0,
+      "pnr_accel_2_0x_min": 34.0,
+      "entrapment_exposure_min": 18.9,
+      "entrapment_exposure_1_5x_min": 18.9,
+      "entrapment_exposure_2_0x_min": 18.9,
+      "abort_shelter_node": 11686,
+      "abort_shelter_name": "Upper Ridge Seventh-day Adventist Church",
+      "abort_shelter_arrive_min": 54.5,
+      "abort_escape_edges_count": 127,
+      "verified": true,
+      "verify_messages": [
+        "PASS (i): Baseline round-trip independently proven infeasible.",
+        "PASS (ii): Delayed graph witness verified (valid round-trip: depot 9285@0 -> village 11024@2570..load..3170 -> shelter 10755@3572) under holds={688: 1752, 692: 1759}.",
+        "PASS (iii): Exact 1-second minimality of Delta_t* confirmed for all 2 held corridor(s).",
+        "PASS (iv): Abort-safety / PNR verified on unheld baseline g0 (phase=outbound, pnr_s=2037, exposure_s=1133, escape_shelter=11686@3269s)."
+      ]
+    }
+  ]
+}
