@@ -1146,7 +1146,7 @@
   "firms:MODIS_NRT": {
    "bytes": null,
    "error": "no FIRMS map key (secret FIRMS_MAP_KEY empty, no key file)",
-   "fetched_utc": "2026-11-30T03:07:50Z",
+   "fetched_utc": "2026-11-30T03:38:05Z",
    "file": null,
    "http_status": 0,
    "ok": false,
@@ -1157,7 +1157,7 @@
   "firms:VIIRS_NOAA20_NRT": {
    "bytes": null,
    "error": "no FIRMS map key (secret FIRMS_MAP_KEY empty, no key file)",
-   "fetched_utc": "2026-11-30T03:07:50Z",
+   "fetched_utc": "2026-11-30T03:38:05Z",
    "file": null,
    "http_status": 0,
    "ok": false,
@@ -1168,7 +1168,7 @@
   "firms:VIIRS_NOAA21_NRT": {
    "bytes": null,
    "error": "no FIRMS map key (secret FIRMS_MAP_KEY empty, no key file)",
-   "fetched_utc": "2026-11-30T03:07:50Z",
+   "fetched_utc": "2026-11-30T03:38:05Z",
    "file": null,
    "http_status": 0,
    "ok": false,
@@ -1179,7 +1179,7 @@
   "firms:VIIRS_SNPP_NRT": {
    "bytes": null,
    "error": "no FIRMS map key (secret FIRMS_MAP_KEY empty, no key file)",
-   "fetched_utc": "2026-11-30T03:07:50Z",
+   "fetched_utc": "2026-11-30T03:38:05Z",
    "file": null,
    "http_status": 0,
    "ok": false,
@@ -1204,7 +1204,7 @@
   "kfs": {
    "bytes": 684,
    "error": null,
-   "fetched_utc": "2026-11-30T03:07:49Z",
+   "fetched_utc": "2026-11-30T03:38:04Z",
    "file": "kfs.json",
    "http_status": 200,
    "ok": true,
@@ -1214,8 +1214,8 @@
   }
  },
  "issue_hour_utc": "2026-11-30T03:00:00Z",
- "issue_kst": "2026-11-30 12:07",
- "issue_utc": "2026-11-30T03:07:00Z",
+ "issue_kst": "2026-11-30 12:38",
+ "issue_utc": "2026-11-30T03:38:00Z",
  "kfs_ok": true,
  "listed": [
   {
@@ -1250,12 +1250,12 @@
  "regions": {},
  "run": {
   "commit": "d311d5f77e14fac91d5437302d9c1a19e965c4a4",
-  "compute_finished_utc": "2026-11-30T03:07:51Z",
+  "compute_finished_utc": "2026-11-30T03:38:05Z",
   "event": "workflow_dispatch",
-  "fetch_finished_utc": "2026-11-30T03:07:50Z",
+  "fetch_finished_utc": "2026-11-30T03:38:05Z",
   "replay": false,
   "trigger": "relay",
-  "workflow_run": "https://github.com/Sparkxt-0318/wildfireguardian/actions/runs/46345006889"
+  "workflow_run": "https://github.com/Sparkxt-0318/wildfireguardian/actions/runs/46348176060"
  },
  "schema": "wfg.live.record/1",
  "settings_sha256": "e7556c207f1f415fe51eee99cb1839c661b24c264c1f266a34e12b5f93161da1",
