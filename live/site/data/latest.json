@@ -1874,7 +1874,7 @@
       "y": 1971677.7
      }
     ],
-    "evidence_age_min": 118.6,
+    "evidence_age_min": 148.6,
     "latest_member_utc": "2026-11-30T18:09:23Z",
     "n_by_src": {
      "KFS report": 1
@@ -1978,28 +1978,28 @@
  "gfs_ok": true,
  "inputs": {
   "ahi": {
-   "bytes": 11690,
-   "bytes_downloaded": 19111570,
+   "bytes": 13268,
+   "bytes_downloaded": 17192038,
    "error": null,
-   "fetched_utc": "2026-11-30T20:08:01Z",
+   "fetched_utc": "2026-11-30T20:38:11Z",
    "file": "ahi_pixels.json",
    "http_status": 200,
    "ok": true,
-   "scans_expected": 76,
-   "scans_missing": 8,
-   "scans_read": 68,
-   "sha256": "16f38ebe8f88fd0ddac662dc2e0d949a5dc8c642d16b0831c3aadadf56ab7a88",
+   "scans_expected": 88,
+   "scans_missing": 11,
+   "scans_read": 77,
+   "sha256": "b77aeac42fabbca5744b038f9741eb3f08c8a754aadfd56405c37374d3568700",
    "source": "ahi",
    "url": "https://noaa-himawari9.s3.amazonaws.com/AHI-L1b-Japan",
    "window_utc": [
     "2026-11-30T17:09:23Z",
-    "2026-11-30T20:08:00Z"
+    "2026-11-30T20:38:00Z"
    ]
   },
   "firms:MODIS_NRT": {
    "bytes": null,
    "error": "no FIRMS map key (secret FIRMS_MAP_KEY empty, no key file)",
-   "fetched_utc": "2026-11-30T20:08:01Z",
+   "fetched_utc": "2026-11-30T20:38:11Z",
    "file": null,
    "http_status": 0,
    "ok": false,
@@ -2010,7 +2010,7 @@
   "firms:VIIRS_NOAA20_NRT": {
    "bytes": null,
    "error": "no FIRMS map key (secret FIRMS_MAP_KEY empty, no key file)",
-   "fetched_utc": "2026-11-30T20:08:01Z",
+   "fetched_utc": "2026-11-30T20:38:11Z",
    "file": null,
    "http_status": 0,
    "ok": false,
@@ -2021,7 +2021,7 @@
   "firms:VIIRS_NOAA21_NRT": {
    "bytes": null,
    "error": "no FIRMS map key (secret FIRMS_MAP_KEY empty, no key file)",
-   "fetched_utc": "2026-11-30T20:08:01Z",
+   "fetched_utc": "2026-11-30T20:38:11Z",
    "file": null,
    "http_status": 0,
    "ok": false,
@@ -2032,7 +2032,7 @@
   "firms:VIIRS_SNPP_NRT": {
    "bytes": null,
    "error": "no FIRMS map key (secret FIRMS_MAP_KEY empty, no key file)",
-   "fetched_utc": "2026-11-30T20:08:01Z",
+   "fetched_utc": "2026-11-30T20:38:11Z",
    "file": null,
    "http_status": 0,
    "ok": false,
@@ -2055,20 +2055,20 @@
    "url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.20261130/12/atmos/gfs.t12z.pgrb2.0p25.f006…f018"
   },
   "kfs": {
-   "bytes": 1163,
+   "bytes": 1164,
    "error": null,
-   "fetched_utc": "2026-11-30T20:08:00Z",
+   "fetched_utc": "2026-11-30T20:38:11Z",
    "file": "kfs.json",
    "http_status": 200,
    "ok": true,
-   "sha256": "f1d95d5c4e48e5dcee77f94c59e056ad18b9eddfbe2258df5c54bcfd5a46eabb",
+   "sha256": "5e851f235016fdb8ffda701cabda8d625af972f372f9479a59b2e9fd8223c5b1",
    "source": "kfs",
    "url": "https://fd.forest.go.kr/ffas/pubConn/selectPublicFireShowList.do"
   }
  },
  "issue_hour_utc": "2026-11-30T20:00:00Z",
- "issue_kst": "2026-12-01 05:08",
- "issue_utc": "2026-11-30T20:08:00Z",
+ "issue_kst": "2026-12-01 05:38",
+ "issue_utc": "2026-11-30T20:38:00Z",
  "kfs_ok": true,
  "listed": [
   {
@@ -2115,7 +2115,7 @@
    "report_utc": "2026-11-30T18:09:23Z",
    "status": "진화중",
    "status_code": "02",
-   "step": "초기 대응"
+   "step": "산불 1단계"
   }
  ],
  "notice": {
@@ -2126,12 +2126,12 @@
  "regions": {},
  "run": {
   "commit": "d311d5f77e14fac91d5437302d9c1a19e965c4a4",
-  "compute_finished_utc": "2026-11-30T20:08:08Z",
+  "compute_finished_utc": "2026-11-30T20:38:29Z",
   "event": "workflow_dispatch",
-  "fetch_finished_utc": "2026-11-30T20:08:07Z",
+  "fetch_finished_utc": "2026-11-30T20:38:28Z",
   "replay": false,
   "trigger": "relay",
-  "workflow_run": "https://github.com/Sparkxt-0318/wildfireguardian/actions/runs/46502595934"
+  "workflow_run": "https://github.com/Sparkxt-0318/wildfireguardian/actions/runs/46508026846"
  },
  "schema": "wfg.live.record/1",
  "settings_sha256": "e7556c207f1f415fe51eee99cb1839c661b24c264c1f266a34e12b5f93161da1",
