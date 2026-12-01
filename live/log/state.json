@@ -40,6 +40,10 @@
    "519305": {
     "cut_utc": {},
     "first_sent": false
+   },
+   "519564": {
+    "cut_utc": {},
+    "first_sent": false
    }
   }
  },
@@ -628,7 +632,8 @@
    "09": [],
    "10": [],
    "11": [],
-   "12": []
+   "12": [],
+   "13": []
   },
   "single_exit_by_cell": {
    "36.0,129.0": [],
@@ -1622,6 +1627,17 @@
      "status": "not_reported",
      "text": null,
      "utc": "2026-11-30T18:37:00Z"
+    }
+   ]
+  },
+  "519564": {
+   "first_seen_utc": "2026-12-01T04:08:00Z",
+   "history": [
+    {
+     "ignition_points": null,
+     "status": "not_reported",
+     "text": null,
+     "utc": "2026-12-01T04:08:00Z"
     }
    ]
   }
