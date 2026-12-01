@@ -73,23 +73,23 @@
    },
    {
     "lat0": 35.5,
-    "level_g_k2_ms": 6.1,
+    "level_g_k2_ms": 4.4,
     "lon0": 129.25,
-    "max_gust_ms": 7.9,
+    "max_gust_ms": 6.1,
     "state": false
    },
    {
     "lat0": 35.5,
-    "level_g_k2_ms": 7.7,
+    "level_g_k2_ms": 5.6,
     "lon0": 129.5,
-    "max_gust_ms": 10.7,
+    "max_gust_ms": 7.7,
     "state": false
    },
    {
     "lat0": 35.75,
     "level_g_k2_ms": 2.9,
     "lon0": 127.0,
-    "max_gust_ms": 2.93,
+    "max_gust_ms": 3.0,
     "state": false
    },
    {
@@ -143,30 +143,30 @@
    },
    {
     "lat0": 35.75,
-    "level_g_k2_ms": 6.9,
+    "level_g_k2_ms": 6.4,
     "lon0": 129.0,
-    "max_gust_ms": 7.0,
+    "max_gust_ms": 6.9,
     "state": false
    },
    {
     "lat0": 35.75,
-    "level_g_k2_ms": 7.8,
+    "level_g_k2_ms": 6.3,
     "lon0": 129.25,
-    "max_gust_ms": 8.9,
+    "max_gust_ms": 7.8,
     "state": false
    },
    {
     "lat0": 35.75,
-    "level_g_k2_ms": 7.8,
+    "level_g_k2_ms": 6.7,
     "lon0": 129.5,
-    "max_gust_ms": 10.7,
+    "max_gust_ms": 7.8,
     "state": false
    },
    {
     "lat0": 36.0,
-    "level_g_k2_ms": 2.9,
+    "level_g_k2_ms": 4.4,
     "lon0": 127.0,
-    "max_gust_ms": 4.4,
+    "max_gust_ms": 5.8,
     "state": false
    },
    {
@@ -185,65 +185,65 @@
    },
    {
     "lat0": 36.0,
-    "level_g_k2_ms": 7.1,
+    "level_g_k2_ms": 7.0,
     "lon0": 127.75,
-    "max_gust_ms": 8.7,
+    "max_gust_ms": 7.1,
     "state": false
    },
    {
     "lat0": 36.0,
     "level_g_k2_ms": 7.13,
     "lon0": 128.0,
-    "max_gust_ms": 8.7,
+    "max_gust_ms": 7.3,
     "state": false
    },
    {
     "lat0": 36.0,
     "level_g_k2_ms": 7.13,
     "lon0": 128.25,
-    "max_gust_ms": 7.8,
+    "max_gust_ms": 7.3,
     "state": false
    },
    {
     "lat0": 36.0,
-    "level_g_k2_ms": 7.6,
+    "level_g_k2_ms": 7.4,
     "lon0": 128.5,
-    "max_gust_ms": 7.8,
+    "max_gust_ms": 7.7,
     "state": false
    },
    {
     "lat0": 36.0,
-    "level_g_k2_ms": 10.8,
+    "level_g_k2_ms": 8.9,
     "lon0": 128.75,
-    "max_gust_ms": 12.0,
+    "max_gust_ms": 10.8,
     "state": false
    },
    {
     "lat0": 36.0,
-    "level_g_k2_ms": 12.2,
+    "level_g_k2_ms": 9.3,
     "lon0": 129.0,
-    "max_gust_ms": 13.7,
+    "max_gust_ms": 12.2,
     "state": false
    },
    {
     "lat0": 36.0,
-    "level_g_k2_ms": 12.2,
+    "level_g_k2_ms": 9.3,
     "lon0": 129.25,
-    "max_gust_ms": 13.7,
+    "max_gust_ms": 12.2,
     "state": false
    },
    {
     "lat0": 36.0,
-    "level_g_k2_ms": 7.8,
+    "level_g_k2_ms": 7.9,
     "lon0": 129.5,
     "max_gust_ms": 8.9,
     "state": false
    },
    {
     "lat0": 36.25,
-    "level_g_k2_ms": 3.51,
+    "level_g_k2_ms": 4.4,
     "lon0": 127.0,
-    "max_gust_ms": 4.4,
+    "max_gust_ms": 5.8,
     "state": false
    },
    {
@@ -262,58 +262,58 @@
    },
    {
     "lat0": 36.25,
-    "level_g_k2_ms": 7.1,
+    "level_g_k2_ms": 7.0,
     "lon0": 127.75,
-    "max_gust_ms": 8.7,
+    "max_gust_ms": 7.1,
     "state": false
    },
    {
     "lat0": 36.25,
     "level_g_k2_ms": 7.13,
     "lon0": 128.0,
-    "max_gust_ms": 8.7,
+    "max_gust_ms": 7.3,
     "state": false
    },
    {
     "lat0": 36.25,
     "level_g_k2_ms": 7.13,
     "lon0": 128.25,
-    "max_gust_ms": 7.8,
+    "max_gust_ms": 7.3,
     "state": false
    },
    {
     "lat0": 36.25,
-    "level_g_k2_ms": 7.8,
+    "level_g_k2_ms": 7.4,
     "lon0": 128.5,
     "max_gust_ms": 7.8,
     "state": false
    },
    {
     "lat0": 36.25,
-    "level_g_k2_ms": 10.8,
+    "level_g_k2_ms": 8.9,
     "lon0": 128.75,
-    "max_gust_ms": 12.0,
+    "max_gust_ms": 10.8,
     "state": false
    },
    {
     "lat0": 36.25,
-    "level_g_k2_ms": 12.2,
+    "level_g_k2_ms": 9.3,
     "lon0": 129.0,
-    "max_gust_ms": 14.1,
+    "max_gust_ms": 12.2,
     "state": false
    },
    {
     "lat0": 36.25,
-    "level_g_k2_ms": 12.2,
+    "level_g_k2_ms": 9.3,
     "lon0": 129.25,
-    "max_gust_ms": 14.1,
+    "max_gust_ms": 12.2,
     "state": false
    },
    {
     "lat0": 36.25,
-    "level_g_k2_ms": 8.2,
+    "level_g_k2_ms": 9.1,
     "lon0": 129.5,
-    "max_gust_ms": 9.1,
+    "max_gust_ms": 9.5,
     "state": false
    },
    {
@@ -360,37 +360,37 @@
    },
    {
     "lat0": 36.5,
-    "level_g_k2_ms": 7.8,
+    "level_g_k2_ms": 7.2,
     "lon0": 128.5,
     "max_gust_ms": 7.8,
     "state": false
    },
    {
     "lat0": 36.5,
-    "level_g_k2_ms": 9.6,
+    "level_g_k2_ms": 8.8,
     "lon0": 128.75,
-    "max_gust_ms": 10.0,
+    "max_gust_ms": 9.6,
     "state": false
    },
    {
     "lat0": 36.5,
-    "level_g_k2_ms": 10.6,
+    "level_g_k2_ms": 8.8,
     "lon0": 129.0,
-    "max_gust_ms": 14.1,
+    "max_gust_ms": 10.6,
     "state": false
    },
    {
     "lat0": 36.5,
-    "level_g_k2_ms": 10.6,
+    "level_g_k2_ms": 8.5,
     "lon0": 129.25,
-    "max_gust_ms": 14.1,
+    "max_gust_ms": 10.6,
     "state": false
    },
    {
     "lat0": 36.5,
-    "level_g_k2_ms": 8.2,
+    "level_g_k2_ms": 9.1,
     "lon0": 129.5,
-    "max_gust_ms": 9.1,
+    "max_gust_ms": 9.5,
     "state": false
    },
    {
@@ -444,37 +444,37 @@
    },
    {
     "lat0": 36.75,
-    "level_g_k2_ms": 9.5,
+    "level_g_k2_ms": 7.9,
     "lon0": 128.75,
-    "max_gust_ms": 9.7,
+    "max_gust_ms": 9.5,
     "state": false
    },
    {
     "lat0": 36.75,
-    "level_g_k2_ms": 10.3,
+    "level_g_k2_ms": 8.1,
     "lon0": 129.0,
-    "max_gust_ms": 13.4,
+    "max_gust_ms": 10.3,
     "state": false
    },
    {
     "lat0": 36.75,
-    "level_g_k2_ms": 10.3,
+    "level_g_k2_ms": 8.1,
     "lon0": 129.25,
-    "max_gust_ms": 13.4,
+    "max_gust_ms": 10.3,
     "state": false
    },
    {
     "lat0": 36.75,
-    "level_g_k2_ms": 7.2,
+    "level_g_k2_ms": 8.2,
     "lon0": 129.5,
-    "max_gust_ms": 8.2,
+    "max_gust_ms": 9.2,
     "state": false
    },
    {
     "lat0": 37.0,
     "level_g_k2_ms": 4.9,
     "lon0": 127.0,
-    "max_gust_ms": 5.3,
+    "max_gust_ms": 4.93,
     "state": false
    },
    {
@@ -514,44 +514,44 @@
    },
    {
     "lat0": 37.0,
-    "level_g_k2_ms": 8.1,
+    "level_g_k2_ms": 7.6,
     "lon0": 128.5,
-    "max_gust_ms": 9.0,
+    "max_gust_ms": 8.1,
     "state": false
    },
    {
     "lat0": 37.0,
-    "level_g_k2_ms": 10.1,
+    "level_g_k2_ms": 7.6,
     "lon0": 128.75,
-    "max_gust_ms": 13.7,
+    "max_gust_ms": 10.1,
     "state": false
    },
    {
     "lat0": 37.0,
-    "level_g_k2_ms": 10.1,
+    "level_g_k2_ms": 7.6,
     "lon0": 129.0,
-    "max_gust_ms": 13.7,
+    "max_gust_ms": 10.1,
     "state": false
    },
    {
     "lat0": 37.0,
     "level_g_k2_ms": 6.5,
     "lon0": 129.25,
-    "max_gust_ms": 7.2,
+    "max_gust_ms": 6.83,
     "state": false
    },
    {
     "lat0": 37.0,
-    "level_g_k2_ms": 7.1,
+    "level_g_k2_ms": 6.5,
     "lon0": 129.5,
-    "max_gust_ms": 9.8,
+    "max_gust_ms": 7.1,
     "state": false
    },
    {
     "lat0": 37.25,
     "level_g_k2_ms": 4.83,
     "lon0": 127.0,
-    "max_gust_ms": 5.3,
+    "max_gust_ms": 5.01,
     "state": false
    },
    {
@@ -598,30 +598,30 @@
    },
    {
     "lat0": 37.25,
-    "level_g_k2_ms": 10.1,
+    "level_g_k2_ms": 9.0,
     "lon0": 128.75,
-    "max_gust_ms": 13.7,
+    "max_gust_ms": 10.1,
     "state": false
    },
    {
     "lat0": 37.25,
-    "level_g_k2_ms": 10.1,
+    "level_g_k2_ms": 7.6,
     "lon0": 129.0,
-    "max_gust_ms": 13.7,
+    "max_gust_ms": 10.1,
     "state": false
    },
    {
     "lat0": 37.25,
     "level_g_k2_ms": 6.2,
     "lon0": 129.25,
-    "max_gust_ms": 9.6,
+    "max_gust_ms": 6.83,
     "state": false
    },
    {
     "lat0": 37.25,
-    "level_g_k2_ms": 7.1,
+    "level_g_k2_ms": 5.6,
     "lon0": 129.5,
-    "max_gust_ms": 9.8,
+    "max_gust_ms": 7.1,
     "state": false
    },
    {
@@ -647,9 +647,9 @@
    },
    {
     "lat0": 37.5,
-    "level_g_k2_ms": 5.8,
+    "level_g_k2_ms": 5.4,
     "lon0": 127.75,
-    "max_gust_ms": 6.0,
+    "max_gust_ms": 5.8,
     "state": false
    },
    {
@@ -661,44 +661,44 @@
    },
    {
     "lat0": 37.5,
-    "level_g_k2_ms": 11.1,
+    "level_g_k2_ms": 10.3,
     "lon0": 128.25,
-    "max_gust_ms": 12.7,
+    "max_gust_ms": 11.1,
     "state": false
    },
    {
     "lat0": 37.5,
-    "level_g_k2_ms": 11.1,
+    "level_g_k2_ms": 10.3,
     "lon0": 128.5,
-    "max_gust_ms": 12.7,
+    "max_gust_ms": 11.1,
     "state": false
    },
    {
     "lat0": 37.5,
     "level_g_k2_ms": 8.6,
     "lon0": 128.75,
-    "max_gust_ms": 9.3,
+    "max_gust_ms": 9.0,
     "state": false
    },
    {
     "lat0": 37.5,
-    "level_g_k2_ms": 7.8,
+    "level_g_k2_ms": 6.3,
     "lon0": 129.0,
-    "max_gust_ms": 9.9,
+    "max_gust_ms": 7.8,
     "state": false
    },
    {
     "lat0": 37.5,
-    "level_g_k2_ms": 8.0,
+    "level_g_k2_ms": 6.2,
     "lon0": 129.25,
-    "max_gust_ms": 11.1,
+    "max_gust_ms": 8.0,
     "state": false
    },
    {
     "lat0": 37.5,
-    "level_g_k2_ms": 8.5,
+    "level_g_k2_ms": 5.4,
     "lon0": 129.5,
-    "max_gust_ms": 11.9,
+    "max_gust_ms": 8.5,
     "state": false
    },
    {
@@ -724,58 +724,58 @@
    },
    {
     "lat0": 37.75,
-    "level_g_k2_ms": 5.8,
+    "level_g_k2_ms": 5.4,
     "lon0": 127.75,
-    "max_gust_ms": 6.0,
+    "max_gust_ms": 5.8,
     "state": false
    },
    {
     "lat0": 37.75,
-    "level_g_k2_ms": 8.1,
+    "level_g_k2_ms": 7.3,
     "lon0": 128.0,
     "max_gust_ms": 8.5,
     "state": false
    },
    {
     "lat0": 37.75,
-    "level_g_k2_ms": 11.5,
+    "level_g_k2_ms": 10.3,
     "lon0": 128.25,
-    "max_gust_ms": 12.8,
+    "max_gust_ms": 11.5,
     "state": false
    },
    {
     "lat0": 37.75,
-    "level_g_k2_ms": 11.5,
+    "level_g_k2_ms": 10.3,
     "lon0": 128.5,
-    "max_gust_ms": 12.8,
+    "max_gust_ms": 11.5,
     "state": false
    },
    {
     "lat0": 37.75,
     "level_g_k2_ms": 8.6,
     "lon0": 128.75,
-    "max_gust_ms": 9.3,
+    "max_gust_ms": 8.9,
     "state": false
    },
    {
     "lat0": 37.75,
-    "level_g_k2_ms": 7.8,
+    "level_g_k2_ms": 5.2,
     "lon0": 129.0,
-    "max_gust_ms": 9.9,
+    "max_gust_ms": 7.8,
     "state": false
    },
    {
     "lat0": 37.75,
-    "level_g_k2_ms": 10.0,
+    "level_g_k2_ms": 6.7,
     "lon0": 129.25,
-    "max_gust_ms": 12.9,
+    "max_gust_ms": 10.0,
     "state": false
    },
    {
     "lat0": 37.75,
-    "level_g_k2_ms": 10.4,
+    "level_g_k2_ms": 7.5,
     "lon0": 129.5,
-    "max_gust_ms": 13.9,
+    "max_gust_ms": 10.4,
     "state": false
    },
    {
@@ -808,51 +808,51 @@
    },
    {
     "lat0": 38.0,
-    "level_g_k2_ms": 8.1,
+    "level_g_k2_ms": 7.6,
     "lon0": 128.0,
     "max_gust_ms": 8.5,
     "state": false
    },
    {
     "lat0": 38.0,
-    "level_g_k2_ms": 11.5,
+    "level_g_k2_ms": 9.3,
     "lon0": 128.25,
-    "max_gust_ms": 12.8,
+    "max_gust_ms": 11.5,
     "state": false
    },
    {
     "lat0": 38.0,
-    "level_g_k2_ms": 11.5,
+    "level_g_k2_ms": 9.3,
     "lon0": 128.5,
-    "max_gust_ms": 12.8,
+    "max_gust_ms": 11.5,
     "state": false
    },
    {
     "lat0": 38.0,
-    "level_g_k2_ms": 9.7,
+    "level_g_k2_ms": 6.9,
     "lon0": 128.75,
-    "max_gust_ms": 12.8,
+    "max_gust_ms": 9.7,
     "state": false
    },
    {
     "lat0": 38.0,
-    "level_g_k2_ms": 12.3,
+    "level_g_k2_ms": 10.2,
     "lon0": 129.0,
-    "max_gust_ms": 12.8,
+    "max_gust_ms": 12.3,
     "state": false
    },
    {
     "lat0": 38.0,
-    "level_g_k2_ms": 12.3,
+    "level_g_k2_ms": 10.2,
     "lon0": 129.25,
-    "max_gust_ms": 12.9,
+    "max_gust_ms": 12.3,
     "state": false
    },
    {
     "lat0": 38.0,
-    "level_g_k2_ms": 10.4,
+    "level_g_k2_ms": 9.4,
     "lon0": 129.5,
-    "max_gust_ms": 13.9,
+    "max_gust_ms": 10.4,
     "state": false
    },
    {
@@ -878,58 +878,58 @@
    },
    {
     "lat0": 38.25,
-    "level_g_k2_ms": 8.4,
+    "level_g_k2_ms": 8.0,
     "lon0": 127.75,
+    "max_gust_ms": 8.41,
+    "state": false
+   },
+   {
+    "lat0": 38.25,
+    "level_g_k2_ms": 9.1,
+    "lon0": 128.0,
+    "max_gust_ms": 9.5,
+    "state": false
+   },
+   {
+    "lat0": 38.25,
+    "level_g_k2_ms": 9.1,
+    "lon0": 128.25,
+    "max_gust_ms": 9.5,
+    "state": false
+   },
+   {
+    "lat0": 38.25,
+    "level_g_k2_ms": 6.2,
+    "lon0": 128.5,
+    "max_gust_ms": 7.0,
+    "state": false
+   },
+   {
+    "lat0": 38.25,
+    "level_g_k2_ms": 6.9,
+    "lon0": 128.75,
     "max_gust_ms": 9.7,
     "state": false
    },
    {
     "lat0": 38.25,
-    "level_g_k2_ms": 9.5,
-    "lon0": 128.0,
-    "max_gust_ms": 11.3,
-    "state": false
-   },
-   {
-    "lat0": 38.25,
-    "level_g_k2_ms": 9.5,
-    "lon0": 128.25,
-    "max_gust_ms": 11.3,
-    "state": false
-   },
-   {
-    "lat0": 38.25,
-    "level_g_k2_ms": 7.0,
-    "lon0": 128.5,
-    "max_gust_ms": 8.2,
-    "state": false
-   },
-   {
-    "lat0": 38.25,
-    "level_g_k2_ms": 9.7,
-    "lon0": 128.75,
-    "max_gust_ms": 12.8,
-    "state": false
-   },
-   {
-    "lat0": 38.25,
-    "level_g_k2_ms": 12.3,
+    "level_g_k2_ms": 10.2,
     "lon0": 129.0,
-    "max_gust_ms": 12.8,
+    "max_gust_ms": 12.3,
     "state": false
    },
    {
     "lat0": 38.25,
-    "level_g_k2_ms": 12.3,
+    "level_g_k2_ms": 10.2,
     "lon0": 129.25,
-    "max_gust_ms": 13.0,
+    "max_gust_ms": 12.3,
     "state": false
    },
    {
     "lat0": 38.25,
-    "level_g_k2_ms": 15.8,
+    "level_g_k2_ms": 13.7,
     "lon0": 129.5,
-    "max_gust_ms": 16.6,
+    "max_gust_ms": 15.8,
     "state": false
    },
    {
@@ -957,61 +957,61 @@
     "lat0": 38.5,
     "level_g_k2_ms": 8.73,
     "lon0": 127.75,
-    "max_gust_ms": 9.7,
+    "max_gust_ms": 8.9,
     "state": false
    },
    {
     "lat0": 38.5,
-    "level_g_k2_ms": 9.5,
+    "level_g_k2_ms": 9.1,
     "lon0": 128.0,
-    "max_gust_ms": 11.3,
+    "max_gust_ms": 9.5,
     "state": false
    },
    {
     "lat0": 38.5,
-    "level_g_k2_ms": 9.5,
+    "level_g_k2_ms": 9.1,
     "lon0": 128.25,
-    "max_gust_ms": 11.3,
+    "max_gust_ms": 9.5,
     "state": false
    },
    {
     "lat0": 38.5,
-    "level_g_k2_ms": 8.1,
+    "level_g_k2_ms": 6.4,
     "lon0": 128.5,
-    "max_gust_ms": 10.3,
+    "max_gust_ms": 8.1,
     "state": false
    },
    {
     "lat0": 38.5,
-    "level_g_k2_ms": 12.9,
+    "level_g_k2_ms": 11.3,
     "lon0": 128.75,
-    "max_gust_ms": 14.8,
+    "max_gust_ms": 12.9,
     "state": false
    },
    {
     "lat0": 38.5,
-    "level_g_k2_ms": 15.0,
+    "level_g_k2_ms": 13.4,
     "lon0": 129.0,
-    "max_gust_ms": 17.1,
+    "max_gust_ms": 15.0,
     "state": false
    },
    {
     "lat0": 38.5,
-    "level_g_k2_ms": 15.3,
+    "level_g_k2_ms": 14.1,
     "lon0": 129.25,
-    "max_gust_ms": 17.5,
+    "max_gust_ms": 15.3,
     "state": false
    },
    {
     "lat0": 38.5,
-    "level_g_k2_ms": 15.8,
+    "level_g_k2_ms": 14.1,
     "lon0": 129.5,
-    "max_gust_ms": 17.5,
+    "max_gust_ms": 15.8,
     "state": false
    }
   ],
   "gfs_cycle_utc": "2026-11-30T18:00:00Z",
-  "issue_hour_utc": "2026-11-30T23:00:00Z",
+  "issue_hour_utc": "2026-12-01T00:00:00Z",
   "n_cells": 143,
   "n_on": 0
  },
@@ -1872,7 +1872,7 @@
       "y": 1971677.7
      }
     ],
-    "evidence_age_min": 328.6,
+    "evidence_age_min": 358.6,
     "latest_member_utc": "2026-11-30T18:09:23Z",
     "n_by_src": {
      "KFS report": 1
@@ -1920,33 +1920,33 @@
     "gfs_cycle_utc": "2026-11-30T18:00:00Z",
     "gust": {
      "level_g_k2_ms": 8.6,
-     "max_gust_ms": 9.3,
+     "max_gust_ms": 9.0,
      "reason": null,
      "state": false,
      "threshold_ms": 20.0
     },
-    "issue_hour_utc": "2026-11-30T23:00:00Z",
+    "issue_hour_utc": "2026-12-01T00:00:00Z",
     "oor": {
      "lowest_predictor": "w850_ms",
      "p": {
-      "gust_ms": 0.20733214129469793,
+      "gust_ms": 0.2311925297529729,
       "hdw": 0.8951317222736466,
       "prior3_km": 1.0,
       "rhmin_pct": 0.7046118650617913,
-      "w850_ms": 0.00510204081632653
+      "w850_ms": 0.005668934240362812
      },
      "partial": false,
-     "score": 0.00510204081632653,
+     "score": 0.005668934240362812,
      "state": true,
      "tau": 0.010728508563521567
     },
     "predictor_note": null,
     "predictors": {
-     "gust_ms": 9.3,
+     "gust_ms": 9.0001,
      "hdw": 28.054,
      "prior3_km": 0.0,
      "rhmin_pct": 23.1,
-     "w850_ms": 20.858
+     "w850_ms": 18.9969
     }
    },
    "id": "519305",
@@ -1978,28 +1978,28 @@
  "gfs_ok": true,
  "inputs": {
   "ahi": {
-   "bytes": 21596,
-   "bytes_downloaded": 18885313,
+   "bytes": 21158,
+   "bytes_downloaded": 17121150,
    "error": null,
-   "fetched_utc": "2026-11-30T23:38:02Z",
+   "fetched_utc": "2026-12-01T00:08:17Z",
    "file": "ahi_pixels.json",
    "http_status": 200,
    "ok": true,
    "scans_expected": 148,
-   "scans_missing": 23,
-   "scans_read": 125,
-   "sha256": "db87dff76e10e4e82d99a852808e955f1d52ee2361e74cd2c336cea35274b7a4",
+   "scans_missing": 26,
+   "scans_read": 122,
+   "sha256": "6620bf9d00e30571a1453d5c94c8933baf2bcc8ff819501f28db83550430709d",
    "source": "ahi",
    "url": "https://noaa-himawari9.s3.amazonaws.com/AHI-L1b-Japan",
    "window_utc": [
-    "2026-11-30T17:38:00Z",
-    "2026-11-30T23:38:00Z"
+    "2026-11-30T18:08:00Z",
+    "2026-12-01T00:08:00Z"
    ]
   },
   "firms:MODIS_NRT": {
    "bytes": null,
    "error": "no FIRMS map key (secret FIRMS_MAP_KEY empty, no key file)",
-   "fetched_utc": "2026-11-30T23:38:02Z",
+   "fetched_utc": "2026-12-01T00:08:17Z",
    "file": null,
    "http_status": 0,
    "ok": false,
@@ -2010,7 +2010,7 @@
   "firms:VIIRS_NOAA20_NRT": {
    "bytes": null,
    "error": "no FIRMS map key (secret FIRMS_MAP_KEY empty, no key file)",
-   "fetched_utc": "2026-11-30T23:38:02Z",
+   "fetched_utc": "2026-12-01T00:08:17Z",
    "file": null,
    "http_status": 0,
    "ok": false,
@@ -2021,7 +2021,7 @@
   "firms:VIIRS_NOAA21_NRT": {
    "bytes": null,
    "error": "no FIRMS map key (secret FIRMS_MAP_KEY empty, no key file)",
-   "fetched_utc": "2026-11-30T23:38:02Z",
+   "fetched_utc": "2026-12-01T00:08:17Z",
    "file": null,
    "http_status": 0,
    "ok": false,
@@ -2032,7 +2032,7 @@
   "firms:VIIRS_SNPP_NRT": {
    "bytes": null,
    "error": "no FIRMS map key (secret FIRMS_MAP_KEY empty, no key file)",
-   "fetched_utc": "2026-11-30T23:38:02Z",
+   "fetched_utc": "2026-12-01T00:08:17Z",
    "file": null,
    "http_status": 0,
    "ok": false,
@@ -2057,7 +2057,7 @@
   "kfs": {
    "bytes": 1217,
    "error": null,
-   "fetched_utc": "2026-11-30T23:38:01Z",
+   "fetched_utc": "2026-12-01T00:08:16Z",
    "file": "kfs.json",
    "http_status": 200,
    "ok": true,
@@ -2066,9 +2066,9 @@
    "url": "https://fd.forest.go.kr/ffas/pubConn/selectPublicFireShowList.do"
   }
  },
- "issue_hour_utc": "2026-11-30T23:00:00Z",
- "issue_kst": "2026-12-01 08:38",
- "issue_utc": "2026-11-30T23:38:00Z",
+ "issue_hour_utc": "2026-12-01T00:00:00Z",
+ "issue_kst": "2026-12-01 09:08",
+ "issue_utc": "2026-12-01T00:08:00Z",
  "kfs_ok": true,
  "listed": [
   {
@@ -2126,12 +2126,12 @@
  "regions": {},
  "run": {
   "commit": "d311d5f77e14fac91d5437302d9c1a19e965c4a4",
-  "compute_finished_utc": "2026-11-30T23:38:10Z",
+  "compute_finished_utc": "2026-12-01T00:08:35Z",
   "event": "workflow_dispatch",
-  "fetch_finished_utc": "2026-11-30T23:38:09Z",
+  "fetch_finished_utc": "2026-12-01T00:08:34Z",
   "replay": false,
   "trigger": "relay",
-  "workflow_run": "https://github.com/Sparkxt-0318/wildfireguardian/actions/runs/46538192216"
+  "workflow_run": "https://github.com/Sparkxt-0318/wildfireguardian/actions/runs/46542480851"
  },
  "schema": "wfg.live.record/1",
  "settings_sha256": "e7556c207f1f415fe51eee99cb1839c661b24c264c1f266a34e12b5f93161da1",
