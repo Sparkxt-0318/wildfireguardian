@@ -1,0 +1,1312 @@
+{
+  "experiment": "Experiment III Part A: Scenario-Optimization Sample Complexity Sweep (M in {10, 25, 50, 100})",
+  "m_grid": [
+    10,
+    25,
+    50,
+    100
+  ],
+  "n_snapshots": 4,
+  "n_oos_per_snapshot": 200,
+  "total_oos_worlds": 800,
+  "cal_base_seed": 2026000,
+  "oos_base_seed": 5025999,
+  "wall_s": 778.912,
+  "max_worker_peak_rss_mb": 3167.45,
+  "scenario_optimization_fit": {
+    "empirical_decay_exponent_beta_in_M_minus_beta": -0.4425,
+    "mean_effective_support_d_hat": 0.0312,
+    "max_effective_support_d_hat": 0.0975,
+    "throughput_ratio_M100_vs_M10": 0.93
+  },
+  "pooled_800_oos": {
+    "E2_static_M0": {
+      "M": 0,
+      "oos_worlds": 800,
+      "oos_entrapped_worlds": 136,
+      "oos_entrapment_rate": 0.17,
+      "oos_entrapment_ci95": [
+        0.14556,
+        0.19759
+      ],
+      "oos_zero_entrapment_worlds": 664,
+      "oos_zero_entrapment_rate": 0.83,
+      "oos_zero_entrapment_ci95": [
+        0.80241,
+        0.85444
+      ],
+      "oos_total_entrapments": 136,
+      "oos_total_trips_simulated": 6200,
+      "oos_trip_entrapment_rate": 0.02194,
+      "oos_trip_entrapment_ci95": [
+        0.01857,
+        0.02589
+      ],
+      "oos_total_safe_aborts": 16,
+      "oos_crew_reachable_worlds": 796,
+      "oos_crew_reachable_rate": 0.995,
+      "oos_crew_reachable_ci95": [
+        0.98721,
+        0.99805
+      ],
+      "planned_residents_sum_4snaps": 231,
+      "oos_realized_residents_sum_4snaps": 196.72,
+      "oos_optimism_gap": 0.1484,
+      "cal_wall_mean_s": 0.773,
+      "cal_wall_median_s": 0.842,
+      "cal_wall_max_s": 0.867,
+      "cal_breakdown_mean_s": {
+        "ensemble_gen_s": 0.0,
+        "ctm_sim_s": 0.0,
+        "envelope_plan_s": 0.773
+      },
+      "effective_support_complexity_d_hat": null
+    },
+    "E3_cc100_M10": {
+      "M": 10,
+      "oos_worlds": 800,
+      "oos_entrapped_worlds": 2,
+      "oos_entrapment_rate": 0.0025,
+      "oos_entrapment_ci95": [
+        0.00069,
+        0.00907
+      ],
+      "oos_zero_entrapment_worlds": 798,
+      "oos_zero_entrapment_rate": 0.9975,
+      "oos_zero_entrapment_ci95": [
+        0.99093,
+        0.99931
+      ],
+      "oos_total_entrapments": 2,
+      "oos_total_trips_simulated": 6000,
+      "oos_trip_entrapment_rate": 0.00033,
+      "oos_trip_entrapment_ci95": [
+        9e-05,
+        0.00121
+      ],
+      "oos_total_safe_aborts": 1,
+      "oos_crew_reachable_worlds": 794,
+      "oos_crew_reachable_rate": 0.9925,
+      "oos_crew_reachable_ci95": [
+        0.98373,
+        0.99656
+      ],
+      "planned_residents_sum_4snaps": 227,
+      "oos_realized_residents_sum_4snaps": 226.88,
+      "oos_optimism_gap": 0.00053,
+      "cal_wall_mean_s": 10.346,
+      "cal_wall_median_s": 10.151,
+      "cal_wall_max_s": 16.064,
+      "cal_breakdown_mean_s": {
+        "ensemble_gen_s": 3.918,
+        "ctm_sim_s": 5.277,
+        "envelope_plan_s": 1.15
+      },
+      "effective_support_complexity_d_hat": 0.0275
+    },
+    "E3_cc100_M25": {
+      "M": 25,
+      "oos_worlds": 800,
+      "oos_entrapped_worlds": 3,
+      "oos_entrapment_rate": 0.00375,
+      "oos_entrapment_ci95": [
+        0.00128,
+        0.01097
+      ],
+      "oos_zero_entrapment_worlds": 797,
+      "oos_zero_entrapment_rate": 0.99625,
+      "oos_zero_entrapment_ci95": [
+        0.98903,
+        0.99872
+      ],
+      "oos_total_entrapments": 3,
+      "oos_total_trips_simulated": 6000,
+      "oos_trip_entrapment_rate": 0.0005,
+      "oos_trip_entrapment_ci95": [
+        0.00017,
+        0.00147
+      ],
+      "oos_total_safe_aborts": 1,
+      "oos_crew_reachable_worlds": 795,
+      "oos_crew_reachable_rate": 0.99375,
+      "oos_crew_reachable_ci95": [
+        0.98545,
+        0.99733
+      ],
+      "planned_residents_sum_4snaps": 223,
+      "oos_realized_residents_sum_4snaps": 222.9,
+      "oos_optimism_gap": 0.00045,
+      "cal_wall_mean_s": 25.534,
+      "cal_wall_median_s": 25.332,
+      "cal_wall_max_s": 40.463,
+      "cal_breakdown_mean_s": {
+        "ensemble_gen_s": 9.284,
+        "ctm_sim_s": 14.075,
+        "envelope_plan_s": 2.175
+      },
+      "effective_support_complexity_d_hat": 0.0975
+    },
+    "E3_cc100_M50": {
+      "M": 50,
+      "oos_worlds": 800,
+      "oos_entrapped_worlds": 0,
+      "oos_entrapment_rate": 0.0,
+      "oos_entrapment_ci95": [
+        0.0,
+        0.00478
+      ],
+      "oos_zero_entrapment_worlds": 800,
+      "oos_zero_entrapment_rate": 1.0,
+      "oos_zero_entrapment_ci95": [
+        0.99522,
+        1.0
+      ],
+      "oos_total_entrapments": 0,
+      "oos_total_trips_simulated": 5800,
+      "oos_trip_entrapment_rate": 0.0,
+      "oos_trip_entrapment_ci95": [
+        0.0,
+        0.00066
+      ],
+      "oos_total_safe_aborts": 0,
+      "oos_crew_reachable_worlds": 800,
+      "oos_crew_reachable_rate": 1.0,
+      "oos_crew_reachable_ci95": [
+        0.99522,
+        1.0
+      ],
+      "planned_residents_sum_4snaps": 219,
+      "oos_realized_residents_sum_4snaps": 219.0,
+      "oos_optimism_gap": 0.0,
+      "cal_wall_mean_s": 53.433,
+      "cal_wall_median_s": 53.396,
+      "cal_wall_max_s": 84.021,
+      "cal_breakdown_mean_s": {
+        "ensemble_gen_s": 21.682,
+        "ctm_sim_s": 28.987,
+        "envelope_plan_s": 2.764
+      },
+      "effective_support_complexity_d_hat": 0.0
+    },
+    "E3_cc100_M100": {
+      "M": 100,
+      "oos_worlds": 800,
+      "oos_entrapped_worlds": 0,
+      "oos_entrapment_rate": 0.0,
+      "oos_entrapment_ci95": [
+        0.0,
+        0.00478
+      ],
+      "oos_zero_entrapment_worlds": 800,
+      "oos_zero_entrapment_rate": 1.0,
+      "oos_zero_entrapment_ci95": [
+        0.99522,
+        1.0
+      ],
+      "oos_total_entrapments": 0,
+      "oos_total_trips_simulated": 5600,
+      "oos_trip_entrapment_rate": 0.0,
+      "oos_trip_entrapment_ci95": [
+        0.0,
+        0.00069
+      ],
+      "oos_total_safe_aborts": 0,
+      "oos_crew_reachable_worlds": 796,
+      "oos_crew_reachable_rate": 0.995,
+      "oos_crew_reachable_ci95": [
+        0.98721,
+        0.99805
+      ],
+      "planned_residents_sum_4snaps": 211,
+      "oos_realized_residents_sum_4snaps": 211.0,
+      "oos_optimism_gap": 0.0,
+      "cal_wall_mean_s": 104.583,
+      "cal_wall_median_s": 101.636,
+      "cal_wall_max_s": 161.735,
+      "cal_breakdown_mean_s": {
+        "ensemble_gen_s": 36.069,
+        "ctm_sim_s": 62.616,
+        "envelope_plan_s": 5.898
+      },
+      "effective_support_complexity_d_hat": 0.0
+    }
+  },
+  "snapshots": [
+    {
+      "snapshot_id": "uiseong_fire_discs_20250325T0300Z_1200KST",
+      "event": "uiseong_andong_2025",
+      "issue_label": "2025-03-25 12:00 KST (fire_discs)",
+      "anchor_wind": {
+        "wx": 0.902,
+        "wy": 0.43174,
+        "azimuth_toward_deg": 64.4,
+        "wind_speed_ms": 4.06,
+        "wind_gust_ms": 10.69,
+        "source": "ecmwf_ifs_10m_cached_fallback"
+      },
+      "n_oos_worlds": 200,
+      "oos_eval_s": 444.937,
+      "total_wall_s": 750.413,
+      "peak_rss_mb": 3048.11,
+      "by_M": {
+        "E2_static_M0": {
+          "M": 0,
+          "planned_residents": 33,
+          "planned_trips": 5,
+          "assigned_forest_holds": {
+            "45": 3600,
+            "81": 3600
+          },
+          "assigned_police_pids": [
+            0,
+            1
+          ],
+          "green_hubs": [
+            7176,
+            2584
+          ],
+          "in_sample_ze_worlds": null,
+          "calibration_timing": {
+            "ensemble_gen_s": 0.0,
+            "ctm_sim_s": 0.0,
+            "envelope_plan_s": 0.8454,
+            "total_cal_s": 0.8454
+          },
+          "oos_worlds": 200,
+          "oos_entrapped_worlds": 0,
+          "oos_entrapment_rate": 0.0,
+          "oos_entrapment_ci95": [
+            0.0,
+            0.01885
+          ],
+          "oos_zero_entrapment_worlds": 200,
+          "oos_zero_entrapment_rate": 1.0,
+          "oos_zero_entrapment_ci95": [
+            0.98115,
+            1.0
+          ],
+          "oos_total_entrapments": 0,
+          "oos_total_trips_simulated": 1000,
+          "oos_total_safe_aborts": 0,
+          "oos_crew_reachable_worlds": 200,
+          "oos_crew_reachable_rate": 1.0,
+          "oos_crew_reachable_ci95": [
+            0.98115,
+            1.0
+          ],
+          "oos_realized_residents_mean": 33.0,
+          "oos_realized_residents_median": 33.0,
+          "oos_realized_residents_p10": 33.0,
+          "oos_optimism_gap": 0.0
+        },
+        "E3_cc100_M10": {
+          "M": 10,
+          "planned_residents": 29,
+          "planned_trips": 4,
+          "assigned_forest_holds": {
+            "45": 3600,
+            "81": 3600
+          },
+          "assigned_police_pids": [
+            0,
+            1
+          ],
+          "green_hubs": [
+            7176,
+            2584
+          ],
+          "in_sample_ze_worlds": 10,
+          "calibration_timing": {
+            "ensemble_gen_s": 6.035,
+            "ctm_sim_s": 7.565,
+            "envelope_plan_s": 1.542,
+            "total_cal_s": 15.143
+          },
+          "oos_worlds": 200,
+          "oos_entrapped_worlds": 2,
+          "oos_entrapment_rate": 0.01,
+          "oos_entrapment_ci95": [
+            0.00275,
+            0.03572
+          ],
+          "oos_zero_entrapment_worlds": 198,
+          "oos_zero_entrapment_rate": 0.99,
+          "oos_zero_entrapment_ci95": [
+            0.96428,
+            0.99725
+          ],
+          "oos_total_entrapments": 2,
+          "oos_total_trips_simulated": 800,
+          "oos_total_safe_aborts": 0,
+          "oos_crew_reachable_worlds": 200,
+          "oos_crew_reachable_rate": 1.0,
+          "oos_crew_reachable_ci95": [
+            0.98115,
+            1.0
+          ],
+          "oos_realized_residents_mean": 28.92,
+          "oos_realized_residents_median": 29.0,
+          "oos_realized_residents_p10": 29.0,
+          "oos_optimism_gap": 0.00276
+        },
+        "E3_cc100_M25": {
+          "M": 25,
+          "planned_residents": 33,
+          "planned_trips": 5,
+          "assigned_forest_holds": {
+            "45": 3600,
+            "81": 3600
+          },
+          "assigned_police_pids": [
+            0,
+            1
+          ],
+          "green_hubs": [
+            7176,
+            2584
+          ],
+          "in_sample_ze_worlds": 25,
+          "calibration_timing": {
+            "ensemble_gen_s": 15.276,
+            "ctm_sim_s": 20.821,
+            "envelope_plan_s": 3.41,
+            "total_cal_s": 39.507
+          },
+          "oos_worlds": 200,
+          "oos_entrapped_worlds": 3,
+          "oos_entrapment_rate": 0.015,
+          "oos_entrapment_ci95": [
+            0.00511,
+            0.04317
+          ],
+          "oos_zero_entrapment_worlds": 197,
+          "oos_zero_entrapment_rate": 0.985,
+          "oos_zero_entrapment_ci95": [
+            0.95683,
+            0.99489
+          ],
+          "oos_total_entrapments": 3,
+          "oos_total_trips_simulated": 1000,
+          "oos_total_safe_aborts": 0,
+          "oos_crew_reachable_worlds": 200,
+          "oos_crew_reachable_rate": 1.0,
+          "oos_crew_reachable_ci95": [
+            0.98115,
+            1.0
+          ],
+          "oos_realized_residents_mean": 32.94,
+          "oos_realized_residents_median": 33.0,
+          "oos_realized_residents_p10": 33.0,
+          "oos_optimism_gap": 0.00182
+        },
+        "E3_cc100_M50": {
+          "M": 50,
+          "planned_residents": 29,
+          "planned_trips": 4,
+          "assigned_forest_holds": {
+            "45": 3600,
+            "81": 3600
+          },
+          "assigned_police_pids": [
+            0,
+            1
+          ],
+          "green_hubs": [
+            7176,
+            2584
+          ],
+          "in_sample_ze_worlds": 50,
+          "calibration_timing": {
+            "ensemble_gen_s": 36.879,
+            "ctm_sim_s": 43.113,
+            "envelope_plan_s": 4.029,
+            "total_cal_s": 84.021
+          },
+          "oos_worlds": 200,
+          "oos_entrapped_worlds": 0,
+          "oos_entrapment_rate": 0.0,
+          "oos_entrapment_ci95": [
+            0.0,
+            0.01885
+          ],
+          "oos_zero_entrapment_worlds": 200,
+          "oos_zero_entrapment_rate": 1.0,
+          "oos_zero_entrapment_ci95": [
+            0.98115,
+            1.0
+          ],
+          "oos_total_entrapments": 0,
+          "oos_total_trips_simulated": 800,
+          "oos_total_safe_aborts": 0,
+          "oos_crew_reachable_worlds": 200,
+          "oos_crew_reachable_rate": 1.0,
+          "oos_crew_reachable_ci95": [
+            0.98115,
+            1.0
+          ],
+          "oos_realized_residents_mean": 29.0,
+          "oos_realized_residents_median": 29.0,
+          "oos_realized_residents_p10": 29.0,
+          "oos_optimism_gap": 0.0
+        },
+        "E3_cc100_M100": {
+          "M": 100,
+          "planned_residents": 29,
+          "planned_trips": 4,
+          "assigned_forest_holds": {
+            "45": 3600,
+            "81": 3600
+          },
+          "assigned_police_pids": [
+            0,
+            1
+          ],
+          "green_hubs": [
+            7176,
+            2584
+          ],
+          "in_sample_ze_worlds": 100,
+          "calibration_timing": {
+            "ensemble_gen_s": 51.098,
+            "ctm_sim_s": 90.361,
+            "envelope_plan_s": 8.083,
+            "total_cal_s": 149.542
+          },
+          "oos_worlds": 200,
+          "oos_entrapped_worlds": 0,
+          "oos_entrapment_rate": 0.0,
+          "oos_entrapment_ci95": [
+            0.0,
+            0.01885
+          ],
+          "oos_zero_entrapment_worlds": 200,
+          "oos_zero_entrapment_rate": 1.0,
+          "oos_zero_entrapment_ci95": [
+            0.98115,
+            1.0
+          ],
+          "oos_total_entrapments": 0,
+          "oos_total_trips_simulated": 800,
+          "oos_total_safe_aborts": 0,
+          "oos_crew_reachable_worlds": 200,
+          "oos_crew_reachable_rate": 1.0,
+          "oos_crew_reachable_ci95": [
+            0.98115,
+            1.0
+          ],
+          "oos_realized_residents_mean": 29.0,
+          "oos_realized_residents_median": 29.0,
+          "oos_realized_residents_p10": 29.0,
+          "oos_optimism_gap": 0.0
+        }
+      }
+    },
+    {
+      "snapshot_id": "uiseong_choi_raster_20250325T0900Z_1800KST",
+      "event": "uiseong_andong_2025",
+      "issue_label": "2025-03-25 18:00 KST (choi_raster)",
+      "anchor_wind": {
+        "wx": 0.98216,
+        "wy": 0.18806,
+        "azimuth_toward_deg": 79.2,
+        "wind_speed_ms": 7.94,
+        "wind_gust_ms": 19.52,
+        "source": "ecmwf_ifs_10m_cached_fallback"
+      },
+      "n_oos_worlds": 200,
+      "oos_eval_s": 460.624,
+      "total_wall_s": 777.353,
+      "peak_rss_mb": 3167.45,
+      "by_M": {
+        "E2_static_M0": {
+          "M": 0,
+          "planned_residents": 66,
+          "planned_trips": 9,
+          "assigned_forest_holds": {
+            "76": 3600,
+            "82": 3600
+          },
+          "assigned_police_pids": [
+            0,
+            1
+          ],
+          "green_hubs": [
+            7176,
+            2584
+          ],
+          "in_sample_ze_worlds": null,
+          "calibration_timing": {
+            "ensemble_gen_s": 0.0,
+            "ctm_sim_s": 0.0,
+            "envelope_plan_s": 0.8674,
+            "total_cal_s": 0.8674
+          },
+          "oos_worlds": 200,
+          "oos_entrapped_worlds": 0,
+          "oos_entrapment_rate": 0.0,
+          "oos_entrapment_ci95": [
+            0.0,
+            0.01885
+          ],
+          "oos_zero_entrapment_worlds": 200,
+          "oos_zero_entrapment_rate": 1.0,
+          "oos_zero_entrapment_ci95": [
+            0.98115,
+            1.0
+          ],
+          "oos_total_entrapments": 0,
+          "oos_total_trips_simulated": 1800,
+          "oos_total_safe_aborts": 0,
+          "oos_crew_reachable_worlds": 200,
+          "oos_crew_reachable_rate": 1.0,
+          "oos_crew_reachable_ci95": [
+            0.98115,
+            1.0
+          ],
+          "oos_realized_residents_mean": 66.0,
+          "oos_realized_residents_median": 66.0,
+          "oos_realized_residents_p10": 66.0,
+          "oos_optimism_gap": 0.0
+        },
+        "E3_cc100_M10": {
+          "M": 10,
+          "planned_residents": 66,
+          "planned_trips": 9,
+          "assigned_forest_holds": {
+            "76": 3600,
+            "82": 3600
+          },
+          "assigned_police_pids": [
+            0,
+            1
+          ],
+          "green_hubs": [
+            7176,
+            2584
+          ],
+          "in_sample_ze_worlds": 10,
+          "calibration_timing": {
+            "ensemble_gen_s": 6.934,
+            "ctm_sim_s": 7.522,
+            "envelope_plan_s": 1.608,
+            "total_cal_s": 16.064
+          },
+          "oos_worlds": 200,
+          "oos_entrapped_worlds": 0,
+          "oos_entrapment_rate": 0.0,
+          "oos_entrapment_ci95": [
+            0.0,
+            0.01885
+          ],
+          "oos_zero_entrapment_worlds": 200,
+          "oos_zero_entrapment_rate": 1.0,
+          "oos_zero_entrapment_ci95": [
+            0.98115,
+            1.0
+          ],
+          "oos_total_entrapments": 0,
+          "oos_total_trips_simulated": 1800,
+          "oos_total_safe_aborts": 0,
+          "oos_crew_reachable_worlds": 200,
+          "oos_crew_reachable_rate": 1.0,
+          "oos_crew_reachable_ci95": [
+            0.98115,
+            1.0
+          ],
+          "oos_realized_residents_mean": 66.0,
+          "oos_realized_residents_median": 66.0,
+          "oos_realized_residents_p10": 66.0,
+          "oos_optimism_gap": 0.0
+        },
+        "E3_cc100_M25": {
+          "M": 25,
+          "planned_residents": 58,
+          "planned_trips": 8,
+          "assigned_forest_holds": {
+            "76": 3600,
+            "82": 3600
+          },
+          "assigned_police_pids": [
+            0,
+            1
+          ],
+          "green_hubs": [
+            7176,
+            2584
+          ],
+          "in_sample_ze_worlds": 25,
+          "calibration_timing": {
+            "ensemble_gen_s": 16.596,
+            "ctm_sim_s": 20.632,
+            "envelope_plan_s": 3.236,
+            "total_cal_s": 40.463
+          },
+          "oos_worlds": 200,
+          "oos_entrapped_worlds": 0,
+          "oos_entrapment_rate": 0.0,
+          "oos_entrapment_ci95": [
+            0.0,
+            0.01885
+          ],
+          "oos_zero_entrapment_worlds": 200,
+          "oos_zero_entrapment_rate": 1.0,
+          "oos_zero_entrapment_ci95": [
+            0.98115,
+            1.0
+          ],
+          "oos_total_entrapments": 0,
+          "oos_total_trips_simulated": 1600,
+          "oos_total_safe_aborts": 0,
+          "oos_crew_reachable_worlds": 200,
+          "oos_crew_reachable_rate": 1.0,
+          "oos_crew_reachable_ci95": [
+            0.98115,
+            1.0
+          ],
+          "oos_realized_residents_mean": 58.0,
+          "oos_realized_residents_median": 58.0,
+          "oos_realized_residents_p10": 58.0,
+          "oos_optimism_gap": 0.0
+        },
+        "E3_cc100_M50": {
+          "M": 50,
+          "planned_residents": 58,
+          "planned_trips": 8,
+          "assigned_forest_holds": {
+            "76": 3600,
+            "82": 3600
+          },
+          "assigned_police_pids": [
+            0,
+            1
+          ],
+          "green_hubs": [
+            7176,
+            2584
+          ],
+          "in_sample_ze_worlds": 50,
+          "calibration_timing": {
+            "ensemble_gen_s": 37.715,
+            "ctm_sim_s": 41.918,
+            "envelope_plan_s": 3.915,
+            "total_cal_s": 83.549
+          },
+          "oos_worlds": 200,
+          "oos_entrapped_worlds": 0,
+          "oos_entrapment_rate": 0.0,
+          "oos_entrapment_ci95": [
+            0.0,
+            0.01885
+          ],
+          "oos_zero_entrapment_worlds": 200,
+          "oos_zero_entrapment_rate": 1.0,
+          "oos_zero_entrapment_ci95": [
+            0.98115,
+            1.0
+          ],
+          "oos_total_entrapments": 0,
+          "oos_total_trips_simulated": 1600,
+          "oos_total_safe_aborts": 0,
+          "oos_crew_reachable_worlds": 200,
+          "oos_crew_reachable_rate": 1.0,
+          "oos_crew_reachable_ci95": [
+            0.98115,
+            1.0
+          ],
+          "oos_realized_residents_mean": 58.0,
+          "oos_realized_residents_median": 58.0,
+          "oos_realized_residents_p10": 58.0,
+          "oos_optimism_gap": 0.0
+        },
+        "E3_cc100_M100": {
+          "M": 100,
+          "planned_residents": 58,
+          "planned_trips": 8,
+          "assigned_forest_holds": {
+            "76": 3600,
+            "82": 3600
+          },
+          "assigned_police_pids": [
+            0,
+            1
+          ],
+          "green_hubs": [
+            7176,
+            2584
+          ],
+          "in_sample_ze_worlds": 100,
+          "calibration_timing": {
+            "ensemble_gen_s": 63.913,
+            "ctm_sim_s": 89.265,
+            "envelope_plan_s": 8.557,
+            "total_cal_s": 161.735
+          },
+          "oos_worlds": 200,
+          "oos_entrapped_worlds": 0,
+          "oos_entrapment_rate": 0.0,
+          "oos_entrapment_ci95": [
+            0.0,
+            0.01885
+          ],
+          "oos_zero_entrapment_worlds": 200,
+          "oos_zero_entrapment_rate": 1.0,
+          "oos_zero_entrapment_ci95": [
+            0.98115,
+            1.0
+          ],
+          "oos_total_entrapments": 0,
+          "oos_total_trips_simulated": 1600,
+          "oos_total_safe_aborts": 0,
+          "oos_crew_reachable_worlds": 200,
+          "oos_crew_reachable_rate": 1.0,
+          "oos_crew_reachable_ci95": [
+            0.98115,
+            1.0
+          ],
+          "oos_realized_residents_mean": 58.0,
+          "oos_realized_residents_median": 58.0,
+          "oos_realized_residents_p10": 58.0,
+          "oos_optimism_gap": 0.0
+        }
+      }
+    },
+    {
+      "snapshot_id": "camp_20181108_0800PST",
+      "event": "camp_fire_2018",
+      "issue_label": "2018-11-08 08:00 PST",
+      "anchor_wind": {
+        "wx": -0.81915,
+        "wy": -0.57358,
+        "azimuth_toward_deg": 235.0,
+        "wind_speed_ms": 15.08,
+        "wind_gust_ms": 23.2,
+        "source": "nist_tn2135_jarbo_gap_ne_to_sw"
+      },
+      "n_oos_worlds": 200,
+      "oos_eval_s": 262.66,
+      "total_wall_s": 370.543,
+      "peak_rss_mb": 2114.56,
+      "by_M": {
+        "E2_static_M0": {
+          "M": 0,
+          "planned_residents": 60,
+          "planned_trips": 8,
+          "assigned_forest_holds": {
+            "363": 3600,
+            "364": 3600
+          },
+          "assigned_police_pids": [
+            0,
+            2
+          ],
+          "green_hubs": [
+            11686,
+            10755
+          ],
+          "in_sample_ze_worlds": null,
+          "calibration_timing": {
+            "ensemble_gen_s": 0.0,
+            "ctm_sim_s": 0.0,
+            "envelope_plan_s": 0.839,
+            "total_cal_s": 0.839
+          },
+          "oos_worlds": 200,
+          "oos_entrapped_worlds": 136,
+          "oos_entrapment_rate": 0.68,
+          "oos_entrapment_ci95": [
+            0.61248,
+            0.74073
+          ],
+          "oos_zero_entrapment_worlds": 64,
+          "oos_zero_entrapment_rate": 0.32,
+          "oos_zero_entrapment_ci95": [
+            0.25927,
+            0.38752
+          ],
+          "oos_total_entrapments": 136,
+          "oos_total_trips_simulated": 1600,
+          "oos_total_safe_aborts": 15,
+          "oos_crew_reachable_worlds": 196,
+          "oos_crew_reachable_rate": 0.98,
+          "oos_crew_reachable_ci95": [
+            0.94971,
+            0.9922
+          ],
+          "oos_realized_residents_mean": 25.76,
+          "oos_realized_residents_median": 12.0,
+          "oos_realized_residents_p10": 12.0,
+          "oos_optimism_gap": 0.57067
+        },
+        "E3_cc100_M10": {
+          "M": 10,
+          "planned_residents": 68,
+          "planned_trips": 9,
+          "assigned_forest_holds": {
+            "363": 3600,
+            "98": 3600
+          },
+          "assigned_police_pids": [
+            0,
+            6
+          ],
+          "green_hubs": [
+            11686,
+            10755
+          ],
+          "in_sample_ze_worlds": 10,
+          "calibration_timing": {
+            "ensemble_gen_s": 1.4,
+            "ctm_sim_s": 3.007,
+            "envelope_plan_s": 0.752,
+            "total_cal_s": 5.159
+          },
+          "oos_worlds": 200,
+          "oos_entrapped_worlds": 0,
+          "oos_entrapment_rate": 0.0,
+          "oos_entrapment_ci95": [
+            0.0,
+            0.01885
+          ],
+          "oos_zero_entrapment_worlds": 200,
+          "oos_zero_entrapment_rate": 1.0,
+          "oos_zero_entrapment_ci95": [
+            0.98115,
+            1.0
+          ],
+          "oos_total_entrapments": 0,
+          "oos_total_trips_simulated": 1800,
+          "oos_total_safe_aborts": 1,
+          "oos_crew_reachable_worlds": 199,
+          "oos_crew_reachable_rate": 0.995,
+          "oos_crew_reachable_ci95": [
+            0.97223,
+            0.99912
+          ],
+          "oos_realized_residents_mean": 67.96,
+          "oos_realized_residents_median": 68.0,
+          "oos_realized_residents_p10": 68.0,
+          "oos_optimism_gap": 0.00059
+        },
+        "E3_cc100_M25": {
+          "M": 25,
+          "planned_residents": 68,
+          "planned_trips": 9,
+          "assigned_forest_holds": {
+            "363": 3600,
+            "98": 3600
+          },
+          "assigned_police_pids": [
+            0,
+            2
+          ],
+          "green_hubs": [
+            11686,
+            10755
+          ],
+          "in_sample_ze_worlds": 25,
+          "calibration_timing": {
+            "ensemble_gen_s": 2.376,
+            "ctm_sim_s": 7.481,
+            "envelope_plan_s": 1.151,
+            "total_cal_s": 11.008
+          },
+          "oos_worlds": 200,
+          "oos_entrapped_worlds": 0,
+          "oos_entrapment_rate": 0.0,
+          "oos_entrapment_ci95": [
+            0.0,
+            0.01885
+          ],
+          "oos_zero_entrapment_worlds": 200,
+          "oos_zero_entrapment_rate": 1.0,
+          "oos_zero_entrapment_ci95": [
+            0.98115,
+            1.0
+          ],
+          "oos_total_entrapments": 0,
+          "oos_total_trips_simulated": 1800,
+          "oos_total_safe_aborts": 1,
+          "oos_crew_reachable_worlds": 195,
+          "oos_crew_reachable_rate": 0.975,
+          "oos_crew_reachable_ci95": [
+            0.94282,
+            0.98928
+          ],
+          "oos_realized_residents_mean": 67.96,
+          "oos_realized_residents_median": 68.0,
+          "oos_realized_residents_p10": 68.0,
+          "oos_optimism_gap": 0.00059
+        },
+        "E3_cc100_M50": {
+          "M": 50,
+          "planned_residents": 68,
+          "planned_trips": 9,
+          "assigned_forest_holds": {
+            "363": 3600,
+            "361": 3600
+          },
+          "assigned_police_pids": [
+            0,
+            6
+          ],
+          "green_hubs": [
+            11686,
+            10755
+          ],
+          "in_sample_ze_worlds": 50,
+          "calibration_timing": {
+            "ensemble_gen_s": 5.92,
+            "ctm_sim_s": 15.311,
+            "envelope_plan_s": 1.691,
+            "total_cal_s": 22.921
+          },
+          "oos_worlds": 200,
+          "oos_entrapped_worlds": 0,
+          "oos_entrapment_rate": 0.0,
+          "oos_entrapment_ci95": [
+            0.0,
+            0.01885
+          ],
+          "oos_zero_entrapment_worlds": 200,
+          "oos_zero_entrapment_rate": 1.0,
+          "oos_zero_entrapment_ci95": [
+            0.98115,
+            1.0
+          ],
+          "oos_total_entrapments": 0,
+          "oos_total_trips_simulated": 1800,
+          "oos_total_safe_aborts": 0,
+          "oos_crew_reachable_worlds": 200,
+          "oos_crew_reachable_rate": 1.0,
+          "oos_crew_reachable_ci95": [
+            0.98115,
+            1.0
+          ],
+          "oos_realized_residents_mean": 68.0,
+          "oos_realized_residents_median": 68.0,
+          "oos_realized_residents_p10": 68.0,
+          "oos_optimism_gap": 0.0
+        },
+        "E3_cc100_M100": {
+          "M": 100,
+          "planned_residents": 60,
+          "planned_trips": 8,
+          "assigned_forest_holds": {
+            "363": 3600,
+            "361": 3600
+          },
+          "assigned_police_pids": [
+            0,
+            2
+          ],
+          "green_hubs": [
+            11686,
+            10755
+          ],
+          "in_sample_ze_worlds": 100,
+          "calibration_timing": {
+            "ensemble_gen_s": 14.755,
+            "ctm_sim_s": 35.594,
+            "envelope_plan_s": 3.381,
+            "total_cal_s": 53.73
+          },
+          "oos_worlds": 200,
+          "oos_entrapped_worlds": 0,
+          "oos_entrapment_rate": 0.0,
+          "oos_entrapment_ci95": [
+            0.0,
+            0.01885
+          ],
+          "oos_zero_entrapment_worlds": 200,
+          "oos_zero_entrapment_rate": 1.0,
+          "oos_zero_entrapment_ci95": [
+            0.98115,
+            1.0
+          ],
+          "oos_total_entrapments": 0,
+          "oos_total_trips_simulated": 1600,
+          "oos_total_safe_aborts": 0,
+          "oos_crew_reachable_worlds": 196,
+          "oos_crew_reachable_rate": 0.98,
+          "oos_crew_reachable_ci95": [
+            0.94971,
+            0.9922
+          ],
+          "oos_realized_residents_mean": 60.0,
+          "oos_realized_residents_median": 60.0,
+          "oos_realized_residents_p10": 60.0,
+          "oos_optimism_gap": 0.0
+        }
+      }
+    },
+    {
+      "snapshot_id": "camp_20181108_0900PST",
+      "event": "camp_fire_2018",
+      "issue_label": "2018-11-08 09:00 PST",
+      "anchor_wind": {
+        "wx": -0.81915,
+        "wy": -0.57358,
+        "azimuth_toward_deg": 235.0,
+        "wind_speed_ms": 14.56,
+        "wind_gust_ms": 22.4,
+        "source": "nist_tn2135_jarbo_gap_ne_to_sw"
+      },
+      "n_oos_worlds": 200,
+      "oos_eval_s": 187.761,
+      "total_wall_s": 290.825,
+      "peak_rss_mb": 1809.33,
+      "by_M": {
+        "E2_static_M0": {
+          "M": 0,
+          "planned_residents": 72,
+          "planned_trips": 9,
+          "assigned_forest_holds": {
+            "561": 3600,
+            "565": 3600
+          },
+          "assigned_police_pids": [
+            0,
+            1
+          ],
+          "green_hubs": [
+            11686,
+            10755
+          ],
+          "in_sample_ze_worlds": null,
+          "calibration_timing": {
+            "ensemble_gen_s": 0.0,
+            "ctm_sim_s": 0.0,
+            "envelope_plan_s": 0.5398,
+            "total_cal_s": 0.5398
+          },
+          "oos_worlds": 200,
+          "oos_entrapped_worlds": 0,
+          "oos_entrapment_rate": 0.0,
+          "oos_entrapment_ci95": [
+            0.0,
+            0.01885
+          ],
+          "oos_zero_entrapment_worlds": 200,
+          "oos_zero_entrapment_rate": 1.0,
+          "oos_zero_entrapment_ci95": [
+            0.98115,
+            1.0
+          ],
+          "oos_total_entrapments": 0,
+          "oos_total_trips_simulated": 1800,
+          "oos_total_safe_aborts": 1,
+          "oos_crew_reachable_worlds": 200,
+          "oos_crew_reachable_rate": 1.0,
+          "oos_crew_reachable_ci95": [
+            0.98115,
+            1.0
+          ],
+          "oos_realized_residents_mean": 71.96,
+          "oos_realized_residents_median": 72.0,
+          "oos_realized_residents_p10": 72.0,
+          "oos_optimism_gap": 0.00056
+        },
+        "E3_cc100_M10": {
+          "M": 10,
+          "planned_residents": 64,
+          "planned_trips": 8,
+          "assigned_forest_holds": {
+            "204": 3600,
+            "202": 3600
+          },
+          "assigned_police_pids": [
+            0,
+            1
+          ],
+          "green_hubs": [
+            11686,
+            10755
+          ],
+          "in_sample_ze_worlds": 10,
+          "calibration_timing": {
+            "ensemble_gen_s": 1.304,
+            "ctm_sim_s": 3.015,
+            "envelope_plan_s": 0.698,
+            "total_cal_s": 5.018
+          },
+          "oos_worlds": 200,
+          "oos_entrapped_worlds": 0,
+          "oos_entrapment_rate": 0.0,
+          "oos_entrapment_ci95": [
+            0.0,
+            0.01885
+          ],
+          "oos_zero_entrapment_worlds": 200,
+          "oos_zero_entrapment_rate": 1.0,
+          "oos_zero_entrapment_ci95": [
+            0.98115,
+            1.0
+          ],
+          "oos_total_entrapments": 0,
+          "oos_total_trips_simulated": 1600,
+          "oos_total_safe_aborts": 0,
+          "oos_crew_reachable_worlds": 195,
+          "oos_crew_reachable_rate": 0.975,
+          "oos_crew_reachable_ci95": [
+            0.94282,
+            0.98928
+          ],
+          "oos_realized_residents_mean": 64.0,
+          "oos_realized_residents_median": 64.0,
+          "oos_realized_residents_p10": 64.0,
+          "oos_optimism_gap": 0.0
+        },
+        "E3_cc100_M25": {
+          "M": 25,
+          "planned_residents": 64,
+          "planned_trips": 8,
+          "assigned_forest_holds": {
+            "204": 3600,
+            "561": 3600
+          },
+          "assigned_police_pids": [
+            0,
+            1
+          ],
+          "green_hubs": [
+            11686,
+            10755
+          ],
+          "in_sample_ze_worlds": 25,
+          "calibration_timing": {
+            "ensemble_gen_s": 2.888,
+            "ctm_sim_s": 7.365,
+            "envelope_plan_s": 0.903,
+            "total_cal_s": 11.157
+          },
+          "oos_worlds": 200,
+          "oos_entrapped_worlds": 0,
+          "oos_entrapment_rate": 0.0,
+          "oos_entrapment_ci95": [
+            0.0,
+            0.01885
+          ],
+          "oos_zero_entrapment_worlds": 200,
+          "oos_zero_entrapment_rate": 1.0,
+          "oos_zero_entrapment_ci95": [
+            0.98115,
+            1.0
+          ],
+          "oos_total_entrapments": 0,
+          "oos_total_trips_simulated": 1600,
+          "oos_total_safe_aborts": 0,
+          "oos_crew_reachable_worlds": 200,
+          "oos_crew_reachable_rate": 1.0,
+          "oos_crew_reachable_ci95": [
+            0.98115,
+            1.0
+          ],
+          "oos_realized_residents_mean": 64.0,
+          "oos_realized_residents_median": 64.0,
+          "oos_realized_residents_p10": 64.0,
+          "oos_optimism_gap": 0.0
+        },
+        "E3_cc100_M50": {
+          "M": 50,
+          "planned_residents": 64,
+          "planned_trips": 8,
+          "assigned_forest_holds": {
+            "204": 3600,
+            "561": 3600
+          },
+          "assigned_police_pids": [
+            0,
+            1
+          ],
+          "green_hubs": [
+            11686,
+            10755
+          ],
+          "in_sample_ze_worlds": 50,
+          "calibration_timing": {
+            "ensemble_gen_s": 6.214,
+            "ctm_sim_s": 15.607,
+            "envelope_plan_s": 1.421,
+            "total_cal_s": 23.242
+          },
+          "oos_worlds": 200,
+          "oos_entrapped_worlds": 0,
+          "oos_entrapment_rate": 0.0,
+          "oos_entrapment_ci95": [
+            0.0,
+            0.01885
+          ],
+          "oos_zero_entrapment_worlds": 200,
+          "oos_zero_entrapment_rate": 1.0,
+          "oos_zero_entrapment_ci95": [
+            0.98115,
+            1.0
+          ],
+          "oos_total_entrapments": 0,
+          "oos_total_trips_simulated": 1600,
+          "oos_total_safe_aborts": 0,
+          "oos_crew_reachable_worlds": 200,
+          "oos_crew_reachable_rate": 1.0,
+          "oos_crew_reachable_ci95": [
+            0.98115,
+            1.0
+          ],
+          "oos_realized_residents_mean": 64.0,
+          "oos_realized_residents_median": 64.0,
+          "oos_realized_residents_p10": 64.0,
+          "oos_optimism_gap": 0.0
+        },
+        "E3_cc100_M100": {
+          "M": 100,
+          "planned_residents": 64,
+          "planned_trips": 8,
+          "assigned_forest_holds": {
+            "204": 3600,
+            "561": 3600
+          },
+          "assigned_police_pids": [
+            0,
+            1
+          ],
+          "green_hubs": [
+            11686,
+            10755
+          ],
+          "in_sample_ze_worlds": 100,
+          "calibration_timing": {
+            "ensemble_gen_s": 14.509,
+            "ctm_sim_s": 35.243,
+            "envelope_plan_s": 3.571,
+            "total_cal_s": 53.323
+          },
+          "oos_worlds": 200,
+          "oos_entrapped_worlds": 0,
+          "oos_entrapment_rate": 0.0,
+          "oos_entrapment_ci95": [
+            0.0,
+            0.01885
+          ],
+          "oos_zero_entrapment_worlds": 200,
+          "oos_zero_entrapment_rate": 1.0,
+          "oos_zero_entrapment_ci95": [
+            0.98115,
+            1.0
+          ],
+          "oos_total_entrapments": 0,
+          "oos_total_trips_simulated": 1600,
+          "oos_total_safe_aborts": 0,
+          "oos_crew_reachable_worlds": 200,
+          "oos_crew_reachable_rate": 1.0,
+          "oos_crew_reachable_ci95": [
+            0.98115,
+            1.0
+          ],
+          "oos_realized_residents_mean": 64.0,
+          "oos_realized_residents_median": 64.0,
+          "oos_realized_residents_p10": 64.0,
+          "oos_optimism_gap": 0.0
+        }
+      }
+    }
+  ]
+}

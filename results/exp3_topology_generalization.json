@@ -1,0 +1,2289 @@
+{
+  "experiment": "Experiment III Part D: Cross-Topology Generalization Suite (T1 Canyon, T2 Coastal, T3 Grid)",
+  "target_directed_edges": 20000,
+  "wall_s": 316.643,
+  "max_worker_peak_rss_mb": 1565.48,
+  "pooled_75_cal_worlds": {
+    "E4_siloed_human": {
+      "worlds": 75,
+      "zero_entrapment_worlds": 21,
+      "zero_entrapment_rate": 0.28,
+      "zero_entrapment_ci95": [
+        0.19103,
+        0.39041
+      ],
+      "total_entrapments": 71,
+      "total_trips_simulated": 1650,
+      "total_safe_aborts": 191,
+      "crew_reachable_worlds": 0,
+      "crew_reachable_rate": 0.0,
+      "crew_reachable_ci95": [
+        0.0,
+        0.04872
+      ],
+      "planned_residents_sum": 518,
+      "realized_residents_sum": 40.4,
+      "optimism_gap": 0.92201
+    },
+    "E1_det_nominal": {
+      "worlds": 75,
+      "zero_entrapment_worlds": 39,
+      "zero_entrapment_rate": 0.52,
+      "zero_entrapment_ci95": [
+        0.40874,
+        0.62931
+      ],
+      "total_entrapments": 41,
+      "total_trips_simulated": 1725,
+      "total_safe_aborts": 105,
+      "crew_reachable_worlds": 75,
+      "crew_reachable_rate": 1.0,
+      "crew_reachable_ci95": [
+        0.95128,
+        1.0
+      ],
+      "planned_residents_sum": 478,
+      "realized_residents_sum": 257.92,
+      "optimism_gap": 0.46042
+    },
+    "E2_sprint6_3speed": {
+      "worlds": 75,
+      "zero_entrapment_worlds": 70,
+      "zero_entrapment_rate": 0.93333,
+      "zero_entrapment_ci95": [
+        0.85325,
+        0.97119
+      ],
+      "total_entrapments": 6,
+      "total_trips_simulated": 1050,
+      "total_safe_aborts": 13,
+      "crew_reachable_worlds": 75,
+      "crew_reachable_rate": 1.0,
+      "crew_reachable_ci95": [
+        0.95128,
+        1.0
+      ],
+      "planned_residents_sum": 325,
+      "realized_residents_sum": 274.44,
+      "optimism_gap": 0.15557
+    },
+    "E3_cc95_ctm_smoke": {
+      "worlds": 75,
+      "zero_entrapment_worlds": 73,
+      "zero_entrapment_rate": 0.97333,
+      "zero_entrapment_ci95": [
+        0.90789,
+        0.99266
+      ],
+      "total_entrapments": 3,
+      "total_trips_simulated": 1125,
+      "total_safe_aborts": 4,
+      "crew_reachable_worlds": 75,
+      "crew_reachable_rate": 1.0,
+      "crew_reachable_ci95": [
+        0.95128,
+        1.0
+      ],
+      "planned_residents_sum": 349,
+      "realized_residents_sum": 340.68,
+      "optimism_gap": 0.02384
+    },
+    "E3_cc100_ctm_smoke": {
+      "worlds": 75,
+      "zero_entrapment_worlds": 75,
+      "zero_entrapment_rate": 1.0,
+      "zero_entrapment_ci95": [
+        0.95128,
+        1.0
+      ],
+      "total_entrapments": 0,
+      "total_trips_simulated": 1075,
+      "total_safe_aborts": 0,
+      "crew_reachable_worlds": 75,
+      "crew_reachable_rate": 1.0,
+      "crew_reachable_ci95": [
+        0.95128,
+        1.0
+      ],
+      "planned_residents_sum": 340,
+      "realized_residents_sum": 340.0,
+      "optimism_gap": 0.0
+    }
+  },
+  "pooled_30_oos_worlds": {
+    "E4_siloed_human": {
+      "worlds": 30,
+      "zero_entrapment_worlds": 9,
+      "zero_entrapment_rate": 0.3,
+      "zero_entrapment_ci95": [
+        0.16665,
+        0.47876
+      ],
+      "total_entrapments": 27,
+      "total_trips_simulated": 660,
+      "total_safe_aborts": 79,
+      "crew_reachable_worlds": 0,
+      "crew_reachable_rate": 0.0,
+      "crew_reachable_ci95": [
+        0.0,
+        0.11351
+      ],
+      "planned_residents_sum": 518,
+      "realized_residents_sum": 45.2,
+      "optimism_gap": 0.91274
+    },
+    "E1_det_nominal": {
+      "worlds": 30,
+      "zero_entrapment_worlds": 13,
+      "zero_entrapment_rate": 0.43333,
+      "zero_entrapment_ci95": [
+        0.27377,
+        0.60803
+      ],
+      "total_entrapments": 23,
+      "total_trips_simulated": 690,
+      "total_safe_aborts": 33,
+      "crew_reachable_worlds": 30,
+      "crew_reachable_rate": 1.0,
+      "crew_reachable_ci95": [
+        0.88649,
+        1.0
+      ],
+      "planned_residents_sum": 478,
+      "realized_residents_sum": 249.9,
+      "optimism_gap": 0.4772
+    },
+    "E2_sprint6_3speed": {
+      "worlds": 30,
+      "zero_entrapment_worlds": 27,
+      "zero_entrapment_rate": 0.9,
+      "zero_entrapment_ci95": [
+        0.74379,
+        0.9654
+      ],
+      "total_entrapments": 3,
+      "total_trips_simulated": 420,
+      "total_safe_aborts": 6,
+      "crew_reachable_worlds": 30,
+      "crew_reachable_rate": 1.0,
+      "crew_reachable_ci95": [
+        0.88649,
+        1.0
+      ],
+      "planned_residents_sum": 325,
+      "realized_residents_sum": 289.7,
+      "optimism_gap": 0.10862
+    },
+    "E3_cc95_ctm_smoke": {
+      "worlds": 30,
+      "zero_entrapment_worlds": 30,
+      "zero_entrapment_rate": 1.0,
+      "zero_entrapment_ci95": [
+        0.88649,
+        1.0
+      ],
+      "total_entrapments": 0,
+      "total_trips_simulated": 450,
+      "total_safe_aborts": 5,
+      "crew_reachable_worlds": 30,
+      "crew_reachable_rate": 1.0,
+      "crew_reachable_ci95": [
+        0.88649,
+        1.0
+      ],
+      "planned_residents_sum": 349,
+      "realized_residents_sum": 342.1,
+      "optimism_gap": 0.01977
+    },
+    "E3_cc100_ctm_smoke": {
+      "worlds": 30,
+      "zero_entrapment_worlds": 30,
+      "zero_entrapment_rate": 1.0,
+      "zero_entrapment_ci95": [
+        0.88649,
+        1.0
+      ],
+      "total_entrapments": 0,
+      "total_trips_simulated": 430,
+      "total_safe_aborts": 1,
+      "crew_reachable_worlds": 30,
+      "crew_reachable_rate": 1.0,
+      "crew_reachable_ci95": [
+        0.88649,
+        1.0
+      ],
+      "planned_residents_sum": 340,
+      "realized_residents_sum": 337.6,
+      "optimism_gap": 0.00706
+    }
+  },
+  "certificates_summary": {
+    "total": 36,
+    "passed": 36,
+    "failed": 0,
+    "verify_median_s": 0.4305,
+    "verify_p95_s": 0.5114,
+    "verify_max_s": 0.5377
+  },
+  "archetypes": [
+    {
+      "archetype_key": "T1",
+      "snapshot_id": "T1_canyon_valley_20k",
+      "title": "T1: Single-Canyon Mountain Valley (20k edges)",
+      "topology_metrics": {
+        "n_nodes": 9999,
+        "n_directed_edges": 20000,
+        "n_intersections_deg_ge_3": 2179,
+        "mean_out_degree": 2.0,
+        "n_villages": 58,
+        "n_shelters": 6,
+        "single_exit_villages": 58,
+        "single_exit_ratio": 1.0,
+        "n_corridors_g3r_1000m": 1111,
+        "n_defendable_corridors": 1111,
+        "pct_edges_fire_affected": 49.88
+      },
+      "pipeline_timings_s": {
+        "g3r_1000m_s": 0.053,
+        "p3_s": 0.098,
+        "exact_milp_s": 15.541,
+        "ctm_2runs_s": 0.246
+      },
+      "exact_milp_severe": {
+        "certified_pickups": 16,
+        "trapped_villages_rescued": 0,
+        "residents_transported": 109
+      },
+      "ctm_hydrodynamics": {
+        "n_cells": 585,
+        "total_injected_vehicles": 10688.57,
+        "spillback_junction_steps": 65933,
+        "peak_queue_base_vehicles": 4744.71,
+        "peak_queue_police600_vehicles": 4770.8,
+        "peak_queue_reduction_pct": -0.55,
+        "max_mass_conservation_rel_err": 2.38253131177736e-15,
+        "max_travel_time_multiplier": 7.6
+      },
+      "ensemble_25cal_10oos": {
+        "snapshot_id": "T1_canyon_valley_20k",
+        "event": "synthetic_T1_canyon_valley_20k",
+        "issue_label": "T1: Single-Canyon Mountain Valley (20k edges)",
+        "anchor_wind": {
+          "wx": 0.965,
+          "wy": 0.262,
+          "azimuth_toward_deg": 74.8,
+          "wind_speed_ms": 11.2,
+          "wind_gust_ms": 19.5,
+          "source": "synthetic_t1_up_canyon_wind"
+        },
+        "n_members": 25,
+        "setup_delay_s": 600,
+        "smoke_lead_s": 900,
+        "smoke_dist_m": 500.0,
+        "smoke_speed_factor": 0.5,
+        "spot_dist_range_m": [
+          500.0,
+          2000.0
+        ],
+        "ensemble_stats": {
+          "wind_mult_min": 0.8665,
+          "wind_mult_median": 1.331,
+          "wind_mult_max": 1.979,
+          "wind_shift_min_deg": -24.42,
+          "wind_shift_max_deg": 23.93,
+          "mean_edges_spotted_earlier": 1665.6,
+          "mean_edges_in_smoke_ring": 10129.4,
+          "ctm_cells": 585,
+          "ctm_mass_err_max": 2.3821611515626015e-15
+        },
+        "e3_green_hubs": [
+          6,
+          174
+        ],
+        "policies": {
+          "E1_det_nominal": {
+            "planned_residents": 158,
+            "planned_trips": 24,
+            "assigned_forest_holds": {
+              "658": 3600,
+              "675": 3600
+            },
+            "assigned_police_pids": [
+              0,
+              3
+            ],
+            "worlds_evaluated": 25,
+            "zero_entrapment_worlds": 10,
+            "zero_entrapment_rate": 0.4,
+            "zero_entrapment_ci95": [
+              0.23403,
+              0.59261
+            ],
+            "total_entrapments": 17,
+            "total_trips_simulated": 600,
+            "total_safe_aborts": 26,
+            "crew_reachable_worlds": 25,
+            "crew_reachable_rate": 1.0,
+            "crew_reachable_ci95": [
+              0.86681,
+              1.0
+            ],
+            "plan_nonneg_gain_worlds": 20,
+            "plan_positive_gain_worlds": 20,
+            "realized_residents_mean": 111.24,
+            "realized_residents_median": 101.0,
+            "realized_residents_p10": 67.0,
+            "realized_residents_min": 67,
+            "realized_residents_max": 158
+          },
+          "E2_sprint6_3speed": {
+            "planned_residents": 107,
+            "planned_trips": 14,
+            "assigned_forest_holds": {
+              "225": 3600,
+              "658": 3600
+            },
+            "assigned_police_pids": [
+              0,
+              3
+            ],
+            "worlds_evaluated": 25,
+            "zero_entrapment_worlds": 25,
+            "zero_entrapment_rate": 1.0,
+            "zero_entrapment_ci95": [
+              0.86681,
+              1.0
+            ],
+            "total_entrapments": 0,
+            "total_trips_simulated": 350,
+            "total_safe_aborts": 0,
+            "crew_reachable_worlds": 25,
+            "crew_reachable_rate": 1.0,
+            "crew_reachable_ci95": [
+              0.86681,
+              1.0
+            ],
+            "plan_nonneg_gain_worlds": 19,
+            "plan_positive_gain_worlds": 19,
+            "realized_residents_mean": 107.0,
+            "realized_residents_median": 107.0,
+            "realized_residents_p10": 107.0,
+            "realized_residents_min": 107,
+            "realized_residents_max": 107
+          },
+          "E3_cc95_ctm_smoke": {
+            "planned_residents": 130,
+            "planned_trips": 17,
+            "assigned_forest_holds": {
+              "225": 3600,
+              "658": 3600
+            },
+            "assigned_police_pids": [
+              0,
+              3
+            ],
+            "worlds_evaluated": 25,
+            "zero_entrapment_worlds": 25,
+            "zero_entrapment_rate": 1.0,
+            "zero_entrapment_ci95": [
+              0.86681,
+              1.0
+            ],
+            "total_entrapments": 0,
+            "total_trips_simulated": 425,
+            "total_safe_aborts": 0,
+            "crew_reachable_worlds": 25,
+            "crew_reachable_rate": 1.0,
+            "crew_reachable_ci95": [
+              0.86681,
+              1.0
+            ],
+            "plan_nonneg_gain_worlds": 19,
+            "plan_positive_gain_worlds": 19,
+            "realized_residents_mean": 130.0,
+            "realized_residents_median": 130.0,
+            "realized_residents_p10": 130.0,
+            "realized_residents_min": 130,
+            "realized_residents_max": 130
+          },
+          "E3_cc100_ctm_smoke": {
+            "planned_residents": 128,
+            "planned_trips": 16,
+            "assigned_forest_holds": {
+              "225": 3600,
+              "658": 3600
+            },
+            "assigned_police_pids": [
+              0,
+              3
+            ],
+            "worlds_evaluated": 25,
+            "zero_entrapment_worlds": 25,
+            "zero_entrapment_rate": 1.0,
+            "zero_entrapment_ci95": [
+              0.86681,
+              1.0
+            ],
+            "total_entrapments": 0,
+            "total_trips_simulated": 400,
+            "total_safe_aborts": 0,
+            "crew_reachable_worlds": 25,
+            "crew_reachable_rate": 1.0,
+            "crew_reachable_ci95": [
+              0.86681,
+              1.0
+            ],
+            "plan_nonneg_gain_worlds": 19,
+            "plan_positive_gain_worlds": 19,
+            "realized_residents_mean": 128.0,
+            "realized_residents_median": 128.0,
+            "realized_residents_p10": 128.0,
+            "realized_residents_min": 128,
+            "realized_residents_max": 128
+          },
+          "E4_siloed_human": {
+            "planned_residents": 170,
+            "planned_trips": 22,
+            "assigned_forest_holds": {
+              "1010": 3600,
+              "1007": 3600
+            },
+            "assigned_police_pids": [
+              0,
+              3
+            ],
+            "worlds_evaluated": 25,
+            "zero_entrapment_worlds": 0,
+            "zero_entrapment_rate": 0.0,
+            "zero_entrapment_ci95": [
+              0.0,
+              0.13319
+            ],
+            "total_entrapments": 33,
+            "total_trips_simulated": 550,
+            "total_safe_aborts": 59,
+            "crew_reachable_worlds": 0,
+            "crew_reachable_rate": 0.0,
+            "crew_reachable_ci95": [
+              0.0,
+              0.13319
+            ],
+            "plan_nonneg_gain_worlds": 0,
+            "plan_positive_gain_worlds": 0,
+            "realized_residents_mean": 27.44,
+            "realized_residents_median": 24.0,
+            "realized_residents_p10": 0.0,
+            "realized_residents_min": 0,
+            "realized_residents_max": 72
+          }
+        },
+        "oos_policies": {
+          "E1_det_nominal": {
+            "planned_residents": 158,
+            "planned_trips": 24,
+            "assigned_forest_holds": {
+              "658": 3600,
+              "675": 3600
+            },
+            "assigned_police_pids": [
+              0,
+              3
+            ],
+            "worlds_evaluated": 10,
+            "zero_entrapment_worlds": 2,
+            "zero_entrapment_rate": 0.2,
+            "zero_entrapment_ci95": [
+              0.05668,
+              0.50984
+            ],
+            "total_entrapments": 10,
+            "total_trips_simulated": 240,
+            "total_safe_aborts": 8,
+            "crew_reachable_worlds": 10,
+            "crew_reachable_rate": 1.0,
+            "crew_reachable_ci95": [
+              0.72247,
+              1.0
+            ],
+            "plan_nonneg_gain_worlds": 8,
+            "plan_positive_gain_worlds": 8,
+            "realized_residents_mean": 109.6,
+            "realized_residents_median": 101.0,
+            "realized_residents_p10": 67.0,
+            "realized_residents_min": 67,
+            "realized_residents_max": 158
+          },
+          "E2_sprint6_3speed": {
+            "planned_residents": 107,
+            "planned_trips": 14,
+            "assigned_forest_holds": {
+              "225": 3600,
+              "658": 3600
+            },
+            "assigned_police_pids": [
+              0,
+              3
+            ],
+            "worlds_evaluated": 10,
+            "zero_entrapment_worlds": 10,
+            "zero_entrapment_rate": 1.0,
+            "zero_entrapment_ci95": [
+              0.72247,
+              1.0
+            ],
+            "total_entrapments": 0,
+            "total_trips_simulated": 140,
+            "total_safe_aborts": 1,
+            "crew_reachable_worlds": 10,
+            "crew_reachable_rate": 1.0,
+            "crew_reachable_ci95": [
+              0.72247,
+              1.0
+            ],
+            "plan_nonneg_gain_worlds": 8,
+            "plan_positive_gain_worlds": 8,
+            "realized_residents_mean": 105.9,
+            "realized_residents_median": 107.0,
+            "realized_residents_p10": 105.9,
+            "realized_residents_min": 96,
+            "realized_residents_max": 107
+          },
+          "E3_cc95_ctm_smoke": {
+            "planned_residents": 130,
+            "planned_trips": 17,
+            "assigned_forest_holds": {
+              "225": 3600,
+              "658": 3600
+            },
+            "assigned_police_pids": [
+              0,
+              3
+            ],
+            "worlds_evaluated": 10,
+            "zero_entrapment_worlds": 10,
+            "zero_entrapment_rate": 1.0,
+            "zero_entrapment_ci95": [
+              0.72247,
+              1.0
+            ],
+            "total_entrapments": 0,
+            "total_trips_simulated": 170,
+            "total_safe_aborts": 2,
+            "crew_reachable_worlds": 10,
+            "crew_reachable_rate": 1.0,
+            "crew_reachable_ci95": [
+              0.72247,
+              1.0
+            ],
+            "plan_nonneg_gain_worlds": 8,
+            "plan_positive_gain_worlds": 8,
+            "realized_residents_mean": 126.6,
+            "realized_residents_median": 130.0,
+            "realized_residents_p10": 113.8,
+            "realized_residents_min": 112,
+            "realized_residents_max": 130
+          },
+          "E3_cc100_ctm_smoke": {
+            "planned_residents": 128,
+            "planned_trips": 16,
+            "assigned_forest_holds": {
+              "225": 3600,
+              "658": 3600
+            },
+            "assigned_police_pids": [
+              0,
+              3
+            ],
+            "worlds_evaluated": 10,
+            "zero_entrapment_worlds": 10,
+            "zero_entrapment_rate": 1.0,
+            "zero_entrapment_ci95": [
+              0.72247,
+              1.0
+            ],
+            "total_entrapments": 0,
+            "total_trips_simulated": 160,
+            "total_safe_aborts": 1,
+            "crew_reachable_worlds": 10,
+            "crew_reachable_rate": 1.0,
+            "crew_reachable_ci95": [
+              0.72247,
+              1.0
+            ],
+            "plan_nonneg_gain_worlds": 8,
+            "plan_positive_gain_worlds": 8,
+            "realized_residents_mean": 125.6,
+            "realized_residents_median": 128.0,
+            "realized_residents_p10": 125.6,
+            "realized_residents_min": 104,
+            "realized_residents_max": 128
+          },
+          "E4_siloed_human": {
+            "planned_residents": 170,
+            "planned_trips": 22,
+            "assigned_forest_holds": {
+              "1010": 3600,
+              "1007": 3600
+            },
+            "assigned_police_pids": [
+              0,
+              3
+            ],
+            "worlds_evaluated": 10,
+            "zero_entrapment_worlds": 1,
+            "zero_entrapment_rate": 0.1,
+            "zero_entrapment_ci95": [
+              0.01788,
+              0.40415
+            ],
+            "total_entrapments": 12,
+            "total_trips_simulated": 220,
+            "total_safe_aborts": 26,
+            "crew_reachable_worlds": 0,
+            "crew_reachable_rate": 0.0,
+            "crew_reachable_ci95": [
+              0.0,
+              0.27753
+            ],
+            "plan_nonneg_gain_worlds": 0,
+            "plan_positive_gain_worlds": 0,
+            "realized_residents_mean": 25.6,
+            "realized_residents_median": 24.0,
+            "realized_residents_p10": 7.2,
+            "realized_residents_min": 0,
+            "realized_residents_max": 56
+          }
+        },
+        "wall_s": 64.837
+      },
+      "certificates": [
+        {
+          "file": "results/certificates/exp3__T1_canyon_valley_20k__tier_1_forest_ctm_smoke__v1033.json",
+          "archetype": "T1_canyon_valley_20k",
+          "village": 1033,
+          "tier": "TIER_1_FOREST_CTM_SMOKE",
+          "holds": {
+            "1007": 1345
+          },
+          "police": [],
+          "pnr_phase": "outbound",
+          "pnr_s": 377,
+          "exposure_s": 756,
+          "verified": true,
+          "verify_s": 0.4919,
+          "bytes": 4441862,
+          "messages": [
+            "PASS (i): Baseline round-trip independently proven infeasible.",
+            "PASS (ii): Delayed graph witness verified (valid round-trip: depot 0@0 -> village 1033@533..load..1133 -> shelter 6@2149) under holds={1007: 1345}, police=[].",
+            "PASS (iii): Exact 1-second minimality of Delta_t* confirmed for all 1 held corridor(s).",
+            "PASS (iv): Abort-safety / PNR verified on unheld baseline g0 (phase=outbound, pnr_s=377, exposure_s=756, escape_shelter=6@718s).",
+            "PASS (vi): Exp2 physics & ensemble verified (ctm(cells=585,setup=600s,mass_err=2.4e-15), smoke(spd=0.50x,lead=900s,dist=500m), ensemble(ZE=25/25,crew=25/25))."
+          ]
+        },
+        {
+          "file": "results/certificates/exp3__T1_canyon_valley_20k__tier_1_forest_ctm_smoke__v1042.json",
+          "archetype": "T1_canyon_valley_20k",
+          "village": 1042,
+          "tier": "TIER_1_FOREST_CTM_SMOKE",
+          "holds": {
+            "1007": 1180
+          },
+          "police": [],
+          "pnr_phase": "outbound",
+          "pnr_s": 377,
+          "exposure_s": 700,
+          "verified": true,
+          "verify_s": 0.5377,
+          "bytes": 4441430,
+          "messages": [
+            "PASS (i): Baseline round-trip independently proven infeasible.",
+            "PASS (ii): Delayed graph witness verified (valid round-trip: depot 0@0 -> village 1042@477..load..1077 -> shelter 6@1962) under holds={1007: 1180}, police=[].",
+            "PASS (iii): Exact 1-second minimality of Delta_t* confirmed for all 1 held corridor(s).",
+            "PASS (iv): Abort-safety / PNR verified on unheld baseline g0 (phase=outbound, pnr_s=377, exposure_s=700, escape_shelter=6@718s).",
+            "PASS (vi): Exp2 physics & ensemble verified (ctm(cells=585,setup=600s,mass_err=2.4e-15), smoke(spd=0.50x,lead=900s,dist=500m), ensemble(ZE=25/25,crew=25/25))."
+          ]
+        },
+        {
+          "file": "results/certificates/exp3__T1_canyon_valley_20k__tier_0_baseline__v1001.json",
+          "archetype": "T1_canyon_valley_20k",
+          "village": 1001,
+          "tier": "TIER_0_BASELINE",
+          "holds": {},
+          "police": [],
+          "pnr_phase": "full_abort_safe",
+          "pnr_s": 1129,
+          "exposure_s": 0,
+          "verified": true,
+          "verify_s": 0.5052,
+          "bytes": 4449352,
+          "messages": [
+            "PASS (i): Baseline round-trip independently confirmed to expire at exact T_0=2867s.",
+            "PASS (ii): Delayed graph witness verified (valid round-trip: depot 0@0 -> village 1001@529..load..1129 -> shelter 6@1630) under holds={}, police=[].",
+            "PASS (iv): Abort-safety / PNR verified on unheld baseline g0 (phase=full_abort_safe, pnr_s=1129, exposure_s=0, escape_shelter=6@1630s).",
+            "PASS (v): Full-loop escalation verified (tier=TIER_0_BASELINE, cause=OPEN_TIER0).",
+            "PASS (vi): Exp2 physics & ensemble verified (ctm(cells=585,setup=600s,mass_err=2.4e-15), smoke(spd=0.50x,lead=900s,dist=500m), ensemble(ZE=25/25,crew=25/25))."
+          ]
+        },
+        {
+          "file": "results/certificates/exp3__T1_canyon_valley_20k__tier_0_baseline__v977.json",
+          "archetype": "T1_canyon_valley_20k",
+          "village": 977,
+          "tier": "TIER_0_BASELINE",
+          "holds": {},
+          "police": [],
+          "pnr_phase": "full_abort_safe",
+          "pnr_s": 1054,
+          "exposure_s": 0,
+          "verified": true,
+          "verify_s": 0.431,
+          "bytes": 4448262,
+          "messages": [
+            "PASS (i): Baseline round-trip independently confirmed to expire at exact T_0=2942s.",
+            "PASS (ii): Delayed graph witness verified (valid round-trip: depot 0@0 -> village 977@454..load..1054 -> shelter 6@1474) under holds={}, police=[].",
+            "PASS (iv): Abort-safety / PNR verified on unheld baseline g0 (phase=full_abort_safe, pnr_s=1054, exposure_s=0, escape_shelter=6@1474s).",
+            "PASS (v): Full-loop escalation verified (tier=TIER_0_BASELINE, cause=OPEN_TIER0).",
+            "PASS (vi): Exp2 physics & ensemble verified (ctm(cells=585,setup=600s,mass_err=2.4e-15), smoke(spd=0.50x,lead=900s,dist=500m), ensemble(ZE=25/25,crew=25/25))."
+          ]
+        },
+        {
+          "file": "results/certificates/exp3__T1_canyon_valley_20k__tier_0_baseline__v986.json",
+          "archetype": "T1_canyon_valley_20k",
+          "village": 986,
+          "tier": "TIER_0_BASELINE",
+          "holds": {},
+          "police": [],
+          "pnr_phase": "full_abort_safe",
+          "pnr_s": 996,
+          "exposure_s": 0,
+          "verified": true,
+          "verify_s": 0.5111,
+          "bytes": 4447167,
+          "messages": [
+            "PASS (i): Baseline round-trip independently confirmed to expire at exact T_0=3022s.",
+            "PASS (ii): Delayed graph witness verified (valid round-trip: depot 0@0 -> village 986@396..load..996 -> shelter 6@1356) under holds={}, police=[].",
+            "PASS (iv): Abort-safety / PNR verified on unheld baseline g0 (phase=full_abort_safe, pnr_s=996, exposure_s=0, escape_shelter=6@1356s).",
+            "PASS (v): Full-loop escalation verified (tier=TIER_0_BASELINE, cause=OPEN_TIER0).",
+            "PASS (vi): Exp2 physics & ensemble verified (ctm(cells=585,setup=600s,mass_err=2.4e-15), smoke(spd=0.50x,lead=900s,dist=500m), ensemble(ZE=25/25,crew=25/25))."
+          ]
+        },
+        {
+          "file": "results/certificates/exp3__T1_canyon_valley_20k__tier_0_baseline__v953.json",
+          "archetype": "T1_canyon_valley_20k",
+          "village": 953,
+          "tier": "TIER_0_BASELINE",
+          "holds": {},
+          "police": [],
+          "pnr_phase": "full_abort_safe",
+          "pnr_s": 1122,
+          "exposure_s": 0,
+          "verified": true,
+          "verify_s": 0.4301,
+          "bytes": 4449089,
+          "messages": [
+            "PASS (i): Baseline round-trip independently confirmed to expire at exact T_0=11497s.",
+            "PASS (ii): Delayed graph witness verified (valid round-trip: depot 0@0 -> village 953@522..load..1122 -> shelter 6@1616) under holds={}, police=[].",
+            "PASS (iv): Abort-safety / PNR verified on unheld baseline g0 (phase=full_abort_safe, pnr_s=1122, exposure_s=0, escape_shelter=6@1616s).",
+            "PASS (v): Full-loop escalation verified (tier=TIER_0_BASELINE, cause=OPEN_TIER0).",
+            "PASS (vi): Exp2 physics & ensemble verified (ctm(cells=585,setup=600s,mass_err=2.4e-15), smoke(spd=0.50x,lead=900s,dist=500m), ensemble(ZE=25/25,crew=25/25))."
+          ]
+        },
+        {
+          "file": "results/certificates/exp3__T1_canyon_valley_20k__tier_0_baseline__v930.json",
+          "archetype": "T1_canyon_valley_20k",
+          "village": 930,
+          "tier": "TIER_0_BASELINE",
+          "holds": {},
+          "police": [],
+          "pnr_phase": "full_abort_safe",
+          "pnr_s": 971,
+          "exposure_s": 0,
+          "verified": true,
+          "verify_s": 0.4921,
+          "bytes": 4446310,
+          "messages": [
+            "PASS (i): Baseline round-trip independently confirmed to expire at exact T_0=11648s.",
+            "PASS (ii): Delayed graph witness verified (valid round-trip: depot 0@0 -> village 930@371..load..971 -> shelter 6@1306) under holds={}, police=[].",
+            "PASS (iv): Abort-safety / PNR verified on unheld baseline g0 (phase=full_abort_safe, pnr_s=971, exposure_s=0, escape_shelter=6@1306s).",
+            "PASS (v): Full-loop escalation verified (tier=TIER_0_BASELINE, cause=OPEN_TIER0).",
+            "PASS (vi): Exp2 physics & ensemble verified (ctm(cells=585,setup=600s,mass_err=2.4e-15), smoke(spd=0.50x,lead=900s,dist=500m), ensemble(ZE=25/25,crew=25/25))."
+          ]
+        },
+        {
+          "file": "results/certificates/exp3__T1_canyon_valley_20k__tier_0_baseline__v865.json",
+          "archetype": "T1_canyon_valley_20k",
+          "village": 865,
+          "tier": "TIER_0_BASELINE",
+          "holds": {},
+          "police": [],
+          "pnr_phase": "full_abort_safe",
+          "pnr_s": 980,
+          "exposure_s": 0,
+          "verified": true,
+          "verify_s": 0.4455,
+          "bytes": 4446350,
+          "messages": [
+            "PASS (i): Baseline round-trip independently confirmed to expire at exact T_0=17130s.",
+            "PASS (ii): Delayed graph witness verified (valid round-trip: depot 0@0 -> village 865@380..load..980 -> shelter 6@1324) under holds={}, police=[].",
+            "PASS (iv): Abort-safety / PNR verified on unheld baseline g0 (phase=full_abort_safe, pnr_s=980, exposure_s=0, escape_shelter=6@1324s).",
+            "PASS (v): Full-loop escalation verified (tier=TIER_0_BASELINE, cause=OPEN_TIER0).",
+            "PASS (vi): Exp2 physics & ensemble verified (ctm(cells=585,setup=600s,mass_err=2.4e-15), smoke(spd=0.50x,lead=900s,dist=500m), ensemble(ZE=25/25,crew=25/25))."
+          ]
+        },
+        {
+          "file": "results/certificates/exp3__T1_canyon_valley_20k__tier_0_baseline__v841.json",
+          "archetype": "T1_canyon_valley_20k",
+          "village": 841,
+          "tier": "TIER_0_BASELINE",
+          "holds": {},
+          "police": [],
+          "pnr_phase": "full_abort_safe",
+          "pnr_s": 1122,
+          "exposure_s": 0,
+          "verified": true,
+          "verify_s": 0.5026,
+          "bytes": 4446961,
+          "messages": [
+            "PASS (i): Baseline round-trip independently confirmed to expire at exact T_0=20841s.",
+            "PASS (ii): Delayed graph witness verified (valid round-trip: depot 0@0 -> village 841@522..load..1122 -> shelter 6@1615) under holds={}, police=[].",
+            "PASS (iv): Abort-safety / PNR verified on unheld baseline g0 (phase=full_abort_safe, pnr_s=1122, exposure_s=0, escape_shelter=6@1615s).",
+            "PASS (v): Full-loop escalation verified (tier=TIER_0_BASELINE, cause=OPEN_TIER0).",
+            "PASS (vi): Exp2 physics & ensemble verified (ctm(cells=585,setup=600s,mass_err=2.4e-15), smoke(spd=0.50x,lead=900s,dist=500m), ensemble(ZE=25/25,crew=25/25))."
+          ]
+        },
+        {
+          "file": "results/certificates/exp3__T1_canyon_valley_20k__tier_0_baseline__v833.json",
+          "archetype": "T1_canyon_valley_20k",
+          "village": 833,
+          "tier": "TIER_0_BASELINE",
+          "holds": {},
+          "police": [],
+          "pnr_phase": "full_abort_safe",
+          "pnr_s": 1086,
+          "exposure_s": 0,
+          "verified": true,
+          "verify_s": 0.4459,
+          "bytes": 4446409,
+          "messages": [
+            "PASS (i): Baseline round-trip independently confirmed to expire at exact T_0=21854s.",
+            "PASS (ii): Delayed graph witness verified (valid round-trip: depot 0@0 -> village 833@486..load..1086 -> shelter 6@1540) under holds={}, police=[].",
+            "PASS (iv): Abort-safety / PNR verified on unheld baseline g0 (phase=full_abort_safe, pnr_s=1086, exposure_s=0, escape_shelter=6@1540s).",
+            "PASS (v): Full-loop escalation verified (tier=TIER_0_BASELINE, cause=OPEN_TIER0).",
+            "PASS (vi): Exp2 physics & ensemble verified (ctm(cells=585,setup=600s,mass_err=2.4e-15), smoke(spd=0.50x,lead=900s,dist=500m), ensemble(ZE=25/25,crew=25/25))."
+          ]
+        },
+        {
+          "file": "results/certificates/exp3__T1_canyon_valley_20k__tier_0_baseline__v809.json",
+          "archetype": "T1_canyon_valley_20k",
+          "village": 809,
+          "tier": "TIER_0_BASELINE",
+          "holds": {},
+          "police": [],
+          "pnr_phase": "full_abort_safe",
+          "pnr_s": 1003,
+          "exposure_s": 0,
+          "verified": true,
+          "verify_s": 0.5124,
+          "bytes": 4445305,
+          "messages": [
+            "PASS (i): Baseline round-trip independently confirmed to expire at exact T_0=21937s.",
+            "PASS (ii): Delayed graph witness verified (valid round-trip: depot 0@0 -> village 809@403..load..1003 -> shelter 6@1370) under holds={}, police=[].",
+            "PASS (iv): Abort-safety / PNR verified on unheld baseline g0 (phase=full_abort_safe, pnr_s=1003, exposure_s=0, escape_shelter=6@1370s).",
+            "PASS (v): Full-loop escalation verified (tier=TIER_0_BASELINE, cause=OPEN_TIER0).",
+            "PASS (vi): Exp2 physics & ensemble verified (ctm(cells=585,setup=600s,mass_err=2.4e-15), smoke(spd=0.50x,lead=900s,dist=500m), ensemble(ZE=25/25,crew=25/25))."
+          ]
+        },
+        {
+          "file": "results/certificates/exp3__T1_canyon_valley_20k__tier_0_baseline__v818.json",
+          "archetype": "T1_canyon_valley_20k",
+          "village": 818,
+          "tier": "TIER_0_BASELINE",
+          "holds": {},
+          "police": [],
+          "pnr_phase": "full_abort_safe",
+          "pnr_s": 934,
+          "exposure_s": 0,
+          "verified": true,
+          "verify_s": 0.4624,
+          "bytes": 4444165,
+          "messages": [
+            "PASS (i): Baseline round-trip independently confirmed to expire at exact T_0=22050s.",
+            "PASS (ii): Delayed graph witness verified (valid round-trip: depot 0@0 -> village 818@334..load..934 -> shelter 6@1232) under holds={}, police=[].",
+            "PASS (iv): Abort-safety / PNR verified on unheld baseline g0 (phase=full_abort_safe, pnr_s=934, exposure_s=0, escape_shelter=6@1232s).",
+            "PASS (v): Full-loop escalation verified (tier=TIER_0_BASELINE, cause=OPEN_TIER0).",
+            "PASS (vi): Exp2 physics & ensemble verified (ctm(cells=585,setup=600s,mass_err=2.4e-15), smoke(spd=0.50x,lead=900s,dist=500m), ensemble(ZE=25/25,crew=25/25))."
+          ]
+        }
+      ],
+      "certificates_passed": 12,
+      "certificates_total": 12,
+      "wall_s": 93.985,
+      "peak_rss_mb": 1167.7
+    },
+    {
+      "archetype_key": "T2",
+      "snapshot_id": "T2_coastal_bottleneck_20k",
+      "title": "T2: Coastal Bottleneck (20k edges)",
+      "topology_metrics": {
+        "n_nodes": 9958,
+        "n_directed_edges": 20000,
+        "n_intersections_deg_ge_3": 2254,
+        "mean_out_degree": 2.008,
+        "n_villages": 62,
+        "n_shelters": 6,
+        "single_exit_villages": 53,
+        "single_exit_ratio": 0.8548,
+        "n_corridors_g3r_1000m": 1057,
+        "n_defendable_corridors": 1057,
+        "pct_edges_fire_affected": 45.36
+      },
+      "pipeline_timings_s": {
+        "g3r_1000m_s": 0.073,
+        "p3_s": 0.115,
+        "exact_milp_s": 129.261,
+        "ctm_2runs_s": 0.336
+      },
+      "exact_milp_severe": {
+        "certified_pickups": 14,
+        "trapped_villages_rescued": 0,
+        "residents_transported": 101
+      },
+      "ctm_hydrodynamics": {
+        "n_cells": 744,
+        "total_injected_vehicles": 11805.62,
+        "spillback_junction_steps": 56016,
+        "peak_queue_base_vehicles": 4956.38,
+        "peak_queue_police600_vehicles": 4897.66,
+        "peak_queue_reduction_pct": 1.18,
+        "max_mass_conservation_rel_err": 1.2326255990327754e-15,
+        "max_travel_time_multiplier": 7.6
+      },
+      "ensemble_25cal_10oos": {
+        "snapshot_id": "T2_coastal_bottleneck_20k",
+        "event": "synthetic_T2_coastal_bottleneck_20k",
+        "issue_label": "T2: Coastal Bottleneck (20k edges)",
+        "anchor_wind": {
+          "wx": 0.275,
+          "wy": -0.961,
+          "azimuth_toward_deg": 164.0,
+          "wind_speed_ms": 13.8,
+          "wind_gust_ms": 22.0,
+          "source": "synthetic_t2_katabatic_coastal_wind"
+        },
+        "n_members": 25,
+        "setup_delay_s": 600,
+        "smoke_lead_s": 900,
+        "smoke_dist_m": 500.0,
+        "smoke_speed_factor": 0.5,
+        "spot_dist_range_m": [
+          500.0,
+          2000.0
+        ],
+        "ensemble_stats": {
+          "wind_mult_min": 0.8521,
+          "wind_mult_median": 1.347,
+          "wind_mult_max": 1.952,
+          "wind_shift_min_deg": -24.34,
+          "wind_shift_max_deg": 23.62,
+          "mean_edges_spotted_earlier": 2068.4,
+          "mean_edges_in_smoke_ring": 9422.9,
+          "ctm_cells": 744,
+          "ctm_mass_err_max": 1.6808118728023803e-15
+        },
+        "e3_green_hubs": [
+          192,
+          8
+        ],
+        "policies": {
+          "E1_det_nominal": {
+            "planned_residents": 101,
+            "planned_trips": 14,
+            "assigned_forest_holds": {},
+            "assigned_police_pids": [
+              0,
+              2
+            ],
+            "worlds_evaluated": 25,
+            "zero_entrapment_worlds": 8,
+            "zero_entrapment_rate": 0.32,
+            "zero_entrapment_ci95": [
+              0.17205,
+              0.5159
+            ],
+            "total_entrapments": 20,
+            "total_trips_simulated": 350,
+            "total_safe_aborts": 20,
+            "crew_reachable_worlds": 25,
+            "crew_reachable_rate": 1.0,
+            "crew_reachable_ci95": [
+              0.86681,
+              1.0
+            ],
+            "plan_nonneg_gain_worlds": 21,
+            "plan_positive_gain_worlds": 2,
+            "realized_residents_mean": 6.4,
+            "realized_residents_median": 8.0,
+            "realized_residents_p10": 0.0,
+            "realized_residents_min": 0,
+            "realized_residents_max": 16
+          },
+          "E2_sprint6_3speed": {
+            "planned_residents": 91,
+            "planned_trips": 12,
+            "assigned_forest_holds": {
+              "697": 3600,
+              "425": 3600
+            },
+            "assigned_police_pids": [
+              0,
+              2
+            ],
+            "worlds_evaluated": 25,
+            "zero_entrapment_worlds": 24,
+            "zero_entrapment_rate": 0.96,
+            "zero_entrapment_ci95": [
+              0.80456,
+              0.9929
+            ],
+            "total_entrapments": 1,
+            "total_trips_simulated": 300,
+            "total_safe_aborts": 0,
+            "crew_reachable_worlds": 25,
+            "crew_reachable_rate": 1.0,
+            "crew_reachable_ci95": [
+              0.86681,
+              1.0
+            ],
+            "plan_nonneg_gain_worlds": 25,
+            "plan_positive_gain_worlds": 25,
+            "realized_residents_mean": 90.8,
+            "realized_residents_median": 91.0,
+            "realized_residents_p10": 91.0,
+            "realized_residents_min": 86,
+            "realized_residents_max": 91
+          },
+          "E3_cc95_ctm_smoke": {
+            "planned_residents": 99,
+            "planned_trips": 13,
+            "assigned_forest_holds": {
+              "697": 3600,
+              "425": 3600
+            },
+            "assigned_police_pids": [
+              0,
+              2
+            ],
+            "worlds_evaluated": 25,
+            "zero_entrapment_worlds": 24,
+            "zero_entrapment_rate": 0.96,
+            "zero_entrapment_ci95": [
+              0.80456,
+              0.9929
+            ],
+            "total_entrapments": 1,
+            "total_trips_simulated": 325,
+            "total_safe_aborts": 2,
+            "crew_reachable_worlds": 25,
+            "crew_reachable_rate": 1.0,
+            "crew_reachable_ci95": [
+              0.86681,
+              1.0
+            ],
+            "plan_nonneg_gain_worlds": 25,
+            "plan_positive_gain_worlds": 25,
+            "realized_residents_mean": 98.04,
+            "realized_residents_median": 99.0,
+            "realized_residents_p10": 94.2,
+            "realized_residents_min": 91,
+            "realized_residents_max": 99
+          },
+          "E3_cc100_ctm_smoke": {
+            "planned_residents": 94,
+            "planned_trips": 12,
+            "assigned_forest_holds": {
+              "697": 3600,
+              "425": 3600
+            },
+            "assigned_police_pids": [
+              0,
+              2
+            ],
+            "worlds_evaluated": 25,
+            "zero_entrapment_worlds": 25,
+            "zero_entrapment_rate": 1.0,
+            "zero_entrapment_ci95": [
+              0.86681,
+              1.0
+            ],
+            "total_entrapments": 0,
+            "total_trips_simulated": 300,
+            "total_safe_aborts": 0,
+            "crew_reachable_worlds": 25,
+            "crew_reachable_rate": 1.0,
+            "crew_reachable_ci95": [
+              0.86681,
+              1.0
+            ],
+            "plan_nonneg_gain_worlds": 25,
+            "plan_positive_gain_worlds": 25,
+            "realized_residents_mean": 94.0,
+            "realized_residents_median": 94.0,
+            "realized_residents_p10": 94.0,
+            "realized_residents_min": 94,
+            "realized_residents_max": 94
+          },
+          "E4_siloed_human": {
+            "planned_residents": 132,
+            "planned_trips": 17,
+            "assigned_forest_holds": {
+              "1054": 3600,
+              "1046": 3600
+            },
+            "assigned_police_pids": [
+              0,
+              2
+            ],
+            "worlds_evaluated": 25,
+            "zero_entrapment_worlds": 8,
+            "zero_entrapment_rate": 0.32,
+            "zero_entrapment_ci95": [
+              0.17205,
+              0.5159
+            ],
+            "total_entrapments": 25,
+            "total_trips_simulated": 425,
+            "total_safe_aborts": 52,
+            "crew_reachable_worlds": 0,
+            "crew_reachable_rate": 0.0,
+            "crew_reachable_ci95": [
+              0.0,
+              0.13319
+            ],
+            "plan_nonneg_gain_worlds": 0,
+            "plan_positive_gain_worlds": 0,
+            "realized_residents_mean": 7.2,
+            "realized_residents_median": 0.0,
+            "realized_residents_p10": 0.0,
+            "realized_residents_min": 0,
+            "realized_residents_max": 60
+          }
+        },
+        "oos_policies": {
+          "E1_det_nominal": {
+            "planned_residents": 101,
+            "planned_trips": 14,
+            "assigned_forest_holds": {},
+            "assigned_police_pids": [
+              0,
+              2
+            ],
+            "worlds_evaluated": 10,
+            "zero_entrapment_worlds": 4,
+            "zero_entrapment_rate": 0.4,
+            "zero_entrapment_ci95": [
+              0.16818,
+              0.68733
+            ],
+            "total_entrapments": 10,
+            "total_trips_simulated": 140,
+            "total_safe_aborts": 9,
+            "crew_reachable_worlds": 10,
+            "crew_reachable_rate": 1.0,
+            "crew_reachable_ci95": [
+              0.72247,
+              1.0
+            ],
+            "plan_nonneg_gain_worlds": 6,
+            "plan_positive_gain_worlds": 1,
+            "realized_residents_mean": 4.0,
+            "realized_residents_median": 0.0,
+            "realized_residents_p10": 0.0,
+            "realized_residents_min": 0,
+            "realized_residents_max": 16
+          },
+          "E2_sprint6_3speed": {
+            "planned_residents": 91,
+            "planned_trips": 12,
+            "assigned_forest_holds": {
+              "697": 3600,
+              "425": 3600
+            },
+            "assigned_police_pids": [
+              0,
+              2
+            ],
+            "worlds_evaluated": 10,
+            "zero_entrapment_worlds": 10,
+            "zero_entrapment_rate": 1.0,
+            "zero_entrapment_ci95": [
+              0.72247,
+              1.0
+            ],
+            "total_entrapments": 0,
+            "total_trips_simulated": 120,
+            "total_safe_aborts": 1,
+            "crew_reachable_worlds": 10,
+            "crew_reachable_rate": 1.0,
+            "crew_reachable_ci95": [
+              0.72247,
+              1.0
+            ],
+            "plan_nonneg_gain_worlds": 10,
+            "plan_positive_gain_worlds": 10,
+            "realized_residents_mean": 90.2,
+            "realized_residents_median": 91.0,
+            "realized_residents_p10": 90.2,
+            "realized_residents_min": 83,
+            "realized_residents_max": 91
+          },
+          "E3_cc95_ctm_smoke": {
+            "planned_residents": 99,
+            "planned_trips": 13,
+            "assigned_forest_holds": {
+              "697": 3600,
+              "425": 3600
+            },
+            "assigned_police_pids": [
+              0,
+              2
+            ],
+            "worlds_evaluated": 10,
+            "zero_entrapment_worlds": 10,
+            "zero_entrapment_rate": 1.0,
+            "zero_entrapment_ci95": [
+              0.72247,
+              1.0
+            ],
+            "total_entrapments": 0,
+            "total_trips_simulated": 130,
+            "total_safe_aborts": 3,
+            "crew_reachable_worlds": 10,
+            "crew_reachable_rate": 1.0,
+            "crew_reachable_ci95": [
+              0.72247,
+              1.0
+            ],
+            "plan_nonneg_gain_worlds": 10,
+            "plan_positive_gain_worlds": 10,
+            "realized_residents_mean": 95.5,
+            "realized_residents_median": 99.0,
+            "realized_residents_p10": 89.9,
+            "realized_residents_min": 80,
+            "realized_residents_max": 99
+          },
+          "E3_cc100_ctm_smoke": {
+            "planned_residents": 94,
+            "planned_trips": 12,
+            "assigned_forest_holds": {
+              "697": 3600,
+              "425": 3600
+            },
+            "assigned_police_pids": [
+              0,
+              2
+            ],
+            "worlds_evaluated": 10,
+            "zero_entrapment_worlds": 10,
+            "zero_entrapment_rate": 1.0,
+            "zero_entrapment_ci95": [
+              0.72247,
+              1.0
+            ],
+            "total_entrapments": 0,
+            "total_trips_simulated": 120,
+            "total_safe_aborts": 0,
+            "crew_reachable_worlds": 10,
+            "crew_reachable_rate": 1.0,
+            "crew_reachable_ci95": [
+              0.72247,
+              1.0
+            ],
+            "plan_nonneg_gain_worlds": 10,
+            "plan_positive_gain_worlds": 10,
+            "realized_residents_mean": 94.0,
+            "realized_residents_median": 94.0,
+            "realized_residents_p10": 94.0,
+            "realized_residents_min": 94,
+            "realized_residents_max": 94
+          },
+          "E4_siloed_human": {
+            "planned_residents": 132,
+            "planned_trips": 17,
+            "assigned_forest_holds": {
+              "1054": 3600,
+              "1046": 3600
+            },
+            "assigned_police_pids": [
+              0,
+              2
+            ],
+            "worlds_evaluated": 10,
+            "zero_entrapment_worlds": 4,
+            "zero_entrapment_rate": 0.4,
+            "zero_entrapment_ci95": [
+              0.16818,
+              0.68733
+            ],
+            "total_entrapments": 8,
+            "total_trips_simulated": 170,
+            "total_safe_aborts": 26,
+            "crew_reachable_worlds": 0,
+            "crew_reachable_rate": 0.0,
+            "crew_reachable_ci95": [
+              0.0,
+              0.27753
+            ],
+            "plan_nonneg_gain_worlds": 0,
+            "plan_positive_gain_worlds": 0,
+            "realized_residents_mean": 13.2,
+            "realized_residents_median": 4.0,
+            "realized_residents_p10": 0.0,
+            "realized_residents_min": 0,
+            "realized_residents_max": 76
+          }
+        },
+        "wall_s": 174.854
+      },
+      "certificates": [
+        {
+          "file": "results/certificates/exp3__T2_coastal_bottleneck_20k__tier_0_baseline__v1646.json",
+          "archetype": "T2_coastal_bottleneck_20k",
+          "village": 1646,
+          "tier": "TIER_0_BASELINE",
+          "holds": {},
+          "police": [],
+          "pnr_phase": "full_abort_safe",
+          "pnr_s": 1542,
+          "exposure_s": 0,
+          "verified": true,
+          "verify_s": 0.434,
+          "bytes": 4223536,
+          "messages": [
+            "PASS (i): Baseline round-trip independently confirmed to expire at exact T_0=2751s.",
+            "PASS (ii): Delayed graph witness verified (valid round-trip: depot 0@0 -> village 1646@942..load..1542 -> shelter 8@3179) under holds={}, police=[].",
+            "PASS (iv): Abort-safety / PNR verified on unheld baseline g0 (phase=full_abort_safe, pnr_s=1542, exposure_s=0, escape_shelter=8@3179s).",
+            "PASS (v): Full-loop escalation verified (tier=TIER_0_BASELINE, cause=OPEN_TIER0).",
+            "PASS (vi): Exp2 physics & ensemble verified (ctm(cells=744,setup=600s,mass_err=4.6e-16), smoke(spd=0.50x,lead=900s,dist=500m), ensemble(ZE=25/25,crew=25/25))."
+          ]
+        },
+        {
+          "file": "results/certificates/exp3__T2_coastal_bottleneck_20k__tier_0_baseline__v1695.json",
+          "archetype": "T2_coastal_bottleneck_20k",
+          "village": 1695,
+          "tier": "TIER_0_BASELINE",
+          "holds": {},
+          "police": [],
+          "pnr_phase": "full_abort_safe",
+          "pnr_s": 1555,
+          "exposure_s": 0,
+          "verified": true,
+          "verify_s": 0.4309,
+          "bytes": 4224260,
+          "messages": [
+            "PASS (i): Baseline round-trip independently confirmed to expire at exact T_0=3224s.",
+            "PASS (ii): Delayed graph witness verified (valid round-trip: depot 0@0 -> village 1695@955..load..1555 -> shelter 8@3385) under holds={}, police=[].",
+            "PASS (iv): Abort-safety / PNR verified on unheld baseline g0 (phase=full_abort_safe, pnr_s=1555, exposure_s=0, escape_shelter=8@3385s).",
+            "PASS (v): Full-loop escalation verified (tier=TIER_0_BASELINE, cause=OPEN_TIER0).",
+            "PASS (vi): Exp2 physics & ensemble verified (ctm(cells=744,setup=600s,mass_err=4.6e-16), smoke(spd=0.50x,lead=900s,dist=500m), ensemble(ZE=25/25,crew=25/25))."
+          ]
+        },
+        {
+          "file": "results/certificates/exp3__T2_coastal_bottleneck_20k__tier_0_baseline__v1687.json",
+          "archetype": "T2_coastal_bottleneck_20k",
+          "village": 1687,
+          "tier": "TIER_0_BASELINE",
+          "holds": {},
+          "police": [],
+          "pnr_phase": "full_abort_safe",
+          "pnr_s": 1542,
+          "exposure_s": 0,
+          "verified": true,
+          "verify_s": 0.4123,
+          "bytes": 4224260,
+          "messages": [
+            "PASS (i): Baseline round-trip independently confirmed to expire at exact T_0=3305s.",
+            "PASS (ii): Delayed graph witness verified (valid round-trip: depot 0@0 -> village 1687@942..load..1542 -> shelter 8@3424) under holds={}, police=[].",
+            "PASS (iv): Abort-safety / PNR verified on unheld baseline g0 (phase=full_abort_safe, pnr_s=1542, exposure_s=0, escape_shelter=8@3424s).",
+            "PASS (v): Full-loop escalation verified (tier=TIER_0_BASELINE, cause=OPEN_TIER0).",
+            "PASS (vi): Exp2 physics & ensemble verified (ctm(cells=744,setup=600s,mass_err=4.6e-16), smoke(spd=0.50x,lead=900s,dist=500m), ensemble(ZE=25/25,crew=25/25))."
+          ]
+        },
+        {
+          "file": "results/certificates/exp3__T2_coastal_bottleneck_20k__tier_0_baseline__v1677.json",
+          "archetype": "T2_coastal_bottleneck_20k",
+          "village": 1677,
+          "tier": "TIER_0_BASELINE",
+          "holds": {},
+          "police": [],
+          "pnr_phase": "full_abort_safe",
+          "pnr_s": 1483,
+          "exposure_s": 0,
+          "verified": true,
+          "verify_s": 0.4166,
+          "bytes": 4223172,
+          "messages": [
+            "PASS (i): Baseline round-trip independently confirmed to expire at exact T_0=3358s.",
+            "PASS (ii): Delayed graph witness verified (valid round-trip: depot 0@0 -> village 1677@883..load..1483 -> shelter 8@3138) under holds={}, police=[].",
+            "PASS (iv): Abort-safety / PNR verified on unheld baseline g0 (phase=full_abort_safe, pnr_s=1483, exposure_s=0, escape_shelter=8@3138s).",
+            "PASS (v): Full-loop escalation verified (tier=TIER_0_BASELINE, cause=OPEN_TIER0).",
+            "PASS (vi): Exp2 physics & ensemble verified (ctm(cells=744,setup=600s,mass_err=4.6e-16), smoke(spd=0.50x,lead=900s,dist=500m), ensemble(ZE=25/25,crew=25/25))."
+          ]
+        },
+        {
+          "file": "results/certificates/exp3__T2_coastal_bottleneck_20k__tier_0_baseline__v1785.json",
+          "archetype": "T2_coastal_bottleneck_20k",
+          "village": 1785,
+          "tier": "TIER_0_BASELINE",
+          "holds": {},
+          "police": [],
+          "pnr_phase": "full_abort_safe",
+          "pnr_s": 1577,
+          "exposure_s": 0,
+          "verified": true,
+          "verify_s": 0.491,
+          "bytes": 4224764,
+          "messages": [
+            "PASS (i): Baseline round-trip independently confirmed to expire at exact T_0=4042s.",
+            "PASS (ii): Delayed graph witness verified (valid round-trip: depot 0@0 -> village 1785@977..load..1577 -> shelter 192@3167) under holds={}, police=[].",
+            "PASS (iv): Abort-safety / PNR verified on unheld baseline g0 (phase=full_abort_safe, pnr_s=1577, exposure_s=0, escape_shelter=192@3167s).",
+            "PASS (v): Full-loop escalation verified (tier=TIER_0_BASELINE, cause=OPEN_TIER0).",
+            "PASS (vi): Exp2 physics & ensemble verified (ctm(cells=744,setup=600s,mass_err=4.6e-16), smoke(spd=0.50x,lead=900s,dist=500m), ensemble(ZE=25/25,crew=25/25))."
+          ]
+        },
+        {
+          "file": "results/certificates/exp3__T2_coastal_bottleneck_20k__tier_0_baseline__v1793.json",
+          "archetype": "T2_coastal_bottleneck_20k",
+          "village": 1793,
+          "tier": "TIER_0_BASELINE",
+          "holds": {},
+          "police": [],
+          "pnr_phase": "full_abort_safe",
+          "pnr_s": 1579,
+          "exposure_s": 0,
+          "verified": true,
+          "verify_s": 0.4318,
+          "bytes": 4224764,
+          "messages": [
+            "PASS (i): Baseline round-trip independently confirmed to expire at exact T_0=4375s.",
+            "PASS (ii): Delayed graph witness verified (valid round-trip: depot 0@0 -> village 1793@979..load..1579 -> shelter 192@3181) under holds={}, police=[].",
+            "PASS (iv): Abort-safety / PNR verified on unheld baseline g0 (phase=full_abort_safe, pnr_s=1579, exposure_s=0, escape_shelter=192@3181s).",
+            "PASS (v): Full-loop escalation verified (tier=TIER_0_BASELINE, cause=OPEN_TIER0).",
+            "PASS (vi): Exp2 physics & ensemble verified (ctm(cells=744,setup=600s,mass_err=4.6e-16), smoke(spd=0.50x,lead=900s,dist=500m), ensemble(ZE=25/25,crew=25/25))."
+          ]
+        },
+        {
+          "file": "results/certificates/exp3__T2_coastal_bottleneck_20k__tier_0_baseline__v1775.json",
+          "archetype": "T2_coastal_bottleneck_20k",
+          "village": 1775,
+          "tier": "TIER_0_BASELINE",
+          "holds": {},
+          "police": [],
+          "pnr_phase": "full_abort_safe",
+          "pnr_s": 1507,
+          "exposure_s": 0,
+          "verified": true,
+          "verify_s": 0.47,
+          "bytes": 4223676,
+          "messages": [
+            "PASS (i): Baseline round-trip independently confirmed to expire at exact T_0=4400s.",
+            "PASS (ii): Delayed graph witness verified (valid round-trip: depot 0@0 -> village 1775@907..load..1507 -> shelter 192@3004) under holds={}, police=[].",
+            "PASS (iv): Abort-safety / PNR verified on unheld baseline g0 (phase=full_abort_safe, pnr_s=1507, exposure_s=0, escape_shelter=192@3004s).",
+            "PASS (v): Full-loop escalation verified (tier=TIER_0_BASELINE, cause=OPEN_TIER0).",
+            "PASS (vi): Exp2 physics & ensemble verified (ctm(cells=744,setup=600s,mass_err=4.6e-16), smoke(spd=0.50x,lead=900s,dist=500m), ensemble(ZE=25/25,crew=25/25))."
+          ]
+        },
+        {
+          "file": "results/certificates/exp3__T2_coastal_bottleneck_20k__tier_0_baseline__v1628.json",
+          "archetype": "T2_coastal_bottleneck_20k",
+          "village": 1628,
+          "tier": "TIER_0_BASELINE",
+          "holds": {},
+          "police": [],
+          "pnr_phase": "full_abort_safe",
+          "pnr_s": 1461,
+          "exposure_s": 0,
+          "verified": true,
+          "verify_s": 0.4157,
+          "bytes": 4222448,
+          "messages": [
+            "PASS (i): Baseline round-trip independently confirmed to expire at exact T_0=5081s.",
+            "PASS (ii): Delayed graph witness verified (valid round-trip: depot 0@0 -> village 1628@861..load..1461 -> shelter 8@2978) under holds={}, police=[].",
+            "PASS (iv): Abort-safety / PNR verified on unheld baseline g0 (phase=full_abort_safe, pnr_s=1461, exposure_s=0, escape_shelter=8@2978s).",
+            "PASS (v): Full-loop escalation verified (tier=TIER_0_BASELINE, cause=OPEN_TIER0).",
+            "PASS (vi): Exp2 physics & ensemble verified (ctm(cells=744,setup=600s,mass_err=4.6e-16), smoke(spd=0.50x,lead=900s,dist=500m), ensemble(ZE=25/25,crew=25/25))."
+          ]
+        },
+        {
+          "file": "results/certificates/exp3__T2_coastal_bottleneck_20k__tier_0_baseline__v1638.json",
+          "archetype": "T2_coastal_bottleneck_20k",
+          "village": 1638,
+          "tier": "TIER_0_BASELINE",
+          "holds": {},
+          "police": [],
+          "pnr_phase": "full_abort_safe",
+          "pnr_s": 1541,
+          "exposure_s": 0,
+          "verified": true,
+          "verify_s": 0.4232,
+          "bytes": 4223536,
+          "messages": [
+            "PASS (i): Baseline round-trip independently confirmed to expire at exact T_0=5119s.",
+            "PASS (ii): Delayed graph witness verified (valid round-trip: depot 0@0 -> village 1638@941..load..1541 -> shelter 8@3349) under holds={}, police=[].",
+            "PASS (iv): Abort-safety / PNR verified on unheld baseline g0 (phase=full_abort_safe, pnr_s=1541, exposure_s=0, escape_shelter=8@3349s).",
+            "PASS (v): Full-loop escalation verified (tier=TIER_0_BASELINE, cause=OPEN_TIER0).",
+            "PASS (vi): Exp2 physics & ensemble verified (ctm(cells=744,setup=600s,mass_err=4.6e-16), smoke(spd=0.50x,lead=900s,dist=500m), ensemble(ZE=25/25,crew=25/25))."
+          ]
+        },
+        {
+          "file": "results/certificates/exp3__T2_coastal_bottleneck_20k__tier_0_baseline__v1736.json",
+          "archetype": "T2_coastal_bottleneck_20k",
+          "village": 1736,
+          "tier": "TIER_0_BASELINE",
+          "holds": {},
+          "police": [],
+          "pnr_phase": "full_abort_safe",
+          "pnr_s": 1539,
+          "exposure_s": 0,
+          "verified": true,
+          "verify_s": 0.421,
+          "bytes": 4224688,
+          "messages": [
+            "PASS (i): Baseline round-trip independently confirmed to expire at exact T_0=5358s.",
+            "PASS (ii): Delayed graph witness verified (valid round-trip: depot 0@0 -> village 1736@939..load..1539 -> shelter 192@3508) under holds={}, police=[].",
+            "PASS (iv): Abort-safety / PNR verified on unheld baseline g0 (phase=full_abort_safe, pnr_s=1539, exposure_s=0, escape_shelter=192@3508s).",
+            "PASS (v): Full-loop escalation verified (tier=TIER_0_BASELINE, cause=OPEN_TIER0).",
+            "PASS (vi): Exp2 physics & ensemble verified (ctm(cells=744,setup=600s,mass_err=4.6e-16), smoke(spd=0.50x,lead=900s,dist=500m), ensemble(ZE=25/25,crew=25/25))."
+          ]
+        },
+        {
+          "file": "results/certificates/exp3__T2_coastal_bottleneck_20k__tier_0_baseline__v1569.json",
+          "archetype": "T2_coastal_bottleneck_20k",
+          "village": 1569,
+          "tier": "TIER_0_BASELINE",
+          "holds": {},
+          "police": [],
+          "pnr_phase": "full_abort_safe",
+          "pnr_s": 1518,
+          "exposure_s": 0,
+          "verified": true,
+          "verify_s": 0.4292,
+          "bytes": 4223084,
+          "messages": [
+            "PASS (i): Baseline round-trip independently confirmed to expire at exact T_0=5385s.",
+            "PASS (ii): Delayed graph witness verified (valid round-trip: depot 0@0 -> village 1569@918..load..1518 -> shelter 8@3426) under holds={}, police=[].",
+            "PASS (iv): Abort-safety / PNR verified on unheld baseline g0 (phase=full_abort_safe, pnr_s=1518, exposure_s=0, escape_shelter=8@3426s).",
+            "PASS (v): Full-loop escalation verified (tier=TIER_0_BASELINE, cause=OPEN_TIER0).",
+            "PASS (vi): Exp2 physics & ensemble verified (ctm(cells=744,setup=600s,mass_err=4.6e-16), smoke(spd=0.50x,lead=900s,dist=500m), ensemble(ZE=25/25,crew=25/25))."
+          ]
+        },
+        {
+          "file": "results/certificates/exp3__T2_coastal_bottleneck_20k__tier_0_baseline__v1744.json",
+          "archetype": "T2_coastal_bottleneck_20k",
+          "village": 1744,
+          "tier": "TIER_0_BASELINE",
+          "holds": {},
+          "police": [],
+          "pnr_phase": "full_abort_safe",
+          "pnr_s": 1522,
+          "exposure_s": 0,
+          "verified": true,
+          "verify_s": 0.4658,
+          "bytes": 4224688,
+          "messages": [
+            "PASS (i): Baseline round-trip independently confirmed to expire at exact T_0=5506s.",
+            "PASS (ii): Delayed graph witness verified (valid round-trip: depot 0@0 -> village 1744@922..load..1522 -> shelter 192@3314) under holds={}, police=[].",
+            "PASS (iv): Abort-safety / PNR verified on unheld baseline g0 (phase=full_abort_safe, pnr_s=1522, exposure_s=0, escape_shelter=192@3314s).",
+            "PASS (v): Full-loop escalation verified (tier=TIER_0_BASELINE, cause=OPEN_TIER0).",
+            "PASS (vi): Exp2 physics & ensemble verified (ctm(cells=744,setup=600s,mass_err=4.6e-16), smoke(spd=0.50x,lead=900s,dist=500m), ensemble(ZE=25/25,crew=25/25))."
+          ]
+        }
+      ],
+      "certificates_passed": 12,
+      "certificates_total": 12,
+      "wall_s": 316.224,
+      "peak_rss_mb": 1565.48
+    },
+    {
+      "archetype_key": "T3",
+      "snapshot_id": "T3_suburban_grid_20k",
+      "title": "T3: Suburban WUI Grid (20k edges)",
+      "topology_metrics": {
+        "n_nodes": 9560,
+        "n_directed_edges": 20000,
+        "n_intersections_deg_ge_3": 2332,
+        "mean_out_degree": 2.092,
+        "n_villages": 68,
+        "n_shelters": 8,
+        "single_exit_villages": 0,
+        "single_exit_ratio": 0.0,
+        "n_corridors_g3r_1000m": 1039,
+        "n_defendable_corridors": 1039,
+        "pct_edges_fire_affected": 45.33
+      },
+      "pipeline_timings_s": {
+        "g3r_1000m_s": 0.064,
+        "p3_s": 0.14,
+        "exact_milp_s": 29.926,
+        "ctm_2runs_s": 0.36
+      },
+      "exact_milp_severe": {
+        "certified_pickups": 30,
+        "trapped_villages_rescued": 0,
+        "residents_transported": 220
+      },
+      "ctm_hydrodynamics": {
+        "n_cells": 1104,
+        "total_injected_vehicles": 16234.99,
+        "spillback_junction_steps": 42508,
+        "peak_queue_base_vehicles": 5722.55,
+        "peak_queue_police600_vehicles": 4359.04,
+        "peak_queue_reduction_pct": 23.83,
+        "max_mass_conservation_rel_err": 1.2324545504390698e-15,
+        "max_travel_time_multiplier": 7.6
+      },
+      "ensemble_25cal_10oos": {
+        "snapshot_id": "T3_suburban_grid_20k",
+        "event": "synthetic_T3_suburban_grid_20k",
+        "issue_label": "T3: Suburban WUI Grid (20k edges)",
+        "anchor_wind": {
+          "wx": 0.82,
+          "wy": -0.572,
+          "azimuth_toward_deg": 124.9,
+          "wind_speed_ms": 12.6,
+          "wind_gust_ms": 20.5,
+          "source": "synthetic_t3_nw_wui_windstorm"
+        },
+        "n_members": 25,
+        "setup_delay_s": 600,
+        "smoke_lead_s": 900,
+        "smoke_dist_m": 500.0,
+        "smoke_speed_factor": 0.5,
+        "spot_dist_range_m": [
+          500.0,
+          2000.0
+        ],
+        "ensemble_stats": {
+          "wind_mult_min": 0.8631,
+          "wind_mult_median": 1.333,
+          "wind_mult_max": 1.9626,
+          "wind_shift_min_deg": -23.75,
+          "wind_shift_max_deg": 24.04,
+          "mean_edges_spotted_earlier": 1119.3,
+          "mean_edges_in_smoke_ring": 9689.8,
+          "ctm_cells": 1104,
+          "ctm_mass_err_max": 1.9329090340771608e-15
+        },
+        "e3_green_hubs": [
+          351,
+          461
+        ],
+        "policies": {
+          "E1_det_nominal": {
+            "planned_residents": 219,
+            "planned_trips": 31,
+            "assigned_forest_holds": {},
+            "assigned_police_pids": [
+              0,
+              2
+            ],
+            "worlds_evaluated": 25,
+            "zero_entrapment_worlds": 21,
+            "zero_entrapment_rate": 0.84,
+            "zero_entrapment_ci95": [
+              0.65346,
+              0.93597
+            ],
+            "total_entrapments": 4,
+            "total_trips_simulated": 775,
+            "total_safe_aborts": 59,
+            "crew_reachable_worlds": 25,
+            "crew_reachable_rate": 1.0,
+            "crew_reachable_ci95": [
+              0.86681,
+              1.0
+            ],
+            "plan_nonneg_gain_worlds": 25,
+            "plan_positive_gain_worlds": 25,
+            "realized_residents_mean": 140.28,
+            "realized_residents_median": 121.0,
+            "realized_residents_p10": 91.4,
+            "realized_residents_min": 89,
+            "realized_residents_max": 219
+          },
+          "E2_sprint6_3speed": {
+            "planned_residents": 127,
+            "planned_trips": 16,
+            "assigned_forest_holds": {
+              "515": 3600,
+              "624": 3600
+            },
+            "assigned_police_pids": [
+              0,
+              2
+            ],
+            "worlds_evaluated": 25,
+            "zero_entrapment_worlds": 21,
+            "zero_entrapment_rate": 0.84,
+            "zero_entrapment_ci95": [
+              0.65346,
+              0.93597
+            ],
+            "total_entrapments": 5,
+            "total_trips_simulated": 400,
+            "total_safe_aborts": 13,
+            "crew_reachable_worlds": 25,
+            "crew_reachable_rate": 1.0,
+            "crew_reachable_ci95": [
+              0.86681,
+              1.0
+            ],
+            "plan_nonneg_gain_worlds": 21,
+            "plan_positive_gain_worlds": 21,
+            "realized_residents_mean": 76.64,
+            "realized_residents_median": 71.0,
+            "realized_residents_p10": 26.8,
+            "realized_residents_min": 0,
+            "realized_residents_max": 127
+          },
+          "E3_cc95_ctm_smoke": {
+            "planned_residents": 120,
+            "planned_trips": 15,
+            "assigned_forest_holds": {
+              "515": 3600,
+              "624": 3600
+            },
+            "assigned_police_pids": [
+              0,
+              2
+            ],
+            "worlds_evaluated": 25,
+            "zero_entrapment_worlds": 24,
+            "zero_entrapment_rate": 0.96,
+            "zero_entrapment_ci95": [
+              0.80456,
+              0.9929
+            ],
+            "total_entrapments": 2,
+            "total_trips_simulated": 375,
+            "total_safe_aborts": 2,
+            "crew_reachable_worlds": 25,
+            "crew_reachable_rate": 1.0,
+            "crew_reachable_ci95": [
+              0.86681,
+              1.0
+            ],
+            "plan_nonneg_gain_worlds": 25,
+            "plan_positive_gain_worlds": 25,
+            "realized_residents_mean": 112.64,
+            "realized_residents_median": 120.0,
+            "realized_residents_p10": 96.0,
+            "realized_residents_min": 16,
+            "realized_residents_max": 120
+          },
+          "E3_cc100_ctm_smoke": {
+            "planned_residents": 118,
+            "planned_trips": 15,
+            "assigned_forest_holds": {
+              "515": 3600,
+              "624": 3600
+            },
+            "assigned_police_pids": [
+              0,
+              2
+            ],
+            "worlds_evaluated": 25,
+            "zero_entrapment_worlds": 25,
+            "zero_entrapment_rate": 1.0,
+            "zero_entrapment_ci95": [
+              0.86681,
+              1.0
+            ],
+            "total_entrapments": 0,
+            "total_trips_simulated": 375,
+            "total_safe_aborts": 0,
+            "crew_reachable_worlds": 25,
+            "crew_reachable_rate": 1.0,
+            "crew_reachable_ci95": [
+              0.86681,
+              1.0
+            ],
+            "plan_nonneg_gain_worlds": 25,
+            "plan_positive_gain_worlds": 25,
+            "realized_residents_mean": 118.0,
+            "realized_residents_median": 118.0,
+            "realized_residents_p10": 118.0,
+            "realized_residents_min": 118,
+            "realized_residents_max": 118
+          },
+          "E4_siloed_human": {
+            "planned_residents": 216,
+            "planned_trips": 27,
+            "assigned_forest_holds": {
+              "1027": 3600,
+              "1026": 3600
+            },
+            "assigned_police_pids": [
+              0,
+              2
+            ],
+            "worlds_evaluated": 25,
+            "zero_entrapment_worlds": 13,
+            "zero_entrapment_rate": 0.52,
+            "zero_entrapment_ci95": [
+              0.33499,
+              0.69969
+            ],
+            "total_entrapments": 13,
+            "total_trips_simulated": 675,
+            "total_safe_aborts": 80,
+            "crew_reachable_worlds": 0,
+            "crew_reachable_rate": 0.0,
+            "crew_reachable_ci95": [
+              0.0,
+              0.13319
+            ],
+            "plan_nonneg_gain_worlds": 0,
+            "plan_positive_gain_worlds": 0,
+            "realized_residents_mean": 5.76,
+            "realized_residents_median": 0.0,
+            "realized_residents_p10": 0.0,
+            "realized_residents_min": 0,
+            "realized_residents_max": 32
+          }
+        },
+        "oos_policies": {
+          "E1_det_nominal": {
+            "planned_residents": 219,
+            "planned_trips": 31,
+            "assigned_forest_holds": {},
+            "assigned_police_pids": [
+              0,
+              2
+            ],
+            "worlds_evaluated": 10,
+            "zero_entrapment_worlds": 7,
+            "zero_entrapment_rate": 0.7,
+            "zero_entrapment_ci95": [
+              0.39678,
+              0.89221
+            ],
+            "total_entrapments": 3,
+            "total_trips_simulated": 310,
+            "total_safe_aborts": 16,
+            "crew_reachable_worlds": 10,
+            "crew_reachable_rate": 1.0,
+            "crew_reachable_ci95": [
+              0.72247,
+              1.0
+            ],
+            "plan_nonneg_gain_worlds": 10,
+            "plan_positive_gain_worlds": 10,
+            "realized_residents_mean": 136.3,
+            "realized_residents_median": 121.0,
+            "realized_residents_p10": 86.4,
+            "realized_residents_min": 63,
+            "realized_residents_max": 219
+          },
+          "E2_sprint6_3speed": {
+            "planned_residents": 127,
+            "planned_trips": 16,
+            "assigned_forest_holds": {
+              "515": 3600,
+              "624": 3600
+            },
+            "assigned_police_pids": [
+              0,
+              2
+            ],
+            "worlds_evaluated": 10,
+            "zero_entrapment_worlds": 7,
+            "zero_entrapment_rate": 0.7,
+            "zero_entrapment_ci95": [
+              0.39678,
+              0.89221
+            ],
+            "total_entrapments": 3,
+            "total_trips_simulated": 160,
+            "total_safe_aborts": 4,
+            "crew_reachable_worlds": 10,
+            "crew_reachable_rate": 1.0,
+            "crew_reachable_ci95": [
+              0.72247,
+              1.0
+            ],
+            "plan_nonneg_gain_worlds": 10,
+            "plan_positive_gain_worlds": 10,
+            "realized_residents_mean": 93.6,
+            "realized_residents_median": 95.0,
+            "realized_residents_p10": 62.2,
+            "realized_residents_min": 55,
+            "realized_residents_max": 127
+          },
+          "E3_cc95_ctm_smoke": {
+            "planned_residents": 120,
+            "planned_trips": 15,
+            "assigned_forest_holds": {
+              "515": 3600,
+              "624": 3600
+            },
+            "assigned_police_pids": [
+              0,
+              2
+            ],
+            "worlds_evaluated": 10,
+            "zero_entrapment_worlds": 10,
+            "zero_entrapment_rate": 1.0,
+            "zero_entrapment_ci95": [
+              0.72247,
+              1.0
+            ],
+            "total_entrapments": 0,
+            "total_trips_simulated": 150,
+            "total_safe_aborts": 0,
+            "crew_reachable_worlds": 10,
+            "crew_reachable_rate": 1.0,
+            "crew_reachable_ci95": [
+              0.72247,
+              1.0
+            ],
+            "plan_nonneg_gain_worlds": 10,
+            "plan_positive_gain_worlds": 10,
+            "realized_residents_mean": 120.0,
+            "realized_residents_median": 120.0,
+            "realized_residents_p10": 120.0,
+            "realized_residents_min": 120,
+            "realized_residents_max": 120
+          },
+          "E3_cc100_ctm_smoke": {
+            "planned_residents": 118,
+            "planned_trips": 15,
+            "assigned_forest_holds": {
+              "515": 3600,
+              "624": 3600
+            },
+            "assigned_police_pids": [
+              0,
+              2
+            ],
+            "worlds_evaluated": 10,
+            "zero_entrapment_worlds": 10,
+            "zero_entrapment_rate": 1.0,
+            "zero_entrapment_ci95": [
+              0.72247,
+              1.0
+            ],
+            "total_entrapments": 0,
+            "total_trips_simulated": 150,
+            "total_safe_aborts": 0,
+            "crew_reachable_worlds": 10,
+            "crew_reachable_rate": 1.0,
+            "crew_reachable_ci95": [
+              0.72247,
+              1.0
+            ],
+            "plan_nonneg_gain_worlds": 10,
+            "plan_positive_gain_worlds": 10,
+            "realized_residents_mean": 118.0,
+            "realized_residents_median": 118.0,
+            "realized_residents_p10": 118.0,
+            "realized_residents_min": 118,
+            "realized_residents_max": 118
+          },
+          "E4_siloed_human": {
+            "planned_residents": 216,
+            "planned_trips": 27,
+            "assigned_forest_holds": {
+              "1027": 3600,
+              "1026": 3600
+            },
+            "assigned_police_pids": [
+              0,
+              2
+            ],
+            "worlds_evaluated": 10,
+            "zero_entrapment_worlds": 4,
+            "zero_entrapment_rate": 0.4,
+            "zero_entrapment_ci95": [
+              0.16818,
+              0.68733
+            ],
+            "total_entrapments": 7,
+            "total_trips_simulated": 270,
+            "total_safe_aborts": 27,
+            "crew_reachable_worlds": 0,
+            "crew_reachable_rate": 0.0,
+            "crew_reachable_ci95": [
+              0.0,
+              0.27753
+            ],
+            "plan_nonneg_gain_worlds": 0,
+            "plan_positive_gain_worlds": 0,
+            "realized_residents_mean": 6.4,
+            "realized_residents_median": 4.0,
+            "realized_residents_p10": 0.0,
+            "realized_residents_min": 0,
+            "realized_residents_max": 16
+          }
+        },
+        "wall_s": 99.379
+      },
+      "certificates": [
+        {
+          "file": "results/certificates/exp3__T3_suburban_grid_20k__tier_0_baseline__v356.json",
+          "archetype": "T3_suburban_grid_20k",
+          "village": 356,
+          "tier": "TIER_0_BASELINE",
+          "holds": {},
+          "police": [],
+          "pnr_phase": "full_abort_safe",
+          "pnr_s": 1735,
+          "exposure_s": 0,
+          "verified": true,
+          "verify_s": 0.358,
+          "bytes": 4161499,
+          "messages": [
+            "PASS (i): Baseline round-trip independently confirmed to expire at exact T_0=2083s.",
+            "PASS (ii): Delayed graph witness verified (valid round-trip: depot 21@0 -> village 356@1135..load..1735 -> shelter 2@2511) under holds={}, police=[].",
+            "PASS (iv): Abort-safety / PNR verified on unheld baseline g0 (phase=full_abort_safe, pnr_s=1735, exposure_s=0, escape_shelter=2@2511s).",
+            "PASS (v): Full-loop escalation verified (tier=TIER_0_BASELINE, cause=OPEN_TIER0).",
+            "PASS (vi): Exp2 physics & ensemble verified (ctm(cells=1104,setup=600s,mass_err=7.8e-16), smoke(spd=0.50x,lead=900s,dist=500m), ensemble(ZE=25/25,crew=25/25))."
+          ]
+        },
+        {
+          "file": "results/certificates/exp3__T3_suburban_grid_20k__tier_0_baseline__v359.json",
+          "archetype": "T3_suburban_grid_20k",
+          "village": 359,
+          "tier": "TIER_0_BASELINE",
+          "holds": {},
+          "police": [],
+          "pnr_phase": "full_abort_safe",
+          "pnr_s": 1668,
+          "exposure_s": 0,
+          "verified": true,
+          "verify_s": 0.4488,
+          "bytes": 4161989,
+          "messages": [
+            "PASS (i): Baseline round-trip independently confirmed to expire at exact T_0=2242s.",
+            "PASS (ii): Delayed graph witness verified (valid round-trip: depot 21@0 -> village 359@1068..load..1668 -> shelter 2@2494) under holds={}, police=[].",
+            "PASS (iv): Abort-safety / PNR verified on unheld baseline g0 (phase=full_abort_safe, pnr_s=1668, exposure_s=0, escape_shelter=2@2494s).",
+            "PASS (v): Full-loop escalation verified (tier=TIER_0_BASELINE, cause=OPEN_TIER0).",
+            "PASS (vi): Exp2 physics & ensemble verified (ctm(cells=1104,setup=600s,mass_err=7.8e-16), smoke(spd=0.50x,lead=900s,dist=500m), ensemble(ZE=25/25,crew=25/25))."
+          ]
+        },
+        {
+          "file": "results/certificates/exp3__T3_suburban_grid_20k__tier_0_baseline__v381.json",
+          "archetype": "T3_suburban_grid_20k",
+          "village": 381,
+          "tier": "TIER_0_BASELINE",
+          "holds": {},
+          "police": [],
+          "pnr_phase": "full_abort_safe",
+          "pnr_s": 1692,
+          "exposure_s": 0,
+          "verified": true,
+          "verify_s": 0.4021,
+          "bytes": 4159590,
+          "messages": [
+            "PASS (i): Baseline round-trip independently confirmed to expire at exact T_0=2622s.",
+            "PASS (ii): Delayed graph witness verified (valid round-trip: depot 21@0 -> village 381@1092..load..1692 -> shelter 351@2369) under holds={}, police=[].",
+            "PASS (iv): Abort-safety / PNR verified on unheld baseline g0 (phase=full_abort_safe, pnr_s=1692, exposure_s=0, escape_shelter=351@2369s).",
+            "PASS (v): Full-loop escalation verified (tier=TIER_0_BASELINE, cause=OPEN_TIER0).",
+            "PASS (vi): Exp2 physics & ensemble verified (ctm(cells=1104,setup=600s,mass_err=7.8e-16), smoke(spd=0.50x,lead=900s,dist=500m), ensemble(ZE=25/25,crew=25/25))."
+          ]
+        },
+        {
+          "file": "results/certificates/exp3__T3_suburban_grid_20k__tier_0_baseline__v400.json",
+          "archetype": "T3_suburban_grid_20k",
+          "village": 400,
+          "tier": "TIER_0_BASELINE",
+          "holds": {},
+          "police": [],
+          "pnr_phase": "full_abort_safe",
+          "pnr_s": 1942,
+          "exposure_s": 0,
+          "verified": true,
+          "verify_s": 0.3941,
+          "bytes": 4164883,
+          "messages": [
+            "PASS (i): Baseline round-trip independently confirmed to expire at exact T_0=2669s.",
+            "PASS (ii): Delayed graph witness verified (valid round-trip: depot 21@0 -> village 400@1342..load..1942 -> shelter 461@2813) under holds={}, police=[].",
+            "PASS (iv): Abort-safety / PNR verified on unheld baseline g0 (phase=full_abort_safe, pnr_s=1942, exposure_s=0, escape_shelter=461@2813s).",
+            "PASS (v): Full-loop escalation verified (tier=TIER_0_BASELINE, cause=OPEN_TIER0).",
+            "PASS (vi): Exp2 physics & ensemble verified (ctm(cells=1104,setup=600s,mass_err=7.8e-16), smoke(spd=0.50x,lead=900s,dist=500m), ensemble(ZE=25/25,crew=25/25))."
+          ]
+        },
+        {
+          "file": "results/certificates/exp3__T3_suburban_grid_20k__tier_0_baseline__v336.json",
+          "archetype": "T3_suburban_grid_20k",
+          "village": 336,
+          "tier": "TIER_0_BASELINE",
+          "holds": {},
+          "police": [],
+          "pnr_phase": "full_abort_safe",
+          "pnr_s": 1645,
+          "exposure_s": 0,
+          "verified": true,
+          "verify_s": 0.3835,
+          "bytes": 4160817,
+          "messages": [
+            "PASS (i): Baseline round-trip independently confirmed to expire at exact T_0=3207s.",
+            "PASS (ii): Delayed graph witness verified (valid round-trip: depot 21@0 -> village 336@1045..load..1645 -> shelter 2@2443) under holds={}, police=[].",
+            "PASS (iv): Abort-safety / PNR verified on unheld baseline g0 (phase=full_abort_safe, pnr_s=1645, exposure_s=0, escape_shelter=2@2443s).",
+            "PASS (v): Full-loop escalation verified (tier=TIER_0_BASELINE, cause=OPEN_TIER0).",
+            "PASS (vi): Exp2 physics & ensemble verified (ctm(cells=1104,setup=600s,mass_err=7.8e-16), smoke(spd=0.50x,lead=900s,dist=500m), ensemble(ZE=25/25,crew=25/25))."
+          ]
+        },
+        {
+          "file": "results/certificates/exp3__T3_suburban_grid_20k__tier_0_baseline__v337.json",
+          "archetype": "T3_suburban_grid_20k",
+          "village": 337,
+          "tier": "TIER_0_BASELINE",
+          "holds": {},
+          "police": [],
+          "pnr_phase": "full_abort_safe",
+          "pnr_s": 1611,
+          "exposure_s": 0,
+          "verified": true,
+          "verify_s": 0.4028,
+          "bytes": 4160869,
+          "messages": [
+            "PASS (i): Baseline round-trip independently confirmed to expire at exact T_0=3799s.",
+            "PASS (ii): Delayed graph witness verified (valid round-trip: depot 21@0 -> village 337@1011..load..1611 -> shelter 2@2333) under holds={}, police=[].",
+            "PASS (iv): Abort-safety / PNR verified on unheld baseline g0 (phase=full_abort_safe, pnr_s=1611, exposure_s=0, escape_shelter=2@2333s).",
+            "PASS (v): Full-loop escalation verified (tier=TIER_0_BASELINE, cause=OPEN_TIER0).",
+            "PASS (vi): Exp2 physics & ensemble verified (ctm(cells=1104,setup=600s,mass_err=7.8e-16), smoke(spd=0.50x,lead=900s,dist=500m), ensemble(ZE=25/25,crew=25/25))."
+          ]
+        },
+        {
+          "file": "results/certificates/exp3__T3_suburban_grid_20k__tier_0_baseline__v335.json",
+          "archetype": "T3_suburban_grid_20k",
+          "village": 335,
+          "tier": "TIER_0_BASELINE",
+          "holds": {},
+          "police": [],
+          "pnr_phase": "full_abort_safe",
+          "pnr_s": 1625,
+          "exposure_s": 0,
+          "verified": true,
+          "verify_s": 0.4042,
+          "bytes": 4160763,
+          "messages": [
+            "PASS (i): Baseline round-trip independently confirmed to expire at exact T_0=3882s.",
+            "PASS (ii): Delayed graph witness verified (valid round-trip: depot 21@0 -> village 335@1025..load..1625 -> shelter 2@2272) under holds={}, police=[].",
+            "PASS (iv): Abort-safety / PNR verified on unheld baseline g0 (phase=full_abort_safe, pnr_s=1625, exposure_s=0, escape_shelter=2@2272s).",
+            "PASS (v): Full-loop escalation verified (tier=TIER_0_BASELINE, cause=OPEN_TIER0).",
+            "PASS (vi): Exp2 physics & ensemble verified (ctm(cells=1104,setup=600s,mass_err=7.8e-16), smoke(spd=0.50x,lead=900s,dist=500m), ensemble(ZE=25/25,crew=25/25))."
+          ]
+        },
+        {
+          "file": "results/certificates/exp3__T3_suburban_grid_20k__tier_0_baseline__v423.json",
+          "archetype": "T3_suburban_grid_20k",
+          "village": 423,
+          "tier": "TIER_0_BASELINE",
+          "holds": {},
+          "police": [],
+          "pnr_phase": "full_abort_safe",
+          "pnr_s": 1844,
+          "exposure_s": 0,
+          "verified": true,
+          "verify_s": 0.4156,
+          "bytes": 4162909,
+          "messages": [
+            "PASS (i): Baseline round-trip independently confirmed to expire at exact T_0=4261s.",
+            "PASS (ii): Delayed graph witness verified (valid round-trip: depot 21@0 -> village 423@1244..load..1844 -> shelter 461@2615) under holds={}, police=[].",
+            "PASS (iv): Abort-safety / PNR verified on unheld baseline g0 (phase=full_abort_safe, pnr_s=1844, exposure_s=0, escape_shelter=461@2615s).",
+            "PASS (v): Full-loop escalation verified (tier=TIER_0_BASELINE, cause=OPEN_TIER0).",
+            "PASS (vi): Exp2 physics & ensemble verified (ctm(cells=1104,setup=600s,mass_err=7.8e-16), smoke(spd=0.50x,lead=900s,dist=500m), ensemble(ZE=25/25,crew=25/25))."
+          ]
+        },
+        {
+          "file": "results/certificates/exp3__T3_suburban_grid_20k__tier_0_baseline__v403.json",
+          "archetype": "T3_suburban_grid_20k",
+          "village": 403,
+          "tier": "TIER_0_BASELINE",
+          "holds": {},
+          "police": [],
+          "pnr_phase": "full_abort_safe",
+          "pnr_s": 1681,
+          "exposure_s": 0,
+          "verified": true,
+          "verify_s": 0.41,
+          "bytes": 4159983,
+          "messages": [
+            "PASS (i): Baseline round-trip independently confirmed to expire at exact T_0=4673s.",
+            "PASS (ii): Delayed graph witness verified (valid round-trip: depot 21@0 -> village 403@1081..load..1681 -> shelter 461@2282) under holds={}, police=[].",
+            "PASS (iv): Abort-safety / PNR verified on unheld baseline g0 (phase=full_abort_safe, pnr_s=1681, exposure_s=0, escape_shelter=461@2282s).",
+            "PASS (v): Full-loop escalation verified (tier=TIER_0_BASELINE, cause=OPEN_TIER0).",
+            "PASS (vi): Exp2 physics & ensemble verified (ctm(cells=1104,setup=600s,mass_err=7.8e-16), smoke(spd=0.50x,lead=900s,dist=500m), ensemble(ZE=25/25,crew=25/25))."
+          ]
+        },
+        {
+          "file": "results/certificates/exp3__T3_suburban_grid_20k__tier_0_baseline__v360.json",
+          "archetype": "T3_suburban_grid_20k",
+          "village": 360,
+          "tier": "TIER_0_BASELINE",
+          "holds": {},
+          "police": [],
+          "pnr_phase": "full_abort_safe",
+          "pnr_s": 1574,
+          "exposure_s": 0,
+          "verified": true,
+          "verify_s": 0.4147,
+          "bytes": 4157636,
+          "messages": [
+            "PASS (i): Baseline round-trip independently confirmed to expire at exact T_0=4853s.",
+            "PASS (ii): Delayed graph witness verified (valid round-trip: depot 21@0 -> village 360@974..load..1574 -> shelter 351@2109) under holds={}, police=[].",
+            "PASS (iv): Abort-safety / PNR verified on unheld baseline g0 (phase=full_abort_safe, pnr_s=1574, exposure_s=0, escape_shelter=351@2109s).",
+            "PASS (v): Full-loop escalation verified (tier=TIER_0_BASELINE, cause=OPEN_TIER0).",
+            "PASS (vi): Exp2 physics & ensemble verified (ctm(cells=1104,setup=600s,mass_err=7.8e-16), smoke(spd=0.50x,lead=900s,dist=500m), ensemble(ZE=25/25,crew=25/25))."
+          ]
+        },
+        {
+          "file": "results/certificates/exp3__T3_suburban_grid_20k__tier_0_baseline__v424.json",
+          "archetype": "T3_suburban_grid_20k",
+          "village": 424,
+          "tier": "TIER_0_BASELINE",
+          "holds": {},
+          "police": [],
+          "pnr_phase": "full_abort_safe",
+          "pnr_s": 1788,
+          "exposure_s": 0,
+          "verified": true,
+          "verify_s": 0.4002,
+          "bytes": 4161537,
+          "messages": [
+            "PASS (i): Baseline round-trip independently confirmed to expire at exact T_0=4910s.",
+            "PASS (ii): Delayed graph witness verified (valid round-trip: depot 21@0 -> village 424@1188..load..1788 -> shelter 461@2503) under holds={}, police=[].",
+            "PASS (iv): Abort-safety / PNR verified on unheld baseline g0 (phase=full_abort_safe, pnr_s=1788, exposure_s=0, escape_shelter=461@2503s).",
+            "PASS (v): Full-loop escalation verified (tier=TIER_0_BASELINE, cause=OPEN_TIER0).",
+            "PASS (vi): Exp2 physics & ensemble verified (ctm(cells=1104,setup=600s,mass_err=7.8e-16), smoke(spd=0.50x,lead=900s,dist=500m), ensemble(ZE=25/25,crew=25/25))."
+          ]
+        },
+        {
+          "file": "results/certificates/exp3__T3_suburban_grid_20k__tier_0_baseline__v334.json",
+          "archetype": "T3_suburban_grid_20k",
+          "village": 334,
+          "tier": "TIER_0_BASELINE",
+          "holds": {},
+          "police": [],
+          "pnr_phase": "full_abort_safe",
+          "pnr_s": 1685,
+          "exposure_s": 0,
+          "verified": true,
+          "verify_s": 0.4053,
+          "bytes": 4160519,
+          "messages": [
+            "PASS (i): Baseline round-trip independently confirmed to expire at exact T_0=5388s.",
+            "PASS (ii): Delayed graph witness verified (valid round-trip: depot 21@0 -> village 334@1085..load..1685 -> shelter 2@2408) under holds={}, police=[].",
+            "PASS (iv): Abort-safety / PNR verified on unheld baseline g0 (phase=full_abort_safe, pnr_s=1685, exposure_s=0, escape_shelter=2@2408s).",
+            "PASS (v): Full-loop escalation verified (tier=TIER_0_BASELINE, cause=OPEN_TIER0).",
+            "PASS (vi): Exp2 physics & ensemble verified (ctm(cells=1104,setup=600s,mass_err=7.8e-16), smoke(spd=0.50x,lead=900s,dist=500m), ensemble(ZE=25/25,crew=25/25))."
+          ]
+        }
+      ],
+      "certificates_passed": 12,
+      "certificates_total": 12,
+      "wall_s": 140.469,
+      "peak_rss_mb": 1038.44
+    }
+  ]
+}

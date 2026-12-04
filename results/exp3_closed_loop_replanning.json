@@ -1,0 +1,2392 @@
+{
+  "experiment": "Experiment III Part B: Closed-Loop Rolling-Horizon Online Replanning (120 Held-Out Exp II OOS Worlds)",
+  "cadences_s": [
+    600,
+    300
+  ],
+  "n_snapshots": 12,
+  "total_oos_worlds": 120,
+  "cal_base_seed": 2026000,
+  "oos_base_seed": 3025983,
+  "wall_s": 1100.501,
+  "max_worker_peak_rss_mb": 1939.52,
+  "aggregate_120_oos": {
+    "OpenLoop_E2": {
+      "oos_worlds": 120,
+      "oos_zero_entrapment_worlds": 107,
+      "oos_entrapped_worlds": 13,
+      "oos_zero_entrapment_rate": 0.89167,
+      "oos_zero_entrapment_ci95": [
+        0.82345,
+        0.93559
+      ],
+      "oos_entrapment_rate": 0.10833,
+      "oos_entrapment_ci95": [
+        0.06441,
+        0.17655
+      ],
+      "oos_total_entrapments": 14,
+      "oos_safe_aborts_total": 4,
+      "oos_safe_aborts_proactive": 0,
+      "oos_safe_aborts_reactive": 4,
+      "oos_realized_residents_sum_12snaps": 713.2,
+      "replan_calls_total": 0,
+      "replan_latency_median_ms": 0.0,
+      "replan_latency_p95_ms": 0.0,
+      "replan_latency_max_ms": 0.0
+    },
+    "OpenLoop_E3_cc100": {
+      "oos_worlds": 120,
+      "oos_zero_entrapment_worlds": 119,
+      "oos_entrapped_worlds": 1,
+      "oos_zero_entrapment_rate": 0.99167,
+      "oos_zero_entrapment_ci95": [
+        0.9543,
+        0.99853
+      ],
+      "oos_entrapment_rate": 0.00833,
+      "oos_entrapment_ci95": [
+        0.00147,
+        0.0457
+      ],
+      "oos_total_entrapments": 1,
+      "oos_safe_aborts_total": 2,
+      "oos_safe_aborts_proactive": 0,
+      "oos_safe_aborts_reactive": 2,
+      "oos_realized_residents_sum_12snaps": 730.4,
+      "replan_calls_total": 0,
+      "replan_latency_median_ms": 0.0,
+      "replan_latency_p95_ms": 0.0,
+      "replan_latency_max_ms": 0.0
+    },
+    "ClosedLoop_E2_600s": {
+      "oos_worlds": 120,
+      "oos_zero_entrapment_worlds": 116,
+      "oos_entrapped_worlds": 4,
+      "oos_zero_entrapment_rate": 0.96667,
+      "oos_zero_entrapment_ci95": [
+        0.91742,
+        0.98696
+      ],
+      "oos_entrapment_rate": 0.03333,
+      "oos_entrapment_ci95": [
+        0.01304,
+        0.08258
+      ],
+      "oos_total_entrapments": 4,
+      "oos_safe_aborts_total": 61,
+      "oos_safe_aborts_proactive": 61,
+      "oos_safe_aborts_reactive": 0,
+      "oos_realized_residents_sum_12snaps": 662.3,
+      "replan_calls_total": 2352,
+      "replan_latency_median_ms": 244.88,
+      "replan_latency_p95_ms": 479.13,
+      "replan_latency_max_ms": 778.03
+    },
+    "ClosedLoop_E2_300s": {
+      "oos_worlds": 120,
+      "oos_zero_entrapment_worlds": 117,
+      "oos_entrapped_worlds": 3,
+      "oos_zero_entrapment_rate": 0.975,
+      "oos_zero_entrapment_ci95": [
+        0.92907,
+        0.99146
+      ],
+      "oos_entrapment_rate": 0.025,
+      "oos_entrapment_ci95": [
+        0.00854,
+        0.07093
+      ],
+      "oos_total_entrapments": 3,
+      "oos_safe_aborts_total": 47,
+      "oos_safe_aborts_proactive": 47,
+      "oos_safe_aborts_reactive": 0,
+      "oos_realized_residents_sum_12snaps": 669.7,
+      "replan_calls_total": 4582,
+      "replan_latency_median_ms": 238.56,
+      "replan_latency_p95_ms": 473.5,
+      "replan_latency_max_ms": 815.27
+    },
+    "ClosedLoop_E3_600s": {
+      "oos_worlds": 120,
+      "oos_zero_entrapment_worlds": 120,
+      "oos_entrapped_worlds": 0,
+      "oos_zero_entrapment_rate": 1.0,
+      "oos_zero_entrapment_ci95": [
+        0.96898,
+        1.0
+      ],
+      "oos_entrapment_rate": 0.0,
+      "oos_entrapment_ci95": [
+        0.0,
+        0.03102
+      ],
+      "oos_total_entrapments": 0,
+      "oos_safe_aborts_total": 78,
+      "oos_safe_aborts_proactive": 78,
+      "oos_safe_aborts_reactive": 0,
+      "oos_realized_residents_sum_12snaps": 627.0,
+      "replan_calls_total": 2443,
+      "replan_latency_median_ms": 184.21,
+      "replan_latency_p95_ms": 424.98,
+      "replan_latency_max_ms": 951.94
+    },
+    "ClosedLoop_E3_300s": {
+      "oos_worlds": 120,
+      "oos_zero_entrapment_worlds": 120,
+      "oos_entrapped_worlds": 0,
+      "oos_zero_entrapment_rate": 1.0,
+      "oos_zero_entrapment_ci95": [
+        0.96898,
+        1.0
+      ],
+      "oos_entrapment_rate": 0.0,
+      "oos_entrapment_ci95": [
+        0.0,
+        0.03102
+      ],
+      "oos_total_entrapments": 0,
+      "oos_safe_aborts_total": 72,
+      "oos_safe_aborts_proactive": 72,
+      "oos_safe_aborts_reactive": 0,
+      "oos_realized_residents_sum_12snaps": 637.8,
+      "replan_calls_total": 4781,
+      "replan_latency_median_ms": 178.57,
+      "replan_latency_p95_ms": 408.16,
+      "replan_latency_max_ms": 1045.23
+    }
+  },
+  "spotting_tail_traces": [
+    {
+      "snapshot_id": "uiseong_fire_discs_20250324T1500Z_0000KST",
+      "oos_member_id": 4,
+      "wind_speed_mult": 1.9182,
+      "wind_shift_deg": -14.12,
+      "spot_jumps_m": [
+        1819.1,
+        1555.2,
+        961.7,
+        1580.1
+      ],
+      "spot_ignitions_s": [
+        1242,
+        768,
+        1546,
+        1504
+      ],
+      "open_loop_e2_entrapments": 1,
+      "open_loop_e3_entrapments": 0,
+      "open_loop_e3_details": [],
+      "closed_loop_e3_600s_entrapments": 0,
+      "closed_loop_e3_600s_proactive_aborts": 1,
+      "closed_loop_e3_600s_residents": 32,
+      "closed_loop_e3_300s_entrapments": 0,
+      "closed_loop_e3_300s_proactive_aborts": 1,
+      "closed_loop_e3_300s_residents": 32
+    },
+    {
+      "snapshot_id": "uiseong_fire_discs_20250324T1500Z_0000KST",
+      "oos_member_id": 5,
+      "wind_speed_mult": 1.7442,
+      "wind_shift_deg": -16.76,
+      "spot_jumps_m": [
+        1937.0,
+        1153.2,
+        1456.6,
+        1593.1
+      ],
+      "spot_ignitions_s": [
+        1639,
+        962,
+        316,
+        812
+      ],
+      "open_loop_e2_entrapments": 1,
+      "open_loop_e3_entrapments": 0,
+      "open_loop_e3_details": [],
+      "closed_loop_e3_600s_entrapments": 0,
+      "closed_loop_e3_600s_proactive_aborts": 1,
+      "closed_loop_e3_600s_residents": 32,
+      "closed_loop_e3_300s_entrapments": 0,
+      "closed_loop_e3_300s_proactive_aborts": 1,
+      "closed_loop_e3_300s_residents": 32
+    },
+    {
+      "snapshot_id": "uiseong_fire_discs_20250324T1600Z_0100KST",
+      "oos_member_id": 1,
+      "wind_speed_mult": 1.9727,
+      "wind_shift_deg": -17.54,
+      "spot_jumps_m": [
+        1143.1,
+        1207.6,
+        813.7,
+        517.8
+      ],
+      "spot_ignitions_s": [
+        926,
+        1094,
+        1208,
+        987
+      ],
+      "open_loop_e2_entrapments": 2,
+      "open_loop_e3_entrapments": 0,
+      "open_loop_e3_details": [],
+      "closed_loop_e3_600s_entrapments": 0,
+      "closed_loop_e3_600s_proactive_aborts": 1,
+      "closed_loop_e3_600s_residents": 28,
+      "closed_loop_e3_300s_entrapments": 0,
+      "closed_loop_e3_300s_proactive_aborts": 1,
+      "closed_loop_e3_300s_residents": 28
+    },
+    {
+      "snapshot_id": "uiseong_fire_discs_20250325T0500Z_1400KST",
+      "oos_member_id": 0,
+      "wind_speed_mult": 1.7614,
+      "wind_shift_deg": 17.39,
+      "spot_jumps_m": [
+        1028.9,
+        797.2,
+        1270.8,
+        1529.5
+      ],
+      "spot_ignitions_s": [
+        291,
+        1508,
+        1438,
+        987
+      ],
+      "open_loop_e2_entrapments": 1,
+      "open_loop_e3_entrapments": 0,
+      "open_loop_e3_details": [],
+      "closed_loop_e3_600s_entrapments": 0,
+      "closed_loop_e3_600s_proactive_aborts": 1,
+      "closed_loop_e3_600s_residents": 24,
+      "closed_loop_e3_300s_entrapments": 0,
+      "closed_loop_e3_300s_proactive_aborts": 1,
+      "closed_loop_e3_300s_residents": 24
+    },
+    {
+      "snapshot_id": "uiseong_fire_discs_20250325T0500Z_1400KST",
+      "oos_member_id": 1,
+      "wind_speed_mult": 1.6195,
+      "wind_shift_deg": -18.26,
+      "spot_jumps_m": [
+        1364.8,
+        684.2,
+        1117.2,
+        1576.7
+      ],
+      "spot_ignitions_s": [
+        1529,
+        1480,
+        352,
+        673
+      ],
+      "open_loop_e2_entrapments": 1,
+      "open_loop_e3_entrapments": 0,
+      "open_loop_e3_details": [],
+      "closed_loop_e3_600s_entrapments": 0,
+      "closed_loop_e3_600s_proactive_aborts": 1,
+      "closed_loop_e3_600s_residents": 24,
+      "closed_loop_e3_300s_entrapments": 0,
+      "closed_loop_e3_300s_proactive_aborts": 1,
+      "closed_loop_e3_300s_residents": 24
+    },
+    {
+      "snapshot_id": "uiseong_fire_discs_20250325T0500Z_1400KST",
+      "oos_member_id": 9,
+      "wind_speed_mult": 1.9578,
+      "wind_shift_deg": 23.04,
+      "spot_jumps_m": [
+        1794.4,
+        1323.6,
+        1762.2,
+        1767.0
+      ],
+      "spot_ignitions_s": [
+        1248,
+        280,
+        1097,
+        1084
+      ],
+      "open_loop_e2_entrapments": 1,
+      "open_loop_e3_entrapments": 0,
+      "open_loop_e3_details": [],
+      "closed_loop_e3_600s_entrapments": 0,
+      "closed_loop_e3_600s_proactive_aborts": 2,
+      "closed_loop_e3_600s_residents": 24,
+      "closed_loop_e3_300s_entrapments": 0,
+      "closed_loop_e3_300s_proactive_aborts": 2,
+      "closed_loop_e3_300s_residents": 20
+    },
+    {
+      "snapshot_id": "uiseong_choi_raster_20250325T1200Z_2100KST",
+      "oos_member_id": 0,
+      "wind_speed_mult": 1.9734,
+      "wind_shift_deg": -14.16,
+      "spot_jumps_m": [
+        1159.8,
+        1338.7,
+        1401.8,
+        1473.0
+      ],
+      "spot_ignitions_s": [
+        595,
+        684,
+        1309,
+        339
+      ],
+      "open_loop_e2_entrapments": 1,
+      "open_loop_e3_entrapments": 1,
+      "open_loop_e3_details": [
+        {
+          "van": 1,
+          "village": 1659,
+          "phase": "outbound",
+          "node": 1660,
+          "edge": 24843,
+          "t": 10058
+        }
+      ],
+      "closed_loop_e3_600s_entrapments": 0,
+      "closed_loop_e3_600s_proactive_aborts": 2,
+      "closed_loop_e3_600s_residents": 120,
+      "closed_loop_e3_300s_entrapments": 0,
+      "closed_loop_e3_300s_proactive_aborts": 2,
+      "closed_loop_e3_300s_residents": 105
+    },
+    {
+      "snapshot_id": "camp_20181108_0800PST",
+      "oos_member_id": 0,
+      "wind_speed_mult": 1.2776,
+      "wind_shift_deg": -13.5,
+      "spot_jumps_m": [
+        981.0,
+        1895.8,
+        1142.8
+      ],
+      "spot_ignitions_s": [
+        1220,
+        1966,
+        2078
+      ],
+      "open_loop_e2_entrapments": 1,
+      "open_loop_e3_entrapments": 0,
+      "open_loop_e3_details": [],
+      "closed_loop_e3_600s_entrapments": 0,
+      "closed_loop_e3_600s_proactive_aborts": 1,
+      "closed_loop_e3_600s_residents": 52,
+      "closed_loop_e3_300s_entrapments": 0,
+      "closed_loop_e3_300s_proactive_aborts": 0,
+      "closed_loop_e3_300s_residents": 52
+    },
+    {
+      "snapshot_id": "camp_20181108_0800PST",
+      "oos_member_id": 1,
+      "wind_speed_mult": 1.5528,
+      "wind_shift_deg": 1.74,
+      "spot_jumps_m": [
+        709.9,
+        1204.4,
+        1965.1,
+        1778.5
+      ],
+      "spot_ignitions_s": [
+        489,
+        287,
+        1268,
+        509
+      ],
+      "open_loop_e2_entrapments": 1,
+      "open_loop_e3_entrapments": 0,
+      "open_loop_e3_details": [],
+      "closed_loop_e3_600s_entrapments": 0,
+      "closed_loop_e3_600s_proactive_aborts": 1,
+      "closed_loop_e3_600s_residents": 52,
+      "closed_loop_e3_300s_entrapments": 0,
+      "closed_loop_e3_300s_proactive_aborts": 0,
+      "closed_loop_e3_300s_residents": 52
+    },
+    {
+      "snapshot_id": "camp_20181108_0800PST",
+      "oos_member_id": 2,
+      "wind_speed_mult": 1.8813,
+      "wind_shift_deg": -1.73,
+      "spot_jumps_m": [
+        1113.5,
+        703.1,
+        1901.9,
+        889.4
+      ],
+      "spot_ignitions_s": [
+        888,
+        304,
+        855,
+        1064
+      ],
+      "open_loop_e2_entrapments": 1,
+      "open_loop_e3_entrapments": 0,
+      "open_loop_e3_details": [],
+      "closed_loop_e3_600s_entrapments": 0,
+      "closed_loop_e3_600s_proactive_aborts": 1,
+      "closed_loop_e3_600s_residents": 52,
+      "closed_loop_e3_300s_entrapments": 0,
+      "closed_loop_e3_300s_proactive_aborts": 0,
+      "closed_loop_e3_300s_residents": 52
+    },
+    {
+      "snapshot_id": "camp_20181108_0800PST",
+      "oos_member_id": 3,
+      "wind_speed_mult": 1.6834,
+      "wind_shift_deg": 22.56,
+      "spot_jumps_m": [
+        788.8,
+        1728.0,
+        1487.9,
+        1990.4
+      ],
+      "spot_ignitions_s": [
+        1648,
+        1539,
+        565,
+        1141
+      ],
+      "open_loop_e2_entrapments": 1,
+      "open_loop_e3_entrapments": 0,
+      "open_loop_e3_details": [],
+      "closed_loop_e3_600s_entrapments": 0,
+      "closed_loop_e3_600s_proactive_aborts": 1,
+      "closed_loop_e3_600s_residents": 52,
+      "closed_loop_e3_300s_entrapments": 0,
+      "closed_loop_e3_300s_proactive_aborts": 0,
+      "closed_loop_e3_300s_residents": 52
+    },
+    {
+      "snapshot_id": "camp_20181108_0800PST",
+      "oos_member_id": 4,
+      "wind_speed_mult": 1.8115,
+      "wind_shift_deg": 11.63,
+      "spot_jumps_m": [
+        876.3,
+        1711.5,
+        701.6,
+        1883.3
+      ],
+      "spot_ignitions_s": [
+        890,
+        836,
+        1194,
+        1100
+      ],
+      "open_loop_e2_entrapments": 1,
+      "open_loop_e3_entrapments": 0,
+      "open_loop_e3_details": [],
+      "closed_loop_e3_600s_entrapments": 0,
+      "closed_loop_e3_600s_proactive_aborts": 1,
+      "closed_loop_e3_600s_residents": 52,
+      "closed_loop_e3_300s_entrapments": 0,
+      "closed_loop_e3_300s_proactive_aborts": 0,
+      "closed_loop_e3_300s_residents": 52
+    },
+    {
+      "snapshot_id": "camp_20181108_0800PST",
+      "oos_member_id": 6,
+      "wind_speed_mult": 1.4284,
+      "wind_shift_deg": 18.46,
+      "spot_jumps_m": [
+        1877.3,
+        848.8,
+        1233.9
+      ],
+      "spot_ignitions_s": [
+        519,
+        1283,
+        1125
+      ],
+      "open_loop_e2_entrapments": 1,
+      "open_loop_e3_entrapments": 0,
+      "open_loop_e3_details": [],
+      "closed_loop_e3_600s_entrapments": 0,
+      "closed_loop_e3_600s_proactive_aborts": 1,
+      "closed_loop_e3_600s_residents": 52,
+      "closed_loop_e3_300s_entrapments": 0,
+      "closed_loop_e3_300s_proactive_aborts": 0,
+      "closed_loop_e3_300s_residents": 52
+    }
+  ],
+  "snapshots": [
+    {
+      "snapshot_id": "uiseong_fire_discs_20250324T1500Z_0000KST",
+      "event": "uiseong_andong_2025",
+      "issue_label": "2025-03-25 00:00 KST (fire_discs)",
+      "planned_e2_residents": 37,
+      "planned_e3_residents": 36,
+      "modes": {
+        "OpenLoop_E2": {
+          "worlds": 10,
+          "zero_entrapment_worlds": 8,
+          "entrapped_worlds": 2,
+          "zero_entrapment_rate": 0.8,
+          "zero_entrapment_ci95": [
+            0.49016,
+            0.94332
+          ],
+          "total_entrapments": 2,
+          "safe_aborts_total": 1,
+          "safe_aborts_proactive": 0,
+          "safe_aborts_reactive": 1,
+          "realized_residents_mean": 34.9,
+          "replan_calls": 0,
+          "replan_latency_median_ms": 0.0,
+          "replan_latency_p95_ms": 0.0,
+          "replan_latency_max_ms": 0.0
+        },
+        "OpenLoop_E3_cc100": {
+          "worlds": 10,
+          "zero_entrapment_worlds": 10,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.72247,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "safe_aborts_total": 0,
+          "safe_aborts_proactive": 0,
+          "safe_aborts_reactive": 0,
+          "realized_residents_mean": 36.0,
+          "replan_calls": 0,
+          "replan_latency_median_ms": 0.0,
+          "replan_latency_p95_ms": 0.0,
+          "replan_latency_max_ms": 0.0
+        },
+        "ClosedLoop_E2_600s": {
+          "worlds": 10,
+          "zero_entrapment_worlds": 10,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.72247,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "safe_aborts_total": 1,
+          "safe_aborts_proactive": 1,
+          "safe_aborts_reactive": 0,
+          "realized_residents_mean": 30.6,
+          "replan_calls": 209,
+          "replan_latency_median_ms": 235.97,
+          "replan_latency_p95_ms": 426.9,
+          "replan_latency_max_ms": 531.34
+        },
+        "ClosedLoop_E2_300s": {
+          "worlds": 10,
+          "zero_entrapment_worlds": 10,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.72247,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "safe_aborts_total": 1,
+          "safe_aborts_proactive": 1,
+          "safe_aborts_reactive": 0,
+          "realized_residents_mean": 31.0,
+          "replan_calls": 416,
+          "replan_latency_median_ms": 232.78,
+          "replan_latency_p95_ms": 434.2,
+          "replan_latency_max_ms": 534.82
+        },
+        "ClosedLoop_E3_600s": {
+          "worlds": 10,
+          "zero_entrapment_worlds": 10,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.72247,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "safe_aborts_total": 6,
+          "safe_aborts_proactive": 6,
+          "safe_aborts_reactive": 0,
+          "realized_residents_mean": 32.2,
+          "replan_calls": 194,
+          "replan_latency_median_ms": 173.82,
+          "replan_latency_p95_ms": 397.46,
+          "replan_latency_max_ms": 572.81
+        },
+        "ClosedLoop_E3_300s": {
+          "worlds": 10,
+          "zero_entrapment_worlds": 10,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.72247,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "safe_aborts_total": 7,
+          "safe_aborts_proactive": 7,
+          "safe_aborts_reactive": 0,
+          "realized_residents_mean": 31.4,
+          "replan_calls": 374,
+          "replan_latency_median_ms": 169.46,
+          "replan_latency_p95_ms": 376.59,
+          "replan_latency_max_ms": 585.17
+        }
+      },
+      "spotting_tail_traces": [
+        {
+          "snapshot_id": "uiseong_fire_discs_20250324T1500Z_0000KST",
+          "oos_member_id": 4,
+          "wind_speed_mult": 1.9182,
+          "wind_shift_deg": -14.12,
+          "spot_jumps_m": [
+            1819.1,
+            1555.2,
+            961.7,
+            1580.1
+          ],
+          "spot_ignitions_s": [
+            1242,
+            768,
+            1546,
+            1504
+          ],
+          "open_loop_e2_entrapments": 1,
+          "open_loop_e3_entrapments": 0,
+          "open_loop_e3_details": [],
+          "closed_loop_e3_600s_entrapments": 0,
+          "closed_loop_e3_600s_proactive_aborts": 1,
+          "closed_loop_e3_600s_residents": 32,
+          "closed_loop_e3_300s_entrapments": 0,
+          "closed_loop_e3_300s_proactive_aborts": 1,
+          "closed_loop_e3_300s_residents": 32
+        },
+        {
+          "snapshot_id": "uiseong_fire_discs_20250324T1500Z_0000KST",
+          "oos_member_id": 5,
+          "wind_speed_mult": 1.7442,
+          "wind_shift_deg": -16.76,
+          "spot_jumps_m": [
+            1937.0,
+            1153.2,
+            1456.6,
+            1593.1
+          ],
+          "spot_ignitions_s": [
+            1639,
+            962,
+            316,
+            812
+          ],
+          "open_loop_e2_entrapments": 1,
+          "open_loop_e3_entrapments": 0,
+          "open_loop_e3_details": [],
+          "closed_loop_e3_600s_entrapments": 0,
+          "closed_loop_e3_600s_proactive_aborts": 1,
+          "closed_loop_e3_600s_residents": 32,
+          "closed_loop_e3_300s_entrapments": 0,
+          "closed_loop_e3_300s_proactive_aborts": 1,
+          "closed_loop_e3_300s_residents": 32
+        }
+      ],
+      "wall_s": 359.701,
+      "peak_rss_mb": 1294.73
+    },
+    {
+      "snapshot_id": "uiseong_fire_discs_20250324T1600Z_0100KST",
+      "event": "uiseong_andong_2025",
+      "issue_label": "2025-03-25 01:00 KST (fire_discs)",
+      "planned_e2_residents": 37,
+      "planned_e3_residents": 44,
+      "modes": {
+        "OpenLoop_E2": {
+          "worlds": 10,
+          "zero_entrapment_worlds": 9,
+          "entrapped_worlds": 1,
+          "zero_entrapment_rate": 0.9,
+          "zero_entrapment_ci95": [
+            0.59585,
+            0.98212
+          ],
+          "total_entrapments": 2,
+          "safe_aborts_total": 0,
+          "safe_aborts_proactive": 0,
+          "safe_aborts_reactive": 0,
+          "realized_residents_mean": 35.7,
+          "replan_calls": 0,
+          "replan_latency_median_ms": 0.0,
+          "replan_latency_p95_ms": 0.0,
+          "replan_latency_max_ms": 0.0
+        },
+        "OpenLoop_E3_cc100": {
+          "worlds": 10,
+          "zero_entrapment_worlds": 10,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.72247,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "safe_aborts_total": 0,
+          "safe_aborts_proactive": 0,
+          "safe_aborts_reactive": 0,
+          "realized_residents_mean": 44.0,
+          "replan_calls": 0,
+          "replan_latency_median_ms": 0.0,
+          "replan_latency_p95_ms": 0.0,
+          "replan_latency_max_ms": 0.0
+        },
+        "ClosedLoop_E2_600s": {
+          "worlds": 10,
+          "zero_entrapment_worlds": 10,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.72247,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "safe_aborts_total": 3,
+          "safe_aborts_proactive": 3,
+          "safe_aborts_reactive": 0,
+          "realized_residents_mean": 29.4,
+          "replan_calls": 194,
+          "replan_latency_median_ms": 236.64,
+          "replan_latency_p95_ms": 436.63,
+          "replan_latency_max_ms": 548.94
+        },
+        "ClosedLoop_E2_300s": {
+          "worlds": 10,
+          "zero_entrapment_worlds": 10,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.72247,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "safe_aborts_total": 3,
+          "safe_aborts_proactive": 3,
+          "safe_aborts_reactive": 0,
+          "realized_residents_mean": 30.2,
+          "replan_calls": 395,
+          "replan_latency_median_ms": 231.56,
+          "replan_latency_p95_ms": 422.99,
+          "replan_latency_max_ms": 613.92
+        },
+        "ClosedLoop_E3_600s": {
+          "worlds": 10,
+          "zero_entrapment_worlds": 10,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.72247,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "safe_aborts_total": 7,
+          "safe_aborts_proactive": 7,
+          "safe_aborts_reactive": 0,
+          "realized_residents_mean": 34.6,
+          "replan_calls": 223,
+          "replan_latency_median_ms": 171.91,
+          "replan_latency_p95_ms": 361.98,
+          "replan_latency_max_ms": 527.14
+        },
+        "ClosedLoop_E3_300s": {
+          "worlds": 10,
+          "zero_entrapment_worlds": 10,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.72247,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "safe_aborts_total": 9,
+          "safe_aborts_proactive": 9,
+          "safe_aborts_reactive": 0,
+          "realized_residents_mean": 35.8,
+          "replan_calls": 430,
+          "replan_latency_median_ms": 171.17,
+          "replan_latency_p95_ms": 372.65,
+          "replan_latency_max_ms": 553.87
+        }
+      },
+      "spotting_tail_traces": [
+        {
+          "snapshot_id": "uiseong_fire_discs_20250324T1600Z_0100KST",
+          "oos_member_id": 1,
+          "wind_speed_mult": 1.9727,
+          "wind_shift_deg": -17.54,
+          "spot_jumps_m": [
+            1143.1,
+            1207.6,
+            813.7,
+            517.8
+          ],
+          "spot_ignitions_s": [
+            926,
+            1094,
+            1208,
+            987
+          ],
+          "open_loop_e2_entrapments": 2,
+          "open_loop_e3_entrapments": 0,
+          "open_loop_e3_details": [],
+          "closed_loop_e3_600s_entrapments": 0,
+          "closed_loop_e3_600s_proactive_aborts": 1,
+          "closed_loop_e3_600s_residents": 28,
+          "closed_loop_e3_300s_entrapments": 0,
+          "closed_loop_e3_300s_proactive_aborts": 1,
+          "closed_loop_e3_300s_residents": 28
+        }
+      ],
+      "wall_s": 368.729,
+      "peak_rss_mb": 1297.58
+    },
+    {
+      "snapshot_id": "uiseong_fire_discs_20250325T0300Z_1200KST",
+      "event": "uiseong_andong_2025",
+      "issue_label": "2025-03-25 12:00 KST (fire_discs)",
+      "planned_e2_residents": 33,
+      "planned_e3_residents": 33,
+      "modes": {
+        "OpenLoop_E2": {
+          "worlds": 10,
+          "zero_entrapment_worlds": 10,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.72247,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "safe_aborts_total": 0,
+          "safe_aborts_proactive": 0,
+          "safe_aborts_reactive": 0,
+          "realized_residents_mean": 33.0,
+          "replan_calls": 0,
+          "replan_latency_median_ms": 0.0,
+          "replan_latency_p95_ms": 0.0,
+          "replan_latency_max_ms": 0.0
+        },
+        "OpenLoop_E3_cc100": {
+          "worlds": 10,
+          "zero_entrapment_worlds": 10,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.72247,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "safe_aborts_total": 0,
+          "safe_aborts_proactive": 0,
+          "safe_aborts_reactive": 0,
+          "realized_residents_mean": 33.0,
+          "replan_calls": 0,
+          "replan_latency_median_ms": 0.0,
+          "replan_latency_p95_ms": 0.0,
+          "replan_latency_max_ms": 0.0
+        },
+        "ClosedLoop_E2_600s": {
+          "worlds": 10,
+          "zero_entrapment_worlds": 10,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.72247,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "safe_aborts_total": 3,
+          "safe_aborts_proactive": 3,
+          "safe_aborts_reactive": 0,
+          "realized_residents_mean": 31.6,
+          "replan_calls": 152,
+          "replan_latency_median_ms": 241.03,
+          "replan_latency_p95_ms": 428.41,
+          "replan_latency_max_ms": 560.61
+        },
+        "ClosedLoop_E2_300s": {
+          "worlds": 10,
+          "zero_entrapment_worlds": 10,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.72247,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "safe_aborts_total": 3,
+          "safe_aborts_proactive": 3,
+          "safe_aborts_reactive": 0,
+          "realized_residents_mean": 31.5,
+          "replan_calls": 296,
+          "replan_latency_median_ms": 240.49,
+          "replan_latency_p95_ms": 431.65,
+          "replan_latency_max_ms": 568.51
+        },
+        "ClosedLoop_E3_600s": {
+          "worlds": 10,
+          "zero_entrapment_worlds": 10,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.72247,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "safe_aborts_total": 7,
+          "safe_aborts_proactive": 7,
+          "safe_aborts_reactive": 0,
+          "realized_residents_mean": 32.1,
+          "replan_calls": 171,
+          "replan_latency_median_ms": 186.26,
+          "replan_latency_p95_ms": 403.55,
+          "replan_latency_max_ms": 476.89
+        },
+        "ClosedLoop_E3_300s": {
+          "worlds": 10,
+          "zero_entrapment_worlds": 10,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.72247,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "safe_aborts_total": 7,
+          "safe_aborts_proactive": 7,
+          "safe_aborts_reactive": 0,
+          "realized_residents_mean": 34.5,
+          "replan_calls": 344,
+          "replan_latency_median_ms": 185.8,
+          "replan_latency_p95_ms": 392.28,
+          "replan_latency_max_ms": 505.35
+        }
+      },
+      "spotting_tail_traces": [],
+      "wall_s": 323.087,
+      "peak_rss_mb": 1378.42
+    },
+    {
+      "snapshot_id": "uiseong_fire_discs_20250325T0500Z_1400KST",
+      "event": "uiseong_andong_2025",
+      "issue_label": "2025-03-25 14:00 KST (fire_discs)",
+      "planned_e2_residents": 36,
+      "planned_e3_residents": 25,
+      "modes": {
+        "OpenLoop_E2": {
+          "worlds": 10,
+          "zero_entrapment_worlds": 7,
+          "entrapped_worlds": 3,
+          "zero_entrapment_rate": 0.7,
+          "zero_entrapment_ci95": [
+            0.39678,
+            0.89221
+          ],
+          "total_entrapments": 3,
+          "safe_aborts_total": 0,
+          "safe_aborts_proactive": 0,
+          "safe_aborts_reactive": 0,
+          "realized_residents_mean": 31.2,
+          "replan_calls": 0,
+          "replan_latency_median_ms": 0.0,
+          "replan_latency_p95_ms": 0.0,
+          "replan_latency_max_ms": 0.0
+        },
+        "OpenLoop_E3_cc100": {
+          "worlds": 10,
+          "zero_entrapment_worlds": 10,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.72247,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "safe_aborts_total": 0,
+          "safe_aborts_proactive": 0,
+          "safe_aborts_reactive": 0,
+          "realized_residents_mean": 25.0,
+          "replan_calls": 0,
+          "replan_latency_median_ms": 0.0,
+          "replan_latency_p95_ms": 0.0,
+          "replan_latency_max_ms": 0.0
+        },
+        "ClosedLoop_E2_600s": {
+          "worlds": 10,
+          "zero_entrapment_worlds": 7,
+          "entrapped_worlds": 3,
+          "zero_entrapment_rate": 0.7,
+          "zero_entrapment_ci95": [
+            0.39678,
+            0.89221
+          ],
+          "total_entrapments": 3,
+          "safe_aborts_total": 9,
+          "safe_aborts_proactive": 9,
+          "safe_aborts_reactive": 0,
+          "realized_residents_mean": 24.0,
+          "replan_calls": 159,
+          "replan_latency_median_ms": 259.29,
+          "replan_latency_p95_ms": 453.31,
+          "replan_latency_max_ms": 522.43
+        },
+        "ClosedLoop_E2_300s": {
+          "worlds": 10,
+          "zero_entrapment_worlds": 7,
+          "entrapped_worlds": 3,
+          "zero_entrapment_rate": 0.7,
+          "zero_entrapment_ci95": [
+            0.39678,
+            0.89221
+          ],
+          "total_entrapments": 3,
+          "safe_aborts_total": 5,
+          "safe_aborts_proactive": 5,
+          "safe_aborts_reactive": 0,
+          "realized_residents_mean": 27.6,
+          "replan_calls": 326,
+          "replan_latency_median_ms": 247.28,
+          "replan_latency_p95_ms": 435.94,
+          "replan_latency_max_ms": 544.83
+        },
+        "ClosedLoop_E3_600s": {
+          "worlds": 10,
+          "zero_entrapment_worlds": 10,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.72247,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "safe_aborts_total": 7,
+          "safe_aborts_proactive": 7,
+          "safe_aborts_reactive": 0,
+          "realized_residents_mean": 22.8,
+          "replan_calls": 142,
+          "replan_latency_median_ms": 186.52,
+          "replan_latency_p95_ms": 396.12,
+          "replan_latency_max_ms": 588.22
+        },
+        "ClosedLoop_E3_300s": {
+          "worlds": 10,
+          "zero_entrapment_worlds": 10,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.72247,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "safe_aborts_total": 7,
+          "safe_aborts_proactive": 7,
+          "safe_aborts_reactive": 0,
+          "realized_residents_mean": 22.4,
+          "replan_calls": 274,
+          "replan_latency_median_ms": 185.3,
+          "replan_latency_p95_ms": 379.7,
+          "replan_latency_max_ms": 596.22
+        }
+      },
+      "spotting_tail_traces": [
+        {
+          "snapshot_id": "uiseong_fire_discs_20250325T0500Z_1400KST",
+          "oos_member_id": 0,
+          "wind_speed_mult": 1.7614,
+          "wind_shift_deg": 17.39,
+          "spot_jumps_m": [
+            1028.9,
+            797.2,
+            1270.8,
+            1529.5
+          ],
+          "spot_ignitions_s": [
+            291,
+            1508,
+            1438,
+            987
+          ],
+          "open_loop_e2_entrapments": 1,
+          "open_loop_e3_entrapments": 0,
+          "open_loop_e3_details": [],
+          "closed_loop_e3_600s_entrapments": 0,
+          "closed_loop_e3_600s_proactive_aborts": 1,
+          "closed_loop_e3_600s_residents": 24,
+          "closed_loop_e3_300s_entrapments": 0,
+          "closed_loop_e3_300s_proactive_aborts": 1,
+          "closed_loop_e3_300s_residents": 24
+        },
+        {
+          "snapshot_id": "uiseong_fire_discs_20250325T0500Z_1400KST",
+          "oos_member_id": 1,
+          "wind_speed_mult": 1.6195,
+          "wind_shift_deg": -18.26,
+          "spot_jumps_m": [
+            1364.8,
+            684.2,
+            1117.2,
+            1576.7
+          ],
+          "spot_ignitions_s": [
+            1529,
+            1480,
+            352,
+            673
+          ],
+          "open_loop_e2_entrapments": 1,
+          "open_loop_e3_entrapments": 0,
+          "open_loop_e3_details": [],
+          "closed_loop_e3_600s_entrapments": 0,
+          "closed_loop_e3_600s_proactive_aborts": 1,
+          "closed_loop_e3_600s_residents": 24,
+          "closed_loop_e3_300s_entrapments": 0,
+          "closed_loop_e3_300s_proactive_aborts": 1,
+          "closed_loop_e3_300s_residents": 24
+        },
+        {
+          "snapshot_id": "uiseong_fire_discs_20250325T0500Z_1400KST",
+          "oos_member_id": 9,
+          "wind_speed_mult": 1.9578,
+          "wind_shift_deg": 23.04,
+          "spot_jumps_m": [
+            1794.4,
+            1323.6,
+            1762.2,
+            1767.0
+          ],
+          "spot_ignitions_s": [
+            1248,
+            280,
+            1097,
+            1084
+          ],
+          "open_loop_e2_entrapments": 1,
+          "open_loop_e3_entrapments": 0,
+          "open_loop_e3_details": [],
+          "closed_loop_e3_600s_entrapments": 0,
+          "closed_loop_e3_600s_proactive_aborts": 2,
+          "closed_loop_e3_600s_residents": 24,
+          "closed_loop_e3_300s_entrapments": 0,
+          "closed_loop_e3_300s_proactive_aborts": 2,
+          "closed_loop_e3_300s_residents": 20
+        }
+      ],
+      "wall_s": 315.162,
+      "peak_rss_mb": 1460.3
+    },
+    {
+      "snapshot_id": "uiseong_fire_discs_20250325T0600Z_1500KST",
+      "event": "uiseong_andong_2025",
+      "issue_label": "2025-03-25 15:00 KST (fire_discs)",
+      "planned_e2_residents": 94,
+      "planned_e3_residents": 76,
+      "modes": {
+        "OpenLoop_E2": {
+          "worlds": 10,
+          "zero_entrapment_worlds": 10,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.72247,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "safe_aborts_total": 2,
+          "safe_aborts_proactive": 0,
+          "safe_aborts_reactive": 2,
+          "realized_residents_mean": 92.4,
+          "replan_calls": 0,
+          "replan_latency_median_ms": 0.0,
+          "replan_latency_p95_ms": 0.0,
+          "replan_latency_max_ms": 0.0
+        },
+        "OpenLoop_E3_cc100": {
+          "worlds": 10,
+          "zero_entrapment_worlds": 10,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.72247,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "safe_aborts_total": 2,
+          "safe_aborts_proactive": 0,
+          "safe_aborts_reactive": 2,
+          "realized_residents_mean": 74.4,
+          "replan_calls": 0,
+          "replan_latency_median_ms": 0.0,
+          "replan_latency_p95_ms": 0.0,
+          "replan_latency_max_ms": 0.0
+        },
+        "ClosedLoop_E2_600s": {
+          "worlds": 10,
+          "zero_entrapment_worlds": 10,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.72247,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "safe_aborts_total": 2,
+          "safe_aborts_proactive": 2,
+          "safe_aborts_reactive": 0,
+          "realized_residents_mean": 89.9,
+          "replan_calls": 284,
+          "replan_latency_median_ms": 343.11,
+          "replan_latency_p95_ms": 565.15,
+          "replan_latency_max_ms": 778.03
+        },
+        "ClosedLoop_E2_300s": {
+          "worlds": 10,
+          "zero_entrapment_worlds": 10,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.72247,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "safe_aborts_total": 2,
+          "safe_aborts_proactive": 2,
+          "safe_aborts_reactive": 0,
+          "realized_residents_mean": 89.4,
+          "replan_calls": 541,
+          "replan_latency_median_ms": 343.29,
+          "replan_latency_p95_ms": 577.33,
+          "replan_latency_max_ms": 773.69
+        },
+        "ClosedLoop_E3_600s": {
+          "worlds": 10,
+          "zero_entrapment_worlds": 10,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.72247,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "safe_aborts_total": 0,
+          "safe_aborts_proactive": 0,
+          "safe_aborts_reactive": 0,
+          "realized_residents_mean": 74.4,
+          "replan_calls": 302,
+          "replan_latency_median_ms": 243.13,
+          "replan_latency_p95_ms": 493.48,
+          "replan_latency_max_ms": 836.53
+        },
+        "ClosedLoop_E3_300s": {
+          "worlds": 10,
+          "zero_entrapment_worlds": 10,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.72247,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "safe_aborts_total": 0,
+          "safe_aborts_proactive": 0,
+          "safe_aborts_reactive": 0,
+          "realized_residents_mean": 74.4,
+          "replan_calls": 597,
+          "replan_latency_median_ms": 239.9,
+          "replan_latency_p95_ms": 483.72,
+          "replan_latency_max_ms": 841.71
+        }
+      },
+      "spotting_tail_traces": [],
+      "wall_s": 665.818,
+      "peak_rss_mb": 1619.94
+    },
+    {
+      "snapshot_id": "uiseong_fire_discs_20250325T0700Z_1600KST",
+      "event": "uiseong_andong_2025",
+      "issue_label": "2025-03-25 16:00 KST (fire_discs)",
+      "planned_e2_residents": 76,
+      "planned_e3_residents": 72,
+      "modes": {
+        "OpenLoop_E2": {
+          "worlds": 10,
+          "zero_entrapment_worlds": 10,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.72247,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "safe_aborts_total": 0,
+          "safe_aborts_proactive": 0,
+          "safe_aborts_reactive": 0,
+          "realized_residents_mean": 76.0,
+          "replan_calls": 0,
+          "replan_latency_median_ms": 0.0,
+          "replan_latency_p95_ms": 0.0,
+          "replan_latency_max_ms": 0.0
+        },
+        "OpenLoop_E3_cc100": {
+          "worlds": 10,
+          "zero_entrapment_worlds": 10,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.72247,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "safe_aborts_total": 0,
+          "safe_aborts_proactive": 0,
+          "safe_aborts_reactive": 0,
+          "realized_residents_mean": 72.0,
+          "replan_calls": 0,
+          "replan_latency_median_ms": 0.0,
+          "replan_latency_p95_ms": 0.0,
+          "replan_latency_max_ms": 0.0
+        },
+        "ClosedLoop_E2_600s": {
+          "worlds": 10,
+          "zero_entrapment_worlds": 10,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.72247,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "safe_aborts_total": 1,
+          "safe_aborts_proactive": 1,
+          "safe_aborts_reactive": 0,
+          "realized_residents_mean": 75.6,
+          "replan_calls": 150,
+          "replan_latency_median_ms": 375.11,
+          "replan_latency_p95_ms": 602.27,
+          "replan_latency_max_ms": 729.66
+        },
+        "ClosedLoop_E2_300s": {
+          "worlds": 10,
+          "zero_entrapment_worlds": 10,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.72247,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "safe_aborts_total": 1,
+          "safe_aborts_proactive": 1,
+          "safe_aborts_reactive": 0,
+          "realized_residents_mean": 75.6,
+          "replan_calls": 292,
+          "replan_latency_median_ms": 383.24,
+          "replan_latency_p95_ms": 633.79,
+          "replan_latency_max_ms": 815.27
+        },
+        "ClosedLoop_E3_600s": {
+          "worlds": 10,
+          "zero_entrapment_worlds": 10,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.72247,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "safe_aborts_total": 0,
+          "safe_aborts_proactive": 0,
+          "safe_aborts_reactive": 0,
+          "realized_residents_mean": 72.0,
+          "replan_calls": 150,
+          "replan_latency_median_ms": 276.7,
+          "replan_latency_p95_ms": 524.93,
+          "replan_latency_max_ms": 577.81
+        },
+        "ClosedLoop_E3_300s": {
+          "worlds": 10,
+          "zero_entrapment_worlds": 10,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.72247,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "safe_aborts_total": 0,
+          "safe_aborts_proactive": 0,
+          "safe_aborts_reactive": 0,
+          "realized_residents_mean": 72.0,
+          "replan_calls": 290,
+          "replan_latency_median_ms": 281.29,
+          "replan_latency_p95_ms": 536.25,
+          "replan_latency_max_ms": 601.57
+        }
+      },
+      "spotting_tail_traces": [],
+      "wall_s": 468.462,
+      "peak_rss_mb": 1939.52
+    },
+    {
+      "snapshot_id": "uiseong_choi_raster_20250325T0900Z_1800KST",
+      "event": "uiseong_andong_2025",
+      "issue_label": "2025-03-25 18:00 KST (choi_raster)",
+      "planned_e2_residents": 66,
+      "planned_e3_residents": 58,
+      "modes": {
+        "OpenLoop_E2": {
+          "worlds": 10,
+          "zero_entrapment_worlds": 10,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.72247,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "safe_aborts_total": 0,
+          "safe_aborts_proactive": 0,
+          "safe_aborts_reactive": 0,
+          "realized_residents_mean": 66.0,
+          "replan_calls": 0,
+          "replan_latency_median_ms": 0.0,
+          "replan_latency_p95_ms": 0.0,
+          "replan_latency_max_ms": 0.0
+        },
+        "OpenLoop_E3_cc100": {
+          "worlds": 10,
+          "zero_entrapment_worlds": 10,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.72247,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "safe_aborts_total": 0,
+          "safe_aborts_proactive": 0,
+          "safe_aborts_reactive": 0,
+          "realized_residents_mean": 58.0,
+          "replan_calls": 0,
+          "replan_latency_median_ms": 0.0,
+          "replan_latency_p95_ms": 0.0,
+          "replan_latency_max_ms": 0.0
+        },
+        "ClosedLoop_E2_600s": {
+          "worlds": 10,
+          "zero_entrapment_worlds": 10,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.72247,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "safe_aborts_total": 10,
+          "safe_aborts_proactive": 10,
+          "safe_aborts_reactive": 0,
+          "realized_residents_mean": 50.0,
+          "replan_calls": 170,
+          "replan_latency_median_ms": 248.68,
+          "replan_latency_p95_ms": 471.86,
+          "replan_latency_max_ms": 554.39
+        },
+        "ClosedLoop_E2_300s": {
+          "worlds": 10,
+          "zero_entrapment_worlds": 10,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.72247,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "safe_aborts_total": 10,
+          "safe_aborts_proactive": 10,
+          "safe_aborts_reactive": 0,
+          "realized_residents_mean": 50.0,
+          "replan_calls": 335,
+          "replan_latency_median_ms": 241.0,
+          "replan_latency_p95_ms": 441.09,
+          "replan_latency_max_ms": 591.31
+        },
+        "ClosedLoop_E3_600s": {
+          "worlds": 10,
+          "zero_entrapment_worlds": 10,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.72247,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "safe_aborts_total": 3,
+          "safe_aborts_proactive": 3,
+          "safe_aborts_reactive": 0,
+          "realized_residents_mean": 50.9,
+          "replan_calls": 163,
+          "replan_latency_median_ms": 173.08,
+          "replan_latency_p95_ms": 430.97,
+          "replan_latency_max_ms": 577.2
+        },
+        "ClosedLoop_E3_300s": {
+          "worlds": 10,
+          "zero_entrapment_worlds": 10,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.72247,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "safe_aborts_total": 3,
+          "safe_aborts_proactive": 3,
+          "safe_aborts_reactive": 0,
+          "realized_residents_mean": 50.0,
+          "replan_calls": 316,
+          "replan_latency_median_ms": 170.92,
+          "replan_latency_p95_ms": 383.2,
+          "replan_latency_max_ms": 636.75
+        }
+      },
+      "spotting_tail_traces": [],
+      "wall_s": 329.512,
+      "peak_rss_mb": 1460.3
+    },
+    {
+      "snapshot_id": "uiseong_choi_raster_20250325T1200Z_2100KST",
+      "event": "uiseong_andong_2025",
+      "issue_label": "2025-03-25 21:00 KST (choi_raster)",
+      "planned_e2_residents": 112,
+      "planned_e3_residents": 124,
+      "modes": {
+        "OpenLoop_E2": {
+          "worlds": 10,
+          "zero_entrapment_worlds": 9,
+          "entrapped_worlds": 1,
+          "zero_entrapment_rate": 0.9,
+          "zero_entrapment_ci95": [
+            0.59585,
+            0.98212
+          ],
+          "total_entrapments": 1,
+          "safe_aborts_total": 0,
+          "safe_aborts_proactive": 0,
+          "safe_aborts_reactive": 0,
+          "realized_residents_mean": 109.6,
+          "replan_calls": 0,
+          "replan_latency_median_ms": 0.0,
+          "replan_latency_p95_ms": 0.0,
+          "replan_latency_max_ms": 0.0
+        },
+        "OpenLoop_E3_cc100": {
+          "worlds": 10,
+          "zero_entrapment_worlds": 9,
+          "entrapped_worlds": 1,
+          "zero_entrapment_rate": 0.9,
+          "zero_entrapment_ci95": [
+            0.59585,
+            0.98212
+          ],
+          "total_entrapments": 1,
+          "safe_aborts_total": 0,
+          "safe_aborts_proactive": 0,
+          "safe_aborts_reactive": 0,
+          "realized_residents_mean": 120.0,
+          "replan_calls": 0,
+          "replan_latency_median_ms": 0.0,
+          "replan_latency_p95_ms": 0.0,
+          "replan_latency_max_ms": 0.0
+        },
+        "ClosedLoop_E2_600s": {
+          "worlds": 10,
+          "zero_entrapment_worlds": 10,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.72247,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "safe_aborts_total": 1,
+          "safe_aborts_proactive": 1,
+          "safe_aborts_reactive": 0,
+          "realized_residents_mean": 118.4,
+          "replan_calls": 405,
+          "replan_latency_median_ms": 277.27,
+          "replan_latency_p95_ms": 491.97,
+          "replan_latency_max_ms": 622.52
+        },
+        "ClosedLoop_E2_300s": {
+          "worlds": 10,
+          "zero_entrapment_worlds": 10,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.72247,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "safe_aborts_total": 2,
+          "safe_aborts_proactive": 2,
+          "safe_aborts_reactive": 0,
+          "realized_residents_mean": 119.2,
+          "replan_calls": 786,
+          "replan_latency_median_ms": 258.8,
+          "replan_latency_p95_ms": 470.85,
+          "replan_latency_max_ms": 663.74
+        },
+        "ClosedLoop_E3_600s": {
+          "worlds": 10,
+          "zero_entrapment_worlds": 10,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.72247,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "safe_aborts_total": 20,
+          "safe_aborts_proactive": 20,
+          "safe_aborts_reactive": 0,
+          "realized_residents_mean": 99.2,
+          "replan_calls": 466,
+          "replan_latency_median_ms": 185.96,
+          "replan_latency_p95_ms": 455.24,
+          "replan_latency_max_ms": 951.94
+        },
+        "ClosedLoop_E3_300s": {
+          "worlds": 10,
+          "zero_entrapment_worlds": 10,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.72247,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "safe_aborts_total": 17,
+          "safe_aborts_proactive": 17,
+          "safe_aborts_reactive": 0,
+          "realized_residents_mean": 107.7,
+          "replan_calls": 928,
+          "replan_latency_median_ms": 172.2,
+          "replan_latency_p95_ms": 408.05,
+          "replan_latency_max_ms": 1045.23
+        }
+      },
+      "spotting_tail_traces": [
+        {
+          "snapshot_id": "uiseong_choi_raster_20250325T1200Z_2100KST",
+          "oos_member_id": 0,
+          "wind_speed_mult": 1.9734,
+          "wind_shift_deg": -14.16,
+          "spot_jumps_m": [
+            1159.8,
+            1338.7,
+            1401.8,
+            1473.0
+          ],
+          "spot_ignitions_s": [
+            595,
+            684,
+            1309,
+            339
+          ],
+          "open_loop_e2_entrapments": 1,
+          "open_loop_e3_entrapments": 1,
+          "open_loop_e3_details": [
+            {
+              "van": 1,
+              "village": 1659,
+              "phase": "outbound",
+              "node": 1660,
+              "edge": 24843,
+              "t": 10058
+            }
+          ],
+          "closed_loop_e3_600s_entrapments": 0,
+          "closed_loop_e3_600s_proactive_aborts": 2,
+          "closed_loop_e3_600s_residents": 120,
+          "closed_loop_e3_300s_entrapments": 0,
+          "closed_loop_e3_300s_proactive_aborts": 2,
+          "closed_loop_e3_300s_residents": 105
+        }
+      ],
+      "wall_s": 776.574,
+      "peak_rss_mb": 1553.22
+    },
+    {
+      "snapshot_id": "camp_20181108_0730PST",
+      "event": "camp_fire_2018",
+      "issue_label": "2018-11-08 07:30 PST",
+      "planned_e2_residents": 60,
+      "planned_e3_residents": 72,
+      "modes": {
+        "OpenLoop_E2": {
+          "worlds": 10,
+          "zero_entrapment_worlds": 10,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.72247,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "safe_aborts_total": 0,
+          "safe_aborts_proactive": 0,
+          "safe_aborts_reactive": 0,
+          "realized_residents_mean": 60.0,
+          "replan_calls": 0,
+          "replan_latency_median_ms": 0.0,
+          "replan_latency_p95_ms": 0.0,
+          "replan_latency_max_ms": 0.0
+        },
+        "OpenLoop_E3_cc100": {
+          "worlds": 10,
+          "zero_entrapment_worlds": 10,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.72247,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "safe_aborts_total": 0,
+          "safe_aborts_proactive": 0,
+          "safe_aborts_reactive": 0,
+          "realized_residents_mean": 72.0,
+          "replan_calls": 0,
+          "replan_latency_median_ms": 0.0,
+          "replan_latency_p95_ms": 0.0,
+          "replan_latency_max_ms": 0.0
+        },
+        "ClosedLoop_E2_600s": {
+          "worlds": 10,
+          "zero_entrapment_worlds": 10,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.72247,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "safe_aborts_total": 9,
+          "safe_aborts_proactive": 9,
+          "safe_aborts_reactive": 0,
+          "realized_residents_mean": 52.8,
+          "replan_calls": 155,
+          "replan_latency_median_ms": 78.01,
+          "replan_latency_p95_ms": 267.96,
+          "replan_latency_max_ms": 425.33
+        },
+        "ClosedLoop_E2_300s": {
+          "worlds": 10,
+          "zero_entrapment_worlds": 10,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.72247,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "safe_aborts_total": 1,
+          "safe_aborts_proactive": 1,
+          "safe_aborts_reactive": 0,
+          "realized_residents_mean": 52.8,
+          "replan_calls": 283,
+          "replan_latency_median_ms": 72.1,
+          "replan_latency_p95_ms": 249.72,
+          "replan_latency_max_ms": 342.15
+        },
+        "ClosedLoop_E3_600s": {
+          "worlds": 10,
+          "zero_entrapment_worlds": 10,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.72247,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "safe_aborts_total": 10,
+          "safe_aborts_proactive": 10,
+          "safe_aborts_reactive": 0,
+          "realized_residents_mean": 56.8,
+          "replan_calls": 176,
+          "replan_latency_median_ms": 92.11,
+          "replan_latency_p95_ms": 300.95,
+          "replan_latency_max_ms": 408.49
+        },
+        "ClosedLoop_E3_300s": {
+          "worlds": 10,
+          "zero_entrapment_worlds": 10,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.72247,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "safe_aborts_total": 10,
+          "safe_aborts_proactive": 10,
+          "safe_aborts_reactive": 0,
+          "realized_residents_mean": 57.6,
+          "replan_calls": 347,
+          "replan_latency_median_ms": 89.95,
+          "replan_latency_p95_ms": 278.67,
+          "replan_latency_max_ms": 460.27
+        }
+      },
+      "spotting_tail_traces": [],
+      "wall_s": 155.872,
+      "peak_rss_mb": 1294.73
+    },
+    {
+      "snapshot_id": "camp_20181108_0800PST",
+      "event": "camp_fire_2018",
+      "issue_label": "2018-11-08 08:00 PST",
+      "planned_e2_residents": 60,
+      "planned_e3_residents": 68,
+      "modes": {
+        "OpenLoop_E2": {
+          "worlds": 10,
+          "zero_entrapment_worlds": 4,
+          "entrapped_worlds": 6,
+          "zero_entrapment_rate": 0.4,
+          "zero_entrapment_ci95": [
+            0.16818,
+            0.68733
+          ],
+          "total_entrapments": 6,
+          "safe_aborts_total": 1,
+          "safe_aborts_proactive": 0,
+          "safe_aborts_reactive": 1,
+          "realized_residents_mean": 30.4,
+          "replan_calls": 0,
+          "replan_latency_median_ms": 0.0,
+          "replan_latency_p95_ms": 0.0,
+          "replan_latency_max_ms": 0.0
+        },
+        "OpenLoop_E3_cc100": {
+          "worlds": 10,
+          "zero_entrapment_worlds": 10,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.72247,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "safe_aborts_total": 0,
+          "safe_aborts_proactive": 0,
+          "safe_aborts_reactive": 0,
+          "realized_residents_mean": 68.0,
+          "replan_calls": 0,
+          "replan_latency_median_ms": 0.0,
+          "replan_latency_p95_ms": 0.0,
+          "replan_latency_max_ms": 0.0
+        },
+        "ClosedLoop_E2_600s": {
+          "worlds": 10,
+          "zero_entrapment_worlds": 9,
+          "entrapped_worlds": 1,
+          "zero_entrapment_rate": 0.9,
+          "zero_entrapment_ci95": [
+            0.59585,
+            0.98212
+          ],
+          "total_entrapments": 1,
+          "safe_aborts_total": 8,
+          "safe_aborts_proactive": 8,
+          "safe_aborts_reactive": 0,
+          "realized_residents_mean": 36.8,
+          "replan_calls": 150,
+          "replan_latency_median_ms": 91.45,
+          "replan_latency_p95_ms": 279.22,
+          "replan_latency_max_ms": 316.52
+        },
+        "ClosedLoop_E2_300s": {
+          "worlds": 10,
+          "zero_entrapment_worlds": 10,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.72247,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "safe_aborts_total": 12,
+          "safe_aborts_proactive": 12,
+          "safe_aborts_reactive": 0,
+          "realized_residents_mean": 39.2,
+          "replan_calls": 296,
+          "replan_latency_median_ms": 88.2,
+          "replan_latency_p95_ms": 282.62,
+          "replan_latency_max_ms": 507.96
+        },
+        "ClosedLoop_E3_600s": {
+          "worlds": 10,
+          "zero_entrapment_worlds": 10,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.72247,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "safe_aborts_total": 9,
+          "safe_aborts_proactive": 9,
+          "safe_aborts_reactive": 0,
+          "realized_residents_mean": 53.6,
+          "replan_calls": 157,
+          "replan_latency_median_ms": 89.9,
+          "replan_latency_p95_ms": 303.26,
+          "replan_latency_max_ms": 418.21
+        },
+        "ClosedLoop_E3_300s": {
+          "worlds": 10,
+          "zero_entrapment_worlds": 10,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.72247,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "safe_aborts_total": 0,
+          "safe_aborts_proactive": 0,
+          "safe_aborts_reactive": 0,
+          "realized_residents_mean": 53.6,
+          "replan_calls": 278,
+          "replan_latency_median_ms": 91.57,
+          "replan_latency_p95_ms": 294.9,
+          "replan_latency_max_ms": 475.57
+        }
+      },
+      "spotting_tail_traces": [
+        {
+          "snapshot_id": "camp_20181108_0800PST",
+          "oos_member_id": 0,
+          "wind_speed_mult": 1.2776,
+          "wind_shift_deg": -13.5,
+          "spot_jumps_m": [
+            981.0,
+            1895.8,
+            1142.8
+          ],
+          "spot_ignitions_s": [
+            1220,
+            1966,
+            2078
+          ],
+          "open_loop_e2_entrapments": 1,
+          "open_loop_e3_entrapments": 0,
+          "open_loop_e3_details": [],
+          "closed_loop_e3_600s_entrapments": 0,
+          "closed_loop_e3_600s_proactive_aborts": 1,
+          "closed_loop_e3_600s_residents": 52,
+          "closed_loop_e3_300s_entrapments": 0,
+          "closed_loop_e3_300s_proactive_aborts": 0,
+          "closed_loop_e3_300s_residents": 52
+        },
+        {
+          "snapshot_id": "camp_20181108_0800PST",
+          "oos_member_id": 1,
+          "wind_speed_mult": 1.5528,
+          "wind_shift_deg": 1.74,
+          "spot_jumps_m": [
+            709.9,
+            1204.4,
+            1965.1,
+            1778.5
+          ],
+          "spot_ignitions_s": [
+            489,
+            287,
+            1268,
+            509
+          ],
+          "open_loop_e2_entrapments": 1,
+          "open_loop_e3_entrapments": 0,
+          "open_loop_e3_details": [],
+          "closed_loop_e3_600s_entrapments": 0,
+          "closed_loop_e3_600s_proactive_aborts": 1,
+          "closed_loop_e3_600s_residents": 52,
+          "closed_loop_e3_300s_entrapments": 0,
+          "closed_loop_e3_300s_proactive_aborts": 0,
+          "closed_loop_e3_300s_residents": 52
+        },
+        {
+          "snapshot_id": "camp_20181108_0800PST",
+          "oos_member_id": 2,
+          "wind_speed_mult": 1.8813,
+          "wind_shift_deg": -1.73,
+          "spot_jumps_m": [
+            1113.5,
+            703.1,
+            1901.9,
+            889.4
+          ],
+          "spot_ignitions_s": [
+            888,
+            304,
+            855,
+            1064
+          ],
+          "open_loop_e2_entrapments": 1,
+          "open_loop_e3_entrapments": 0,
+          "open_loop_e3_details": [],
+          "closed_loop_e3_600s_entrapments": 0,
+          "closed_loop_e3_600s_proactive_aborts": 1,
+          "closed_loop_e3_600s_residents": 52,
+          "closed_loop_e3_300s_entrapments": 0,
+          "closed_loop_e3_300s_proactive_aborts": 0,
+          "closed_loop_e3_300s_residents": 52
+        },
+        {
+          "snapshot_id": "camp_20181108_0800PST",
+          "oos_member_id": 3,
+          "wind_speed_mult": 1.6834,
+          "wind_shift_deg": 22.56,
+          "spot_jumps_m": [
+            788.8,
+            1728.0,
+            1487.9,
+            1990.4
+          ],
+          "spot_ignitions_s": [
+            1648,
+            1539,
+            565,
+            1141
+          ],
+          "open_loop_e2_entrapments": 1,
+          "open_loop_e3_entrapments": 0,
+          "open_loop_e3_details": [],
+          "closed_loop_e3_600s_entrapments": 0,
+          "closed_loop_e3_600s_proactive_aborts": 1,
+          "closed_loop_e3_600s_residents": 52,
+          "closed_loop_e3_300s_entrapments": 0,
+          "closed_loop_e3_300s_proactive_aborts": 0,
+          "closed_loop_e3_300s_residents": 52
+        },
+        {
+          "snapshot_id": "camp_20181108_0800PST",
+          "oos_member_id": 4,
+          "wind_speed_mult": 1.8115,
+          "wind_shift_deg": 11.63,
+          "spot_jumps_m": [
+            876.3,
+            1711.5,
+            701.6,
+            1883.3
+          ],
+          "spot_ignitions_s": [
+            890,
+            836,
+            1194,
+            1100
+          ],
+          "open_loop_e2_entrapments": 1,
+          "open_loop_e3_entrapments": 0,
+          "open_loop_e3_details": [],
+          "closed_loop_e3_600s_entrapments": 0,
+          "closed_loop_e3_600s_proactive_aborts": 1,
+          "closed_loop_e3_600s_residents": 52,
+          "closed_loop_e3_300s_entrapments": 0,
+          "closed_loop_e3_300s_proactive_aborts": 0,
+          "closed_loop_e3_300s_residents": 52
+        },
+        {
+          "snapshot_id": "camp_20181108_0800PST",
+          "oos_member_id": 6,
+          "wind_speed_mult": 1.4284,
+          "wind_shift_deg": 18.46,
+          "spot_jumps_m": [
+            1877.3,
+            848.8,
+            1233.9
+          ],
+          "spot_ignitions_s": [
+            519,
+            1283,
+            1125
+          ],
+          "open_loop_e2_entrapments": 1,
+          "open_loop_e3_entrapments": 0,
+          "open_loop_e3_details": [],
+          "closed_loop_e3_600s_entrapments": 0,
+          "closed_loop_e3_600s_proactive_aborts": 1,
+          "closed_loop_e3_600s_residents": 52,
+          "closed_loop_e3_300s_entrapments": 0,
+          "closed_loop_e3_300s_proactive_aborts": 0,
+          "closed_loop_e3_300s_residents": 52
+        }
+      ],
+      "wall_s": 150.047,
+      "peak_rss_mb": 1297.58
+    },
+    {
+      "snapshot_id": "camp_20181108_0830PST",
+      "event": "camp_fire_2018",
+      "issue_label": "2018-11-08 08:30 PST",
+      "planned_e2_residents": 72,
+      "planned_e3_residents": 64,
+      "modes": {
+        "OpenLoop_E2": {
+          "worlds": 10,
+          "zero_entrapment_worlds": 10,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.72247,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "safe_aborts_total": 0,
+          "safe_aborts_proactive": 0,
+          "safe_aborts_reactive": 0,
+          "realized_residents_mean": 72.0,
+          "replan_calls": 0,
+          "replan_latency_median_ms": 0.0,
+          "replan_latency_p95_ms": 0.0,
+          "replan_latency_max_ms": 0.0
+        },
+        "OpenLoop_E3_cc100": {
+          "worlds": 10,
+          "zero_entrapment_worlds": 10,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.72247,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "safe_aborts_total": 0,
+          "safe_aborts_proactive": 0,
+          "safe_aborts_reactive": 0,
+          "realized_residents_mean": 64.0,
+          "replan_calls": 0,
+          "replan_latency_median_ms": 0.0,
+          "replan_latency_p95_ms": 0.0,
+          "replan_latency_max_ms": 0.0
+        },
+        "ClosedLoop_E2_600s": {
+          "worlds": 10,
+          "zero_entrapment_worlds": 10,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.72247,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "safe_aborts_total": 7,
+          "safe_aborts_proactive": 7,
+          "safe_aborts_reactive": 0,
+          "realized_residents_mean": 60.8,
+          "replan_calls": 164,
+          "replan_latency_median_ms": 89.34,
+          "replan_latency_p95_ms": 272.64,
+          "replan_latency_max_ms": 380.47
+        },
+        "ClosedLoop_E2_300s": {
+          "worlds": 10,
+          "zero_entrapment_worlds": 10,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.72247,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "safe_aborts_total": 0,
+          "safe_aborts_proactive": 0,
+          "safe_aborts_reactive": 0,
+          "realized_residents_mean": 60.8,
+          "replan_calls": 304,
+          "replan_latency_median_ms": 84.24,
+          "replan_latency_p95_ms": 246.24,
+          "replan_latency_max_ms": 297.91
+        },
+        "ClosedLoop_E3_600s": {
+          "worlds": 10,
+          "zero_entrapment_worlds": 10,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.72247,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "safe_aborts_total": 2,
+          "safe_aborts_proactive": 2,
+          "safe_aborts_reactive": 0,
+          "realized_residents_mean": 43.2,
+          "replan_calls": 159,
+          "replan_latency_median_ms": 87.61,
+          "replan_latency_p95_ms": 265.35,
+          "replan_latency_max_ms": 360.37
+        },
+        "ClosedLoop_E3_300s": {
+          "worlds": 10,
+          "zero_entrapment_worlds": 10,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.72247,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "safe_aborts_total": 4,
+          "safe_aborts_proactive": 4,
+          "safe_aborts_reactive": 0,
+          "realized_residents_mean": 40.8,
+          "replan_calls": 314,
+          "replan_latency_median_ms": 86.17,
+          "replan_latency_p95_ms": 267.36,
+          "replan_latency_max_ms": 349.58
+        }
+      },
+      "spotting_tail_traces": [],
+      "wall_s": 141.792,
+      "peak_rss_mb": 1939.52
+    },
+    {
+      "snapshot_id": "camp_20181108_0900PST",
+      "event": "camp_fire_2018",
+      "issue_label": "2018-11-08 09:00 PST",
+      "planned_e2_residents": 72,
+      "planned_e3_residents": 64,
+      "modes": {
+        "OpenLoop_E2": {
+          "worlds": 10,
+          "zero_entrapment_worlds": 10,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.72247,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "safe_aborts_total": 0,
+          "safe_aborts_proactive": 0,
+          "safe_aborts_reactive": 0,
+          "realized_residents_mean": 72.0,
+          "replan_calls": 0,
+          "replan_latency_median_ms": 0.0,
+          "replan_latency_p95_ms": 0.0,
+          "replan_latency_max_ms": 0.0
+        },
+        "OpenLoop_E3_cc100": {
+          "worlds": 10,
+          "zero_entrapment_worlds": 10,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.72247,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "safe_aborts_total": 0,
+          "safe_aborts_proactive": 0,
+          "safe_aborts_reactive": 0,
+          "realized_residents_mean": 64.0,
+          "replan_calls": 0,
+          "replan_latency_median_ms": 0.0,
+          "replan_latency_p95_ms": 0.0,
+          "replan_latency_max_ms": 0.0
+        },
+        "ClosedLoop_E2_600s": {
+          "worlds": 10,
+          "zero_entrapment_worlds": 10,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.72247,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "safe_aborts_total": 7,
+          "safe_aborts_proactive": 7,
+          "safe_aborts_reactive": 0,
+          "realized_residents_mean": 62.4,
+          "replan_calls": 160,
+          "replan_latency_median_ms": 88.63,
+          "replan_latency_p95_ms": 252.88,
+          "replan_latency_max_ms": 354.26
+        },
+        "ClosedLoop_E2_300s": {
+          "worlds": 10,
+          "zero_entrapment_worlds": 10,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.72247,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "safe_aborts_total": 7,
+          "safe_aborts_proactive": 7,
+          "safe_aborts_reactive": 0,
+          "realized_residents_mean": 62.4,
+          "replan_calls": 312,
+          "replan_latency_median_ms": 89.03,
+          "replan_latency_p95_ms": 260.24,
+          "replan_latency_max_ms": 327.91
+        },
+        "ClosedLoop_E3_600s": {
+          "worlds": 10,
+          "zero_entrapment_worlds": 10,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.72247,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "safe_aborts_total": 7,
+          "safe_aborts_proactive": 7,
+          "safe_aborts_reactive": 0,
+          "realized_residents_mean": 55.2,
+          "replan_calls": 140,
+          "replan_latency_median_ms": 81.79,
+          "replan_latency_p95_ms": 246.34,
+          "replan_latency_max_ms": 349.28
+        },
+        "ClosedLoop_E3_300s": {
+          "worlds": 10,
+          "zero_entrapment_worlds": 10,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.72247,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "safe_aborts_total": 8,
+          "safe_aborts_proactive": 8,
+          "safe_aborts_reactive": 0,
+          "realized_residents_mean": 57.6,
+          "replan_calls": 289,
+          "replan_latency_median_ms": 77.6,
+          "replan_latency_p95_ms": 251.37,
+          "replan_latency_max_ms": 336.83
+        }
+      },
+      "spotting_tail_traces": [],
+      "wall_s": 130.159,
+      "peak_rss_mb": 1294.73
+    }
+  ]
+}

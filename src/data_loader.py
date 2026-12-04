@@ -176,15 +176,27 @@ def _load_uiseong_static() -> dict:
         if a in eidx and b in eidx
     }
 
-    # Load Choi arrival_time_hours.tif from /Users/jp/Desktop/wildfire/data (READ ONLY)
+    # Load Choi arrival_time_hours.tif from /Users/jp/Desktop/wildfire/data (READ ONLY),
+    # with read-only fallback to WFG_REPO Choi KFS_01 375m raster clipped to [128.55, 128.85] lon.
     import rasterio
     choi_path = WILDFIRE_DATA / "regions/uiseong_andong_2025/arrival_time_hours.tif"
+    use_fallback_clip = False
+    if not choi_path.exists():
+        alt_choi = WFG_REPO / "research/harness-2026-11/data-fetch/small/choi2026_kfs01/KFS_01_pswt_ok_toa.tif"
+        if alt_choi.exists():
+            choi_path = alt_choi
+            use_fallback_clip = True
     with rasterio.open(choi_path) as src:
         arr = src.read(1)
         tf = src.transform
     r_idx = np.floor((tf.f - cy_flat) / (-tf.e)).astype(int)
     c_idx = np.floor((cx_flat - tf.c) / tf.a).astype(int)
     valid = (r_idx >= 0) & (r_idx < arr.shape[0]) & (c_idx >= 0) & (c_idx < arr.shape[1])
+    if use_fallback_clip:
+        from rasterio.warp import transform as _rio_transform
+        lons_c, _ = _rio_transform("EPSG:5179", "EPSG:4326", cx_flat.tolist(), cy_flat.tolist())
+        lons_arr = np.asarray(lons_c, dtype=float)
+        valid = valid & (lons_arr >= 128.55) & (lons_arr <= 128.85)
     choi_arr_hours = np.full(cx_flat.shape, np.inf)
     choi_arr_hours[valid] = np.where(np.isfinite(arr[r_idx[valid], c_idx[valid]]), arr[r_idx[valid], c_idx[valid]], np.inf)
 

@@ -86,15 +86,16 @@ def wilson_ci95(successes: int, total: int) -> tuple[float, float, float]:
 # ---------------------------------------------------------------------------
 
 # Verified fallback ECMWF 10m wind vectors (u_east, v_north, gust_ms) for the 8 Uiseong snapshots
+# Exact match to ECMWF IFS 10m band readings recorded in Experiment II (read-only).
 _UISEONG_WIND_FALLBACK: dict[str, tuple[float, float, float]] = {
-    "20250324T1500Z": (4.37, 0.02, 9.8),
-    "20250324T1600Z": (3.69, -0.02, 9.1),
-    "20250325T0300Z": (3.67, 1.75, 10.7),
-    "20250325T0500Z": (4.80, 3.98, 14.0),
-    "20250325T0600Z": (6.70, 4.74, 17.5),
-    "20250325T0700Z": (7.53, 5.00, 19.1),
-    "20250325T0900Z": (7.80, 1.49, 19.5),
-    "20250325T1200Z": (6.20, 0.21, 15.0),
+    "20250324T1500Z": (4.36996, 0.01543, 9.79),
+    "20250324T1600Z": (3.68996, -0.01967, 9.13),
+    "20250325T0300Z": (3.66212, 1.75286, 10.69),
+    "20250325T0500Z": (4.80555, 3.98050, 14.01),
+    "20250325T0600Z": (6.70199, 4.74210, 17.51),
+    "20250325T0700Z": (7.53366, 4.99659, 19.15),
+    "20250325T0900Z": (7.79835, 1.49320, 19.52),
+    "20250325T1200Z": (6.20634, 0.21319, 15.01),
 }
 
 _ECMWF_WIND_CACHE: dict[str, tuple[float, float, float]] = {}
@@ -103,6 +104,8 @@ _ECMWF_WIND_CACHE: dict[str, tuple[float, float, float]] = {}
 def get_snapshot_anchor_wind(snap: RealSnapshot) -> dict:
     """Return real meteorological anchor wind unit vector `(wx, wy)` (direction wind BLOWS
     TOWARD in map (x_east, y_north) coordinates), speed, gust, and provenance."""
+    if isinstance(snap.extra.get("anchor_wind"), dict):
+        return dict(snap.extra["anchor_wind"])
     if snap.event == "camp_fire_2018":
         # Jarbo Gap NE wind blowing toward SW (~235 deg compass bearing: WSW)
         az_rad = math.radians(235.0)
