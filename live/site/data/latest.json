@@ -1037,7 +1037,7 @@
   "firms:MODIS_NRT": {
    "bytes": null,
    "error": "no FIRMS map key (secret FIRMS_MAP_KEY empty, no key file)",
-   "fetched_utc": "2026-12-04T11:08:04Z",
+   "fetched_utc": "2026-12-04T11:41:31Z",
    "file": null,
    "http_status": 0,
    "ok": false,
@@ -1048,7 +1048,7 @@
   "firms:VIIRS_NOAA20_NRT": {
    "bytes": null,
    "error": "no FIRMS map key (secret FIRMS_MAP_KEY empty, no key file)",
-   "fetched_utc": "2026-12-04T11:08:04Z",
+   "fetched_utc": "2026-12-04T11:41:31Z",
    "file": null,
    "http_status": 0,
    "ok": false,
@@ -1059,7 +1059,7 @@
   "firms:VIIRS_NOAA21_NRT": {
    "bytes": null,
    "error": "no FIRMS map key (secret FIRMS_MAP_KEY empty, no key file)",
-   "fetched_utc": "2026-12-04T11:08:04Z",
+   "fetched_utc": "2026-12-04T11:41:31Z",
    "file": null,
    "http_status": 0,
    "ok": false,
@@ -1070,7 +1070,7 @@
   "firms:VIIRS_SNPP_NRT": {
    "bytes": null,
    "error": "no FIRMS map key (secret FIRMS_MAP_KEY empty, no key file)",
-   "fetched_utc": "2026-12-04T11:08:04Z",
+   "fetched_utc": "2026-12-04T11:41:31Z",
    "file": null,
    "http_status": 0,
    "ok": false,
@@ -1093,46 +1093,22 @@
    "url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.20261204/06/atmos/gfs.t06z.pgrb2.0p25.f006…f018"
   },
   "kfs": {
-   "bytes": 648,
-   "error": null,
-   "fetched_utc": "2026-12-04T11:08:03Z",
-   "file": "kfs.json",
-   "http_status": 200,
-   "ok": true,
-   "sha256": "87632ce5ae1bf1ad353621bd3a53f9716f2c1544db09737f14a8ff17f11b2c2c",
+   "bytes": null,
+   "error": "URLError: <urlopen error timed out>",
+   "fetched_utc": "2026-12-04T11:38:10Z",
+   "file": null,
+   "http_status": 0,
+   "ok": false,
+   "sha256": null,
    "source": "kfs",
    "url": "https://fd.forest.go.kr/ffas/pubConn/selectPublicFireShowList.do"
   }
  },
  "issue_hour_utc": "2026-12-04T11:00:00Z",
- "issue_kst": "2026-12-04 20:08",
- "issue_utc": "2026-12-04T11:08:00Z",
- "kfs_ok": true,
- "listed": [
-  {
-   "address": "충청북도 청주시 청원구 북이면 석화리",
-   "cause": {
-    "changes": [],
-    "first_reported_utc": "2026-12-04T06:39:33Z",
-    "first_seen_utc": "2026-12-04T07:07:00Z",
-    "ignition_points": null,
-    "source_fields": [],
-    "status": "not_reported",
-    "status_word": null,
-    "text": null
-   },
-   "contained_pct": null,
-   "id": "520724",
-   "in_scope": false,
-   "lat": 36.7231241246132,
-   "lgdng_cd": "4311431026",
-   "lon": 127.56212195569125,
-   "report_utc": "2026-12-04T06:39:33Z",
-   "status": "산불외종료",
-   "status_code": "05",
-   "step": "초기 대응"
-  }
- ],
+ "issue_kst": "2026-12-04 20:38",
+ "issue_utc": "2026-12-04T11:38:00Z",
+ "kfs_ok": false,
+ "listed": [],
  "notice": {
   "en": "Model output, advisory, not an official order; follow instructions from authorities. No official use is claimed.",
   "ko": "모델 출력 · 참고용 · 공식 명령 아님. 당국의 안내에 따르십시오. 공식 사용을 주장하지 않습니다."
@@ -1141,12 +1117,12 @@
  "regions": {},
  "run": {
   "commit": "d311d5f77e14fac91d5437302d9c1a19e965c4a4",
-  "compute_finished_utc": "2026-12-04T11:08:17Z",
+  "compute_finished_utc": "2026-12-04T11:41:32Z",
   "event": "workflow_dispatch",
-  "fetch_finished_utc": "2026-12-04T11:08:16Z",
+  "fetch_finished_utc": "2026-12-04T11:41:31Z",
   "replay": false,
   "trigger": "relay",
-  "workflow_run": "https://github.com/Sparkxt-0318/wildfireguardian/actions/runs/47322225713"
+  "workflow_run": "https://github.com/Sparkxt-0318/wildfireguardian/actions/runs/47326814451"
  },
  "schema": "wfg.live.record/1",
  "settings_sha256": "e7556c207f1f415fe51eee99cb1839c661b24c264c1f266a34e12b5f93161da1",
