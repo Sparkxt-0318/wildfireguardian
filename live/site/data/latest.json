@@ -1037,7 +1037,7 @@
   "firms:MODIS_NRT": {
    "bytes": null,
    "error": "no FIRMS map key (secret FIRMS_MAP_KEY empty, no key file)",
-   "fetched_utc": "2026-12-05T02:07:57Z",
+   "fetched_utc": "2026-12-05T02:38:06Z",
    "file": null,
    "http_status": 0,
    "ok": false,
@@ -1048,7 +1048,7 @@
   "firms:VIIRS_NOAA20_NRT": {
    "bytes": null,
    "error": "no FIRMS map key (secret FIRMS_MAP_KEY empty, no key file)",
-   "fetched_utc": "2026-12-05T02:07:57Z",
+   "fetched_utc": "2026-12-05T02:38:06Z",
    "file": null,
    "http_status": 0,
    "ok": false,
@@ -1059,7 +1059,7 @@
   "firms:VIIRS_NOAA21_NRT": {
    "bytes": null,
    "error": "no FIRMS map key (secret FIRMS_MAP_KEY empty, no key file)",
-   "fetched_utc": "2026-12-05T02:07:57Z",
+   "fetched_utc": "2026-12-05T02:38:06Z",
    "file": null,
    "http_status": 0,
    "ok": false,
@@ -1070,7 +1070,7 @@
   "firms:VIIRS_SNPP_NRT": {
    "bytes": null,
    "error": "no FIRMS map key (secret FIRMS_MAP_KEY empty, no key file)",
-   "fetched_utc": "2026-12-05T02:07:57Z",
+   "fetched_utc": "2026-12-05T02:38:06Z",
    "file": null,
    "http_status": 0,
    "ok": false,
@@ -1093,24 +1093,24 @@
    "url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.20261204/18/atmos/gfs.t18z.pgrb2.0p25.f006…f018"
   },
   "kfs": {
-   "bytes": 630,
+   "bytes": 676,
    "error": null,
-   "fetched_utc": "2026-12-05T02:07:56Z",
+   "fetched_utc": "2026-12-05T02:38:05Z",
    "file": "kfs.json",
    "http_status": 200,
    "ok": true,
-   "sha256": "0060bc13e2f0b248a14dd6c1773c99b9a2f32a19f04bb236a45d3bc8e0ef89c1",
+   "sha256": "6b0f74f5528a3304c9617293008673693d0f05bed75309f47cf63b69a8d81c26",
    "source": "kfs",
    "url": "https://fd.forest.go.kr/ffas/pubConn/selectPublicFireShowList.do"
   }
  },
  "issue_hour_utc": "2026-12-05T02:00:00Z",
- "issue_kst": "2026-12-05 11:07",
- "issue_utc": "2026-12-05T02:07:00Z",
+ "issue_kst": "2026-12-05 11:38",
+ "issue_utc": "2026-12-05T02:38:00Z",
  "kfs_ok": true,
  "listed": [
   {
-   "address": "경기도 포천시 관인면 탄동리",
+   "address": "경기도 포천시 관인면 초과리",
    "cause": {
     "changes": [],
     "first_reported_utc": "2026-12-05T01:53:19Z",
@@ -1124,12 +1124,12 @@
    "contained_pct": null,
    "id": "521004",
    "in_scope": false,
-   "lat": 38.15185791081929,
-   "lgdng_cd": "4165040024",
-   "lon": 127.24887480229059,
+   "lat": 38.150284411699126,
+   "lgdng_cd": "4165040023",
+   "lon": 127.24697043388672,
    "report_utc": "2026-12-05T01:53:19Z",
-   "status": "진화중",
-   "status_code": "02",
+   "status": "산불외종료",
+   "status_code": "05",
    "step": "초기 대응"
   }
  ],
@@ -1141,12 +1141,12 @@
  "regions": {},
  "run": {
   "commit": "d311d5f77e14fac91d5437302d9c1a19e965c4a4",
-  "compute_finished_utc": "2026-12-05T02:07:58Z",
+  "compute_finished_utc": "2026-12-05T02:38:07Z",
   "event": "workflow_dispatch",
-  "fetch_finished_utc": "2026-12-05T02:07:57Z",
+  "fetch_finished_utc": "2026-12-05T02:38:06Z",
   "replay": false,
   "trigger": "relay",
-  "workflow_run": "https://github.com/Sparkxt-0318/wildfireguardian/actions/runs/47465572034"
+  "workflow_run": "https://github.com/Sparkxt-0318/wildfireguardian/actions/runs/47468593908"
  },
  "schema": "wfg.live.record/1",
  "settings_sha256": "e7556c207f1f415fe51eee99cb1839c661b24c264c1f266a34e12b5f93161da1",
