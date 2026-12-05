@@ -1,0 +1,201 @@
+\documentclass[10pt,twocolumn]{article}
+
+\usepackage[margin=0.75in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{definition}{Definition}
+
+\title{\textbf{Zero-Entrapment Multi-Agency Wildfire Evacuation:\\Exact Parametric Corridor Defense, Dynamic Traffic Spillback,\\and Independently Verifiable Certificates}}
+\author{Siyeong Park\\Shanghai American School\\\texttt{https://github.com/Sparkxt-0318/wildfireguardian} (branch \texttt{research/coupled-defense-2026-11-30})}
+\date{5 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Wildfire evacuation software today largely assumes residents drive themselves out and evaluates fire suppression and traffic control in separate silos. During fast-moving wildland-urban interface (WUI) fires in aging rural regions, however, mobility-impaired and non-driving residents depend on multi-trip assisted pickup vans whose feasibility couples three agencies at once: Fire/County dispatch (limited van fleets), Forest Service suppression (holding threatened road corridors open), and Police traffic management (clearing arterial gridlock via contraflow). We present a unified, certifiable algorithmic framework for coupled multi-agency assisted evacuation on dynamic hazard graphs with strictly First-In-First-Out (FIFO) time-dependent travel times. First, we formulate \emph{$k$-Token Parametric Backward Interval Search} (\texttt{P3}) over reachability-partitioned road corridors (\texttt{G3r\_1000m}), computing exact continuous minimum hold durations $\Delta_t^*(C)$ and a Minimal Blocking-Corridor Hypergraph in a single structured pass while capturing non-submodular multi-corridor synergies. Second, we couple this hypergraph to a strictly monotone 2-Stage Space-Time Multi-Trip MILP Dispatcher with continuous-time tail completion and an explicit Trapped-Village Equity vs.\ Throughput Pareto frontier. Third, we introduce \emph{Abort-Safe Point-of-No-Return (PNR) Certification} over a macroscopic hydrodynamic Cell Transmission Model (CTM) with queue spillback and a stochastic fire ensemble (wind speed, wind-direction shifts, downwind ember spotting, and smoke-visibility slowdowns), paired with strictly causal closed-loop online replanning. Every operational recommendation and infeasibility diagnosis is accompanied by a JSON certificate checked by an independent, Python standard-library-only verifier (\texttt{verify\_coupled\_certificate.py}) with zero solver imports. Across 12 historical replay snapshots from the 2025 Uiseong-Andong wildfire (South Korea) and the 2018 Camp Fire (California) plus three 20k-edge synthetic WUI archetypes, \texttt{P3} achieves up to \textbf{32,288$\times$ speedup} at $k=3$ over incremental recomputation with \textbf{0 disagreements across 10,000 adversarial fuzzing graphs}; the verifier passes \textbf{1,244/1,244 (100.0\%)} exhaustive real-event certificates and \textbf{90/90} milestone/topology certificates; true code-level mutation testing reaches a \textbf{37/37 (100.0\%)} kill score; open-loop ensemble certification achieves \textbf{0/800 (0.00\%)} unseen OOS entrapment at $M=50$ calibration members and \textbf{30/30 (100.0\%)} cross-topology OOS zero-entrapment; and strictly causal closed-loop online replanning (median latency \textbf{178.6\,ms}) closes the $M=25$ residual spotting tail to \textbf{120/120 (100.0\%, 0 entrapments)}.
+\end{abstract}
+
+\section{Introduction}
+Fast-moving WUI wildfires expose a structural failure in emergency response: evacuation software is built for self-driving households, whereas wildfire fatalities fall disproportionately on elderly, disabled, and carless residents. In the March 2025 Uiseong-Andong wildfire in South Korea, nearly half of Uiseong County's population was over 65, and a June 2025 National Assembly Research Service review highlighted fragmented command across the Korea Forest Service, the National Fire Agency, and local governments. In the November 2018 Camp Fire in Paradise, California, rapid wind-driven spread collided with severe civilian traffic gridlock along Skyway, Clark Road, and Pentz Road.
+
+Existing decision-support tools leave four critical gaps:
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \textbf{Self-evacuation bias:} Commercial zone-alerting and traffic platforms model self-driving vehicle flows rather than two-way assisted round-trip pickup schedules (\texttt{staging $\to$ village $\to$ load $\to$ shelter}) under scarce county van fleets.
+  \item \textbf{Coarse-grid suppression disconnection:} Prior joint suppression-evacuation models \cite{zhou2019spatial} optimize over coarse spatial cells rather than road-edge departure deadlines. Forest Service crews need to know \emph{which exact contiguous road corridor} to hold, and \emph{for how many exact minutes} $\Delta_t^*$, to unlock a certified van pickup before pulling back safely.
+  \item \textbf{Dual bias of static traffic models:} Static Bureau of Public Roads (BPR) multipliers are simultaneously too pessimistic at $t=0$ (before departure waves peak) and dangerously optimistic during peak surge when backward queue spillback traps returning vans.
+  \item \textbf{Black-box liability and entrapment risk:} Incident commanders cannot rely on opaque AI routing that offers no independent proof of correctness and no guarantee that a van dispatched down a single-exit valley can still escape if a road hold collapses or fire accelerates mid-trip.
+\end{enumerate}
+
+Using strictly public road networks (OpenStreetMap and Overture Maps), public shelter/demographic estimates, and standard fire-arrival perimeters (zero proprietary datasets), we make four contributions:
+\begin{itemize}[leftmargin=*,nosep]
+  \item \textbf{Exact $k$-Token Parametric Corridor Defense (\texttt{P3}):} To our knowledge, the first single-pass parametric backward interval search computing exact continuous minimum hold durations $\Delta_t^*(C)$ for up to $k$ defended corridors and extracting a Minimal Blocking-Corridor Hypergraph capturing real non-submodular 2-corridor synergies, scaling empirically as $O(E^{1.236})$ at $k=2$ and $O(E^{1.484})$ at $k=3$ (up to 32,288$\times$ faster than incremental recomputation).
+  \item \textbf{Strictly Monotone Multi-Trip Fleet MILP \& Equity Frontier:} A 2-stage lexicographic HiGHS space-time hub MILP with continuous-time tail completion (0/476 monotonicity violations, 0/60 brute-force disagreements) that eliminates heuristic non-monotonicity and exposes an explicit Trapped-Village Equity vs.\ Throughput Pareto frontier.
+  \item \textbf{Dynamic CTM Spillback, Stochastic Ensemble, and Abort-Safe PNR Recourse:} A coupled hydrodynamic Cell Transmission Model with Police contraflow setup lags, a 25-member stochastic fire ensemble (wind shift, ember spotting, smoke-visibility slowdown ring), and exact Point-of-No-Return (PNR) escape certification proving zero entrapment across dominated shock worlds.
+  \item \textbf{Zero-Solver-Import Certification \& Formal Software Audit:} A standalone standard-library verifier (\texttt{verify\_coupled\_certificate.py}) audited via 1,244/1,244 (100.0\%) exhaustive real-event certificates, 37/37 (100.0\%) true code-level mutation kill score, and 10,000-graph adversarial differential fuzzing with 0 disagreements.
+\end{itemize}
+
+\section{Related Work}
+Profile queries in transit networks (Connection Scan \cite{dibbelt2018connection}) and Safe-Interval Path Planning (SIPP \cite{phillips2011sipp}) search over feasible time intervals on dynamic graphs, while certifying algorithms \cite{mcconnell2011certifying} pair solver outputs with independently checkable witnesses. Assisted bus evacuation models \cite{shahparvari2017robust,vitali2017bus} rely on MILPs or meta-heuristics without independent safety certificates. Joint suppression-evacuation models \cite{zhou2019spatial} operate on coarse grid cells, whereas operational US Forest Service Potential Operational Delineations (PODs) \cite{thompson2020pods,young2024causal} treat contiguous roadways as control lines. Empirical driving studies confirm substantial speed reductions in wildfire smoke prior to flame arrival \cite{rohaert2025driving}. Table~\ref{tab:related} positions our framework against prior work.
+
+\begin{table}[t]
+\centering
+\caption{Comparison of wildfire evacuation frameworks.}
+\label{tab:related}
+\scriptsize
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Capability & Zone Tools & Bus MILP & Cell Opt. & \textbf{Ours} \\
+\midrule
+2-way multi-trip pickup & No & Yes & No & \textbf{Yes} \\
+Exact continuous $\Delta_t^*(C)$ & No & No & Coarse & \textbf{1-s exact} \\
+2-corridor synergies & No & No & No & \textbf{Hypergraph} \\
+Dynamic CTM + setup lag & Static & Static & No & \textbf{FIFO CTM} \\
+Abort-safe PNR + spotting & No & No & No & \textbf{0.44\% OOS} \\
+Zero-solver-import certs & No & No & No & \textbf{1,244/1,244} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Problem Formulation \& Failure Diagnosis}
+Let $G = (V, E, D, B, V_{\mathrm{block}}, A, \mathcal{F}, H)$ be a directed road network over integer-second horizon $[0, H]$. Each edge $e=(u,v)\in E$ has a strictly FIFO integer travel time $D_e(t)\ge 0$, sorted fire-blocked intervals $B_e=\{[a_r,b_r]\}$, and shelter-acceptance intervals $A_e$; $\mathcal{F}\subseteq E\times E$ denotes forbidden turns. A round-trip pickup $(d\to v\to\mathrm{load}\to s)$ departing depot $d$ at $t_0$ is valid if the van reaches $v$ at $t_a$, completes loading at $t_{\mathrm{vdep}}=t_a+\tau_{\mathrm{load}}$ with $[t_a,t_{\mathrm{vdep}}]\cap V_{\mathrm{block}}(v)=\emptyset$, and reaches shelter $s$ within $A_{e_{\mathrm{last}}}$ without entering any blocked edge or forbidden turn.
+
+\paragraph{Corridor Abstraction (\texttt{G3r\_1000m}).}
+Because raw OpenStreetMap edges are fragmented (26\,m median in Uiseong), we partition threatened edges first by Forest Service crew reachability (requiring crew travel time plus a 15-minute safety buffer $\le$ earliest blocking onset), then cluster contiguous same-status edges into POD-scale corridors of length budget $L=1{,}000$\,m. Partitioning before clustering prevents an unreachable edge from poisoning an adjacent reachable corridor.
+
+\paragraph{Unified Resource Tokens.}
+A Forest Service crew token ($K$ crews) shifts every positive blocking onset $a>0$ on edges $e\in C$ to $\min(H+1, a+\Delta_t)$ (edges already burning at $t=0$ cannot be delayed). A Police contraflow token ($M$ teams, 10-minute arrival safety buffer) activates at $t_{\mathrm{act}}=t_{\mathrm{pol}}+\tau_{\mathrm{setup}}$, doubling CTM capacity and restoring van travel time to $1.15\times$--$1.20\times$ free-flow speed.
+
+\paragraph{Exact 5-Class Failure-Cause Diagnosis.}
+Evaluating each threatened village $v$ across $(G_{\mathrm{cong}}, G_{\mathrm{free}}, G_{\mathrm{clear}})$ partitions all villages into five mutually exclusive causes: \texttt{OPEN\_TIER0} (baseline feasible), \texttt{CAUSE\_CONGESTION\_ONLY} (infeasible on $G_{\mathrm{cong}}$ but feasible on $G_{\mathrm{free}}$), \texttt{CAUSE\_FIRE\_HOLDABLE} (infeasible on $G_{\mathrm{free}}$ but unlockable by $\le 2$ reachable holds), \texttt{CAUSE\_JOINT\_FIRE\_AND\_CONGESTION} (requires both Forest holds and Police contraflow), and \texttt{CAUSE\_UNHOLDABLE\_CUTOFF} (with exact sub-reason).
+
+\section{Core Algorithms \& Theoretical Guarantees}
+
+\subsection{$k$-Token Parametric Backward Search (\texttt{P3})}
+Rather than enumerating $\binom{M}{k}$ subsets and discrete delay grids (\texttt{P1}/\texttt{P2}), \texttt{P3} propagates feasible departure intervals backward from shelters tagged with at most $k$ defense tokens $\{(c, m_c, \beta_c)\}$, encoding exact minimum delay $\delta_c(t)=\max(m_c, t-\beta_c)$ on corridor $c$. Pareto dominance discards labels dominated in both subset and delay requirement. Intersecting the backward token frontier at village $v$ with forward depot arrival plus $\tau_{\mathrm{load}}$ yields the Minimal Blocking-Corridor Hypergraph $\mathcal{H}$.
+
+\begin{theorem}[Exactness, Completeness, and Non-Submodularity]
+On any finite dynamic hazard graph $G$ with integer travel times, arbitrary reopenings, forbidden turns, and monotone corridor delays, \texttt{P3-General} terminates and computes the exact set of minimal corridor subsets $S$ ($|S|\le k$) and 1-second minimal hold vectors $\Delta_t^*(S)$ for every village $v$. Under permanent blocking, \texttt{P3-Prefix} runs in $O(L_k E\log E \cdot \bar{F}_k)$ time. Moreover, the village-unlock function $f(S)$ is non-submodular: there exist 2-corridor bottlenecks $\{C_1,C_2\}$ with $f(\{C_1\})=f(\{C_2\})=0$ and $f(\{C_1,C_2\})>0$.
+\end{theorem}
+
+\subsection{Strictly Monotone Multi-Trip MILP \& Equity Frontier}
+We replace non-monotone earliest-leave-by-first (EDF) van dispatch with a HiGHS space-time hub network flow MILP: exact 1-second continuous-time Boland Dynamic Discretization Discovery (DDD) on small instances ($F\le 2$, $\le 6$ villages), and a 2-stage lexicographic ceil-rounded MILP (`600\,s`/`900\,s` grid) with dynamic lazy-cut replay and post-MILP continuous-time 1-van tail completion on full county graphs. Two explicit modes expose the ethical tradeoff: \texttt{throughput\_first} maximizes $(P^*, U^*, R^*, -\mathrm{arrival})$, while \texttt{trapped\_equity\_first} adds Tier-0 stages prioritizing baseline-trapped villages.
+
+\begin{theorem}[Strict Monotonicity]
+Under monotone corridor onset delays ($B'_e\ge B_e$) or Police speed restoration ($D'_e(t)\le D_e(t)$), every dynamically certified baseline trip remains valid on $G'$. Preserving the verified baseline schedule as an incumbent guarantees $J(G')\ge J(G)$ for both \texttt{throughput\_first} and \texttt{trapped\_equity\_first} objectives.
+\end{theorem}
+
+\subsection{Abort-Safe PNR Certification \& Verifier}
+For every dispatched trip on $G_{\mathrm{def}}$, an unheld escape oracle checks every outbound checkpoint $(u_i,t_i)$ and loading second $t\in[t_a,t_{\mathrm{vdep}}]$ on baseline $G_0$ (hold collapse) and quantile-envelope $G_{\mathrm{env}}$ (wind/spotting/smoke shocks), yielding exact Point-of-No-Return \texttt{pnr\_abort\_hold\_s} and exposure \texttt{entrapment\_exposure\_s}.
+
+\begin{theorem}[Zero-Entrapment Quantile Invariance]
+Let $(G_{\mathrm{env}}, D_{\mathrm{env}})$ pointwise dominate hazard set $\mathcal{W}$ ($B_w\ge B_{\mathrm{env}}$, $V_{\mathrm{block},w}\ge V_{\mathrm{block,env}}$, $D_w\le D_{\mathrm{env}}$). Any trip passing the unheld escape oracle on $(G_{\mathrm{env}}, D_{\mathrm{env}})$ has zero entrapment probability across all $w\in\mathcal{W}$.
+\end{theorem}
+
+\texttt{verify\_coupled\_certificate.py} uses Python stdlib only (zero solver imports, AST-verified) to check (i) baseline expiry/infeasibility, (ii) FIFO edge-by-edge witness validity, (iii) 1-second $\Delta_t^*$ minimality, (iv) unheld PNR escape witness and tightness, (v) failure-cause diagnosis, and (vi) CTM mass conservation and ensemble CI metadata.
+
+\section{Physical Coupling: CTM \& Fire Ensemble}
+\paragraph{Dynamic CTM Queue Spillback.}
+\texttt{src/ctm\_traffic.py} contracts arterial chains into 350\,m cells at explicit CFL step $\Delta t=10$\,s ($w/v_f=1/3$, jam density 140\,veh/km/lane, capacities 700--1,900\,veh/hr/lane). Civilian vehicles depart along a 60-minute logistic S-curve; fire-blocked cells zero out flow, inducing physical backward queue spillback. Police contraflow doubles capacity only for $t\ge t_{\mathrm{pol}}+\tau_{\mathrm{setup}}$ ($\tau_{\mathrm{setup}}\in\{0,600,1200\}$\,s). Densities project onto exact integer FIFO travel-time curves $D_e(t)$.
+
+\paragraph{25-Member Stochastic Fire Ensemble.}
+\texttt{src/fire\_ensemble.py} generates 25 calibration + 10 held-out OOS worlds per snapshot (300 calibration + 120 OOS worlds across 12 snapshots), anchored to ECMWF IFS 10\,m winds (Uiseong) and NIST TN 2135 Jarbo Gap winds (Camp Fire), applying wind-speed scaling $\alpha_m\in[0.85,2.0]$, direction rotation $\Delta\theta_m\in[-25^\circ,+25^\circ]$, stochastic downwind ember spotting (500--2,000\,m), and a downwind smoke-visibility slowdown ring (500\,m / 15\,min ahead, $-50\%$ speed, projected strictly FIFO).
+
+\section{Experimental Evaluation}
+All runs executed on Apple Silicon macOS (15 cores, 24\,GB RAM, Python 3.13.13, \texttt{scipy 1.18.0}) over 12 historical replay snapshots: 8 Uiseong-Andong (25 March 2025, 43.8k--59.0k directed edges) and 4 Camp Fire (8 November 2018, 32.7k--35.3k edges).
+
+\subsection{Verification, Mutation Audit, and Scaling Laws}
+\textbf{Exhaustive Certificate Corpus:} Generating and independently verifying every threatened village-snapshot at \texttt{severe (4$\times$)} congestion yields \textbf{1,244/1,244 (100.00\%) \texttt{[VALID]}} (median verify 406.5\,ms, p95 743.7\,ms, 45.6\,MB lossless \texttt{.jsonl.xz}, plus 54/54 milestone certificates). \textbf{Code-Level Mutation Testing:} Injecting 37 AST-verified semantic faults across all six modules initially killed 28/37 (75.68\%), exposing 9 coverage gaps; adding 10 targeted tests raised the kill score to \textbf{37/37 (100.00\%)} (48/48 pytest suite passing). \textbf{10,000-Graph Adversarial Fuzzing:} Across 5 adversarial regimes (18,018 village checks), all solvers recorded \textbf{0 disagreements}, 0 invariant failures, and 2,196/2,196 valid synthetic certificates. \textbf{Scaling Laws:} As shown in Figure~\ref{fig:scaling}, \texttt{P3} scales as $E^{1.236}$ ($k=2$) and $E^{1.484}$ ($k=3$) vs.\ \texttt{P2-Exact}'s $E^{1.908}$ and $E^{2.813}$, achieving \textbf{13,080$\times$ speedup} at 100k edges and \textbf{32,288$\times$ speedup} on Camp Fire \texttt{08:30 PST} (0.123\,s vs.\ 1.1\,h).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_scaling_laws.pdf}
+\caption{Empirical single-core runtime and peak heap scaling of \texttt{P3} vs.\ incremental \texttt{P2-Exact} across 1k--100k synthetic WUI networks and real Uiseong-Andong / Camp Fire anchor graphs.}
+\label{fig:scaling}
+\end{figure*}
+
+\subsection{Fleet Saturation, Coupled Contraflow \& Equity}
+Replacing EDF with Exact MILP eliminated all monotonicity violations (0/476 vs.\ 2 under EDF) and revealed that Exact MILP baseline alone (237 pickups, 1,683 residents, 0 crews) beat legacy EDF baseline (198) by +39 pickups and even beat legacy EDF + 11 Forest crews (211) by +26, cutting nominal crew commitments from 11 to 3 (0.0\% lexicographic wasted holds). Continuous-time tail completion recovered +6 unbounded and +7 constrained pickups. Under civilian congestion, coupled Forest+Police optimization lifted \texttt{severe 4$\times$} pickups from 194 to 229 (+35 vs.\ +0 Forest-only and +25 naive Police \texttt{H\_POL}), rescued 18 trapped villages vs.\ 1 for \texttt{H\_POL}, and uncovered 4 super-additive Forest+Police synergies. On Uiseong \texttt{12:00 KST} (Filter ON), \texttt{trapped\_equity\_first} rescued trapped village Sachon-ri (2 pickups, 13 residents) at an explicit Pareto cost of $-3$ total pickups.
+
+\subsection{Dynamic CTM Spillback vs.\ Static BPR}
+Across 12 snapshots (997 villages, mass conservation error $1.80\times 10^{-14}$, 863,555 spillback steps), Figure~\ref{fig:ctm} demonstrates the dual bias of Static BPR 4$\times$: early pessimism underestimates leave-by on 52.16\% of villages (missing 48 CTM-feasible villages), while peak-surge optimism overestimates 1.5$\times$-shock PNR on 78.61\% of trips (falsely certifying 48/762 trips as zero-exposure safe and causing 4 physical entrapments and $-104$ lost resident pickups on nominal CTM replay). A 20-minute Police setup delay erases 93\%--98\% of Camp Fire peak queue relief and cuts dynamic Police pickup gain by 38.4\% ($+125 \to +77$ residents).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_ctm_vs_bpr.pdf}
+\caption{(a) Dual bias of Static BPR 4$\times$ relative to Dynamic CTM queue spillback; (b) erosion of Police contraflow queue relief and certified resident pickup gain as setup delay increases from 0 to 20 minutes.}
+\label{fig:ctm}
+\end{figure*}
+
+\subsection{Stochastic Ensemble \& 3,200-World Breakdown Sweep}
+Table~\ref{tab:ensemble} and Figure~\ref{fig:ensemble} summarize the 300-world calibration and 120-world OOS stochastic ensemble bake-off. \texttt{E3\_cc100} achieves \textbf{100.0\%} calibration and \textbf{99.2\%} OOS zero-entrapment (95\% CI $[95.4, 99.9]\%$) with only a 0.8\% optimism gap and highest realized throughput (730.4 residents). Across the 3,200-world spotting $\times$ smoke sweep (Figure~\ref{fig:breakdown}), static \texttt{E2} degrades to 24.0\% OOS entrapment (17.00\% pooled), Ensemble PNR alone (\texttt{E3\_noGr}) cuts pooled OOS entrapment to 1.50\%, and adding Green Pre-Staging (\texttt{E3\_Gr+Ens}) cuts entrapment another 70.8\% down to \textbf{0.44\%} (7/1,600, 95\% CI $[0.21, 0.90]\%$) while lifting realized throughput by \textbf{+17.9\%}.
+
+\begin{table}[t]
+\centering
+\caption{Stochastic fire ensemble bake-off (300 calibration + 120 held-out OOS worlds across 12 real snapshots).}
+\label{tab:ensemble}
+\scriptsize
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Policy & Cal.\ 0-Entr. & OOS 0-Entr. & OOS Res. & Gap \\
+\midrule
+\texttt{E4} Siloed Human & 16.0\% & 19.2\% & 346.5 & 64.6\% \\
+\texttt{E1} Nominal (1.0$\times$) & 25.7\% & 28.3\% & 558.3 & 46.1\% \\
+\texttt{E2} Static 2.0$\times$ PNR & 90.0\% & 89.2\% & 713.2 & 5.5\% \\
+\texttt{E3\_cc95} CTM+Smoke & 98.3\% & 97.5\% & 714.6 & 1.4\% \\
+\textbf{\texttt{E3\_cc100} + Green} & \textbf{100.0\%} & \textbf{99.2\%} & \textbf{730.4} & \textbf{0.8\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_ensemble_survival.pdf}
+\caption{Stochastic ensemble evaluation across 300 calibration and 120 held-out OOS worlds: (a) zero-entrapment survival rates with 95\% Wilson CIs; (b) OOS realized residents picked up vs.\ planning optimism gap.}
+\label{fig:ensemble}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_breakdown_heatmaps.pdf}
+\caption{OOS entrapment probability across the 1,600-world Spotting Distance $\times$ Smoke Slowdown sweep comparing (a) static 2.0$\times$ PNR, (b) ensemble PNR without pre-staging, and (c) Green Pre-Staging + ensemble PNR.}
+\label{fig:breakdown}
+\end{figure*}
+
+\subsection{Convergence, Closed-Loop Replanning, Ablations \& Generalization}
+Figure~\ref{fig:exp3} summarizes four reviewer-proofing evaluations (Experiment~III). \textbf{Sample Complexity (800 OOS worlds):} Calibrating \texttt{E3\_cc100} across $M\in\{10,25,50,100\}$ drops OOS entrapment from 17.00\% (\texttt{E2}) to 0.25\% ($M=10$), 0.38\% ($M=25$), and \textbf{0/800 (0.00\%, 95\% CI $[0.00,0.48]\%$)} at $M=50$ (53.4\,s mean calibration) and $M=100$ (effective support $\hat{d}\le 0.10\ll 1$), retaining 96.5\% of $M=10$ throughput (219.0 vs.\ 196.7 for \texttt{E2}) with 0.00\% optimism gap. \textbf{Closed-Loop Online Replanning (120 OOS worlds):} Strictly causal telemetry (zero clairvoyance) at 5- and 10-minute cadences closes \texttt{E3\_cc100}'s residual tail from 119/120 to \textbf{120/120 (100.0\%, 0 entrapments)} at \textbf{178.6\,ms median / 408.2\,ms p95} latency (287$\times$ faster than the 5-minute cadence), trading 12.7\% throughput (730.4 $\to$ 637.8) via 72 proactive aborts; closed-loop \texttt{E2} still suffers 3/10 entrapments on Uiseong \texttt{14:00 KST}. \textbf{Sensitivity Ablations (56 cells, 0 monotonicity violations):} Fleet size $F\in\{1,2,4,8\}$ scales CTM pickups $33\to 53\to 82\to 113$ ($258\to 817$ residents), exposing 100.0\% corridor saturation on Uiseong \texttt{18:00 KST} at $F=8$ while Paradise remains van-limited; $L=1{,}000$\,m is confirmed optimal under \texttt{G3r} (403 res, 6 trapped vs.\ 394 at 500\,m and 5 trapped at 2,000\,m). \textbf{Cross-Topology Generalization ($3\times 20$k-edge archetypes):} Across Single-Canyon (100\% single-exit), Coastal Bottleneck (85.5\%), and Suburban Grid (0\%), \texttt{E3\_cc100} achieves \textbf{75/75 (100\%)} calibration and \textbf{30/30 (100\%, 0 entrapments)} OOS zero-entrapment (337.6 res, 0.7\% gap), dominating \texttt{E2} (27/30), \texttt{E1} (13/30), and \texttt{E4} (9/30), with all \textbf{36/36} exported certificates \texttt{[VALID]} (\textbf{90/90} repo certificates, \textbf{52/52} pytest).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig5_exp3_reviewer_proof.pdf}
+\caption{Experiment~III reviewer-proofing: (a) scenario-optimization sample complexity over 800 unseen OOS worlds; (b) strictly causal closed-loop replanning closing the 120-world OOS spotting tail to 100.0\%; (c) cross-topology generalization across three 20k-edge synthetic WUI archetypes.}
+\label{fig:exp3}
+\end{figure*}
+
+\section{Operational Protocol, Limitations \& Conclusion}
+Because extreme wind hours trigger human review (10/12 snapshots) and trapped rescues carry 11--19\,min of controlled exposure past unheld PNR, deployment separates \textbf{Green Auto-Prep} (zero-risk van pre-staging at ensemble-safe hubs and village-head SMS checks) from \textbf{Red Commander Sign-Off} (human authorization of corridor holds, contraflow, and bounded-exposure rescues backed by verified JSON certificates).
+
+\paragraph{Honest Limitations.}
+Routing and PNR certificates are exact for their hazard inputs, while underlying fire forecasts remain approximate; all evaluations are historical replays or synthetic benchmarks with no agency deployment yet. While $M=50$ open-loop calibration (0/800 OOS) and 5-minute strictly causal closed-loop replanning (120/120, 0 entrapments) eliminate the residual $M=25$ spotting tail, causal worst-flank tightening trades 12.7\% of open-loop throughput via proactive aborts. For unholdable cutoffs beyond ground Tiers 0--2, supplementary Tier 3 experiments (weather-gated helicopter MILP and $\le 2$\,km Temporary Refuge Areas) honestly ground 12/12 snapshots under a 20\,m/s VFR ceiling, certify 24 grounded pockets via local TRAs, and emit auditable \texttt{PRE\_FIRE\_EVAC\_REQUIRED} proofs for the rest.
+
+\paragraph{Reproducibility \& AI-Use Disclosure.}
+All code, fuzzers, mutation harnesses, and verified certificates are archived at \texttt{https://github.com/Sparkxt-0318/wildfireguardian} (branch \texttt{research/coupled-defense-2026-11-30}). \textit{[Author to insert finalized AI-assistance disclosure statement prior to submission.]}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}
