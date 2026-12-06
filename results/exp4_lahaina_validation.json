@@ -1,0 +1,2543 @@
+{
+  "experiment": "Experiment IV Part A: 8 August 2023 Lahaina, Maui Wildfire (Coastal Grass-Wind Biome)",
+  "snapshots_evaluated": [
+    "15:00",
+    "15:20",
+    "15:40"
+  ],
+  "n_cal_per_snapshot": 25,
+  "n_oos_per_snapshot": 20,
+  "aggregate_75_cal_worlds": {
+    "E4_siloed_human": {
+      "worlds_total": 75,
+      "zero_entrapment_worlds": 22,
+      "entrapped_worlds": 53,
+      "zero_entrapment_rate": 0.29333,
+      "zero_entrapment_ci95": [
+        0.2024,
+        0.4044
+      ],
+      "total_entrapments": 57,
+      "total_safe_aborts": 74,
+      "safe_aborts_proactive": 0,
+      "total_trips_simulated": 725,
+      "crew_reachable_worlds": 0,
+      "crew_reachable_rate": 0.0,
+      "crew_reachable_ci95": [
+        0.0,
+        0.04872
+      ],
+      "planned_residents_sum_3snaps": 232,
+      "realized_residents_mean_sum_3snaps": 134.08,
+      "optimism_gap_pct": 42.21,
+      "replan_latency_median_ms": 0.0,
+      "replan_latency_p95_ms": 0.0,
+      "replan_latency_max_ms": 0.0
+    },
+    "E1_det_nominal": {
+      "worlds_total": 75,
+      "zero_entrapment_worlds": 48,
+      "entrapped_worlds": 27,
+      "zero_entrapment_rate": 0.64,
+      "zero_entrapment_ci95": [
+        0.52701,
+        0.73935
+      ],
+      "total_entrapments": 27,
+      "total_safe_aborts": 64,
+      "safe_aborts_proactive": 0,
+      "total_trips_simulated": 850,
+      "crew_reachable_worlds": 65,
+      "crew_reachable_rate": 0.86667,
+      "crew_reachable_ci95": [
+        0.77167,
+        0.92593
+      ],
+      "planned_residents_sum_3snaps": 272,
+      "realized_residents_mean_sum_3snaps": 181.44,
+      "optimism_gap_pct": 33.29,
+      "replan_latency_median_ms": 0.0,
+      "replan_latency_p95_ms": 0.0,
+      "replan_latency_max_ms": 0.0
+    },
+    "E2_sprint6_3speed": {
+      "worlds_total": 75,
+      "zero_entrapment_worlds": 73,
+      "entrapped_worlds": 2,
+      "zero_entrapment_rate": 0.97333,
+      "zero_entrapment_ci95": [
+        0.90789,
+        0.99266
+      ],
+      "total_entrapments": 2,
+      "total_safe_aborts": 2,
+      "safe_aborts_proactive": 0,
+      "total_trips_simulated": 200,
+      "crew_reachable_worlds": 75,
+      "crew_reachable_rate": 1.0,
+      "crew_reachable_ci95": [
+        0.95128,
+        1.0
+      ],
+      "planned_residents_sum_3snaps": 60,
+      "realized_residents_mean_sum_3snaps": 58.24,
+      "optimism_gap_pct": 2.93,
+      "replan_latency_median_ms": 0.0,
+      "replan_latency_p95_ms": 0.0,
+      "replan_latency_max_ms": 0.0
+    },
+    "E3_cc95_ctm_smoke": {
+      "worlds_total": 75,
+      "zero_entrapment_worlds": 75,
+      "entrapped_worlds": 0,
+      "zero_entrapment_rate": 1.0,
+      "zero_entrapment_ci95": [
+        0.95128,
+        1.0
+      ],
+      "total_entrapments": 0,
+      "total_safe_aborts": 2,
+      "safe_aborts_proactive": 0,
+      "total_trips_simulated": 150,
+      "crew_reachable_worlds": 74,
+      "crew_reachable_rate": 0.98667,
+      "crew_reachable_ci95": [
+        0.92827,
+        0.99764
+      ],
+      "planned_residents_sum_3snaps": 48,
+      "realized_residents_mean_sum_3snaps": 47.36,
+      "optimism_gap_pct": 1.33,
+      "replan_latency_median_ms": 0.0,
+      "replan_latency_p95_ms": 0.0,
+      "replan_latency_max_ms": 0.0
+    },
+    "E3_cc100_ctm_smoke": {
+      "worlds_total": 75,
+      "zero_entrapment_worlds": 75,
+      "entrapped_worlds": 0,
+      "zero_entrapment_rate": 1.0,
+      "zero_entrapment_ci95": [
+        0.95128,
+        1.0
+      ],
+      "total_entrapments": 0,
+      "total_safe_aborts": 0,
+      "safe_aborts_proactive": 0,
+      "total_trips_simulated": 150,
+      "crew_reachable_worlds": 75,
+      "crew_reachable_rate": 1.0,
+      "crew_reachable_ci95": [
+        0.95128,
+        1.0
+      ],
+      "planned_residents_sum_3snaps": 44,
+      "realized_residents_mean_sum_3snaps": 44.0,
+      "optimism_gap_pct": 0.0,
+      "replan_latency_median_ms": 0.0,
+      "replan_latency_p95_ms": 0.0,
+      "replan_latency_max_ms": 0.0
+    }
+  },
+  "aggregate_60_oos_worlds": {
+    "E4_siloed_human": {
+      "worlds_total": 60,
+      "zero_entrapment_worlds": 15,
+      "entrapped_worlds": 45,
+      "zero_entrapment_rate": 0.25,
+      "zero_entrapment_ci95": [
+        0.15777,
+        0.37232
+      ],
+      "total_entrapments": 49,
+      "total_safe_aborts": 62,
+      "safe_aborts_proactive": 0,
+      "total_trips_simulated": 580,
+      "crew_reachable_worlds": 0,
+      "crew_reachable_rate": 0.0,
+      "crew_reachable_ci95": [
+        0.0,
+        0.06017
+      ],
+      "planned_residents_sum_3snaps": 232,
+      "realized_residents_mean_sum_3snaps": 129.2,
+      "optimism_gap_pct": 44.31,
+      "replan_latency_median_ms": 0.0,
+      "replan_latency_p95_ms": 0.0,
+      "replan_latency_max_ms": 0.0
+    },
+    "E1_det_nominal": {
+      "worlds_total": 60,
+      "zero_entrapment_worlds": 36,
+      "entrapped_worlds": 24,
+      "zero_entrapment_rate": 0.6,
+      "zero_entrapment_ci95": [
+        0.47366,
+        0.71431
+      ],
+      "total_entrapments": 25,
+      "total_safe_aborts": 49,
+      "safe_aborts_proactive": 0,
+      "total_trips_simulated": 680,
+      "crew_reachable_worlds": 54,
+      "crew_reachable_rate": 0.9,
+      "crew_reachable_ci95": [
+        0.79851,
+        0.95336
+      ],
+      "planned_residents_sum_3snaps": 272,
+      "realized_residents_mean_sum_3snaps": 175.2,
+      "optimism_gap_pct": 35.59,
+      "replan_latency_median_ms": 0.0,
+      "replan_latency_p95_ms": 0.0,
+      "replan_latency_max_ms": 0.0
+    },
+    "E2_sprint6_3speed": {
+      "worlds_total": 60,
+      "zero_entrapment_worlds": 58,
+      "entrapped_worlds": 2,
+      "zero_entrapment_rate": 0.96667,
+      "zero_entrapment_ci95": [
+        0.88636,
+        0.99081
+      ],
+      "total_entrapments": 2,
+      "total_safe_aborts": 3,
+      "safe_aborts_proactive": 0,
+      "total_trips_simulated": 160,
+      "crew_reachable_worlds": 60,
+      "crew_reachable_rate": 1.0,
+      "crew_reachable_ci95": [
+        0.93983,
+        1.0
+      ],
+      "planned_residents_sum_3snaps": 60,
+      "realized_residents_mean_sum_3snaps": 57.6,
+      "optimism_gap_pct": 4.0,
+      "replan_latency_median_ms": 0.0,
+      "replan_latency_p95_ms": 0.0,
+      "replan_latency_max_ms": 0.0
+    },
+    "E3_cc95_ctm_smoke": {
+      "worlds_total": 60,
+      "zero_entrapment_worlds": 60,
+      "entrapped_worlds": 0,
+      "zero_entrapment_rate": 1.0,
+      "zero_entrapment_ci95": [
+        0.93983,
+        1.0
+      ],
+      "total_entrapments": 0,
+      "total_safe_aborts": 4,
+      "safe_aborts_proactive": 0,
+      "total_trips_simulated": 120,
+      "crew_reachable_worlds": 58,
+      "crew_reachable_rate": 0.96667,
+      "crew_reachable_ci95": [
+        0.88636,
+        0.99081
+      ],
+      "planned_residents_sum_3snaps": 48,
+      "realized_residents_mean_sum_3snaps": 46.4,
+      "optimism_gap_pct": 3.33,
+      "replan_latency_median_ms": 0.0,
+      "replan_latency_p95_ms": 0.0,
+      "replan_latency_max_ms": 0.0
+    },
+    "E3_cc100_ctm_smoke": {
+      "worlds_total": 60,
+      "zero_entrapment_worlds": 60,
+      "entrapped_worlds": 0,
+      "zero_entrapment_rate": 1.0,
+      "zero_entrapment_ci95": [
+        0.93983,
+        1.0
+      ],
+      "total_entrapments": 0,
+      "total_safe_aborts": 0,
+      "safe_aborts_proactive": 0,
+      "total_trips_simulated": 120,
+      "crew_reachable_worlds": 60,
+      "crew_reachable_rate": 1.0,
+      "crew_reachable_ci95": [
+        0.93983,
+        1.0
+      ],
+      "planned_residents_sum_3snaps": 44,
+      "realized_residents_mean_sum_3snaps": 44.0,
+      "optimism_gap_pct": 0.0,
+      "replan_latency_median_ms": 0.0,
+      "replan_latency_p95_ms": 0.0,
+      "replan_latency_max_ms": 0.0
+    },
+    "ClosedLoop_E2_300s": {
+      "worlds_total": 60,
+      "zero_entrapment_worlds": 59,
+      "entrapped_worlds": 1,
+      "zero_entrapment_rate": 0.98333,
+      "zero_entrapment_ci95": [
+        0.91145,
+        0.99705
+      ],
+      "total_entrapments": 1,
+      "total_safe_aborts": 4,
+      "safe_aborts_proactive": 3,
+      "total_trips_simulated": 160,
+      "crew_reachable_worlds": 60,
+      "crew_reachable_rate": 1.0,
+      "crew_reachable_ci95": [
+        0.93983,
+        1.0
+      ],
+      "planned_residents_sum_3snaps": 60,
+      "realized_residents_mean_sum_3snaps": 61.2,
+      "optimism_gap_pct": -2.0,
+      "replan_latency_median_ms": 13.98,
+      "replan_latency_p95_ms": 48.02,
+      "replan_latency_max_ms": 66.95
+    },
+    "ClosedLoop_E3_300s": {
+      "worlds_total": 60,
+      "zero_entrapment_worlds": 60,
+      "entrapped_worlds": 0,
+      "zero_entrapment_rate": 1.0,
+      "zero_entrapment_ci95": [
+        0.93983,
+        1.0
+      ],
+      "total_entrapments": 0,
+      "total_safe_aborts": 4,
+      "safe_aborts_proactive": 4,
+      "total_trips_simulated": 120,
+      "crew_reachable_worlds": 60,
+      "crew_reachable_rate": 1.0,
+      "crew_reachable_ci95": [
+        0.93983,
+        1.0
+      ],
+      "planned_residents_sum_3snaps": 44,
+      "realized_residents_mean_sum_3snaps": 47.4,
+      "optimism_gap_pct": -7.73,
+      "replan_latency_median_ms": 10.85,
+      "replan_latency_p95_ms": 43.51,
+      "replan_latency_max_ms": 60.52
+    }
+  },
+  "certificates_summary": {
+    "total": 18,
+    "passed": 18,
+    "failed": 0,
+    "verify_s_median": 0.0559,
+    "verify_s_max": 0.1086
+  },
+  "snapshots": [
+    {
+      "issue_hhmm": "15:00",
+      "snapshot_id": "lahaina_20230808_1500HST",
+      "issue_label": "2023-08-08 15:00 HST",
+      "data_source": "osm_overpass_fsri_phase1_rbf",
+      "anchor_wind": {
+        "wx": -0.90631,
+        "wy": -0.42262,
+        "azimuth_toward_deg": 245.0,
+        "wind_speed_ms": 19.38,
+        "wind_gust_ms": 28.5,
+        "source": "nws_fsri_hurricane_dora_ene_to_wsw_downslope"
+      },
+      "topology_metrics": {
+        "n_nodes": 3156,
+        "n_directed_edges": 7878,
+        "n_intersections_deg_ge_3": 1821,
+        "mean_out_degree": 2.496,
+        "n_villages": 45,
+        "n_shelters": 15,
+        "single_exit_villages": 9,
+        "single_exit_ratio": 0.2,
+        "n_corridors_g3r_1000m": 104,
+        "n_defendable_corridors": 104,
+        "pct_edges_fire_affected": 12.64
+      },
+      "pipeline_timings_s": {
+        "g3r_1000m": 0.0147,
+        "p3_k2": 0.0199,
+        "ctm": 0.0661,
+        "exact_milp": 4.1716
+      },
+      "diagnosis_by_stress": {
+        "mild": {
+          "total_villages_checked": 45,
+          "threatened_total": 45,
+          "threatened_active_nonburning": 44,
+          "counts_all_threatened": {
+            "OPEN_TIER0": 38,
+            "CAUSE_CONGESTION_ONLY": 1,
+            "CAUSE_FIRE_HOLDABLE": 0,
+            "CAUSE_JOINT_FIRE_AND_CONGESTION": 0,
+            "CAUSE_UNHOLDABLE_CUTOFF": 6
+          },
+          "counts_active_threatened": {
+            "OPEN_TIER0": 38,
+            "CAUSE_CONGESTION_ONLY": 1,
+            "CAUSE_FIRE_HOLDABLE": 0,
+            "CAUSE_JOINT_FIRE_AND_CONGESTION": 0,
+            "CAUSE_UNHOLDABLE_CUTOFF": 5
+          },
+          "unholdable_sub_reasons": {
+            "VILLAGE_BURNS_BEFORE_VAN_LOADING": 4,
+            "ALREADY_BURNING_AT_T0": 1,
+            "CREW_UNREACHABLE_BEFORE_FIRE": 1
+          },
+          "wall_s": 0.103
+        },
+        "severe": {
+          "total_villages_checked": 45,
+          "threatened_total": 45,
+          "threatened_active_nonburning": 44,
+          "counts_all_threatened": {
+            "OPEN_TIER0": 37,
+            "CAUSE_CONGESTION_ONLY": 2,
+            "CAUSE_FIRE_HOLDABLE": 0,
+            "CAUSE_JOINT_FIRE_AND_CONGESTION": 0,
+            "CAUSE_UNHOLDABLE_CUTOFF": 6
+          },
+          "counts_active_threatened": {
+            "OPEN_TIER0": 37,
+            "CAUSE_CONGESTION_ONLY": 2,
+            "CAUSE_FIRE_HOLDABLE": 0,
+            "CAUSE_JOINT_FIRE_AND_CONGESTION": 0,
+            "CAUSE_UNHOLDABLE_CUTOFF": 5
+          },
+          "unholdable_sub_reasons": {
+            "VILLAGE_BURNS_BEFORE_VAN_LOADING": 4,
+            "ALREADY_BURNING_AT_T0": 1,
+            "CREW_UNREACHABLE_BEFORE_FIRE": 1
+          },
+          "wall_s": 0.1153
+        },
+        "gridlock": {
+          "total_villages_checked": 45,
+          "threatened_total": 45,
+          "threatened_active_nonburning": 44,
+          "counts_all_threatened": {
+            "OPEN_TIER0": 33,
+            "CAUSE_CONGESTION_ONLY": 6,
+            "CAUSE_FIRE_HOLDABLE": 0,
+            "CAUSE_JOINT_FIRE_AND_CONGESTION": 0,
+            "CAUSE_UNHOLDABLE_CUTOFF": 6
+          },
+          "counts_active_threatened": {
+            "OPEN_TIER0": 33,
+            "CAUSE_CONGESTION_ONLY": 6,
+            "CAUSE_FIRE_HOLDABLE": 0,
+            "CAUSE_JOINT_FIRE_AND_CONGESTION": 0,
+            "CAUSE_UNHOLDABLE_CUTOFF": 5
+          },
+          "unholdable_sub_reasons": {
+            "VILLAGE_BURNS_BEFORE_VAN_LOADING": 4,
+            "ALREADY_BURNING_AT_T0": 1,
+            "CREW_UNREACHABLE_BEFORE_FIRE": 1
+          },
+          "wall_s": 0.1798
+        }
+      },
+      "ctm_physics_base": {
+        "n_cells": 138,
+        "total_demand_vehicles": 7818.55,
+        "total_injected_vehicles": 6713.77,
+        "total_arrived_vehicles": 2895.88,
+        "fire_stranded_vehicles": 3231.35,
+        "max_mass_conservation_rel_err": 6.637886161653456e-15,
+        "spillback_junction_steps": 16816,
+        "spillback_cells_count": 98,
+        "peak_network_queue_vehicles": 4235.52,
+        "peak_queue_time_s": 2940,
+        "mean_peak_multiplier_loaded": 6.778,
+        "max_travel_time_multiplier": 8.0
+      },
+      "ctm_police_setup_delays": {
+        "0": {
+          "setup_delay_s": 0,
+          "peak_queue_vehicles": 3384.48,
+          "peak_queue_reduction_pct": 20.09,
+          "arrived_vehicles": 4864.1,
+          "spillback_junction_steps": 10760,
+          "mass_err": 9.076293323077174e-15,
+          "feasible_threatened": 34,
+          "unlocked_vs_ctm_base": 1,
+          "pickups_residents": 60
+        },
+        "600": {
+          "setup_delay_s": 600,
+          "peak_queue_vehicles": 3528.82,
+          "peak_queue_reduction_pct": 16.69,
+          "arrived_vehicles": 4544.78,
+          "spillback_junction_steps": 11527,
+          "mass_err": 8.398958000459474e-15,
+          "feasible_threatened": 33,
+          "unlocked_vs_ctm_base": 0,
+          "pickups_residents": 64
+        },
+        "1200": {
+          "setup_delay_s": 1200,
+          "peak_queue_vehicles": 3762.4,
+          "peak_queue_reduction_pct": 11.17,
+          "arrived_vehicles": 3972.59,
+          "spillback_junction_steps": 12496,
+          "mass_err": 6.773353226176996e-15,
+          "feasible_threatened": 33,
+          "unlocked_vs_ctm_base": 0,
+          "pickups_residents": 64
+        }
+      },
+      "feasibility_threatened": {
+        "n_threatened": 39,
+        "free_flow": 34,
+        "bpr_4x": 32,
+        "bpr_6x": 28,
+        "ctm_base": 33
+      },
+      "named_corridors_ctm": [
+        {
+          "corridor": "Honoapiilani Highway",
+          "directed_edges": 342,
+          "approx_centerline_km": 61.29,
+          "edges_fire_affected": 84,
+          "edges_burning_t0": 0,
+          "earliest_block_s": 1816,
+          "ctm_loaded_cells": 39,
+          "ctm_peak_density_ratio_base": 1.0,
+          "ctm_peak_density_ratio_pol600": 1.0,
+          "ctm_peak_tt_mult_base": 8.0,
+          "ctm_peak_tt_mult_pol600": 7.6,
+          "ctm_mean_loaded_tt_mult_base": 6.77,
+          "gridlock_reproduced": true
+        },
+        {
+          "corridor": "Lahaina Bypass",
+          "directed_edges": 82,
+          "approx_centerline_km": 8.87,
+          "edges_fire_affected": 64,
+          "edges_burning_t0": 0,
+          "earliest_block_s": 370,
+          "ctm_loaded_cells": 21,
+          "ctm_peak_density_ratio_base": 1.0,
+          "ctm_peak_density_ratio_pol600": 1.0,
+          "ctm_peak_tt_mult_base": 8.0,
+          "ctm_peak_tt_mult_pol600": 8.0,
+          "ctm_mean_loaded_tt_mult_base": 4.38,
+          "gridlock_reproduced": true
+        },
+        {
+          "corridor": "Keawe Street",
+          "directed_edges": 44,
+          "approx_centerline_km": 1.56,
+          "edges_fire_affected": 44,
+          "edges_burning_t0": 0,
+          "earliest_block_s": 1478,
+          "ctm_loaded_cells": 7,
+          "ctm_peak_density_ratio_base": 1.0,
+          "ctm_peak_density_ratio_pol600": 0.209,
+          "ctm_peak_tt_mult_base": 7.5,
+          "ctm_peak_tt_mult_pol600": 1.0,
+          "ctm_mean_loaded_tt_mult_base": 2.81,
+          "gridlock_reproduced": true
+        },
+        {
+          "corridor": "Papalaua Street",
+          "directed_edges": 8,
+          "approx_centerline_km": 0.44,
+          "edges_fire_affected": 8,
+          "edges_burning_t0": 0,
+          "earliest_block_s": 1877,
+          "ctm_loaded_cells": 1,
+          "ctm_peak_density_ratio_base": 1.0,
+          "ctm_peak_density_ratio_pol600": 0.0,
+          "ctm_peak_tt_mult_base": 7.56,
+          "ctm_peak_tt_mult_pol600": 1.0,
+          "ctm_mean_loaded_tt_mult_base": 7.53,
+          "gridlock_reproduced": true
+        },
+        {
+          "corridor": "Front Street",
+          "directed_edges": 44,
+          "approx_centerline_km": 4.39,
+          "edges_fire_affected": 44,
+          "edges_burning_t0": 0,
+          "earliest_block_s": 2599,
+          "ctm_loaded_cells": 0,
+          "ctm_peak_density_ratio_base": 0.0,
+          "ctm_peak_density_ratio_pol600": 0.0,
+          "ctm_peak_tt_mult_base": 1.0,
+          "ctm_peak_tt_mult_pol600": 1.0,
+          "ctm_mean_loaded_tt_mult_base": 1.0,
+          "gridlock_reproduced": false
+        },
+        {
+          "corridor": "Lahainaluna Road",
+          "directed_edges": 38,
+          "approx_centerline_km": 2.29,
+          "edges_fire_affected": 38,
+          "edges_burning_t0": 2,
+          "earliest_block_s": 0,
+          "ctm_loaded_cells": 5,
+          "ctm_peak_density_ratio_base": 0.962,
+          "ctm_peak_density_ratio_pol600": 0.796,
+          "ctm_peak_tt_mult_base": 7.5,
+          "ctm_peak_tt_mult_pol600": 7.5,
+          "ctm_mean_loaded_tt_mult_base": 3.16,
+          "gridlock_reproduced": true
+        }
+      ],
+      "e3_green_hubs": [
+        {
+          "node": 583,
+          "name": "Honokowai Beach Park Safe Zone (North)"
+        },
+        {
+          "node": 1413,
+          "name": "Maui Preparatory Academy (Napili North)"
+        }
+      ],
+      "calibration_25w": {
+        "E4_siloed_human": {
+          "worlds": 25,
+          "zero_entrapment_worlds": 12,
+          "entrapped_worlds": 13,
+          "zero_entrapment_rate": 0.48,
+          "zero_entrapment_ci95": [
+            0.30031,
+            0.66501
+          ],
+          "total_entrapments": 16,
+          "total_safe_aborts": 29,
+          "safe_aborts_proactive": 0,
+          "total_trips_simulated": 200,
+          "crew_reachable_worlds": 0,
+          "crew_reachable_rate": 0.0,
+          "crew_reachable_ci95": [
+            0.0,
+            0.13319
+          ],
+          "planned_residents": 64,
+          "realized_residents_mean": 28.48,
+          "realized_residents_min": 0,
+          "realized_residents_max": 64,
+          "replan_latency_median_ms": 0.0,
+          "replan_latency_p95_ms": 0.0,
+          "replan_latency_max_ms": 0.0
+        },
+        "E1_det_nominal": {
+          "worlds": 25,
+          "zero_entrapment_worlds": 20,
+          "entrapped_worlds": 5,
+          "zero_entrapment_rate": 0.8,
+          "zero_entrapment_ci95": [
+            0.60869,
+            0.91139
+          ],
+          "total_entrapments": 5,
+          "total_safe_aborts": 20,
+          "safe_aborts_proactive": 0,
+          "total_trips_simulated": 350,
+          "crew_reachable_worlds": 15,
+          "crew_reachable_rate": 0.6,
+          "crew_reachable_ci95": [
+            0.40739,
+            0.76597
+          ],
+          "planned_residents": 112,
+          "realized_residents_mean": 87.36,
+          "realized_residents_min": 72,
+          "realized_residents_max": 112,
+          "replan_latency_median_ms": 0.0,
+          "replan_latency_p95_ms": 0.0,
+          "replan_latency_max_ms": 0.0
+        },
+        "E2_sprint6_3speed": {
+          "worlds": 25,
+          "zero_entrapment_worlds": 23,
+          "entrapped_worlds": 2,
+          "zero_entrapment_rate": 0.92,
+          "zero_entrapment_ci95": [
+            0.75034,
+            0.97778
+          ],
+          "total_entrapments": 2,
+          "total_safe_aborts": 2,
+          "safe_aborts_proactive": 0,
+          "total_trips_simulated": 100,
+          "crew_reachable_worlds": 25,
+          "crew_reachable_rate": 1.0,
+          "crew_reachable_ci95": [
+            0.86681,
+            1.0
+          ],
+          "planned_residents": 28,
+          "realized_residents_mean": 26.24,
+          "realized_residents_min": 16,
+          "realized_residents_max": 28,
+          "replan_latency_median_ms": 0.0,
+          "replan_latency_p95_ms": 0.0,
+          "replan_latency_max_ms": 0.0
+        },
+        "E3_cc95_ctm_smoke": {
+          "worlds": 25,
+          "zero_entrapment_worlds": 25,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.86681,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "total_safe_aborts": 1,
+          "safe_aborts_proactive": 0,
+          "total_trips_simulated": 50,
+          "crew_reachable_worlds": 25,
+          "crew_reachable_rate": 1.0,
+          "crew_reachable_ci95": [
+            0.86681,
+            1.0
+          ],
+          "planned_residents": 16,
+          "realized_residents_mean": 15.68,
+          "realized_residents_min": 8,
+          "realized_residents_max": 16,
+          "replan_latency_median_ms": 0.0,
+          "replan_latency_p95_ms": 0.0,
+          "replan_latency_max_ms": 0.0
+        },
+        "E3_cc100_ctm_smoke": {
+          "worlds": 25,
+          "zero_entrapment_worlds": 25,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.86681,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "total_safe_aborts": 0,
+          "safe_aborts_proactive": 0,
+          "total_trips_simulated": 50,
+          "crew_reachable_worlds": 25,
+          "crew_reachable_rate": 1.0,
+          "crew_reachable_ci95": [
+            0.86681,
+            1.0
+          ],
+          "planned_residents": 12,
+          "realized_residents_mean": 12.0,
+          "realized_residents_min": 12,
+          "realized_residents_max": 12,
+          "replan_latency_median_ms": 0.0,
+          "replan_latency_p95_ms": 0.0,
+          "replan_latency_max_ms": 0.0
+        }
+      },
+      "oos_20w": {
+        "E4_siloed_human": {
+          "worlds": 20,
+          "zero_entrapment_worlds": 10,
+          "entrapped_worlds": 10,
+          "zero_entrapment_rate": 0.5,
+          "zero_entrapment_ci95": [
+            0.2993,
+            0.7007
+          ],
+          "total_entrapments": 11,
+          "total_safe_aborts": 28,
+          "safe_aborts_proactive": 0,
+          "total_trips_simulated": 160,
+          "crew_reachable_worlds": 0,
+          "crew_reachable_rate": 0.0,
+          "crew_reachable_ci95": [
+            0.0,
+            0.16113
+          ],
+          "planned_residents": 64,
+          "realized_residents_mean": 30.8,
+          "realized_residents_min": 0,
+          "realized_residents_max": 64,
+          "replan_latency_median_ms": 0.0,
+          "replan_latency_p95_ms": 0.0,
+          "replan_latency_max_ms": 0.0
+        },
+        "E1_det_nominal": {
+          "worlds": 20,
+          "zero_entrapment_worlds": 16,
+          "entrapped_worlds": 4,
+          "zero_entrapment_rate": 0.8,
+          "zero_entrapment_ci95": [
+            0.58398,
+            0.91934
+          ],
+          "total_entrapments": 4,
+          "total_safe_aborts": 19,
+          "safe_aborts_proactive": 0,
+          "total_trips_simulated": 280,
+          "crew_reachable_worlds": 14,
+          "crew_reachable_rate": 0.7,
+          "crew_reachable_ci95": [
+            0.48103,
+            0.85452
+          ],
+          "planned_residents": 112,
+          "realized_residents_mean": 86.4,
+          "realized_residents_min": 72,
+          "realized_residents_max": 112,
+          "replan_latency_median_ms": 0.0,
+          "replan_latency_p95_ms": 0.0,
+          "replan_latency_max_ms": 0.0
+        },
+        "E2_sprint6_3speed": {
+          "worlds": 20,
+          "zero_entrapment_worlds": 18,
+          "entrapped_worlds": 2,
+          "zero_entrapment_rate": 0.9,
+          "zero_entrapment_ci95": [
+            0.69897,
+            0.97213
+          ],
+          "total_entrapments": 2,
+          "total_safe_aborts": 3,
+          "safe_aborts_proactive": 0,
+          "total_trips_simulated": 80,
+          "crew_reachable_worlds": 20,
+          "crew_reachable_rate": 1.0,
+          "crew_reachable_ci95": [
+            0.83887,
+            1.0
+          ],
+          "planned_residents": 28,
+          "realized_residents_mean": 25.6,
+          "realized_residents_min": 16,
+          "realized_residents_max": 28,
+          "replan_latency_median_ms": 0.0,
+          "replan_latency_p95_ms": 0.0,
+          "replan_latency_max_ms": 0.0
+        },
+        "E3_cc95_ctm_smoke": {
+          "worlds": 20,
+          "zero_entrapment_worlds": 20,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.83887,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "total_safe_aborts": 3,
+          "safe_aborts_proactive": 0,
+          "total_trips_simulated": 40,
+          "crew_reachable_worlds": 20,
+          "crew_reachable_rate": 1.0,
+          "crew_reachable_ci95": [
+            0.83887,
+            1.0
+          ],
+          "planned_residents": 16,
+          "realized_residents_mean": 14.8,
+          "realized_residents_min": 8,
+          "realized_residents_max": 16,
+          "replan_latency_median_ms": 0.0,
+          "replan_latency_p95_ms": 0.0,
+          "replan_latency_max_ms": 0.0
+        },
+        "E3_cc100_ctm_smoke": {
+          "worlds": 20,
+          "zero_entrapment_worlds": 20,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.83887,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "total_safe_aborts": 0,
+          "safe_aborts_proactive": 0,
+          "total_trips_simulated": 40,
+          "crew_reachable_worlds": 20,
+          "crew_reachable_rate": 1.0,
+          "crew_reachable_ci95": [
+            0.83887,
+            1.0
+          ],
+          "planned_residents": 12,
+          "realized_residents_mean": 12.0,
+          "realized_residents_min": 12,
+          "realized_residents_max": 12,
+          "replan_latency_median_ms": 0.0,
+          "replan_latency_p95_ms": 0.0,
+          "replan_latency_max_ms": 0.0
+        },
+        "ClosedLoop_E2_300s": {
+          "worlds": 20,
+          "zero_entrapment_worlds": 19,
+          "entrapped_worlds": 1,
+          "zero_entrapment_rate": 0.95,
+          "zero_entrapment_ci95": [
+            0.76387,
+            0.99112
+          ],
+          "total_entrapments": 1,
+          "total_safe_aborts": 4,
+          "safe_aborts_proactive": 3,
+          "total_trips_simulated": 80,
+          "crew_reachable_worlds": 20,
+          "crew_reachable_rate": 1.0,
+          "crew_reachable_ci95": [
+            0.83887,
+            1.0
+          ],
+          "planned_residents": 28,
+          "realized_residents_mean": 26.0,
+          "realized_residents_min": 8,
+          "realized_residents_max": 72,
+          "replan_latency_median_ms": 14.44,
+          "replan_latency_p95_ms": 47.06,
+          "replan_latency_max_ms": 63.38
+        },
+        "ClosedLoop_E3_300s": {
+          "worlds": 20,
+          "zero_entrapment_worlds": 20,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.83887,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "total_safe_aborts": 1,
+          "safe_aborts_proactive": 1,
+          "total_trips_simulated": 40,
+          "crew_reachable_worlds": 20,
+          "crew_reachable_rate": 1.0,
+          "crew_reachable_ci95": [
+            0.83887,
+            1.0
+          ],
+          "planned_residents": 12,
+          "realized_residents_mean": 16.6,
+          "realized_residents_min": 8,
+          "realized_residents_max": 20,
+          "replan_latency_median_ms": 11.29,
+          "replan_latency_p95_ms": 46.34,
+          "replan_latency_max_ms": 54.02
+        }
+      },
+      "certificates": [
+        {
+          "file": "results/certificates/exp4__lahaina__lahaina_20230808_1500HST__tier_2_police_ctm_smoke__v604.json",
+          "snapshot_id": "lahaina_20230808_1500HST",
+          "village": 604,
+          "village_name": "Hoapili Street / Huea Street",
+          "tier": "TIER_2_POLICE_CTM_SMOKE",
+          "holds": {},
+          "police": [
+            0,
+            1
+          ],
+          "pnr_phase": "full_abort_safe",
+          "pnr_s": 1440,
+          "exposure_s": 0,
+          "verified": true,
+          "verify_s": 0.0557,
+          "bytes": 1127994,
+          "messages": [
+            "PASS (i): Baseline round-trip independently confirmed to expire at exact T_0=3399s.",
+            "PASS (ii): Delayed graph witness verified (valid round-trip: depot 2553@0 -> village 604@840..load..3541 -> shelter 583@4251) under holds={}, police=[].",
+            "PASS (iv): Abort-safety / PNR verified on unheld baseline g0 (phase=full_abort_safe, pnr_s=1440, exposure_s=0, escape_shelter=583@3170s).",
+            "PASS (vi): Exp2 physics & ensemble verified (ctm(cells=138,setup=600s,mass_err=8.4e-15), smoke(spd=0.50x,lead=900s,dist=500m), ensemble(ZE=25/25,crew=25/25))."
+          ]
+        },
+        {
+          "file": "results/certificates/exp4__lahaina__lahaina_20230808_1500HST__tier_2_police_ctm_smoke__v222.json",
+          "snapshot_id": "lahaina_20230808_1500HST",
+          "village": 222,
+          "village_name": "Hinau Street / Honoapiilani Highway",
+          "tier": "TIER_2_POLICE_CTM_SMOKE",
+          "holds": {},
+          "police": [
+            0,
+            1
+          ],
+          "pnr_phase": "full_abort_safe",
+          "pnr_s": 1502,
+          "exposure_s": 0,
+          "verified": true,
+          "verify_s": 0.0446,
+          "bytes": 1129591,
+          "messages": [
+            "PASS (i): Baseline round-trip independently confirmed to expire at exact T_0=2243s.",
+            "PASS (ii): Delayed graph witness verified (valid round-trip: depot 2553@0 -> village 222@902..load..2385 -> shelter 583@3020) under holds={}, police=[].",
+            "PASS (iv): Abort-safety / PNR verified on unheld baseline g0 (phase=full_abort_safe, pnr_s=1502, exposure_s=0, escape_shelter=2315@3418s).",
+            "PASS (vi): Exp2 physics & ensemble verified (ctm(cells=138,setup=600s,mass_err=8.4e-15), smoke(spd=0.50x,lead=900s,dist=500m), ensemble(ZE=25/25,crew=25/25))."
+          ]
+        },
+        {
+          "file": "results/certificates/exp4__lahaina__lahaina_20230808_1500HST__tier_0_baseline__v3005.json",
+          "snapshot_id": "lahaina_20230808_1500HST",
+          "village": 3005,
+          "village_name": "osm:12706505189",
+          "tier": "TIER_0_BASELINE",
+          "holds": {},
+          "police": [],
+          "pnr_phase": "full_abort_safe",
+          "pnr_s": 1582,
+          "exposure_s": 0,
+          "verified": true,
+          "verify_s": 0.1035,
+          "bytes": 724954,
+          "messages": [
+            "PASS (i): Baseline round-trip independently confirmed to expire at exact T_0=1624s.",
+            "PASS (ii): Delayed graph witness verified (valid round-trip: depot 2553@0 -> village 3005@982..load..1582 -> shelter 583@3867) under holds={}, police=[].",
+            "PASS (iv): Abort-safety / PNR verified on unheld baseline g0 (phase=full_abort_safe, pnr_s=1582, exposure_s=0, escape_shelter=583@3867s).",
+            "PASS (v): Full-loop escalation verified (tier=TIER_0_BASELINE, cause=OPEN_TIER0).",
+            "PASS (vi): Exp2 physics & ensemble verified (ctm(cells=138,setup=600s,mass_err=6.6e-15), smoke(spd=0.50x,lead=900s,dist=500m), ensemble(ZE=25/25,crew=25/25))."
+          ]
+        },
+        {
+          "file": "results/certificates/exp4__lahaina__lahaina_20230808_1500HST__tier_0_baseline__v2140.json",
+          "snapshot_id": "lahaina_20230808_1500HST",
+          "village": 2140,
+          "village_name": "Keawe Street / Kupuohi Street",
+          "tier": "TIER_0_BASELINE",
+          "holds": {},
+          "police": [],
+          "pnr_phase": "full_abort_safe",
+          "pnr_s": 1478,
+          "exposure_s": 0,
+          "verified": true,
+          "verify_s": 0.0562,
+          "bytes": 724198,
+          "messages": [
+            "PASS (i): Baseline round-trip independently confirmed to expire at exact T_0=1987s.",
+            "PASS (ii): Delayed graph witness verified (valid round-trip: depot 2553@0 -> village 2140@878..load..1478 -> shelter 583@3480) under holds={}, police=[].",
+            "PASS (iv): Abort-safety / PNR verified on unheld baseline g0 (phase=full_abort_safe, pnr_s=1478, exposure_s=0, escape_shelter=583@3480s).",
+            "PASS (v): Full-loop escalation verified (tier=TIER_0_BASELINE, cause=OPEN_TIER0).",
+            "PASS (vi): Exp2 physics & ensemble verified (ctm(cells=138,setup=600s,mass_err=6.6e-15), smoke(spd=0.50x,lead=900s,dist=500m), ensemble(ZE=25/25,crew=25/25))."
+          ]
+        },
+        {
+          "file": "results/certificates/exp4__lahaina__lahaina_20230808_1500HST__tier_0_baseline__v543.json",
+          "snapshot_id": "lahaina_20230808_1500HST",
+          "village": 543,
+          "village_name": "Papalaua Street / Wainee Street",
+          "tier": "TIER_0_BASELINE",
+          "holds": {},
+          "police": [],
+          "pnr_phase": "full_abort_safe",
+          "pnr_s": 1540,
+          "exposure_s": 0,
+          "verified": true,
+          "verify_s": 0.1086,
+          "bytes": 724655,
+          "messages": [
+            "PASS (i): Baseline round-trip independently confirmed to expire at exact T_0=2349s.",
+            "PASS (ii): Delayed graph witness verified (valid round-trip: depot 2553@0 -> village 543@940..load..1540 -> shelter 2315@3121) under holds={}, police=[].",
+            "PASS (iv): Abort-safety / PNR verified on unheld baseline g0 (phase=full_abort_safe, pnr_s=1540, exposure_s=0, escape_shelter=2315@3121s).",
+            "PASS (v): Full-loop escalation verified (tier=TIER_0_BASELINE, cause=OPEN_TIER0).",
+            "PASS (vi): Exp2 physics & ensemble verified (ctm(cells=138,setup=600s,mass_err=6.6e-15), smoke(spd=0.50x,lead=900s,dist=500m), ensemble(ZE=25/25,crew=25/25))."
+          ]
+        },
+        {
+          "file": "results/certificates/exp4__lahaina__lahaina_20230808_1500HST__tier_0_baseline__v2984.json",
+          "snapshot_id": "lahaina_20230808_1500HST",
+          "village": 2984,
+          "village_name": "Dickenson Street / Honoapiilani Highway",
+          "tier": "TIER_0_BASELINE",
+          "holds": {},
+          "police": [],
+          "pnr_phase": "full_abort_safe",
+          "pnr_s": 1613,
+          "exposure_s": 0,
+          "verified": true,
+          "verify_s": 0.0562,
+          "bytes": 725160,
+          "messages": [
+            "PASS (i): Baseline round-trip independently confirmed to expire at exact T_0=2355s.",
+            "PASS (ii): Delayed graph witness verified (valid round-trip: depot 2553@0 -> village 2984@1013..load..1613 -> shelter 2315@3131) under holds={}, police=[].",
+            "PASS (iv): Abort-safety / PNR verified on unheld baseline g0 (phase=full_abort_safe, pnr_s=1613, exposure_s=0, escape_shelter=2315@3131s).",
+            "PASS (v): Full-loop escalation verified (tier=TIER_0_BASELINE, cause=OPEN_TIER0).",
+            "PASS (vi): Exp2 physics & ensemble verified (ctm(cells=138,setup=600s,mass_err=6.6e-15), smoke(spd=0.50x,lead=900s,dist=500m), ensemble(ZE=25/25,crew=25/25))."
+          ]
+        }
+      ],
+      "wall_s": 28.058,
+      "worker_peak_rss_mb": 402.75
+    },
+    {
+      "issue_hhmm": "15:20",
+      "snapshot_id": "lahaina_20230808_1520HST",
+      "issue_label": "2023-08-08 15:20 HST",
+      "data_source": "osm_overpass_fsri_phase1_rbf",
+      "anchor_wind": {
+        "wx": -0.90631,
+        "wy": -0.42262,
+        "azimuth_toward_deg": 245.0,
+        "wind_speed_ms": 19.72,
+        "wind_gust_ms": 29.0,
+        "source": "nws_fsri_hurricane_dora_ene_to_wsw_downslope"
+      },
+      "topology_metrics": {
+        "n_nodes": 3156,
+        "n_directed_edges": 7878,
+        "n_intersections_deg_ge_3": 1821,
+        "mean_out_degree": 2.496,
+        "n_villages": 45,
+        "n_shelters": 15,
+        "single_exit_villages": 9,
+        "single_exit_ratio": 0.2,
+        "n_corridors_g3r_1000m": 93,
+        "n_defendable_corridors": 93,
+        "pct_edges_fire_affected": 12.64
+      },
+      "pipeline_timings_s": {
+        "g3r_1000m": 0.0137,
+        "p3_k2": 0.0266,
+        "ctm": 0.0654,
+        "exact_milp": 2.4389
+      },
+      "diagnosis_by_stress": {
+        "mild": {
+          "total_villages_checked": 45,
+          "threatened_total": 45,
+          "threatened_active_nonburning": 42,
+          "counts_all_threatened": {
+            "OPEN_TIER0": 33,
+            "CAUSE_CONGESTION_ONLY": 0,
+            "CAUSE_FIRE_HOLDABLE": 0,
+            "CAUSE_JOINT_FIRE_AND_CONGESTION": 0,
+            "CAUSE_UNHOLDABLE_CUTOFF": 12
+          },
+          "counts_active_threatened": {
+            "OPEN_TIER0": 33,
+            "CAUSE_CONGESTION_ONLY": 0,
+            "CAUSE_FIRE_HOLDABLE": 0,
+            "CAUSE_JOINT_FIRE_AND_CONGESTION": 0,
+            "CAUSE_UNHOLDABLE_CUTOFF": 9
+          },
+          "unholdable_sub_reasons": {
+            "VILLAGE_BURNS_BEFORE_VAN_LOADING": 8,
+            "ALREADY_BURNING_AT_T0": 3,
+            "EXCEEDS_HOLD_CAP_OR_CORRIDOR_BUDGET": 1
+          },
+          "wall_s": 0.1837
+        },
+        "severe": {
+          "total_villages_checked": 45,
+          "threatened_total": 45,
+          "threatened_active_nonburning": 42,
+          "counts_all_threatened": {
+            "OPEN_TIER0": 30,
+            "CAUSE_CONGESTION_ONLY": 3,
+            "CAUSE_FIRE_HOLDABLE": 0,
+            "CAUSE_JOINT_FIRE_AND_CONGESTION": 0,
+            "CAUSE_UNHOLDABLE_CUTOFF": 12
+          },
+          "counts_active_threatened": {
+            "OPEN_TIER0": 30,
+            "CAUSE_CONGESTION_ONLY": 3,
+            "CAUSE_FIRE_HOLDABLE": 0,
+            "CAUSE_JOINT_FIRE_AND_CONGESTION": 0,
+            "CAUSE_UNHOLDABLE_CUTOFF": 9
+          },
+          "unholdable_sub_reasons": {
+            "VILLAGE_BURNS_BEFORE_VAN_LOADING": 8,
+            "ALREADY_BURNING_AT_T0": 3,
+            "EXCEEDS_HOLD_CAP_OR_CORRIDOR_BUDGET": 1
+          },
+          "wall_s": 0.1847
+        },
+        "gridlock": {
+          "total_villages_checked": 45,
+          "threatened_total": 45,
+          "threatened_active_nonburning": 42,
+          "counts_all_threatened": {
+            "OPEN_TIER0": 12,
+            "CAUSE_CONGESTION_ONLY": 21,
+            "CAUSE_FIRE_HOLDABLE": 0,
+            "CAUSE_JOINT_FIRE_AND_CONGESTION": 0,
+            "CAUSE_UNHOLDABLE_CUTOFF": 12
+          },
+          "counts_active_threatened": {
+            "OPEN_TIER0": 12,
+            "CAUSE_CONGESTION_ONLY": 21,
+            "CAUSE_FIRE_HOLDABLE": 0,
+            "CAUSE_JOINT_FIRE_AND_CONGESTION": 0,
+            "CAUSE_UNHOLDABLE_CUTOFF": 9
+          },
+          "unholdable_sub_reasons": {
+            "VILLAGE_BURNS_BEFORE_VAN_LOADING": 8,
+            "ALREADY_BURNING_AT_T0": 3,
+            "EXCEEDS_HOLD_CAP_OR_CORRIDOR_BUDGET": 1
+          },
+          "wall_s": 0.3942
+        }
+      },
+      "ctm_physics_base": {
+        "n_cells": 134,
+        "total_demand_vehicles": 7818.55,
+        "total_injected_vehicles": 5413.89,
+        "total_arrived_vehicles": 2746.69,
+        "fire_stranded_vehicles": 2408.49,
+        "max_mass_conservation_rel_err": 7.055700455306707e-15,
+        "spillback_junction_steps": 15538,
+        "spillback_cells_count": 77,
+        "peak_network_queue_vehicles": 3128.98,
+        "peak_queue_time_s": 2895,
+        "mean_peak_multiplier_loaded": 6.871,
+        "max_travel_time_multiplier": 8.0
+      },
+      "ctm_police_setup_delays": {
+        "0": {
+          "setup_delay_s": 0,
+          "peak_queue_vehicles": 2506.34,
+          "peak_queue_reduction_pct": 19.9,
+          "arrived_vehicles": 2942.26,
+          "spillback_junction_steps": 8360,
+          "mass_err": 3.0238716237028745e-15,
+          "feasible_threatened": 19,
+          "unlocked_vs_ctm_base": 0,
+          "pickups_residents": 72
+        },
+        "600": {
+          "setup_delay_s": 600,
+          "peak_queue_vehicles": 2580.69,
+          "peak_queue_reduction_pct": 17.52,
+          "arrived_vehicles": 2942.26,
+          "spillback_junction_steps": 8825,
+          "mass_err": 3.0238716237028745e-15,
+          "feasible_threatened": 19,
+          "unlocked_vs_ctm_base": 0,
+          "pickups_residents": 72
+        },
+        "1200": {
+          "setup_delay_s": 1200,
+          "peak_queue_vehicles": 2733.5,
+          "peak_queue_reduction_pct": 12.64,
+          "arrived_vehicles": 2942.19,
+          "spillback_junction_steps": 9913,
+          "mass_err": 3.6958430956368466e-15,
+          "feasible_threatened": 19,
+          "unlocked_vs_ctm_base": 0,
+          "pickups_residents": 72
+        }
+      },
+      "feasibility_threatened": {
+        "n_threatened": 28,
+        "free_flow": 19,
+        "bpr_4x": 16,
+        "bpr_6x": 7,
+        "ctm_base": 19
+      },
+      "named_corridors_ctm": [
+        {
+          "corridor": "Honoapiilani Highway",
+          "directed_edges": 342,
+          "approx_centerline_km": 61.29,
+          "edges_fire_affected": 84,
+          "edges_burning_t0": 0,
+          "earliest_block_s": 616,
+          "ctm_loaded_cells": 39,
+          "ctm_peak_density_ratio_base": 1.0,
+          "ctm_peak_density_ratio_pol600": 1.0,
+          "ctm_peak_tt_mult_base": 8.0,
+          "ctm_peak_tt_mult_pol600": 7.6,
+          "ctm_mean_loaded_tt_mult_base": 5.13,
+          "gridlock_reproduced": true
+        },
+        {
+          "corridor": "Lahaina Bypass",
+          "directed_edges": 82,
+          "approx_centerline_km": 8.87,
+          "edges_fire_affected": 64,
+          "edges_burning_t0": 22,
+          "earliest_block_s": 0,
+          "ctm_loaded_cells": 19,
+          "ctm_peak_density_ratio_base": 1.0,
+          "ctm_peak_density_ratio_pol600": 1.0,
+          "ctm_peak_tt_mult_base": 7.6,
+          "ctm_peak_tt_mult_pol600": 7.6,
+          "ctm_mean_loaded_tt_mult_base": 3.44,
+          "gridlock_reproduced": true
+        },
+        {
+          "corridor": "Keawe Street",
+          "directed_edges": 44,
+          "approx_centerline_km": 1.56,
+          "edges_fire_affected": 44,
+          "edges_burning_t0": 0,
+          "earliest_block_s": 278,
+          "ctm_loaded_cells": 7,
+          "ctm_peak_density_ratio_base": 0.153,
+          "ctm_peak_density_ratio_pol600": 0.153,
+          "ctm_peak_tt_mult_base": 1.0,
+          "ctm_peak_tt_mult_pol600": 1.0,
+          "ctm_mean_loaded_tt_mult_base": 1.0,
+          "gridlock_reproduced": false
+        },
+        {
+          "corridor": "Papalaua Street",
+          "directed_edges": 8,
+          "approx_centerline_km": 0.44,
+          "edges_fire_affected": 8,
+          "edges_burning_t0": 0,
+          "earliest_block_s": 677,
+          "ctm_loaded_cells": 1,
+          "ctm_peak_density_ratio_base": 0.0,
+          "ctm_peak_density_ratio_pol600": 0.0,
+          "ctm_peak_tt_mult_base": 1.0,
+          "ctm_peak_tt_mult_pol600": 1.0,
+          "ctm_mean_loaded_tt_mult_base": 1.0,
+          "gridlock_reproduced": false
+        },
+        {
+          "corridor": "Front Street",
+          "directed_edges": 44,
+          "approx_centerline_km": 4.39,
+          "edges_fire_affected": 44,
+          "edges_burning_t0": 0,
+          "earliest_block_s": 1399,
+          "ctm_loaded_cells": 0,
+          "ctm_peak_density_ratio_base": 0.0,
+          "ctm_peak_density_ratio_pol600": 0.0,
+          "ctm_peak_tt_mult_base": 1.0,
+          "ctm_peak_tt_mult_pol600": 1.0,
+          "ctm_mean_loaded_tt_mult_base": 1.0,
+          "gridlock_reproduced": false
+        },
+        {
+          "corridor": "Lahainaluna Road",
+          "directed_edges": 38,
+          "approx_centerline_km": 2.29,
+          "edges_fire_affected": 38,
+          "edges_burning_t0": 16,
+          "earliest_block_s": 0,
+          "ctm_loaded_cells": 5,
+          "ctm_peak_density_ratio_base": 0.001,
+          "ctm_peak_density_ratio_pol600": 0.001,
+          "ctm_peak_tt_mult_base": 1.0,
+          "ctm_peak_tt_mult_pol600": 1.0,
+          "ctm_mean_loaded_tt_mult_base": 1.0,
+          "gridlock_reproduced": false
+        }
+      ],
+      "e3_green_hubs": [
+        {
+          "node": 583,
+          "name": "Honokowai Beach Park Safe Zone (North)"
+        },
+        {
+          "node": 1413,
+          "name": "Maui Preparatory Academy (Napili North)"
+        }
+      ],
+      "calibration_25w": {
+        "E4_siloed_human": {
+          "worlds": 25,
+          "zero_entrapment_worlds": 4,
+          "entrapped_worlds": 21,
+          "zero_entrapment_rate": 0.16,
+          "zero_entrapment_ci95": [
+            0.06403,
+            0.34654
+          ],
+          "total_entrapments": 22,
+          "total_safe_aborts": 36,
+          "safe_aborts_proactive": 0,
+          "total_trips_simulated": 200,
+          "crew_reachable_worlds": 0,
+          "crew_reachable_rate": 0.0,
+          "crew_reachable_ci95": [
+            0.0,
+            0.13319
+          ],
+          "planned_residents": 64,
+          "realized_residents_mean": 38.72,
+          "realized_residents_min": 8,
+          "realized_residents_max": 64,
+          "replan_latency_median_ms": 0.0,
+          "replan_latency_p95_ms": 0.0,
+          "replan_latency_max_ms": 0.0
+        },
+        "E1_det_nominal": {
+          "worlds": 25,
+          "zero_entrapment_worlds": 17,
+          "entrapped_worlds": 8,
+          "zero_entrapment_rate": 0.68,
+          "zero_entrapment_ci95": [
+            0.4841,
+            0.82795
+          ],
+          "total_entrapments": 8,
+          "total_safe_aborts": 33,
+          "safe_aborts_proactive": 0,
+          "total_trips_simulated": 200,
+          "crew_reachable_worlds": 25,
+          "crew_reachable_rate": 1.0,
+          "crew_reachable_ci95": [
+            0.86681,
+            1.0
+          ],
+          "planned_residents": 64,
+          "realized_residents_mean": 36.48,
+          "realized_residents_min": 8,
+          "realized_residents_max": 64,
+          "replan_latency_median_ms": 0.0,
+          "replan_latency_p95_ms": 0.0,
+          "replan_latency_max_ms": 0.0
+        },
+        "E2_sprint6_3speed": {
+          "worlds": 25,
+          "zero_entrapment_worlds": 25,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.86681,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "total_safe_aborts": 0,
+          "safe_aborts_proactive": 0,
+          "total_trips_simulated": 50,
+          "crew_reachable_worlds": 25,
+          "crew_reachable_rate": 1.0,
+          "crew_reachable_ci95": [
+            0.86681,
+            1.0
+          ],
+          "planned_residents": 16,
+          "realized_residents_mean": 16.0,
+          "realized_residents_min": 16,
+          "realized_residents_max": 16,
+          "replan_latency_median_ms": 0.0,
+          "replan_latency_p95_ms": 0.0,
+          "replan_latency_max_ms": 0.0
+        },
+        "E3_cc95_ctm_smoke": {
+          "worlds": 25,
+          "zero_entrapment_worlds": 25,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.86681,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "total_safe_aborts": 1,
+          "safe_aborts_proactive": 0,
+          "total_trips_simulated": 50,
+          "crew_reachable_worlds": 25,
+          "crew_reachable_rate": 1.0,
+          "crew_reachable_ci95": [
+            0.86681,
+            1.0
+          ],
+          "planned_residents": 16,
+          "realized_residents_mean": 15.68,
+          "realized_residents_min": 8,
+          "realized_residents_max": 16,
+          "replan_latency_median_ms": 0.0,
+          "replan_latency_p95_ms": 0.0,
+          "replan_latency_max_ms": 0.0
+        },
+        "E3_cc100_ctm_smoke": {
+          "worlds": 25,
+          "zero_entrapment_worlds": 25,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.86681,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "total_safe_aborts": 0,
+          "safe_aborts_proactive": 0,
+          "total_trips_simulated": 50,
+          "crew_reachable_worlds": 25,
+          "crew_reachable_rate": 1.0,
+          "crew_reachable_ci95": [
+            0.86681,
+            1.0
+          ],
+          "planned_residents": 16,
+          "realized_residents_mean": 16.0,
+          "realized_residents_min": 16,
+          "realized_residents_max": 16,
+          "replan_latency_median_ms": 0.0,
+          "replan_latency_p95_ms": 0.0,
+          "replan_latency_max_ms": 0.0
+        }
+      },
+      "oos_20w": {
+        "E4_siloed_human": {
+          "worlds": 20,
+          "zero_entrapment_worlds": 2,
+          "entrapped_worlds": 18,
+          "zero_entrapment_rate": 0.1,
+          "zero_entrapment_ci95": [
+            0.02787,
+            0.30103
+          ],
+          "total_entrapments": 21,
+          "total_safe_aborts": 29,
+          "safe_aborts_proactive": 0,
+          "total_trips_simulated": 160,
+          "crew_reachable_worlds": 0,
+          "crew_reachable_rate": 0.0,
+          "crew_reachable_ci95": [
+            0.0,
+            0.16113
+          ],
+          "planned_residents": 64,
+          "realized_residents_mean": 35.2,
+          "realized_residents_min": 8,
+          "realized_residents_max": 64,
+          "replan_latency_median_ms": 0.0,
+          "replan_latency_p95_ms": 0.0,
+          "replan_latency_max_ms": 0.0
+        },
+        "E1_det_nominal": {
+          "worlds": 20,
+          "zero_entrapment_worlds": 14,
+          "entrapped_worlds": 6,
+          "zero_entrapment_rate": 0.7,
+          "zero_entrapment_ci95": [
+            0.48103,
+            0.85452
+          ],
+          "total_entrapments": 7,
+          "total_safe_aborts": 22,
+          "safe_aborts_proactive": 0,
+          "total_trips_simulated": 160,
+          "crew_reachable_worlds": 20,
+          "crew_reachable_rate": 1.0,
+          "crew_reachable_ci95": [
+            0.83887,
+            1.0
+          ],
+          "planned_residents": 64,
+          "realized_residents_mean": 39.2,
+          "realized_residents_min": 16,
+          "realized_residents_max": 64,
+          "replan_latency_median_ms": 0.0,
+          "replan_latency_p95_ms": 0.0,
+          "replan_latency_max_ms": 0.0
+        },
+        "E2_sprint6_3speed": {
+          "worlds": 20,
+          "zero_entrapment_worlds": 20,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.83887,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "total_safe_aborts": 0,
+          "safe_aborts_proactive": 0,
+          "total_trips_simulated": 40,
+          "crew_reachable_worlds": 20,
+          "crew_reachable_rate": 1.0,
+          "crew_reachable_ci95": [
+            0.83887,
+            1.0
+          ],
+          "planned_residents": 16,
+          "realized_residents_mean": 16.0,
+          "realized_residents_min": 16,
+          "realized_residents_max": 16,
+          "replan_latency_median_ms": 0.0,
+          "replan_latency_p95_ms": 0.0,
+          "replan_latency_max_ms": 0.0
+        },
+        "E3_cc95_ctm_smoke": {
+          "worlds": 20,
+          "zero_entrapment_worlds": 20,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.83887,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "total_safe_aborts": 1,
+          "safe_aborts_proactive": 0,
+          "total_trips_simulated": 40,
+          "crew_reachable_worlds": 20,
+          "crew_reachable_rate": 1.0,
+          "crew_reachable_ci95": [
+            0.83887,
+            1.0
+          ],
+          "planned_residents": 16,
+          "realized_residents_mean": 15.6,
+          "realized_residents_min": 8,
+          "realized_residents_max": 16,
+          "replan_latency_median_ms": 0.0,
+          "replan_latency_p95_ms": 0.0,
+          "replan_latency_max_ms": 0.0
+        },
+        "E3_cc100_ctm_smoke": {
+          "worlds": 20,
+          "zero_entrapment_worlds": 20,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.83887,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "total_safe_aborts": 0,
+          "safe_aborts_proactive": 0,
+          "total_trips_simulated": 40,
+          "crew_reachable_worlds": 20,
+          "crew_reachable_rate": 1.0,
+          "crew_reachable_ci95": [
+            0.83887,
+            1.0
+          ],
+          "planned_residents": 16,
+          "realized_residents_mean": 16.0,
+          "realized_residents_min": 16,
+          "realized_residents_max": 16,
+          "replan_latency_median_ms": 0.0,
+          "replan_latency_p95_ms": 0.0,
+          "replan_latency_max_ms": 0.0
+        },
+        "ClosedLoop_E2_300s": {
+          "worlds": 20,
+          "zero_entrapment_worlds": 20,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.83887,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "total_safe_aborts": 0,
+          "safe_aborts_proactive": 0,
+          "total_trips_simulated": 40,
+          "crew_reachable_worlds": 20,
+          "crew_reachable_rate": 1.0,
+          "crew_reachable_ci95": [
+            0.83887,
+            1.0
+          ],
+          "planned_residents": 16,
+          "realized_residents_mean": 19.2,
+          "realized_residents_min": 16,
+          "realized_residents_max": 20,
+          "replan_latency_median_ms": 13.9,
+          "replan_latency_p95_ms": 52.7,
+          "replan_latency_max_ms": 66.95
+        },
+        "ClosedLoop_E3_300s": {
+          "worlds": 20,
+          "zero_entrapment_worlds": 20,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.83887,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "total_safe_aborts": 3,
+          "safe_aborts_proactive": 3,
+          "total_trips_simulated": 40,
+          "crew_reachable_worlds": 20,
+          "crew_reachable_rate": 1.0,
+          "crew_reachable_ci95": [
+            0.83887,
+            1.0
+          ],
+          "planned_residents": 16,
+          "realized_residents_mean": 14.8,
+          "realized_residents_min": 8,
+          "realized_residents_max": 16,
+          "replan_latency_median_ms": 10.77,
+          "replan_latency_p95_ms": 54.55,
+          "replan_latency_max_ms": 60.52
+        }
+      },
+      "certificates": [
+        {
+          "file": "results/certificates/exp4__lahaina__lahaina_20230808_1520HST__tier_0_baseline__v2135.json",
+          "snapshot_id": "lahaina_20230808_1520HST",
+          "village": 2135,
+          "village_name": "Honoapiilani Highway / Keawe Street",
+          "tier": "TIER_0_BASELINE",
+          "holds": {},
+          "police": [],
+          "pnr_phase": "full_abort_safe",
+          "pnr_s": 1305,
+          "exposure_s": 0,
+          "verified": true,
+          "verify_s": 0.0508,
+          "bytes": 716790,
+          "messages": [
+            "PASS (i): Baseline round-trip independently confirmed to expire at exact T_0=1639s.",
+            "PASS (ii): Delayed graph witness verified (valid round-trip: depot 2553@0 -> village 2135@705..load..1305 -> shelter 583@2963) under holds={}, police=[].",
+            "PASS (iv): Abort-safety / PNR verified on unheld baseline g0 (phase=full_abort_safe, pnr_s=1305, exposure_s=0, escape_shelter=583@2963s).",
+            "PASS (v): Full-loop escalation verified (tier=TIER_0_BASELINE, cause=OPEN_TIER0).",
+            "PASS (vi): Exp2 physics & ensemble verified (ctm(cells=134,setup=600s,mass_err=7.1e-15), smoke(spd=0.50x,lead=900s,dist=500m), ensemble(ZE=25/25,crew=25/25))."
+          ]
+        },
+        {
+          "file": "results/certificates/exp4__lahaina__lahaina_20230808_1520HST__tier_0_baseline__v290.json",
+          "snapshot_id": "lahaina_20230808_1520HST",
+          "village": 290,
+          "village_name": "Front Street / Kai Pali Place",
+          "tier": "TIER_0_BASELINE",
+          "holds": {},
+          "police": [],
+          "pnr_phase": "full_abort_safe",
+          "pnr_s": 1387,
+          "exposure_s": 0,
+          "verified": true,
+          "verify_s": 0.099,
+          "bytes": 717435,
+          "messages": [
+            "PASS (i): Baseline round-trip independently confirmed to expire at exact T_0=1904s.",
+            "PASS (ii): Delayed graph witness verified (valid round-trip: depot 2553@0 -> village 290@787..load..1387 -> shelter 583@3231) under holds={}, police=[].",
+            "PASS (iv): Abort-safety / PNR verified on unheld baseline g0 (phase=full_abort_safe, pnr_s=1387, exposure_s=0, escape_shelter=583@3231s).",
+            "PASS (v): Full-loop escalation verified (tier=TIER_0_BASELINE, cause=OPEN_TIER0).",
+            "PASS (vi): Exp2 physics & ensemble verified (ctm(cells=134,setup=600s,mass_err=7.1e-15), smoke(spd=0.50x,lead=900s,dist=500m), ensemble(ZE=25/25,crew=25/25))."
+          ]
+        },
+        {
+          "file": "results/certificates/exp4__lahaina__lahaina_20230808_1520HST__tier_0_baseline__v151.json",
+          "snapshot_id": "lahaina_20230808_1520HST",
+          "village": 151,
+          "village_name": "Front Street / Prison Street",
+          "tier": "TIER_0_BASELINE",
+          "holds": {},
+          "police": [],
+          "pnr_phase": "full_abort_safe",
+          "pnr_s": 1670,
+          "exposure_s": 0,
+          "verified": true,
+          "verify_s": 0.0518,
+          "bytes": 718620,
+          "messages": [
+            "PASS (i): Baseline round-trip independently confirmed to expire at exact T_0=1945s.",
+            "PASS (ii): Delayed graph witness verified (valid round-trip: depot 2553@0 -> village 151@1070..load..1670 -> shelter 2315@3356) under holds={}, police=[].",
+            "PASS (iv): Abort-safety / PNR verified on unheld baseline g0 (phase=full_abort_safe, pnr_s=1670, exposure_s=0, escape_shelter=2315@3356s).",
+            "PASS (v): Full-loop escalation verified (tier=TIER_0_BASELINE, cause=OPEN_TIER0).",
+            "PASS (vi): Exp2 physics & ensemble verified (ctm(cells=134,setup=600s,mass_err=7.1e-15), smoke(spd=0.50x,lead=900s,dist=500m), ensemble(ZE=25/25,crew=25/25))."
+          ]
+        },
+        {
+          "file": "results/certificates/exp4__lahaina__lahaina_20230808_1520HST__tier_0_baseline__v2986.json",
+          "snapshot_id": "lahaina_20230808_1520HST",
+          "village": 2986,
+          "village_name": "Honoapiilani Highway / Prison Street",
+          "tier": "TIER_0_BASELINE",
+          "holds": {},
+          "police": [],
+          "pnr_phase": "full_abort_safe",
+          "pnr_s": 1797,
+          "exposure_s": 0,
+          "verified": true,
+          "verify_s": 0.0506,
+          "bytes": 718989,
+          "messages": [
+            "PASS (i): Baseline round-trip independently confirmed to expire at exact T_0=2220s.",
+            "PASS (ii): Delayed graph witness verified (valid round-trip: depot 2553@0 -> village 2986@1197..load..1797 -> shelter 2315@3841) under holds={}, police=[].",
+            "PASS (iv): Abort-safety / PNR verified on unheld baseline g0 (phase=full_abort_safe, pnr_s=1797, exposure_s=0, escape_shelter=2315@3841s).",
+            "PASS (v): Full-loop escalation verified (tier=TIER_0_BASELINE, cause=OPEN_TIER0).",
+            "PASS (vi): Exp2 physics & ensemble verified (ctm(cells=134,setup=600s,mass_err=7.1e-15), smoke(spd=0.50x,lead=900s,dist=500m), ensemble(ZE=25/25,crew=25/25))."
+          ]
+        },
+        {
+          "file": "results/certificates/exp4__lahaina__lahaina_20230808_1520HST__tier_0_baseline__v604.json",
+          "snapshot_id": "lahaina_20230808_1520HST",
+          "village": 604,
+          "village_name": "Hoapili Street / Huea Street",
+          "tier": "TIER_0_BASELINE",
+          "holds": {},
+          "police": [],
+          "pnr_phase": "full_abort_safe",
+          "pnr_s": 1330,
+          "exposure_s": 0,
+          "verified": true,
+          "verify_s": 0.0952,
+          "bytes": 716512,
+          "messages": [
+            "PASS (i): Baseline round-trip independently confirmed to expire at exact T_0=2332s.",
+            "PASS (ii): Delayed graph witness verified (valid round-trip: depot 2553@0 -> village 604@730..load..1330 -> shelter 583@3066) under holds={}, police=[].",
+            "PASS (iv): Abort-safety / PNR verified on unheld baseline g0 (phase=full_abort_safe, pnr_s=1330, exposure_s=0, escape_shelter=583@3066s).",
+            "PASS (v): Full-loop escalation verified (tier=TIER_0_BASELINE, cause=OPEN_TIER0).",
+            "PASS (vi): Exp2 physics & ensemble verified (ctm(cells=134,setup=600s,mass_err=7.1e-15), smoke(spd=0.50x,lead=900s,dist=500m), ensemble(ZE=25/25,crew=25/25))."
+          ]
+        },
+        {
+          "file": "results/certificates/exp4__lahaina__lahaina_20230808_1520HST__tier_0_baseline__v921.json",
+          "snapshot_id": "lahaina_20230808_1520HST",
+          "village": 921,
+          "village_name": "Ilikahi Street / Kauaula Road",
+          "tier": "TIER_0_BASELINE",
+          "holds": {},
+          "police": [],
+          "pnr_phase": "full_abort_safe",
+          "pnr_s": 1813,
+          "exposure_s": 0,
+          "verified": true,
+          "verify_s": 0.0531,
+          "bytes": 719422,
+          "messages": [
+            "PASS (i): Baseline round-trip independently confirmed to expire at exact T_0=2508s.",
+            "PASS (ii): Delayed graph witness verified (valid round-trip: depot 2553@0 -> village 921@1213..load..1813 -> shelter 2315@3648) under holds={}, police=[].",
+            "PASS (iv): Abort-safety / PNR verified on unheld baseline g0 (phase=full_abort_safe, pnr_s=1813, exposure_s=0, escape_shelter=2315@3648s).",
+            "PASS (v): Full-loop escalation verified (tier=TIER_0_BASELINE, cause=OPEN_TIER0).",
+            "PASS (vi): Exp2 physics & ensemble verified (ctm(cells=134,setup=600s,mass_err=7.1e-15), smoke(spd=0.50x,lead=900s,dist=500m), ensemble(ZE=25/25,crew=25/25))."
+          ]
+        }
+      ],
+      "wall_s": 19.065,
+      "worker_peak_rss_mb": 345.0
+    },
+    {
+      "issue_hhmm": "15:40",
+      "snapshot_id": "lahaina_20230808_1540HST",
+      "issue_label": "2023-08-08 15:40 HST",
+      "data_source": "osm_overpass_fsri_phase1_rbf",
+      "anchor_wind": {
+        "wx": -0.90631,
+        "wy": -0.42262,
+        "azimuth_toward_deg": 245.0,
+        "wind_speed_ms": 18.7,
+        "wind_gust_ms": 27.5,
+        "source": "nws_fsri_hurricane_dora_ene_to_wsw_downslope"
+      },
+      "topology_metrics": {
+        "n_nodes": 3156,
+        "n_directed_edges": 7878,
+        "n_intersections_deg_ge_3": 1821,
+        "mean_out_degree": 2.496,
+        "n_villages": 45,
+        "n_shelters": 15,
+        "single_exit_villages": 9,
+        "single_exit_ratio": 0.2,
+        "n_corridors_g3r_1000m": 62,
+        "n_defendable_corridors": 62,
+        "pct_edges_fire_affected": 12.64
+      },
+      "pipeline_timings_s": {
+        "g3r_1000m": 0.0115,
+        "p3_k2": 0.0137,
+        "ctm": 0.0623,
+        "exact_milp": 1.4505
+      },
+      "diagnosis_by_stress": {
+        "mild": {
+          "total_villages_checked": 45,
+          "threatened_total": 45,
+          "threatened_active_nonburning": 35,
+          "counts_all_threatened": {
+            "OPEN_TIER0": 10,
+            "CAUSE_CONGESTION_ONLY": 1,
+            "CAUSE_FIRE_HOLDABLE": 0,
+            "CAUSE_JOINT_FIRE_AND_CONGESTION": 0,
+            "CAUSE_UNHOLDABLE_CUTOFF": 34
+          },
+          "counts_active_threatened": {
+            "OPEN_TIER0": 10,
+            "CAUSE_CONGESTION_ONLY": 1,
+            "CAUSE_FIRE_HOLDABLE": 0,
+            "CAUSE_JOINT_FIRE_AND_CONGESTION": 0,
+            "CAUSE_UNHOLDABLE_CUTOFF": 24
+          },
+          "unholdable_sub_reasons": {
+            "ALREADY_BURNING_AT_T0": 10,
+            "EXCEEDS_HOLD_CAP_OR_CORRIDOR_BUDGET": 17,
+            "VILLAGE_BURNS_BEFORE_VAN_LOADING": 6,
+            "CREW_UNREACHABLE_BEFORE_FIRE": 1
+          },
+          "wall_s": 0.0735
+        },
+        "severe": {
+          "total_villages_checked": 45,
+          "threatened_total": 45,
+          "threatened_active_nonburning": 35,
+          "counts_all_threatened": {
+            "OPEN_TIER0": 9,
+            "CAUSE_CONGESTION_ONLY": 2,
+            "CAUSE_FIRE_HOLDABLE": 0,
+            "CAUSE_JOINT_FIRE_AND_CONGESTION": 0,
+            "CAUSE_UNHOLDABLE_CUTOFF": 34
+          },
+          "counts_active_threatened": {
+            "OPEN_TIER0": 9,
+            "CAUSE_CONGESTION_ONLY": 2,
+            "CAUSE_FIRE_HOLDABLE": 0,
+            "CAUSE_JOINT_FIRE_AND_CONGESTION": 0,
+            "CAUSE_UNHOLDABLE_CUTOFF": 24
+          },
+          "unholdable_sub_reasons": {
+            "ALREADY_BURNING_AT_T0": 10,
+            "EXCEEDS_HOLD_CAP_OR_CORRIDOR_BUDGET": 17,
+            "VILLAGE_BURNS_BEFORE_VAN_LOADING": 6,
+            "CREW_UNREACHABLE_BEFORE_FIRE": 1
+          },
+          "wall_s": 0.0961
+        },
+        "gridlock": {
+          "total_villages_checked": 45,
+          "threatened_total": 45,
+          "threatened_active_nonburning": 35,
+          "counts_all_threatened": {
+            "OPEN_TIER0": 9,
+            "CAUSE_CONGESTION_ONLY": 2,
+            "CAUSE_FIRE_HOLDABLE": 0,
+            "CAUSE_JOINT_FIRE_AND_CONGESTION": 0,
+            "CAUSE_UNHOLDABLE_CUTOFF": 34
+          },
+          "counts_active_threatened": {
+            "OPEN_TIER0": 9,
+            "CAUSE_CONGESTION_ONLY": 2,
+            "CAUSE_FIRE_HOLDABLE": 0,
+            "CAUSE_JOINT_FIRE_AND_CONGESTION": 0,
+            "CAUSE_UNHOLDABLE_CUTOFF": 24
+          },
+          "unholdable_sub_reasons": {
+            "ALREADY_BURNING_AT_T0": 10,
+            "EXCEEDS_HOLD_CAP_OR_CORRIDOR_BUDGET": 17,
+            "VILLAGE_BURNS_BEFORE_VAN_LOADING": 6,
+            "CREW_UNREACHABLE_BEFORE_FIRE": 1
+          },
+          "wall_s": 0.0935
+        }
+      },
+      "ctm_physics_base": {
+        "n_cells": 129,
+        "total_demand_vehicles": 7818.55,
+        "total_injected_vehicles": 4230.11,
+        "total_arrived_vehicles": 2103.87,
+        "fire_stranded_vehicles": 1996.27,
+        "max_mass_conservation_rel_err": 4.7301124409767504e-15,
+        "spillback_junction_steps": 12845,
+        "spillback_cells_count": 57,
+        "peak_network_queue_vehicles": 2301.84,
+        "peak_queue_time_s": 2940,
+        "mean_peak_multiplier_loaded": 6.563,
+        "max_travel_time_multiplier": 8.0
+      },
+      "ctm_police_setup_delays": {
+        "0": {
+          "setup_delay_s": 0,
+          "peak_queue_vehicles": 1723.07,
+          "peak_queue_reduction_pct": 25.14,
+          "arrived_vehicles": 2103.87,
+          "spillback_junction_steps": 9582,
+          "mass_err": 1.7200408876279091e-15,
+          "feasible_threatened": 6,
+          "unlocked_vs_ctm_base": 0,
+          "pickups_residents": 104
+        },
+        "600": {
+          "setup_delay_s": 600,
+          "peak_queue_vehicles": 1803.22,
+          "peak_queue_reduction_pct": 21.66,
+          "arrived_vehicles": 2103.87,
+          "spillback_junction_steps": 10426,
+          "mass_err": 1.5050357766744204e-15,
+          "feasible_threatened": 6,
+          "unlocked_vs_ctm_base": 0,
+          "pickups_residents": 104
+        },
+        "1200": {
+          "setup_delay_s": 1200,
+          "peak_queue_vehicles": 1944.84,
+          "peak_queue_reduction_pct": 15.51,
+          "arrived_vehicles": 2103.87,
+          "spillback_junction_steps": 11000,
+          "mass_err": 1.2900306657209318e-15,
+          "feasible_threatened": 6,
+          "unlocked_vs_ctm_base": 0,
+          "pickups_residents": 104
+        }
+      },
+      "feasibility_threatened": {
+        "n_threatened": 30,
+        "free_flow": 6,
+        "bpr_4x": 4,
+        "bpr_6x": 4,
+        "ctm_base": 6
+      },
+      "named_corridors_ctm": [
+        {
+          "corridor": "Honoapiilani Highway",
+          "directed_edges": 342,
+          "approx_centerline_km": 61.29,
+          "edges_fire_affected": 84,
+          "edges_burning_t0": 23,
+          "earliest_block_s": 0,
+          "ctm_loaded_cells": 39,
+          "ctm_peak_density_ratio_base": 1.0,
+          "ctm_peak_density_ratio_pol600": 1.0,
+          "ctm_peak_tt_mult_base": 8.0,
+          "ctm_peak_tt_mult_pol600": 7.6,
+          "ctm_mean_loaded_tt_mult_base": 4.1,
+          "gridlock_reproduced": true
+        },
+        {
+          "corridor": "Lahaina Bypass",
+          "directed_edges": 82,
+          "approx_centerline_km": 8.87,
+          "edges_fire_affected": 64,
+          "edges_burning_t0": 38,
+          "earliest_block_s": 0,
+          "ctm_loaded_cells": 17,
+          "ctm_peak_density_ratio_base": 1.0,
+          "ctm_peak_density_ratio_pol600": 1.0,
+          "ctm_peak_tt_mult_base": 8.0,
+          "ctm_peak_tt_mult_pol600": 8.0,
+          "ctm_mean_loaded_tt_mult_base": 3.43,
+          "gridlock_reproduced": true
+        },
+        {
+          "corridor": "Keawe Street",
+          "directed_edges": 44,
+          "approx_centerline_km": 1.56,
+          "edges_fire_affected": 44,
+          "edges_burning_t0": 32,
+          "earliest_block_s": 0,
+          "ctm_loaded_cells": 5,
+          "ctm_peak_density_ratio_base": 0.0,
+          "ctm_peak_density_ratio_pol600": 0.0,
+          "ctm_peak_tt_mult_base": 1.0,
+          "ctm_peak_tt_mult_pol600": 1.0,
+          "ctm_mean_loaded_tt_mult_base": 1.0,
+          "gridlock_reproduced": false
+        },
+        {
+          "corridor": "Papalaua Street",
+          "directed_edges": 8,
+          "approx_centerline_km": 0.44,
+          "edges_fire_affected": 8,
+          "edges_burning_t0": 8,
+          "earliest_block_s": 0,
+          "ctm_loaded_cells": 1,
+          "ctm_peak_density_ratio_base": 0.0,
+          "ctm_peak_density_ratio_pol600": 0.0,
+          "ctm_peak_tt_mult_base": 1.0,
+          "ctm_peak_tt_mult_pol600": 1.0,
+          "ctm_mean_loaded_tt_mult_base": 1.0,
+          "gridlock_reproduced": false
+        },
+        {
+          "corridor": "Front Street",
+          "directed_edges": 44,
+          "approx_centerline_km": 4.39,
+          "edges_fire_affected": 44,
+          "edges_burning_t0": 0,
+          "earliest_block_s": 199,
+          "ctm_loaded_cells": 0,
+          "ctm_peak_density_ratio_base": 0.0,
+          "ctm_peak_density_ratio_pol600": 0.0,
+          "ctm_peak_tt_mult_base": 1.0,
+          "ctm_peak_tt_mult_pol600": 1.0,
+          "ctm_mean_loaded_tt_mult_base": 1.0,
+          "gridlock_reproduced": false
+        },
+        {
+          "corridor": "Lahainaluna Road",
+          "directed_edges": 38,
+          "approx_centerline_km": 2.29,
+          "edges_fire_affected": 38,
+          "edges_burning_t0": 38,
+          "earliest_block_s": 0,
+          "ctm_loaded_cells": 5,
+          "ctm_peak_density_ratio_base": 0.0,
+          "ctm_peak_density_ratio_pol600": 0.0,
+          "ctm_peak_tt_mult_base": 1.0,
+          "ctm_peak_tt_mult_pol600": 1.0,
+          "ctm_mean_loaded_tt_mult_base": 1.0,
+          "gridlock_reproduced": false
+        }
+      ],
+      "e3_green_hubs": [
+        {
+          "node": 583,
+          "name": "Honokowai Beach Park Safe Zone (North)"
+        },
+        {
+          "node": 1413,
+          "name": "Maui Preparatory Academy (Napili North)"
+        }
+      ],
+      "calibration_25w": {
+        "E4_siloed_human": {
+          "worlds": 25,
+          "zero_entrapment_worlds": 6,
+          "entrapped_worlds": 19,
+          "zero_entrapment_rate": 0.24,
+          "zero_entrapment_ci95": [
+            0.11496,
+            0.4343
+          ],
+          "total_entrapments": 19,
+          "total_safe_aborts": 9,
+          "safe_aborts_proactive": 0,
+          "total_trips_simulated": 325,
+          "crew_reachable_worlds": 0,
+          "crew_reachable_rate": 0.0,
+          "crew_reachable_ci95": [
+            0.0,
+            0.13319
+          ],
+          "planned_residents": 104,
+          "realized_residents_mean": 66.88,
+          "realized_residents_min": 24,
+          "realized_residents_max": 96,
+          "replan_latency_median_ms": 0.0,
+          "replan_latency_p95_ms": 0.0,
+          "replan_latency_max_ms": 0.0
+        },
+        "E1_det_nominal": {
+          "worlds": 25,
+          "zero_entrapment_worlds": 11,
+          "entrapped_worlds": 14,
+          "zero_entrapment_rate": 0.44,
+          "zero_entrapment_ci95": [
+            0.26666,
+            0.62933
+          ],
+          "total_entrapments": 14,
+          "total_safe_aborts": 11,
+          "safe_aborts_proactive": 0,
+          "total_trips_simulated": 300,
+          "crew_reachable_worlds": 25,
+          "crew_reachable_rate": 1.0,
+          "crew_reachable_ci95": [
+            0.86681,
+            1.0
+          ],
+          "planned_residents": 96,
+          "realized_residents_mean": 57.6,
+          "realized_residents_min": 24,
+          "realized_residents_max": 96,
+          "replan_latency_median_ms": 0.0,
+          "replan_latency_p95_ms": 0.0,
+          "replan_latency_max_ms": 0.0
+        },
+        "E2_sprint6_3speed": {
+          "worlds": 25,
+          "zero_entrapment_worlds": 25,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.86681,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "total_safe_aborts": 0,
+          "safe_aborts_proactive": 0,
+          "total_trips_simulated": 50,
+          "crew_reachable_worlds": 25,
+          "crew_reachable_rate": 1.0,
+          "crew_reachable_ci95": [
+            0.86681,
+            1.0
+          ],
+          "planned_residents": 16,
+          "realized_residents_mean": 16.0,
+          "realized_residents_min": 16,
+          "realized_residents_max": 16,
+          "replan_latency_median_ms": 0.0,
+          "replan_latency_p95_ms": 0.0,
+          "replan_latency_max_ms": 0.0
+        },
+        "E3_cc95_ctm_smoke": {
+          "worlds": 25,
+          "zero_entrapment_worlds": 25,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.86681,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "total_safe_aborts": 0,
+          "safe_aborts_proactive": 0,
+          "total_trips_simulated": 50,
+          "crew_reachable_worlds": 24,
+          "crew_reachable_rate": 0.96,
+          "crew_reachable_ci95": [
+            0.80456,
+            0.9929
+          ],
+          "planned_residents": 16,
+          "realized_residents_mean": 16.0,
+          "realized_residents_min": 16,
+          "realized_residents_max": 16,
+          "replan_latency_median_ms": 0.0,
+          "replan_latency_p95_ms": 0.0,
+          "replan_latency_max_ms": 0.0
+        },
+        "E3_cc100_ctm_smoke": {
+          "worlds": 25,
+          "zero_entrapment_worlds": 25,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.86681,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "total_safe_aborts": 0,
+          "safe_aborts_proactive": 0,
+          "total_trips_simulated": 50,
+          "crew_reachable_worlds": 25,
+          "crew_reachable_rate": 1.0,
+          "crew_reachable_ci95": [
+            0.86681,
+            1.0
+          ],
+          "planned_residents": 16,
+          "realized_residents_mean": 16.0,
+          "realized_residents_min": 16,
+          "realized_residents_max": 16,
+          "replan_latency_median_ms": 0.0,
+          "replan_latency_p95_ms": 0.0,
+          "replan_latency_max_ms": 0.0
+        }
+      },
+      "oos_20w": {
+        "E4_siloed_human": {
+          "worlds": 20,
+          "zero_entrapment_worlds": 3,
+          "entrapped_worlds": 17,
+          "zero_entrapment_rate": 0.15,
+          "zero_entrapment_ci95": [
+            0.05237,
+            0.36042
+          ],
+          "total_entrapments": 17,
+          "total_safe_aborts": 5,
+          "safe_aborts_proactive": 0,
+          "total_trips_simulated": 260,
+          "crew_reachable_worlds": 0,
+          "crew_reachable_rate": 0.0,
+          "crew_reachable_ci95": [
+            0.0,
+            0.16113
+          ],
+          "planned_residents": 104,
+          "realized_residents_mean": 63.2,
+          "realized_residents_min": 24,
+          "realized_residents_max": 96,
+          "replan_latency_median_ms": 0.0,
+          "replan_latency_p95_ms": 0.0,
+          "replan_latency_max_ms": 0.0
+        },
+        "E1_det_nominal": {
+          "worlds": 20,
+          "zero_entrapment_worlds": 6,
+          "entrapped_worlds": 14,
+          "zero_entrapment_rate": 0.3,
+          "zero_entrapment_ci95": [
+            0.14548,
+            0.51897
+          ],
+          "total_entrapments": 14,
+          "total_safe_aborts": 8,
+          "safe_aborts_proactive": 0,
+          "total_trips_simulated": 240,
+          "crew_reachable_worlds": 20,
+          "crew_reachable_rate": 1.0,
+          "crew_reachable_ci95": [
+            0.83887,
+            1.0
+          ],
+          "planned_residents": 96,
+          "realized_residents_mean": 49.6,
+          "realized_residents_min": 24,
+          "realized_residents_max": 96,
+          "replan_latency_median_ms": 0.0,
+          "replan_latency_p95_ms": 0.0,
+          "replan_latency_max_ms": 0.0
+        },
+        "E2_sprint6_3speed": {
+          "worlds": 20,
+          "zero_entrapment_worlds": 20,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.83887,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "total_safe_aborts": 0,
+          "safe_aborts_proactive": 0,
+          "total_trips_simulated": 40,
+          "crew_reachable_worlds": 20,
+          "crew_reachable_rate": 1.0,
+          "crew_reachable_ci95": [
+            0.83887,
+            1.0
+          ],
+          "planned_residents": 16,
+          "realized_residents_mean": 16.0,
+          "realized_residents_min": 16,
+          "realized_residents_max": 16,
+          "replan_latency_median_ms": 0.0,
+          "replan_latency_p95_ms": 0.0,
+          "replan_latency_max_ms": 0.0
+        },
+        "E3_cc95_ctm_smoke": {
+          "worlds": 20,
+          "zero_entrapment_worlds": 20,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.83887,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "total_safe_aborts": 0,
+          "safe_aborts_proactive": 0,
+          "total_trips_simulated": 40,
+          "crew_reachable_worlds": 18,
+          "crew_reachable_rate": 0.9,
+          "crew_reachable_ci95": [
+            0.69897,
+            0.97213
+          ],
+          "planned_residents": 16,
+          "realized_residents_mean": 16.0,
+          "realized_residents_min": 16,
+          "realized_residents_max": 16,
+          "replan_latency_median_ms": 0.0,
+          "replan_latency_p95_ms": 0.0,
+          "replan_latency_max_ms": 0.0
+        },
+        "E3_cc100_ctm_smoke": {
+          "worlds": 20,
+          "zero_entrapment_worlds": 20,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.83887,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "total_safe_aborts": 0,
+          "safe_aborts_proactive": 0,
+          "total_trips_simulated": 40,
+          "crew_reachable_worlds": 20,
+          "crew_reachable_rate": 1.0,
+          "crew_reachable_ci95": [
+            0.83887,
+            1.0
+          ],
+          "planned_residents": 16,
+          "realized_residents_mean": 16.0,
+          "realized_residents_min": 16,
+          "realized_residents_max": 16,
+          "replan_latency_median_ms": 0.0,
+          "replan_latency_p95_ms": 0.0,
+          "replan_latency_max_ms": 0.0
+        },
+        "ClosedLoop_E2_300s": {
+          "worlds": 20,
+          "zero_entrapment_worlds": 20,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.83887,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "total_safe_aborts": 0,
+          "safe_aborts_proactive": 0,
+          "total_trips_simulated": 40,
+          "crew_reachable_worlds": 20,
+          "crew_reachable_rate": 1.0,
+          "crew_reachable_ci95": [
+            0.83887,
+            1.0
+          ],
+          "planned_residents": 16,
+          "realized_residents_mean": 16.0,
+          "realized_residents_min": 16,
+          "realized_residents_max": 16,
+          "replan_latency_median_ms": 13.15,
+          "replan_latency_p95_ms": 45.74,
+          "replan_latency_max_ms": 47.97
+        },
+        "ClosedLoop_E3_300s": {
+          "worlds": 20,
+          "zero_entrapment_worlds": 20,
+          "entrapped_worlds": 0,
+          "zero_entrapment_rate": 1.0,
+          "zero_entrapment_ci95": [
+            0.83887,
+            1.0
+          ],
+          "total_entrapments": 0,
+          "total_safe_aborts": 0,
+          "safe_aborts_proactive": 0,
+          "total_trips_simulated": 40,
+          "crew_reachable_worlds": 20,
+          "crew_reachable_rate": 1.0,
+          "crew_reachable_ci95": [
+            0.83887,
+            1.0
+          ],
+          "planned_residents": 16,
+          "realized_residents_mean": 16.0,
+          "realized_residents_min": 16,
+          "realized_residents_max": 16,
+          "replan_latency_median_ms": 10.11,
+          "replan_latency_p95_ms": 16.87,
+          "replan_latency_max_ms": 18.82
+        }
+      },
+      "certificates": [
+        {
+          "file": "results/certificates/exp4__lahaina__lahaina_20230808_1540HST__tier_1_forest_ctm_smoke__v604.json",
+          "snapshot_id": "lahaina_20230808_1540HST",
+          "village": 604,
+          "village_name": "Hoapili Street / Huea Street",
+          "tier": "TIER_1_FOREST_CTM_SMOKE",
+          "holds": {
+            "42": 419,
+            "55": 251
+          },
+          "police": [],
+          "pnr_phase": "loading",
+          "pnr_s": 999,
+          "exposure_s": 419,
+          "verified": true,
+          "verify_s": 0.0692,
+          "bytes": 709611,
+          "messages": [
+            "PASS (i): Baseline round-trip independently proven infeasible.",
+            "PASS (ii): Delayed graph witness verified (valid round-trip: depot 2553@0 -> village 604@818..load..1418 -> shelter 583@2885) under holds={42: 419, 55: 251}, police=[].",
+            "PASS (iii): Exact 1-second minimality of Delta_t* confirmed for all 2 held corridor(s).",
+            "PASS (iv): Abort-safety / PNR verified on unheld baseline g0 (phase=loading, pnr_s=999, exposure_s=419, escape_shelter=583@2319s).",
+            "PASS (vi): Exp2 physics & ensemble verified (ctm(cells=129,setup=600s,mass_err=4.7e-15), smoke(spd=0.50x,lead=900s,dist=500m), ensemble(ZE=25/25,crew=25/25))."
+          ]
+        },
+        {
+          "file": "results/certificates/exp4__lahaina__lahaina_20230808_1540HST__tier_0_baseline__v2995.json",
+          "snapshot_id": "lahaina_20230808_1540HST",
+          "village": 2995,
+          "village_name": "Wahikuli Road",
+          "tier": "TIER_0_BASELINE",
+          "holds": {},
+          "police": [],
+          "pnr_phase": "full_abort_safe",
+          "pnr_s": 1340,
+          "exposure_s": 0,
+          "verified": true,
+          "verify_s": 0.0818,
+          "bytes": 711593,
+          "messages": [
+            "PASS (i): Baseline round-trip independently confirmed to expire at exact T_0=1464s.",
+            "PASS (ii): Delayed graph witness verified (valid round-trip: depot 2553@0 -> village 2995@740..load..1340 -> shelter 583@2410) under holds={}, police=[].",
+            "PASS (iv): Abort-safety / PNR verified on unheld baseline g0 (phase=full_abort_safe, pnr_s=1340, exposure_s=0, escape_shelter=583@2410s).",
+            "PASS (v): Full-loop escalation verified (tier=TIER_0_BASELINE, cause=OPEN_TIER0).",
+            "PASS (vi): Exp2 physics & ensemble verified (ctm(cells=129,setup=600s,mass_err=4.7e-15), smoke(spd=0.50x,lead=900s,dist=500m), ensemble(ZE=25/25,crew=25/25))."
+          ]
+        },
+        {
+          "file": "results/certificates/exp4__lahaina__lahaina_20230808_1540HST__tier_0_baseline__v356.json",
+          "snapshot_id": "lahaina_20230808_1540HST",
+          "village": 356,
+          "village_name": "Ainakea Road / Hamau Place",
+          "tier": "TIER_0_BASELINE",
+          "holds": {},
+          "police": [],
+          "pnr_phase": "full_abort_safe",
+          "pnr_s": 1283,
+          "exposure_s": 0,
+          "verified": true,
+          "verify_s": 0.044,
+          "bytes": 711631,
+          "messages": [
+            "PASS (i): Baseline round-trip independently confirmed to expire at exact T_0=1501s.",
+            "PASS (ii): Delayed graph witness verified (valid round-trip: depot 2553@0 -> village 356@683..load..1283 -> shelter 583@2294) under holds={}, police=[].",
+            "PASS (iv): Abort-safety / PNR verified on unheld baseline g0 (phase=full_abort_safe, pnr_s=1283, exposure_s=0, escape_shelter=583@2294s).",
+            "PASS (v): Full-loop escalation verified (tier=TIER_0_BASELINE, cause=OPEN_TIER0).",
+            "PASS (vi): Exp2 physics & ensemble verified (ctm(cells=129,setup=600s,mass_err=4.7e-15), smoke(spd=0.50x,lead=900s,dist=500m), ensemble(ZE=25/25,crew=25/25))."
+          ]
+        },
+        {
+          "file": "results/certificates/exp4__lahaina__lahaina_20230808_1540HST__tier_0_baseline__v1585.json",
+          "snapshot_id": "lahaina_20230808_1540HST",
+          "village": 1585,
+          "village_name": "Ainakea Road / Malanai Street",
+          "tier": "TIER_0_BASELINE",
+          "holds": {},
+          "police": [],
+          "pnr_phase": "full_abort_safe",
+          "pnr_s": 1254,
+          "exposure_s": 0,
+          "verified": true,
+          "verify_s": 0.0447,
+          "bytes": 711364,
+          "messages": [
+            "PASS (i): Baseline round-trip independently confirmed to expire at exact T_0=2884s.",
+            "PASS (ii): Delayed graph witness verified (valid round-trip: depot 2553@0 -> village 1585@654..load..1254 -> shelter 583@2198) under holds={}, police=[].",
+            "PASS (iv): Abort-safety / PNR verified on unheld baseline g0 (phase=full_abort_safe, pnr_s=1254, exposure_s=0, escape_shelter=583@2198s).",
+            "PASS (v): Full-loop escalation verified (tier=TIER_0_BASELINE, cause=OPEN_TIER0).",
+            "PASS (vi): Exp2 physics & ensemble verified (ctm(cells=129,setup=600s,mass_err=4.7e-15), smoke(spd=0.50x,lead=900s,dist=500m), ensemble(ZE=25/25,crew=25/25))."
+          ]
+        },
+        {
+          "file": "results/certificates/exp4__lahaina__lahaina_20230808_1540HST__tier_0_baseline__v66.json",
+          "snapshot_id": "lahaina_20230808_1540HST",
+          "village": 66,
+          "village_name": "AA Place / Aa Street",
+          "tier": "TIER_0_BASELINE",
+          "holds": {},
+          "police": [],
+          "pnr_phase": "full_abort_safe",
+          "pnr_s": 1239,
+          "exposure_s": 0,
+          "verified": true,
+          "verify_s": 0.0838,
+          "bytes": 711286,
+          "messages": [
+            "PASS (i): Baseline round-trip independently confirmed to expire at exact T_0=5598s.",
+            "PASS (ii): Delayed graph witness verified (valid round-trip: depot 2553@0 -> village 66@639..load..1239 -> shelter 583@2166) under holds={}, police=[].",
+            "PASS (iv): Abort-safety / PNR verified on unheld baseline g0 (phase=full_abort_safe, pnr_s=1239, exposure_s=0, escape_shelter=583@2166s).",
+            "PASS (v): Full-loop escalation verified (tier=TIER_0_BASELINE, cause=OPEN_TIER0).",
+            "PASS (vi): Exp2 physics & ensemble verified (ctm(cells=129,setup=600s,mass_err=4.7e-15), smoke(spd=0.50x,lead=900s,dist=500m), ensemble(ZE=25/25,crew=25/25))."
+          ]
+        },
+        {
+          "file": "results/certificates/exp4__lahaina__lahaina_20230808_1540HST__tier_0_baseline__v230.json",
+          "snapshot_id": "lahaina_20230808_1540HST",
+          "village": 230,
+          "village_name": "Honoapiilani Highway / Kaniau Road",
+          "tier": "TIER_0_BASELINE",
+          "holds": {},
+          "police": [],
+          "pnr_phase": "full_abort_safe",
+          "pnr_s": 1188,
+          "exposure_s": 0,
+          "verified": true,
+          "verify_s": 0.0449,
+          "bytes": 710892,
+          "messages": [
+            "PASS (i): Baseline round-trip independently confirmed to expire at exact T_0=6491s.",
+            "PASS (ii): Delayed graph witness verified (valid round-trip: depot 2553@0 -> village 230@588..load..1188 -> shelter 583@2059) under holds={}, police=[].",
+            "PASS (iv): Abort-safety / PNR verified on unheld baseline g0 (phase=full_abort_safe, pnr_s=1188, exposure_s=0, escape_shelter=583@2059s).",
+            "PASS (v): Full-loop escalation verified (tier=TIER_0_BASELINE, cause=OPEN_TIER0).",
+            "PASS (vi): Exp2 physics & ensemble verified (ctm(cells=129,setup=600s,mass_err=4.7e-15), smoke(spd=0.50x,lead=900s,dist=500m), ensemble(ZE=25/25,crew=25/25))."
+          ]
+        }
+      ],
+      "wall_s": 15.561,
+      "worker_peak_rss_mb": 292.14
+    }
+  ],
+  "wall_s": 28.437,
+  "max_worker_peak_rss_mb": 402.75
+}
