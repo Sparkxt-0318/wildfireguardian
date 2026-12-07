@@ -1,0 +1,510 @@
+{
+ "hgrid": [
+  1,
+  2,
+  3,
+  5,
+  8,
+  12
+ ],
+ "h_primary": 5,
+ "alpha_primary": 0.1,
+ "shape_fires": [
+  "Antelope",
+  "August_Complex",
+  "Dixie",
+  "McCash",
+  "Monument",
+  "North_Complex",
+  "Red_Salmon_Complex",
+  "River_Complex",
+  "SQF_Complex"
+ ],
+ "calibration_fires": [
+  "Beckwourth_Complex",
+  "Bobcat",
+  "CZU_Lightning_Complex",
+  "Glass",
+  "July_Complex",
+  "KNP_Complex",
+  "LNU_Lightning_Complex",
+  "Slater_and_Devil",
+  "Tamarack",
+  "Zogg"
+ ],
+ "shape_choice": {
+  "bmax": 0.2,
+  "uhalf": 10.0,
+  "q": 2.3216669883839547,
+  "objective": 2.3222608856107834
+ },
+ "shape_grid": [
+  {
+   "bmax": 0.0,
+   "uhalf": 2.0,
+   "q": 2.3717082451262845,
+   "objective": 2.3717082451262845
+  },
+  {
+   "bmax": 0.2,
+   "uhalf": 2.0,
+   "q": 2.342651854969423,
+   "objective": 2.3474133079818342
+  },
+  {
+   "bmax": 0.2,
+   "uhalf": 5.0,
+   "q": 2.3281360242163567,
+   "objective": 2.32977985214814
+  },
+  {
+   "bmax": 0.2,
+   "uhalf": 10.0,
+   "q": 2.3216669883839547,
+   "objective": 2.3222608856107834
+  },
+  {
+   "bmax": 0.4,
+   "uhalf": 2.0,
+   "q": 2.3936497253768483,
+   "objective": 2.4130512988660144
+  },
+  {
+   "bmax": 0.4,
+   "uhalf": 5.0,
+   "q": 2.3415751084717793,
+   "objective": 2.3481813915242165
+  },
+  {
+   "bmax": 0.4,
+   "uhalf": 10.0,
+   "q": 2.328832199451972,
+   "objective": 2.331214206571133
+  },
+  {
+   "bmax": 0.6,
+   "uhalf": 2.0,
+   "q": 2.489482549258529,
+   "objective": 2.5346579260443964
+  },
+  {
+   "bmax": 0.6,
+   "uhalf": 5.0,
+   "q": 2.3814018371235477,
+   "objective": 2.3964923030642957
+  },
+  {
+   "bmax": 0.6,
+   "uhalf": 10.0,
+   "q": 2.335043423788772,
+   "objective": 2.340413806727979
+  },
+  {
+   "bmax": 0.8,
+   "uhalf": 2.0,
+   "q": 2.6629641820031633,
+   "objective": 2.7482851864984053
+  },
+  {
+   "bmax": 0.8,
+   "uhalf": 5.0,
+   "q": 2.427499108185655,
+   "objective": 2.454779267179493
+  },
+  {
+   "bmax": 0.8,
+   "uhalf": 10.0,
+   "q": 2.355204199954126,
+   "objective": 2.364825401347805
+  },
+  {
+   "bmax": 0.9,
+   "uhalf": 2.0,
+   "q": 2.7784305651305523,
+   "objective": 2.890636392432936
+  },
+  {
+   "bmax": 0.9,
+   "uhalf": 5.0,
+   "q": 2.446326992538855,
+   "objective": 2.481070029635918
+  },
+  {
+   "bmax": 0.9,
+   "uhalf": 10.0,
+   "q": 2.3686448979404244,
+   "objective": 2.3808846117256537
+  }
+ ],
+ "crc_feasible_mean_loss": {
+  "0.1": 0.010000000000000009,
+  "0.2": 0.12000000000000002
+ },
+ "directional": {
+  "0.1": {
+   "1": {
+    "q_km": 4.486426529878904,
+    "n": 10,
+    "mean_cal_loss": 0.008740325518817676
+   },
+   "2": {
+    "q_km": 5.207483271723764,
+    "n": 10,
+    "mean_cal_loss": 0.009412128296116358
+   },
+   "3": {
+    "q_km": 7.048876824195858,
+    "n": 10,
+    "mean_cal_loss": 0.009854071524728478
+   },
+   "5": {
+    "q_km": 8.911473168157347,
+    "n": 10,
+    "mean_cal_loss": 0.008496628458268467
+   },
+   "8": {
+    "q_km": 11.572961781131774,
+    "n": 10,
+    "mean_cal_loss": 0.009909660262215361
+   },
+   "12": {
+    "q_km": 14.853898080286598,
+    "n": 10,
+    "mean_cal_loss": 0.00953079142073114
+   }
+  },
+  "0.2": {
+   "1": {
+    "q_km": 1.3349481086539894,
+    "n": 10,
+    "mean_cal_loss": 0.11993114106021001
+   },
+   "2": {
+    "q_km": 1.940349194168324,
+    "n": 10,
+    "mean_cal_loss": 0.11971858650513119
+   },
+   "3": {
+    "q_km": 2.267081152261844,
+    "n": 10,
+    "mean_cal_loss": 0.11994523509954236
+   },
+   "5": {
+    "q_km": 2.8775668362810793,
+    "n": 10,
+    "mean_cal_loss": 0.11881192376639067
+   },
+   "8": {
+    "q_km": 4.0507999824885585,
+    "n": 10,
+    "mean_cal_loss": 0.11996496308061903
+   },
+   "12": {
+    "q_km": 4.943088647742447,
+    "n": 10,
+    "mean_cal_loss": 0.11980193777643659
+   }
+  }
+ },
+ "radial": {
+  "0.1": {
+   "1": {
+    "q_km": 4.531142240097965,
+    "n": 10,
+    "mean_cal_loss": 0.009788294827506141
+   },
+   "2": {
+    "q_km": 5.303300858899107,
+    "n": 10,
+    "mean_cal_loss": 0.00933775200260795
+   },
+   "3": {
+    "q_km": 6.894291116568838,
+    "n": 10,
+    "mean_cal_loss": 0.009924679985464032
+   },
+   "5": {
+    "q_km": 9.40495215298834,
+    "n": 10,
+    "mean_cal_loss": 0.009700253493669203
+   },
+   "8": {
+    "q_km": 11.775238851080687,
+    "n": 10,
+    "mean_cal_loss": 0.009909660262215361
+   },
+   "12": {
+    "q_km": 15.443445211480501,
+    "n": 10,
+    "mean_cal_loss": 0.009777291834563951
+   }
+  },
+  "0.2": {
+   "1": {
+    "q_km": 1.3520817282989959,
+    "n": 10,
+    "mean_cal_loss": 0.11492374714246475
+   },
+   "2": {
+    "q_km": 1.9121323175972942,
+    "n": 10,
+    "mean_cal_loss": 0.11766877084176189
+   },
+   "3": {
+    "q_km": 2.2810359488618324,
+    "n": 10,
+    "mean_cal_loss": 0.11906899809065292
+   },
+   "5": {
+    "q_km": 3.0,
+    "n": 10,
+    "mean_cal_loss": 0.11917950486863407
+   },
+   "8": {
+    "q_km": 4.125,
+    "n": 10,
+    "mean_cal_loss": 0.11886635573625619
+   },
+   "12": {
+    "q_km": 5.045109017652641,
+    "n": 10,
+    "mean_cal_loss": 0.11443088025637638
+   }
+  }
+ },
+ "lofo_hdev": {
+  "0.1": {
+   "directional": {
+    "Beckwourth_Complex": {
+     "q_km": 16.51435638303438,
+     "miss": 0.0,
+     "equiv_radius_median_km": 16.519164661127867
+    },
+    "Bobcat": {
+     "q_km": 16.51435638303438,
+     "miss": 0.0,
+     "equiv_radius_median_km": 16.51816657127184
+    },
+    "CZU_Lightning_Complex": {
+     "q_km": 16.51435638303438,
+     "miss": 0.0,
+     "equiv_radius_median_km": 16.52994308214408
+    },
+    "Glass": {
+     "q_km": 16.51435638303438,
+     "miss": 0.0,
+     "equiv_radius_median_km": 16.517195094736465
+    },
+    "July_Complex": {
+     "q_km": 16.51435638303438,
+     "miss": 0.0,
+     "equiv_radius_median_km": 16.520742229741796
+    },
+    "KNP_Complex": {
+     "q_km": 16.51435638303438,
+     "miss": 0.0,
+     "equiv_radius_median_km": 16.515383912696883
+    },
+    "LNU_Lightning_Complex": {
+     "q_km": 14.158195419255117,
+     "miss": 0.01509433962264151,
+     "equiv_radius_median_km": 14.160701569658446
+    },
+    "Slater_and_Devil": {
+     "q_km": 16.51435638303438,
+     "miss": 0.0,
+     "equiv_radius_median_km": 16.516145935011423
+    },
+    "Tamarack": {
+     "q_km": 16.51435638303438,
+     "miss": 0.0,
+     "equiv_radius_median_km": 16.51808512653374
+    },
+    "Zogg": {
+     "q_km": 16.51435638303438,
+     "miss": 0.0,
+     "equiv_radius_median_km": 16.518875195512507
+    }
+   },
+   "radial": {
+    "Beckwourth_Complex": {
+     "q_km": 17.102631376487068,
+     "miss": 0.0,
+     "equiv_radius_median_km": 17.102631376487068
+    },
+    "Bobcat": {
+     "q_km": 17.102631376487068,
+     "miss": 0.0,
+     "equiv_radius_median_km": 17.102631376487068
+    },
+    "CZU_Lightning_Complex": {
+     "q_km": 17.102631376487068,
+     "miss": 0.0,
+     "equiv_radius_median_km": 17.102631376487068
+    },
+    "Glass": {
+     "q_km": 17.102631376487068,
+     "miss": 0.0,
+     "equiv_radius_median_km": 17.102631376487068
+    },
+    "July_Complex": {
+     "q_km": 17.102631376487068,
+     "miss": 0.0,
+     "equiv_radius_median_km": 17.102631376487068
+    },
+    "KNP_Complex": {
+     "q_km": 17.102631376487068,
+     "miss": 0.0,
+     "equiv_radius_median_km": 17.102631376487068
+    },
+    "LNU_Lightning_Complex": {
+     "q_km": 15.320023661861622,
+     "miss": 0.01509433962264151,
+     "equiv_radius_median_km": 15.320023661861622
+    },
+    "Slater_and_Devil": {
+     "q_km": 17.102631376487068,
+     "miss": 0.0,
+     "equiv_radius_median_km": 17.102631376487068
+    },
+    "Tamarack": {
+     "q_km": 17.102631376487068,
+     "miss": 0.0,
+     "equiv_radius_median_km": 17.102631376487068
+    },
+    "Zogg": {
+     "q_km": 17.102631376487068,
+     "miss": 0.0,
+     "equiv_radius_median_km": 17.102631376487068
+    }
+   }
+  },
+  "0.2": {
+   "directional": {
+    "Beckwourth_Complex": {
+     "q_km": 3.0633388927857674,
+     "miss": 0.041716328963051254,
+     "equiv_radius_median_km": 3.0642308067634896
+    },
+    "Bobcat": {
+     "q_km": 3.0878136197542227,
+     "miss": 0.03271028037383177,
+     "equiv_radius_median_km": 3.0885260393520917
+    },
+    "CZU_Lightning_Complex": {
+     "q_km": 2.868322841912324,
+     "miss": 0.21666666666666667,
+     "equiv_radius_median_km": 2.87103004309228
+    },
+    "Glass": {
+     "q_km": 3.03867268335453,
+     "miss": 0.059782608695652176,
+     "equiv_radius_median_km": 3.0391950116551296
+    },
+    "July_Complex": {
+     "q_km": 3.0133704669774457,
+     "miss": 0.07253886010362694,
+     "equiv_radius_median_km": 3.0145356908244096
+    },
+    "KNP_Complex": {
+     "q_km": 3.1437363344561255,
+     "miss": 0.006369426751592357,
+     "equiv_radius_median_km": 3.1439319389507734
+    },
+    "LNU_Lightning_Complex": {
+     "q_km": 2.868322841912324,
+     "miss": 0.22264150943396227,
+     "equiv_radius_median_km": 2.8688305654063337
+    },
+    "Slater_and_Devil": {
+     "q_km": 2.993698429475428,
+     "miss": 0.09657320872274143,
+     "equiv_radius_median_km": 2.994022836846741
+    },
+    "Tamarack": {
+     "q_km": 3.0421755653671876,
+     "miss": 0.050100200400801605,
+     "equiv_radius_median_km": 3.042862452103805
+    },
+    "Zogg": {
+     "q_km": 2.7248553532837394,
+     "miss": 0.3787878787878788,
+     "equiv_radius_median_km": 2.7256009536623385
+    }
+   },
+   "radial": {
+    "Beckwourth_Complex": {
+     "q_km": 3.092329219213245,
+     "miss": 0.04290822407628129,
+     "equiv_radius_median_km": 3.092329219213245
+    },
+    "Bobcat": {
+     "q_km": 3.181980515339464,
+     "miss": 0.028037383177570093,
+     "equiv_radius_median_km": 3.181980515339464
+    },
+    "CZU_Lightning_Complex": {
+     "q_km": 3.0,
+     "miss": 0.20833333333333334,
+     "equiv_radius_median_km": 3.0
+    },
+    "Glass": {
+     "q_km": 3.092329219213245,
+     "miss": 0.04891304347826087,
+     "equiv_radius_median_km": 3.092329219213245
+    },
+    "July_Complex": {
+     "q_km": 3.023346655611956,
+     "miss": 0.08808290155440414,
+     "equiv_radius_median_km": 3.023346655611956
+    },
+    "KNP_Complex": {
+     "q_km": 3.2040014044940737,
+     "miss": 0.006369426751592357,
+     "equiv_radius_median_km": 3.2040014044940737
+    },
+    "LNU_Lightning_Complex": {
+     "q_km": 3.0,
+     "miss": 0.20754716981132076,
+     "equiv_radius_median_km": 3.0
+    },
+    "Slater_and_Devil": {
+     "q_km": 3.023346655611956,
+     "miss": 0.09345794392523364,
+     "equiv_radius_median_km": 3.023346655611956
+    },
+    "Tamarack": {
+     "q_km": 3.092329219213245,
+     "miss": 0.050100200400801605,
+     "equiv_radius_median_km": 3.092329219213245
+    },
+    "Zogg": {
+     "q_km": 2.7300412084801944,
+     "miss": 0.3787878787878788,
+     "equiv_radius_median_km": 2.7300412084801944
+    }
+   }
+  }
+ },
+ "issue_hours": {
+  "Antelope": 941,
+  "August_Complex": 1464,
+  "Beckwourth_Complex": 843,
+  "Bobcat": 432,
+  "CZU_Lightning_Complex": 124,
+  "Dixie": 1389,
+  "Glass": 188,
+  "July_Complex": 197,
+  "KNP_Complex": 632,
+  "LNU_Lightning_Complex": 269,
+  "McCash": 1296,
+  "Monument": 1167,
+  "North_Complex": 1074,
+  "Red_Salmon_Complex": 1777,
+  "River_Complex": 1352,
+  "SQF_Complex": 1151,
+  "Slater_and_Devil": 325,
+  "Tamarack": 503,
+  "Zogg": 70
+ }
+}
