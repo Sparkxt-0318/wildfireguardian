@@ -176,6 +176,7 @@ All numbers below were **recomputed from committed files** (`commit e2fcc20`, `5
 ### Auto-Synced Multi-Agent Run Index (`context/runs/`)
 
 <!-- AUTO-RUN-INDEX:START -->
+- [`2026-12-07_2314_codex_eaev-four-year-award-review.md`](context/runs/2026-12-07_2314_codex_eaev-four-year-award-review.md) — **Four-year EAEV award review and competition scope** | codex (GPT-6) | completed | Documentation run based on 82a8f14.
 - [`2026-12-07_2155_antigravity_correction-note-and-exp5-audit.md`](context/runs/2026-12-07_2155_antigravity_correction-note-and-exp5-audit.md) — **Siyeong Correction Note & Narrowed Experiment V Fuel-Physics Audit (4a–4d)** | `antigravity` (`Gemini`) | `completed` (stopped cleanly at Experiment V narrowed-scope boundary per Correction Note Part 4) | New commit on top of `e2fcc20` (unmodified base; pushed via `git push origin main:research/coupled-defense-2026-11-30`)
 - [`2026-12-07_2100_gemini_shared-context-setup.md`](context/runs/2026-12-07_2100_gemini_shared-context-setup.md) — **Initialize Shared Multi-Agent Context System** | `gemini` | `completed` | `pending` (base `e2fcc20`)
 <!-- AUTO-RUN-INDEX:END -->
