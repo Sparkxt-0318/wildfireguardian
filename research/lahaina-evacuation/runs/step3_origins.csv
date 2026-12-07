@@ -1,0 +1,199 @@
+timeline,variant,origin,n_intervals,intervals,latest,latest_s,exit,route_edges
+early,no_wait,baker left,1,11:00:00-18:56:47,18:56:47,28607,hwy30 7: front -> exit,5
+early,no_wait,baker right,1,11:00:00-18:56:16,18:56:16,28576,hwy30 7: front -> exit,7
+early,no_wait,bypass 0: source -> lahainaluna,1,11:00:00-15:21:57,15:21:57,15717,hwy30 7: front -> exit,16
+early,no_wait,canal,1,11:00:00-17:09:46,17:09:46,22186,front 0: source <- prison,3
+early,no_wait,dirt road,0,,,,,
+early,no_wait,front 0: source -> prison,1,11:00:00-18:59:55,18:59:55,28795,front 0: source <- prison,2
+early,no_wait,hale,1,11:00:00-19:29:30,19:29:30,30570,wainee 0: source <- prison,3
+early,no_wait,hwy30 0: source -> prison,1,11:00:00-17:36:57,17:36:57,23817,wainee 0: source <- prison,3
+early,no_wait,kahoma village way,1,11:00:00-18:57:00,18:57:00,28620,hwy30 7: front -> exit,5
+early,no_wait,kale,1,11:00:00-16:19:00,16:19:00,19140,hwy30 7: front -> exit,11
+early,no_wait,kalena,1,11:00:00-16:18:24,16:18:24,19104,hwy30 7: front -> exit,14
+early,no_wait,komo mai,1,11:00:00-18:56:26,18:56:26,28586,oil road,2
+early,no_wait,kuhua,1,11:00:00-16:30:42,16:30:42,19842,hwy30 7: front -> exit,9
+early,no_wait,lahainaluna right 10: bypass <- source,1,11:00:00-15:21:57,15:21:57,15717,hwy30 7: front -> exit,16
+early,no_wait,luakini down,1,11:00:00-16:35:48,16:35:48,20148,hwy30 7: front -> exit,11
+early,no_wait,luakini up,1,11:00:00-16:35:48,16:35:48,20148,hwy30 7: front -> exit,11
+early,no_wait,panaewa,0,,,,,
+early,no_wait,paunau,1,11:00:00-16:18:45,16:18:45,19125,hwy30 7: front -> exit,12
+early,no_wait,pauoa,1,11:00:00-16:19:17,16:19:17,19157,hwy30 7: front -> exit,10
+early,no_wait,puanoa,1,11:00:00-18:57:36,18:57:36,28656,hwy30 7: front -> exit,3
+early,no_wait,wahie,1,11:00:00-18:55:58,18:55:58,28558,hwy30 7: front -> exit,7
+early,no_wait,wainee 0: source -> prison,1,11:00:00-19:29:56,19:29:56,30596,wainee 0: source <- prison,2
+early,wait,baker left,1,11:00:00-18:56:47,18:56:47,28607,hwy30 7: front -> exit,5
+early,wait,baker right,1,11:00:00-18:56:16,18:56:16,28576,hwy30 7: front -> exit,7
+early,wait,bypass 0: source -> lahainaluna,1,11:00:00-15:21:57,15:21:57,15717,hwy30 7: front -> exit,16
+early,wait,canal,1,11:00:00-17:09:46,17:09:46,22186,front 0: source <- prison,3
+early,wait,dirt road,0,,,,,
+early,wait,front 0: source -> prison,1,11:00:00-18:59:55,18:59:55,28795,front 0: source <- prison,2
+early,wait,hale,1,11:00:00-19:29:30,19:29:30,30570,wainee 0: source <- prison,3
+early,wait,hwy30 0: source -> prison,1,11:00:00-17:36:57,17:36:57,23817,wainee 0: source <- prison,3
+early,wait,kahoma village way,1,11:00:00-18:57:00,18:57:00,28620,hwy30 7: front -> exit,5
+early,wait,kale,1,11:00:00-16:19:00,16:19:00,19140,hwy30 7: front -> exit,11
+early,wait,kalena,1,11:00:00-16:18:24,16:18:24,19104,hwy30 7: front -> exit,14
+early,wait,komo mai,1,11:00:00-18:56:26,18:56:26,28586,oil road,2
+early,wait,kuhua,1,11:00:00-16:30:42,16:30:42,19842,hwy30 7: front -> exit,9
+early,wait,lahainaluna right 10: bypass <- source,1,11:00:00-15:21:57,15:21:57,15717,hwy30 7: front -> exit,16
+early,wait,luakini down,1,11:00:00-16:35:48,16:35:48,20148,hwy30 7: front -> exit,11
+early,wait,luakini up,1,11:00:00-16:35:48,16:35:48,20148,hwy30 7: front -> exit,11
+early,wait,panaewa,0,,,,,
+early,wait,paunau,1,11:00:00-16:18:45,16:18:45,19125,hwy30 7: front -> exit,12
+early,wait,pauoa,1,11:00:00-16:19:17,16:19:17,19157,hwy30 7: front -> exit,10
+early,wait,puanoa,1,11:00:00-18:57:36,18:57:36,28656,hwy30 7: front -> exit,3
+early,wait,wahie,1,11:00:00-18:55:58,18:55:58,28558,hwy30 7: front -> exit,7
+early,wait,wainee 0: source -> prison,1,11:00:00-19:29:56,19:29:56,30596,wainee 0: source <- prison,2
+early,no_uturn,baker left,1,11:00:00-18:56:47,18:56:47,28607,hwy30 7: front -> exit,5
+early,no_uturn,baker right,1,11:00:00-18:56:16,18:56:16,28576,hwy30 7: front -> exit,7
+early,no_uturn,bypass 0: source -> lahainaluna,1,11:00:00-15:21:57,15:21:57,15717,hwy30 7: front -> exit,16
+early,no_uturn,canal,1,11:00:00-17:09:46,17:09:46,22186,front 0: source <- prison,3
+early,no_uturn,dirt road,0,,,,,
+early,no_uturn,front 0: source -> prison,1,11:00:00-18:59:55,18:59:55,28795,front 0: source <- prison,2
+early,no_uturn,hale,1,11:00:00-19:29:30,19:29:30,30570,wainee 0: source <- prison,3
+early,no_uturn,hwy30 0: source -> prison,1,11:00:00-17:36:57,17:36:57,23817,wainee 0: source <- prison,3
+early,no_uturn,kahoma village way,1,11:00:00-18:57:00,18:57:00,28620,hwy30 7: front -> exit,5
+early,no_uturn,kale,1,11:00:00-16:19:00,16:19:00,19140,hwy30 7: front -> exit,11
+early,no_uturn,kalena,1,11:00:00-16:18:24,16:18:24,19104,hwy30 7: front -> exit,14
+early,no_uturn,komo mai,1,11:00:00-18:56:26,18:56:26,28586,oil road,2
+early,no_uturn,kuhua,1,11:00:00-16:30:42,16:30:42,19842,hwy30 7: front -> exit,9
+early,no_uturn,lahainaluna right 10: bypass <- source,1,11:00:00-15:21:57,15:21:57,15717,hwy30 7: front -> exit,16
+early,no_uturn,luakini down,1,11:00:00-16:35:48,16:35:48,20148,hwy30 7: front -> exit,11
+early,no_uturn,luakini up,1,11:00:00-16:35:48,16:35:48,20148,hwy30 7: front -> exit,11
+early,no_uturn,panaewa,0,,,,,
+early,no_uturn,paunau,1,11:00:00-16:18:45,16:18:45,19125,hwy30 7: front -> exit,12
+early,no_uturn,pauoa,1,11:00:00-16:19:17,16:19:17,19157,hwy30 7: front -> exit,10
+early,no_uturn,puanoa,1,11:00:00-18:57:36,18:57:36,28656,hwy30 7: front -> exit,3
+early,no_uturn,wahie,1,11:00:00-18:55:58,18:55:58,28558,hwy30 7: front -> exit,7
+early,no_uturn,wainee 0: source -> prison,1,11:00:00-19:29:56,19:29:56,30596,wainee 0: source <- prison,2
+late,no_wait,baker left,1,11:00:00-18:57:53,18:57:53,28673,front 0: source <- prison,8
+late,no_wait,baker right,1,11:00:00-18:57:27,18:57:27,28647,front 0: source <- prison,9
+late,no_wait,bypass 0: source -> lahainaluna,2,11:00:00-15:25:57; 16:29:00-19:29:56,19:29:56,30596,bypass 0: source <- lahainaluna,2
+late,no_wait,canal,1,11:00:00-18:59:46,18:59:46,28786,front 0: source <- prison,3
+late,no_wait,dirt road,0,,,,,
+late,no_wait,front 0: source -> prison,1,11:00:00-19:13:55,19:13:55,29635,front 0: source <- prison,2
+late,no_wait,hale,1,11:00:00-19:29:30,19:29:30,30570,wainee 0: source <- prison,3
+late,no_wait,hwy30 0: source -> prison,1,11:00:00-17:53:57,17:53:57,24837,wainee 0: source <- prison,3
+late,no_wait,kahoma village way,1,11:00:00-18:57:04,18:57:04,28624,front 0: source <- prison,10
+late,no_wait,kale,1,11:00:00-16:19:00,16:19:00,19140,hwy30 7: front -> exit,11
+late,no_wait,kalena,1,11:00:00-16:18:24,16:18:24,19104,hwy30 7: front -> exit,14
+late,no_wait,komo mai,1,11:00:00-19:29:25,19:29:25,30565,oil road,2
+late,no_wait,kuhua,1,11:00:00-16:32:42,16:32:42,19962,hwy30 7: front -> exit,9
+late,no_wait,lahainaluna right 10: bypass <- source,1,11:00:00-15:25:57,15:25:57,15957,hwy30 7: front -> exit,16
+late,no_wait,luakini down,1,11:00:00-16:35:48,16:35:48,20148,wainee 0: source <- prison,6
+late,no_wait,luakini up,1,11:00:00-16:35:48,16:35:48,20148,wainee 0: source <- prison,6
+late,no_wait,panaewa,1,11:00:00-18:57:21,18:57:21,28641,front 0: source <- prison,10
+late,no_wait,paunau,1,11:00:00-16:18:45,16:18:45,19125,hwy30 7: front -> exit,12
+late,no_wait,pauoa,1,11:00:00-16:19:17,16:19:17,19157,hwy30 7: front -> exit,10
+late,no_wait,puanoa,1,11:00:00-18:57:36,18:57:36,28656,hwy30 7: front -> exit,3
+late,no_wait,wahie,1,11:00:00-18:58:42,18:58:42,28722,front 0: source <- prison,6
+late,no_wait,wainee 0: source -> prison,1,11:00:00-19:29:56,19:29:56,30596,wainee 0: source <- prison,2
+late,wait,baker left,1,11:00:00-18:57:53,18:57:53,28673,front 0: source <- prison,8
+late,wait,baker right,1,11:00:00-18:57:27,18:57:27,28647,front 0: source <- prison,9
+late,wait,bypass 0: source -> lahainaluna,2,11:00:00-15:25:57; 16:29:00-19:29:56,19:29:56,30596,bypass 0: source <- lahainaluna,2
+late,wait,canal,1,11:00:00-18:59:46,18:59:46,28786,front 0: source <- prison,3
+late,wait,dirt road,0,,,,,
+late,wait,front 0: source -> prison,1,11:00:00-19:13:55,19:13:55,29635,front 0: source <- prison,2
+late,wait,hale,1,11:00:00-19:29:30,19:29:30,30570,wainee 0: source <- prison,3
+late,wait,hwy30 0: source -> prison,1,11:00:00-17:53:57,17:53:57,24837,wainee 0: source <- prison,3
+late,wait,kahoma village way,1,11:00:00-18:57:04,18:57:04,28624,front 0: source <- prison,10
+late,wait,kale,1,11:00:00-16:19:00,16:19:00,19140,hwy30 7: front -> exit,11
+late,wait,kalena,1,11:00:00-16:18:24,16:18:24,19104,hwy30 7: front -> exit,14
+late,wait,komo mai,1,11:00:00-19:29:25,19:29:25,30565,oil road,2
+late,wait,kuhua,1,11:00:00-16:32:42,16:32:42,19962,hwy30 7: front -> exit,9
+late,wait,lahainaluna right 10: bypass <- source,1,11:00:00-15:25:57,15:25:57,15957,hwy30 7: front -> exit,16
+late,wait,luakini down,1,11:00:00-16:35:48,16:35:48,20148,front 0: source <- prison,29
+late,wait,luakini up,1,11:00:00-16:35:48,16:35:48,20148,front 0: source <- prison,29
+late,wait,panaewa,1,11:00:00-18:57:21,18:57:21,28641,front 0: source <- prison,10
+late,wait,paunau,1,11:00:00-16:18:45,16:18:45,19125,hwy30 7: front -> exit,12
+late,wait,pauoa,1,11:00:00-16:19:17,16:19:17,19157,hwy30 7: front -> exit,10
+late,wait,puanoa,1,11:00:00-18:57:36,18:57:36,28656,hwy30 7: front -> exit,3
+late,wait,wahie,1,11:00:00-18:58:42,18:58:42,28722,front 0: source <- prison,6
+late,wait,wainee 0: source -> prison,1,11:00:00-19:29:56,19:29:56,30596,wainee 0: source <- prison,2
+late,no_uturn,baker left,1,11:00:00-18:57:53,18:57:53,28673,front 0: source <- prison,8
+late,no_uturn,baker right,1,11:00:00-18:57:27,18:57:27,28647,front 0: source <- prison,9
+late,no_uturn,bypass 0: source -> lahainaluna,2,11:00:00-15:25:57; 16:29:00-19:29:56,19:29:56,30596,bypass 0: source <- lahainaluna,2
+late,no_uturn,canal,1,11:00:00-18:59:46,18:59:46,28786,front 0: source <- prison,3
+late,no_uturn,dirt road,0,,,,,
+late,no_uturn,front 0: source -> prison,1,11:00:00-19:13:55,19:13:55,29635,front 0: source <- prison,2
+late,no_uturn,hale,1,11:00:00-19:29:30,19:29:30,30570,wainee 0: source <- prison,3
+late,no_uturn,hwy30 0: source -> prison,1,11:00:00-17:53:57,17:53:57,24837,wainee 0: source <- prison,3
+late,no_uturn,kahoma village way,1,11:00:00-18:57:04,18:57:04,28624,front 0: source <- prison,10
+late,no_uturn,kale,1,11:00:00-16:19:00,16:19:00,19140,hwy30 7: front -> exit,11
+late,no_uturn,kalena,1,11:00:00-16:18:24,16:18:24,19104,hwy30 7: front -> exit,14
+late,no_uturn,komo mai,1,11:00:00-19:29:25,19:29:25,30565,oil road,2
+late,no_uturn,kuhua,1,11:00:00-16:32:42,16:32:42,19962,hwy30 7: front -> exit,9
+late,no_uturn,lahainaluna right 10: bypass <- source,1,11:00:00-15:25:57,15:25:57,15957,hwy30 7: front -> exit,16
+late,no_uturn,luakini down,1,11:00:00-16:35:48,16:35:48,20148,wainee 0: source <- prison,6
+late,no_uturn,luakini up,1,11:00:00-16:35:48,16:35:48,20148,wainee 0: source <- prison,6
+late,no_uturn,panaewa,1,11:00:00-18:57:21,18:57:21,28641,front 0: source <- prison,10
+late,no_uturn,paunau,1,11:00:00-16:18:45,16:18:45,19125,hwy30 7: front -> exit,12
+late,no_uturn,pauoa,1,11:00:00-16:19:17,16:19:17,19157,hwy30 7: front -> exit,10
+late,no_uturn,puanoa,1,11:00:00-18:57:36,18:57:36,28656,hwy30 7: front -> exit,3
+late,no_uturn,wahie,1,11:00:00-18:58:42,18:58:42,28722,front 0: source <- prison,6
+late,no_uturn,wainee 0: source -> prison,1,11:00:00-19:29:56,19:29:56,30596,wainee 0: source <- prison,2
+paper,no_wait,baker left,1,11:00:00-19:27:52,19:27:52,30472,front 0: source <- prison,8
+paper,no_wait,baker right,1,11:00:00-19:28:08,19:28:08,30488,hwy30 7: front -> exit,6
+paper,no_wait,bypass 0: source -> lahainaluna,1,11:00:00-19:29:56,19:29:56,30596,bypass 0: source <- lahainaluna,2
+paper,no_wait,canal,1,11:00:00-19:29:45,19:29:45,30585,front 0: source <- prison,3
+paper,no_wait,dirt road,1,16:47:00-19:29:21,19:29:21,30561,bypass 0: source <- lahainaluna,3
+paper,no_wait,front 0: source -> prison,1,11:00:00-19:29:56,19:29:56,30596,front 0: source <- prison,2
+paper,no_wait,hale,1,11:00:00-19:29:30,19:29:30,30570,wainee 0: source <- prison,3
+paper,no_wait,hwy30 0: source -> prison,1,11:00:00-19:29:56,19:29:56,30596,hwy30 0: source <- prison,2
+paper,no_wait,kahoma village way,1,11:00:00-19:28:22,19:28:22,30502,hwy30 7: front -> exit,6
+paper,no_wait,kale,1,11:00:00-19:28:24,19:28:24,30504,bypass 0: source <- lahainaluna,7
+paper,no_wait,kalena,1,11:00:00-19:29:10,19:29:10,30550,bypass 0: source <- lahainaluna,4
+paper,no_wait,komo mai,1,11:00:00-19:29:25,19:29:25,30565,oil road,2
+paper,no_wait,kuhua,1,11:00:00-19:27:55,19:27:55,30475,hwy30 0: source <- prison,5
+paper,no_wait,lahainaluna right 10: bypass <- source,1,11:00:00-14:54:57,14:54:57,14097,hwy30 7: front -> exit,7
+paper,no_wait,luakini down,1,11:00:00-19:29:10,19:29:10,30550,front 0: source <- prison,5
+paper,no_wait,luakini up,1,11:00:00-19:29:10,19:29:10,30550,front 0: source <- prison,5
+paper,no_wait,panaewa,1,11:00:00-19:28:52,19:28:52,30532,wainee 0: source <- prison,5
+paper,no_wait,paunau,1,11:00:00-19:28:39,19:28:39,30519,bypass 0: source <- lahainaluna,6
+paper,no_wait,pauoa,1,11:00:00-19:28:07,19:28:07,30487,bypass 0: source <- lahainaluna,8
+paper,no_wait,puanoa,1,11:00:00-19:27:46,19:27:46,30466,hwy30 7: front -> exit,8
+paper,no_wait,wahie,1,11:00:00-19:28:41,19:28:41,30521,front 0: source <- prison,6
+paper,no_wait,wainee 0: source -> prison,1,11:00:00-19:29:56,19:29:56,30596,wainee 0: source <- prison,2
+paper,wait,baker left,1,11:00:00-19:27:52,19:27:52,30472,front 0: source <- prison,8
+paper,wait,baker right,1,11:00:00-19:28:08,19:28:08,30488,hwy30 7: front -> exit,6
+paper,wait,bypass 0: source -> lahainaluna,1,11:00:00-19:29:56,19:29:56,30596,bypass 0: source <- lahainaluna,2
+paper,wait,canal,1,11:00:00-19:29:45,19:29:45,30585,front 0: source <- prison,3
+paper,wait,dirt road,1,16:47:00-19:29:21,19:29:21,30561,bypass 0: source <- lahainaluna,3
+paper,wait,front 0: source -> prison,1,11:00:00-19:29:56,19:29:56,30596,front 0: source <- prison,2
+paper,wait,hale,1,11:00:00-19:29:30,19:29:30,30570,wainee 0: source <- prison,3
+paper,wait,hwy30 0: source -> prison,1,11:00:00-19:29:56,19:29:56,30596,hwy30 0: source <- prison,2
+paper,wait,kahoma village way,1,11:00:00-19:28:22,19:28:22,30502,hwy30 7: front -> exit,6
+paper,wait,kale,1,11:00:00-19:28:24,19:28:24,30504,bypass 0: source <- lahainaluna,7
+paper,wait,kalena,1,11:00:00-19:29:10,19:29:10,30550,bypass 0: source <- lahainaluna,4
+paper,wait,komo mai,1,11:00:00-19:29:25,19:29:25,30565,oil road,2
+paper,wait,kuhua,1,11:00:00-19:27:55,19:27:55,30475,hwy30 0: source <- prison,5
+paper,wait,lahainaluna right 10: bypass <- source,1,11:00:00-14:54:57,14:54:57,14097,hwy30 7: front -> exit,7
+paper,wait,luakini down,1,11:00:00-19:29:10,19:29:10,30550,front 0: source <- prison,5
+paper,wait,luakini up,1,11:00:00-19:29:10,19:29:10,30550,front 0: source <- prison,5
+paper,wait,panaewa,1,11:00:00-19:28:52,19:28:52,30532,wainee 0: source <- prison,5
+paper,wait,paunau,1,11:00:00-19:28:39,19:28:39,30519,bypass 0: source <- lahainaluna,6
+paper,wait,pauoa,1,11:00:00-19:28:07,19:28:07,30487,bypass 0: source <- lahainaluna,8
+paper,wait,puanoa,1,11:00:00-19:27:46,19:27:46,30466,hwy30 7: front -> exit,8
+paper,wait,wahie,1,11:00:00-19:28:41,19:28:41,30521,front 0: source <- prison,6
+paper,wait,wainee 0: source -> prison,1,11:00:00-19:29:56,19:29:56,30596,wainee 0: source <- prison,2
+paper,no_uturn,baker left,1,11:00:00-19:27:52,19:27:52,30472,front 0: source <- prison,8
+paper,no_uturn,baker right,1,11:00:00-19:28:08,19:28:08,30488,hwy30 7: front -> exit,6
+paper,no_uturn,bypass 0: source -> lahainaluna,1,11:00:00-19:29:56,19:29:56,30596,bypass 0: source <- lahainaluna,2
+paper,no_uturn,canal,1,11:00:00-19:29:45,19:29:45,30585,front 0: source <- prison,3
+paper,no_uturn,dirt road,1,16:47:00-19:29:21,19:29:21,30561,bypass 0: source <- lahainaluna,3
+paper,no_uturn,front 0: source -> prison,1,11:00:00-19:29:56,19:29:56,30596,front 0: source <- prison,2
+paper,no_uturn,hale,1,11:00:00-19:29:30,19:29:30,30570,wainee 0: source <- prison,3
+paper,no_uturn,hwy30 0: source -> prison,1,11:00:00-19:29:56,19:29:56,30596,hwy30 0: source <- prison,2
+paper,no_uturn,kahoma village way,1,11:00:00-19:28:22,19:28:22,30502,hwy30 7: front -> exit,6
+paper,no_uturn,kale,1,11:00:00-19:28:24,19:28:24,30504,bypass 0: source <- lahainaluna,7
+paper,no_uturn,kalena,1,11:00:00-19:29:10,19:29:10,30550,bypass 0: source <- lahainaluna,4
+paper,no_uturn,komo mai,1,11:00:00-19:29:25,19:29:25,30565,oil road,2
+paper,no_uturn,kuhua,1,11:00:00-19:27:55,19:27:55,30475,hwy30 0: source <- prison,5
+paper,no_uturn,lahainaluna right 10: bypass <- source,1,11:00:00-14:54:57,14:54:57,14097,hwy30 7: front -> exit,7
+paper,no_uturn,luakini down,1,11:00:00-19:29:10,19:29:10,30550,front 0: source <- prison,5
+paper,no_uturn,luakini up,1,11:00:00-19:29:10,19:29:10,30550,front 0: source <- prison,5
+paper,no_uturn,panaewa,1,11:00:00-19:28:52,19:28:52,30532,wainee 0: source <- prison,5
+paper,no_uturn,paunau,1,11:00:00-19:28:39,19:28:39,30519,bypass 0: source <- lahainaluna,6
+paper,no_uturn,pauoa,1,11:00:00-19:28:07,19:28:07,30487,bypass 0: source <- lahainaluna,8
+paper,no_uturn,puanoa,1,11:00:00-19:27:46,19:27:46,30466,hwy30 7: front -> exit,8
+paper,no_uturn,wahie,1,11:00:00-19:28:41,19:28:41,30521,front 0: source <- prison,6
+paper,no_uturn,wainee 0: source -> prison,1,11:00:00-19:29:56,19:29:56,30596,wainee 0: source <- prison,2

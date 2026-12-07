@@ -1,0 +1,5510 @@
+{
+ "H": 30600,
+ "t0": "11:00 HST",
+ "variants": {
+  "early/no_wait": {
+   "timeline": "early",
+   "variant": "no_wait",
+   "solve_s_first": 0.0006311670877039433,
+   "solve_s_mean_of_200": 0.0005770562496036292,
+   "peak_tracemalloc_bytes": 31416,
+   "pushes": 309,
+   "pieces": 109,
+   "fixed_point_states_checked": 119,
+   "independent_recompute_equal": true,
+   "witness_checked": 40,
+   "witness_valid": 40,
+   "exhaustive_probes": 499,
+   "exhaustive_agree": 499,
+   "exhaustive_seconds": 0.48191332758869976,
+   "origins": {
+    "baker left": {
+     "intervals_s": [
+      [
+       0,
+       28607
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "18:56:47"
+      ]
+     ],
+     "feasible_s": 28608,
+     "latest_s": 28607,
+     "latest_clock": "18:56:47",
+     "exit": "hwy30 7: front -> exit",
+     "arrival_s": 28800,
+     "route": [
+      "baker left",
+      "front 7: baker -> kenui",
+      "front 8: kenui -> puanoa",
+      "front 9: puanoa -> hwy30",
+      "hwy30 7: front -> exit"
+     ]
+    },
+    "baker right": {
+     "intervals_s": [
+      [
+       0,
+       28576
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "18:56:16"
+      ]
+     ],
+     "feasible_s": 28577,
+     "latest_s": 28576,
+     "latest_clock": "18:56:16",
+     "exit": "hwy30 7: front -> exit",
+     "arrival_s": 28800,
+     "route": [
+      "baker right",
+      "wainee 7: baker -> kenui",
+      "kenui right 1: kahoma village <- wainee",
+      "kenui right 0: front <- kahoma village",
+      "front 8: kenui -> puanoa",
+      "front 9: puanoa -> hwy30",
+      "hwy30 7: front -> exit"
+     ]
+    },
+    "bypass 0: source -> lahainaluna": {
+     "intervals_s": [
+      [
+       0,
+       15717
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "15:21:57"
+      ]
+     ],
+     "feasible_s": 15718,
+     "latest_s": 15717,
+     "latest_clock": "15:21:57",
+     "exit": "hwy30 7: front -> exit",
+     "arrival_s": 15994,
+     "route": [
+      "bypass 0: source -> lahainaluna",
+      "lahainaluna right 9: dirt road <- bypass",
+      "lahainaluna right 8: kalena <- dirt road",
+      "lahainaluna right 7: kelawea <- kalena",
+      "lahainaluna right 6: paunau <- kelawea",
+      "lahainaluna right 5: kale <- paunau",
+      "lahainaluna right 4: pauoa <- kale",
+      "lahainaluna right 3: kuhua <- pauoa",
+      "lahainaluna right 2: hwy30 <- kuhua",
+      "lahainaluna right 1: wainee <- hwy30",
+      "wainee 5: lahainaluna -> papalaua",
+      "papalaua left 1: wainee -> hwy30",
+      "hwy30 4: papalaua -> kenui",
+      "hwy30 5: kenui -> keawe",
+      "hwy30 6: keawe -> front",
+      "hwy30 7: front -> exit"
+     ]
+    },
+    "canal": {
+     "intervals_s": [
+      [
+       0,
+       22186
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "17:09:46"
+      ]
+     ],
+     "feasible_s": 22187,
+     "latest_s": 22186,
+     "latest_clock": "17:09:46",
+     "exit": "front 0: source <- prison",
+     "arrival_s": 22201,
+     "route": [
+      "canal",
+      "front 1: prison <- canal",
+      "front 0: source <- prison"
+     ]
+    },
+    "dirt road": {
+     "intervals_s": [],
+     "intervals_clock": [],
+     "feasible_s": 0,
+     "latest_s": null,
+     "latest_clock": null,
+     "exit": null,
+     "arrival_s": null,
+     "route": null
+    },
+    "front 0: source -> prison": {
+     "intervals_s": [
+      [
+       0,
+       28795
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "18:59:55"
+      ]
+     ],
+     "feasible_s": 28796,
+     "latest_s": 28795,
+     "latest_clock": "18:59:55",
+     "exit": "front 0: source <- prison",
+     "arrival_s": 28799,
+     "route": [
+      "front 0: source -> prison",
+      "front 0: source <- prison"
+     ]
+    },
+    "hale": {
+     "intervals_s": [
+      [
+       0,
+       30570
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:29:30"
+      ]
+     ],
+     "feasible_s": 30571,
+     "latest_s": 30570,
+     "latest_clock": "19:29:30",
+     "exit": "wainee 0: source <- prison",
+     "arrival_s": 30600,
+     "route": [
+      "hale",
+      "wainee 1: prison <- hale",
+      "wainee 0: source <- prison"
+     ]
+    },
+    "hwy30 0: source -> prison": {
+     "intervals_s": [
+      [
+       0,
+       23817
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "17:36:57"
+      ]
+     ],
+     "feasible_s": 23818,
+     "latest_s": 23817,
+     "latest_clock": "17:36:57",
+     "exit": "wainee 0: source <- prison",
+     "arrival_s": 23836,
+     "route": [
+      "hwy30 0: source -> prison",
+      "prison right 1: wainee <- hwy30",
+      "wainee 0: source <- prison"
+     ]
+    },
+    "kahoma village way": {
+     "intervals_s": [
+      [
+       0,
+       28620
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "18:57:00"
+      ]
+     ],
+     "feasible_s": 28621,
+     "latest_s": 28620,
+     "latest_clock": "18:57:00",
+     "exit": "hwy30 7: front -> exit",
+     "arrival_s": 28800,
+     "route": [
+      "kahoma village way",
+      "kenui right 0: front <- kahoma village",
+      "front 8: kenui -> puanoa",
+      "front 9: puanoa -> hwy30",
+      "hwy30 7: front -> exit"
+     ]
+    },
+    "kale": {
+     "intervals_s": [
+      [
+       0,
+       19140
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "16:19:00"
+      ]
+     ],
+     "feasible_s": 19141,
+     "latest_s": 19140,
+     "latest_clock": "16:19:00",
+     "exit": "hwy30 7: front -> exit",
+     "arrival_s": 19387,
+     "route": [
+      "kale",
+      "lahainaluna right 4: pauoa <- kale",
+      "lahainaluna right 3: kuhua <- pauoa",
+      "lahainaluna right 2: hwy30 <- kuhua",
+      "lahainaluna right 1: wainee <- hwy30",
+      "wainee 5: lahainaluna -> papalaua",
+      "papalaua left 1: wainee -> hwy30",
+      "hwy30 4: papalaua -> kenui",
+      "hwy30 5: kenui -> keawe",
+      "hwy30 6: keawe -> front",
+      "hwy30 7: front -> exit"
+     ]
+    },
+    "kalena": {
+     "intervals_s": [
+      [
+       0,
+       19104
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "16:18:24"
+      ]
+     ],
+     "feasible_s": 19105,
+     "latest_s": 19104,
+     "latest_clock": "16:18:24",
+     "exit": "hwy30 7: front -> exit",
+     "arrival_s": 19387,
+     "route": [
+      "kalena",
+      "lahainaluna right 7: kelawea <- kalena",
+      "lahainaluna right 6: paunau <- kelawea",
+      "lahainaluna right 5: kale <- paunau",
+      "lahainaluna right 4: pauoa <- kale",
+      "lahainaluna right 3: kuhua <- pauoa",
+      "lahainaluna right 2: hwy30 <- kuhua",
+      "lahainaluna right 1: wainee <- hwy30",
+      "wainee 5: lahainaluna -> papalaua",
+      "papalaua left 1: wainee -> hwy30",
+      "hwy30 4: papalaua -> kenui",
+      "hwy30 5: kenui -> keawe",
+      "hwy30 6: keawe -> front",
+      "hwy30 7: front -> exit"
+     ]
+    },
+    "komo mai": {
+     "intervals_s": [
+      [
+       0,
+       28586
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "18:56:26"
+      ]
+     ],
+     "feasible_s": 28587,
+     "latest_s": 28586,
+     "latest_clock": "18:56:26",
+     "exit": "oil road",
+     "arrival_s": 28621,
+     "route": [
+      "komo mai",
+      "oil road"
+     ]
+    },
+    "kuhua": {
+     "intervals_s": [
+      [
+       0,
+       19842
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "16:30:42"
+      ]
+     ],
+     "feasible_s": 19843,
+     "latest_s": 19842,
+     "latest_clock": "16:30:42",
+     "exit": "hwy30 7: front -> exit",
+     "arrival_s": 20081,
+     "route": [
+      "kuhua",
+      "lahainaluna right 2: hwy30 <- kuhua",
+      "lahainaluna right 1: wainee <- hwy30",
+      "wainee 5: lahainaluna -> papalaua",
+      "papalaua left 1: wainee -> hwy30",
+      "hwy30 4: papalaua -> kenui",
+      "hwy30 5: kenui -> keawe",
+      "hwy30 6: keawe -> front",
+      "hwy30 7: front -> exit"
+     ]
+    },
+    "lahainaluna right 10: bypass <- source": {
+     "intervals_s": [
+      [
+       0,
+       15717
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "15:21:57"
+      ]
+     ],
+     "feasible_s": 15718,
+     "latest_s": 15717,
+     "latest_clock": "15:21:57",
+     "exit": "hwy30 7: front -> exit",
+     "arrival_s": 15994,
+     "route": [
+      "lahainaluna right 10: bypass <- source",
+      "lahainaluna right 9: dirt road <- bypass",
+      "lahainaluna right 8: kalena <- dirt road",
+      "lahainaluna right 7: kelawea <- kalena",
+      "lahainaluna right 6: paunau <- kelawea",
+      "lahainaluna right 5: kale <- paunau",
+      "lahainaluna right 4: pauoa <- kale",
+      "lahainaluna right 3: kuhua <- pauoa",
+      "lahainaluna right 2: hwy30 <- kuhua",
+      "lahainaluna right 1: wainee <- hwy30",
+      "wainee 5: lahainaluna -> papalaua",
+      "papalaua left 1: wainee -> hwy30",
+      "hwy30 4: papalaua -> kenui",
+      "hwy30 5: kenui -> keawe",
+      "hwy30 6: keawe -> front",
+      "hwy30 7: front -> exit"
+     ]
+    },
+    "luakini down": {
+     "intervals_s": [
+      [
+       0,
+       20148
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "16:35:48"
+      ]
+     ],
+     "feasible_s": 20149,
+     "latest_s": 20148,
+     "latest_clock": "16:35:48",
+     "exit": "hwy30 7: front -> exit",
+     "arrival_s": 20362,
+     "route": [
+      "luakini down",
+      "dickenson right 0: front <- luakini",
+      "front 3: dickenson -> lahainaluna",
+      "front 4: lahainaluna -> wahie",
+      "front 5: wahie -> papalaua",
+      "papalaua left 0: front -> wainee",
+      "papalaua left 1: wainee -> hwy30",
+      "hwy30 4: papalaua -> kenui",
+      "hwy30 5: kenui -> keawe",
+      "hwy30 6: keawe -> front",
+      "hwy30 7: front -> exit"
+     ]
+    },
+    "luakini up": {
+     "intervals_s": [
+      [
+       0,
+       20148
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "16:35:48"
+      ]
+     ],
+     "feasible_s": 20149,
+     "latest_s": 20148,
+     "latest_clock": "16:35:48",
+     "exit": "hwy30 7: front -> exit",
+     "arrival_s": 20362,
+     "route": [
+      "luakini up",
+      "dickenson right 0: front <- luakini",
+      "front 3: dickenson -> lahainaluna",
+      "front 4: lahainaluna -> wahie",
+      "front 5: wahie -> papalaua",
+      "papalaua left 0: front -> wainee",
+      "papalaua left 1: wainee -> hwy30",
+      "hwy30 4: papalaua -> kenui",
+      "hwy30 5: kenui -> keawe",
+      "hwy30 6: keawe -> front",
+      "hwy30 7: front -> exit"
+     ]
+    },
+    "panaewa": {
+     "intervals_s": [],
+     "intervals_clock": [],
+     "feasible_s": 0,
+     "latest_s": null,
+     "latest_clock": null,
+     "exit": null,
+     "arrival_s": null,
+     "route": null
+    },
+    "paunau": {
+     "intervals_s": [
+      [
+       0,
+       19125
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "16:18:45"
+      ]
+     ],
+     "feasible_s": 19126,
+     "latest_s": 19125,
+     "latest_clock": "16:18:45",
+     "exit": "hwy30 7: front -> exit",
+     "arrival_s": 19387,
+     "route": [
+      "paunau",
+      "lahainaluna right 5: kale <- paunau",
+      "lahainaluna right 4: pauoa <- kale",
+      "lahainaluna right 3: kuhua <- pauoa",
+      "lahainaluna right 2: hwy30 <- kuhua",
+      "lahainaluna right 1: wainee <- hwy30",
+      "wainee 5: lahainaluna -> papalaua",
+      "papalaua left 1: wainee -> hwy30",
+      "hwy30 4: papalaua -> kenui",
+      "hwy30 5: kenui -> keawe",
+      "hwy30 6: keawe -> front",
+      "hwy30 7: front -> exit"
+     ]
+    },
+    "pauoa": {
+     "intervals_s": [
+      [
+       0,
+       19157
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "16:19:17"
+      ]
+     ],
+     "feasible_s": 19158,
+     "latest_s": 19157,
+     "latest_clock": "16:19:17",
+     "exit": "hwy30 7: front -> exit",
+     "arrival_s": 19387,
+     "route": [
+      "pauoa",
+      "lahainaluna right 3: kuhua <- pauoa",
+      "lahainaluna right 2: hwy30 <- kuhua",
+      "lahainaluna right 1: wainee <- hwy30",
+      "wainee 5: lahainaluna -> papalaua",
+      "papalaua left 1: wainee -> hwy30",
+      "hwy30 4: papalaua -> kenui",
+      "hwy30 5: kenui -> keawe",
+      "hwy30 6: keawe -> front",
+      "hwy30 7: front -> exit"
+     ]
+    },
+    "puanoa": {
+     "intervals_s": [
+      [
+       0,
+       28656
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "18:57:36"
+      ]
+     ],
+     "feasible_s": 28657,
+     "latest_s": 28656,
+     "latest_clock": "18:57:36",
+     "exit": "hwy30 7: front -> exit",
+     "arrival_s": 28800,
+     "route": [
+      "puanoa",
+      "front 9: puanoa -> hwy30",
+      "hwy30 7: front -> exit"
+     ]
+    },
+    "wahie": {
+     "intervals_s": [
+      [
+       0,
+       28558
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "18:55:58"
+      ]
+     ],
+     "feasible_s": 28559,
+     "latest_s": 28558,
+     "latest_clock": "18:55:58",
+     "exit": "hwy30 7: front -> exit",
+     "arrival_s": 28800,
+     "route": [
+      "wahie",
+      "front 5: wahie -> papalaua",
+      "front 6: papalaua -> baker",
+      "front 7: baker -> kenui",
+      "front 8: kenui -> puanoa",
+      "front 9: puanoa -> hwy30",
+      "hwy30 7: front -> exit"
+     ]
+    },
+    "wainee 0: source -> prison": {
+     "intervals_s": [
+      [
+       0,
+       30596
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:29:56"
+      ]
+     ],
+     "feasible_s": 30597,
+     "latest_s": 30596,
+     "latest_clock": "19:29:56",
+     "exit": "wainee 0: source <- prison",
+     "arrival_s": 30600,
+     "route": [
+      "wainee 0: source -> prison",
+      "wainee 0: source <- prison"
+     ]
+    }
+   }
+  },
+  "early/wait": {
+   "timeline": "early",
+   "variant": "wait",
+   "solve_s_first": 0.00042604096233844757,
+   "solve_s_mean_of_200": 0.000404802294797264,
+   "peak_tracemalloc_bytes": 31424,
+   "pushes": 140,
+   "pieces": 109,
+   "fixed_point_states_checked": 119,
+   "independent_recompute_equal": true,
+   "witness_checked": 40,
+   "witness_valid": 40,
+   "exhaustive_probes": 499,
+   "exhaustive_agree": 499,
+   "exhaustive_seconds": 2.075674665858969,
+   "origins": {
+    "baker left": {
+     "intervals_s": [
+      [
+       0,
+       28607
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "18:56:47"
+      ]
+     ],
+     "feasible_s": 28608,
+     "latest_s": 28607,
+     "latest_clock": "18:56:47",
+     "exit": "hwy30 7: front -> exit",
+     "arrival_s": 28800,
+     "route": [
+      "baker left",
+      "front 7: baker -> kenui",
+      "front 8: kenui -> puanoa",
+      "front 9: puanoa -> hwy30",
+      "hwy30 7: front -> exit"
+     ]
+    },
+    "baker right": {
+     "intervals_s": [
+      [
+       0,
+       28576
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "18:56:16"
+      ]
+     ],
+     "feasible_s": 28577,
+     "latest_s": 28576,
+     "latest_clock": "18:56:16",
+     "exit": "hwy30 7: front -> exit",
+     "arrival_s": 28800,
+     "route": [
+      "baker right",
+      "wainee 7: baker -> kenui",
+      "kenui right 1: kahoma village <- wainee",
+      "kenui right 0: front <- kahoma village",
+      "front 8: kenui -> puanoa",
+      "front 9: puanoa -> hwy30",
+      "hwy30 7: front -> exit"
+     ]
+    },
+    "bypass 0: source -> lahainaluna": {
+     "intervals_s": [
+      [
+       0,
+       15717
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "15:21:57"
+      ]
+     ],
+     "feasible_s": 15718,
+     "latest_s": 15717,
+     "latest_clock": "15:21:57",
+     "exit": "hwy30 7: front -> exit",
+     "arrival_s": 15994,
+     "route": [
+      "bypass 0: source -> lahainaluna",
+      "lahainaluna right 9: dirt road <- bypass",
+      "lahainaluna right 8: kalena <- dirt road",
+      "lahainaluna right 7: kelawea <- kalena",
+      "lahainaluna right 6: paunau <- kelawea",
+      "lahainaluna right 5: kale <- paunau",
+      "lahainaluna right 4: pauoa <- kale",
+      "lahainaluna right 3: kuhua <- pauoa",
+      "lahainaluna right 2: hwy30 <- kuhua",
+      "lahainaluna right 1: wainee <- hwy30",
+      "wainee 5: lahainaluna -> papalaua",
+      "papalaua left 1: wainee -> hwy30",
+      "hwy30 4: papalaua -> kenui",
+      "hwy30 5: kenui -> keawe",
+      "hwy30 6: keawe -> front",
+      "hwy30 7: front -> exit"
+     ]
+    },
+    "canal": {
+     "intervals_s": [
+      [
+       0,
+       22186
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "17:09:46"
+      ]
+     ],
+     "feasible_s": 22187,
+     "latest_s": 22186,
+     "latest_clock": "17:09:46",
+     "exit": "front 0: source <- prison",
+     "arrival_s": 22201,
+     "route": [
+      "canal",
+      "front 1: prison <- canal",
+      "front 0: source <- prison"
+     ]
+    },
+    "dirt road": {
+     "intervals_s": [],
+     "intervals_clock": [],
+     "feasible_s": 0,
+     "latest_s": null,
+     "latest_clock": null,
+     "exit": null,
+     "arrival_s": null,
+     "route": null
+    },
+    "front 0: source -> prison": {
+     "intervals_s": [
+      [
+       0,
+       28795
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "18:59:55"
+      ]
+     ],
+     "feasible_s": 28796,
+     "latest_s": 28795,
+     "latest_clock": "18:59:55",
+     "exit": "front 0: source <- prison",
+     "arrival_s": 28799,
+     "route": [
+      "front 0: source -> prison",
+      "front 0: source <- prison"
+     ]
+    },
+    "hale": {
+     "intervals_s": [
+      [
+       0,
+       30570
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:29:30"
+      ]
+     ],
+     "feasible_s": 30571,
+     "latest_s": 30570,
+     "latest_clock": "19:29:30",
+     "exit": "wainee 0: source <- prison",
+     "arrival_s": 30600,
+     "route": [
+      "hale",
+      "wainee 1: prison <- hale",
+      "wainee 0: source <- prison"
+     ]
+    },
+    "hwy30 0: source -> prison": {
+     "intervals_s": [
+      [
+       0,
+       23817
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "17:36:57"
+      ]
+     ],
+     "feasible_s": 23818,
+     "latest_s": 23817,
+     "latest_clock": "17:36:57",
+     "exit": "wainee 0: source <- prison",
+     "arrival_s": 23836,
+     "route": [
+      "hwy30 0: source -> prison",
+      "prison right 1: wainee <- hwy30",
+      "wainee 0: source <- prison"
+     ]
+    },
+    "kahoma village way": {
+     "intervals_s": [
+      [
+       0,
+       28620
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "18:57:00"
+      ]
+     ],
+     "feasible_s": 28621,
+     "latest_s": 28620,
+     "latest_clock": "18:57:00",
+     "exit": "hwy30 7: front -> exit",
+     "arrival_s": 28800,
+     "route": [
+      "kahoma village way",
+      "kenui right 0: front <- kahoma village",
+      "front 8: kenui -> puanoa",
+      "front 9: puanoa -> hwy30",
+      "hwy30 7: front -> exit"
+     ]
+    },
+    "kale": {
+     "intervals_s": [
+      [
+       0,
+       19140
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "16:19:00"
+      ]
+     ],
+     "feasible_s": 19141,
+     "latest_s": 19140,
+     "latest_clock": "16:19:00",
+     "exit": "hwy30 7: front -> exit",
+     "arrival_s": 19387,
+     "route": [
+      "kale",
+      "lahainaluna right 4: pauoa <- kale",
+      "lahainaluna right 3: kuhua <- pauoa",
+      "lahainaluna right 2: hwy30 <- kuhua",
+      "lahainaluna right 1: wainee <- hwy30",
+      "wainee 5: lahainaluna -> papalaua",
+      "papalaua left 1: wainee -> hwy30",
+      "hwy30 4: papalaua -> kenui",
+      "hwy30 5: kenui -> keawe",
+      "hwy30 6: keawe -> front",
+      "hwy30 7: front -> exit"
+     ]
+    },
+    "kalena": {
+     "intervals_s": [
+      [
+       0,
+       19104
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "16:18:24"
+      ]
+     ],
+     "feasible_s": 19105,
+     "latest_s": 19104,
+     "latest_clock": "16:18:24",
+     "exit": "hwy30 7: front -> exit",
+     "arrival_s": 19387,
+     "route": [
+      "kalena",
+      "lahainaluna right 7: kelawea <- kalena",
+      "lahainaluna right 6: paunau <- kelawea",
+      "lahainaluna right 5: kale <- paunau",
+      "lahainaluna right 4: pauoa <- kale",
+      "lahainaluna right 3: kuhua <- pauoa",
+      "lahainaluna right 2: hwy30 <- kuhua",
+      "lahainaluna right 1: wainee <- hwy30",
+      "wainee 5: lahainaluna -> papalaua",
+      "papalaua left 1: wainee -> hwy30",
+      "hwy30 4: papalaua -> kenui",
+      "hwy30 5: kenui -> keawe",
+      "hwy30 6: keawe -> front",
+      "hwy30 7: front -> exit"
+     ]
+    },
+    "komo mai": {
+     "intervals_s": [
+      [
+       0,
+       28586
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "18:56:26"
+      ]
+     ],
+     "feasible_s": 28587,
+     "latest_s": 28586,
+     "latest_clock": "18:56:26",
+     "exit": "oil road",
+     "arrival_s": 28621,
+     "route": [
+      "komo mai",
+      "oil road"
+     ]
+    },
+    "kuhua": {
+     "intervals_s": [
+      [
+       0,
+       19842
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "16:30:42"
+      ]
+     ],
+     "feasible_s": 19843,
+     "latest_s": 19842,
+     "latest_clock": "16:30:42",
+     "exit": "hwy30 7: front -> exit",
+     "arrival_s": 20081,
+     "route": [
+      "kuhua",
+      "lahainaluna right 2: hwy30 <- kuhua",
+      "lahainaluna right 1: wainee <- hwy30",
+      "wainee 5: lahainaluna -> papalaua",
+      "papalaua left 1: wainee -> hwy30",
+      "hwy30 4: papalaua -> kenui",
+      "hwy30 5: kenui -> keawe",
+      "hwy30 6: keawe -> front",
+      "hwy30 7: front -> exit"
+     ]
+    },
+    "lahainaluna right 10: bypass <- source": {
+     "intervals_s": [
+      [
+       0,
+       15717
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "15:21:57"
+      ]
+     ],
+     "feasible_s": 15718,
+     "latest_s": 15717,
+     "latest_clock": "15:21:57",
+     "exit": "hwy30 7: front -> exit",
+     "arrival_s": 15994,
+     "route": [
+      "lahainaluna right 10: bypass <- source",
+      "lahainaluna right 9: dirt road <- bypass",
+      "lahainaluna right 8: kalena <- dirt road",
+      "lahainaluna right 7: kelawea <- kalena",
+      "lahainaluna right 6: paunau <- kelawea",
+      "lahainaluna right 5: kale <- paunau",
+      "lahainaluna right 4: pauoa <- kale",
+      "lahainaluna right 3: kuhua <- pauoa",
+      "lahainaluna right 2: hwy30 <- kuhua",
+      "lahainaluna right 1: wainee <- hwy30",
+      "wainee 5: lahainaluna -> papalaua",
+      "papalaua left 1: wainee -> hwy30",
+      "hwy30 4: papalaua -> kenui",
+      "hwy30 5: kenui -> keawe",
+      "hwy30 6: keawe -> front",
+      "hwy30 7: front -> exit"
+     ]
+    },
+    "luakini down": {
+     "intervals_s": [
+      [
+       0,
+       20148
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "16:35:48"
+      ]
+     ],
+     "feasible_s": 20149,
+     "latest_s": 20148,
+     "latest_clock": "16:35:48",
+     "exit": "hwy30 7: front -> exit",
+     "arrival_s": 20362,
+     "route": [
+      "luakini down",
+      "dickenson right 0: front <- luakini",
+      "front 3: dickenson -> lahainaluna",
+      "front 4: lahainaluna -> wahie",
+      "front 5: wahie -> papalaua",
+      "papalaua left 0: front -> wainee",
+      "papalaua left 1: wainee -> hwy30",
+      "hwy30 4: papalaua -> kenui",
+      "hwy30 5: kenui -> keawe",
+      "hwy30 6: keawe -> front",
+      "hwy30 7: front -> exit"
+     ]
+    },
+    "luakini up": {
+     "intervals_s": [
+      [
+       0,
+       20148
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "16:35:48"
+      ]
+     ],
+     "feasible_s": 20149,
+     "latest_s": 20148,
+     "latest_clock": "16:35:48",
+     "exit": "hwy30 7: front -> exit",
+     "arrival_s": 20362,
+     "route": [
+      "luakini up",
+      "dickenson right 0: front <- luakini",
+      "front 3: dickenson -> lahainaluna",
+      "front 4: lahainaluna -> wahie",
+      "front 5: wahie -> papalaua",
+      "papalaua left 0: front -> wainee",
+      "papalaua left 1: wainee -> hwy30",
+      "hwy30 4: papalaua -> kenui",
+      "hwy30 5: kenui -> keawe",
+      "hwy30 6: keawe -> front",
+      "hwy30 7: front -> exit"
+     ]
+    },
+    "panaewa": {
+     "intervals_s": [],
+     "intervals_clock": [],
+     "feasible_s": 0,
+     "latest_s": null,
+     "latest_clock": null,
+     "exit": null,
+     "arrival_s": null,
+     "route": null
+    },
+    "paunau": {
+     "intervals_s": [
+      [
+       0,
+       19125
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "16:18:45"
+      ]
+     ],
+     "feasible_s": 19126,
+     "latest_s": 19125,
+     "latest_clock": "16:18:45",
+     "exit": "hwy30 7: front -> exit",
+     "arrival_s": 19387,
+     "route": [
+      "paunau",
+      "lahainaluna right 5: kale <- paunau",
+      "lahainaluna right 4: pauoa <- kale",
+      "lahainaluna right 3: kuhua <- pauoa",
+      "lahainaluna right 2: hwy30 <- kuhua",
+      "lahainaluna right 1: wainee <- hwy30",
+      "wainee 5: lahainaluna -> papalaua",
+      "papalaua left 1: wainee -> hwy30",
+      "hwy30 4: papalaua -> kenui",
+      "hwy30 5: kenui -> keawe",
+      "hwy30 6: keawe -> front",
+      "hwy30 7: front -> exit"
+     ]
+    },
+    "pauoa": {
+     "intervals_s": [
+      [
+       0,
+       19157
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "16:19:17"
+      ]
+     ],
+     "feasible_s": 19158,
+     "latest_s": 19157,
+     "latest_clock": "16:19:17",
+     "exit": "hwy30 7: front -> exit",
+     "arrival_s": 19387,
+     "route": [
+      "pauoa",
+      "lahainaluna right 3: kuhua <- pauoa",
+      "lahainaluna right 2: hwy30 <- kuhua",
+      "lahainaluna right 1: wainee <- hwy30",
+      "wainee 5: lahainaluna -> papalaua",
+      "papalaua left 1: wainee -> hwy30",
+      "hwy30 4: papalaua -> kenui",
+      "hwy30 5: kenui -> keawe",
+      "hwy30 6: keawe -> front",
+      "hwy30 7: front -> exit"
+     ]
+    },
+    "puanoa": {
+     "intervals_s": [
+      [
+       0,
+       28656
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "18:57:36"
+      ]
+     ],
+     "feasible_s": 28657,
+     "latest_s": 28656,
+     "latest_clock": "18:57:36",
+     "exit": "hwy30 7: front -> exit",
+     "arrival_s": 28800,
+     "route": [
+      "puanoa",
+      "front 9: puanoa -> hwy30",
+      "hwy30 7: front -> exit"
+     ]
+    },
+    "wahie": {
+     "intervals_s": [
+      [
+       0,
+       28558
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "18:55:58"
+      ]
+     ],
+     "feasible_s": 28559,
+     "latest_s": 28558,
+     "latest_clock": "18:55:58",
+     "exit": "hwy30 7: front -> exit",
+     "arrival_s": 28800,
+     "route": [
+      "wahie",
+      "front 5: wahie -> papalaua",
+      "front 6: papalaua -> baker",
+      "front 7: baker -> kenui",
+      "front 8: kenui -> puanoa",
+      "front 9: puanoa -> hwy30",
+      "hwy30 7: front -> exit"
+     ]
+    },
+    "wainee 0: source -> prison": {
+     "intervals_s": [
+      [
+       0,
+       30596
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:29:56"
+      ]
+     ],
+     "feasible_s": 30597,
+     "latest_s": 30596,
+     "latest_clock": "19:29:56",
+     "exit": "wainee 0: source <- prison",
+     "arrival_s": 30600,
+     "route": [
+      "wainee 0: source -> prison",
+      "wainee 0: source <- prison"
+     ]
+    }
+   }
+  },
+  "early/no_uturn": {
+   "timeline": "early",
+   "variant": "no_uturn",
+   "solve_s_first": 0.0004396250005811453,
+   "solve_s_mean_of_200": 0.00042250104481354354,
+   "peak_tracemalloc_bytes": 32152,
+   "pushes": 241,
+   "pieces": 109,
+   "fixed_point_states_checked": 119,
+   "independent_recompute_equal": true,
+   "witness_checked": 40,
+   "witness_valid": 40,
+   "exhaustive_probes": 500,
+   "exhaustive_agree": 500,
+   "exhaustive_seconds": 0.019933931063860655,
+   "origins": {
+    "baker left": {
+     "intervals_s": [
+      [
+       0,
+       28607
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "18:56:47"
+      ]
+     ],
+     "feasible_s": 28608,
+     "latest_s": 28607,
+     "latest_clock": "18:56:47",
+     "exit": "hwy30 7: front -> exit",
+     "arrival_s": 28800,
+     "route": [
+      "baker left",
+      "front 7: baker -> kenui",
+      "front 8: kenui -> puanoa",
+      "front 9: puanoa -> hwy30",
+      "hwy30 7: front -> exit"
+     ]
+    },
+    "baker right": {
+     "intervals_s": [
+      [
+       0,
+       28576
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "18:56:16"
+      ]
+     ],
+     "feasible_s": 28577,
+     "latest_s": 28576,
+     "latest_clock": "18:56:16",
+     "exit": "hwy30 7: front -> exit",
+     "arrival_s": 28800,
+     "route": [
+      "baker right",
+      "wainee 7: baker -> kenui",
+      "kenui right 1: kahoma village <- wainee",
+      "kenui right 0: front <- kahoma village",
+      "front 8: kenui -> puanoa",
+      "front 9: puanoa -> hwy30",
+      "hwy30 7: front -> exit"
+     ]
+    },
+    "bypass 0: source -> lahainaluna": {
+     "intervals_s": [
+      [
+       0,
+       15717
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "15:21:57"
+      ]
+     ],
+     "feasible_s": 15718,
+     "latest_s": 15717,
+     "latest_clock": "15:21:57",
+     "exit": "hwy30 7: front -> exit",
+     "arrival_s": 15994,
+     "route": [
+      "bypass 0: source -> lahainaluna",
+      "lahainaluna right 9: dirt road <- bypass",
+      "lahainaluna right 8: kalena <- dirt road",
+      "lahainaluna right 7: kelawea <- kalena",
+      "lahainaluna right 6: paunau <- kelawea",
+      "lahainaluna right 5: kale <- paunau",
+      "lahainaluna right 4: pauoa <- kale",
+      "lahainaluna right 3: kuhua <- pauoa",
+      "lahainaluna right 2: hwy30 <- kuhua",
+      "lahainaluna right 1: wainee <- hwy30",
+      "wainee 5: lahainaluna -> papalaua",
+      "papalaua left 1: wainee -> hwy30",
+      "hwy30 4: papalaua -> kenui",
+      "hwy30 5: kenui -> keawe",
+      "hwy30 6: keawe -> front",
+      "hwy30 7: front -> exit"
+     ]
+    },
+    "canal": {
+     "intervals_s": [
+      [
+       0,
+       22186
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "17:09:46"
+      ]
+     ],
+     "feasible_s": 22187,
+     "latest_s": 22186,
+     "latest_clock": "17:09:46",
+     "exit": "front 0: source <- prison",
+     "arrival_s": 22201,
+     "route": [
+      "canal",
+      "front 1: prison <- canal",
+      "front 0: source <- prison"
+     ]
+    },
+    "dirt road": {
+     "intervals_s": [],
+     "intervals_clock": [],
+     "feasible_s": 0,
+     "latest_s": null,
+     "latest_clock": null,
+     "exit": null,
+     "arrival_s": null,
+     "route": null
+    },
+    "front 0: source -> prison": {
+     "intervals_s": [
+      [
+       0,
+       28795
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "18:59:55"
+      ]
+     ],
+     "feasible_s": 28796,
+     "latest_s": 28795,
+     "latest_clock": "18:59:55",
+     "exit": "front 0: source <- prison",
+     "arrival_s": 28799,
+     "route": [
+      "front 0: source -> prison",
+      "front 0: source <- prison"
+     ]
+    },
+    "hale": {
+     "intervals_s": [
+      [
+       0,
+       30570
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:29:30"
+      ]
+     ],
+     "feasible_s": 30571,
+     "latest_s": 30570,
+     "latest_clock": "19:29:30",
+     "exit": "wainee 0: source <- prison",
+     "arrival_s": 30600,
+     "route": [
+      "hale",
+      "wainee 1: prison <- hale",
+      "wainee 0: source <- prison"
+     ]
+    },
+    "hwy30 0: source -> prison": {
+     "intervals_s": [
+      [
+       0,
+       23817
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "17:36:57"
+      ]
+     ],
+     "feasible_s": 23818,
+     "latest_s": 23817,
+     "latest_clock": "17:36:57",
+     "exit": "wainee 0: source <- prison",
+     "arrival_s": 23836,
+     "route": [
+      "hwy30 0: source -> prison",
+      "prison right 1: wainee <- hwy30",
+      "wainee 0: source <- prison"
+     ]
+    },
+    "kahoma village way": {
+     "intervals_s": [
+      [
+       0,
+       28620
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "18:57:00"
+      ]
+     ],
+     "feasible_s": 28621,
+     "latest_s": 28620,
+     "latest_clock": "18:57:00",
+     "exit": "hwy30 7: front -> exit",
+     "arrival_s": 28800,
+     "route": [
+      "kahoma village way",
+      "kenui right 0: front <- kahoma village",
+      "front 8: kenui -> puanoa",
+      "front 9: puanoa -> hwy30",
+      "hwy30 7: front -> exit"
+     ]
+    },
+    "kale": {
+     "intervals_s": [
+      [
+       0,
+       19140
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "16:19:00"
+      ]
+     ],
+     "feasible_s": 19141,
+     "latest_s": 19140,
+     "latest_clock": "16:19:00",
+     "exit": "hwy30 7: front -> exit",
+     "arrival_s": 19387,
+     "route": [
+      "kale",
+      "lahainaluna right 4: pauoa <- kale",
+      "lahainaluna right 3: kuhua <- pauoa",
+      "lahainaluna right 2: hwy30 <- kuhua",
+      "lahainaluna right 1: wainee <- hwy30",
+      "wainee 5: lahainaluna -> papalaua",
+      "papalaua left 1: wainee -> hwy30",
+      "hwy30 4: papalaua -> kenui",
+      "hwy30 5: kenui -> keawe",
+      "hwy30 6: keawe -> front",
+      "hwy30 7: front -> exit"
+     ]
+    },
+    "kalena": {
+     "intervals_s": [
+      [
+       0,
+       19104
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "16:18:24"
+      ]
+     ],
+     "feasible_s": 19105,
+     "latest_s": 19104,
+     "latest_clock": "16:18:24",
+     "exit": "hwy30 7: front -> exit",
+     "arrival_s": 19387,
+     "route": [
+      "kalena",
+      "lahainaluna right 7: kelawea <- kalena",
+      "lahainaluna right 6: paunau <- kelawea",
+      "lahainaluna right 5: kale <- paunau",
+      "lahainaluna right 4: pauoa <- kale",
+      "lahainaluna right 3: kuhua <- pauoa",
+      "lahainaluna right 2: hwy30 <- kuhua",
+      "lahainaluna right 1: wainee <- hwy30",
+      "wainee 5: lahainaluna -> papalaua",
+      "papalaua left 1: wainee -> hwy30",
+      "hwy30 4: papalaua -> kenui",
+      "hwy30 5: kenui -> keawe",
+      "hwy30 6: keawe -> front",
+      "hwy30 7: front -> exit"
+     ]
+    },
+    "komo mai": {
+     "intervals_s": [
+      [
+       0,
+       28586
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "18:56:26"
+      ]
+     ],
+     "feasible_s": 28587,
+     "latest_s": 28586,
+     "latest_clock": "18:56:26",
+     "exit": "oil road",
+     "arrival_s": 28621,
+     "route": [
+      "komo mai",
+      "oil road"
+     ]
+    },
+    "kuhua": {
+     "intervals_s": [
+      [
+       0,
+       19842
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "16:30:42"
+      ]
+     ],
+     "feasible_s": 19843,
+     "latest_s": 19842,
+     "latest_clock": "16:30:42",
+     "exit": "hwy30 7: front -> exit",
+     "arrival_s": 20081,
+     "route": [
+      "kuhua",
+      "lahainaluna right 2: hwy30 <- kuhua",
+      "lahainaluna right 1: wainee <- hwy30",
+      "wainee 5: lahainaluna -> papalaua",
+      "papalaua left 1: wainee -> hwy30",
+      "hwy30 4: papalaua -> kenui",
+      "hwy30 5: kenui -> keawe",
+      "hwy30 6: keawe -> front",
+      "hwy30 7: front -> exit"
+     ]
+    },
+    "lahainaluna right 10: bypass <- source": {
+     "intervals_s": [
+      [
+       0,
+       15717
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "15:21:57"
+      ]
+     ],
+     "feasible_s": 15718,
+     "latest_s": 15717,
+     "latest_clock": "15:21:57",
+     "exit": "hwy30 7: front -> exit",
+     "arrival_s": 15994,
+     "route": [
+      "lahainaluna right 10: bypass <- source",
+      "lahainaluna right 9: dirt road <- bypass",
+      "lahainaluna right 8: kalena <- dirt road",
+      "lahainaluna right 7: kelawea <- kalena",
+      "lahainaluna right 6: paunau <- kelawea",
+      "lahainaluna right 5: kale <- paunau",
+      "lahainaluna right 4: pauoa <- kale",
+      "lahainaluna right 3: kuhua <- pauoa",
+      "lahainaluna right 2: hwy30 <- kuhua",
+      "lahainaluna right 1: wainee <- hwy30",
+      "wainee 5: lahainaluna -> papalaua",
+      "papalaua left 1: wainee -> hwy30",
+      "hwy30 4: papalaua -> kenui",
+      "hwy30 5: kenui -> keawe",
+      "hwy30 6: keawe -> front",
+      "hwy30 7: front -> exit"
+     ]
+    },
+    "luakini down": {
+     "intervals_s": [
+      [
+       0,
+       20148
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "16:35:48"
+      ]
+     ],
+     "feasible_s": 20149,
+     "latest_s": 20148,
+     "latest_clock": "16:35:48",
+     "exit": "hwy30 7: front -> exit",
+     "arrival_s": 20362,
+     "route": [
+      "luakini down",
+      "dickenson right 0: front <- luakini",
+      "front 3: dickenson -> lahainaluna",
+      "front 4: lahainaluna -> wahie",
+      "front 5: wahie -> papalaua",
+      "papalaua left 0: front -> wainee",
+      "papalaua left 1: wainee -> hwy30",
+      "hwy30 4: papalaua -> kenui",
+      "hwy30 5: kenui -> keawe",
+      "hwy30 6: keawe -> front",
+      "hwy30 7: front -> exit"
+     ]
+    },
+    "luakini up": {
+     "intervals_s": [
+      [
+       0,
+       20148
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "16:35:48"
+      ]
+     ],
+     "feasible_s": 20149,
+     "latest_s": 20148,
+     "latest_clock": "16:35:48",
+     "exit": "hwy30 7: front -> exit",
+     "arrival_s": 20362,
+     "route": [
+      "luakini up",
+      "dickenson right 0: front <- luakini",
+      "front 3: dickenson -> lahainaluna",
+      "front 4: lahainaluna -> wahie",
+      "front 5: wahie -> papalaua",
+      "papalaua left 0: front -> wainee",
+      "papalaua left 1: wainee -> hwy30",
+      "hwy30 4: papalaua -> kenui",
+      "hwy30 5: kenui -> keawe",
+      "hwy30 6: keawe -> front",
+      "hwy30 7: front -> exit"
+     ]
+    },
+    "panaewa": {
+     "intervals_s": [],
+     "intervals_clock": [],
+     "feasible_s": 0,
+     "latest_s": null,
+     "latest_clock": null,
+     "exit": null,
+     "arrival_s": null,
+     "route": null
+    },
+    "paunau": {
+     "intervals_s": [
+      [
+       0,
+       19125
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "16:18:45"
+      ]
+     ],
+     "feasible_s": 19126,
+     "latest_s": 19125,
+     "latest_clock": "16:18:45",
+     "exit": "hwy30 7: front -> exit",
+     "arrival_s": 19387,
+     "route": [
+      "paunau",
+      "lahainaluna right 5: kale <- paunau",
+      "lahainaluna right 4: pauoa <- kale",
+      "lahainaluna right 3: kuhua <- pauoa",
+      "lahainaluna right 2: hwy30 <- kuhua",
+      "lahainaluna right 1: wainee <- hwy30",
+      "wainee 5: lahainaluna -> papalaua",
+      "papalaua left 1: wainee -> hwy30",
+      "hwy30 4: papalaua -> kenui",
+      "hwy30 5: kenui -> keawe",
+      "hwy30 6: keawe -> front",
+      "hwy30 7: front -> exit"
+     ]
+    },
+    "pauoa": {
+     "intervals_s": [
+      [
+       0,
+       19157
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "16:19:17"
+      ]
+     ],
+     "feasible_s": 19158,
+     "latest_s": 19157,
+     "latest_clock": "16:19:17",
+     "exit": "hwy30 7: front -> exit",
+     "arrival_s": 19387,
+     "route": [
+      "pauoa",
+      "lahainaluna right 3: kuhua <- pauoa",
+      "lahainaluna right 2: hwy30 <- kuhua",
+      "lahainaluna right 1: wainee <- hwy30",
+      "wainee 5: lahainaluna -> papalaua",
+      "papalaua left 1: wainee -> hwy30",
+      "hwy30 4: papalaua -> kenui",
+      "hwy30 5: kenui -> keawe",
+      "hwy30 6: keawe -> front",
+      "hwy30 7: front -> exit"
+     ]
+    },
+    "puanoa": {
+     "intervals_s": [
+      [
+       0,
+       28656
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "18:57:36"
+      ]
+     ],
+     "feasible_s": 28657,
+     "latest_s": 28656,
+     "latest_clock": "18:57:36",
+     "exit": "hwy30 7: front -> exit",
+     "arrival_s": 28800,
+     "route": [
+      "puanoa",
+      "front 9: puanoa -> hwy30",
+      "hwy30 7: front -> exit"
+     ]
+    },
+    "wahie": {
+     "intervals_s": [
+      [
+       0,
+       28558
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "18:55:58"
+      ]
+     ],
+     "feasible_s": 28559,
+     "latest_s": 28558,
+     "latest_clock": "18:55:58",
+     "exit": "hwy30 7: front -> exit",
+     "arrival_s": 28800,
+     "route": [
+      "wahie",
+      "front 5: wahie -> papalaua",
+      "front 6: papalaua -> baker",
+      "front 7: baker -> kenui",
+      "front 8: kenui -> puanoa",
+      "front 9: puanoa -> hwy30",
+      "hwy30 7: front -> exit"
+     ]
+    },
+    "wainee 0: source -> prison": {
+     "intervals_s": [
+      [
+       0,
+       30596
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:29:56"
+      ]
+     ],
+     "feasible_s": 30597,
+     "latest_s": 30596,
+     "latest_clock": "19:29:56",
+     "exit": "wainee 0: source <- prison",
+     "arrival_s": 30600,
+     "route": [
+      "wainee 0: source -> prison",
+      "wainee 0: source <- prison"
+     ]
+    }
+   }
+  },
+  "late/no_wait": {
+   "timeline": "late",
+   "variant": "no_wait",
+   "solve_s_first": 0.0011848749127238989,
+   "solve_s_mean_of_200": 0.0011778035445604474,
+   "peak_tracemalloc_bytes": 31736,
+   "pushes": 686,
+   "pieces": 116,
+   "fixed_point_states_checked": 119,
+   "independent_recompute_equal": true,
+   "witness_checked": 43,
+   "witness_valid": 43,
+   "exhaustive_probes": 507,
+   "exhaustive_agree": 507,
+   "exhaustive_seconds": 0.5830201145727187,
+   "origins": {
+    "baker left": {
+     "intervals_s": [
+      [
+       0,
+       28673
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "18:57:53"
+      ]
+     ],
+     "feasible_s": 28674,
+     "latest_s": 28673,
+     "latest_clock": "18:57:53",
+     "exit": "front 0: source <- prison",
+     "arrival_s": 28801,
+     "route": [
+      "baker left",
+      "front 6: papalaua <- baker",
+      "front 5: wahie <- papalaua",
+      "front 4: lahainaluna <- wahie",
+      "front 3: dickenson <- lahainaluna",
+      "front 2: canal <- dickenson",
+      "front 1: prison <- canal",
+      "front 0: source <- prison"
+     ]
+    },
+    "baker right": {
+     "intervals_s": [
+      [
+       0,
+       28647
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "18:57:27"
+      ]
+     ],
+     "feasible_s": 28648,
+     "latest_s": 28647,
+     "latest_clock": "18:57:27",
+     "exit": "front 0: source <- prison",
+     "arrival_s": 28801,
+     "route": [
+      "baker right",
+      "wainee 6: papalaua <- baker",
+      "papalaua right 0: front <- wainee",
+      "front 5: wahie <- papalaua",
+      "front 4: lahainaluna <- wahie",
+      "front 3: dickenson <- lahainaluna",
+      "front 2: canal <- dickenson",
+      "front 1: prison <- canal",
+      "front 0: source <- prison"
+     ]
+    },
+    "bypass 0: source -> lahainaluna": {
+     "intervals_s": [
+      [
+       0,
+       15957
+      ],
+      [
+       19740,
+       30596
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "15:25:57"
+      ],
+      [
+       "16:29:00",
+       "19:29:56"
+      ]
+     ],
+     "feasible_s": 26815,
+     "latest_s": 30596,
+     "latest_clock": "19:29:56",
+     "exit": "bypass 0: source <- lahainaluna",
+     "arrival_s": 30600,
+     "route": [
+      "bypass 0: source -> lahainaluna",
+      "bypass 0: source <- lahainaluna"
+     ]
+    },
+    "canal": {
+     "intervals_s": [
+      [
+       0,
+       28786
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "18:59:46"
+      ]
+     ],
+     "feasible_s": 28787,
+     "latest_s": 28786,
+     "latest_clock": "18:59:46",
+     "exit": "front 0: source <- prison",
+     "arrival_s": 28801,
+     "route": [
+      "canal",
+      "front 1: prison <- canal",
+      "front 0: source <- prison"
+     ]
+    },
+    "dirt road": {
+     "intervals_s": [],
+     "intervals_clock": [],
+     "feasible_s": 0,
+     "latest_s": null,
+     "latest_clock": null,
+     "exit": null,
+     "arrival_s": null,
+     "route": null
+    },
+    "front 0: source -> prison": {
+     "intervals_s": [
+      [
+       0,
+       29635
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:13:55"
+      ]
+     ],
+     "feasible_s": 29636,
+     "latest_s": 29635,
+     "latest_clock": "19:13:55",
+     "exit": "front 0: source <- prison",
+     "arrival_s": 29639,
+     "route": [
+      "front 0: source -> prison",
+      "front 0: source <- prison"
+     ]
+    },
+    "hale": {
+     "intervals_s": [
+      [
+       0,
+       30570
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:29:30"
+      ]
+     ],
+     "feasible_s": 30571,
+     "latest_s": 30570,
+     "latest_clock": "19:29:30",
+     "exit": "wainee 0: source <- prison",
+     "arrival_s": 30600,
+     "route": [
+      "hale",
+      "wainee 1: prison <- hale",
+      "wainee 0: source <- prison"
+     ]
+    },
+    "hwy30 0: source -> prison": {
+     "intervals_s": [
+      [
+       0,
+       24837
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "17:53:57"
+      ]
+     ],
+     "feasible_s": 24838,
+     "latest_s": 24837,
+     "latest_clock": "17:53:57",
+     "exit": "wainee 0: source <- prison",
+     "arrival_s": 24856,
+     "route": [
+      "hwy30 0: source -> prison",
+      "prison right 1: wainee <- hwy30",
+      "wainee 0: source <- prison"
+     ]
+    },
+    "kahoma village way": {
+     "intervals_s": [
+      [
+       0,
+       28624
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "18:57:04"
+      ]
+     ],
+     "feasible_s": 28625,
+     "latest_s": 28624,
+     "latest_clock": "18:57:04",
+     "exit": "front 0: source <- prison",
+     "arrival_s": 28801,
+     "route": [
+      "kahoma village way",
+      "kenui right 0: front <- kahoma village",
+      "front 7: baker <- kenui",
+      "front 6: papalaua <- baker",
+      "front 5: wahie <- papalaua",
+      "front 4: lahainaluna <- wahie",
+      "front 3: dickenson <- lahainaluna",
+      "front 2: canal <- dickenson",
+      "front 1: prison <- canal",
+      "front 0: source <- prison"
+     ]
+    },
+    "kale": {
+     "intervals_s": [
+      [
+       0,
+       19140
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "16:19:00"
+      ]
+     ],
+     "feasible_s": 19141,
+     "latest_s": 19140,
+     "latest_clock": "16:19:00",
+     "exit": "hwy30 7: front -> exit",
+     "arrival_s": 19387,
+     "route": [
+      "kale",
+      "lahainaluna right 4: pauoa <- kale",
+      "lahainaluna right 3: kuhua <- pauoa",
+      "lahainaluna right 2: hwy30 <- kuhua",
+      "lahainaluna right 1: wainee <- hwy30",
+      "wainee 5: lahainaluna -> papalaua",
+      "papalaua left 1: wainee -> hwy30",
+      "hwy30 4: papalaua -> kenui",
+      "hwy30 5: kenui -> keawe",
+      "hwy30 6: keawe -> front",
+      "hwy30 7: front -> exit"
+     ]
+    },
+    "kalena": {
+     "intervals_s": [
+      [
+       0,
+       19104
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "16:18:24"
+      ]
+     ],
+     "feasible_s": 19105,
+     "latest_s": 19104,
+     "latest_clock": "16:18:24",
+     "exit": "hwy30 7: front -> exit",
+     "arrival_s": 19387,
+     "route": [
+      "kalena",
+      "lahainaluna right 7: kelawea <- kalena",
+      "lahainaluna right 6: paunau <- kelawea",
+      "lahainaluna right 5: kale <- paunau",
+      "lahainaluna right 4: pauoa <- kale",
+      "lahainaluna right 3: kuhua <- pauoa",
+      "lahainaluna right 2: hwy30 <- kuhua",
+      "lahainaluna right 1: wainee <- hwy30",
+      "wainee 5: lahainaluna -> papalaua",
+      "papalaua left 1: wainee -> hwy30",
+      "hwy30 4: papalaua -> kenui",
+      "hwy30 5: kenui -> keawe",
+      "hwy30 6: keawe -> front",
+      "hwy30 7: front -> exit"
+     ]
+    },
+    "komo mai": {
+     "intervals_s": [
+      [
+       0,
+       30565
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:29:25"
+      ]
+     ],
+     "feasible_s": 30566,
+     "latest_s": 30565,
+     "latest_clock": "19:29:25",
+     "exit": "oil road",
+     "arrival_s": 30600,
+     "route": [
+      "komo mai",
+      "oil road"
+     ]
+    },
+    "kuhua": {
+     "intervals_s": [
+      [
+       0,
+       19962
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "16:32:42"
+      ]
+     ],
+     "feasible_s": 19963,
+     "latest_s": 19962,
+     "latest_clock": "16:32:42",
+     "exit": "hwy30 7: front -> exit",
+     "arrival_s": 20201,
+     "route": [
+      "kuhua",
+      "lahainaluna right 2: hwy30 <- kuhua",
+      "lahainaluna right 1: wainee <- hwy30",
+      "wainee 5: lahainaluna -> papalaua",
+      "papalaua left 1: wainee -> hwy30",
+      "hwy30 4: papalaua -> kenui",
+      "hwy30 5: kenui -> keawe",
+      "hwy30 6: keawe -> front",
+      "hwy30 7: front -> exit"
+     ]
+    },
+    "lahainaluna right 10: bypass <- source": {
+     "intervals_s": [
+      [
+       0,
+       15957
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "15:25:57"
+      ]
+     ],
+     "feasible_s": 15958,
+     "latest_s": 15957,
+     "latest_clock": "15:25:57",
+     "exit": "hwy30 7: front -> exit",
+     "arrival_s": 16234,
+     "route": [
+      "lahainaluna right 10: bypass <- source",
+      "lahainaluna right 9: dirt road <- bypass",
+      "lahainaluna right 8: kalena <- dirt road",
+      "lahainaluna right 7: kelawea <- kalena",
+      "lahainaluna right 6: paunau <- kelawea",
+      "lahainaluna right 5: kale <- paunau",
+      "lahainaluna right 4: pauoa <- kale",
+      "lahainaluna right 3: kuhua <- pauoa",
+      "lahainaluna right 2: hwy30 <- kuhua",
+      "lahainaluna right 1: wainee <- hwy30",
+      "wainee 5: lahainaluna -> papalaua",
+      "papalaua left 1: wainee -> hwy30",
+      "hwy30 4: papalaua -> kenui",
+      "hwy30 5: kenui -> keawe",
+      "hwy30 6: keawe -> front",
+      "hwy30 7: front -> exit"
+     ]
+    },
+    "luakini down": {
+     "intervals_s": [
+      [
+       0,
+       20148
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "16:35:48"
+      ]
+     ],
+     "feasible_s": 20149,
+     "latest_s": 20148,
+     "latest_clock": "16:35:48",
+     "exit": "wainee 0: source <- prison",
+     "arrival_s": 20227,
+     "route": [
+      "luakini down",
+      "dickenson right 0: front <- luakini",
+      "front 2: canal <- dickenson",
+      "front 1: prison <- canal",
+      "prison left 0: front -> wainee",
+      "wainee 0: source <- prison"
+     ]
+    },
+    "luakini up": {
+     "intervals_s": [
+      [
+       0,
+       20148
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "16:35:48"
+      ]
+     ],
+     "feasible_s": 20149,
+     "latest_s": 20148,
+     "latest_clock": "16:35:48",
+     "exit": "wainee 0: source <- prison",
+     "arrival_s": 20227,
+     "route": [
+      "luakini up",
+      "dickenson right 0: front <- luakini",
+      "front 2: canal <- dickenson",
+      "front 1: prison <- canal",
+      "prison left 0: front -> wainee",
+      "wainee 0: source <- prison"
+     ]
+    },
+    "panaewa": {
+     "intervals_s": [
+      [
+       0,
+       28641
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "18:57:21"
+      ]
+     ],
+     "feasible_s": 28642,
+     "latest_s": 28641,
+     "latest_clock": "18:57:21",
+     "exit": "front 0: source <- prison",
+     "arrival_s": 28801,
+     "route": [
+      "panaewa",
+      "wainee 4: panaewa -> lahainaluna",
+      "wainee 5: lahainaluna -> papalaua",
+      "papalaua right 0: front <- wainee",
+      "front 5: wahie <- papalaua",
+      "front 4: lahainaluna <- wahie",
+      "front 3: dickenson <- lahainaluna",
+      "front 2: canal <- dickenson",
+      "front 1: prison <- canal",
+      "front 0: source <- prison"
+     ]
+    },
+    "paunau": {
+     "intervals_s": [
+      [
+       0,
+       19125
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "16:18:45"
+      ]
+     ],
+     "feasible_s": 19126,
+     "latest_s": 19125,
+     "latest_clock": "16:18:45",
+     "exit": "hwy30 7: front -> exit",
+     "arrival_s": 19387,
+     "route": [
+      "paunau",
+      "lahainaluna right 5: kale <- paunau",
+      "lahainaluna right 4: pauoa <- kale",
+      "lahainaluna right 3: kuhua <- pauoa",
+      "lahainaluna right 2: hwy30 <- kuhua",
+      "lahainaluna right 1: wainee <- hwy30",
+      "wainee 5: lahainaluna -> papalaua",
+      "papalaua left 1: wainee -> hwy30",
+      "hwy30 4: papalaua -> kenui",
+      "hwy30 5: kenui -> keawe",
+      "hwy30 6: keawe -> front",
+      "hwy30 7: front -> exit"
+     ]
+    },
+    "pauoa": {
+     "intervals_s": [
+      [
+       0,
+       19157
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "16:19:17"
+      ]
+     ],
+     "feasible_s": 19158,
+     "latest_s": 19157,
+     "latest_clock": "16:19:17",
+     "exit": "hwy30 7: front -> exit",
+     "arrival_s": 19387,
+     "route": [
+      "pauoa",
+      "lahainaluna right 3: kuhua <- pauoa",
+      "lahainaluna right 2: hwy30 <- kuhua",
+      "lahainaluna right 1: wainee <- hwy30",
+      "wainee 5: lahainaluna -> papalaua",
+      "papalaua left 1: wainee -> hwy30",
+      "hwy30 4: papalaua -> kenui",
+      "hwy30 5: kenui -> keawe",
+      "hwy30 6: keawe -> front",
+      "hwy30 7: front -> exit"
+     ]
+    },
+    "puanoa": {
+     "intervals_s": [
+      [
+       0,
+       28656
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "18:57:36"
+      ]
+     ],
+     "feasible_s": 28657,
+     "latest_s": 28656,
+     "latest_clock": "18:57:36",
+     "exit": "hwy30 7: front -> exit",
+     "arrival_s": 28800,
+     "route": [
+      "puanoa",
+      "front 9: puanoa -> hwy30",
+      "hwy30 7: front -> exit"
+     ]
+    },
+    "wahie": {
+     "intervals_s": [
+      [
+       0,
+       28722
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "18:58:42"
+      ]
+     ],
+     "feasible_s": 28723,
+     "latest_s": 28722,
+     "latest_clock": "18:58:42",
+     "exit": "front 0: source <- prison",
+     "arrival_s": 28801,
+     "route": [
+      "wahie",
+      "front 4: lahainaluna <- wahie",
+      "front 3: dickenson <- lahainaluna",
+      "front 2: canal <- dickenson",
+      "front 1: prison <- canal",
+      "front 0: source <- prison"
+     ]
+    },
+    "wainee 0: source -> prison": {
+     "intervals_s": [
+      [
+       0,
+       30596
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:29:56"
+      ]
+     ],
+     "feasible_s": 30597,
+     "latest_s": 30596,
+     "latest_clock": "19:29:56",
+     "exit": "wainee 0: source <- prison",
+     "arrival_s": 30600,
+     "route": [
+      "wainee 0: source -> prison",
+      "wainee 0: source <- prison"
+     ]
+    }
+   }
+  },
+  "late/wait": {
+   "timeline": "late",
+   "variant": "wait",
+   "solve_s_first": 0.0004366670036688447,
+   "solve_s_mean_of_200": 0.0004179816646501422,
+   "peak_tracemalloc_bytes": 31648,
+   "pushes": 141,
+   "pieces": 112,
+   "fixed_point_states_checked": 119,
+   "independent_recompute_equal": true,
+   "witness_checked": 43,
+   "witness_valid": 43,
+   "exhaustive_probes": 507,
+   "exhaustive_agree": 507,
+   "exhaustive_seconds": 2.28509354905691,
+   "origins": {
+    "baker left": {
+     "intervals_s": [
+      [
+       0,
+       28673
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "18:57:53"
+      ]
+     ],
+     "feasible_s": 28674,
+     "latest_s": 28673,
+     "latest_clock": "18:57:53",
+     "exit": "front 0: source <- prison",
+     "arrival_s": 28801,
+     "route": [
+      "baker left",
+      "front 6: papalaua <- baker",
+      "front 5: wahie <- papalaua",
+      "front 4: lahainaluna <- wahie",
+      "front 3: dickenson <- lahainaluna",
+      "front 2: canal <- dickenson",
+      "front 1: prison <- canal",
+      "front 0: source <- prison"
+     ]
+    },
+    "baker right": {
+     "intervals_s": [
+      [
+       0,
+       28647
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "18:57:27"
+      ]
+     ],
+     "feasible_s": 28648,
+     "latest_s": 28647,
+     "latest_clock": "18:57:27",
+     "exit": "front 0: source <- prison",
+     "arrival_s": 28801,
+     "route": [
+      "baker right",
+      "wainee 6: papalaua <- baker",
+      "papalaua right 0: front <- wainee",
+      "front 5: wahie <- papalaua",
+      "front 4: lahainaluna <- wahie",
+      "front 3: dickenson <- lahainaluna",
+      "front 2: canal <- dickenson",
+      "front 1: prison <- canal",
+      "front 0: source <- prison"
+     ]
+    },
+    "bypass 0: source -> lahainaluna": {
+     "intervals_s": [
+      [
+       0,
+       15957
+      ],
+      [
+       19740,
+       30596
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "15:25:57"
+      ],
+      [
+       "16:29:00",
+       "19:29:56"
+      ]
+     ],
+     "feasible_s": 26815,
+     "latest_s": 30596,
+     "latest_clock": "19:29:56",
+     "exit": "bypass 0: source <- lahainaluna",
+     "arrival_s": 30600,
+     "route": [
+      "bypass 0: source -> lahainaluna",
+      "bypass 0: source <- lahainaluna"
+     ]
+    },
+    "canal": {
+     "intervals_s": [
+      [
+       0,
+       28786
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "18:59:46"
+      ]
+     ],
+     "feasible_s": 28787,
+     "latest_s": 28786,
+     "latest_clock": "18:59:46",
+     "exit": "front 0: source <- prison",
+     "arrival_s": 28801,
+     "route": [
+      "canal",
+      "front 1: prison <- canal",
+      "front 0: source <- prison"
+     ]
+    },
+    "dirt road": {
+     "intervals_s": [],
+     "intervals_clock": [],
+     "feasible_s": 0,
+     "latest_s": null,
+     "latest_clock": null,
+     "exit": null,
+     "arrival_s": null,
+     "route": null
+    },
+    "front 0: source -> prison": {
+     "intervals_s": [
+      [
+       0,
+       29635
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:13:55"
+      ]
+     ],
+     "feasible_s": 29636,
+     "latest_s": 29635,
+     "latest_clock": "19:13:55",
+     "exit": "front 0: source <- prison",
+     "arrival_s": 29639,
+     "route": [
+      "front 0: source -> prison",
+      "front 0: source <- prison"
+     ]
+    },
+    "hale": {
+     "intervals_s": [
+      [
+       0,
+       30570
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:29:30"
+      ]
+     ],
+     "feasible_s": 30571,
+     "latest_s": 30570,
+     "latest_clock": "19:29:30",
+     "exit": "wainee 0: source <- prison",
+     "arrival_s": 30600,
+     "route": [
+      "hale",
+      "wainee 1: prison <- hale",
+      "wainee 0: source <- prison"
+     ]
+    },
+    "hwy30 0: source -> prison": {
+     "intervals_s": [
+      [
+       0,
+       24837
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "17:53:57"
+      ]
+     ],
+     "feasible_s": 24838,
+     "latest_s": 24837,
+     "latest_clock": "17:53:57",
+     "exit": "wainee 0: source <- prison",
+     "arrival_s": 24856,
+     "route": [
+      "hwy30 0: source -> prison",
+      "prison right 1: wainee <- hwy30",
+      "wainee 0: source <- prison"
+     ]
+    },
+    "kahoma village way": {
+     "intervals_s": [
+      [
+       0,
+       28624
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "18:57:04"
+      ]
+     ],
+     "feasible_s": 28625,
+     "latest_s": 28624,
+     "latest_clock": "18:57:04",
+     "exit": "front 0: source <- prison",
+     "arrival_s": 28801,
+     "route": [
+      "kahoma village way",
+      "kenui right 0: front <- kahoma village",
+      "front 7: baker <- kenui",
+      "front 6: papalaua <- baker",
+      "front 5: wahie <- papalaua",
+      "front 4: lahainaluna <- wahie",
+      "front 3: dickenson <- lahainaluna",
+      "front 2: canal <- dickenson",
+      "front 1: prison <- canal",
+      "front 0: source <- prison"
+     ]
+    },
+    "kale": {
+     "intervals_s": [
+      [
+       0,
+       19140
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "16:19:00"
+      ]
+     ],
+     "feasible_s": 19141,
+     "latest_s": 19140,
+     "latest_clock": "16:19:00",
+     "exit": "hwy30 7: front -> exit",
+     "arrival_s": 19387,
+     "route": [
+      "kale",
+      "lahainaluna right 4: pauoa <- kale",
+      "lahainaluna right 3: kuhua <- pauoa",
+      "lahainaluna right 2: hwy30 <- kuhua",
+      "lahainaluna right 1: wainee <- hwy30",
+      "wainee 5: lahainaluna -> papalaua",
+      "papalaua left 1: wainee -> hwy30",
+      "hwy30 4: papalaua -> kenui",
+      "hwy30 5: kenui -> keawe",
+      "hwy30 6: keawe -> front",
+      "hwy30 7: front -> exit"
+     ]
+    },
+    "kalena": {
+     "intervals_s": [
+      [
+       0,
+       19104
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "16:18:24"
+      ]
+     ],
+     "feasible_s": 19105,
+     "latest_s": 19104,
+     "latest_clock": "16:18:24",
+     "exit": "hwy30 7: front -> exit",
+     "arrival_s": 19387,
+     "route": [
+      "kalena",
+      "lahainaluna right 7: kelawea <- kalena",
+      "lahainaluna right 6: paunau <- kelawea",
+      "lahainaluna right 5: kale <- paunau",
+      "lahainaluna right 4: pauoa <- kale",
+      "lahainaluna right 3: kuhua <- pauoa",
+      "lahainaluna right 2: hwy30 <- kuhua",
+      "lahainaluna right 1: wainee <- hwy30",
+      "wainee 5: lahainaluna -> papalaua",
+      "papalaua left 1: wainee -> hwy30",
+      "hwy30 4: papalaua -> kenui",
+      "hwy30 5: kenui -> keawe",
+      "hwy30 6: keawe -> front",
+      "hwy30 7: front -> exit"
+     ]
+    },
+    "komo mai": {
+     "intervals_s": [
+      [
+       0,
+       30565
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:29:25"
+      ]
+     ],
+     "feasible_s": 30566,
+     "latest_s": 30565,
+     "latest_clock": "19:29:25",
+     "exit": "oil road",
+     "arrival_s": 30600,
+     "route": [
+      "komo mai",
+      "oil road"
+     ]
+    },
+    "kuhua": {
+     "intervals_s": [
+      [
+       0,
+       19962
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "16:32:42"
+      ]
+     ],
+     "feasible_s": 19963,
+     "latest_s": 19962,
+     "latest_clock": "16:32:42",
+     "exit": "hwy30 7: front -> exit",
+     "arrival_s": 20201,
+     "route": [
+      "kuhua",
+      "lahainaluna right 2: hwy30 <- kuhua",
+      "lahainaluna right 1: wainee <- hwy30",
+      "wainee 5: lahainaluna -> papalaua",
+      "papalaua left 1: wainee -> hwy30",
+      "hwy30 4: papalaua -> kenui",
+      "hwy30 5: kenui -> keawe",
+      "hwy30 6: keawe -> front",
+      "hwy30 7: front -> exit"
+     ]
+    },
+    "lahainaluna right 10: bypass <- source": {
+     "intervals_s": [
+      [
+       0,
+       15957
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "15:25:57"
+      ]
+     ],
+     "feasible_s": 15958,
+     "latest_s": 15957,
+     "latest_clock": "15:25:57",
+     "exit": "hwy30 7: front -> exit",
+     "arrival_s": 16234,
+     "route": [
+      "lahainaluna right 10: bypass <- source",
+      "lahainaluna right 9: dirt road <- bypass",
+      "lahainaluna right 8: kalena <- dirt road",
+      "lahainaluna right 7: kelawea <- kalena",
+      "lahainaluna right 6: paunau <- kelawea",
+      "lahainaluna right 5: kale <- paunau",
+      "lahainaluna right 4: pauoa <- kale",
+      "lahainaluna right 3: kuhua <- pauoa",
+      "lahainaluna right 2: hwy30 <- kuhua",
+      "lahainaluna right 1: wainee <- hwy30",
+      "wainee 5: lahainaluna -> papalaua",
+      "papalaua left 1: wainee -> hwy30",
+      "hwy30 4: papalaua -> kenui",
+      "hwy30 5: kenui -> keawe",
+      "hwy30 6: keawe -> front",
+      "hwy30 7: front -> exit"
+     ]
+    },
+    "luakini down": {
+     "intervals_s": [
+      [
+       0,
+       20148
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "16:35:48"
+      ]
+     ],
+     "feasible_s": 20149,
+     "latest_s": 20148,
+     "latest_clock": "16:35:48",
+     "exit": "front 0: source <- prison",
+     "arrival_s": 20222,
+     "route": [
+      "luakini down",
+      "dickenson right 0: front <- luakini",
+      "front 2: canal <- dickenson",
+      "front 1: prison <- canal",
+      "wait@f1 1s",
+      "wait@f1 1s",
+      "wait@f1 1s",
+      "wait@f1 1s",
+      "wait@f1 1s",
+      "wait@f1 1s",
+      "wait@f1 1s",
+      "wait@f1 1s",
+      "wait@f1 1s",
+      "wait@f1 1s",
+      "wait@f1 1s",
+      "wait@f1 1s",
+      "wait@f1 1s",
+      "wait@f1 1s",
+      "wait@f1 1s",
+      "wait@f1 1s",
+      "wait@f1 1s",
+      "wait@f1 1s",
+      "wait@f1 1s",
+      "wait@f1 1s",
+      "wait@f1 1s",
+      "wait@f1 1s",
+      "wait@f1 1s",
+      "wait@f1 1s",
+      "front 0: source <- prison"
+     ]
+    },
+    "luakini up": {
+     "intervals_s": [
+      [
+       0,
+       20148
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "16:35:48"
+      ]
+     ],
+     "feasible_s": 20149,
+     "latest_s": 20148,
+     "latest_clock": "16:35:48",
+     "exit": "front 0: source <- prison",
+     "arrival_s": 20222,
+     "route": [
+      "luakini up",
+      "dickenson right 0: front <- luakini",
+      "front 2: canal <- dickenson",
+      "front 1: prison <- canal",
+      "wait@f1 1s",
+      "wait@f1 1s",
+      "wait@f1 1s",
+      "wait@f1 1s",
+      "wait@f1 1s",
+      "wait@f1 1s",
+      "wait@f1 1s",
+      "wait@f1 1s",
+      "wait@f1 1s",
+      "wait@f1 1s",
+      "wait@f1 1s",
+      "wait@f1 1s",
+      "wait@f1 1s",
+      "wait@f1 1s",
+      "wait@f1 1s",
+      "wait@f1 1s",
+      "wait@f1 1s",
+      "wait@f1 1s",
+      "wait@f1 1s",
+      "wait@f1 1s",
+      "wait@f1 1s",
+      "wait@f1 1s",
+      "wait@f1 1s",
+      "wait@f1 1s",
+      "front 0: source <- prison"
+     ]
+    },
+    "panaewa": {
+     "intervals_s": [
+      [
+       0,
+       28641
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "18:57:21"
+      ]
+     ],
+     "feasible_s": 28642,
+     "latest_s": 28641,
+     "latest_clock": "18:57:21",
+     "exit": "front 0: source <- prison",
+     "arrival_s": 28801,
+     "route": [
+      "panaewa",
+      "wainee 4: panaewa -> lahainaluna",
+      "wainee 5: lahainaluna -> papalaua",
+      "papalaua right 0: front <- wainee",
+      "front 5: wahie <- papalaua",
+      "front 4: lahainaluna <- wahie",
+      "front 3: dickenson <- lahainaluna",
+      "front 2: canal <- dickenson",
+      "front 1: prison <- canal",
+      "front 0: source <- prison"
+     ]
+    },
+    "paunau": {
+     "intervals_s": [
+      [
+       0,
+       19125
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "16:18:45"
+      ]
+     ],
+     "feasible_s": 19126,
+     "latest_s": 19125,
+     "latest_clock": "16:18:45",
+     "exit": "hwy30 7: front -> exit",
+     "arrival_s": 19387,
+     "route": [
+      "paunau",
+      "lahainaluna right 5: kale <- paunau",
+      "lahainaluna right 4: pauoa <- kale",
+      "lahainaluna right 3: kuhua <- pauoa",
+      "lahainaluna right 2: hwy30 <- kuhua",
+      "lahainaluna right 1: wainee <- hwy30",
+      "wainee 5: lahainaluna -> papalaua",
+      "papalaua left 1: wainee -> hwy30",
+      "hwy30 4: papalaua -> kenui",
+      "hwy30 5: kenui -> keawe",
+      "hwy30 6: keawe -> front",
+      "hwy30 7: front -> exit"
+     ]
+    },
+    "pauoa": {
+     "intervals_s": [
+      [
+       0,
+       19157
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "16:19:17"
+      ]
+     ],
+     "feasible_s": 19158,
+     "latest_s": 19157,
+     "latest_clock": "16:19:17",
+     "exit": "hwy30 7: front -> exit",
+     "arrival_s": 19387,
+     "route": [
+      "pauoa",
+      "lahainaluna right 3: kuhua <- pauoa",
+      "lahainaluna right 2: hwy30 <- kuhua",
+      "lahainaluna right 1: wainee <- hwy30",
+      "wainee 5: lahainaluna -> papalaua",
+      "papalaua left 1: wainee -> hwy30",
+      "hwy30 4: papalaua -> kenui",
+      "hwy30 5: kenui -> keawe",
+      "hwy30 6: keawe -> front",
+      "hwy30 7: front -> exit"
+     ]
+    },
+    "puanoa": {
+     "intervals_s": [
+      [
+       0,
+       28656
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "18:57:36"
+      ]
+     ],
+     "feasible_s": 28657,
+     "latest_s": 28656,
+     "latest_clock": "18:57:36",
+     "exit": "hwy30 7: front -> exit",
+     "arrival_s": 28800,
+     "route": [
+      "puanoa",
+      "front 9: puanoa -> hwy30",
+      "hwy30 7: front -> exit"
+     ]
+    },
+    "wahie": {
+     "intervals_s": [
+      [
+       0,
+       28722
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "18:58:42"
+      ]
+     ],
+     "feasible_s": 28723,
+     "latest_s": 28722,
+     "latest_clock": "18:58:42",
+     "exit": "front 0: source <- prison",
+     "arrival_s": 28801,
+     "route": [
+      "wahie",
+      "front 4: lahainaluna <- wahie",
+      "front 3: dickenson <- lahainaluna",
+      "front 2: canal <- dickenson",
+      "front 1: prison <- canal",
+      "front 0: source <- prison"
+     ]
+    },
+    "wainee 0: source -> prison": {
+     "intervals_s": [
+      [
+       0,
+       30596
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:29:56"
+      ]
+     ],
+     "feasible_s": 30597,
+     "latest_s": 30596,
+     "latest_clock": "19:29:56",
+     "exit": "wainee 0: source <- prison",
+     "arrival_s": 30600,
+     "route": [
+      "wainee 0: source -> prison",
+      "wainee 0: source <- prison"
+     ]
+    }
+   }
+  },
+  "late/no_uturn": {
+   "timeline": "late",
+   "variant": "no_uturn",
+   "solve_s_first": 0.0005609160289168358,
+   "solve_s_mean_of_200": 0.0005442870798287913,
+   "peak_tracemalloc_bytes": 32408,
+   "pushes": 312,
+   "pieces": 116,
+   "fixed_point_states_checked": 119,
+   "independent_recompute_equal": true,
+   "witness_checked": 43,
+   "witness_valid": 43,
+   "exhaustive_probes": 507,
+   "exhaustive_agree": 507,
+   "exhaustive_seconds": 0.03048943798057735,
+   "origins": {
+    "baker left": {
+     "intervals_s": [
+      [
+       0,
+       28673
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "18:57:53"
+      ]
+     ],
+     "feasible_s": 28674,
+     "latest_s": 28673,
+     "latest_clock": "18:57:53",
+     "exit": "front 0: source <- prison",
+     "arrival_s": 28801,
+     "route": [
+      "baker left",
+      "front 6: papalaua <- baker",
+      "front 5: wahie <- papalaua",
+      "front 4: lahainaluna <- wahie",
+      "front 3: dickenson <- lahainaluna",
+      "front 2: canal <- dickenson",
+      "front 1: prison <- canal",
+      "front 0: source <- prison"
+     ]
+    },
+    "baker right": {
+     "intervals_s": [
+      [
+       0,
+       28647
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "18:57:27"
+      ]
+     ],
+     "feasible_s": 28648,
+     "latest_s": 28647,
+     "latest_clock": "18:57:27",
+     "exit": "front 0: source <- prison",
+     "arrival_s": 28801,
+     "route": [
+      "baker right",
+      "wainee 6: papalaua <- baker",
+      "papalaua right 0: front <- wainee",
+      "front 5: wahie <- papalaua",
+      "front 4: lahainaluna <- wahie",
+      "front 3: dickenson <- lahainaluna",
+      "front 2: canal <- dickenson",
+      "front 1: prison <- canal",
+      "front 0: source <- prison"
+     ]
+    },
+    "bypass 0: source -> lahainaluna": {
+     "intervals_s": [
+      [
+       0,
+       15957
+      ],
+      [
+       19740,
+       30596
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "15:25:57"
+      ],
+      [
+       "16:29:00",
+       "19:29:56"
+      ]
+     ],
+     "feasible_s": 26815,
+     "latest_s": 30596,
+     "latest_clock": "19:29:56",
+     "exit": "bypass 0: source <- lahainaluna",
+     "arrival_s": 30600,
+     "route": [
+      "bypass 0: source -> lahainaluna",
+      "bypass 0: source <- lahainaluna"
+     ]
+    },
+    "canal": {
+     "intervals_s": [
+      [
+       0,
+       28786
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "18:59:46"
+      ]
+     ],
+     "feasible_s": 28787,
+     "latest_s": 28786,
+     "latest_clock": "18:59:46",
+     "exit": "front 0: source <- prison",
+     "arrival_s": 28801,
+     "route": [
+      "canal",
+      "front 1: prison <- canal",
+      "front 0: source <- prison"
+     ]
+    },
+    "dirt road": {
+     "intervals_s": [],
+     "intervals_clock": [],
+     "feasible_s": 0,
+     "latest_s": null,
+     "latest_clock": null,
+     "exit": null,
+     "arrival_s": null,
+     "route": null
+    },
+    "front 0: source -> prison": {
+     "intervals_s": [
+      [
+       0,
+       29635
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:13:55"
+      ]
+     ],
+     "feasible_s": 29636,
+     "latest_s": 29635,
+     "latest_clock": "19:13:55",
+     "exit": "front 0: source <- prison",
+     "arrival_s": 29639,
+     "route": [
+      "front 0: source -> prison",
+      "front 0: source <- prison"
+     ]
+    },
+    "hale": {
+     "intervals_s": [
+      [
+       0,
+       30570
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:29:30"
+      ]
+     ],
+     "feasible_s": 30571,
+     "latest_s": 30570,
+     "latest_clock": "19:29:30",
+     "exit": "wainee 0: source <- prison",
+     "arrival_s": 30600,
+     "route": [
+      "hale",
+      "wainee 1: prison <- hale",
+      "wainee 0: source <- prison"
+     ]
+    },
+    "hwy30 0: source -> prison": {
+     "intervals_s": [
+      [
+       0,
+       24837
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "17:53:57"
+      ]
+     ],
+     "feasible_s": 24838,
+     "latest_s": 24837,
+     "latest_clock": "17:53:57",
+     "exit": "wainee 0: source <- prison",
+     "arrival_s": 24856,
+     "route": [
+      "hwy30 0: source -> prison",
+      "prison right 1: wainee <- hwy30",
+      "wainee 0: source <- prison"
+     ]
+    },
+    "kahoma village way": {
+     "intervals_s": [
+      [
+       0,
+       28624
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "18:57:04"
+      ]
+     ],
+     "feasible_s": 28625,
+     "latest_s": 28624,
+     "latest_clock": "18:57:04",
+     "exit": "front 0: source <- prison",
+     "arrival_s": 28801,
+     "route": [
+      "kahoma village way",
+      "kenui right 0: front <- kahoma village",
+      "front 7: baker <- kenui",
+      "front 6: papalaua <- baker",
+      "front 5: wahie <- papalaua",
+      "front 4: lahainaluna <- wahie",
+      "front 3: dickenson <- lahainaluna",
+      "front 2: canal <- dickenson",
+      "front 1: prison <- canal",
+      "front 0: source <- prison"
+     ]
+    },
+    "kale": {
+     "intervals_s": [
+      [
+       0,
+       19140
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "16:19:00"
+      ]
+     ],
+     "feasible_s": 19141,
+     "latest_s": 19140,
+     "latest_clock": "16:19:00",
+     "exit": "hwy30 7: front -> exit",
+     "arrival_s": 19387,
+     "route": [
+      "kale",
+      "lahainaluna right 4: pauoa <- kale",
+      "lahainaluna right 3: kuhua <- pauoa",
+      "lahainaluna right 2: hwy30 <- kuhua",
+      "lahainaluna right 1: wainee <- hwy30",
+      "wainee 5: lahainaluna -> papalaua",
+      "papalaua left 1: wainee -> hwy30",
+      "hwy30 4: papalaua -> kenui",
+      "hwy30 5: kenui -> keawe",
+      "hwy30 6: keawe -> front",
+      "hwy30 7: front -> exit"
+     ]
+    },
+    "kalena": {
+     "intervals_s": [
+      [
+       0,
+       19104
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "16:18:24"
+      ]
+     ],
+     "feasible_s": 19105,
+     "latest_s": 19104,
+     "latest_clock": "16:18:24",
+     "exit": "hwy30 7: front -> exit",
+     "arrival_s": 19387,
+     "route": [
+      "kalena",
+      "lahainaluna right 7: kelawea <- kalena",
+      "lahainaluna right 6: paunau <- kelawea",
+      "lahainaluna right 5: kale <- paunau",
+      "lahainaluna right 4: pauoa <- kale",
+      "lahainaluna right 3: kuhua <- pauoa",
+      "lahainaluna right 2: hwy30 <- kuhua",
+      "lahainaluna right 1: wainee <- hwy30",
+      "wainee 5: lahainaluna -> papalaua",
+      "papalaua left 1: wainee -> hwy30",
+      "hwy30 4: papalaua -> kenui",
+      "hwy30 5: kenui -> keawe",
+      "hwy30 6: keawe -> front",
+      "hwy30 7: front -> exit"
+     ]
+    },
+    "komo mai": {
+     "intervals_s": [
+      [
+       0,
+       30565
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:29:25"
+      ]
+     ],
+     "feasible_s": 30566,
+     "latest_s": 30565,
+     "latest_clock": "19:29:25",
+     "exit": "oil road",
+     "arrival_s": 30600,
+     "route": [
+      "komo mai",
+      "oil road"
+     ]
+    },
+    "kuhua": {
+     "intervals_s": [
+      [
+       0,
+       19962
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "16:32:42"
+      ]
+     ],
+     "feasible_s": 19963,
+     "latest_s": 19962,
+     "latest_clock": "16:32:42",
+     "exit": "hwy30 7: front -> exit",
+     "arrival_s": 20201,
+     "route": [
+      "kuhua",
+      "lahainaluna right 2: hwy30 <- kuhua",
+      "lahainaluna right 1: wainee <- hwy30",
+      "wainee 5: lahainaluna -> papalaua",
+      "papalaua left 1: wainee -> hwy30",
+      "hwy30 4: papalaua -> kenui",
+      "hwy30 5: kenui -> keawe",
+      "hwy30 6: keawe -> front",
+      "hwy30 7: front -> exit"
+     ]
+    },
+    "lahainaluna right 10: bypass <- source": {
+     "intervals_s": [
+      [
+       0,
+       15957
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "15:25:57"
+      ]
+     ],
+     "feasible_s": 15958,
+     "latest_s": 15957,
+     "latest_clock": "15:25:57",
+     "exit": "hwy30 7: front -> exit",
+     "arrival_s": 16234,
+     "route": [
+      "lahainaluna right 10: bypass <- source",
+      "lahainaluna right 9: dirt road <- bypass",
+      "lahainaluna right 8: kalena <- dirt road",
+      "lahainaluna right 7: kelawea <- kalena",
+      "lahainaluna right 6: paunau <- kelawea",
+      "lahainaluna right 5: kale <- paunau",
+      "lahainaluna right 4: pauoa <- kale",
+      "lahainaluna right 3: kuhua <- pauoa",
+      "lahainaluna right 2: hwy30 <- kuhua",
+      "lahainaluna right 1: wainee <- hwy30",
+      "wainee 5: lahainaluna -> papalaua",
+      "papalaua left 1: wainee -> hwy30",
+      "hwy30 4: papalaua -> kenui",
+      "hwy30 5: kenui -> keawe",
+      "hwy30 6: keawe -> front",
+      "hwy30 7: front -> exit"
+     ]
+    },
+    "luakini down": {
+     "intervals_s": [
+      [
+       0,
+       20148
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "16:35:48"
+      ]
+     ],
+     "feasible_s": 20149,
+     "latest_s": 20148,
+     "latest_clock": "16:35:48",
+     "exit": "wainee 0: source <- prison",
+     "arrival_s": 20227,
+     "route": [
+      "luakini down",
+      "dickenson right 0: front <- luakini",
+      "front 2: canal <- dickenson",
+      "front 1: prison <- canal",
+      "prison left 0: front -> wainee",
+      "wainee 0: source <- prison"
+     ]
+    },
+    "luakini up": {
+     "intervals_s": [
+      [
+       0,
+       20148
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "16:35:48"
+      ]
+     ],
+     "feasible_s": 20149,
+     "latest_s": 20148,
+     "latest_clock": "16:35:48",
+     "exit": "wainee 0: source <- prison",
+     "arrival_s": 20227,
+     "route": [
+      "luakini up",
+      "dickenson right 0: front <- luakini",
+      "front 2: canal <- dickenson",
+      "front 1: prison <- canal",
+      "prison left 0: front -> wainee",
+      "wainee 0: source <- prison"
+     ]
+    },
+    "panaewa": {
+     "intervals_s": [
+      [
+       0,
+       28641
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "18:57:21"
+      ]
+     ],
+     "feasible_s": 28642,
+     "latest_s": 28641,
+     "latest_clock": "18:57:21",
+     "exit": "front 0: source <- prison",
+     "arrival_s": 28801,
+     "route": [
+      "panaewa",
+      "wainee 4: panaewa -> lahainaluna",
+      "wainee 5: lahainaluna -> papalaua",
+      "papalaua right 0: front <- wainee",
+      "front 5: wahie <- papalaua",
+      "front 4: lahainaluna <- wahie",
+      "front 3: dickenson <- lahainaluna",
+      "front 2: canal <- dickenson",
+      "front 1: prison <- canal",
+      "front 0: source <- prison"
+     ]
+    },
+    "paunau": {
+     "intervals_s": [
+      [
+       0,
+       19125
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "16:18:45"
+      ]
+     ],
+     "feasible_s": 19126,
+     "latest_s": 19125,
+     "latest_clock": "16:18:45",
+     "exit": "hwy30 7: front -> exit",
+     "arrival_s": 19387,
+     "route": [
+      "paunau",
+      "lahainaluna right 5: kale <- paunau",
+      "lahainaluna right 4: pauoa <- kale",
+      "lahainaluna right 3: kuhua <- pauoa",
+      "lahainaluna right 2: hwy30 <- kuhua",
+      "lahainaluna right 1: wainee <- hwy30",
+      "wainee 5: lahainaluna -> papalaua",
+      "papalaua left 1: wainee -> hwy30",
+      "hwy30 4: papalaua -> kenui",
+      "hwy30 5: kenui -> keawe",
+      "hwy30 6: keawe -> front",
+      "hwy30 7: front -> exit"
+     ]
+    },
+    "pauoa": {
+     "intervals_s": [
+      [
+       0,
+       19157
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "16:19:17"
+      ]
+     ],
+     "feasible_s": 19158,
+     "latest_s": 19157,
+     "latest_clock": "16:19:17",
+     "exit": "hwy30 7: front -> exit",
+     "arrival_s": 19387,
+     "route": [
+      "pauoa",
+      "lahainaluna right 3: kuhua <- pauoa",
+      "lahainaluna right 2: hwy30 <- kuhua",
+      "lahainaluna right 1: wainee <- hwy30",
+      "wainee 5: lahainaluna -> papalaua",
+      "papalaua left 1: wainee -> hwy30",
+      "hwy30 4: papalaua -> kenui",
+      "hwy30 5: kenui -> keawe",
+      "hwy30 6: keawe -> front",
+      "hwy30 7: front -> exit"
+     ]
+    },
+    "puanoa": {
+     "intervals_s": [
+      [
+       0,
+       28656
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "18:57:36"
+      ]
+     ],
+     "feasible_s": 28657,
+     "latest_s": 28656,
+     "latest_clock": "18:57:36",
+     "exit": "hwy30 7: front -> exit",
+     "arrival_s": 28800,
+     "route": [
+      "puanoa",
+      "front 9: puanoa -> hwy30",
+      "hwy30 7: front -> exit"
+     ]
+    },
+    "wahie": {
+     "intervals_s": [
+      [
+       0,
+       28722
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "18:58:42"
+      ]
+     ],
+     "feasible_s": 28723,
+     "latest_s": 28722,
+     "latest_clock": "18:58:42",
+     "exit": "front 0: source <- prison",
+     "arrival_s": 28801,
+     "route": [
+      "wahie",
+      "front 4: lahainaluna <- wahie",
+      "front 3: dickenson <- lahainaluna",
+      "front 2: canal <- dickenson",
+      "front 1: prison <- canal",
+      "front 0: source <- prison"
+     ]
+    },
+    "wainee 0: source -> prison": {
+     "intervals_s": [
+      [
+       0,
+       30596
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:29:56"
+      ]
+     ],
+     "feasible_s": 30597,
+     "latest_s": 30596,
+     "latest_clock": "19:29:56",
+     "exit": "wainee 0: source <- prison",
+     "arrival_s": 30600,
+     "route": [
+      "wainee 0: source -> prison",
+      "wainee 0: source <- prison"
+     ]
+    }
+   }
+  },
+  "paper/no_wait": {
+   "timeline": "paper",
+   "variant": "no_wait",
+   "solve_s_first": 0.0015815829392522573,
+   "solve_s_mean_of_200": 0.0015616120846243574,
+   "peak_tracemalloc_bytes": 31608,
+   "pushes": 1060,
+   "pieces": 112,
+   "fixed_point_states_checked": 119,
+   "independent_recompute_equal": true,
+   "witness_checked": 44,
+   "witness_valid": 44,
+   "exhaustive_probes": 506,
+   "exhaustive_agree": 506,
+   "exhaustive_seconds": 0.06033970240969211,
+   "origins": {
+    "baker left": {
+     "intervals_s": [
+      [
+       0,
+       30472
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:27:52"
+      ]
+     ],
+     "feasible_s": 30473,
+     "latest_s": 30472,
+     "latest_clock": "19:27:52",
+     "exit": "front 0: source <- prison",
+     "arrival_s": 30600,
+     "route": [
+      "baker left",
+      "front 6: papalaua <- baker",
+      "front 5: wahie <- papalaua",
+      "front 4: lahainaluna <- wahie",
+      "front 3: dickenson <- lahainaluna",
+      "front 2: canal <- dickenson",
+      "front 1: prison <- canal",
+      "front 0: source <- prison"
+     ]
+    },
+    "baker right": {
+     "intervals_s": [
+      [
+       0,
+       30488
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:28:08"
+      ]
+     ],
+     "feasible_s": 30489,
+     "latest_s": 30488,
+     "latest_clock": "19:28:08",
+     "exit": "hwy30 7: front -> exit",
+     "arrival_s": 30600,
+     "route": [
+      "baker right",
+      "wainee 7: baker -> kenui",
+      "kenui left 2: wainee -> hwy30",
+      "hwy30 5: kenui -> keawe",
+      "hwy30 6: keawe -> front",
+      "hwy30 7: front -> exit"
+     ]
+    },
+    "bypass 0: source -> lahainaluna": {
+     "intervals_s": [
+      [
+       0,
+       30596
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:29:56"
+      ]
+     ],
+     "feasible_s": 30597,
+     "latest_s": 30596,
+     "latest_clock": "19:29:56",
+     "exit": "bypass 0: source <- lahainaluna",
+     "arrival_s": 30600,
+     "route": [
+      "bypass 0: source -> lahainaluna",
+      "bypass 0: source <- lahainaluna"
+     ]
+    },
+    "canal": {
+     "intervals_s": [
+      [
+       0,
+       30585
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:29:45"
+      ]
+     ],
+     "feasible_s": 30586,
+     "latest_s": 30585,
+     "latest_clock": "19:29:45",
+     "exit": "front 0: source <- prison",
+     "arrival_s": 30600,
+     "route": [
+      "canal",
+      "front 1: prison <- canal",
+      "front 0: source <- prison"
+     ]
+    },
+    "dirt road": {
+     "intervals_s": [
+      [
+       20820,
+       30561
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "16:47:00",
+       "19:29:21"
+      ]
+     ],
+     "feasible_s": 9742,
+     "latest_s": 30561,
+     "latest_clock": "19:29:21",
+     "exit": "bypass 0: source <- lahainaluna",
+     "arrival_s": 30600,
+     "route": [
+      "dirt road",
+      "lahainaluna left 9: dirt road -> bypass",
+      "bypass 0: source <- lahainaluna"
+     ]
+    },
+    "front 0: source -> prison": {
+     "intervals_s": [
+      [
+       0,
+       30596
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:29:56"
+      ]
+     ],
+     "feasible_s": 30597,
+     "latest_s": 30596,
+     "latest_clock": "19:29:56",
+     "exit": "front 0: source <- prison",
+     "arrival_s": 30600,
+     "route": [
+      "front 0: source -> prison",
+      "front 0: source <- prison"
+     ]
+    },
+    "hale": {
+     "intervals_s": [
+      [
+       0,
+       30570
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:29:30"
+      ]
+     ],
+     "feasible_s": 30571,
+     "latest_s": 30570,
+     "latest_clock": "19:29:30",
+     "exit": "wainee 0: source <- prison",
+     "arrival_s": 30600,
+     "route": [
+      "hale",
+      "wainee 1: prison <- hale",
+      "wainee 0: source <- prison"
+     ]
+    },
+    "hwy30 0: source -> prison": {
+     "intervals_s": [
+      [
+       0,
+       30596
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:29:56"
+      ]
+     ],
+     "feasible_s": 30597,
+     "latest_s": 30596,
+     "latest_clock": "19:29:56",
+     "exit": "hwy30 0: source <- prison",
+     "arrival_s": 30600,
+     "route": [
+      "hwy30 0: source -> prison",
+      "hwy30 0: source <- prison"
+     ]
+    },
+    "kahoma village way": {
+     "intervals_s": [
+      [
+       0,
+       30502
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:28:22"
+      ]
+     ],
+     "feasible_s": 30503,
+     "latest_s": 30502,
+     "latest_clock": "19:28:22",
+     "exit": "hwy30 7: front -> exit",
+     "arrival_s": 30600,
+     "route": [
+      "kahoma village way",
+      "kenui left 1: kahoma village -> wainee",
+      "kenui left 2: wainee -> hwy30",
+      "hwy30 5: kenui -> keawe",
+      "hwy30 6: keawe -> front",
+      "hwy30 7: front -> exit"
+     ]
+    },
+    "kale": {
+     "intervals_s": [
+      [
+       0,
+       30504
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:28:24"
+      ]
+     ],
+     "feasible_s": 30505,
+     "latest_s": 30504,
+     "latest_clock": "19:28:24",
+     "exit": "bypass 0: source <- lahainaluna",
+     "arrival_s": 30600,
+     "route": [
+      "kale",
+      "lahainaluna left 5: kale -> paunau",
+      "lahainaluna left 6: paunau -> kelawea",
+      "lahainaluna left 7: kelawea -> kalena",
+      "lahainaluna left 8: kalena -> dirt road",
+      "lahainaluna left 9: dirt road -> bypass",
+      "bypass 0: source <- lahainaluna"
+     ]
+    },
+    "kalena": {
+     "intervals_s": [
+      [
+       0,
+       30550
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:29:10"
+      ]
+     ],
+     "feasible_s": 30551,
+     "latest_s": 30550,
+     "latest_clock": "19:29:10",
+     "exit": "bypass 0: source <- lahainaluna",
+     "arrival_s": 30600,
+     "route": [
+      "kalena",
+      "lahainaluna left 8: kalena -> dirt road",
+      "lahainaluna left 9: dirt road -> bypass",
+      "bypass 0: source <- lahainaluna"
+     ]
+    },
+    "komo mai": {
+     "intervals_s": [
+      [
+       0,
+       30565
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:29:25"
+      ]
+     ],
+     "feasible_s": 30566,
+     "latest_s": 30565,
+     "latest_clock": "19:29:25",
+     "exit": "oil road",
+     "arrival_s": 30600,
+     "route": [
+      "komo mai",
+      "oil road"
+     ]
+    },
+    "kuhua": {
+     "intervals_s": [
+      [
+       0,
+       30475
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:27:55"
+      ]
+     ],
+     "feasible_s": 30476,
+     "latest_s": 30475,
+     "latest_clock": "19:27:55",
+     "exit": "hwy30 0: source <- prison",
+     "arrival_s": 30600,
+     "route": [
+      "kuhua",
+      "lahainaluna right 2: hwy30 <- kuhua",
+      "hwy30 2: dickenson <- lahainaluna",
+      "hwy30 1: prison <- dickenson",
+      "hwy30 0: source <- prison"
+     ]
+    },
+    "lahainaluna right 10: bypass <- source": {
+     "intervals_s": [
+      [
+       0,
+       14097
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "14:54:57"
+      ]
+     ],
+     "feasible_s": 14098,
+     "latest_s": 14097,
+     "latest_clock": "14:54:57",
+     "exit": "hwy30 7: front -> exit",
+     "arrival_s": 14325,
+     "route": [
+      "lahainaluna right 10: bypass <- source",
+      "bypass 1: lahainaluna -> keawe",
+      "keawe 2: oil road -> bypass",
+      "keawe 1: gateway -> oil road",
+      "keawe 0: hwy30 -> gateway",
+      "hwy30 6: keawe -> front",
+      "hwy30 7: front -> exit"
+     ]
+    },
+    "luakini down": {
+     "intervals_s": [
+      [
+       0,
+       30550
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:29:10"
+      ]
+     ],
+     "feasible_s": 30551,
+     "latest_s": 30550,
+     "latest_clock": "19:29:10",
+     "exit": "front 0: source <- prison",
+     "arrival_s": 30600,
+     "route": [
+      "luakini down",
+      "dickenson right 0: front <- luakini",
+      "front 2: canal <- dickenson",
+      "front 1: prison <- canal",
+      "front 0: source <- prison"
+     ]
+    },
+    "luakini up": {
+     "intervals_s": [
+      [
+       0,
+       30550
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:29:10"
+      ]
+     ],
+     "feasible_s": 30551,
+     "latest_s": 30550,
+     "latest_clock": "19:29:10",
+     "exit": "front 0: source <- prison",
+     "arrival_s": 30600,
+     "route": [
+      "luakini up",
+      "dickenson right 0: front <- luakini",
+      "front 2: canal <- dickenson",
+      "front 1: prison <- canal",
+      "front 0: source <- prison"
+     ]
+    },
+    "panaewa": {
+     "intervals_s": [
+      [
+       0,
+       30532
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:28:52"
+      ]
+     ],
+     "feasible_s": 30533,
+     "latest_s": 30532,
+     "latest_clock": "19:28:52",
+     "exit": "wainee 0: source <- prison",
+     "arrival_s": 30600,
+     "route": [
+      "panaewa",
+      "wainee 3: dickenson <- panaewa",
+      "wainee 2: hale <- dickenson",
+      "wainee 1: prison <- hale",
+      "wainee 0: source <- prison"
+     ]
+    },
+    "paunau": {
+     "intervals_s": [
+      [
+       0,
+       30519
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:28:39"
+      ]
+     ],
+     "feasible_s": 30520,
+     "latest_s": 30519,
+     "latest_clock": "19:28:39",
+     "exit": "bypass 0: source <- lahainaluna",
+     "arrival_s": 30600,
+     "route": [
+      "paunau",
+      "lahainaluna left 6: paunau -> kelawea",
+      "lahainaluna left 7: kelawea -> kalena",
+      "lahainaluna left 8: kalena -> dirt road",
+      "lahainaluna left 9: dirt road -> bypass",
+      "bypass 0: source <- lahainaluna"
+     ]
+    },
+    "pauoa": {
+     "intervals_s": [
+      [
+       0,
+       30487
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:28:07"
+      ]
+     ],
+     "feasible_s": 30488,
+     "latest_s": 30487,
+     "latest_clock": "19:28:07",
+     "exit": "bypass 0: source <- lahainaluna",
+     "arrival_s": 30600,
+     "route": [
+      "pauoa",
+      "lahainaluna left 4: pauoa -> kale",
+      "lahainaluna left 5: kale -> paunau",
+      "lahainaluna left 6: paunau -> kelawea",
+      "lahainaluna left 7: kelawea -> kalena",
+      "lahainaluna left 8: kalena -> dirt road",
+      "lahainaluna left 9: dirt road -> bypass",
+      "bypass 0: source <- lahainaluna"
+     ]
+    },
+    "puanoa": {
+     "intervals_s": [
+      [
+       0,
+       30466
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:27:46"
+      ]
+     ],
+     "feasible_s": 30467,
+     "latest_s": 30466,
+     "latest_clock": "19:27:46",
+     "exit": "hwy30 7: front -> exit",
+     "arrival_s": 30600,
+     "route": [
+      "puanoa",
+      "front 8: kenui <- puanoa",
+      "kenui left 0: front -> kahoma village",
+      "kenui left 1: kahoma village -> wainee",
+      "kenui left 2: wainee -> hwy30",
+      "hwy30 5: kenui -> keawe",
+      "hwy30 6: keawe -> front",
+      "hwy30 7: front -> exit"
+     ]
+    },
+    "wahie": {
+     "intervals_s": [
+      [
+       0,
+       30521
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:28:41"
+      ]
+     ],
+     "feasible_s": 30522,
+     "latest_s": 30521,
+     "latest_clock": "19:28:41",
+     "exit": "front 0: source <- prison",
+     "arrival_s": 30600,
+     "route": [
+      "wahie",
+      "front 4: lahainaluna <- wahie",
+      "front 3: dickenson <- lahainaluna",
+      "front 2: canal <- dickenson",
+      "front 1: prison <- canal",
+      "front 0: source <- prison"
+     ]
+    },
+    "wainee 0: source -> prison": {
+     "intervals_s": [
+      [
+       0,
+       30596
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:29:56"
+      ]
+     ],
+     "feasible_s": 30597,
+     "latest_s": 30596,
+     "latest_clock": "19:29:56",
+     "exit": "wainee 0: source <- prison",
+     "arrival_s": 30600,
+     "route": [
+      "wainee 0: source -> prison",
+      "wainee 0: source <- prison"
+     ]
+    }
+   }
+  },
+  "paper/wait": {
+   "timeline": "paper",
+   "variant": "wait",
+   "solve_s_first": 0.00041033304296433926,
+   "solve_s_mean_of_200": 0.000389892915263772,
+   "peak_tracemalloc_bytes": 31616,
+   "pushes": 134,
+   "pieces": 112,
+   "fixed_point_states_checked": 119,
+   "independent_recompute_equal": true,
+   "witness_checked": 44,
+   "witness_valid": 44,
+   "exhaustive_probes": 507,
+   "exhaustive_agree": 507,
+   "exhaustive_seconds": 0.2396257205400616,
+   "origins": {
+    "baker left": {
+     "intervals_s": [
+      [
+       0,
+       30472
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:27:52"
+      ]
+     ],
+     "feasible_s": 30473,
+     "latest_s": 30472,
+     "latest_clock": "19:27:52",
+     "exit": "front 0: source <- prison",
+     "arrival_s": 30600,
+     "route": [
+      "baker left",
+      "front 6: papalaua <- baker",
+      "front 5: wahie <- papalaua",
+      "front 4: lahainaluna <- wahie",
+      "front 3: dickenson <- lahainaluna",
+      "front 2: canal <- dickenson",
+      "front 1: prison <- canal",
+      "front 0: source <- prison"
+     ]
+    },
+    "baker right": {
+     "intervals_s": [
+      [
+       0,
+       30488
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:28:08"
+      ]
+     ],
+     "feasible_s": 30489,
+     "latest_s": 30488,
+     "latest_clock": "19:28:08",
+     "exit": "hwy30 7: front -> exit",
+     "arrival_s": 30600,
+     "route": [
+      "baker right",
+      "wainee 7: baker -> kenui",
+      "kenui left 2: wainee -> hwy30",
+      "hwy30 5: kenui -> keawe",
+      "hwy30 6: keawe -> front",
+      "hwy30 7: front -> exit"
+     ]
+    },
+    "bypass 0: source -> lahainaluna": {
+     "intervals_s": [
+      [
+       0,
+       30596
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:29:56"
+      ]
+     ],
+     "feasible_s": 30597,
+     "latest_s": 30596,
+     "latest_clock": "19:29:56",
+     "exit": "bypass 0: source <- lahainaluna",
+     "arrival_s": 30600,
+     "route": [
+      "bypass 0: source -> lahainaluna",
+      "bypass 0: source <- lahainaluna"
+     ]
+    },
+    "canal": {
+     "intervals_s": [
+      [
+       0,
+       30585
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:29:45"
+      ]
+     ],
+     "feasible_s": 30586,
+     "latest_s": 30585,
+     "latest_clock": "19:29:45",
+     "exit": "front 0: source <- prison",
+     "arrival_s": 30600,
+     "route": [
+      "canal",
+      "front 1: prison <- canal",
+      "front 0: source <- prison"
+     ]
+    },
+    "dirt road": {
+     "intervals_s": [
+      [
+       20820,
+       30561
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "16:47:00",
+       "19:29:21"
+      ]
+     ],
+     "feasible_s": 9742,
+     "latest_s": 30561,
+     "latest_clock": "19:29:21",
+     "exit": "bypass 0: source <- lahainaluna",
+     "arrival_s": 30600,
+     "route": [
+      "dirt road",
+      "lahainaluna left 9: dirt road -> bypass",
+      "bypass 0: source <- lahainaluna"
+     ]
+    },
+    "front 0: source -> prison": {
+     "intervals_s": [
+      [
+       0,
+       30596
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:29:56"
+      ]
+     ],
+     "feasible_s": 30597,
+     "latest_s": 30596,
+     "latest_clock": "19:29:56",
+     "exit": "front 0: source <- prison",
+     "arrival_s": 30600,
+     "route": [
+      "front 0: source -> prison",
+      "front 0: source <- prison"
+     ]
+    },
+    "hale": {
+     "intervals_s": [
+      [
+       0,
+       30570
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:29:30"
+      ]
+     ],
+     "feasible_s": 30571,
+     "latest_s": 30570,
+     "latest_clock": "19:29:30",
+     "exit": "wainee 0: source <- prison",
+     "arrival_s": 30600,
+     "route": [
+      "hale",
+      "wainee 1: prison <- hale",
+      "wainee 0: source <- prison"
+     ]
+    },
+    "hwy30 0: source -> prison": {
+     "intervals_s": [
+      [
+       0,
+       30596
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:29:56"
+      ]
+     ],
+     "feasible_s": 30597,
+     "latest_s": 30596,
+     "latest_clock": "19:29:56",
+     "exit": "hwy30 0: source <- prison",
+     "arrival_s": 30600,
+     "route": [
+      "hwy30 0: source -> prison",
+      "hwy30 0: source <- prison"
+     ]
+    },
+    "kahoma village way": {
+     "intervals_s": [
+      [
+       0,
+       30502
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:28:22"
+      ]
+     ],
+     "feasible_s": 30503,
+     "latest_s": 30502,
+     "latest_clock": "19:28:22",
+     "exit": "hwy30 7: front -> exit",
+     "arrival_s": 30600,
+     "route": [
+      "kahoma village way",
+      "kenui left 1: kahoma village -> wainee",
+      "kenui left 2: wainee -> hwy30",
+      "hwy30 5: kenui -> keawe",
+      "hwy30 6: keawe -> front",
+      "hwy30 7: front -> exit"
+     ]
+    },
+    "kale": {
+     "intervals_s": [
+      [
+       0,
+       30504
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:28:24"
+      ]
+     ],
+     "feasible_s": 30505,
+     "latest_s": 30504,
+     "latest_clock": "19:28:24",
+     "exit": "bypass 0: source <- lahainaluna",
+     "arrival_s": 30600,
+     "route": [
+      "kale",
+      "lahainaluna left 5: kale -> paunau",
+      "lahainaluna left 6: paunau -> kelawea",
+      "lahainaluna left 7: kelawea -> kalena",
+      "lahainaluna left 8: kalena -> dirt road",
+      "lahainaluna left 9: dirt road -> bypass",
+      "bypass 0: source <- lahainaluna"
+     ]
+    },
+    "kalena": {
+     "intervals_s": [
+      [
+       0,
+       30550
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:29:10"
+      ]
+     ],
+     "feasible_s": 30551,
+     "latest_s": 30550,
+     "latest_clock": "19:29:10",
+     "exit": "bypass 0: source <- lahainaluna",
+     "arrival_s": 30600,
+     "route": [
+      "kalena",
+      "lahainaluna left 8: kalena -> dirt road",
+      "lahainaluna left 9: dirt road -> bypass",
+      "bypass 0: source <- lahainaluna"
+     ]
+    },
+    "komo mai": {
+     "intervals_s": [
+      [
+       0,
+       30565
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:29:25"
+      ]
+     ],
+     "feasible_s": 30566,
+     "latest_s": 30565,
+     "latest_clock": "19:29:25",
+     "exit": "oil road",
+     "arrival_s": 30600,
+     "route": [
+      "komo mai",
+      "oil road"
+     ]
+    },
+    "kuhua": {
+     "intervals_s": [
+      [
+       0,
+       30475
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:27:55"
+      ]
+     ],
+     "feasible_s": 30476,
+     "latest_s": 30475,
+     "latest_clock": "19:27:55",
+     "exit": "hwy30 0: source <- prison",
+     "arrival_s": 30600,
+     "route": [
+      "kuhua",
+      "lahainaluna right 2: hwy30 <- kuhua",
+      "hwy30 2: dickenson <- lahainaluna",
+      "hwy30 1: prison <- dickenson",
+      "hwy30 0: source <- prison"
+     ]
+    },
+    "lahainaluna right 10: bypass <- source": {
+     "intervals_s": [
+      [
+       0,
+       14097
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "14:54:57"
+      ]
+     ],
+     "feasible_s": 14098,
+     "latest_s": 14097,
+     "latest_clock": "14:54:57",
+     "exit": "hwy30 7: front -> exit",
+     "arrival_s": 14325,
+     "route": [
+      "lahainaluna right 10: bypass <- source",
+      "bypass 1: lahainaluna -> keawe",
+      "keawe 2: oil road -> bypass",
+      "keawe 1: gateway -> oil road",
+      "keawe 0: hwy30 -> gateway",
+      "hwy30 6: keawe -> front",
+      "hwy30 7: front -> exit"
+     ]
+    },
+    "luakini down": {
+     "intervals_s": [
+      [
+       0,
+       30550
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:29:10"
+      ]
+     ],
+     "feasible_s": 30551,
+     "latest_s": 30550,
+     "latest_clock": "19:29:10",
+     "exit": "front 0: source <- prison",
+     "arrival_s": 30600,
+     "route": [
+      "luakini down",
+      "dickenson right 0: front <- luakini",
+      "front 2: canal <- dickenson",
+      "front 1: prison <- canal",
+      "front 0: source <- prison"
+     ]
+    },
+    "luakini up": {
+     "intervals_s": [
+      [
+       0,
+       30550
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:29:10"
+      ]
+     ],
+     "feasible_s": 30551,
+     "latest_s": 30550,
+     "latest_clock": "19:29:10",
+     "exit": "front 0: source <- prison",
+     "arrival_s": 30600,
+     "route": [
+      "luakini up",
+      "dickenson right 0: front <- luakini",
+      "front 2: canal <- dickenson",
+      "front 1: prison <- canal",
+      "front 0: source <- prison"
+     ]
+    },
+    "panaewa": {
+     "intervals_s": [
+      [
+       0,
+       30532
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:28:52"
+      ]
+     ],
+     "feasible_s": 30533,
+     "latest_s": 30532,
+     "latest_clock": "19:28:52",
+     "exit": "wainee 0: source <- prison",
+     "arrival_s": 30600,
+     "route": [
+      "panaewa",
+      "wainee 3: dickenson <- panaewa",
+      "wainee 2: hale <- dickenson",
+      "wainee 1: prison <- hale",
+      "wainee 0: source <- prison"
+     ]
+    },
+    "paunau": {
+     "intervals_s": [
+      [
+       0,
+       30519
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:28:39"
+      ]
+     ],
+     "feasible_s": 30520,
+     "latest_s": 30519,
+     "latest_clock": "19:28:39",
+     "exit": "bypass 0: source <- lahainaluna",
+     "arrival_s": 30600,
+     "route": [
+      "paunau",
+      "lahainaluna left 6: paunau -> kelawea",
+      "lahainaluna left 7: kelawea -> kalena",
+      "lahainaluna left 8: kalena -> dirt road",
+      "lahainaluna left 9: dirt road -> bypass",
+      "bypass 0: source <- lahainaluna"
+     ]
+    },
+    "pauoa": {
+     "intervals_s": [
+      [
+       0,
+       30487
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:28:07"
+      ]
+     ],
+     "feasible_s": 30488,
+     "latest_s": 30487,
+     "latest_clock": "19:28:07",
+     "exit": "bypass 0: source <- lahainaluna",
+     "arrival_s": 30600,
+     "route": [
+      "pauoa",
+      "lahainaluna left 4: pauoa -> kale",
+      "lahainaluna left 5: kale -> paunau",
+      "lahainaluna left 6: paunau -> kelawea",
+      "lahainaluna left 7: kelawea -> kalena",
+      "lahainaluna left 8: kalena -> dirt road",
+      "lahainaluna left 9: dirt road -> bypass",
+      "bypass 0: source <- lahainaluna"
+     ]
+    },
+    "puanoa": {
+     "intervals_s": [
+      [
+       0,
+       30466
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:27:46"
+      ]
+     ],
+     "feasible_s": 30467,
+     "latest_s": 30466,
+     "latest_clock": "19:27:46",
+     "exit": "hwy30 7: front -> exit",
+     "arrival_s": 30600,
+     "route": [
+      "puanoa",
+      "front 8: kenui <- puanoa",
+      "kenui left 0: front -> kahoma village",
+      "kenui left 1: kahoma village -> wainee",
+      "kenui left 2: wainee -> hwy30",
+      "hwy30 5: kenui -> keawe",
+      "hwy30 6: keawe -> front",
+      "hwy30 7: front -> exit"
+     ]
+    },
+    "wahie": {
+     "intervals_s": [
+      [
+       0,
+       30521
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:28:41"
+      ]
+     ],
+     "feasible_s": 30522,
+     "latest_s": 30521,
+     "latest_clock": "19:28:41",
+     "exit": "front 0: source <- prison",
+     "arrival_s": 30600,
+     "route": [
+      "wahie",
+      "front 4: lahainaluna <- wahie",
+      "front 3: dickenson <- lahainaluna",
+      "front 2: canal <- dickenson",
+      "front 1: prison <- canal",
+      "front 0: source <- prison"
+     ]
+    },
+    "wainee 0: source -> prison": {
+     "intervals_s": [
+      [
+       0,
+       30596
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:29:56"
+      ]
+     ],
+     "feasible_s": 30597,
+     "latest_s": 30596,
+     "latest_clock": "19:29:56",
+     "exit": "wainee 0: source <- prison",
+     "arrival_s": 30600,
+     "route": [
+      "wainee 0: source -> prison",
+      "wainee 0: source <- prison"
+     ]
+    }
+   }
+  },
+  "paper/no_uturn": {
+   "timeline": "paper",
+   "variant": "no_uturn",
+   "solve_s_first": 0.0006334170466288924,
+   "solve_s_mean_of_200": 0.0006213589600520209,
+   "peak_tracemalloc_bytes": 32760,
+   "pushes": 417,
+   "pieces": 118,
+   "fixed_point_states_checked": 119,
+   "independent_recompute_equal": true,
+   "witness_checked": 44,
+   "witness_valid": 44,
+   "exhaustive_probes": 507,
+   "exhaustive_agree": 507,
+   "exhaustive_seconds": 0.01250582525972277,
+   "origins": {
+    "baker left": {
+     "intervals_s": [
+      [
+       0,
+       30472
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:27:52"
+      ]
+     ],
+     "feasible_s": 30473,
+     "latest_s": 30472,
+     "latest_clock": "19:27:52",
+     "exit": "front 0: source <- prison",
+     "arrival_s": 30600,
+     "route": [
+      "baker left",
+      "front 6: papalaua <- baker",
+      "front 5: wahie <- papalaua",
+      "front 4: lahainaluna <- wahie",
+      "front 3: dickenson <- lahainaluna",
+      "front 2: canal <- dickenson",
+      "front 1: prison <- canal",
+      "front 0: source <- prison"
+     ]
+    },
+    "baker right": {
+     "intervals_s": [
+      [
+       0,
+       30488
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:28:08"
+      ]
+     ],
+     "feasible_s": 30489,
+     "latest_s": 30488,
+     "latest_clock": "19:28:08",
+     "exit": "hwy30 7: front -> exit",
+     "arrival_s": 30600,
+     "route": [
+      "baker right",
+      "wainee 7: baker -> kenui",
+      "kenui left 2: wainee -> hwy30",
+      "hwy30 5: kenui -> keawe",
+      "hwy30 6: keawe -> front",
+      "hwy30 7: front -> exit"
+     ]
+    },
+    "bypass 0: source -> lahainaluna": {
+     "intervals_s": [
+      [
+       0,
+       30596
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:29:56"
+      ]
+     ],
+     "feasible_s": 30597,
+     "latest_s": 30596,
+     "latest_clock": "19:29:56",
+     "exit": "bypass 0: source <- lahainaluna",
+     "arrival_s": 30600,
+     "route": [
+      "bypass 0: source -> lahainaluna",
+      "bypass 0: source <- lahainaluna"
+     ]
+    },
+    "canal": {
+     "intervals_s": [
+      [
+       0,
+       30585
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:29:45"
+      ]
+     ],
+     "feasible_s": 30586,
+     "latest_s": 30585,
+     "latest_clock": "19:29:45",
+     "exit": "front 0: source <- prison",
+     "arrival_s": 30600,
+     "route": [
+      "canal",
+      "front 1: prison <- canal",
+      "front 0: source <- prison"
+     ]
+    },
+    "dirt road": {
+     "intervals_s": [
+      [
+       20820,
+       30561
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "16:47:00",
+       "19:29:21"
+      ]
+     ],
+     "feasible_s": 9742,
+     "latest_s": 30561,
+     "latest_clock": "19:29:21",
+     "exit": "bypass 0: source <- lahainaluna",
+     "arrival_s": 30600,
+     "route": [
+      "dirt road",
+      "lahainaluna left 9: dirt road -> bypass",
+      "bypass 0: source <- lahainaluna"
+     ]
+    },
+    "front 0: source -> prison": {
+     "intervals_s": [
+      [
+       0,
+       30596
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:29:56"
+      ]
+     ],
+     "feasible_s": 30597,
+     "latest_s": 30596,
+     "latest_clock": "19:29:56",
+     "exit": "front 0: source <- prison",
+     "arrival_s": 30600,
+     "route": [
+      "front 0: source -> prison",
+      "front 0: source <- prison"
+     ]
+    },
+    "hale": {
+     "intervals_s": [
+      [
+       0,
+       30570
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:29:30"
+      ]
+     ],
+     "feasible_s": 30571,
+     "latest_s": 30570,
+     "latest_clock": "19:29:30",
+     "exit": "wainee 0: source <- prison",
+     "arrival_s": 30600,
+     "route": [
+      "hale",
+      "wainee 1: prison <- hale",
+      "wainee 0: source <- prison"
+     ]
+    },
+    "hwy30 0: source -> prison": {
+     "intervals_s": [
+      [
+       0,
+       30596
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:29:56"
+      ]
+     ],
+     "feasible_s": 30597,
+     "latest_s": 30596,
+     "latest_clock": "19:29:56",
+     "exit": "hwy30 0: source <- prison",
+     "arrival_s": 30600,
+     "route": [
+      "hwy30 0: source -> prison",
+      "hwy30 0: source <- prison"
+     ]
+    },
+    "kahoma village way": {
+     "intervals_s": [
+      [
+       0,
+       30502
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:28:22"
+      ]
+     ],
+     "feasible_s": 30503,
+     "latest_s": 30502,
+     "latest_clock": "19:28:22",
+     "exit": "hwy30 7: front -> exit",
+     "arrival_s": 30600,
+     "route": [
+      "kahoma village way",
+      "kenui left 1: kahoma village -> wainee",
+      "kenui left 2: wainee -> hwy30",
+      "hwy30 5: kenui -> keawe",
+      "hwy30 6: keawe -> front",
+      "hwy30 7: front -> exit"
+     ]
+    },
+    "kale": {
+     "intervals_s": [
+      [
+       0,
+       30504
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:28:24"
+      ]
+     ],
+     "feasible_s": 30505,
+     "latest_s": 30504,
+     "latest_clock": "19:28:24",
+     "exit": "bypass 0: source <- lahainaluna",
+     "arrival_s": 30600,
+     "route": [
+      "kale",
+      "lahainaluna left 5: kale -> paunau",
+      "lahainaluna left 6: paunau -> kelawea",
+      "lahainaluna left 7: kelawea -> kalena",
+      "lahainaluna left 8: kalena -> dirt road",
+      "lahainaluna left 9: dirt road -> bypass",
+      "bypass 0: source <- lahainaluna"
+     ]
+    },
+    "kalena": {
+     "intervals_s": [
+      [
+       0,
+       30550
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:29:10"
+      ]
+     ],
+     "feasible_s": 30551,
+     "latest_s": 30550,
+     "latest_clock": "19:29:10",
+     "exit": "bypass 0: source <- lahainaluna",
+     "arrival_s": 30600,
+     "route": [
+      "kalena",
+      "lahainaluna left 8: kalena -> dirt road",
+      "lahainaluna left 9: dirt road -> bypass",
+      "bypass 0: source <- lahainaluna"
+     ]
+    },
+    "komo mai": {
+     "intervals_s": [
+      [
+       0,
+       30565
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:29:25"
+      ]
+     ],
+     "feasible_s": 30566,
+     "latest_s": 30565,
+     "latest_clock": "19:29:25",
+     "exit": "oil road",
+     "arrival_s": 30600,
+     "route": [
+      "komo mai",
+      "oil road"
+     ]
+    },
+    "kuhua": {
+     "intervals_s": [
+      [
+       0,
+       30475
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:27:55"
+      ]
+     ],
+     "feasible_s": 30476,
+     "latest_s": 30475,
+     "latest_clock": "19:27:55",
+     "exit": "hwy30 0: source <- prison",
+     "arrival_s": 30600,
+     "route": [
+      "kuhua",
+      "lahainaluna right 2: hwy30 <- kuhua",
+      "hwy30 2: dickenson <- lahainaluna",
+      "hwy30 1: prison <- dickenson",
+      "hwy30 0: source <- prison"
+     ]
+    },
+    "lahainaluna right 10: bypass <- source": {
+     "intervals_s": [
+      [
+       0,
+       14097
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "14:54:57"
+      ]
+     ],
+     "feasible_s": 14098,
+     "latest_s": 14097,
+     "latest_clock": "14:54:57",
+     "exit": "hwy30 7: front -> exit",
+     "arrival_s": 14325,
+     "route": [
+      "lahainaluna right 10: bypass <- source",
+      "bypass 1: lahainaluna -> keawe",
+      "keawe 2: oil road -> bypass",
+      "keawe 1: gateway -> oil road",
+      "keawe 0: hwy30 -> gateway",
+      "hwy30 6: keawe -> front",
+      "hwy30 7: front -> exit"
+     ]
+    },
+    "luakini down": {
+     "intervals_s": [
+      [
+       0,
+       30550
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:29:10"
+      ]
+     ],
+     "feasible_s": 30551,
+     "latest_s": 30550,
+     "latest_clock": "19:29:10",
+     "exit": "front 0: source <- prison",
+     "arrival_s": 30600,
+     "route": [
+      "luakini down",
+      "dickenson right 0: front <- luakini",
+      "front 2: canal <- dickenson",
+      "front 1: prison <- canal",
+      "front 0: source <- prison"
+     ]
+    },
+    "luakini up": {
+     "intervals_s": [
+      [
+       0,
+       30550
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:29:10"
+      ]
+     ],
+     "feasible_s": 30551,
+     "latest_s": 30550,
+     "latest_clock": "19:29:10",
+     "exit": "front 0: source <- prison",
+     "arrival_s": 30600,
+     "route": [
+      "luakini up",
+      "dickenson right 0: front <- luakini",
+      "front 2: canal <- dickenson",
+      "front 1: prison <- canal",
+      "front 0: source <- prison"
+     ]
+    },
+    "panaewa": {
+     "intervals_s": [
+      [
+       0,
+       30532
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:28:52"
+      ]
+     ],
+     "feasible_s": 30533,
+     "latest_s": 30532,
+     "latest_clock": "19:28:52",
+     "exit": "wainee 0: source <- prison",
+     "arrival_s": 30600,
+     "route": [
+      "panaewa",
+      "wainee 3: dickenson <- panaewa",
+      "wainee 2: hale <- dickenson",
+      "wainee 1: prison <- hale",
+      "wainee 0: source <- prison"
+     ]
+    },
+    "paunau": {
+     "intervals_s": [
+      [
+       0,
+       30519
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:28:39"
+      ]
+     ],
+     "feasible_s": 30520,
+     "latest_s": 30519,
+     "latest_clock": "19:28:39",
+     "exit": "bypass 0: source <- lahainaluna",
+     "arrival_s": 30600,
+     "route": [
+      "paunau",
+      "lahainaluna left 6: paunau -> kelawea",
+      "lahainaluna left 7: kelawea -> kalena",
+      "lahainaluna left 8: kalena -> dirt road",
+      "lahainaluna left 9: dirt road -> bypass",
+      "bypass 0: source <- lahainaluna"
+     ]
+    },
+    "pauoa": {
+     "intervals_s": [
+      [
+       0,
+       30487
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:28:07"
+      ]
+     ],
+     "feasible_s": 30488,
+     "latest_s": 30487,
+     "latest_clock": "19:28:07",
+     "exit": "bypass 0: source <- lahainaluna",
+     "arrival_s": 30600,
+     "route": [
+      "pauoa",
+      "lahainaluna left 4: pauoa -> kale",
+      "lahainaluna left 5: kale -> paunau",
+      "lahainaluna left 6: paunau -> kelawea",
+      "lahainaluna left 7: kelawea -> kalena",
+      "lahainaluna left 8: kalena -> dirt road",
+      "lahainaluna left 9: dirt road -> bypass",
+      "bypass 0: source <- lahainaluna"
+     ]
+    },
+    "puanoa": {
+     "intervals_s": [
+      [
+       0,
+       30466
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:27:46"
+      ]
+     ],
+     "feasible_s": 30467,
+     "latest_s": 30466,
+     "latest_clock": "19:27:46",
+     "exit": "hwy30 7: front -> exit",
+     "arrival_s": 30600,
+     "route": [
+      "puanoa",
+      "front 8: kenui <- puanoa",
+      "kenui left 0: front -> kahoma village",
+      "kenui left 1: kahoma village -> wainee",
+      "kenui left 2: wainee -> hwy30",
+      "hwy30 5: kenui -> keawe",
+      "hwy30 6: keawe -> front",
+      "hwy30 7: front -> exit"
+     ]
+    },
+    "wahie": {
+     "intervals_s": [
+      [
+       0,
+       30521
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:28:41"
+      ]
+     ],
+     "feasible_s": 30522,
+     "latest_s": 30521,
+     "latest_clock": "19:28:41",
+     "exit": "front 0: source <- prison",
+     "arrival_s": 30600,
+     "route": [
+      "wahie",
+      "front 4: lahainaluna <- wahie",
+      "front 3: dickenson <- lahainaluna",
+      "front 2: canal <- dickenson",
+      "front 1: prison <- canal",
+      "front 0: source <- prison"
+     ]
+    },
+    "wainee 0: source -> prison": {
+     "intervals_s": [
+      [
+       0,
+       30596
+      ]
+     ],
+     "intervals_clock": [
+      [
+       "11:00:00",
+       "19:29:56"
+      ]
+     ],
+     "feasible_s": 30597,
+     "latest_s": 30596,
+     "latest_clock": "19:29:56",
+     "exit": "wainee 0: source <- prison",
+     "arrival_s": 30600,
+     "route": [
+      "wainee 0: source -> prison",
+      "wainee 0: source <- prison"
+     ]
+    }
+   }
+  }
+ },
+ "max_rss_bytes": 433422336
+}

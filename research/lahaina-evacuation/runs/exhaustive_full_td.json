@@ -1,0 +1,13 @@
+{
+ "config": "lwr_L2_g0.0375",
+ "early": {
+  "seconds_checked": 673222,
+  "all_equal": true,
+  "wall_s": 101.74161911010742
+ },
+ "late": {
+  "seconds_checked": 673222,
+  "all_equal": true,
+  "wall_s": 182.70050501823425
+ }
+}

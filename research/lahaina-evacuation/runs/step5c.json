@@ -1,0 +1,447 @@
+{
+ "free_speed_identical_by_construction": true,
+ "g0.0375_cars_exited_PM2_4_2lanes": 2810.7,
+ "g0.0375_cars_exited_PM2_4_3lanes": 2986.3,
+ "g0.0375_cars_exited_PM2_4_diff": 175.6,
+ "g0.0375_cars_exited_PM5_ext_diff": 147.9,
+ "g0.0375_hwy30_7_max_travel_s_2lanes": 2,
+ "g0.0375_hwy30_7_max_travel_s_3lanes": 2,
+ "g0.0375_early_origins_changed": 8,
+ "g0.0375_early_total_measure_change_s": 1229,
+ "g0.0375_early_diffs": {
+  "baker left": {
+   "latest_2": "18:42:57",
+   "latest_3": "18:45:55",
+   "latest_change_s": 178,
+   "measure_change_s": 178
+  },
+  "baker right": {
+   "latest_2": "18:35:29",
+   "latest_3": "18:38:45",
+   "latest_change_s": 196,
+   "measure_change_s": 196
+  },
+  "canal": {
+   "latest_2": "17:07:54",
+   "latest_3": "17:07:56",
+   "latest_change_s": 2,
+   "measure_change_s": 2
+  },
+  "kahoma village way": {
+   "latest_2": "18:46:37",
+   "latest_3": "18:48:55",
+   "latest_change_s": 138,
+   "measure_change_s": 138
+  },
+  "luakini down": {
+   "latest_2": "16:29:41",
+   "latest_3": "16:29:51",
+   "latest_change_s": 10,
+   "measure_change_s": 10
+  },
+  "luakini up": {
+   "latest_2": "16:29:41",
+   "latest_3": "16:29:51",
+   "latest_change_s": 10,
+   "measure_change_s": 10
+  },
+  "puanoa": {
+   "latest_2": "18:56:38",
+   "latest_3": "18:56:58",
+   "latest_change_s": 20,
+   "measure_change_s": 20
+  },
+  "wahie": {
+   "latest_2": "17:46:20",
+   "latest_3": "17:57:35",
+   "latest_change_s": 675,
+   "measure_change_s": 675
+  }
+ },
+ "g0.0375_late_origins_changed": 8,
+ "g0.0375_late_total_measure_change_s": 943,
+ "g0.0375_late_diffs": {
+  "baker left": {
+   "latest_2": "18:42:57",
+   "latest_3": "18:45:55",
+   "latest_change_s": 178,
+   "measure_change_s": 178
+  },
+  "baker right": {
+   "latest_2": "18:35:29",
+   "latest_3": "18:38:45",
+   "latest_change_s": 196,
+   "measure_change_s": 196
+  },
+  "kahoma village way": {
+   "latest_2": "18:46:37",
+   "latest_3": "18:48:55",
+   "latest_change_s": 138,
+   "measure_change_s": 138
+  },
+  "luakini down": {
+   "latest_2": "16:29:43",
+   "latest_3": "16:29:53",
+   "latest_change_s": 10,
+   "measure_change_s": 10
+  },
+  "luakini up": {
+   "latest_2": "16:29:43",
+   "latest_3": "16:29:53",
+   "latest_change_s": 10,
+   "measure_change_s": 10
+  },
+  "panaewa": {
+   "latest_2": "18:16:22",
+   "latest_3": "18:21:16",
+   "latest_change_s": 294,
+   "measure_change_s": 294
+  },
+  "puanoa": {
+   "latest_2": "18:56:38",
+   "latest_3": "18:56:58",
+   "latest_change_s": 20,
+   "measure_change_s": 20
+  },
+  "wahie": {
+   "latest_2": "18:07:37",
+   "latest_3": "18:09:14",
+   "latest_change_s": 97,
+   "measure_change_s": 97
+  }
+ },
+ "g0.0375_paper_origins_changed": 12,
+ "g0.0375_paper_total_measure_change_s": 315,
+ "g0.0375_paper_diffs": {
+  "baker left": {
+   "latest_2": "19:12:58",
+   "latest_3": "19:15:48",
+   "latest_change_s": 170,
+   "measure_change_s": 170
+  },
+  "baker right": {
+   "latest_2": "19:22:11",
+   "latest_3": "19:22:35",
+   "latest_change_s": 24,
+   "measure_change_s": 24
+  },
+  "kahoma village way": {
+   "latest_2": "19:24:48",
+   "latest_3": "19:25:04",
+   "latest_change_s": 16,
+   "measure_change_s": 16
+  },
+  "kale": {
+   "latest_2": "18:32:55",
+   "latest_3": "18:32:56",
+   "latest_change_s": 1,
+   "measure_change_s": 1
+  },
+  "kuhua": {
+   "latest_2": "19:10:39",
+   "latest_3": "19:10:40",
+   "latest_change_s": 1,
+   "measure_change_s": 1
+  },
+  "luakini down": {
+   "latest_2": "19:06:45",
+   "latest_3": "19:06:51",
+   "latest_change_s": 6,
+   "measure_change_s": 6
+  },
+  "luakini up": {
+   "latest_2": "19:06:45",
+   "latest_3": "19:06:51",
+   "latest_change_s": 6,
+   "measure_change_s": 6
+  },
+  "panaewa": {
+   "latest_2": "19:23:10",
+   "latest_3": "19:23:16",
+   "latest_change_s": 6,
+   "measure_change_s": 6
+  },
+  "paunau": {
+   "latest_2": "18:19:24",
+   "latest_3": "18:19:25",
+   "latest_change_s": 1,
+   "measure_change_s": 1
+  },
+  "pauoa": {
+   "latest_2": "18:59:48",
+   "latest_3": "18:59:49",
+   "latest_change_s": 1,
+   "measure_change_s": 1
+  },
+  "puanoa": {
+   "latest_2": "19:26:35",
+   "latest_3": "19:26:51",
+   "latest_change_s": 16,
+   "measure_change_s": 16
+  },
+  "wahie": {
+   "latest_2": "18:37:55",
+   "latest_3": "18:39:02",
+   "latest_change_s": 67,
+   "measure_change_s": 67
+  }
+ },
+ "g0.1_cars_exited_PM2_4_2lanes": 2921.5,
+ "g0.1_cars_exited_PM2_4_3lanes": 3606.5,
+ "g0.1_cars_exited_PM2_4_diff": 684.9,
+ "g0.1_cars_exited_PM5_ext_diff": 76.1,
+ "g0.1_hwy30_7_max_travel_s_2lanes": 2,
+ "g0.1_hwy30_7_max_travel_s_3lanes": 2,
+ "g0.1_early_origins_changed": 13,
+ "g0.1_early_total_measure_change_s": 3360,
+ "g0.1_early_diffs": {
+  "baker left": {
+   "latest_2": "18:40:47",
+   "latest_3": "18:45:40",
+   "latest_change_s": 293,
+   "measure_change_s": 293
+  },
+  "baker right": {
+   "latest_2": "18:33:06",
+   "latest_3": "18:38:13",
+   "latest_change_s": 307,
+   "measure_change_s": 307
+  },
+  "canal": {
+   "latest_2": "17:07:40",
+   "latest_3": "17:07:41",
+   "latest_change_s": 1,
+   "measure_change_s": 1
+  },
+  "hale": {
+   "latest_2": "19:25:30",
+   "latest_3": "19:25:31",
+   "latest_change_s": 1,
+   "measure_change_s": 1
+  },
+  "kahoma village way": {
+   "latest_2": "18:44:57",
+   "latest_3": "18:48:43",
+   "latest_change_s": 226,
+   "measure_change_s": 226
+  },
+  "kale": {
+   "latest_2": "15:01:59",
+   "latest_3": "15:05:47",
+   "latest_change_s": 228,
+   "measure_change_s": 228
+  },
+  "kuhua": {
+   "latest_2": "15:57:24",
+   "latest_3": "16:06:35",
+   "latest_change_s": 551,
+   "measure_change_s": 551
+  },
+  "luakini down": {
+   "latest_2": "16:21:41",
+   "latest_3": "16:25:36",
+   "latest_change_s": 235,
+   "measure_change_s": 235
+  },
+  "luakini up": {
+   "latest_2": "16:21:41",
+   "latest_3": "16:25:36",
+   "latest_change_s": 235,
+   "measure_change_s": 235
+  },
+  "paunau": {
+   "latest_2": "14:42:52",
+   "latest_3": "14:45:17",
+   "latest_change_s": 145,
+   "measure_change_s": 145
+  },
+  "pauoa": {
+   "latest_2": "15:33:40",
+   "latest_3": "15:38:32",
+   "latest_change_s": 292,
+   "measure_change_s": 292
+  },
+  "puanoa": {
+   "latest_2": "18:56:30",
+   "latest_3": "18:56:58",
+   "latest_change_s": 28,
+   "measure_change_s": 28
+  },
+  "wahie": {
+   "latest_2": "17:42:12",
+   "latest_3": "17:55:50",
+   "latest_change_s": 818,
+   "measure_change_s": 818
+  }
+ },
+ "g0.1_late_origins_changed": 14,
+ "g0.1_late_total_measure_change_s": 2900,
+ "g0.1_late_diffs": {
+  "baker left": {
+   "latest_2": "18:40:47",
+   "latest_3": "18:45:40",
+   "latest_change_s": 293,
+   "measure_change_s": 293
+  },
+  "baker right": {
+   "latest_2": "18:33:06",
+   "latest_3": "18:38:13",
+   "latest_change_s": 307,
+   "measure_change_s": 307
+  },
+  "canal": {
+   "latest_2": "18:57:40",
+   "latest_3": "18:57:41",
+   "latest_change_s": 1,
+   "measure_change_s": 1
+  },
+  "hale": {
+   "latest_2": "19:25:30",
+   "latest_3": "19:25:31",
+   "latest_change_s": 1,
+   "measure_change_s": 1
+  },
+  "kahoma village way": {
+   "latest_2": "18:44:57",
+   "latest_3": "18:48:43",
+   "latest_change_s": 226,
+   "measure_change_s": 226
+  },
+  "kale": {
+   "latest_2": "15:01:59",
+   "latest_3": "15:05:47",
+   "latest_change_s": 228,
+   "measure_change_s": 228
+  },
+  "kuhua": {
+   "latest_2": "15:59:24",
+   "latest_3": "16:08:37",
+   "latest_change_s": 553,
+   "measure_change_s": 553
+  },
+  "luakini down": {
+   "latest_2": "16:25:13",
+   "latest_3": "16:27:46",
+   "latest_change_s": 153,
+   "measure_change_s": 153
+  },
+  "luakini up": {
+   "latest_2": "16:25:13",
+   "latest_3": "16:27:46",
+   "latest_change_s": 153,
+   "measure_change_s": 153
+  },
+  "panaewa": {
+   "latest_2": "18:12:57",
+   "latest_3": "18:19:47",
+   "latest_change_s": 410,
+   "measure_change_s": 410
+  },
+  "paunau": {
+   "latest_2": "14:42:52",
+   "latest_3": "14:45:17",
+   "latest_change_s": 145,
+   "measure_change_s": 145
+  },
+  "pauoa": {
+   "latest_2": "15:33:40",
+   "latest_3": "15:38:32",
+   "latest_change_s": 292,
+   "measure_change_s": 292
+  },
+  "puanoa": {
+   "latest_2": "18:56:30",
+   "latest_3": "18:56:58",
+   "latest_change_s": 28,
+   "measure_change_s": 28
+  },
+  "wahie": {
+   "latest_2": "18:04:30",
+   "latest_3": "18:06:20",
+   "latest_change_s": 110,
+   "measure_change_s": 110
+  }
+ },
+ "g0.1_paper_origins_changed": 13,
+ "g0.1_paper_total_measure_change_s": 516,
+ "g0.1_paper_diffs": {
+  "baker left": {
+   "latest_2": "19:10:55",
+   "latest_3": "19:15:34",
+   "latest_change_s": 279,
+   "measure_change_s": 279
+  },
+  "baker right": {
+   "latest_2": "19:21:47",
+   "latest_3": "19:22:22",
+   "latest_change_s": 35,
+   "measure_change_s": 35
+  },
+  "canal": {
+   "latest_2": "19:27:31",
+   "latest_3": "19:27:32",
+   "latest_change_s": 1,
+   "measure_change_s": 1
+  },
+  "hale": {
+   "latest_2": "19:25:30",
+   "latest_3": "19:25:31",
+   "latest_change_s": 1,
+   "measure_change_s": 1
+  },
+  "kahoma village way": {
+   "latest_2": "19:24:32",
+   "latest_3": "19:24:56",
+   "latest_change_s": 24,
+   "measure_change_s": 24
+  },
+  "kale": {
+   "latest_2": "18:32:13",
+   "latest_3": "18:32:21",
+   "latest_change_s": 8,
+   "measure_change_s": 8
+  },
+  "kuhua": {
+   "latest_2": "19:09:58",
+   "latest_3": "19:10:06",
+   "latest_change_s": 8,
+   "measure_change_s": 8
+  },
+  "luakini down": {
+   "latest_2": "19:05:15",
+   "latest_3": "19:05:24",
+   "latest_change_s": 9,
+   "measure_change_s": 9
+  },
+  "luakini up": {
+   "latest_2": "19:05:15",
+   "latest_3": "19:05:24",
+   "latest_change_s": 9,
+   "measure_change_s": 9
+  },
+  "panaewa": {
+   "latest_2": "19:22:06",
+   "latest_3": "19:22:11",
+   "latest_change_s": 5,
+   "measure_change_s": 5
+  },
+  "pauoa": {
+   "latest_2": "18:59:06",
+   "latest_3": "18:59:15",
+   "latest_change_s": 9,
+   "measure_change_s": 9
+  },
+  "puanoa": {
+   "latest_2": "19:26:31",
+   "latest_3": "19:26:51",
+   "latest_change_s": 20,
+   "measure_change_s": 20
+  },
+  "wahie": {
+   "latest_2": "18:34:23",
+   "latest_3": "18:36:11",
+   "latest_change_s": 108,
+   "measure_change_s": 108
+  }
+ }
+}

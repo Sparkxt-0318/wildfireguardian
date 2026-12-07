@@ -1,0 +1,1465 @@
+key	value	source
+network.nodes	70	data/network.json
+network.edges	119	data/network.json
+network.edges.road	87	data/network.json
+network.edges.source	25	data/network.json
+network.edges.exit	7	data/network.json
+network.origins	22	data/network.json
+network.D.min_s	1	data/network.json
+network.D.max_s	141	data/network.json
+step3.early/no_wait.solve_ms_mean	0.577	runs/step3.json
+step3.early/no_wait.peak_tracemalloc_kB	30.7	runs/step3.json
+step3.early/no_wait.fixed_point_states	119	runs/step3.json
+step3.early/no_wait.independent_equal	True	runs/step3.json
+step3.early/no_wait.witness_valid_of	40/40	runs/step3.json
+step3.early/no_wait.exhaustive_agree_of	499/499	runs/step3.json
+step3.early/no_wait.latest.baker left	18:56:47	runs/step3.json
+step3.early/no_wait.feasible_min.baker left	476.8	runs/step3.json
+step3.early/no_wait.exit.baker left	hwy30 7: front -> exit	runs/step3.json
+step3.early/no_wait.latest.baker right	18:56:16	runs/step3.json
+step3.early/no_wait.feasible_min.baker right	476.3	runs/step3.json
+step3.early/no_wait.exit.baker right	hwy30 7: front -> exit	runs/step3.json
+step3.early/no_wait.latest.bypass 0: source -> lahainaluna	15:21:57	runs/step3.json
+step3.early/no_wait.feasible_min.bypass 0: source -> lahainaluna	262.0	runs/step3.json
+step3.early/no_wait.exit.bypass 0: source -> lahainaluna	hwy30 7: front -> exit	runs/step3.json
+step3.early/no_wait.latest.canal	17:09:46	runs/step3.json
+step3.early/no_wait.feasible_min.canal	369.8	runs/step3.json
+step3.early/no_wait.exit.canal	front 0: source <- prison	runs/step3.json
+step3.early/no_wait.latest.dirt road	none	runs/step3.json
+step3.early/no_wait.feasible_min.dirt road	0.0	runs/step3.json
+step3.early/no_wait.exit.dirt road	none	runs/step3.json
+step3.early/no_wait.latest.front 0: source -> prison	18:59:55	runs/step3.json
+step3.early/no_wait.feasible_min.front 0: source -> prison	479.9	runs/step3.json
+step3.early/no_wait.exit.front 0: source -> prison	front 0: source <- prison	runs/step3.json
+step3.early/no_wait.latest.hale	19:29:30	runs/step3.json
+step3.early/no_wait.feasible_min.hale	509.5	runs/step3.json
+step3.early/no_wait.exit.hale	wainee 0: source <- prison	runs/step3.json
+step3.early/no_wait.latest.hwy30 0: source -> prison	17:36:57	runs/step3.json
+step3.early/no_wait.feasible_min.hwy30 0: source -> prison	397.0	runs/step3.json
+step3.early/no_wait.exit.hwy30 0: source -> prison	wainee 0: source <- prison	runs/step3.json
+step3.early/no_wait.latest.kahoma village way	18:57:00	runs/step3.json
+step3.early/no_wait.feasible_min.kahoma village way	477.0	runs/step3.json
+step3.early/no_wait.exit.kahoma village way	hwy30 7: front -> exit	runs/step3.json
+step3.early/no_wait.latest.kale	16:19:00	runs/step3.json
+step3.early/no_wait.feasible_min.kale	319.0	runs/step3.json
+step3.early/no_wait.exit.kale	hwy30 7: front -> exit	runs/step3.json
+step3.early/no_wait.latest.kalena	16:18:24	runs/step3.json
+step3.early/no_wait.feasible_min.kalena	318.4	runs/step3.json
+step3.early/no_wait.exit.kalena	hwy30 7: front -> exit	runs/step3.json
+step3.early/no_wait.latest.komo mai	18:56:26	runs/step3.json
+step3.early/no_wait.feasible_min.komo mai	476.4	runs/step3.json
+step3.early/no_wait.exit.komo mai	oil road	runs/step3.json
+step3.early/no_wait.latest.kuhua	16:30:42	runs/step3.json
+step3.early/no_wait.feasible_min.kuhua	330.7	runs/step3.json
+step3.early/no_wait.exit.kuhua	hwy30 7: front -> exit	runs/step3.json
+step3.early/no_wait.latest.lahainaluna right 10: bypass <- source	15:21:57	runs/step3.json
+step3.early/no_wait.feasible_min.lahainaluna right 10: bypass <- source	262.0	runs/step3.json
+step3.early/no_wait.exit.lahainaluna right 10: bypass <- source	hwy30 7: front -> exit	runs/step3.json
+step3.early/no_wait.latest.luakini down	16:35:48	runs/step3.json
+step3.early/no_wait.feasible_min.luakini down	335.8	runs/step3.json
+step3.early/no_wait.exit.luakini down	hwy30 7: front -> exit	runs/step3.json
+step3.early/no_wait.latest.luakini up	16:35:48	runs/step3.json
+step3.early/no_wait.feasible_min.luakini up	335.8	runs/step3.json
+step3.early/no_wait.exit.luakini up	hwy30 7: front -> exit	runs/step3.json
+step3.early/no_wait.latest.panaewa	none	runs/step3.json
+step3.early/no_wait.feasible_min.panaewa	0.0	runs/step3.json
+step3.early/no_wait.exit.panaewa	none	runs/step3.json
+step3.early/no_wait.latest.paunau	16:18:45	runs/step3.json
+step3.early/no_wait.feasible_min.paunau	318.8	runs/step3.json
+step3.early/no_wait.exit.paunau	hwy30 7: front -> exit	runs/step3.json
+step3.early/no_wait.latest.pauoa	16:19:17	runs/step3.json
+step3.early/no_wait.feasible_min.pauoa	319.3	runs/step3.json
+step3.early/no_wait.exit.pauoa	hwy30 7: front -> exit	runs/step3.json
+step3.early/no_wait.latest.puanoa	18:57:36	runs/step3.json
+step3.early/no_wait.feasible_min.puanoa	477.6	runs/step3.json
+step3.early/no_wait.exit.puanoa	hwy30 7: front -> exit	runs/step3.json
+step3.early/no_wait.latest.wahie	18:55:58	runs/step3.json
+step3.early/no_wait.feasible_min.wahie	476.0	runs/step3.json
+step3.early/no_wait.exit.wahie	hwy30 7: front -> exit	runs/step3.json
+step3.early/no_wait.latest.wainee 0: source -> prison	19:29:56	runs/step3.json
+step3.early/no_wait.feasible_min.wainee 0: source -> prison	509.9	runs/step3.json
+step3.early/no_wait.exit.wainee 0: source -> prison	wainee 0: source <- prison	runs/step3.json
+step3.early/no_wait.origins_with_empty_set	2	runs/step3.json
+step3.early/wait.solve_ms_mean	0.405	runs/step3.json
+step3.early/wait.peak_tracemalloc_kB	30.7	runs/step3.json
+step3.early/wait.fixed_point_states	119	runs/step3.json
+step3.early/wait.independent_equal	True	runs/step3.json
+step3.early/wait.witness_valid_of	40/40	runs/step3.json
+step3.early/wait.exhaustive_agree_of	499/499	runs/step3.json
+step3.early/no_uturn.solve_ms_mean	0.423	runs/step3.json
+step3.early/no_uturn.peak_tracemalloc_kB	31.4	runs/step3.json
+step3.early/no_uturn.fixed_point_states	119	runs/step3.json
+step3.early/no_uturn.independent_equal	True	runs/step3.json
+step3.early/no_uturn.witness_valid_of	40/40	runs/step3.json
+step3.early/no_uturn.exhaustive_agree_of	500/500	runs/step3.json
+step3.late/no_wait.solve_ms_mean	1.178	runs/step3.json
+step3.late/no_wait.peak_tracemalloc_kB	31.0	runs/step3.json
+step3.late/no_wait.fixed_point_states	119	runs/step3.json
+step3.late/no_wait.independent_equal	True	runs/step3.json
+step3.late/no_wait.witness_valid_of	43/43	runs/step3.json
+step3.late/no_wait.exhaustive_agree_of	507/507	runs/step3.json
+step3.late/no_wait.latest.baker left	18:57:53	runs/step3.json
+step3.late/no_wait.feasible_min.baker left	477.9	runs/step3.json
+step3.late/no_wait.exit.baker left	front 0: source <- prison	runs/step3.json
+step3.late/no_wait.latest.baker right	18:57:27	runs/step3.json
+step3.late/no_wait.feasible_min.baker right	477.5	runs/step3.json
+step3.late/no_wait.exit.baker right	front 0: source <- prison	runs/step3.json
+step3.late/no_wait.latest.bypass 0: source -> lahainaluna	19:29:56	runs/step3.json
+step3.late/no_wait.feasible_min.bypass 0: source -> lahainaluna	446.9	runs/step3.json
+step3.late/no_wait.exit.bypass 0: source -> lahainaluna	bypass 0: source <- lahainaluna	runs/step3.json
+step3.late/no_wait.latest.canal	18:59:46	runs/step3.json
+step3.late/no_wait.feasible_min.canal	479.8	runs/step3.json
+step3.late/no_wait.exit.canal	front 0: source <- prison	runs/step3.json
+step3.late/no_wait.latest.dirt road	none	runs/step3.json
+step3.late/no_wait.feasible_min.dirt road	0.0	runs/step3.json
+step3.late/no_wait.exit.dirt road	none	runs/step3.json
+step3.late/no_wait.latest.front 0: source -> prison	19:13:55	runs/step3.json
+step3.late/no_wait.feasible_min.front 0: source -> prison	493.9	runs/step3.json
+step3.late/no_wait.exit.front 0: source -> prison	front 0: source <- prison	runs/step3.json
+step3.late/no_wait.latest.hale	19:29:30	runs/step3.json
+step3.late/no_wait.feasible_min.hale	509.5	runs/step3.json
+step3.late/no_wait.exit.hale	wainee 0: source <- prison	runs/step3.json
+step3.late/no_wait.latest.hwy30 0: source -> prison	17:53:57	runs/step3.json
+step3.late/no_wait.feasible_min.hwy30 0: source -> prison	414.0	runs/step3.json
+step3.late/no_wait.exit.hwy30 0: source -> prison	wainee 0: source <- prison	runs/step3.json
+step3.late/no_wait.latest.kahoma village way	18:57:04	runs/step3.json
+step3.late/no_wait.feasible_min.kahoma village way	477.1	runs/step3.json
+step3.late/no_wait.exit.kahoma village way	front 0: source <- prison	runs/step3.json
+step3.late/no_wait.latest.kale	16:19:00	runs/step3.json
+step3.late/no_wait.feasible_min.kale	319.0	runs/step3.json
+step3.late/no_wait.exit.kale	hwy30 7: front -> exit	runs/step3.json
+step3.late/no_wait.latest.kalena	16:18:24	runs/step3.json
+step3.late/no_wait.feasible_min.kalena	318.4	runs/step3.json
+step3.late/no_wait.exit.kalena	hwy30 7: front -> exit	runs/step3.json
+step3.late/no_wait.latest.komo mai	19:29:25	runs/step3.json
+step3.late/no_wait.feasible_min.komo mai	509.4	runs/step3.json
+step3.late/no_wait.exit.komo mai	oil road	runs/step3.json
+step3.late/no_wait.latest.kuhua	16:32:42	runs/step3.json
+step3.late/no_wait.feasible_min.kuhua	332.7	runs/step3.json
+step3.late/no_wait.exit.kuhua	hwy30 7: front -> exit	runs/step3.json
+step3.late/no_wait.latest.lahainaluna right 10: bypass <- source	15:25:57	runs/step3.json
+step3.late/no_wait.feasible_min.lahainaluna right 10: bypass <- source	266.0	runs/step3.json
+step3.late/no_wait.exit.lahainaluna right 10: bypass <- source	hwy30 7: front -> exit	runs/step3.json
+step3.late/no_wait.latest.luakini down	16:35:48	runs/step3.json
+step3.late/no_wait.feasible_min.luakini down	335.8	runs/step3.json
+step3.late/no_wait.exit.luakini down	wainee 0: source <- prison	runs/step3.json
+step3.late/no_wait.latest.luakini up	16:35:48	runs/step3.json
+step3.late/no_wait.feasible_min.luakini up	335.8	runs/step3.json
+step3.late/no_wait.exit.luakini up	wainee 0: source <- prison	runs/step3.json
+step3.late/no_wait.latest.panaewa	18:57:21	runs/step3.json
+step3.late/no_wait.feasible_min.panaewa	477.4	runs/step3.json
+step3.late/no_wait.exit.panaewa	front 0: source <- prison	runs/step3.json
+step3.late/no_wait.latest.paunau	16:18:45	runs/step3.json
+step3.late/no_wait.feasible_min.paunau	318.8	runs/step3.json
+step3.late/no_wait.exit.paunau	hwy30 7: front -> exit	runs/step3.json
+step3.late/no_wait.latest.pauoa	16:19:17	runs/step3.json
+step3.late/no_wait.feasible_min.pauoa	319.3	runs/step3.json
+step3.late/no_wait.exit.pauoa	hwy30 7: front -> exit	runs/step3.json
+step3.late/no_wait.latest.puanoa	18:57:36	runs/step3.json
+step3.late/no_wait.feasible_min.puanoa	477.6	runs/step3.json
+step3.late/no_wait.exit.puanoa	hwy30 7: front -> exit	runs/step3.json
+step3.late/no_wait.latest.wahie	18:58:42	runs/step3.json
+step3.late/no_wait.feasible_min.wahie	478.7	runs/step3.json
+step3.late/no_wait.exit.wahie	front 0: source <- prison	runs/step3.json
+step3.late/no_wait.latest.wainee 0: source -> prison	19:29:56	runs/step3.json
+step3.late/no_wait.feasible_min.wainee 0: source -> prison	509.9	runs/step3.json
+step3.late/no_wait.exit.wainee 0: source -> prison	wainee 0: source <- prison	runs/step3.json
+step3.late/no_wait.origins_with_empty_set	1	runs/step3.json
+step3.late/wait.solve_ms_mean	0.418	runs/step3.json
+step3.late/wait.peak_tracemalloc_kB	30.9	runs/step3.json
+step3.late/wait.fixed_point_states	119	runs/step3.json
+step3.late/wait.independent_equal	True	runs/step3.json
+step3.late/wait.witness_valid_of	43/43	runs/step3.json
+step3.late/wait.exhaustive_agree_of	507/507	runs/step3.json
+step3.late/no_uturn.solve_ms_mean	0.544	runs/step3.json
+step3.late/no_uturn.peak_tracemalloc_kB	31.6	runs/step3.json
+step3.late/no_uturn.fixed_point_states	119	runs/step3.json
+step3.late/no_uturn.independent_equal	True	runs/step3.json
+step3.late/no_uturn.witness_valid_of	43/43	runs/step3.json
+step3.late/no_uturn.exhaustive_agree_of	507/507	runs/step3.json
+step3.paper/no_wait.solve_ms_mean	1.562	runs/step3.json
+step3.paper/no_wait.peak_tracemalloc_kB	30.9	runs/step3.json
+step3.paper/no_wait.fixed_point_states	119	runs/step3.json
+step3.paper/no_wait.independent_equal	True	runs/step3.json
+step3.paper/no_wait.witness_valid_of	44/44	runs/step3.json
+step3.paper/no_wait.exhaustive_agree_of	506/506	runs/step3.json
+step3.paper/no_wait.latest.baker left	19:27:52	runs/step3.json
+step3.paper/no_wait.feasible_min.baker left	507.9	runs/step3.json
+step3.paper/no_wait.exit.baker left	front 0: source <- prison	runs/step3.json
+step3.paper/no_wait.latest.baker right	19:28:08	runs/step3.json
+step3.paper/no_wait.feasible_min.baker right	508.1	runs/step3.json
+step3.paper/no_wait.exit.baker right	hwy30 7: front -> exit	runs/step3.json
+step3.paper/no_wait.latest.bypass 0: source -> lahainaluna	19:29:56	runs/step3.json
+step3.paper/no_wait.feasible_min.bypass 0: source -> lahainaluna	509.9	runs/step3.json
+step3.paper/no_wait.exit.bypass 0: source -> lahainaluna	bypass 0: source <- lahainaluna	runs/step3.json
+step3.paper/no_wait.latest.canal	19:29:45	runs/step3.json
+step3.paper/no_wait.feasible_min.canal	509.8	runs/step3.json
+step3.paper/no_wait.exit.canal	front 0: source <- prison	runs/step3.json
+step3.paper/no_wait.latest.dirt road	19:29:21	runs/step3.json
+step3.paper/no_wait.feasible_min.dirt road	162.4	runs/step3.json
+step3.paper/no_wait.exit.dirt road	bypass 0: source <- lahainaluna	runs/step3.json
+step3.paper/no_wait.latest.front 0: source -> prison	19:29:56	runs/step3.json
+step3.paper/no_wait.feasible_min.front 0: source -> prison	509.9	runs/step3.json
+step3.paper/no_wait.exit.front 0: source -> prison	front 0: source <- prison	runs/step3.json
+step3.paper/no_wait.latest.hale	19:29:30	runs/step3.json
+step3.paper/no_wait.feasible_min.hale	509.5	runs/step3.json
+step3.paper/no_wait.exit.hale	wainee 0: source <- prison	runs/step3.json
+step3.paper/no_wait.latest.hwy30 0: source -> prison	19:29:56	runs/step3.json
+step3.paper/no_wait.feasible_min.hwy30 0: source -> prison	509.9	runs/step3.json
+step3.paper/no_wait.exit.hwy30 0: source -> prison	hwy30 0: source <- prison	runs/step3.json
+step3.paper/no_wait.latest.kahoma village way	19:28:22	runs/step3.json
+step3.paper/no_wait.feasible_min.kahoma village way	508.4	runs/step3.json
+step3.paper/no_wait.exit.kahoma village way	hwy30 7: front -> exit	runs/step3.json
+step3.paper/no_wait.latest.kale	19:28:24	runs/step3.json
+step3.paper/no_wait.feasible_min.kale	508.4	runs/step3.json
+step3.paper/no_wait.exit.kale	bypass 0: source <- lahainaluna	runs/step3.json
+step3.paper/no_wait.latest.kalena	19:29:10	runs/step3.json
+step3.paper/no_wait.feasible_min.kalena	509.2	runs/step3.json
+step3.paper/no_wait.exit.kalena	bypass 0: source <- lahainaluna	runs/step3.json
+step3.paper/no_wait.latest.komo mai	19:29:25	runs/step3.json
+step3.paper/no_wait.feasible_min.komo mai	509.4	runs/step3.json
+step3.paper/no_wait.exit.komo mai	oil road	runs/step3.json
+step3.paper/no_wait.latest.kuhua	19:27:55	runs/step3.json
+step3.paper/no_wait.feasible_min.kuhua	507.9	runs/step3.json
+step3.paper/no_wait.exit.kuhua	hwy30 0: source <- prison	runs/step3.json
+step3.paper/no_wait.latest.lahainaluna right 10: bypass <- source	14:54:57	runs/step3.json
+step3.paper/no_wait.feasible_min.lahainaluna right 10: bypass <- source	235.0	runs/step3.json
+step3.paper/no_wait.exit.lahainaluna right 10: bypass <- source	hwy30 7: front -> exit	runs/step3.json
+step3.paper/no_wait.latest.luakini down	19:29:10	runs/step3.json
+step3.paper/no_wait.feasible_min.luakini down	509.2	runs/step3.json
+step3.paper/no_wait.exit.luakini down	front 0: source <- prison	runs/step3.json
+step3.paper/no_wait.latest.luakini up	19:29:10	runs/step3.json
+step3.paper/no_wait.feasible_min.luakini up	509.2	runs/step3.json
+step3.paper/no_wait.exit.luakini up	front 0: source <- prison	runs/step3.json
+step3.paper/no_wait.latest.panaewa	19:28:52	runs/step3.json
+step3.paper/no_wait.feasible_min.panaewa	508.9	runs/step3.json
+step3.paper/no_wait.exit.panaewa	wainee 0: source <- prison	runs/step3.json
+step3.paper/no_wait.latest.paunau	19:28:39	runs/step3.json
+step3.paper/no_wait.feasible_min.paunau	508.7	runs/step3.json
+step3.paper/no_wait.exit.paunau	bypass 0: source <- lahainaluna	runs/step3.json
+step3.paper/no_wait.latest.pauoa	19:28:07	runs/step3.json
+step3.paper/no_wait.feasible_min.pauoa	508.1	runs/step3.json
+step3.paper/no_wait.exit.pauoa	bypass 0: source <- lahainaluna	runs/step3.json
+step3.paper/no_wait.latest.puanoa	19:27:46	runs/step3.json
+step3.paper/no_wait.feasible_min.puanoa	507.8	runs/step3.json
+step3.paper/no_wait.exit.puanoa	hwy30 7: front -> exit	runs/step3.json
+step3.paper/no_wait.latest.wahie	19:28:41	runs/step3.json
+step3.paper/no_wait.feasible_min.wahie	508.7	runs/step3.json
+step3.paper/no_wait.exit.wahie	front 0: source <- prison	runs/step3.json
+step3.paper/no_wait.latest.wainee 0: source -> prison	19:29:56	runs/step3.json
+step3.paper/no_wait.feasible_min.wainee 0: source -> prison	509.9	runs/step3.json
+step3.paper/no_wait.exit.wainee 0: source -> prison	wainee 0: source <- prison	runs/step3.json
+step3.paper/no_wait.origins_with_empty_set	0	runs/step3.json
+step3.paper/wait.solve_ms_mean	0.39	runs/step3.json
+step3.paper/wait.peak_tracemalloc_kB	30.9	runs/step3.json
+step3.paper/wait.fixed_point_states	119	runs/step3.json
+step3.paper/wait.independent_equal	True	runs/step3.json
+step3.paper/wait.witness_valid_of	44/44	runs/step3.json
+step3.paper/wait.exhaustive_agree_of	507/507	runs/step3.json
+step3.paper/no_uturn.solve_ms_mean	0.621	runs/step3.json
+step3.paper/no_uturn.peak_tracemalloc_kB	32.0	runs/step3.json
+step3.paper/no_uturn.fixed_point_states	119	runs/step3.json
+step3.paper/no_uturn.independent_equal	True	runs/step3.json
+step3.paper/no_uturn.witness_valid_of	44/44	runs/step3.json
+step3.paper/no_uturn.exhaustive_agree_of	507/507	runs/step3.json
+step3.max_rss_MB_incl_exhaustive	413.3	runs/step3.json
+exhaustive_full.early.seconds_checked	673222	runs/exhaustive_full.json
+exhaustive_full.early.all_equal	True	runs/exhaustive_full.json
+exhaustive_full.late.seconds_checked	673222	runs/exhaustive_full.json
+exhaustive_full.late.all_equal	True	runs/exhaustive_full.json
+exhaustive_full.paper.seconds_checked	673222	runs/exhaustive_full.json
+exhaustive_full.paper.all_equal	True	runs/exhaustive_full.json
+step4.n_solves	209	runs/step4.json
+step4.wall_s	0.227	runs/step4.json
+step4.early.base_total_h	132.13	runs/step4.json
+step4.early.E01.open+600.min	0.0	runs/step4.json
+step4.early.E01.open+600.origins	0	runs/step4.json
+step4.early.E01.open+1800.min	0.0	runs/step4.json
+step4.early.E01.open+1800.origins	0	runs/step4.json
+step4.early.E01.open+3600.min	0.0	runs/step4.json
+step4.early.E01.open+3600.origins	0	runs/step4.json
+step4.early.E01.block-1800.min	0.0	runs/step4.json
+step4.early.E01.block-1800.origins	0	runs/step4.json
+step4.early.E02.open+600.min	0.0	runs/step4.json
+step4.early.E02.open+600.origins	0	runs/step4.json
+step4.early.E02.open+1800.min	0.0	runs/step4.json
+step4.early.E02.open+1800.origins	0	runs/step4.json
+step4.early.E02.open+3600.min	0.0	runs/step4.json
+step4.early.E02.open+3600.origins	0	runs/step4.json
+step4.early.E02.block-1800.min	0.0	runs/step4.json
+step4.early.E02.block-1800.origins	0	runs/step4.json
+step4.early.E03.open+600.min	0.0	runs/step4.json
+step4.early.E03.open+600.origins	0	runs/step4.json
+step4.early.E03.open+1800.min	0.0	runs/step4.json
+step4.early.E03.open+1800.origins	0	runs/step4.json
+step4.early.E03.open+3600.min	0.0	runs/step4.json
+step4.early.E03.open+3600.origins	0	runs/step4.json
+step4.early.E03.block-1800.min	0.0	runs/step4.json
+step4.early.E03.block-1800.origins	0	runs/step4.json
+step4.early.E04.open+600.min	10.0	runs/step4.json
+step4.early.E04.open+600.origins	1	runs/step4.json
+step4.early.E04.open+1800.min	30.0	runs/step4.json
+step4.early.E04.open+1800.origins	1	runs/step4.json
+step4.early.E04.open+3600.min	60.0	runs/step4.json
+step4.early.E04.open+3600.origins	1	runs/step4.json
+step4.early.E04.block-1800.min	-30.0	runs/step4.json
+step4.early.E04.block-1800.origins	1	runs/step4.json
+step4.early.E05.open+600.min	10.0	runs/step4.json
+step4.early.E05.open+600.origins	1	runs/step4.json
+step4.early.E05.open+1800.min	30.0	runs/step4.json
+step4.early.E05.open+1800.origins	1	runs/step4.json
+step4.early.E05.open+3600.min	56.5	runs/step4.json
+step4.early.E05.open+3600.origins	1	runs/step4.json
+step4.early.E05.block-1800.min	-30.0	runs/step4.json
+step4.early.E05.block-1800.origins	1	runs/step4.json
+step4.early.E06.open+600.min	0.0	runs/step4.json
+step4.early.E06.open+600.origins	0	runs/step4.json
+step4.early.E06.open+1800.min	0.0	runs/step4.json
+step4.early.E06.open+1800.origins	0	runs/step4.json
+step4.early.E06.open+3600.min	0.0	runs/step4.json
+step4.early.E06.open+3600.origins	0	runs/step4.json
+step4.early.E06.block-1800.min	0.0	runs/step4.json
+step4.early.E06.block-1800.origins	0	runs/step4.json
+step4.early.E07.open+600.min	0.0	runs/step4.json
+step4.early.E07.open+600.origins	0	runs/step4.json
+step4.early.E07.reopen-600.min	0.0	runs/step4.json
+step4.early.E07.open+1800.min	0.0	runs/step4.json
+step4.early.E07.open+1800.origins	0	runs/step4.json
+step4.early.E07.reopen-1800.min	0.0	runs/step4.json
+step4.early.E07.open+3600.min	0.0	runs/step4.json
+step4.early.E07.open+3600.origins	0	runs/step4.json
+step4.early.E07.reopen-3600.min	0.0	runs/step4.json
+step4.early.E07.block-1800.min	0.0	runs/step4.json
+step4.early.E07.block-1800.origins	0	runs/step4.json
+step4.early.E08.open+600.min	40.0	runs/step4.json
+step4.early.E08.open+600.origins	4	runs/step4.json
+step4.early.E08.open+1800.min	46.3	runs/step4.json
+step4.early.E08.open+1800.origins	4	runs/step4.json
+step4.early.E08.open+3600.min	46.3	runs/step4.json
+step4.early.E08.open+3600.origins	4	runs/step4.json
+step4.early.E08.block-1800.min	-120.0	runs/step4.json
+step4.early.E08.block-1800.origins	4	runs/step4.json
+step4.early.E09.open+600.min	10.0	runs/step4.json
+step4.early.E09.open+600.origins	1	runs/step4.json
+step4.early.E09.open+1800.min	30.0	runs/step4.json
+step4.early.E09.open+1800.origins	1	runs/step4.json
+step4.early.E09.open+3600.min	60.0	runs/step4.json
+step4.early.E09.open+3600.origins	1	runs/step4.json
+step4.early.E09.block-1800.min	-103.7	runs/step4.json
+step4.early.E09.block-1800.origins	5	runs/step4.json
+step4.early.E10.open+600.min	0.0	runs/step4.json
+step4.early.E10.open+600.origins	0	runs/step4.json
+step4.early.E10.open+1800.min	0.0	runs/step4.json
+step4.early.E10.open+1800.origins	0	runs/step4.json
+step4.early.E10.open+3600.min	0.0	runs/step4.json
+step4.early.E10.open+3600.origins	0	runs/step4.json
+step4.early.E10.block-1800.min	-17.3	runs/step4.json
+step4.early.E10.block-1800.origins	1	runs/step4.json
+step4.early.E11.open+600.min	20.0	runs/step4.json
+step4.early.E11.open+600.origins	2	runs/step4.json
+step4.early.E11.open+1800.min	60.0	runs/step4.json
+step4.early.E11.open+1800.origins	2	runs/step4.json
+step4.early.E11.open+3600.min	119.1	runs/step4.json
+step4.early.E11.open+3600.origins	2	runs/step4.json
+step4.early.E11.block-1800.min	-60.0	runs/step4.json
+step4.early.E11.block-1800.origins	2	runs/step4.json
+step4.early.E12.open+600.min	0.0	runs/step4.json
+step4.early.E12.open+600.origins	0	runs/step4.json
+step4.early.E12.open+1800.min	0.0	runs/step4.json
+step4.early.E12.open+1800.origins	0	runs/step4.json
+step4.early.E12.open+3600.min	0.0	runs/step4.json
+step4.early.E12.open+3600.origins	0	runs/step4.json
+step4.early.E12.block-1800.min	0.0	runs/step4.json
+step4.early.E12.block-1800.origins	0	runs/step4.json
+step4.early.E13.open+600.min	9.8	runs/step4.json
+step4.early.E13.open+600.origins	1	runs/step4.json
+step4.early.E13.open+1800.min	29.8	runs/step4.json
+step4.early.E13.open+1800.origins	1	runs/step4.json
+step4.early.E13.open+3600.min	59.8	runs/step4.json
+step4.early.E13.open+3600.origins	1	runs/step4.json
+step4.early.E13.block-1800.min	0.0	runs/step4.json
+step4.early.E13.block-1800.origins	0	runs/step4.json
+step4.early.E14.open+600.min	0.0	runs/step4.json
+step4.early.E14.open+600.origins	0	runs/step4.json
+step4.early.E14.reopen-600.min	0.0	runs/step4.json
+step4.early.E14.open+1800.min	0.0	runs/step4.json
+step4.early.E14.open+1800.origins	0	runs/step4.json
+step4.early.E14.reopen-1800.min	0.0	runs/step4.json
+step4.early.E14.open+3600.min	0.0	runs/step4.json
+step4.early.E14.open+3600.origins	0	runs/step4.json
+step4.early.E14.reopen-3600.min	0.0	runs/step4.json
+step4.early.E14.block-1800.min	0.0	runs/step4.json
+step4.early.E14.block-1800.origins	0	runs/step4.json
+step4.early.E15.open+600.min	10.0	runs/step4.json
+step4.early.E15.open+600.origins	1	runs/step4.json
+step4.early.E15.open+1800.min	30.0	runs/step4.json
+step4.early.E15.open+1800.origins	1	runs/step4.json
+step4.early.E15.open+3600.min	60.0	runs/step4.json
+step4.early.E15.open+3600.origins	1	runs/step4.json
+step4.early.E15.block-1800.min	-30.0	runs/step4.json
+step4.early.E15.block-1800.origins	1	runs/step4.json
+step4.early.E16.open+600.min	10.0	runs/step4.json
+step4.early.E16.open+600.origins	1	runs/step4.json
+step4.early.E16.open+1800.min	30.0	runs/step4.json
+step4.early.E16.open+1800.origins	1	runs/step4.json
+step4.early.E16.open+3600.min	60.0	runs/step4.json
+step4.early.E16.open+3600.origins	1	runs/step4.json
+step4.early.E16.block-1800.min	-30.0	runs/step4.json
+step4.early.E16.block-1800.origins	1	runs/step4.json
+step4.early.E17.open+600.min	50.0	runs/step4.json
+step4.early.E17.open+600.origins	5	runs/step4.json
+step4.early.E17.open+1800.min	150.0	runs/step4.json
+step4.early.E17.open+1800.origins	5	runs/step4.json
+step4.early.E17.open+3600.min	150.0	runs/step4.json
+step4.early.E17.open+3600.origins	5	runs/step4.json
+step4.early.E17.block-1800.min	-150.0	runs/step4.json
+step4.early.E17.block-1800.origins	5	runs/step4.json
+step4.early.E18.open+600.min	10.0	runs/step4.json
+step4.early.E18.open+600.origins	1	runs/step4.json
+step4.early.E18.open+1800.min	30.0	runs/step4.json
+step4.early.E18.open+1800.origins	1	runs/step4.json
+step4.early.E18.open+3600.min	30.0	runs/step4.json
+step4.early.E18.open+3600.origins	1	runs/step4.json
+step4.early.E18.block-1800.min	-30.0	runs/step4.json
+step4.early.E18.block-1800.origins	1	runs/step4.json
+step4.early.E19.open+600.min	0.0	runs/step4.json
+step4.early.E19.open+600.origins	0	runs/step4.json
+step4.early.E19.open+1800.min	0.0	runs/step4.json
+step4.early.E19.open+1800.origins	0	runs/step4.json
+step4.early.E19.open+3600.min	0.0	runs/step4.json
+step4.early.E19.open+3600.origins	0	runs/step4.json
+step4.early.E19.block-1800.min	0.0	runs/step4.json
+step4.early.E19.block-1800.origins	0	runs/step4.json
+step4.early.E20.open+600.min	0.0	runs/step4.json
+step4.early.E20.open+600.origins	0	runs/step4.json
+step4.early.E20.open+1800.min	0.0	runs/step4.json
+step4.early.E20.open+1800.origins	0	runs/step4.json
+step4.early.E20.open+3600.min	3.4	runs/step4.json
+step4.early.E20.open+3600.origins	3	runs/step4.json
+step4.early.E20.block-1800.min	0.0	runs/step4.json
+step4.early.E20.block-1800.origins	0	runs/step4.json
+step4.early.E21.open+600.min	10.0	runs/step4.json
+step4.early.E21.open+600.origins	1	runs/step4.json
+step4.early.E21.open+1800.min	30.0	runs/step4.json
+step4.early.E21.open+1800.origins	1	runs/step4.json
+step4.early.E21.open+3600.min	33.0	runs/step4.json
+step4.early.E21.open+3600.origins	1	runs/step4.json
+step4.early.E21.block-1800.min	-30.0	runs/step4.json
+step4.early.E21.block-1800.origins	1	runs/step4.json
+step4.early.E22.open+600.min	0.0	runs/step4.json
+step4.early.E22.open+600.origins	0	runs/step4.json
+step4.early.E22.reopen-600.min	0.0	runs/step4.json
+step4.early.E22.open+1800.min	0.0	runs/step4.json
+step4.early.E22.open+1800.origins	0	runs/step4.json
+step4.early.E22.reopen-1800.min	0.0	runs/step4.json
+step4.early.E22.open+3600.min	0.0	runs/step4.json
+step4.early.E22.open+3600.origins	0	runs/step4.json
+step4.early.E22.reopen-3600.min	0.0	runs/step4.json
+step4.early.E22.block-1800.min	0.0	runs/step4.json
+step4.early.E22.block-1800.origins	0	runs/step4.json
+step4.early.E23.open+600.min	0.0	runs/step4.json
+step4.early.E23.open+600.origins	0	runs/step4.json
+step4.early.E23.reopen-600.min	0.0	runs/step4.json
+step4.early.E23.open+1800.min	0.0	runs/step4.json
+step4.early.E23.open+1800.origins	0	runs/step4.json
+step4.early.E23.reopen-1800.min	0.0	runs/step4.json
+step4.early.E23.open+3600.min	0.0	runs/step4.json
+step4.early.E23.open+3600.origins	0	runs/step4.json
+step4.early.E23.reopen-3600.min	0.0	runs/step4.json
+step4.early.E23.block-1800.min	0.0	runs/step4.json
+step4.early.E23.block-1800.origins	0	runs/step4.json
+step4.early.E24.open+600.min	9.4	runs/step4.json
+step4.early.E24.open+600.origins	1	runs/step4.json
+step4.early.E24.reopen-600.min	0.0	runs/step4.json
+step4.early.E24.open+1800.min	29.4	runs/step4.json
+step4.early.E24.open+1800.origins	1	runs/step4.json
+step4.early.E24.reopen-1800.min	3.1	runs/step4.json
+step4.early.E24.open+3600.min	59.5	runs/step4.json
+step4.early.E24.open+3600.origins	1	runs/step4.json
+step4.early.E24.reopen-3600.min	33.1	runs/step4.json
+step4.early.E24.block-1800.min	0.0	runs/step4.json
+step4.early.E24.block-1800.origins	0	runs/step4.json
+step4.late.base_total_h	146.26	runs/step4.json
+step4.late.E01.open+600.min	0.0	runs/step4.json
+step4.late.E01.open+600.origins	0	runs/step4.json
+step4.late.E01.open+1800.min	0.0	runs/step4.json
+step4.late.E01.open+1800.origins	0	runs/step4.json
+step4.late.E01.open+3600.min	0.0	runs/step4.json
+step4.late.E01.open+3600.origins	0	runs/step4.json
+step4.late.E01.block-1800.min	0.0	runs/step4.json
+step4.late.E01.block-1800.origins	0	runs/step4.json
+step4.late.E02.open+600.min	0.0	runs/step4.json
+step4.late.E02.open+600.origins	0	runs/step4.json
+step4.late.E02.open+1800.min	0.0	runs/step4.json
+step4.late.E02.open+1800.origins	0	runs/step4.json
+step4.late.E02.open+3600.min	0.0	runs/step4.json
+step4.late.E02.open+3600.origins	0	runs/step4.json
+step4.late.E02.block-1800.min	0.0	runs/step4.json
+step4.late.E02.block-1800.origins	0	runs/step4.json
+step4.late.E03.open+600.min	0.0	runs/step4.json
+step4.late.E03.open+600.origins	0	runs/step4.json
+step4.late.E03.open+1800.min	0.0	runs/step4.json
+step4.late.E03.open+1800.origins	0	runs/step4.json
+step4.late.E03.open+3600.min	0.0	runs/step4.json
+step4.late.E03.open+3600.origins	0	runs/step4.json
+step4.late.E03.block-1800.min	0.0	runs/step4.json
+step4.late.E03.block-1800.origins	0	runs/step4.json
+step4.late.E04.open+600.min	10.0	runs/step4.json
+step4.late.E04.open+600.origins	1	runs/step4.json
+step4.late.E04.open+1800.min	30.0	runs/step4.json
+step4.late.E04.open+1800.origins	1	runs/step4.json
+step4.late.E04.open+3600.min	60.0	runs/step4.json
+step4.late.E04.open+3600.origins	1	runs/step4.json
+step4.late.E04.block-1800.min	-30.0	runs/step4.json
+step4.late.E04.block-1800.origins	1	runs/step4.json
+step4.late.E05.open+600.min	10.0	runs/step4.json
+step4.late.E05.open+600.origins	1	runs/step4.json
+step4.late.E05.open+1800.min	30.0	runs/step4.json
+step4.late.E05.open+1800.origins	1	runs/step4.json
+step4.late.E05.open+3600.min	52.5	runs/step4.json
+step4.late.E05.open+3600.origins	1	runs/step4.json
+step4.late.E05.block-1800.min	-30.0	runs/step4.json
+step4.late.E05.block-1800.origins	1	runs/step4.json
+step4.late.E06.open+600.min	0.0	runs/step4.json
+step4.late.E06.open+600.origins	0	runs/step4.json
+step4.late.E06.open+1800.min	0.0	runs/step4.json
+step4.late.E06.open+1800.origins	0	runs/step4.json
+step4.late.E06.open+3600.min	0.0	runs/step4.json
+step4.late.E06.open+3600.origins	0	runs/step4.json
+step4.late.E06.block-1800.min	0.0	runs/step4.json
+step4.late.E06.block-1800.origins	0	runs/step4.json
+step4.late.E08.open+600.min	40.0	runs/step4.json
+step4.late.E08.open+600.origins	4	runs/step4.json
+step4.late.E08.open+1800.min	53.4	runs/step4.json
+step4.late.E08.open+1800.origins	4	runs/step4.json
+step4.late.E08.open+3600.min	53.4	runs/step4.json
+step4.late.E08.open+3600.origins	4	runs/step4.json
+step4.late.E08.block-1800.min	-120.0	runs/step4.json
+step4.late.E08.block-1800.origins	4	runs/step4.json
+step4.late.E09.open+600.min	10.0	runs/step4.json
+step4.late.E09.open+600.origins	1	runs/step4.json
+step4.late.E09.open+1800.min	30.0	runs/step4.json
+step4.late.E09.open+1800.origins	1	runs/step4.json
+step4.late.E09.open+3600.min	60.0	runs/step4.json
+step4.late.E09.open+3600.origins	1	runs/step4.json
+step4.late.E09.block-1800.min	-95.7	runs/step4.json
+step4.late.E09.block-1800.origins	5	runs/step4.json
+step4.late.E10.open+600.min	0.0	runs/step4.json
+step4.late.E10.open+600.origins	0	runs/step4.json
+step4.late.E10.open+1800.min	0.0	runs/step4.json
+step4.late.E10.open+1800.origins	0	runs/step4.json
+step4.late.E10.open+3600.min	0.0	runs/step4.json
+step4.late.E10.open+3600.origins	0	runs/step4.json
+step4.late.E10.block-1800.min	-17.3	runs/step4.json
+step4.late.E10.block-1800.origins	1	runs/step4.json
+step4.late.E11.open+600.min	20.0	runs/step4.json
+step4.late.E11.open+600.origins	2	runs/step4.json
+step4.late.E11.open+1800.min	60.0	runs/step4.json
+step4.late.E11.open+1800.origins	2	runs/step4.json
+step4.late.E11.open+3600.min	120.0	runs/step4.json
+step4.late.E11.open+3600.origins	2	runs/step4.json
+step4.late.E11.block-1800.min	-60.0	runs/step4.json
+step4.late.E11.block-1800.origins	2	runs/step4.json
+step4.late.E12.open+600.min	0.0	runs/step4.json
+step4.late.E12.open+600.origins	0	runs/step4.json
+step4.late.E12.open+1800.min	0.0	runs/step4.json
+step4.late.E12.open+1800.origins	0	runs/step4.json
+step4.late.E12.open+3600.min	0.0	runs/step4.json
+step4.late.E12.open+3600.origins	0	runs/step4.json
+step4.late.E12.block-1800.min	0.0	runs/step4.json
+step4.late.E12.block-1800.origins	0	runs/step4.json
+step4.late.E14.open+600.min	0.0	runs/step4.json
+step4.late.E14.open+600.origins	0	runs/step4.json
+step4.late.E14.reopen-600.min	0.0	runs/step4.json
+step4.late.E14.open+1800.min	0.0	runs/step4.json
+step4.late.E14.open+1800.origins	0	runs/step4.json
+step4.late.E14.reopen-1800.min	0.0	runs/step4.json
+step4.late.E14.open+3600.min	0.0	runs/step4.json
+step4.late.E14.open+3600.origins	0	runs/step4.json
+step4.late.E14.reopen-3600.min	0.0	runs/step4.json
+step4.late.E14.block-1800.min	0.0	runs/step4.json
+step4.late.E14.block-1800.origins	0	runs/step4.json
+step4.late.E15.open+600.min	10.0	runs/step4.json
+step4.late.E15.open+600.origins	1	runs/step4.json
+step4.late.E15.open+1800.min	30.0	runs/step4.json
+step4.late.E15.open+1800.origins	1	runs/step4.json
+step4.late.E15.open+3600.min	60.0	runs/step4.json
+step4.late.E15.open+3600.origins	1	runs/step4.json
+step4.late.E15.block-1800.min	-30.0	runs/step4.json
+step4.late.E15.block-1800.origins	1	runs/step4.json
+step4.late.E16.open+600.min	16.1	runs/step4.json
+step4.late.E16.open+600.origins	7	runs/step4.json
+step4.late.E16.open+1800.min	20.0	runs/step4.json
+step4.late.E16.open+1800.origins	7	runs/step4.json
+step4.late.E16.open+3600.min	20.0	runs/step4.json
+step4.late.E16.open+3600.origins	7	runs/step4.json
+step4.late.E16.block-1800.min	-37.2	runs/step4.json
+step4.late.E16.block-1800.origins	6	runs/step4.json
+step4.late.E17.open+600.min	52.8	runs/step4.json
+step4.late.E17.open+600.origins	6	runs/step4.json
+step4.late.E17.open+1800.min	172.8	runs/step4.json
+step4.late.E17.open+1800.origins	6	runs/step4.json
+step4.late.E17.open+3600.min	172.8	runs/step4.json
+step4.late.E17.open+3600.origins	6	runs/step4.json
+step4.late.E17.block-1800.min	-173.9	runs/step4.json
+step4.late.E17.block-1800.origins	6	runs/step4.json
+step4.late.E18.open+600.min	10.0	runs/step4.json
+step4.late.E18.open+600.origins	1	runs/step4.json
+step4.late.E18.open+1800.min	16.0	runs/step4.json
+step4.late.E18.open+1800.origins	1	runs/step4.json
+step4.late.E18.open+3600.min	16.0	runs/step4.json
+step4.late.E18.open+3600.origins	1	runs/step4.json
+step4.late.E18.block-1800.min	-42.0	runs/step4.json
+step4.late.E18.block-1800.origins	7	runs/step4.json
+step4.late.E19.open+600.min	0.0	runs/step4.json
+step4.late.E19.open+600.origins	0	runs/step4.json
+step4.late.E19.open+1800.min	0.0	runs/step4.json
+step4.late.E19.open+1800.origins	0	runs/step4.json
+step4.late.E19.open+3600.min	0.0	runs/step4.json
+step4.late.E19.open+3600.origins	0	runs/step4.json
+step4.late.E19.block-1800.min	0.0	runs/step4.json
+step4.late.E19.block-1800.origins	0	runs/step4.json
+step4.late.E20.open+600.min	0.0	runs/step4.json
+step4.late.E20.open+600.origins	0	runs/step4.json
+step4.late.E20.open+1800.min	0.0	runs/step4.json
+step4.late.E20.open+1800.origins	0	runs/step4.json
+step4.late.E20.open+3600.min	1.4	runs/step4.json
+step4.late.E20.open+3600.origins	2	runs/step4.json
+step4.late.E20.block-1800.min	0.0	runs/step4.json
+step4.late.E20.block-1800.origins	0	runs/step4.json
+step4.late.E22.open+600.min	0.0	runs/step4.json
+step4.late.E22.open+600.origins	0	runs/step4.json
+step4.late.E22.reopen-600.min	0.0	runs/step4.json
+step4.late.E22.open+1800.min	0.0	runs/step4.json
+step4.late.E22.open+1800.origins	0	runs/step4.json
+step4.late.E22.reopen-1800.min	0.0	runs/step4.json
+step4.late.E22.open+3600.min	0.0	runs/step4.json
+step4.late.E22.open+3600.origins	0	runs/step4.json
+step4.late.E22.reopen-3600.min	0.0	runs/step4.json
+step4.late.E22.block-1800.min	0.0	runs/step4.json
+step4.late.E22.block-1800.origins	0	runs/step4.json
+step4.late.E23.open+600.min	0.0	runs/step4.json
+step4.late.E23.open+600.origins	0	runs/step4.json
+step4.late.E23.reopen-600.min	0.0	runs/step4.json
+step4.late.E23.open+1800.min	0.0	runs/step4.json
+step4.late.E23.open+1800.origins	0	runs/step4.json
+step4.late.E23.reopen-1800.min	0.0	runs/step4.json
+step4.late.E23.open+3600.min	0.0	runs/step4.json
+step4.late.E23.open+3600.origins	0	runs/step4.json
+step4.late.E23.reopen-3600.min	0.0	runs/step4.json
+step4.late.E23.block-1800.min	0.0	runs/step4.json
+step4.late.E23.block-1800.origins	0	runs/step4.json
+step4.late.E24.open+600.min	9.4	runs/step4.json
+step4.late.E24.open+600.origins	1	runs/step4.json
+step4.late.E24.reopen-600.min	0.0	runs/step4.json
+step4.late.E24.open+1800.min	29.4	runs/step4.json
+step4.late.E24.open+1800.origins	1	runs/step4.json
+step4.late.E24.reopen-1800.min	3.1	runs/step4.json
+step4.late.E24.open+3600.min	59.5	runs/step4.json
+step4.late.E24.open+3600.origins	1	runs/step4.json
+step4.late.E24.reopen-3600.min	33.1	runs/step4.json
+step4.late.E24.block-1800.min	0.0	runs/step4.json
+step4.late.E24.block-1800.origins	0	runs/step4.json
+td_test.networks	2500	runs/td_random_test.json
+td_test.origins	13787	runs/td_random_test.json
+td_test.seconds_compared	631382	runs/td_random_test.json
+td_test.mismatches	0	runs/td_random_test.json
+td_test.witness_checked	237361	runs/td_random_test.json
+td_test.witness_invalid	0	runs/td_random_test.json
+td_test.multi_interval_sets	2315	runs/td_random_test.json
+td_test.constant_vs_core_networks	500	runs/td_random_test.json
+td_test.constant_vs_core_mismatch	0	runs/td_random_test.json
+td_test.wall_s	18.5	runs/td_random_test.json
+step5b.F1_one_event_shifted.scenarios	576	runs/step5b.json
+step5b.F1_one_event_shifted.changed	282	runs/step5b.json
+step5b.F1_one_event_shifted.latest_moved_ge_60s	282	runs/step5b.json
+step5b.F1_one_event_shifted.unchanged	294	runs/step5b.json
+step5b.F1_one_event_shifted.per_minute	65925	runs/step5b.json
+step5b.F2_one_extra_road_blocked.scenarios	2720	runs/step5b.json
+step5b.F2_one_extra_road_blocked.changed	1185	runs/step5b.json
+step5b.F2_one_extra_road_blocked.latest_moved_ge_60s	962	runs/step5b.json
+step5b.F2_one_extra_road_blocked.unchanged	1535	runs/step5b.json
+step5b.F2_one_extra_road_blocked.per_minute	30665	runs/step5b.json
+step5b.F3_all_events_jittered.scenarios	5000	runs/step5b.json
+step5b.F3_all_events_jittered.changed	5000	runs/step5b.json
+step5b.F3_all_events_jittered.latest_moved_ge_60s	5000	runs/step5b.json
+step5b.F3_all_events_jittered.unchanged	0	runs/step5b.json
+step5b.F3_all_events_jittered.per_minute	62480	runs/step5b.json
+step5b.n_segments	80	runs/step5b.json
+step5a.lwr_L2_g0.0375.lwr_wall_s	1327	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.cars_exited_cum.AM Base	4815.7	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.cars_exited_cum.AM 2	1859.8	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.cars_exited_cum.AM 3	1129.2	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.cars_exited_cum.PM Base	1029.6	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.cars_exited_cum.PM 2	2179.0	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.cars_exited_cum.PM 3	245.7	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.cars_exited_cum.PM 4	386.0	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.cars_exited_cum.PM 5	11387.8	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.probe_raw_fifo.violations	54	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.probe_raw_fifo.max_s	14.4	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.probe_raw_fifo.edges	7	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.probe_raw_fifo.probes	238840	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.fifo.edges_adjusted	12	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.fifo.edges_with_entries_not_arriving_by_1930	105	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.fifo.seconds_adjusted	4425	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.fifo.max_adjust_s	1701	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.edges_ever_slower_than_free	115	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.max_extra_travel_edge	kalena	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.max_extra_travel_s	5966	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.edges_with_entries_not_arriving_by_1930	105	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.max_travel_s.kalena	5994	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.free_s.kalena	28	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.max_travel_s.paunau	5933	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.free_s.paunau	33	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.max_travel_s.kale	3926	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.free_s.kale	33	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.max_travel_s.front 3: dickenson -> lahainaluna	5893	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.free_s.front 3: dickenson -> lahainaluna	29	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.max_travel_s.hwy30 7: front -> exit	2	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.free_s.hwy30 7: front -> exit	1	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.early.solve_ms	0.77	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.early.free_td_equals_core	True	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.early.witness_valid_of	40/40	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.early.exhaustive_agree_of	64/64	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.early.origins_compared	20	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.early.origins_latest_changed	18	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.early.latest_change_min_s	-6012	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.early.latest_change_max_s	0	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.early.latest.baker left	18:42:57	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.early.change_s.baker left	-830	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.early.latest.baker right	18:35:29	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.early.change_s.baker right	-1247	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.early.latest.bypass 0: source -> lahainaluna	15:21:40	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.early.change_s.bypass 0: source -> lahainaluna	-17	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.early.latest.canal	17:07:54	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.early.change_s.canal	-112	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.early.latest.dirt road	none	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.early.change_s.dirt road	none	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.early.latest.front 0: source -> prison	18:59:45	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.early.change_s.front 0: source -> prison	-10	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.early.latest.hale	19:27:08	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.early.change_s.hale	-142	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.early.latest.hwy30 0: source -> prison	17:36:57	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.early.change_s.hwy30 0: source -> prison	0	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.early.latest.kahoma village way	18:46:37	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.early.change_s.kahoma village way	-623	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.early.latest.kale	15:13:23	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.early.change_s.kale	-3937	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.early.latest.kalena	14:38:12	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.early.change_s.kalena	-6012	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.early.latest.komo mai	18:56:26	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.early.change_s.komo mai	0	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.early.latest.kuhua	16:15:42	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.early.change_s.kuhua	-900	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.early.latest.lahainaluna right 10: bypass <- source	15:21:55	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.early.change_s.lahainaluna right 10: bypass <- source	-2	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.early.latest.luakini down	16:29:41	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.early.change_s.luakini down	-367	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.early.latest.luakini up	16:29:41	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.early.change_s.luakini up	-367	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.early.latest.panaewa	none	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.early.change_s.panaewa	none	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.early.latest.paunau	14:49:34	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.early.change_s.paunau	-5351	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.early.latest.pauoa	15:48:58	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.early.change_s.pauoa	-1819	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.early.latest.puanoa	18:56:38	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.early.change_s.puanoa	-58	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.early.latest.wahie	17:46:20	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.early.change_s.wahie	-4178	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.early.latest.wainee 0: source -> prison	19:29:48	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.early.change_s.wainee 0: source -> prison	-8	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.late.solve_ms	0.83	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.late.free_td_equals_core	True	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.late.witness_valid_of	44/44	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.late.exhaustive_agree_of	69/69	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.late.origins_compared	21	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.late.origins_latest_changed	20	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.late.latest_change_min_s	-5581	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.late.latest_change_max_s	0	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.late.latest.baker left	18:42:57	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.late.change_s.baker left	-896	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.late.latest.baker right	18:35:29	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.late.change_s.baker right	-1318	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.late.latest.bypass 0: source -> lahainaluna	19:29:40	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.late.change_s.bypass 0: source -> lahainaluna	-16	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.late.latest.canal	18:57:52	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.late.change_s.canal	-114	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.late.latest.dirt road	none	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.late.change_s.dirt road	none	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.late.latest.front 0: source -> prison	19:13:45	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.late.change_s.front 0: source -> prison	-10	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.late.latest.hale	19:27:08	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.late.change_s.hale	-142	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.late.latest.hwy30 0: source -> prison	17:53:57	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.late.change_s.hwy30 0: source -> prison	0	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.late.latest.kahoma village way	18:46:37	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.late.change_s.kahoma village way	-627	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.late.latest.kale	15:13:23	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.late.change_s.kale	-3937	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.late.latest.kalena	14:45:23	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.late.change_s.kalena	-5581	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.late.latest.komo mai	19:29:17	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.late.change_s.komo mai	-8	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.late.latest.kuhua	16:17:42	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.late.change_s.kuhua	-900	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.late.latest.lahainaluna right 10: bypass <- source	15:25:55	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.late.change_s.lahainaluna right 10: bypass <- source	-2	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.late.latest.luakini down	16:29:43	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.late.change_s.luakini down	-365	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.late.latest.luakini up	16:29:43	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.late.change_s.luakini up	-365	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.late.latest.panaewa	18:16:22	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.late.change_s.panaewa	-2459	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.late.latest.paunau	14:49:34	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.late.change_s.paunau	-5351	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.late.latest.pauoa	15:48:58	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.late.change_s.pauoa	-1819	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.late.latest.puanoa	18:56:38	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.late.change_s.puanoa	-58	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.late.latest.wahie	18:07:37	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.late.change_s.wahie	-3065	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.late.latest.wainee 0: source -> prison	19:29:48	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.late.change_s.wainee 0: source -> prison	-8	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.paper.solve_ms	1.16	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.paper.free_td_equals_core	True	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.paper.witness_valid_of	44/44	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.paper.exhaustive_agree_of	67/67	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.paper.origins_compared	22	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.paper.origins_latest_changed	22	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.paper.latest_change_min_s	-4155	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.paper.latest_change_max_s	-8	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.paper.latest.baker left	19:12:58	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.paper.change_s.baker left	-894	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.paper.latest.baker right	19:22:11	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.paper.change_s.baker right	-357	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.paper.latest.bypass 0: source -> lahainaluna	19:29:40	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.paper.change_s.bypass 0: source -> lahainaluna	-16	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.paper.latest.canal	19:27:43	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.paper.change_s.canal	-122	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.paper.latest.dirt road	19:12:26	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.paper.change_s.dirt road	-1015	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.paper.latest.front 0: source -> prison	19:29:38	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.paper.change_s.front 0: source -> prison	-18	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.paper.latest.hale	19:27:08	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.paper.change_s.hale	-142	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.paper.latest.hwy30 0: source -> prison	19:29:47	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.paper.change_s.hwy30 0: source -> prison	-9	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.paper.latest.kahoma village way	19:24:48	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.paper.change_s.kahoma village way	-214	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.paper.latest.kale	18:32:55	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.paper.change_s.kale	-3329	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.paper.latest.kalena	18:54:10	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.paper.change_s.kalena	-2100	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.paper.latest.komo mai	19:29:17	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.paper.change_s.komo mai	-8	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.paper.latest.kuhua	19:10:39	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.paper.change_s.kuhua	-1036	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.paper.latest.lahainaluna right 10: bypass <- source	14:54:20	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.paper.change_s.lahainaluna right 10: bypass <- source	-37	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.paper.latest.luakini down	19:06:45	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.paper.change_s.luakini down	-1345	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.paper.latest.luakini up	19:06:45	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.paper.change_s.luakini up	-1345	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.paper.latest.panaewa	19:23:10	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.paper.change_s.panaewa	-342	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.paper.latest.paunau	18:19:24	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.paper.change_s.paunau	-4155	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.paper.latest.pauoa	18:59:48	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.paper.change_s.pauoa	-1699	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.paper.latest.puanoa	19:26:35	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.paper.change_s.puanoa	-71	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.paper.latest.wahie	18:37:55	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.paper.change_s.wahie	-3046	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.paper.latest.wainee 0: source -> prison	19:29:48	runs/step5a_all.json
+step5a.lwr_L2_g0.0375.paper.change_s.wainee 0: source -> prison	-8	runs/step5a_all.json
+step5a.lwr_L2_g0.1.lwr_wall_s	1326	runs/step5a_all.json
+step5a.lwr_L2_g0.1.cars_exited_cum.AM Base	4815.7	runs/step5a_all.json
+step5a.lwr_L2_g0.1.cars_exited_cum.AM 2	1859.8	runs/step5a_all.json
+step5a.lwr_L2_g0.1.cars_exited_cum.AM 3	1129.2	runs/step5a_all.json
+step5a.lwr_L2_g0.1.cars_exited_cum.PM Base	1029.6	runs/step5a_all.json
+step5a.lwr_L2_g0.1.cars_exited_cum.PM 2	2256.0	runs/step5a_all.json
+step5a.lwr_L2_g0.1.cars_exited_cum.PM 3	259.0	runs/step5a_all.json
+step5a.lwr_L2_g0.1.cars_exited_cum.PM 4	406.6	runs/step5a_all.json
+step5a.lwr_L2_g0.1.cars_exited_cum.PM 5	11883.3	runs/step5a_all.json
+step5a.lwr_L2_g0.1.probe_raw_fifo.violations	51	runs/step5a_all.json
+step5a.lwr_L2_g0.1.probe_raw_fifo.max_s	14.4	runs/step5a_all.json
+step5a.lwr_L2_g0.1.probe_raw_fifo.edges	7	runs/step5a_all.json
+step5a.lwr_L2_g0.1.probe_raw_fifo.probes	238423	runs/step5a_all.json
+step5a.lwr_L2_g0.1.fifo.edges_adjusted	12	runs/step5a_all.json
+step5a.lwr_L2_g0.1.fifo.edges_with_entries_not_arriving_by_1930	105	runs/step5a_all.json
+step5a.lwr_L2_g0.1.fifo.seconds_adjusted	5103	runs/step5a_all.json
+step5a.lwr_L2_g0.1.fifo.max_adjust_s	1701	runs/step5a_all.json
+step5a.lwr_L2_g0.1.edges_ever_slower_than_free	115	runs/step5a_all.json
+step5a.lwr_L2_g0.1.max_extra_travel_edge	paunau	runs/step5a_all.json
+step5a.lwr_L2_g0.1.max_extra_travel_s	6533	runs/step5a_all.json
+step5a.lwr_L2_g0.1.edges_with_entries_not_arriving_by_1930	105	runs/step5a_all.json
+step5a.lwr_L2_g0.1.max_travel_s.kalena	6195	runs/step5a_all.json
+step5a.lwr_L2_g0.1.free_s.kalena	28	runs/step5a_all.json
+step5a.lwr_L2_g0.1.max_travel_s.paunau	6566	runs/step5a_all.json
+step5a.lwr_L2_g0.1.free_s.paunau	33	runs/step5a_all.json
+step5a.lwr_L2_g0.1.max_travel_s.kale	5327	runs/step5a_all.json
+step5a.lwr_L2_g0.1.free_s.kale	33	runs/step5a_all.json
+step5a.lwr_L2_g0.1.max_travel_s.front 3: dickenson -> lahainaluna	6033	runs/step5a_all.json
+step5a.lwr_L2_g0.1.free_s.front 3: dickenson -> lahainaluna	29	runs/step5a_all.json
+step5a.lwr_L2_g0.1.max_travel_s.hwy30 7: front -> exit	2	runs/step5a_all.json
+step5a.lwr_L2_g0.1.free_s.hwy30 7: front -> exit	1	runs/step5a_all.json
+step5a.lwr_L2_g0.1.early.solve_ms	0.84	runs/step5a_all.json
+step5a.lwr_L2_g0.1.early.free_td_equals_core	True	runs/step5a_all.json
+step5a.lwr_L2_g0.1.early.witness_valid_of	40/40	runs/step5a_all.json
+step5a.lwr_L2_g0.1.early.exhaustive_agree_of	64/64	runs/step5a_all.json
+step5a.lwr_L2_g0.1.early.origins_compared	20	runs/step5a_all.json
+step5a.lwr_L2_g0.1.early.origins_latest_changed	19	runs/step5a_all.json
+step5a.lwr_L2_g0.1.early.latest_change_min_s	-6012	runs/step5a_all.json
+step5a.lwr_L2_g0.1.early.latest_change_max_s	0	runs/step5a_all.json
+step5a.lwr_L2_g0.1.early.latest.baker left	18:40:47	runs/step5a_all.json
+step5a.lwr_L2_g0.1.early.change_s.baker left	-960	runs/step5a_all.json
+step5a.lwr_L2_g0.1.early.latest.baker right	18:33:06	runs/step5a_all.json
+step5a.lwr_L2_g0.1.early.change_s.baker right	-1390	runs/step5a_all.json
+step5a.lwr_L2_g0.1.early.latest.bypass 0: source -> lahainaluna	15:21:40	runs/step5a_all.json
+step5a.lwr_L2_g0.1.early.change_s.bypass 0: source -> lahainaluna	-17	runs/step5a_all.json
+step5a.lwr_L2_g0.1.early.latest.canal	17:07:40	runs/step5a_all.json
+step5a.lwr_L2_g0.1.early.change_s.canal	-126	runs/step5a_all.json
+step5a.lwr_L2_g0.1.early.latest.dirt road	none	runs/step5a_all.json
+step5a.lwr_L2_g0.1.early.change_s.dirt road	none	runs/step5a_all.json
+step5a.lwr_L2_g0.1.early.latest.front 0: source -> prison	18:59:44	runs/step5a_all.json
+step5a.lwr_L2_g0.1.early.change_s.front 0: source -> prison	-11	runs/step5a_all.json
+step5a.lwr_L2_g0.1.early.latest.hale	19:25:30	runs/step5a_all.json
+step5a.lwr_L2_g0.1.early.change_s.hale	-240	runs/step5a_all.json
+step5a.lwr_L2_g0.1.early.latest.hwy30 0: source -> prison	17:36:56	runs/step5a_all.json
+step5a.lwr_L2_g0.1.early.change_s.hwy30 0: source -> prison	-1	runs/step5a_all.json
+step5a.lwr_L2_g0.1.early.latest.kahoma village way	18:44:57	runs/step5a_all.json
+step5a.lwr_L2_g0.1.early.change_s.kahoma village way	-723	runs/step5a_all.json
+step5a.lwr_L2_g0.1.early.latest.kale	15:01:59	runs/step5a_all.json
+step5a.lwr_L2_g0.1.early.change_s.kale	-4621	runs/step5a_all.json
+step5a.lwr_L2_g0.1.early.latest.kalena	14:38:12	runs/step5a_all.json
+step5a.lwr_L2_g0.1.early.change_s.kalena	-6012	runs/step5a_all.json
+step5a.lwr_L2_g0.1.early.latest.komo mai	18:56:26	runs/step5a_all.json
+step5a.lwr_L2_g0.1.early.change_s.komo mai	0	runs/step5a_all.json
+step5a.lwr_L2_g0.1.early.latest.kuhua	15:57:24	runs/step5a_all.json
+step5a.lwr_L2_g0.1.early.change_s.kuhua	-1998	runs/step5a_all.json
+step5a.lwr_L2_g0.1.early.latest.lahainaluna right 10: bypass <- source	15:21:55	runs/step5a_all.json
+step5a.lwr_L2_g0.1.early.change_s.lahainaluna right 10: bypass <- source	-2	runs/step5a_all.json
+step5a.lwr_L2_g0.1.early.latest.luakini down	16:21:41	runs/step5a_all.json
+step5a.lwr_L2_g0.1.early.change_s.luakini down	-847	runs/step5a_all.json
+step5a.lwr_L2_g0.1.early.latest.luakini up	16:21:41	runs/step5a_all.json
+step5a.lwr_L2_g0.1.early.change_s.luakini up	-847	runs/step5a_all.json
+step5a.lwr_L2_g0.1.early.latest.panaewa	none	runs/step5a_all.json
+step5a.lwr_L2_g0.1.early.change_s.panaewa	none	runs/step5a_all.json
+step5a.lwr_L2_g0.1.early.latest.paunau	14:42:52	runs/step5a_all.json
+step5a.lwr_L2_g0.1.early.change_s.paunau	-5753	runs/step5a_all.json
+step5a.lwr_L2_g0.1.early.latest.pauoa	15:33:40	runs/step5a_all.json
+step5a.lwr_L2_g0.1.early.change_s.pauoa	-2737	runs/step5a_all.json
+step5a.lwr_L2_g0.1.early.latest.puanoa	18:56:30	runs/step5a_all.json
+step5a.lwr_L2_g0.1.early.change_s.puanoa	-66	runs/step5a_all.json
+step5a.lwr_L2_g0.1.early.latest.wahie	17:42:12	runs/step5a_all.json
+step5a.lwr_L2_g0.1.early.change_s.wahie	-4426	runs/step5a_all.json
+step5a.lwr_L2_g0.1.early.latest.wainee 0: source -> prison	19:29:34	runs/step5a_all.json
+step5a.lwr_L2_g0.1.early.change_s.wainee 0: source -> prison	-22	runs/step5a_all.json
+step5a.lwr_L2_g0.1.late.solve_ms	0.82	runs/step5a_all.json
+step5a.lwr_L2_g0.1.late.free_td_equals_core	True	runs/step5a_all.json
+step5a.lwr_L2_g0.1.late.witness_valid_of	44/44	runs/step5a_all.json
+step5a.lwr_L2_g0.1.late.exhaustive_agree_of	69/69	runs/step5a_all.json
+step5a.lwr_L2_g0.1.late.origins_compared	21	runs/step5a_all.json
+step5a.lwr_L2_g0.1.late.origins_latest_changed	21	runs/step5a_all.json
+step5a.lwr_L2_g0.1.late.latest_change_min_s	-5753	runs/step5a_all.json
+step5a.lwr_L2_g0.1.late.latest_change_max_s	-1	runs/step5a_all.json
+step5a.lwr_L2_g0.1.late.latest.baker left	18:40:47	runs/step5a_all.json
+step5a.lwr_L2_g0.1.late.change_s.baker left	-1026	runs/step5a_all.json
+step5a.lwr_L2_g0.1.late.latest.baker right	18:33:06	runs/step5a_all.json
+step5a.lwr_L2_g0.1.late.change_s.baker right	-1461	runs/step5a_all.json
+step5a.lwr_L2_g0.1.late.latest.bypass 0: source -> lahainaluna	19:29:40	runs/step5a_all.json
+step5a.lwr_L2_g0.1.late.change_s.bypass 0: source -> lahainaluna	-16	runs/step5a_all.json
+step5a.lwr_L2_g0.1.late.latest.canal	18:57:40	runs/step5a_all.json
+step5a.lwr_L2_g0.1.late.change_s.canal	-126	runs/step5a_all.json
+step5a.lwr_L2_g0.1.late.latest.dirt road	none	runs/step5a_all.json
+step5a.lwr_L2_g0.1.late.change_s.dirt road	none	runs/step5a_all.json
+step5a.lwr_L2_g0.1.late.latest.front 0: source -> prison	19:13:44	runs/step5a_all.json
+step5a.lwr_L2_g0.1.late.change_s.front 0: source -> prison	-11	runs/step5a_all.json
+step5a.lwr_L2_g0.1.late.latest.hale	19:25:30	runs/step5a_all.json
+step5a.lwr_L2_g0.1.late.change_s.hale	-240	runs/step5a_all.json
+step5a.lwr_L2_g0.1.late.latest.hwy30 0: source -> prison	17:53:56	runs/step5a_all.json
+step5a.lwr_L2_g0.1.late.change_s.hwy30 0: source -> prison	-1	runs/step5a_all.json
+step5a.lwr_L2_g0.1.late.latest.kahoma village way	18:44:57	runs/step5a_all.json
+step5a.lwr_L2_g0.1.late.change_s.kahoma village way	-727	runs/step5a_all.json
+step5a.lwr_L2_g0.1.late.latest.kale	15:01:59	runs/step5a_all.json
+step5a.lwr_L2_g0.1.late.change_s.kale	-4621	runs/step5a_all.json
+step5a.lwr_L2_g0.1.late.latest.kalena	14:45:23	runs/step5a_all.json
+step5a.lwr_L2_g0.1.late.change_s.kalena	-5581	runs/step5a_all.json
+step5a.lwr_L2_g0.1.late.latest.komo mai	19:29:17	runs/step5a_all.json
+step5a.lwr_L2_g0.1.late.change_s.komo mai	-8	runs/step5a_all.json
+step5a.lwr_L2_g0.1.late.latest.kuhua	15:59:24	runs/step5a_all.json
+step5a.lwr_L2_g0.1.late.change_s.kuhua	-1998	runs/step5a_all.json
+step5a.lwr_L2_g0.1.late.latest.lahainaluna right 10: bypass <- source	15:25:55	runs/step5a_all.json
+step5a.lwr_L2_g0.1.late.change_s.lahainaluna right 10: bypass <- source	-2	runs/step5a_all.json
+step5a.lwr_L2_g0.1.late.latest.luakini down	16:25:13	runs/step5a_all.json
+step5a.lwr_L2_g0.1.late.change_s.luakini down	-635	runs/step5a_all.json
+step5a.lwr_L2_g0.1.late.latest.luakini up	16:25:13	runs/step5a_all.json
+step5a.lwr_L2_g0.1.late.change_s.luakini up	-635	runs/step5a_all.json
+step5a.lwr_L2_g0.1.late.latest.panaewa	18:12:57	runs/step5a_all.json
+step5a.lwr_L2_g0.1.late.change_s.panaewa	-2664	runs/step5a_all.json
+step5a.lwr_L2_g0.1.late.latest.paunau	14:42:52	runs/step5a_all.json
+step5a.lwr_L2_g0.1.late.change_s.paunau	-5753	runs/step5a_all.json
+step5a.lwr_L2_g0.1.late.latest.pauoa	15:33:40	runs/step5a_all.json
+step5a.lwr_L2_g0.1.late.change_s.pauoa	-2737	runs/step5a_all.json
+step5a.lwr_L2_g0.1.late.latest.puanoa	18:56:30	runs/step5a_all.json
+step5a.lwr_L2_g0.1.late.change_s.puanoa	-66	runs/step5a_all.json
+step5a.lwr_L2_g0.1.late.latest.wahie	18:04:30	runs/step5a_all.json
+step5a.lwr_L2_g0.1.late.change_s.wahie	-3252	runs/step5a_all.json
+step5a.lwr_L2_g0.1.late.latest.wainee 0: source -> prison	19:29:34	runs/step5a_all.json
+step5a.lwr_L2_g0.1.late.change_s.wainee 0: source -> prison	-22	runs/step5a_all.json
+step5a.lwr_L2_g0.1.paper.solve_ms	1.23	runs/step5a_all.json
+step5a.lwr_L2_g0.1.paper.free_td_equals_core	True	runs/step5a_all.json
+step5a.lwr_L2_g0.1.paper.witness_valid_of	44/44	runs/step5a_all.json
+step5a.lwr_L2_g0.1.paper.exhaustive_agree_of	67/67	runs/step5a_all.json
+step5a.lwr_L2_g0.1.paper.origins_compared	22	runs/step5a_all.json
+step5a.lwr_L2_g0.1.paper.origins_latest_changed	22	runs/step5a_all.json
+step5a.lwr_L2_g0.1.paper.latest_change_min_s	-4172	runs/step5a_all.json
+step5a.lwr_L2_g0.1.paper.latest_change_max_s	-8	runs/step5a_all.json
+step5a.lwr_L2_g0.1.paper.latest.baker left	19:10:55	runs/step5a_all.json
+step5a.lwr_L2_g0.1.paper.change_s.baker left	-1017	runs/step5a_all.json
+step5a.lwr_L2_g0.1.paper.latest.baker right	19:21:47	runs/step5a_all.json
+step5a.lwr_L2_g0.1.paper.change_s.baker right	-381	runs/step5a_all.json
+step5a.lwr_L2_g0.1.paper.latest.bypass 0: source -> lahainaluna	19:29:40	runs/step5a_all.json
+step5a.lwr_L2_g0.1.paper.change_s.bypass 0: source -> lahainaluna	-16	runs/step5a_all.json
+step5a.lwr_L2_g0.1.paper.latest.canal	19:27:31	runs/step5a_all.json
+step5a.lwr_L2_g0.1.paper.change_s.canal	-134	runs/step5a_all.json
+step5a.lwr_L2_g0.1.paper.latest.dirt road	19:12:26	runs/step5a_all.json
+step5a.lwr_L2_g0.1.paper.change_s.dirt road	-1015	runs/step5a_all.json
+step5a.lwr_L2_g0.1.paper.latest.front 0: source -> prison	19:29:37	runs/step5a_all.json
+step5a.lwr_L2_g0.1.paper.change_s.front 0: source -> prison	-19	runs/step5a_all.json
+step5a.lwr_L2_g0.1.paper.latest.hale	19:25:30	runs/step5a_all.json
+step5a.lwr_L2_g0.1.paper.change_s.hale	-240	runs/step5a_all.json
+step5a.lwr_L2_g0.1.paper.latest.hwy30 0: source -> prison	19:29:47	runs/step5a_all.json
+step5a.lwr_L2_g0.1.paper.change_s.hwy30 0: source -> prison	-9	runs/step5a_all.json
+step5a.lwr_L2_g0.1.paper.latest.kahoma village way	19:24:32	runs/step5a_all.json
+step5a.lwr_L2_g0.1.paper.change_s.kahoma village way	-230	runs/step5a_all.json
+step5a.lwr_L2_g0.1.paper.latest.kale	18:32:13	runs/step5a_all.json
+step5a.lwr_L2_g0.1.paper.change_s.kale	-3371	runs/step5a_all.json
+step5a.lwr_L2_g0.1.paper.latest.kalena	18:54:10	runs/step5a_all.json
+step5a.lwr_L2_g0.1.paper.change_s.kalena	-2100	runs/step5a_all.json
+step5a.lwr_L2_g0.1.paper.latest.komo mai	19:29:17	runs/step5a_all.json
+step5a.lwr_L2_g0.1.paper.change_s.komo mai	-8	runs/step5a_all.json
+step5a.lwr_L2_g0.1.paper.latest.kuhua	19:09:58	runs/step5a_all.json
+step5a.lwr_L2_g0.1.paper.change_s.kuhua	-1077	runs/step5a_all.json
+step5a.lwr_L2_g0.1.paper.latest.lahainaluna right 10: bypass <- source	14:54:20	runs/step5a_all.json
+step5a.lwr_L2_g0.1.paper.change_s.lahainaluna right 10: bypass <- source	-37	runs/step5a_all.json
+step5a.lwr_L2_g0.1.paper.latest.luakini down	19:05:15	runs/step5a_all.json
+step5a.lwr_L2_g0.1.paper.change_s.luakini down	-1435	runs/step5a_all.json
+step5a.lwr_L2_g0.1.paper.latest.luakini up	19:05:15	runs/step5a_all.json
+step5a.lwr_L2_g0.1.paper.change_s.luakini up	-1435	runs/step5a_all.json
+step5a.lwr_L2_g0.1.paper.latest.panaewa	19:22:06	runs/step5a_all.json
+step5a.lwr_L2_g0.1.paper.change_s.panaewa	-406	runs/step5a_all.json
+step5a.lwr_L2_g0.1.paper.latest.paunau	18:19:07	runs/step5a_all.json
+step5a.lwr_L2_g0.1.paper.change_s.paunau	-4172	runs/step5a_all.json
+step5a.lwr_L2_g0.1.paper.latest.pauoa	18:59:06	runs/step5a_all.json
+step5a.lwr_L2_g0.1.paper.change_s.pauoa	-1741	runs/step5a_all.json
+step5a.lwr_L2_g0.1.paper.latest.puanoa	19:26:31	runs/step5a_all.json
+step5a.lwr_L2_g0.1.paper.change_s.puanoa	-75	runs/step5a_all.json
+step5a.lwr_L2_g0.1.paper.latest.wahie	18:34:23	runs/step5a_all.json
+step5a.lwr_L2_g0.1.paper.change_s.wahie	-3258	runs/step5a_all.json
+step5a.lwr_L2_g0.1.paper.latest.wainee 0: source -> prison	19:29:34	runs/step5a_all.json
+step5a.lwr_L2_g0.1.paper.change_s.wainee 0: source -> prison	-22	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.lwr_wall_s	1324	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.cars_exited_cum.AM Base	4815.7	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.cars_exited_cum.AM 2	1859.8	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.cars_exited_cum.AM 3	1129.2	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.cars_exited_cum.PM Base	1029.6	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.cars_exited_cum.PM 2	2374.7	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.cars_exited_cum.PM 3	238.5	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.cars_exited_cum.PM 4	373.1	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.cars_exited_cum.PM 5	11535.7	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.probe_raw_fifo.violations	54	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.probe_raw_fifo.max_s	14.4	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.probe_raw_fifo.edges	7	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.probe_raw_fifo.probes	239097	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.fifo.edges_adjusted	12	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.fifo.edges_with_entries_not_arriving_by_1930	105	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.fifo.seconds_adjusted	4395	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.fifo.max_adjust_s	1701	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.edges_ever_slower_than_free	115	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.max_extra_travel_edge	kalena	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.max_extra_travel_s	5966	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.edges_with_entries_not_arriving_by_1930	105	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.max_travel_s.kalena	5994	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.free_s.kalena	28	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.max_travel_s.paunau	5933	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.free_s.paunau	33	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.max_travel_s.kale	3926	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.free_s.kale	33	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.max_travel_s.front 3: dickenson -> lahainaluna	5561	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.free_s.front 3: dickenson -> lahainaluna	29	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.max_travel_s.hwy30 7: front -> exit	2	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.free_s.hwy30 7: front -> exit	1	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.early.solve_ms	0.74	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.early.free_td_equals_core	True	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.early.witness_valid_of	40/40	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.early.exhaustive_agree_of	64/64	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.early.origins_compared	20	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.early.origins_latest_changed	18	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.early.latest_change_min_s	-6012	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.early.latest_change_max_s	0	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.early.latest.baker left	18:45:55	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.early.change_s.baker left	-652	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.early.latest.baker right	18:38:45	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.early.change_s.baker right	-1051	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.early.latest.bypass 0: source -> lahainaluna	15:21:40	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.early.change_s.bypass 0: source -> lahainaluna	-17	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.early.latest.canal	17:07:56	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.early.change_s.canal	-110	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.early.latest.dirt road	none	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.early.change_s.dirt road	none	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.early.latest.front 0: source -> prison	18:59:45	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.early.change_s.front 0: source -> prison	-10	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.early.latest.hale	19:27:08	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.early.change_s.hale	-142	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.early.latest.hwy30 0: source -> prison	17:36:57	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.early.change_s.hwy30 0: source -> prison	0	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.early.latest.kahoma village way	18:48:55	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.early.change_s.kahoma village way	-485	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.early.latest.kale	15:13:23	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.early.change_s.kale	-3937	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.early.latest.kalena	14:38:12	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.early.change_s.kalena	-6012	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.early.latest.komo mai	18:56:26	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.early.change_s.komo mai	0	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.early.latest.kuhua	16:15:42	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.early.change_s.kuhua	-900	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.early.latest.lahainaluna right 10: bypass <- source	15:21:55	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.early.change_s.lahainaluna right 10: bypass <- source	-2	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.early.latest.luakini down	16:29:51	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.early.change_s.luakini down	-357	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.early.latest.luakini up	16:29:51	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.early.change_s.luakini up	-357	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.early.latest.panaewa	none	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.early.change_s.panaewa	none	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.early.latest.paunau	14:49:34	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.early.change_s.paunau	-5351	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.early.latest.pauoa	15:48:58	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.early.change_s.pauoa	-1819	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.early.latest.puanoa	18:56:58	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.early.change_s.puanoa	-38	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.early.latest.wahie	17:57:35	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.early.change_s.wahie	-3503	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.early.latest.wainee 0: source -> prison	19:29:48	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.early.change_s.wainee 0: source -> prison	-8	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.late.solve_ms	0.81	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.late.free_td_equals_core	True	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.late.witness_valid_of	44/44	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.late.exhaustive_agree_of	69/69	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.late.origins_compared	21	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.late.origins_latest_changed	20	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.late.latest_change_min_s	-5581	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.late.latest_change_max_s	0	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.late.latest.baker left	18:45:55	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.late.change_s.baker left	-718	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.late.latest.baker right	18:38:45	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.late.change_s.baker right	-1122	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.late.latest.bypass 0: source -> lahainaluna	19:29:40	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.late.change_s.bypass 0: source -> lahainaluna	-16	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.late.latest.canal	18:57:52	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.late.change_s.canal	-114	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.late.latest.dirt road	none	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.late.change_s.dirt road	none	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.late.latest.front 0: source -> prison	19:13:45	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.late.change_s.front 0: source -> prison	-10	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.late.latest.hale	19:27:08	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.late.change_s.hale	-142	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.late.latest.hwy30 0: source -> prison	17:53:57	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.late.change_s.hwy30 0: source -> prison	0	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.late.latest.kahoma village way	18:48:55	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.late.change_s.kahoma village way	-489	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.late.latest.kale	15:13:23	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.late.change_s.kale	-3937	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.late.latest.kalena	14:45:23	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.late.change_s.kalena	-5581	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.late.latest.komo mai	19:29:17	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.late.change_s.komo mai	-8	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.late.latest.kuhua	16:17:42	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.late.change_s.kuhua	-900	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.late.latest.lahainaluna right 10: bypass <- source	15:25:55	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.late.change_s.lahainaluna right 10: bypass <- source	-2	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.late.latest.luakini down	16:29:53	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.late.change_s.luakini down	-355	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.late.latest.luakini up	16:29:53	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.late.change_s.luakini up	-355	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.late.latest.panaewa	18:21:16	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.late.change_s.panaewa	-2165	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.late.latest.paunau	14:49:34	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.late.change_s.paunau	-5351	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.late.latest.pauoa	15:48:58	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.late.change_s.pauoa	-1819	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.late.latest.puanoa	18:56:58	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.late.change_s.puanoa	-38	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.late.latest.wahie	18:09:14	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.late.change_s.wahie	-2968	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.late.latest.wainee 0: source -> prison	19:29:48	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.late.change_s.wainee 0: source -> prison	-8	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.paper.solve_ms	1.13	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.paper.free_td_equals_core	True	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.paper.witness_valid_of	44/44	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.paper.exhaustive_agree_of	67/67	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.paper.origins_compared	22	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.paper.origins_latest_changed	22	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.paper.latest_change_min_s	-4154	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.paper.latest_change_max_s	-8	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.paper.latest.baker left	19:15:48	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.paper.change_s.baker left	-724	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.paper.latest.baker right	19:22:35	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.paper.change_s.baker right	-333	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.paper.latest.bypass 0: source -> lahainaluna	19:29:40	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.paper.change_s.bypass 0: source -> lahainaluna	-16	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.paper.latest.canal	19:27:43	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.paper.change_s.canal	-122	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.paper.latest.dirt road	19:12:26	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.paper.change_s.dirt road	-1015	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.paper.latest.front 0: source -> prison	19:29:38	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.paper.change_s.front 0: source -> prison	-18	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.paper.latest.hale	19:27:08	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.paper.change_s.hale	-142	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.paper.latest.hwy30 0: source -> prison	19:29:47	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.paper.change_s.hwy30 0: source -> prison	-9	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.paper.latest.kahoma village way	19:25:04	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.paper.change_s.kahoma village way	-198	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.paper.latest.kale	18:32:56	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.paper.change_s.kale	-3328	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.paper.latest.kalena	18:54:10	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.paper.change_s.kalena	-2100	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.paper.latest.komo mai	19:29:17	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.paper.change_s.komo mai	-8	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.paper.latest.kuhua	19:10:40	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.paper.change_s.kuhua	-1035	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.paper.latest.lahainaluna right 10: bypass <- source	14:54:20	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.paper.change_s.lahainaluna right 10: bypass <- source	-37	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.paper.latest.luakini down	19:06:51	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.paper.change_s.luakini down	-1339	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.paper.latest.luakini up	19:06:51	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.paper.change_s.luakini up	-1339	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.paper.latest.panaewa	19:23:16	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.paper.change_s.panaewa	-336	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.paper.latest.paunau	18:19:25	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.paper.change_s.paunau	-4154	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.paper.latest.pauoa	18:59:49	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.paper.change_s.pauoa	-1698	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.paper.latest.puanoa	19:26:51	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.paper.change_s.puanoa	-55	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.paper.latest.wahie	18:39:02	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.paper.change_s.wahie	-2979	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.paper.latest.wainee 0: source -> prison	19:29:48	runs/step5a_all.json
+step5a.lwr_L3_g0.0375.paper.change_s.wainee 0: source -> prison	-8	runs/step5a_all.json
+step5a.lwr_L3_g0.1.lwr_wall_s	1346	runs/step5a_all.json
+step5a.lwr_L3_g0.1.cars_exited_cum.AM Base	4815.7	runs/step5a_all.json
+step5a.lwr_L3_g0.1.cars_exited_cum.AM 2	1859.8	runs/step5a_all.json
+step5a.lwr_L3_g0.1.cars_exited_cum.AM 3	1129.2	runs/step5a_all.json
+step5a.lwr_L3_g0.1.cars_exited_cum.PM Base	1029.6	runs/step5a_all.json
+step5a.lwr_L3_g0.1.cars_exited_cum.PM 2	2788.7	runs/step5a_all.json
+step5a.lwr_L3_g0.1.cars_exited_cum.PM 3	318.1	runs/step5a_all.json
+step5a.lwr_L3_g0.1.cars_exited_cum.PM 4	499.6	runs/step5a_all.json
+step5a.lwr_L3_g0.1.cars_exited_cum.PM 5	11959.4	runs/step5a_all.json
+step5a.lwr_L3_g0.1.probe_raw_fifo.violations	52	runs/step5a_all.json
+step5a.lwr_L3_g0.1.probe_raw_fifo.max_s	14.4	runs/step5a_all.json
+step5a.lwr_L3_g0.1.probe_raw_fifo.edges	8	runs/step5a_all.json
+step5a.lwr_L3_g0.1.probe_raw_fifo.probes	238880	runs/step5a_all.json
+step5a.lwr_L3_g0.1.fifo.edges_adjusted	12	runs/step5a_all.json
+step5a.lwr_L3_g0.1.fifo.edges_with_entries_not_arriving_by_1930	105	runs/step5a_all.json
+step5a.lwr_L3_g0.1.fifo.seconds_adjusted	4697	runs/step5a_all.json
+step5a.lwr_L3_g0.1.fifo.max_adjust_s	1701	runs/step5a_all.json
+step5a.lwr_L3_g0.1.edges_ever_slower_than_free	115	runs/step5a_all.json
+step5a.lwr_L3_g0.1.max_extra_travel_edge	paunau	runs/step5a_all.json
+step5a.lwr_L3_g0.1.max_extra_travel_s	6273	runs/step5a_all.json
+step5a.lwr_L3_g0.1.edges_with_entries_not_arriving_by_1930	105	runs/step5a_all.json
+step5a.lwr_L3_g0.1.max_travel_s.kalena	6115	runs/step5a_all.json
+step5a.lwr_L3_g0.1.free_s.kalena	28	runs/step5a_all.json
+step5a.lwr_L3_g0.1.max_travel_s.paunau	6306	runs/step5a_all.json
+step5a.lwr_L3_g0.1.free_s.paunau	33	runs/step5a_all.json
+step5a.lwr_L3_g0.1.max_travel_s.kale	4784	runs/step5a_all.json
+step5a.lwr_L3_g0.1.free_s.kale	33	runs/step5a_all.json
+step5a.lwr_L3_g0.1.max_travel_s.front 3: dickenson -> lahainaluna	5617	runs/step5a_all.json
+step5a.lwr_L3_g0.1.free_s.front 3: dickenson -> lahainaluna	29	runs/step5a_all.json
+step5a.lwr_L3_g0.1.max_travel_s.hwy30 7: front -> exit	2	runs/step5a_all.json
+step5a.lwr_L3_g0.1.free_s.hwy30 7: front -> exit	1	runs/step5a_all.json
+step5a.lwr_L3_g0.1.early.solve_ms	0.74	runs/step5a_all.json
+step5a.lwr_L3_g0.1.early.free_td_equals_core	True	runs/step5a_all.json
+step5a.lwr_L3_g0.1.early.witness_valid_of	40/40	runs/step5a_all.json
+step5a.lwr_L3_g0.1.early.exhaustive_agree_of	64/64	runs/step5a_all.json
+step5a.lwr_L3_g0.1.early.origins_compared	20	runs/step5a_all.json
+step5a.lwr_L3_g0.1.early.origins_latest_changed	19	runs/step5a_all.json
+step5a.lwr_L3_g0.1.early.latest_change_min_s	-6012	runs/step5a_all.json
+step5a.lwr_L3_g0.1.early.latest_change_max_s	0	runs/step5a_all.json
+step5a.lwr_L3_g0.1.early.latest.baker left	18:45:40	runs/step5a_all.json
+step5a.lwr_L3_g0.1.early.change_s.baker left	-667	runs/step5a_all.json
+step5a.lwr_L3_g0.1.early.latest.baker right	18:38:13	runs/step5a_all.json
+step5a.lwr_L3_g0.1.early.change_s.baker right	-1083	runs/step5a_all.json
+step5a.lwr_L3_g0.1.early.latest.bypass 0: source -> lahainaluna	15:21:40	runs/step5a_all.json
+step5a.lwr_L3_g0.1.early.change_s.bypass 0: source -> lahainaluna	-17	runs/step5a_all.json
+step5a.lwr_L3_g0.1.early.latest.canal	17:07:41	runs/step5a_all.json
+step5a.lwr_L3_g0.1.early.change_s.canal	-125	runs/step5a_all.json
+step5a.lwr_L3_g0.1.early.latest.dirt road	none	runs/step5a_all.json
+step5a.lwr_L3_g0.1.early.change_s.dirt road	none	runs/step5a_all.json
+step5a.lwr_L3_g0.1.early.latest.front 0: source -> prison	18:59:44	runs/step5a_all.json
+step5a.lwr_L3_g0.1.early.change_s.front 0: source -> prison	-11	runs/step5a_all.json
+step5a.lwr_L3_g0.1.early.latest.hale	19:25:31	runs/step5a_all.json
+step5a.lwr_L3_g0.1.early.change_s.hale	-239	runs/step5a_all.json
+step5a.lwr_L3_g0.1.early.latest.hwy30 0: source -> prison	17:36:56	runs/step5a_all.json
+step5a.lwr_L3_g0.1.early.change_s.hwy30 0: source -> prison	-1	runs/step5a_all.json
+step5a.lwr_L3_g0.1.early.latest.kahoma village way	18:48:43	runs/step5a_all.json
+step5a.lwr_L3_g0.1.early.change_s.kahoma village way	-497	runs/step5a_all.json
+step5a.lwr_L3_g0.1.early.latest.kale	15:05:47	runs/step5a_all.json
+step5a.lwr_L3_g0.1.early.change_s.kale	-4393	runs/step5a_all.json
+step5a.lwr_L3_g0.1.early.latest.kalena	14:38:12	runs/step5a_all.json
+step5a.lwr_L3_g0.1.early.change_s.kalena	-6012	runs/step5a_all.json
+step5a.lwr_L3_g0.1.early.latest.komo mai	18:56:26	runs/step5a_all.json
+step5a.lwr_L3_g0.1.early.change_s.komo mai	0	runs/step5a_all.json
+step5a.lwr_L3_g0.1.early.latest.kuhua	16:06:35	runs/step5a_all.json
+step5a.lwr_L3_g0.1.early.change_s.kuhua	-1447	runs/step5a_all.json
+step5a.lwr_L3_g0.1.early.latest.lahainaluna right 10: bypass <- source	15:21:55	runs/step5a_all.json
+step5a.lwr_L3_g0.1.early.change_s.lahainaluna right 10: bypass <- source	-2	runs/step5a_all.json
+step5a.lwr_L3_g0.1.early.latest.luakini down	16:25:36	runs/step5a_all.json
+step5a.lwr_L3_g0.1.early.change_s.luakini down	-612	runs/step5a_all.json
+step5a.lwr_L3_g0.1.early.latest.luakini up	16:25:36	runs/step5a_all.json
+step5a.lwr_L3_g0.1.early.change_s.luakini up	-612	runs/step5a_all.json
+step5a.lwr_L3_g0.1.early.latest.panaewa	none	runs/step5a_all.json
+step5a.lwr_L3_g0.1.early.change_s.panaewa	none	runs/step5a_all.json
+step5a.lwr_L3_g0.1.early.latest.paunau	14:45:17	runs/step5a_all.json
+step5a.lwr_L3_g0.1.early.change_s.paunau	-5608	runs/step5a_all.json
+step5a.lwr_L3_g0.1.early.latest.pauoa	15:38:32	runs/step5a_all.json
+step5a.lwr_L3_g0.1.early.change_s.pauoa	-2445	runs/step5a_all.json
+step5a.lwr_L3_g0.1.early.latest.puanoa	18:56:58	runs/step5a_all.json
+step5a.lwr_L3_g0.1.early.change_s.puanoa	-38	runs/step5a_all.json
+step5a.lwr_L3_g0.1.early.latest.wahie	17:55:50	runs/step5a_all.json
+step5a.lwr_L3_g0.1.early.change_s.wahie	-3608	runs/step5a_all.json
+step5a.lwr_L3_g0.1.early.latest.wainee 0: source -> prison	19:29:34	runs/step5a_all.json
+step5a.lwr_L3_g0.1.early.change_s.wainee 0: source -> prison	-22	runs/step5a_all.json
+step5a.lwr_L3_g0.1.late.solve_ms	0.81	runs/step5a_all.json
+step5a.lwr_L3_g0.1.late.free_td_equals_core	True	runs/step5a_all.json
+step5a.lwr_L3_g0.1.late.witness_valid_of	44/44	runs/step5a_all.json
+step5a.lwr_L3_g0.1.late.exhaustive_agree_of	69/69	runs/step5a_all.json
+step5a.lwr_L3_g0.1.late.origins_compared	21	runs/step5a_all.json
+step5a.lwr_L3_g0.1.late.origins_latest_changed	21	runs/step5a_all.json
+step5a.lwr_L3_g0.1.late.latest_change_min_s	-5608	runs/step5a_all.json
+step5a.lwr_L3_g0.1.late.latest_change_max_s	-1	runs/step5a_all.json
+step5a.lwr_L3_g0.1.late.latest.baker left	18:45:40	runs/step5a_all.json
+step5a.lwr_L3_g0.1.late.change_s.baker left	-733	runs/step5a_all.json
+step5a.lwr_L3_g0.1.late.latest.baker right	18:38:13	runs/step5a_all.json
+step5a.lwr_L3_g0.1.late.change_s.baker right	-1154	runs/step5a_all.json
+step5a.lwr_L3_g0.1.late.latest.bypass 0: source -> lahainaluna	19:29:40	runs/step5a_all.json
+step5a.lwr_L3_g0.1.late.change_s.bypass 0: source -> lahainaluna	-16	runs/step5a_all.json
+step5a.lwr_L3_g0.1.late.latest.canal	18:57:41	runs/step5a_all.json
+step5a.lwr_L3_g0.1.late.change_s.canal	-125	runs/step5a_all.json
+step5a.lwr_L3_g0.1.late.latest.dirt road	none	runs/step5a_all.json
+step5a.lwr_L3_g0.1.late.change_s.dirt road	none	runs/step5a_all.json
+step5a.lwr_L3_g0.1.late.latest.front 0: source -> prison	19:13:44	runs/step5a_all.json
+step5a.lwr_L3_g0.1.late.change_s.front 0: source -> prison	-11	runs/step5a_all.json
+step5a.lwr_L3_g0.1.late.latest.hale	19:25:31	runs/step5a_all.json
+step5a.lwr_L3_g0.1.late.change_s.hale	-239	runs/step5a_all.json
+step5a.lwr_L3_g0.1.late.latest.hwy30 0: source -> prison	17:53:56	runs/step5a_all.json
+step5a.lwr_L3_g0.1.late.change_s.hwy30 0: source -> prison	-1	runs/step5a_all.json
+step5a.lwr_L3_g0.1.late.latest.kahoma village way	18:48:43	runs/step5a_all.json
+step5a.lwr_L3_g0.1.late.change_s.kahoma village way	-501	runs/step5a_all.json
+step5a.lwr_L3_g0.1.late.latest.kale	15:05:47	runs/step5a_all.json
+step5a.lwr_L3_g0.1.late.change_s.kale	-4393	runs/step5a_all.json
+step5a.lwr_L3_g0.1.late.latest.kalena	14:45:23	runs/step5a_all.json
+step5a.lwr_L3_g0.1.late.change_s.kalena	-5581	runs/step5a_all.json
+step5a.lwr_L3_g0.1.late.latest.komo mai	19:29:17	runs/step5a_all.json
+step5a.lwr_L3_g0.1.late.change_s.komo mai	-8	runs/step5a_all.json
+step5a.lwr_L3_g0.1.late.latest.kuhua	16:08:37	runs/step5a_all.json
+step5a.lwr_L3_g0.1.late.change_s.kuhua	-1445	runs/step5a_all.json
+step5a.lwr_L3_g0.1.late.latest.lahainaluna right 10: bypass <- source	15:25:55	runs/step5a_all.json
+step5a.lwr_L3_g0.1.late.change_s.lahainaluna right 10: bypass <- source	-2	runs/step5a_all.json
+step5a.lwr_L3_g0.1.late.latest.luakini down	16:27:46	runs/step5a_all.json
+step5a.lwr_L3_g0.1.late.change_s.luakini down	-482	runs/step5a_all.json
+step5a.lwr_L3_g0.1.late.latest.luakini up	16:27:46	runs/step5a_all.json
+step5a.lwr_L3_g0.1.late.change_s.luakini up	-482	runs/step5a_all.json
+step5a.lwr_L3_g0.1.late.latest.panaewa	18:19:47	runs/step5a_all.json
+step5a.lwr_L3_g0.1.late.change_s.panaewa	-2254	runs/step5a_all.json
+step5a.lwr_L3_g0.1.late.latest.paunau	14:45:17	runs/step5a_all.json
+step5a.lwr_L3_g0.1.late.change_s.paunau	-5608	runs/step5a_all.json
+step5a.lwr_L3_g0.1.late.latest.pauoa	15:38:32	runs/step5a_all.json
+step5a.lwr_L3_g0.1.late.change_s.pauoa	-2445	runs/step5a_all.json
+step5a.lwr_L3_g0.1.late.latest.puanoa	18:56:58	runs/step5a_all.json
+step5a.lwr_L3_g0.1.late.change_s.puanoa	-38	runs/step5a_all.json
+step5a.lwr_L3_g0.1.late.latest.wahie	18:06:20	runs/step5a_all.json
+step5a.lwr_L3_g0.1.late.change_s.wahie	-3142	runs/step5a_all.json
+step5a.lwr_L3_g0.1.late.latest.wainee 0: source -> prison	19:29:34	runs/step5a_all.json
+step5a.lwr_L3_g0.1.late.change_s.wainee 0: source -> prison	-22	runs/step5a_all.json
+step5a.lwr_L3_g0.1.paper.solve_ms	1.14	runs/step5a_all.json
+step5a.lwr_L3_g0.1.paper.free_td_equals_core	True	runs/step5a_all.json
+step5a.lwr_L3_g0.1.paper.witness_valid_of	44/44	runs/step5a_all.json
+step5a.lwr_L3_g0.1.paper.exhaustive_agree_of	67/67	runs/step5a_all.json
+step5a.lwr_L3_g0.1.paper.origins_compared	22	runs/step5a_all.json
+step5a.lwr_L3_g0.1.paper.origins_latest_changed	22	runs/step5a_all.json
+step5a.lwr_L3_g0.1.paper.latest_change_min_s	-4172	runs/step5a_all.json
+step5a.lwr_L3_g0.1.paper.latest_change_max_s	-8	runs/step5a_all.json
+step5a.lwr_L3_g0.1.paper.latest.baker left	19:15:34	runs/step5a_all.json
+step5a.lwr_L3_g0.1.paper.change_s.baker left	-738	runs/step5a_all.json
+step5a.lwr_L3_g0.1.paper.latest.baker right	19:22:22	runs/step5a_all.json
+step5a.lwr_L3_g0.1.paper.change_s.baker right	-346	runs/step5a_all.json
+step5a.lwr_L3_g0.1.paper.latest.bypass 0: source -> lahainaluna	19:29:40	runs/step5a_all.json
+step5a.lwr_L3_g0.1.paper.change_s.bypass 0: source -> lahainaluna	-16	runs/step5a_all.json
+step5a.lwr_L3_g0.1.paper.latest.canal	19:27:32	runs/step5a_all.json
+step5a.lwr_L3_g0.1.paper.change_s.canal	-133	runs/step5a_all.json
+step5a.lwr_L3_g0.1.paper.latest.dirt road	19:12:26	runs/step5a_all.json
+step5a.lwr_L3_g0.1.paper.change_s.dirt road	-1015	runs/step5a_all.json
+step5a.lwr_L3_g0.1.paper.latest.front 0: source -> prison	19:29:37	runs/step5a_all.json
+step5a.lwr_L3_g0.1.paper.change_s.front 0: source -> prison	-19	runs/step5a_all.json
+step5a.lwr_L3_g0.1.paper.latest.hale	19:25:31	runs/step5a_all.json
+step5a.lwr_L3_g0.1.paper.change_s.hale	-239	runs/step5a_all.json
+step5a.lwr_L3_g0.1.paper.latest.hwy30 0: source -> prison	19:29:47	runs/step5a_all.json
+step5a.lwr_L3_g0.1.paper.change_s.hwy30 0: source -> prison	-9	runs/step5a_all.json
+step5a.lwr_L3_g0.1.paper.latest.kahoma village way	19:24:56	runs/step5a_all.json
+step5a.lwr_L3_g0.1.paper.change_s.kahoma village way	-206	runs/step5a_all.json
+step5a.lwr_L3_g0.1.paper.latest.kale	18:32:21	runs/step5a_all.json
+step5a.lwr_L3_g0.1.paper.change_s.kale	-3363	runs/step5a_all.json
+step5a.lwr_L3_g0.1.paper.latest.kalena	18:54:10	runs/step5a_all.json
+step5a.lwr_L3_g0.1.paper.change_s.kalena	-2100	runs/step5a_all.json
+step5a.lwr_L3_g0.1.paper.latest.komo mai	19:29:17	runs/step5a_all.json
+step5a.lwr_L3_g0.1.paper.change_s.komo mai	-8	runs/step5a_all.json
+step5a.lwr_L3_g0.1.paper.latest.kuhua	19:10:06	runs/step5a_all.json
+step5a.lwr_L3_g0.1.paper.change_s.kuhua	-1069	runs/step5a_all.json
+step5a.lwr_L3_g0.1.paper.latest.lahainaluna right 10: bypass <- source	14:54:20	runs/step5a_all.json
+step5a.lwr_L3_g0.1.paper.change_s.lahainaluna right 10: bypass <- source	-37	runs/step5a_all.json
+step5a.lwr_L3_g0.1.paper.latest.luakini down	19:05:24	runs/step5a_all.json
+step5a.lwr_L3_g0.1.paper.change_s.luakini down	-1426	runs/step5a_all.json
+step5a.lwr_L3_g0.1.paper.latest.luakini up	19:05:24	runs/step5a_all.json
+step5a.lwr_L3_g0.1.paper.change_s.luakini up	-1426	runs/step5a_all.json
+step5a.lwr_L3_g0.1.paper.latest.panaewa	19:22:11	runs/step5a_all.json
+step5a.lwr_L3_g0.1.paper.change_s.panaewa	-401	runs/step5a_all.json
+step5a.lwr_L3_g0.1.paper.latest.paunau	18:19:07	runs/step5a_all.json
+step5a.lwr_L3_g0.1.paper.change_s.paunau	-4172	runs/step5a_all.json
+step5a.lwr_L3_g0.1.paper.latest.pauoa	18:59:15	runs/step5a_all.json
+step5a.lwr_L3_g0.1.paper.change_s.pauoa	-1732	runs/step5a_all.json
+step5a.lwr_L3_g0.1.paper.latest.puanoa	19:26:51	runs/step5a_all.json
+step5a.lwr_L3_g0.1.paper.change_s.puanoa	-55	runs/step5a_all.json
+step5a.lwr_L3_g0.1.paper.latest.wahie	18:36:11	runs/step5a_all.json
+step5a.lwr_L3_g0.1.paper.change_s.wahie	-3150	runs/step5a_all.json
+step5a.lwr_L3_g0.1.paper.latest.wainee 0: source -> prison	19:29:34	runs/step5a_all.json
+step5a.lwr_L3_g0.1.paper.change_s.wainee 0: source -> prison	-22	runs/step5a_all.json
+exhaustive_full_td.early.seconds_checked	673222	runs/exhaustive_full_td.json
+exhaustive_full_td.early.all_equal	True	runs/exhaustive_full_td.json
+exhaustive_full_td.late.seconds_checked	673222	runs/exhaustive_full_td.json
+exhaustive_full_td.late.all_equal	True	runs/exhaustive_full_td.json
+step5c.free_speed_identical_by_construction	True	runs/step5c.json
+step5c.g0.0375_cars_exited_PM2_4_2lanes	2810.7	runs/step5c.json
+step5c.g0.0375_cars_exited_PM2_4_3lanes	2986.3	runs/step5c.json
+step5c.g0.0375_cars_exited_PM2_4_diff	175.6	runs/step5c.json
+step5c.g0.0375_cars_exited_PM5_ext_diff	147.9	runs/step5c.json
+step5c.g0.0375_hwy30_7_max_travel_s_2lanes	2	runs/step5c.json
+step5c.g0.0375_hwy30_7_max_travel_s_3lanes	2	runs/step5c.json
+step5c.g0.0375_early_origins_changed	8	runs/step5c.json
+step5c.g0.0375_early_total_measure_change_s	1229	runs/step5c.json
+step5c.g0.0375_late_origins_changed	8	runs/step5c.json
+step5c.g0.0375_late_total_measure_change_s	943	runs/step5c.json
+step5c.g0.0375_paper_origins_changed	12	runs/step5c.json
+step5c.g0.0375_paper_total_measure_change_s	315	runs/step5c.json
+step5c.g0.1_cars_exited_PM2_4_2lanes	2921.5	runs/step5c.json
+step5c.g0.1_cars_exited_PM2_4_3lanes	3606.5	runs/step5c.json
+step5c.g0.1_cars_exited_PM2_4_diff	684.9	runs/step5c.json
+step5c.g0.1_cars_exited_PM5_ext_diff	76.1	runs/step5c.json
+step5c.g0.1_hwy30_7_max_travel_s_2lanes	2	runs/step5c.json
+step5c.g0.1_hwy30_7_max_travel_s_3lanes	2	runs/step5c.json
+step5c.g0.1_early_origins_changed	13	runs/step5c.json
+step5c.g0.1_early_total_measure_change_s	3360	runs/step5c.json
+step5c.g0.1_late_origins_changed	14	runs/step5c.json
+step5c.g0.1_late_total_measure_change_s	2900	runs/step5c.json
+step5c.g0.1_paper_origins_changed	13	runs/step5c.json
+step5c.g0.1_paper_total_measure_change_s	516	runs/step5c.json

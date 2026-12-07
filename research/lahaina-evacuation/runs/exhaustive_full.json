@@ -1,0 +1,606 @@
+{
+ "early": {
+  "seconds_checked": 673222,
+  "all_equal": true,
+  "wall_s": 82.03062033653259,
+  "origins": {
+   "baker left": {
+    "equal": true,
+    "exhaustive": [
+     [
+      0,
+      28607
+     ]
+    ]
+   },
+   "baker right": {
+    "equal": true,
+    "exhaustive": [
+     [
+      0,
+      28576
+     ]
+    ]
+   },
+   "bypass 0: source -> lahainaluna": {
+    "equal": true,
+    "exhaustive": [
+     [
+      0,
+      15717
+     ]
+    ]
+   },
+   "canal": {
+    "equal": true,
+    "exhaustive": [
+     [
+      0,
+      22186
+     ]
+    ]
+   },
+   "dirt road": {
+    "equal": true,
+    "exhaustive": []
+   },
+   "front 0: source -> prison": {
+    "equal": true,
+    "exhaustive": [
+     [
+      0,
+      28795
+     ]
+    ]
+   },
+   "hale": {
+    "equal": true,
+    "exhaustive": [
+     [
+      0,
+      30570
+     ]
+    ]
+   },
+   "hwy30 0: source -> prison": {
+    "equal": true,
+    "exhaustive": [
+     [
+      0,
+      23817
+     ]
+    ]
+   },
+   "kahoma village way": {
+    "equal": true,
+    "exhaustive": [
+     [
+      0,
+      28620
+     ]
+    ]
+   },
+   "kale": {
+    "equal": true,
+    "exhaustive": [
+     [
+      0,
+      19140
+     ]
+    ]
+   },
+   "kalena": {
+    "equal": true,
+    "exhaustive": [
+     [
+      0,
+      19104
+     ]
+    ]
+   },
+   "komo mai": {
+    "equal": true,
+    "exhaustive": [
+     [
+      0,
+      28586
+     ]
+    ]
+   },
+   "kuhua": {
+    "equal": true,
+    "exhaustive": [
+     [
+      0,
+      19842
+     ]
+    ]
+   },
+   "lahainaluna right 10: bypass <- source": {
+    "equal": true,
+    "exhaustive": [
+     [
+      0,
+      15717
+     ]
+    ]
+   },
+   "luakini down": {
+    "equal": true,
+    "exhaustive": [
+     [
+      0,
+      20148
+     ]
+    ]
+   },
+   "luakini up": {
+    "equal": true,
+    "exhaustive": [
+     [
+      0,
+      20148
+     ]
+    ]
+   },
+   "panaewa": {
+    "equal": true,
+    "exhaustive": []
+   },
+   "paunau": {
+    "equal": true,
+    "exhaustive": [
+     [
+      0,
+      19125
+     ]
+    ]
+   },
+   "pauoa": {
+    "equal": true,
+    "exhaustive": [
+     [
+      0,
+      19157
+     ]
+    ]
+   },
+   "puanoa": {
+    "equal": true,
+    "exhaustive": [
+     [
+      0,
+      28656
+     ]
+    ]
+   },
+   "wahie": {
+    "equal": true,
+    "exhaustive": [
+     [
+      0,
+      28558
+     ]
+    ]
+   },
+   "wainee 0: source -> prison": {
+    "equal": true,
+    "exhaustive": [
+     [
+      0,
+      30596
+     ]
+    ]
+   }
+  }
+ },
+ "late": {
+  "seconds_checked": 673222,
+  "all_equal": true,
+  "wall_s": 98.45215892791748,
+  "origins": {
+   "baker left": {
+    "equal": true,
+    "exhaustive": [
+     [
+      0,
+      28673
+     ]
+    ]
+   },
+   "baker right": {
+    "equal": true,
+    "exhaustive": [
+     [
+      0,
+      28647
+     ]
+    ]
+   },
+   "bypass 0: source -> lahainaluna": {
+    "equal": true,
+    "exhaustive": [
+     [
+      0,
+      15957
+     ],
+     [
+      19740,
+      30596
+     ]
+    ]
+   },
+   "canal": {
+    "equal": true,
+    "exhaustive": [
+     [
+      0,
+      28786
+     ]
+    ]
+   },
+   "dirt road": {
+    "equal": true,
+    "exhaustive": []
+   },
+   "front 0: source -> prison": {
+    "equal": true,
+    "exhaustive": [
+     [
+      0,
+      29635
+     ]
+    ]
+   },
+   "hale": {
+    "equal": true,
+    "exhaustive": [
+     [
+      0,
+      30570
+     ]
+    ]
+   },
+   "hwy30 0: source -> prison": {
+    "equal": true,
+    "exhaustive": [
+     [
+      0,
+      24837
+     ]
+    ]
+   },
+   "kahoma village way": {
+    "equal": true,
+    "exhaustive": [
+     [
+      0,
+      28624
+     ]
+    ]
+   },
+   "kale": {
+    "equal": true,
+    "exhaustive": [
+     [
+      0,
+      19140
+     ]
+    ]
+   },
+   "kalena": {
+    "equal": true,
+    "exhaustive": [
+     [
+      0,
+      19104
+     ]
+    ]
+   },
+   "komo mai": {
+    "equal": true,
+    "exhaustive": [
+     [
+      0,
+      30565
+     ]
+    ]
+   },
+   "kuhua": {
+    "equal": true,
+    "exhaustive": [
+     [
+      0,
+      19962
+     ]
+    ]
+   },
+   "lahainaluna right 10: bypass <- source": {
+    "equal": true,
+    "exhaustive": [
+     [
+      0,
+      15957
+     ]
+    ]
+   },
+   "luakini down": {
+    "equal": true,
+    "exhaustive": [
+     [
+      0,
+      20148
+     ]
+    ]
+   },
+   "luakini up": {
+    "equal": true,
+    "exhaustive": [
+     [
+      0,
+      20148
+     ]
+    ]
+   },
+   "panaewa": {
+    "equal": true,
+    "exhaustive": [
+     [
+      0,
+      28641
+     ]
+    ]
+   },
+   "paunau": {
+    "equal": true,
+    "exhaustive": [
+     [
+      0,
+      19125
+     ]
+    ]
+   },
+   "pauoa": {
+    "equal": true,
+    "exhaustive": [
+     [
+      0,
+      19157
+     ]
+    ]
+   },
+   "puanoa": {
+    "equal": true,
+    "exhaustive": [
+     [
+      0,
+      28656
+     ]
+    ]
+   },
+   "wahie": {
+    "equal": true,
+    "exhaustive": [
+     [
+      0,
+      28722
+     ]
+    ]
+   },
+   "wainee 0: source -> prison": {
+    "equal": true,
+    "exhaustive": [
+     [
+      0,
+      30596
+     ]
+    ]
+   }
+  }
+ },
+ "paper": {
+  "seconds_checked": 673222,
+  "all_equal": true,
+  "wall_s": 12.32083773612976,
+  "origins": {
+   "baker left": {
+    "equal": true,
+    "exhaustive": [
+     [
+      0,
+      30472
+     ]
+    ]
+   },
+   "baker right": {
+    "equal": true,
+    "exhaustive": [
+     [
+      0,
+      30488
+     ]
+    ]
+   },
+   "bypass 0: source -> lahainaluna": {
+    "equal": true,
+    "exhaustive": [
+     [
+      0,
+      30596
+     ]
+    ]
+   },
+   "canal": {
+    "equal": true,
+    "exhaustive": [
+     [
+      0,
+      30585
+     ]
+    ]
+   },
+   "dirt road": {
+    "equal": true,
+    "exhaustive": [
+     [
+      20820,
+      30561
+     ]
+    ]
+   },
+   "front 0: source -> prison": {
+    "equal": true,
+    "exhaustive": [
+     [
+      0,
+      30596
+     ]
+    ]
+   },
+   "hale": {
+    "equal": true,
+    "exhaustive": [
+     [
+      0,
+      30570
+     ]
+    ]
+   },
+   "hwy30 0: source -> prison": {
+    "equal": true,
+    "exhaustive": [
+     [
+      0,
+      30596
+     ]
+    ]
+   },
+   "kahoma village way": {
+    "equal": true,
+    "exhaustive": [
+     [
+      0,
+      30502
+     ]
+    ]
+   },
+   "kale": {
+    "equal": true,
+    "exhaustive": [
+     [
+      0,
+      30504
+     ]
+    ]
+   },
+   "kalena": {
+    "equal": true,
+    "exhaustive": [
+     [
+      0,
+      30550
+     ]
+    ]
+   },
+   "komo mai": {
+    "equal": true,
+    "exhaustive": [
+     [
+      0,
+      30565
+     ]
+    ]
+   },
+   "kuhua": {
+    "equal": true,
+    "exhaustive": [
+     [
+      0,
+      30475
+     ]
+    ]
+   },
+   "lahainaluna right 10: bypass <- source": {
+    "equal": true,
+    "exhaustive": [
+     [
+      0,
+      14097
+     ]
+    ]
+   },
+   "luakini down": {
+    "equal": true,
+    "exhaustive": [
+     [
+      0,
+      30550
+     ]
+    ]
+   },
+   "luakini up": {
+    "equal": true,
+    "exhaustive": [
+     [
+      0,
+      30550
+     ]
+    ]
+   },
+   "panaewa": {
+    "equal": true,
+    "exhaustive": [
+     [
+      0,
+      30532
+     ]
+    ]
+   },
+   "paunau": {
+    "equal": true,
+    "exhaustive": [
+     [
+      0,
+      30519
+     ]
+    ]
+   },
+   "pauoa": {
+    "equal": true,
+    "exhaustive": [
+     [
+      0,
+      30487
+     ]
+    ]
+   },
+   "puanoa": {
+    "equal": true,
+    "exhaustive": [
+     [
+      0,
+      30466
+     ]
+    ]
+   },
+   "wahie": {
+    "equal": true,
+    "exhaustive": [
+     [
+      0,
+      30521
+     ]
+    ]
+   },
+   "wainee 0: source -> prison": {
+    "equal": true,
+    "exhaustive": [
+     [
+      0,
+      30596
+     ]
+    ]
+   }
+  }
+ }
+}

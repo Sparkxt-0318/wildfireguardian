@@ -1,0 +1,27 @@
+{
+ "F1_one_event_shifted": {
+  "scenarios": 576,
+  "changed": 282,
+  "latest_moved_ge_60s": 282,
+  "unchanged": 294,
+  "wall_s": 0.5242270830785856,
+  "per_minute": 65925.62863605274
+ },
+ "F2_one_extra_road_blocked": {
+  "scenarios": 2720,
+  "changed": 1185,
+  "latest_moved_ge_60s": 962,
+  "unchanged": 1535,
+  "wall_s": 5.32188775006216,
+  "per_minute": 30665.810265933134
+ },
+ "F3_all_events_jittered": {
+  "scenarios": 5000,
+  "changed": 5000,
+  "latest_moved_ge_60s": 5000,
+  "unchanged": 0,
+  "wall_s": 4.801498917047866,
+  "per_minute": 62480.48894374234
+ },
+ "n_segments": 80
+}

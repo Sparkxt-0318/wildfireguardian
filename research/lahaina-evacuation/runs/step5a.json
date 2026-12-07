@@ -1,0 +1,327 @@
+{
+ "config": "lwr_L2_g0.0375",
+ "timeline": "early",
+ "gamma2": 0.0375,
+ "per_origin": {
+  "baker left": {
+   "free": 28607,
+   "lwr": 27777,
+   "free_clock": "18:56:47",
+   "lwr_clock": "18:42:57",
+   "change_s": -830,
+   "free_measure_s": 28608,
+   "lwr_measure_s": 27778,
+   "lwr_intervals": [
+    [
+     "11:00:00",
+     "18:42:57"
+    ]
+   ]
+  },
+  "baker right": {
+   "free": 28576,
+   "lwr": 27329,
+   "free_clock": "18:56:16",
+   "lwr_clock": "18:35:29",
+   "change_s": -1247,
+   "free_measure_s": 28577,
+   "lwr_measure_s": 27330,
+   "lwr_intervals": [
+    [
+     "11:00:00",
+     "18:35:29"
+    ]
+   ]
+  },
+  "bypass 0: source -> lahainaluna": {
+   "free": 15717,
+   "lwr": 15700,
+   "free_clock": "15:21:57",
+   "lwr_clock": "15:21:40",
+   "change_s": -17,
+   "free_measure_s": 15718,
+   "lwr_measure_s": 15701,
+   "lwr_intervals": [
+    [
+     "11:00:00",
+     "15:21:40"
+    ]
+   ]
+  },
+  "canal": {
+   "free": 22186,
+   "lwr": 22074,
+   "free_clock": "17:09:46",
+   "lwr_clock": "17:07:54",
+   "change_s": -112,
+   "free_measure_s": 22187,
+   "lwr_measure_s": 22075,
+   "lwr_intervals": [
+    [
+     "11:00:00",
+     "17:07:54"
+    ]
+   ]
+  },
+  "dirt road": {
+   "free": null,
+   "lwr": null,
+   "free_clock": null,
+   "lwr_clock": null,
+   "change_s": null,
+   "free_measure_s": 0,
+   "lwr_measure_s": 0,
+   "lwr_intervals": []
+  },
+  "front 0: source -> prison": {
+   "free": 28795,
+   "lwr": 28785,
+   "free_clock": "18:59:55",
+   "lwr_clock": "18:59:45",
+   "change_s": -10,
+   "free_measure_s": 28796,
+   "lwr_measure_s": 28786,
+   "lwr_intervals": [
+    [
+     "11:00:00",
+     "18:59:45"
+    ]
+   ]
+  },
+  "hale": {
+   "free": 30570,
+   "lwr": 30428,
+   "free_clock": "19:29:30",
+   "lwr_clock": "19:27:08",
+   "change_s": -142,
+   "free_measure_s": 30571,
+   "lwr_measure_s": 30429,
+   "lwr_intervals": [
+    [
+     "11:00:00",
+     "19:27:08"
+    ]
+   ]
+  },
+  "hwy30 0: source -> prison": {
+   "free": 23817,
+   "lwr": 23817,
+   "free_clock": "17:36:57",
+   "lwr_clock": "17:36:57",
+   "change_s": 0,
+   "free_measure_s": 23818,
+   "lwr_measure_s": 23818,
+   "lwr_intervals": [
+    [
+     "11:00:00",
+     "17:36:57"
+    ]
+   ]
+  },
+  "kahoma village way": {
+   "free": 28620,
+   "lwr": 27997,
+   "free_clock": "18:57:00",
+   "lwr_clock": "18:46:37",
+   "change_s": -623,
+   "free_measure_s": 28621,
+   "lwr_measure_s": 27998,
+   "lwr_intervals": [
+    [
+     "11:00:00",
+     "18:46:37"
+    ]
+   ]
+  },
+  "kale": {
+   "free": 19140,
+   "lwr": 15203,
+   "free_clock": "16:19:00",
+   "lwr_clock": "15:13:23",
+   "change_s": -3937,
+   "free_measure_s": 19141,
+   "lwr_measure_s": 15204,
+   "lwr_intervals": [
+    [
+     "11:00:00",
+     "15:13:23"
+    ]
+   ]
+  },
+  "kalena": {
+   "free": 19104,
+   "lwr": 13092,
+   "free_clock": "16:18:24",
+   "lwr_clock": "14:38:12",
+   "change_s": -6012,
+   "free_measure_s": 19105,
+   "lwr_measure_s": 13093,
+   "lwr_intervals": [
+    [
+     "11:00:00",
+     "14:38:12"
+    ]
+   ]
+  },
+  "komo mai": {
+   "free": 28586,
+   "lwr": 28586,
+   "free_clock": "18:56:26",
+   "lwr_clock": "18:56:26",
+   "change_s": 0,
+   "free_measure_s": 28587,
+   "lwr_measure_s": 28587,
+   "lwr_intervals": [
+    [
+     "11:00:00",
+     "18:56:26"
+    ]
+   ]
+  },
+  "kuhua": {
+   "free": 19842,
+   "lwr": 18942,
+   "free_clock": "16:30:42",
+   "lwr_clock": "16:15:42",
+   "change_s": -900,
+   "free_measure_s": 19843,
+   "lwr_measure_s": 18943,
+   "lwr_intervals": [
+    [
+     "11:00:00",
+     "16:15:42"
+    ]
+   ]
+  },
+  "lahainaluna right 10: bypass <- source": {
+   "free": 15717,
+   "lwr": 15715,
+   "free_clock": "15:21:57",
+   "lwr_clock": "15:21:55",
+   "change_s": -2,
+   "free_measure_s": 15718,
+   "lwr_measure_s": 15716,
+   "lwr_intervals": [
+    [
+     "11:00:00",
+     "15:21:55"
+    ]
+   ]
+  },
+  "luakini down": {
+   "free": 20148,
+   "lwr": 19781,
+   "free_clock": "16:35:48",
+   "lwr_clock": "16:29:41",
+   "change_s": -367,
+   "free_measure_s": 20149,
+   "lwr_measure_s": 19782,
+   "lwr_intervals": [
+    [
+     "11:00:00",
+     "16:29:41"
+    ]
+   ]
+  },
+  "luakini up": {
+   "free": 20148,
+   "lwr": 19781,
+   "free_clock": "16:35:48",
+   "lwr_clock": "16:29:41",
+   "change_s": -367,
+   "free_measure_s": 20149,
+   "lwr_measure_s": 19782,
+   "lwr_intervals": [
+    [
+     "11:00:00",
+     "16:29:41"
+    ]
+   ]
+  },
+  "panaewa": {
+   "free": null,
+   "lwr": null,
+   "free_clock": null,
+   "lwr_clock": null,
+   "change_s": null,
+   "free_measure_s": 0,
+   "lwr_measure_s": 0,
+   "lwr_intervals": []
+  },
+  "paunau": {
+   "free": 19125,
+   "lwr": 13774,
+   "free_clock": "16:18:45",
+   "lwr_clock": "14:49:34",
+   "change_s": -5351,
+   "free_measure_s": 19126,
+   "lwr_measure_s": 13775,
+   "lwr_intervals": [
+    [
+     "11:00:00",
+     "14:49:34"
+    ]
+   ]
+  },
+  "pauoa": {
+   "free": 19157,
+   "lwr": 17338,
+   "free_clock": "16:19:17",
+   "lwr_clock": "15:48:58",
+   "change_s": -1819,
+   "free_measure_s": 19158,
+   "lwr_measure_s": 17339,
+   "lwr_intervals": [
+    [
+     "11:00:00",
+     "15:48:58"
+    ]
+   ]
+  },
+  "puanoa": {
+   "free": 28656,
+   "lwr": 28598,
+   "free_clock": "18:57:36",
+   "lwr_clock": "18:56:38",
+   "change_s": -58,
+   "free_measure_s": 28657,
+   "lwr_measure_s": 28599,
+   "lwr_intervals": [
+    [
+     "11:00:00",
+     "18:56:38"
+    ]
+   ]
+  },
+  "wahie": {
+   "free": 28558,
+   "lwr": 24380,
+   "free_clock": "18:55:58",
+   "lwr_clock": "17:46:20",
+   "change_s": -4178,
+   "free_measure_s": 28559,
+   "lwr_measure_s": 24381,
+   "lwr_intervals": [
+    [
+     "11:00:00",
+     "17:46:20"
+    ]
+   ]
+  },
+  "wainee 0: source -> prison": {
+   "free": 30596,
+   "lwr": 30588,
+   "free_clock": "19:29:56",
+   "lwr_clock": "19:29:48",
+   "change_s": -8,
+   "free_measure_s": 30597,
+   "lwr_measure_s": 30589,
+   "lwr_intervals": [
+    [
+     "11:00:00",
+     "19:29:48"
+    ]
+   ]
+  }
+ }
+}
