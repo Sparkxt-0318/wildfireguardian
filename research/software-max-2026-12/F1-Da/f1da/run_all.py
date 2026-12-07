@@ -53,13 +53,22 @@ def log(msg):
         fh.write(line + "\n")
 
 
+def _L(r, run):
+    """Leave-by (s after t0); RLF PROTOCOL section 1: a community lost at the start has L set to t0 (0)."""
+    v = r["L_s_" + run]
+    if v == "":
+        assert r["lost_at_start_" + run] == "1", r["comm_id"]
+        return 0.0
+    return float(v)
+
+
 def communities():
     rows = list(csv.DictReader(open(RLF / "results" / "communities.csv")))
     out = {}
     for f in FIRES:
         rr = [r for r in rows if r["fire"] == f]
         out[f] = {"comm_id": [r["comm_id"] for r in rr], "entry_node": [int(r["entry_node"]) for r in rr],
-                  "L_U": np.array([float(r["L_s_U40"]) for r in rr]), "L_E": np.array([float(r["L_s_E40"]) for r in rr])}
+                  "L_U": np.array([_L(r, "U40") for r in rr]), "L_E": np.array([_L(r, "E40") for r in rr])}
     return out
 
 
