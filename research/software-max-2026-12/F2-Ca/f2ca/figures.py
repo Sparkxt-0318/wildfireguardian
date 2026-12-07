@@ -107,7 +107,8 @@ def fig_timeline(replay, out_png):
         else:
             ax.plot([a, b], [y, y], color=col, lw=6, solid_capstyle="butt")
     for r in orders.get("documented_orders", []):
-        if "Paradise" in r["zone_or_place"]:
+        if "Paradise" in r["zone_or_place"] and "not opened" not in r.get("source", "") \
+                and r.get("status") != "source not opened, not used":
             t = r["utc"].replace(" ", "T").replace("Z", ":00Z")
             ax.axvline(h(t), color="0.3", ls=":", lw=0.9)
     ax.set_yticks(range(len(rows), 0, -1))

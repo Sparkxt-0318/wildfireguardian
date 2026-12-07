@@ -35,7 +35,7 @@ Palisades' blocking rule is top in 0.993 of draws, and Eaton's forecast in 0.833
 | Palisades | 39.8 / 30.5 | 249.8 / 188.5 | 669.2 / 203.9 | 62.4 / 50.0 |
 | Eaton | 44.8 / 37.5 | 278.9 / 221.2 | 237.8 / 156.0 | 62.4 / 50.0 |
 
-Reference bar (descriptive only, not ranked, because it uses the fire's own data): the observed-timing window. Moving
+Reference bar (descriptive only, not ranked, because it uses the fire's own data): the observed-timing time interval. Moving
 from bound U to bound E changes leave-by by an RMS of 450.8 min on Camp, 370.6 on Palisades and 642.4 on Eaton.
 That is larger than any of the four layers on Camp and Eaton.
 
@@ -78,7 +78,8 @@ That is larger than any of the four layers on Camp and Eaton.
 - `fig_timeline_community.png`. Community 060070022002000 (Paradise town, population 212), chosen by the rule in
   PROTOCOL 7. Fire reaches its entry cell inside a 0 to 5.5 h time interval after t0 (observed timing). Its leave-by
   interval runs from t0, because under bound E it has no departure from t0, to 19,703 s. The order-by interval at a
-  60 min delay ends about an hour earlier. The dotted lines are the documented orders naming Paradise. The GOES
+  60 min delay ends about an hour earlier. The dotted lines are the documented orders naming Paradise from NIST TN 2135. The news timeline row in A4
+  (source not opened) is not shown. The GOES
   simulator interval is unchecked.
 
 ## Plain version
@@ -95,9 +96,22 @@ all three.
   error. A milder rule would shrink the blocking bar.
 - Detection errors are two values per fire, from F1-Da's simulator, which failed its own check (unchecked). The GOES
   ATBD latency was not used.
-- Forecast errors come from F-a, which failed its test. They are capped by its 12 h scoring window and pooled across
+- Forecast errors come from F-a, which failed its test. They are capped by its 12 h scoring time interval and pooled across
   issue times and leads.
 - The departure sweep (0 to 180 min) is an assumption, not observed delays.
 - Fire timing uses the untightened E/U bounds. R-a's tightened earliest bound appears only in the Camp replay, as an
   extra labelled column.
 - 3 fires. Mean squared shares weight rare large changes.
+- The leakage guard filters the scored fire out of each error source before it checks, so its error branch can never
+  fire. It also matches exact fire names only, so a differently spelled name would pass silently. Tonight's names
+  match exactly (checked by the verifier).
+
+## Repair round (2026-12-08, after VERIFY.md, reporting only)
+
+- fig_timeline_community.png redrawn with a plotting-only change in f2ca/figures.py: documented orders whose source
+  was not opened (the ABC7 news row in A4) are no longer drawn. No other figure was redrawn.
+- replay/camp_2018/orders_comparison.json: the ABC7 row is marked "source not opened, not used".
+- replay/camp_2018/error_budget.json: added label and description fields (model output, bounds, settings).
+- RESULTS.md: "window" replaced by "time interval"; a limit on the leakage guard was added; the timeline caption now
+  says which orders are drawn. CHAIN.md: the order count now separates NIST rows from the unopened news row.
+- No outcome, number, PROTOCOL.md, test or analysis code changed.

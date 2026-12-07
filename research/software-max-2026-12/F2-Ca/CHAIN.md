@@ -55,8 +55,9 @@ Time zero (t0) is 14:20Z (06:20 local), from NIST. A power line fault at 06:15 w
 
 ## 6. Documented orders (`orders_comparison.json`)
 
-- Six Camp order times documented in NIST TN 2135, listed by A4, with E-a's matching to communities. Only "All of
-  Paradise" (16:02Z) matched communities (192).
+- Five Camp order times documented in NIST TN 2135, listed by A4, with E-a's matching to communities. Only "All of
+  Paradise" (16:02Z) matched communities (192). A4 also lists a news timeline time (ABC7). Its source was not opened,
+  so it is marked "source not opened, not used" and appears in no figure or comparison.
 - This is a comparison of model output with a record. It is not a judgement of the people who gave the orders.
 
 ## 7. Error budget (`error_budget.json`)
