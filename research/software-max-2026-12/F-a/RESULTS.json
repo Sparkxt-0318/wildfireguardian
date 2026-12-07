@@ -1,0 +1,277 @@
+{
+ "build": "F-a",
+ "frozen_commit": "de134c0c",
+ "run": "single run 02:17:57-02:20:22 CST 2026-12-08, no crash, no rerun",
+ "outputs_dir": "/Users/jp/Desktop/wfg-software-max/work/F-a/test (pairs.csv 1.1 MB, reference.csv, issues.csv, summary.json, run.log); summary.json and issues.csv copied here",
+ "issue_times_run": 124,
+ "issue_times_not_run": 0,
+ "reference_reproduction": {
+  "compared": 1882,
+  "mismatch": 0
+ },
+ "verdict": {
+  "buffer": "FAIL",
+  "wind10": "FAIL"
+ },
+ "cnn": "NOT RUN (no input stacks for these fires; torch not installed)",
+ "by_ref": {
+  "E": {
+   "pooled": {
+    "persistence": {
+     "n_pairs": 879,
+     "unsafe_share": 0.9818,
+     "mean_min_lost": 6.5,
+     "mean_min_available": 267.1
+    },
+    "buffer": {
+     "n_pairs": 879,
+     "unsafe_share": 0.3914,
+     "mean_min_lost": 138.3,
+     "mean_min_available": 267.1
+    },
+    "wind10": {
+     "n_pairs": 879,
+     "unsafe_share": 0.562,
+     "mean_min_lost": 85.7,
+     "mean_min_available": 267.1
+    },
+    "leave_now": {
+     "n_pairs": 879,
+     "unsafe_share": 0.0,
+     "mean_min_lost": 267.1,
+     "mean_min_available": 267.1
+    }
+   },
+   "fire_weighted": {
+    "persistence": {
+     "fires": 3,
+     "unsafe_share": 0.976,
+     "mean_min_lost": 8.8
+    },
+    "buffer": {
+     "fires": 3,
+     "unsafe_share": 0.3412,
+     "mean_min_lost": 175.0
+    },
+    "wind10": {
+     "fires": 3,
+     "unsafe_share": 0.5171,
+     "mean_min_lost": 114.1
+    },
+    "leave_now": {
+     "fires": 3,
+     "unsafe_share": 0.0,
+     "mean_min_lost": 294.9
+    }
+   },
+   "tests": {
+    "buffer": {
+     "unsafe_diff_vs_persistence": -0.5904,
+     "diff_ci95": [
+      -0.9697,
+      -0.2222
+     ],
+     "mean_min_lost": 138.3,
+     "lost_ci95": [
+      86.8,
+      319.6
+     ],
+     "cap_b_min": 133.5,
+     "bootstrap_fires": [
+      "camp_2018",
+      "creek_2020",
+      "palisades_2025"
+     ],
+     "a_unsafe_lower": true,
+     "b_time_cost": false,
+     "primary_pass": false,
+     "card_literal_pass": false
+    },
+    "wind10": {
+     "unsafe_diff_vs_persistence": -0.4198,
+     "diff_ci95": [
+      -0.7424,
+      -0.1181
+     ],
+     "mean_min_lost": 85.7,
+     "lost_ci95": [
+      40.2,
+      229.1
+     ],
+     "cap_b_min": 133.5,
+     "bootstrap_fires": [
+      "camp_2018",
+      "creek_2020",
+      "palisades_2025"
+     ],
+     "a_unsafe_lower": true,
+     "b_time_cost": true,
+     "primary_pass": true,
+     "card_literal_pass": false
+    }
+   },
+   "per_fire_cb_held_share": {
+    "camp_2018": {
+     "persistence": 0.0303,
+     "buffer": 1.0,
+     "wind10": 0.7727,
+     "leave_now": 1.0
+    },
+    "creek_2020": {
+     "persistence": 0.0417,
+     "buffer": 0.2639,
+     "wind10": 0.1597,
+     "leave_now": 1.0
+    },
+    "palisades_2025": {
+     "persistence": 0.0,
+     "buffer": 0.7124,
+     "wind10": 0.5163,
+     "leave_now": 1.0
+    },
+    "eaton_2025": {
+     "persistence": null,
+     "buffer": null,
+     "wind10": null,
+     "leave_now": null
+    }
+   },
+   "per_fire_n_pairs": {
+    "camp_2018": 132,
+    "creek_2020": 288,
+    "palisades_2025": 459,
+    "eaton_2025": 0
+   }
+  },
+  "U": {
+   "pooled": {
+    "persistence": {
+     "n_pairs": 1931,
+     "unsafe_share": 0.9865,
+     "mean_min_lost": 4.3,
+     "mean_min_available": 298.6
+    },
+    "buffer": {
+     "n_pairs": 1931,
+     "unsafe_share": 0.1015,
+     "mean_min_lost": 253.4,
+     "mean_min_available": 298.6
+    },
+    "wind10": {
+     "n_pairs": 1931,
+     "unsafe_share": 0.218,
+     "mean_min_lost": 189.3,
+     "mean_min_available": 298.6
+    },
+    "leave_now": {
+     "n_pairs": 1931,
+     "unsafe_share": 0.0,
+     "mean_min_lost": 298.6,
+     "mean_min_available": 298.6
+    }
+   },
+   "fire_weighted": {
+    "persistence": {
+     "fires": 4,
+     "unsafe_share": 0.9836,
+     "mean_min_lost": 5.4
+    },
+    "buffer": {
+     "fires": 4,
+     "unsafe_share": 0.0986,
+     "mean_min_lost": 261.5
+    },
+    "wind10": {
+     "fires": 4,
+     "unsafe_share": 0.241,
+     "mean_min_lost": 186.1
+    },
+    "leave_now": {
+     "fires": 4,
+     "unsafe_share": 0.0,
+     "mean_min_lost": 306.4
+    }
+   },
+   "tests": {
+    "buffer": {
+     "unsafe_diff_vs_persistence": -0.885,
+     "diff_ci95": [
+      -0.9638,
+      -0.8032
+     ],
+     "mean_min_lost": 253.4,
+     "lost_ci95": [
+      225.3,
+      294.9
+     ],
+     "cap_b_min": 149.3,
+     "bootstrap_fires": [
+      "camp_2018",
+      "creek_2020",
+      "palisades_2025",
+      "eaton_2025"
+     ],
+     "a_unsafe_lower": true,
+     "b_time_cost": false,
+     "primary_pass": false,
+     "card_literal_pass": false
+    },
+    "wind10": {
+     "unsafe_diff_vs_persistence": -0.7685,
+     "diff_ci95": [
+      -0.8678,
+      -0.6035
+     ],
+     "mean_min_lost": 189.3,
+     "lost_ci95": [
+      166.8,
+      210.5
+     ],
+     "cap_b_min": 149.3,
+     "bootstrap_fires": [
+      "camp_2018",
+      "creek_2020",
+      "palisades_2025",
+      "eaton_2025"
+     ],
+     "a_unsafe_lower": true,
+     "b_time_cost": false,
+     "primary_pass": false,
+     "card_literal_pass": false
+    }
+   },
+   "per_fire_cb_held_share": {
+    "camp_2018": {
+     "persistence": 0.0221,
+     "buffer": 0.9539,
+     "wind10": 0.9114,
+     "leave_now": 1.0
+    },
+    "creek_2020": {
+     "persistence": 0.0418,
+     "buffer": 0.8489,
+     "wind10": 0.5305,
+     "leave_now": 1.0
+    },
+    "palisades_2025": {
+     "persistence": 0.0016,
+     "buffer": 0.8029,
+     "wind10": 0.752,
+     "leave_now": 1.0
+    },
+    "eaton_2025": {
+     "persistence": 0.0,
+     "buffer": 1.0,
+     "wind10": 0.8419,
+     "leave_now": 1.0
+    }
+   },
+   "per_fire_n_pairs": {
+    "camp_2018": 542,
+    "creek_2020": 311,
+    "palisades_2025": 629,
+    "eaton_2025": 449
+   }
+  }
+ }
+}
