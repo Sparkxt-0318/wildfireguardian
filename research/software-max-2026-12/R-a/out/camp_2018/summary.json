@@ -1,0 +1,109 @@
+{
+ "fire": "camp_2018",
+ "mode": "test",
+ "v_primary_kmh": 10.0,
+ "cells": 1551,
+ "perimeters_used": 51,
+ "ignition_point": true,
+ "cells_tightened": 1550,
+ "gain_min_median_all": 18.033145123122814,
+ "gain_min_median_tightened": 18.03542241244653,
+ "cells_E_eq_t0_before": 602,
+ "cells_E_eq_t0_after": 1,
+ "contradictions": 0,
+ "contradictions_pairwise_form": 1550,
+ "never_earlier_check": true,
+ "sweep": {
+  "2.0": {
+   "cells_tightened": 1550,
+   "contradictions": 441
+  },
+  "4.0": {
+   "cells_tightened": 1550,
+   "contradictions": 42
+  },
+  "6.0": {
+   "cells_tightened": 1550,
+   "contradictions": 24
+  },
+  "10.0": {
+   "cells_tightened": 1550,
+   "contradictions": 0
+  },
+  "20.0": {
+   "cells_tightened": 1550,
+   "contradictions": 0
+  },
+  "40.0": {
+   "cells_tightened": 1550,
+   "contradictions": 0
+  }
+ },
+ "verify_E40": {
+  "exit": 0,
+  "summary": "638 certificate(s): 638 pass, 0 fail",
+  "fails": 0,
+  "processes": 3,
+  "certificate_files": 638
+ },
+ "verify_Ep40": {
+  "exit": 0,
+  "summary": "638 certificate(s): 638 pass, 0 fail",
+  "fails": 0,
+  "processes": 3,
+  "certificate_files": 638
+ },
+ "leave_by_earlier_violations": 0,
+ "reached_ok": 394,
+ "positive_E40": 78,
+ "positive_Ep40": 80,
+ "lost_at_start_E40": 264,
+ "lost_at_start_Ep40": 0,
+ "leave_by_gain_min_median": 80.85,
+ "leave_by_moved_later_count": 394,
+ "sweep_positive": {
+  "2.0": 223,
+  "4.0": 151,
+  "6.0": 99,
+  "10.0": 80,
+  "20.0": 75,
+  "40.0": 91
+ },
+ "coverage": {
+  "independent": {
+   "n": 41,
+   "miss_E": 1,
+   "miss_Ep": 1,
+   "miss_pairwise": 41,
+   "sweep": {
+    "2.0": 36,
+    "4.0": 14,
+    "6.0": 1,
+    "10.0": 1,
+    "20.0": 1,
+    "40.0": 1
+   }
+  },
+  "shared_source": {
+   "n": 209,
+   "miss_E": 8,
+   "miss_Ep": 8,
+   "miss_pairwise": 209,
+   "sweep": {
+    "2.0": 156,
+    "4.0": 55,
+    "6.0": 11,
+    "10.0": 8,
+    "20.0": 8,
+    "40.0": 8
+   }
+  }
+ },
+ "events_status": {
+  "cause_not_fire": 306,
+  "no_time": 1,
+  "not_placed": 7,
+  "scored": 250
+ },
+ "wall_s": 887.4
+}

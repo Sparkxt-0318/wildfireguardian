@@ -1,0 +1,106 @@
+{
+ "fire": "creek_2020",
+ "mode": "test",
+ "v_primary_kmh": 10.0,
+ "cells": 1533,
+ "perimeters_used": 108,
+ "ignition_point": true,
+ "cells_tightened": 1533,
+ "gain_min_median_all": 9.59480913602553,
+ "gain_min_median_tightened": 9.59480913602553,
+ "cells_E_eq_t0_before": 24,
+ "cells_E_eq_t0_after": 0,
+ "contradictions": 0,
+ "contradictions_pairwise_form": 1517,
+ "never_earlier_check": true,
+ "sweep": {
+  "2.0": {
+   "cells_tightened": 1533,
+   "contradictions": 4
+  },
+  "4.0": {
+   "cells_tightened": 1533,
+   "contradictions": 0
+  },
+  "6.0": {
+   "cells_tightened": 1533,
+   "contradictions": 0
+  },
+  "10.0": {
+   "cells_tightened": 1533,
+   "contradictions": 0
+  },
+  "20.0": {
+   "cells_tightened": 1533,
+   "contradictions": 0
+  },
+  "40.0": {
+   "cells_tightened": 1533,
+   "contradictions": 0
+  }
+ },
+ "verify_E40": {
+  "exit": 0,
+  "summary": "159 certificate(s): 159 pass, 0 fail",
+  "fails": 0,
+  "processes": 3,
+  "certificate_files": 159
+ },
+ "verify_Ep40": {
+  "exit": 0,
+  "summary": "159 certificate(s): 159 pass, 0 fail",
+  "fails": 0,
+  "processes": 3,
+  "certificate_files": 159
+ },
+ "leave_by_earlier_violations": 0,
+ "reached_ok": 80,
+ "positive_E40": 51,
+ "positive_Ep40": 28,
+ "lost_at_start_E40": 0,
+ "lost_at_start_Ep40": 0,
+ "leave_by_gain_min_median": 19.133333333333333,
+ "leave_by_moved_later_count": 80,
+ "sweep_positive": {
+  "2.0": 35,
+  "4.0": 32,
+  "6.0": 28,
+  "10.0": 28,
+  "20.0": 30,
+  "40.0": 44
+ },
+ "coverage": {
+  "independent": {
+   "n": 0,
+   "miss_E": 0,
+   "miss_Ep": 0,
+   "miss_pairwise": 0,
+   "sweep": {
+    "2.0": 0,
+    "4.0": 0,
+    "6.0": 0,
+    "10.0": 0,
+    "20.0": 0,
+    "40.0": 0
+   }
+  },
+  "shared_source": {
+   "n": 2,
+   "miss_E": 1,
+   "miss_Ep": 1,
+   "miss_pairwise": 2,
+   "sweep": {
+    "2.0": 1,
+    "4.0": 1,
+    "6.0": 1,
+    "10.0": 1,
+    "20.0": 1,
+    "40.0": 1
+   }
+  }
+ },
+ "events_status": {
+  "scored": 2
+ },
+ "wall_s": 411.1
+}

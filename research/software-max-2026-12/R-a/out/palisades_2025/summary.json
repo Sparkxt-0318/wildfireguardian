@@ -1,0 +1,108 @@
+{
+ "fire": "palisades_2025",
+ "mode": "test",
+ "v_primary_kmh": 10.0,
+ "cells": 360,
+ "perimeters_used": 9,
+ "ignition_point": true,
+ "cells_tightened": 359,
+ "gain_min_median_all": 8.777889287343228,
+ "gain_min_median_tightened": 8.835057514634537,
+ "cells_E_eq_t0_before": 40,
+ "cells_E_eq_t0_after": 1,
+ "contradictions": 0,
+ "contradictions_pairwise_form": 352,
+ "never_earlier_check": true,
+ "sweep": {
+  "2.0": {
+   "cells_tightened": 359,
+   "contradictions": 5
+  },
+  "4.0": {
+   "cells_tightened": 359,
+   "contradictions": 0
+  },
+  "6.0": {
+   "cells_tightened": 359,
+   "contradictions": 0
+  },
+  "10.0": {
+   "cells_tightened": 359,
+   "contradictions": 0
+  },
+  "20.0": {
+   "cells_tightened": 359,
+   "contradictions": 0
+  },
+  "40.0": {
+   "cells_tightened": 359,
+   "contradictions": 0
+  }
+ },
+ "verify_E40": {
+  "exit": 0,
+  "summary": "747 certificate(s): 747 pass, 0 fail",
+  "fails": 0,
+  "processes": 3,
+  "certificate_files": 747
+ },
+ "verify_Ep40": {
+  "exit": 0,
+  "summary": "747 certificate(s): 747 pass, 0 fail",
+  "fails": 0,
+  "processes": 3,
+  "certificate_files": 747
+ },
+ "leave_by_earlier_violations": 0,
+ "reached_ok": 239,
+ "positive_E40": 89,
+ "positive_Ep40": 69,
+ "lost_at_start_E40": 56,
+ "lost_at_start_Ep40": 11,
+ "leave_by_gain_min_median": 4.933333333333334,
+ "leave_by_moved_later_count": 228,
+ "sweep_positive": {
+  "2.0": 96,
+  "4.0": 84,
+  "6.0": 75,
+  "10.0": 69,
+  "20.0": 60,
+  "40.0": 66
+ },
+ "coverage": {
+  "independent": {
+   "n": 1,
+   "miss_E": 0,
+   "miss_Ep": 0,
+   "miss_pairwise": 1,
+   "sweep": {
+    "2.0": 0,
+    "4.0": 0,
+    "6.0": 0,
+    "10.0": 0,
+    "20.0": 0,
+    "40.0": 0
+   }
+  },
+  "shared_source": {
+   "n": 0,
+   "miss_E": 0,
+   "miss_Ep": 0,
+   "miss_pairwise": 0,
+   "sweep": {
+    "2.0": 0,
+    "4.0": 0,
+    "6.0": 0,
+    "10.0": 0,
+    "20.0": 0,
+    "40.0": 0
+   }
+  }
+ },
+ "events_status": {
+  "cause_not_fire": 16,
+  "not_placed": 2,
+  "scored": 1
+ },
+ "wall_s": 69.4
+}

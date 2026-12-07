@@ -1,0 +1,3 @@
+event_id,source_id,shares_source,status,cell,T_s,E_s,Eprime_s,U_s,miss_E,miss_Ep,miss_pairwise,miss_v2,miss_v4,miss_v6,miss_v10,miss_v20,miss_v40
+CRK_E02,S_USFS_ROI_CREEK,1,scored,10426,167400,114720,116056.4,203040,0,0,1,0,0,0,0,0,0
+CRK_E03,S_USFS_ROI_CREEK,1,scored,7589,237600,240900,241374.6,288300,1,1,1,1,1,1,1,1,1

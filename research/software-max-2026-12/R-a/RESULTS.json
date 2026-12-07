@@ -1,0 +1,359 @@
+{
+ "build": "R-a",
+ "freeze_commit": "430345ab",
+ "v_primary_kmh": 10.0,
+ "verdict": "PASS",
+ "verdict_parts": {
+  "verdict_coverage": "PASS",
+  "verdict_checker": "PASS",
+  "verdict_monotone": "PASS"
+ },
+ "coverage_independent_Ep": {
+  "k": 1,
+  "n": 42,
+  "share": 0.023809523809523808,
+  "ci_fire_boot": [
+   0.0,
+   0.024390243902439025
+  ]
+ },
+ "coverage_independent_E": {
+  "k": 1,
+  "n": 42,
+  "share": 0.023809523809523808,
+  "ci_fire_boot": [
+   0.0,
+   0.024390243902439025
+  ]
+ },
+ "coverage_shared_Ep": {
+  "k": 9,
+  "n": 215,
+  "share": 0.04186046511627907,
+  "ci_fire_boot": [
+   0.0,
+   0.5
+  ]
+ },
+ "coverage_independent_card_form": {
+  "k": 42,
+  "n": 42,
+  "share": 1.0,
+  "ci_fire_boot": [
+   1.0,
+   1.0
+  ]
+ },
+ "coverage_shared_card_form": {
+  "k": 215,
+  "n": 215,
+  "share": 1.0,
+  "ci_fire_boot": [
+   1.0,
+   1.0
+  ]
+ },
+ "misses_under_Ep": [
+  {
+   "fire": "camp_2018",
+   "event_id": "W0009",
+   "source_id": "S03",
+   "shares_source": 1,
+   "also_miss_under_E": 1,
+   "T_minus_E_min": -51.0
+  },
+  {
+   "fire": "camp_2018",
+   "event_id": "W2078",
+   "source_id": "S03",
+   "shares_source": 1,
+   "also_miss_under_E": 1,
+   "T_minus_E_min": -418.0
+  },
+  {
+   "fire": "camp_2018",
+   "event_id": "W2124",
+   "source_id": "S03",
+   "shares_source": 1,
+   "also_miss_under_E": 1,
+   "T_minus_E_min": -1053.0
+  },
+  {
+   "fire": "camp_2018",
+   "event_id": "W2142",
+   "source_id": "S03",
+   "shares_source": 1,
+   "also_miss_under_E": 1,
+   "T_minus_E_min": -1035.0
+  },
+  {
+   "fire": "camp_2018",
+   "event_id": "W2143",
+   "source_id": "S03",
+   "shares_source": 1,
+   "also_miss_under_E": 1,
+   "T_minus_E_min": -1035.0
+  },
+  {
+   "fire": "camp_2018",
+   "event_id": "W2158",
+   "source_id": "S03",
+   "shares_source": 1,
+   "also_miss_under_E": 1,
+   "T_minus_E_min": -1016.0
+  },
+  {
+   "fire": "camp_2018",
+   "event_id": "W2168",
+   "source_id": "S03",
+   "shares_source": 1,
+   "also_miss_under_E": 1,
+   "T_minus_E_min": -995.0
+  },
+  {
+   "fire": "camp_2018",
+   "event_id": "W2146",
+   "source_id": "S03",
+   "shares_source": 1,
+   "also_miss_under_E": 1,
+   "T_minus_E_min": -1033.0
+  },
+  {
+   "fire": "camp_2018",
+   "event_id": "N2501",
+   "source_id": "S05",
+   "shares_source": 0,
+   "also_miss_under_E": 1,
+   "T_minus_E_min": -3900.0
+  },
+  {
+   "fire": "creek_2020",
+   "event_id": "CRK_E03",
+   "source_id": "S_USFS_ROI_CREEK",
+   "shares_source": 1,
+   "also_miss_under_E": 1,
+   "T_minus_E_min": -55.0
+  }
+ ],
+ "misses_new_from_tightening": 0,
+ "contradictions_Ep": {
+  "camp_2018": 0,
+  "creek_2020": 0,
+  "palisades_2025": 0,
+  "eaton_2025": 0
+ },
+ "contradictions_card_form": {
+  "camp_2018": 1550,
+  "creek_2020": 1517,
+  "palisades_2025": 352,
+  "eaton_2025": 196
+ },
+ "cells": {
+  "camp_2018": 1551,
+  "creek_2020": 1533,
+  "palisades_2025": 360,
+  "eaton_2025": 199
+ },
+ "cells_tightened": {
+  "camp_2018": 1550,
+  "creek_2020": 1533,
+  "palisades_2025": 359,
+  "eaton_2025": 198
+ },
+ "gain_min_median": {
+  "camp_2018": 18.0,
+  "creek_2020": 9.6,
+  "palisades_2025": 8.8,
+  "eaton_2025": 19.6
+ },
+ "cells_E_eq_t0": {
+  "camp_2018": [
+   602,
+   1
+  ],
+  "creek_2020": [
+   24,
+   0
+  ],
+  "palisades_2025": [
+   40,
+   1
+  ],
+  "eaton_2025": [
+   197,
+   1
+  ]
+ },
+ "positive": {
+  "E40": [
+   218,
+   941
+  ],
+  "Ep40": [
+   179,
+   941
+  ],
+  "E40_ci_fire_boot": [
+   0.07235621521335807,
+   0.438871473354232
+  ],
+  "Ep40_ci_fire_boot": [
+   0.07977736549165121,
+   0.30407523510971785
+  ],
+  "per_fire": {
+   "camp_2018": [
+    78,
+    80,
+    394
+   ],
+   "creek_2020": [
+    51,
+    28,
+    80
+   ],
+   "palisades_2025": [
+    89,
+    69,
+    239
+   ],
+   "eaton_2025": [
+    0,
+    2,
+    228
+   ]
+  },
+  "changes": {
+   "camp_2018": {
+    "positive_lost": 26,
+    "positive_gained": 28,
+    "median_margin_T_minus_Eprime_min": 202.6
+   },
+   "creek_2020": {
+    "positive_lost": 23,
+    "positive_gained": 0,
+    "median_margin_T_minus_Eprime_min": 396.4
+   },
+   "palisades_2025": {
+    "positive_lost": 29,
+    "positive_gained": 9,
+    "median_margin_T_minus_Eprime_min": 147.7
+   },
+   "eaton_2025": {
+    "positive_lost": 0,
+    "positive_gained": 2,
+    "median_margin_T_minus_Eprime_min": 760.7
+   }
+  }
+ },
+ "leave_by_change_min_median_pooled": 19.0,
+ "leave_by_change_min_median_per_fire": {
+  "camp_2018": 80.8,
+  "creek_2020": 19.1,
+  "palisades_2025": 4.9,
+  "eaton_2025": 15.9
+ },
+ "leave_by_earlier_violations": 0,
+ "lost_at_start": [
+  548,
+  14
+ ],
+ "certificates": {
+  "camp_2018": [
+   "638 certificate(s): 638 pass, 0 fail",
+   "638 certificate(s): 638 pass, 0 fail"
+  ],
+  "creek_2020": [
+   "159 certificate(s): 159 pass, 0 fail",
+   "159 certificate(s): 159 pass, 0 fail"
+  ],
+  "palisades_2025": [
+   "747 certificate(s): 747 pass, 0 fail",
+   "747 certificate(s): 747 pass, 0 fail"
+  ],
+  "eaton_2025": [
+   "1355 certificate(s): 1355 pass, 0 fail",
+   "1355 certificate(s): 1355 pass, 0 fail"
+  ]
+ },
+ "certificate_rejections_Ep40": 0,
+ "sweep_positive": {
+  "2.0": 372,
+  "4.0": 274,
+  "6.0": 207,
+  "10.0": 179,
+  "20.0": 166,
+  "40.0": 202
+ },
+ "sweep_coverage_miss": {
+  "2.0": {
+   "independent": [
+    36,
+    42
+   ],
+   "shared_source": [
+    157,
+    215
+   ]
+  },
+  "4.0": {
+   "independent": [
+    14,
+    42
+   ],
+   "shared_source": [
+    56,
+    215
+   ]
+  },
+  "6.0": {
+   "independent": [
+    1,
+    42
+   ],
+   "shared_source": [
+    12,
+    215
+   ]
+  },
+  "10.0": {
+   "independent": [
+    1,
+    42
+   ],
+   "shared_source": [
+    9,
+    215
+   ]
+  },
+  "20.0": {
+   "independent": [
+    1,
+    42
+   ],
+   "shared_source": [
+    9,
+    215
+   ]
+  },
+  "40.0": {
+   "independent": [
+    1,
+    42
+   ],
+   "shared_source": [
+    9,
+    215
+   ]
+  }
+ },
+ "sweep_contradictions": {
+  "2.0": 452,
+  "4.0": 43,
+  "6.0": 24,
+  "10.0": 0,
+  "20.0": 0,
+  "40.0": 0
+ },
+ "bootstrap": "by fire, 10,000 draws, seed 20261208; fires with no events in a group are left out of that group's draws"
+}
