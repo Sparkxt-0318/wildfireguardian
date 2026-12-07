@@ -1,0 +1,73 @@
+{
+ "fire": "lahaina_2023",
+ "mode": "smoke",
+ "v_primary_kmh": 10.0,
+ "cells": 81,
+ "perimeters_used": 0,
+ "ignition_point": true,
+ "cells_tightened": 80,
+ "gain_min_median_all": 12.332296158832273,
+ "gain_min_median_tightened": 12.339741643863606,
+ "cells_E_eq_t0_before": 81,
+ "cells_E_eq_t0_after": 1,
+ "contradictions": 0,
+ "contradictions_pairwise_form": 0,
+ "never_earlier_check": true,
+ "sweep": {
+  "2.0": {
+   "cells_tightened": 80,
+   "contradictions": 0
+  },
+  "4.0": {
+   "cells_tightened": 80,
+   "contradictions": 0
+  },
+  "6.0": {
+   "cells_tightened": 80,
+   "contradictions": 0
+  },
+  "10.0": {
+   "cells_tightened": 80,
+   "contradictions": 0
+  },
+  "20.0": {
+   "cells_tightened": 80,
+   "contradictions": 0
+  },
+  "40.0": {
+   "cells_tightened": 80,
+   "contradictions": 0
+  }
+ },
+ "verify_E40": {
+  "exit": 0,
+  "summary": "106 certificate(s): 106 pass, 0 fail",
+  "fails": 0,
+  "processes": 3,
+  "certificate_files": 106
+ },
+ "verify_Ep40": {
+  "exit": 0,
+  "summary": "106 certificate(s): 106 pass, 0 fail",
+  "fails": 0,
+  "processes": 3,
+  "certificate_files": 106
+ },
+ "leave_by_earlier_violations": 0,
+ "reached_ok": 71,
+ "positive_E40": 0,
+ "positive_Ep40": 0,
+ "lost_at_start_E40": 71,
+ "lost_at_start_Ep40": 0,
+ "leave_by_gain_min_median": 9.316666666666666,
+ "leave_by_moved_later_count": 71,
+ "sweep_positive": {
+  "2.0": 12,
+  "4.0": 8,
+  "6.0": 0,
+  "10.0": 0,
+  "20.0": 0,
+  "40.0": 0
+ },
+ "wall_s": 3.1
+}
