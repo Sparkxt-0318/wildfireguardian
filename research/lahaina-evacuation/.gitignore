@@ -1,0 +1,12 @@
+# large source documents (URLs and SHA-256 in REFERENCES_CHECK.md)
+sources/*.pdf
+sources/*.txt
+# third-party clone kept unchanged but not committed (no licence file; see third_party/README.md)
+third_party/Traffic-Simulation/
+# run caches
+runs/cache/
+__pycache__/
+*.pyc
+.DS_Store
+sources/.claude/
+.claude/

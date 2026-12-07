@@ -1,0 +1,1715 @@
+{
+ "early": {
+  "base_total_s": 475685,
+  "events": {
+   "E01": {
+    "road": "Hwy-30 between Lahainaluna Rd and Papalaua St (both directions)",
+    "start_s": 8700,
+    "end_s": null,
+    "start_clock": "13:25:00",
+    "end_clock": null,
+    "open_longer": {
+     "600": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     },
+     "1800": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     },
+     "3600": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     }
+    },
+    "reopen_earlier": {},
+    "block_earlier_30": {
+     "total_s": 0,
+     "origins_gain": 0,
+     "origins_lose": 0,
+     "sum_latest_change_s": 0
+    }
+   },
+   "E02": {
+    "road": "Lahainaluna Rd between Front St and Waine'e St (both directions)",
+    "start_s": 5760,
+    "end_s": null,
+    "start_clock": "12:36:00",
+    "end_clock": null,
+    "open_longer": {
+     "600": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     },
+     "1800": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     },
+     "3600": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     }
+    },
+    "reopen_earlier": {},
+    "block_earlier_30": {
+     "total_s": 0,
+     "origins_gain": 0,
+     "origins_lose": 0,
+     "sum_latest_change_s": 0
+    }
+   },
+   "E03": {
+    "road": "Lahaina Bypass between Lahainaluna Rd and Keawe St",
+    "start_s": 15720,
+    "end_s": null,
+    "start_clock": "15:22:00",
+    "end_clock": null,
+    "open_longer": {
+     "600": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     },
+     "1800": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     },
+     "3600": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     }
+    },
+    "reopen_earlier": {},
+    "block_earlier_30": {
+     "total_s": 0,
+     "origins_gain": 0,
+     "origins_lose": 0,
+     "sum_latest_change_s": 0
+    }
+   },
+   "E04": {
+    "road": "Lahaina Bypass south of Lahainaluna Rd (exit and source)",
+    "start_s": 15720,
+    "end_s": null,
+    "start_clock": "15:22:00",
+    "end_clock": null,
+    "open_longer": {
+     "600": {
+      "total_s": 600,
+      "origins_gain": 1,
+      "origins_lose": 0,
+      "sum_latest_change_s": 600
+     },
+     "1800": {
+      "total_s": 1800,
+      "origins_gain": 1,
+      "origins_lose": 0,
+      "sum_latest_change_s": 1800
+     },
+     "3600": {
+      "total_s": 3598,
+      "origins_gain": 1,
+      "origins_lose": 0,
+      "sum_latest_change_s": 3598
+     }
+    },
+    "reopen_earlier": {},
+    "block_earlier_30": {
+     "total_s": -1800,
+     "origins_gain": 0,
+     "origins_lose": 1,
+     "sum_latest_change_s": -1800
+    }
+   },
+   "E05": {
+    "road": "Lahainaluna Rd above the Bypass (source road)",
+    "start_s": 15720,
+    "end_s": null,
+    "start_clock": "15:22:00",
+    "end_clock": null,
+    "open_longer": {
+     "600": {
+      "total_s": 600,
+      "origins_gain": 1,
+      "origins_lose": 0,
+      "sum_latest_change_s": 600
+     },
+     "1800": {
+      "total_s": 1800,
+      "origins_gain": 1,
+      "origins_lose": 0,
+      "sum_latest_change_s": 1800
+     },
+     "3600": {
+      "total_s": 3393,
+      "origins_gain": 1,
+      "origins_lose": 0,
+      "sum_latest_change_s": 3393
+     }
+    },
+    "reopen_earlier": {},
+    "block_earlier_30": {
+     "total_s": -1800,
+     "origins_gain": 0,
+     "origins_lose": 1,
+     "sum_latest_change_s": -1800
+    }
+   },
+   "E06": {
+    "road": "Lahainaluna Rd eastbound from Hwy-30 (ingress closed)",
+    "start_s": 15600,
+    "end_s": null,
+    "start_clock": "15:20:00",
+    "end_clock": null,
+    "open_longer": {
+     "600": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     },
+     "1800": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     },
+     "3600": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     }
+    },
+    "reopen_earlier": {},
+    "block_earlier_30": {
+     "total_s": 0,
+     "origins_gain": 0,
+     "origins_lose": 0,
+     "sum_latest_change_s": 0
+    }
+   },
+   "E07": {
+    "road": "Lahainaluna Rd eastbound at Kelawea St (morning police control)",
+    "start_s": 0,
+    "end_s": 11820,
+    "start_clock": "11:00:00",
+    "end_clock": "14:17:00",
+    "open_longer": {
+     "600": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     },
+     "1800": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     },
+     "3600": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     }
+    },
+    "reopen_earlier": {
+     "600": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     },
+     "1800": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     },
+     "3600": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     }
+    },
+    "block_earlier_30": {
+     "total_s": 0,
+     "origins_gain": 0,
+     "origins_lose": 0,
+     "sum_latest_change_s": 0
+    }
+   },
+   "E08": {
+    "road": "Lahainaluna Rd near Pauoa St (structure collapse)",
+    "start_s": 19200,
+    "end_s": null,
+    "start_clock": "16:20:00",
+    "end_clock": null,
+    "open_longer": {
+     "600": {
+      "total_s": 2400,
+      "origins_gain": 4,
+      "origins_lose": 0,
+      "sum_latest_change_s": 2400
+     },
+     "1800": {
+      "total_s": 2776,
+      "origins_gain": 4,
+      "origins_lose": 0,
+      "sum_latest_change_s": 2776
+     },
+     "3600": {
+      "total_s": 2776,
+      "origins_gain": 4,
+      "origins_lose": 0,
+      "sum_latest_change_s": 2776
+     }
+    },
+    "reopen_earlier": {},
+    "block_earlier_30": {
+     "total_s": -7200,
+     "origins_gain": 0,
+     "origins_lose": 4,
+     "sum_latest_change_s": -7200
+    }
+   },
+   "E09": {
+    "road": "Lahainaluna Rd westbound (blocked in multiple locations)",
+    "start_s": 19920,
+    "end_s": null,
+    "start_clock": "16:32:00",
+    "end_clock": null,
+    "open_longer": {
+     "600": {
+      "total_s": 600,
+      "origins_gain": 1,
+      "origins_lose": 0,
+      "sum_latest_change_s": 600
+     },
+     "1800": {
+      "total_s": 1800,
+      "origins_gain": 1,
+      "origins_lose": 0,
+      "sum_latest_change_s": 1800
+     },
+     "3600": {
+      "total_s": 3600,
+      "origins_gain": 1,
+      "origins_lose": 0,
+      "sum_latest_change_s": 3600
+     }
+    },
+    "reopen_earlier": {},
+    "block_earlier_30": {
+     "total_s": -6224,
+     "origins_gain": 0,
+     "origins_lose": 5,
+     "sum_latest_change_s": -6224
+    }
+   },
+   "E10": {
+    "road": "Paunau St (source road)",
+    "start_s": 19920,
+    "end_s": null,
+    "start_clock": "16:32:00",
+    "end_clock": null,
+    "open_longer": {
+     "600": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     },
+     "1800": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     },
+     "3600": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     }
+    },
+    "reopen_earlier": {},
+    "block_earlier_30": {
+     "total_s": -1039,
+     "origins_gain": 0,
+     "origins_lose": 1,
+     "sum_latest_change_s": -1039
+    }
+   },
+   "E11": {
+    "road": "Dickenson St (all segments; both directions)",
+    "start_s": 20160,
+    "end_s": null,
+    "start_clock": "16:36:00",
+    "end_clock": null,
+    "open_longer": {
+     "600": {
+      "total_s": 1200,
+      "origins_gain": 2,
+      "origins_lose": 0,
+      "sum_latest_change_s": 1200
+     },
+     "1800": {
+      "total_s": 3600,
+      "origins_gain": 2,
+      "origins_lose": 0,
+      "sum_latest_change_s": 3600
+     },
+     "3600": {
+      "total_s": 7144,
+      "origins_gain": 2,
+      "origins_lose": 0,
+      "sum_latest_change_s": 7144
+     }
+    },
+    "reopen_earlier": {},
+    "block_earlier_30": {
+     "total_s": -3600,
+     "origins_gain": 0,
+     "origins_lose": 2,
+     "sum_latest_change_s": -3600
+    }
+   },
+   "E12": {
+    "road": "Waine'e St at Dickenson St (both directions)",
+    "start_s": 19560,
+    "end_s": null,
+    "start_clock": "16:26:00",
+    "end_clock": null,
+    "open_longer": {
+     "600": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     },
+     "1800": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     },
+     "3600": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     }
+    },
+    "reopen_earlier": {},
+    "block_earlier_30": {
+     "total_s": 0,
+     "origins_gain": 0,
+     "origins_lose": 0,
+     "sum_latest_change_s": 0
+    }
+   },
+   "E13": {
+    "road": "Waine'e St between Lahainaluna Rd and Dickenson St (pole)",
+    "start_s": 0,
+    "end_s": null,
+    "start_clock": "11:00:00",
+    "end_clock": null,
+    "open_longer": {
+     "600": {
+      "total_s": 589,
+      "origins_gain": 1,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     },
+     "1800": {
+      "total_s": 1789,
+      "origins_gain": 1,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     },
+     "3600": {
+      "total_s": 3589,
+      "origins_gain": 1,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     }
+    },
+    "reopen_earlier": {},
+    "block_earlier_30": {
+     "total_s": 0,
+     "origins_gain": 0,
+     "origins_lose": 0,
+     "sum_latest_change_s": 0
+    }
+   },
+   "E14": {
+    "road": "Hwy-30 / Front St / Waine'e St south exits (to Hokiokio Pl)",
+    "start_s": 0,
+    "end_s": 20880,
+    "start_clock": "11:00:00",
+    "end_clock": "16:48:00",
+    "open_longer": {
+     "600": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     },
+     "1800": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     },
+     "3600": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     }
+    },
+    "reopen_earlier": {
+     "600": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     },
+     "1800": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     },
+     "3600": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     }
+    },
+    "block_earlier_30": {
+     "total_s": 0,
+     "origins_gain": 0,
+     "origins_lose": 0,
+     "sum_latest_change_s": 0
+    }
+   },
+   "E15": {
+    "road": "Hwy-30 at Shaw St (south exit and south source)",
+    "start_s": 23820,
+    "end_s": null,
+    "start_clock": "17:37:00",
+    "end_clock": null,
+    "open_longer": {
+     "600": {
+      "total_s": 600,
+      "origins_gain": 1,
+      "origins_lose": 0,
+      "sum_latest_change_s": 600
+     },
+     "1800": {
+      "total_s": 1800,
+      "origins_gain": 1,
+      "origins_lose": 0,
+      "sum_latest_change_s": 1800
+     },
+     "3600": {
+      "total_s": 3600,
+      "origins_gain": 1,
+      "origins_lose": 0,
+      "sum_latest_change_s": 3600
+     }
+    },
+    "reopen_earlier": {},
+    "block_earlier_30": {
+     "total_s": -1800,
+     "origins_gain": 0,
+     "origins_lose": 1,
+     "sum_latest_change_s": -1800
+    }
+   },
+   "E16": {
+    "road": "Front St south of Lahainaluna Rd",
+    "start_s": 22200,
+    "end_s": null,
+    "start_clock": "17:10:00",
+    "end_clock": null,
+    "open_longer": {
+     "600": {
+      "total_s": 600,
+      "origins_gain": 1,
+      "origins_lose": 0,
+      "sum_latest_change_s": 600
+     },
+     "1800": {
+      "total_s": 1800,
+      "origins_gain": 1,
+      "origins_lose": 0,
+      "sum_latest_change_s": 1800
+     },
+     "3600": {
+      "total_s": 3600,
+      "origins_gain": 1,
+      "origins_lose": 0,
+      "sum_latest_change_s": 3600
+     }
+    },
+    "reopen_earlier": {},
+    "block_earlier_30": {
+     "total_s": -1800,
+     "origins_gain": 0,
+     "origins_lose": 1,
+     "sum_latest_change_s": -1800
+    }
+   },
+   "E17": {
+    "road": "Front St north of Lahainaluna Rd",
+    "start_s": 28800,
+    "end_s": null,
+    "start_clock": "19:00:00",
+    "end_clock": null,
+    "open_longer": {
+     "600": {
+      "total_s": 3000,
+      "origins_gain": 5,
+      "origins_lose": 0,
+      "sum_latest_change_s": 3000
+     },
+     "1800": {
+      "total_s": 9000,
+      "origins_gain": 5,
+      "origins_lose": 0,
+      "sum_latest_change_s": 9000
+     },
+     "3600": {
+      "total_s": 9000,
+      "origins_gain": 5,
+      "origins_lose": 0,
+      "sum_latest_change_s": 9000
+     }
+    },
+    "reopen_earlier": {},
+    "block_earlier_30": {
+     "total_s": -9000,
+     "origins_gain": 0,
+     "origins_lose": 5,
+     "sum_latest_change_s": -9000
+    }
+   },
+   "E18": {
+    "road": "Front St at its south end (exit and source)",
+    "start_s": 28800,
+    "end_s": null,
+    "start_clock": "19:00:00",
+    "end_clock": null,
+    "open_longer": {
+     "600": {
+      "total_s": 600,
+      "origins_gain": 1,
+      "origins_lose": 0,
+      "sum_latest_change_s": 600
+     },
+     "1800": {
+      "total_s": 1800,
+      "origins_gain": 1,
+      "origins_lose": 0,
+      "sum_latest_change_s": 1800
+     },
+     "3600": {
+      "total_s": 1801,
+      "origins_gain": 1,
+      "origins_lose": 0,
+      "sum_latest_change_s": 1801
+     }
+    },
+    "reopen_earlier": {},
+    "block_earlier_30": {
+     "total_s": -1800,
+     "origins_gain": 0,
+     "origins_lose": 1,
+     "sum_latest_change_s": -1800
+    }
+   },
+   "E19": {
+    "road": "Hwy-30 at Kenui St (both directions)",
+    "start_s": 24900,
+    "end_s": null,
+    "start_clock": "17:55:00",
+    "end_clock": null,
+    "open_longer": {
+     "600": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     },
+     "1800": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     },
+     "3600": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     }
+    },
+    "reopen_earlier": {},
+    "block_earlier_30": {
+     "total_s": 0,
+     "origins_gain": 0,
+     "origins_lose": 0,
+     "sum_latest_change_s": 0
+    }
+   },
+   "E20": {
+    "road": "Prison St (both segments; both directions)",
+    "start_s": 25200,
+    "end_s": null,
+    "start_clock": "18:00:00",
+    "end_clock": null,
+    "open_longer": {
+     "600": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     },
+     "1800": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     },
+     "3600": {
+      "total_s": 204,
+      "origins_gain": 3,
+      "origins_lose": 0,
+      "sum_latest_change_s": 204
+     }
+    },
+    "reopen_earlier": {},
+    "block_earlier_30": {
+     "total_s": 0,
+     "origins_gain": 0,
+     "origins_lose": 0,
+     "sum_latest_change_s": 0
+    }
+   },
+   "E21": {
+    "road": "Komo Mai St (source road)",
+    "start_s": 28620,
+    "end_s": null,
+    "start_clock": "18:57:00",
+    "end_clock": null,
+    "open_longer": {
+     "600": {
+      "total_s": 600,
+      "origins_gain": 1,
+      "origins_lose": 0,
+      "sum_latest_change_s": 600
+     },
+     "1800": {
+      "total_s": 1800,
+      "origins_gain": 1,
+      "origins_lose": 0,
+      "sum_latest_change_s": 1800
+     },
+     "3600": {
+      "total_s": 1979,
+      "origins_gain": 1,
+      "origins_lose": 0,
+      "sum_latest_change_s": 1979
+     }
+    },
+    "reopen_earlier": {},
+    "block_earlier_30": {
+     "total_s": -1800,
+     "origins_gain": 0,
+     "origins_lose": 1,
+     "sum_latest_change_s": -1800
+    }
+   },
+   "E22": {
+    "road": "Oil Road (exit) gate",
+    "start_s": 0,
+    "end_s": 19740,
+    "start_clock": "11:00:00",
+    "end_clock": "16:29:00",
+    "open_longer": {
+     "600": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     },
+     "1800": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     },
+     "3600": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     }
+    },
+    "reopen_earlier": {
+     "600": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     },
+     "1800": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     },
+     "3600": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     }
+    },
+    "block_earlier_30": {
+     "total_s": 0,
+     "origins_gain": 0,
+     "origins_lose": 0,
+     "sum_latest_change_s": 0
+    }
+   },
+   "E23": {
+    "road": "Gateway shopping center (exit of their model)",
+    "start_s": 0,
+    "end_s": 17760,
+    "start_clock": "11:00:00",
+    "end_clock": "15:56:00",
+    "open_longer": {
+     "600": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     },
+     "1800": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     },
+     "3600": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     }
+    },
+    "reopen_earlier": {
+     "600": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     },
+     "1800": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     },
+     "3600": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     }
+    },
+    "block_earlier_30": {
+     "total_s": 0,
+     "origins_gain": 0,
+     "origins_lose": 0,
+     "sum_latest_change_s": 0
+    }
+   },
+   "E24": {
+    "road": "Dirt road from the Kelawea neighborhood (source road)",
+    "start_s": 0,
+    "end_s": 20700,
+    "start_clock": "11:00:00",
+    "end_clock": "16:45:00",
+    "open_longer": {
+     "600": {
+      "total_s": 567,
+      "origins_gain": 1,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     },
+     "1800": {
+      "total_s": 1767,
+      "origins_gain": 1,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     },
+     "3600": {
+      "total_s": 3567,
+      "origins_gain": 1,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     }
+    },
+    "reopen_earlier": {
+     "600": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     },
+     "1800": {
+      "total_s": 184,
+      "origins_gain": 1,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     },
+     "3600": {
+      "total_s": 1984,
+      "origins_gain": 1,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     }
+    },
+    "block_earlier_30": {
+     "total_s": 0,
+     "origins_gain": 0,
+     "origins_lose": 0,
+     "sum_latest_change_s": 0
+    }
+   }
+  }
+ },
+ "late": {
+  "base_total_s": 526528,
+  "events": {
+   "E01": {
+    "road": "Hwy-30 between Lahainaluna Rd and Papalaua St (both directions)",
+    "start_s": 12000,
+    "end_s": null,
+    "start_clock": "14:20:00",
+    "end_clock": null,
+    "open_longer": {
+     "600": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     },
+     "1800": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     },
+     "3600": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     }
+    },
+    "reopen_earlier": {},
+    "block_earlier_30": {
+     "total_s": 0,
+     "origins_gain": 0,
+     "origins_lose": 0,
+     "sum_latest_change_s": 0
+    }
+   },
+   "E02": {
+    "road": "Lahainaluna Rd between Front St and Waine'e St (both directions)",
+    "start_s": 13200,
+    "end_s": null,
+    "start_clock": "14:40:00",
+    "end_clock": null,
+    "open_longer": {
+     "600": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     },
+     "1800": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     },
+     "3600": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     }
+    },
+    "reopen_earlier": {},
+    "block_earlier_30": {
+     "total_s": 0,
+     "origins_gain": 0,
+     "origins_lose": 0,
+     "sum_latest_change_s": 0
+    }
+   },
+   "E03": {
+    "road": "Lahaina Bypass between Lahainaluna Rd and Keawe St",
+    "start_s": 15960,
+    "end_s": 19740,
+    "start_clock": "15:26:00",
+    "end_clock": "16:29:00",
+    "open_longer": {
+     "600": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     },
+     "1800": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     },
+     "3600": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     }
+    },
+    "reopen_earlier": {},
+    "block_earlier_30": {
+     "total_s": 0,
+     "origins_gain": 0,
+     "origins_lose": 0,
+     "sum_latest_change_s": 0
+    }
+   },
+   "E04": {
+    "road": "Lahaina Bypass south of Lahainaluna Rd (exit and source)",
+    "start_s": 15960,
+    "end_s": 19740,
+    "start_clock": "15:26:00",
+    "end_clock": "16:29:00",
+    "open_longer": {
+     "600": {
+      "total_s": 600,
+      "origins_gain": 1,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     },
+     "1800": {
+      "total_s": 1800,
+      "origins_gain": 1,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     },
+     "3600": {
+      "total_s": 3598,
+      "origins_gain": 1,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     }
+    },
+    "reopen_earlier": {},
+    "block_earlier_30": {
+     "total_s": -1800,
+     "origins_gain": 0,
+     "origins_lose": 1,
+     "sum_latest_change_s": 0
+    }
+   },
+   "E05": {
+    "road": "Lahainaluna Rd above the Bypass (source road)",
+    "start_s": 15960,
+    "end_s": null,
+    "start_clock": "15:26:00",
+    "end_clock": null,
+    "open_longer": {
+     "600": {
+      "total_s": 600,
+      "origins_gain": 1,
+      "origins_lose": 0,
+      "sum_latest_change_s": 600
+     },
+     "1800": {
+      "total_s": 1800,
+      "origins_gain": 1,
+      "origins_lose": 0,
+      "sum_latest_change_s": 1800
+     },
+     "3600": {
+      "total_s": 3153,
+      "origins_gain": 1,
+      "origins_lose": 0,
+      "sum_latest_change_s": 3153
+     }
+    },
+    "reopen_earlier": {},
+    "block_earlier_30": {
+     "total_s": -1800,
+     "origins_gain": 0,
+     "origins_lose": 1,
+     "sum_latest_change_s": -1800
+    }
+   },
+   "E06": {
+    "road": "Lahainaluna Rd eastbound from Hwy-30 (ingress closed)",
+    "start_s": 16080,
+    "end_s": null,
+    "start_clock": "15:28:00",
+    "end_clock": null,
+    "open_longer": {
+     "600": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     },
+     "1800": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     },
+     "3600": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     }
+    },
+    "reopen_earlier": {},
+    "block_earlier_30": {
+     "total_s": 0,
+     "origins_gain": 0,
+     "origins_lose": 0,
+     "sum_latest_change_s": 0
+    }
+   },
+   "E08": {
+    "road": "Lahainaluna Rd near Pauoa St (structure collapse)",
+    "start_s": 19200,
+    "end_s": null,
+    "start_clock": "16:20:00",
+    "end_clock": null,
+    "open_longer": {
+     "600": {
+      "total_s": 2400,
+      "origins_gain": 4,
+      "origins_lose": 0,
+      "sum_latest_change_s": 2400
+     },
+     "1800": {
+      "total_s": 3203,
+      "origins_gain": 4,
+      "origins_lose": 0,
+      "sum_latest_change_s": 3203
+     },
+     "3600": {
+      "total_s": 3203,
+      "origins_gain": 4,
+      "origins_lose": 0,
+      "sum_latest_change_s": 3203
+     }
+    },
+    "reopen_earlier": {},
+    "block_earlier_30": {
+     "total_s": -7200,
+     "origins_gain": 0,
+     "origins_lose": 4,
+     "sum_latest_change_s": -7200
+    }
+   },
+   "E09": {
+    "road": "Lahainaluna Rd westbound (blocked in multiple locations)",
+    "start_s": 20040,
+    "end_s": null,
+    "start_clock": "16:34:00",
+    "end_clock": null,
+    "open_longer": {
+     "600": {
+      "total_s": 600,
+      "origins_gain": 1,
+      "origins_lose": 0,
+      "sum_latest_change_s": 600
+     },
+     "1800": {
+      "total_s": 1800,
+      "origins_gain": 1,
+      "origins_lose": 0,
+      "sum_latest_change_s": 1800
+     },
+     "3600": {
+      "total_s": 3600,
+      "origins_gain": 1,
+      "origins_lose": 0,
+      "sum_latest_change_s": 3600
+     }
+    },
+    "reopen_earlier": {},
+    "block_earlier_30": {
+     "total_s": -5744,
+     "origins_gain": 0,
+     "origins_lose": 5,
+     "sum_latest_change_s": -5744
+    }
+   },
+   "E10": {
+    "road": "Paunau St (source road)",
+    "start_s": 19920,
+    "end_s": null,
+    "start_clock": "16:32:00",
+    "end_clock": null,
+    "open_longer": {
+     "600": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     },
+     "1800": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     },
+     "3600": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     }
+    },
+    "reopen_earlier": {},
+    "block_earlier_30": {
+     "total_s": -1039,
+     "origins_gain": 0,
+     "origins_lose": 1,
+     "sum_latest_change_s": -1039
+    }
+   },
+   "E11": {
+    "road": "Dickenson St (all segments; both directions)",
+    "start_s": 20160,
+    "end_s": null,
+    "start_clock": "16:36:00",
+    "end_clock": null,
+    "open_longer": {
+     "600": {
+      "total_s": 1200,
+      "origins_gain": 2,
+      "origins_lose": 0,
+      "sum_latest_change_s": 1200
+     },
+     "1800": {
+      "total_s": 3600,
+      "origins_gain": 2,
+      "origins_lose": 0,
+      "sum_latest_change_s": 3600
+     },
+     "3600": {
+      "total_s": 7200,
+      "origins_gain": 2,
+      "origins_lose": 0,
+      "sum_latest_change_s": 7200
+     }
+    },
+    "reopen_earlier": {},
+    "block_earlier_30": {
+     "total_s": -3600,
+     "origins_gain": 0,
+     "origins_lose": 2,
+     "sum_latest_change_s": -3600
+    }
+   },
+   "E12": {
+    "road": "Waine'e St at Dickenson St (both directions)",
+    "start_s": 20160,
+    "end_s": null,
+    "start_clock": "16:36:00",
+    "end_clock": null,
+    "open_longer": {
+     "600": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     },
+     "1800": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     },
+     "3600": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     }
+    },
+    "reopen_earlier": {},
+    "block_earlier_30": {
+     "total_s": 0,
+     "origins_gain": 0,
+     "origins_lose": 0,
+     "sum_latest_change_s": 0
+    }
+   },
+   "E14": {
+    "road": "Hwy-30 / Front St / Waine'e St south exits (to Hokiokio Pl)",
+    "start_s": 0,
+    "end_s": 20220,
+    "start_clock": "11:00:00",
+    "end_clock": "16:37:00",
+    "open_longer": {
+     "600": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     },
+     "1800": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     },
+     "3600": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     }
+    },
+    "reopen_earlier": {
+     "600": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     },
+     "1800": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     },
+     "3600": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     }
+    },
+    "block_earlier_30": {
+     "total_s": 0,
+     "origins_gain": 0,
+     "origins_lose": 0,
+     "sum_latest_change_s": 0
+    }
+   },
+   "E15": {
+    "road": "Hwy-30 at Shaw St (south exit and south source)",
+    "start_s": 24840,
+    "end_s": null,
+    "start_clock": "17:54:00",
+    "end_clock": null,
+    "open_longer": {
+     "600": {
+      "total_s": 600,
+      "origins_gain": 1,
+      "origins_lose": 0,
+      "sum_latest_change_s": 600
+     },
+     "1800": {
+      "total_s": 1800,
+      "origins_gain": 1,
+      "origins_lose": 0,
+      "sum_latest_change_s": 1800
+     },
+     "3600": {
+      "total_s": 3600,
+      "origins_gain": 1,
+      "origins_lose": 0,
+      "sum_latest_change_s": 3600
+     }
+    },
+    "reopen_earlier": {},
+    "block_earlier_30": {
+     "total_s": -1800,
+     "origins_gain": 0,
+     "origins_lose": 1,
+     "sum_latest_change_s": -1800
+    }
+   },
+   "E16": {
+    "road": "Front St south of Lahainaluna Rd",
+    "start_s": 28800,
+    "end_s": null,
+    "start_clock": "19:00:00",
+    "end_clock": null,
+    "open_longer": {
+     "600": {
+      "total_s": 964,
+      "origins_gain": 7,
+      "origins_lose": 0,
+      "sum_latest_change_s": 964
+     },
+     "1800": {
+      "total_s": 1202,
+      "origins_gain": 7,
+      "origins_lose": 0,
+      "sum_latest_change_s": 1202
+     },
+     "3600": {
+      "total_s": 1202,
+      "origins_gain": 7,
+      "origins_lose": 0,
+      "sum_latest_change_s": 1202
+     }
+    },
+    "reopen_earlier": {},
+    "block_earlier_30": {
+     "total_s": -2233,
+     "origins_gain": 0,
+     "origins_lose": 6,
+     "sum_latest_change_s": -2233
+    }
+   },
+   "E17": {
+    "road": "Front St north of Lahainaluna Rd",
+    "start_s": 28800,
+    "end_s": null,
+    "start_clock": "19:00:00",
+    "end_clock": null,
+    "open_longer": {
+     "600": {
+      "total_s": 3167,
+      "origins_gain": 6,
+      "origins_lose": 0,
+      "sum_latest_change_s": 3167
+     },
+     "1800": {
+      "total_s": 10367,
+      "origins_gain": 6,
+      "origins_lose": 0,
+      "sum_latest_change_s": 10367
+     },
+     "3600": {
+      "total_s": 10367,
+      "origins_gain": 6,
+      "origins_lose": 0,
+      "sum_latest_change_s": 10367
+     }
+    },
+    "reopen_earlier": {},
+    "block_earlier_30": {
+     "total_s": -10436,
+     "origins_gain": 0,
+     "origins_lose": 6,
+     "sum_latest_change_s": -10436
+    }
+   },
+   "E18": {
+    "road": "Front St at its south end (exit and source)",
+    "start_s": 29640,
+    "end_s": null,
+    "start_clock": "19:14:00",
+    "end_clock": null,
+    "open_longer": {
+     "600": {
+      "total_s": 600,
+      "origins_gain": 1,
+      "origins_lose": 0,
+      "sum_latest_change_s": 600
+     },
+     "1800": {
+      "total_s": 961,
+      "origins_gain": 1,
+      "origins_lose": 0,
+      "sum_latest_change_s": 961
+     },
+     "3600": {
+      "total_s": 961,
+      "origins_gain": 1,
+      "origins_lose": 0,
+      "sum_latest_change_s": 961
+     }
+    },
+    "reopen_earlier": {},
+    "block_earlier_30": {
+     "total_s": -2523,
+     "origins_gain": 0,
+     "origins_lose": 7,
+     "sum_latest_change_s": -2523
+    }
+   },
+   "E19": {
+    "road": "Hwy-30 at Kenui St (both directions)",
+    "start_s": 24900,
+    "end_s": null,
+    "start_clock": "17:55:00",
+    "end_clock": null,
+    "open_longer": {
+     "600": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     },
+     "1800": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     },
+     "3600": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     }
+    },
+    "reopen_earlier": {},
+    "block_earlier_30": {
+     "total_s": 0,
+     "origins_gain": 0,
+     "origins_lose": 0,
+     "sum_latest_change_s": 0
+    }
+   },
+   "E20": {
+    "road": "Prison St (both segments; both directions)",
+    "start_s": 25200,
+    "end_s": null,
+    "start_clock": "18:00:00",
+    "end_clock": null,
+    "open_longer": {
+     "600": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     },
+     "1800": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     },
+     "3600": {
+      "total_s": 86,
+      "origins_gain": 2,
+      "origins_lose": 0,
+      "sum_latest_change_s": 86
+     }
+    },
+    "reopen_earlier": {},
+    "block_earlier_30": {
+     "total_s": 0,
+     "origins_gain": 0,
+     "origins_lose": 0,
+     "sum_latest_change_s": 0
+    }
+   },
+   "E22": {
+    "road": "Oil Road (exit) gate",
+    "start_s": 0,
+    "end_s": 15960,
+    "start_clock": "11:00:00",
+    "end_clock": "15:26:00",
+    "open_longer": {
+     "600": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     },
+     "1800": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     },
+     "3600": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     }
+    },
+    "reopen_earlier": {
+     "600": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     },
+     "1800": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     },
+     "3600": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     }
+    },
+    "block_earlier_30": {
+     "total_s": 0,
+     "origins_gain": 0,
+     "origins_lose": 0,
+     "sum_latest_change_s": 0
+    }
+   },
+   "E23": {
+    "road": "Gateway shopping center (exit of their model)",
+    "start_s": 0,
+    "end_s": 15960,
+    "start_clock": "11:00:00",
+    "end_clock": "15:26:00",
+    "open_longer": {
+     "600": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     },
+     "1800": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     },
+     "3600": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     }
+    },
+    "reopen_earlier": {
+     "600": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     },
+     "1800": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     },
+     "3600": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     }
+    },
+    "block_earlier_30": {
+     "total_s": 0,
+     "origins_gain": 0,
+     "origins_lose": 0,
+     "sum_latest_change_s": 0
+    }
+   },
+   "E24": {
+    "road": "Dirt road from the Kelawea neighborhood (source road)",
+    "start_s": 0,
+    "end_s": 20700,
+    "start_clock": "11:00:00",
+    "end_clock": "16:45:00",
+    "open_longer": {
+     "600": {
+      "total_s": 567,
+      "origins_gain": 1,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     },
+     "1800": {
+      "total_s": 1767,
+      "origins_gain": 1,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     },
+     "3600": {
+      "total_s": 3567,
+      "origins_gain": 1,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     }
+    },
+    "reopen_earlier": {
+     "600": {
+      "total_s": 0,
+      "origins_gain": 0,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     },
+     "1800": {
+      "total_s": 184,
+      "origins_gain": 1,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     },
+     "3600": {
+      "total_s": 1984,
+      "origins_gain": 1,
+      "origins_lose": 0,
+      "sum_latest_change_s": 0
+     }
+    },
+    "block_earlier_30": {
+     "total_s": 0,
+     "origins_gain": 0,
+     "origins_lose": 0,
+     "sum_latest_change_s": 0
+    }
+   }
+  }
+ },
+ "n_solves": 209,
+ "wall_s": 0.22733829193748534
+}

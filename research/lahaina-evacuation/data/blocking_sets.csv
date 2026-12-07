@@ -1,0 +1,186 @@
+timeline,edge,events,blocked_clock,start_seconds_blocked,D_free_s
+early,bypass 0: source -> lahainaluna,E04,"[15:22, 19:30 (end))","[15718, 30600]",2
+early,bypass 0: source <- lahainaluna,E04,"[15:22, 19:30 (end))","[15718, 30600]",2
+early,bypass 1: lahainaluna -> keawe,E03,"[15:22, 19:30 (end))","[15635, 30600]",85
+early,dickenson left 0: front -> luakini,E11,"[16:36, 19:30 (end))","[20151, 30600]",9
+early,dickenson left 1: luakini -> wainee,E11,"[16:36, 19:30 (end))","[20143, 30600]",17
+early,dickenson left 2: wainee -> hwy30,E11,"[16:36, 19:30 (end))","[20140, 30600]",20
+early,dickenson right 0: front <- luakini,E11,"[16:36, 19:30 (end))","[20151, 30600]",9
+early,dickenson right 1: luakini <- wainee,E11,"[16:36, 19:30 (end))","[20143, 30600]",17
+early,dickenson right 2: wainee <- hwy30,E11,"[16:36, 19:30 (end))","[20140, 30600]",20
+early,dirt road,E24,"[11:00, 16:45)","[0, 20699]",33
+early,front 0: source -> prison,E18,"[19:00, 19:30 (end))","[28798, 30600]",2
+early,front 0: source <- prison,E14|E18,"[11:00, 16:48); [19:00, 19:30 (end))","[0, 20879]; [28798, 30600]",2
+early,front 1: prison -> canal,E16,"[17:10, 19:30 (end))","[22189, 30600]",11
+early,front 1: prison <- canal,E16,"[17:10, 19:30 (end))","[22189, 30600]",11
+early,front 2: canal -> dickenson,E16,"[17:10, 19:30 (end))","[22174, 30600]",26
+early,front 2: canal <- dickenson,E16,"[17:10, 19:30 (end))","[22174, 30600]",26
+early,front 3: dickenson -> lahainaluna,E16,"[17:10, 19:30 (end))","[22171, 30600]",29
+early,front 3: dickenson <- lahainaluna,E16,"[17:10, 19:30 (end))","[22171, 30600]",29
+early,front 4: lahainaluna -> wahie,E17,"[19:00, 19:30 (end))","[28791, 30600]",9
+early,front 4: lahainaluna <- wahie,E17,"[19:00, 19:30 (end))","[28791, 30600]",9
+early,front 5: wahie -> papalaua,E17,"[19:00, 19:30 (end))","[28782, 30600]",18
+early,front 5: wahie <- papalaua,E17,"[19:00, 19:30 (end))","[28782, 30600]",18
+early,front 6: papalaua -> baker,E17,"[19:00, 19:30 (end))","[28769, 30600]",31
+early,front 6: papalaua <- baker,E17,"[19:00, 19:30 (end))","[28769, 30600]",31
+early,front 7: baker -> kenui,E17,"[19:00, 19:30 (end))","[28769, 30600]",31
+early,front 7: baker <- kenui,E17,"[19:00, 19:30 (end))","[28769, 30600]",31
+early,front 8: kenui -> puanoa,E17,"[19:00, 19:30 (end))","[28782, 30600]",18
+early,front 8: kenui <- puanoa,E17,"[19:00, 19:30 (end))","[28782, 30600]",18
+early,front 9: puanoa -> hwy30,E17,"[19:00, 19:30 (end))","[28659, 30600]",141
+early,front 9: puanoa <- hwy30,E17,"[19:00, 19:30 (end))","[28659, 30600]",141
+early,gateway,E23,"[11:00, 15:56)","[0, 17759]",2
+early,hwy30 0: source -> prison,E15,"[17:37, 19:30 (end))","[23818, 30600]",2
+early,hwy30 0: source <- prison,E14|E15,"[11:00, 16:48); [17:37, 19:30 (end))","[0, 20879]; [23818, 30600]",2
+early,hwy30 3: lauhainaluna -> papalaua,E01,"[13:25, 19:30 (end))","[8689, 30600]",11
+early,hwy30 3: lauhainaluna <- papalaua,E01,"[13:25, 19:30 (end))","[8689, 30600]",11
+early,hwy30 4: papalaua -> kenui,E19,"[17:55, 19:30 (end))","[24871, 30600]",29
+early,hwy30 4: papalaua <- kenui,E19,"[17:55, 19:30 (end))","[24871, 30600]",29
+early,hwy30 5: kenui -> keawe,E19,"[17:55, 19:30 (end))","[24884, 30600]",16
+early,hwy30 5: kenui <- keawe,E19,"[17:55, 19:30 (end))","[24884, 30600]",16
+early,keawe 2: oil road -> bypass,E03,"[15:22, 19:30 (end))","[15668, 30600]",52
+early,komo mai,E21,"[18:57, 19:30 (end))","[28587, 30600]",33
+early,lahainaluna left 0: front -> wainee,E02,"[12:36, 19:30 (end))","[5734, 30600]",26
+early,lahainaluna left 2: hwy30 -> kuhua,E06,"[15:20, 19:30 (end))","[15574, 30600]",26
+early,lahainaluna left 3: kuhua -> pauoa,E06,"[15:20, 19:30 (end))","[15591, 30600]",9
+early,lahainaluna left 4: pauoa -> kale,E06,"[15:20, 19:30 (end))","[15583, 30600]",17
+early,lahainaluna left 5: kale -> paunau,E06,"[15:20, 19:30 (end))","[15585, 30600]",15
+early,lahainaluna left 6: paunau -> kelawea,E06,"[15:20, 19:30 (end))","[15589, 30600]",11
+early,lahainaluna left 7: kelawea -> kalena,E06|E07,"[11:00, 14:17); [15:20, 19:30 (end))","[0, 11819]; [15585, 30600]",15
+early,lahainaluna left 8: kalena -> dirt road,E06|E07,"[11:00, 14:17); [15:20, 19:30 (end))","[0, 11819]; [15584, 30600]",16
+early,lahainaluna left 9: dirt road -> bypass,E06|E07,"[11:00, 14:17); [15:20, 19:30 (end))","[0, 11819]; [15596, 30600]",4
+early,lahainaluna right 0: front <- wainee,E02,"[12:36, 19:30 (end))","[5734, 30600]",26
+early,lahainaluna right 10: bypass <- source,E05,"[15:22, 19:30 (end))","[15718, 30600]",2
+early,lahainaluna right 2: hwy30 <- kuhua,E09,"[16:32, 19:30 (end))","[19894, 30600]",26
+early,lahainaluna right 3: kuhua <- pauoa,E08|E09,"[16:20, 19:30 (end)); [16:32, 19:30 (end))","[19191, 30600]; [19911, 30600]",9
+early,lahainaluna right 4: pauoa <- kale,E08|E09,"[16:20, 19:30 (end)); [16:32, 19:30 (end))","[19183, 30600]; [19903, 30600]",17
+early,lahainaluna right 5: kale <- paunau,E09,"[16:32, 19:30 (end))","[19905, 30600]",15
+early,lahainaluna right 6: paunau <- kelawea,E09,"[16:32, 19:30 (end))","[19909, 30600]",11
+early,lahainaluna right 7: kelawea <- kalena,E09,"[16:32, 19:30 (end))","[19905, 30600]",15
+early,lahainaluna right 8: kalena <- dirt road,E09,"[16:32, 19:30 (end))","[19904, 30600]",16
+early,lahainaluna right 9: dirt road <- bypass,E09,"[16:32, 19:30 (end))","[19916, 30600]",4
+early,oil road,E22,"[11:00, 16:29)","[0, 19739]",2
+early,paunau,E10,"[16:32, 19:30 (end))","[19887, 30600]",33
+early,prison left 0: front -> wainee,E20,"[18:00, 19:30 (end))","[25171, 30600]",29
+early,prison left 1: wainee -> hwy30,E20,"[18:00, 19:30 (end))","[25185, 30600]",15
+early,prison right 0: front <- wainee,E20,"[18:00, 19:30 (end))","[25171, 30600]",29
+early,prison right 1: wainee <- hwy30,E20,"[18:00, 19:30 (end))","[25185, 30600]",15
+early,wainee 0: source <- prison,E14,"[11:00, 16:48)","[0, 20879]",2
+early,wainee 2: hale -> dickenson,E12,"[16:26, 19:30 (end))","[19542, 30600]",18
+early,wainee 2: hale <- dickenson,E12,"[16:26, 19:30 (end))","[19542, 30600]",18
+early,wainee 3: dickenson -> panaewa,E12|E13,"[11:00, 19:30 (end)); [16:26, 19:30 (end))","[0, 30600]; [19540, 30600]",20
+early,wainee 3: dickenson <- panaewa,E12|E13,"[11:00, 19:30 (end)); [16:26, 19:30 (end))","[0, 30600]; [19540, 30600]",20
+early,wainee 4: panaewa -> lahainaluna,E13,"[11:00, 19:30 (end))","[0, 30600]",9
+early,wainee 4: panaewa <- lahainaluna,E13,"[11:00, 19:30 (end))","[0, 30600]",9
+late,bypass 0: source -> lahainaluna,E04,"[15:26, 16:29)","[15958, 19739]",2
+late,bypass 0: source <- lahainaluna,E04,"[15:26, 16:29)","[15958, 19739]",2
+late,bypass 1: lahainaluna -> keawe,E03,"[15:26, 16:29)","[15875, 19739]",85
+late,dickenson left 0: front -> luakini,E11,"[16:36, 19:30 (end))","[20151, 30600]",9
+late,dickenson left 1: luakini -> wainee,E11,"[16:36, 19:30 (end))","[20143, 30600]",17
+late,dickenson left 2: wainee -> hwy30,E11,"[16:36, 19:30 (end))","[20140, 30600]",20
+late,dickenson right 0: front <- luakini,E11,"[16:36, 19:30 (end))","[20151, 30600]",9
+late,dickenson right 1: luakini <- wainee,E11,"[16:36, 19:30 (end))","[20143, 30600]",17
+late,dickenson right 2: wainee <- hwy30,E11,"[16:36, 19:30 (end))","[20140, 30600]",20
+late,dirt road,E24,"[11:00, 16:45)","[0, 20699]",33
+late,front 0: source -> prison,E18,"[19:14, 19:30 (end))","[29638, 30600]",2
+late,front 0: source <- prison,E14|E18,"[11:00, 16:37); [19:14, 19:30 (end))","[0, 20219]; [29638, 30600]",2
+late,front 1: prison -> canal,E16,"[19:00, 19:30 (end))","[28789, 30600]",11
+late,front 1: prison <- canal,E16,"[19:00, 19:30 (end))","[28789, 30600]",11
+late,front 2: canal -> dickenson,E16,"[19:00, 19:30 (end))","[28774, 30600]",26
+late,front 2: canal <- dickenson,E16,"[19:00, 19:30 (end))","[28774, 30600]",26
+late,front 3: dickenson -> lahainaluna,E16,"[19:00, 19:30 (end))","[28771, 30600]",29
+late,front 3: dickenson <- lahainaluna,E16,"[19:00, 19:30 (end))","[28771, 30600]",29
+late,front 4: lahainaluna -> wahie,E17,"[19:00, 19:30 (end))","[28791, 30600]",9
+late,front 4: lahainaluna <- wahie,E17,"[19:00, 19:30 (end))","[28791, 30600]",9
+late,front 5: wahie -> papalaua,E17,"[19:00, 19:30 (end))","[28782, 30600]",18
+late,front 5: wahie <- papalaua,E17,"[19:00, 19:30 (end))","[28782, 30600]",18
+late,front 6: papalaua -> baker,E17,"[19:00, 19:30 (end))","[28769, 30600]",31
+late,front 6: papalaua <- baker,E17,"[19:00, 19:30 (end))","[28769, 30600]",31
+late,front 7: baker -> kenui,E17,"[19:00, 19:30 (end))","[28769, 30600]",31
+late,front 7: baker <- kenui,E17,"[19:00, 19:30 (end))","[28769, 30600]",31
+late,front 8: kenui -> puanoa,E17,"[19:00, 19:30 (end))","[28782, 30600]",18
+late,front 8: kenui <- puanoa,E17,"[19:00, 19:30 (end))","[28782, 30600]",18
+late,front 9: puanoa -> hwy30,E17,"[19:00, 19:30 (end))","[28659, 30600]",141
+late,front 9: puanoa <- hwy30,E17,"[19:00, 19:30 (end))","[28659, 30600]",141
+late,gateway,E23,"[11:00, 15:26)","[0, 15959]",2
+late,hwy30 0: source -> prison,E15,"[17:54, 19:30 (end))","[24838, 30600]",2
+late,hwy30 0: source <- prison,E14|E15,"[11:00, 16:37); [17:54, 19:30 (end))","[0, 20219]; [24838, 30600]",2
+late,hwy30 3: lauhainaluna -> papalaua,E01,"[14:20, 19:30 (end))","[11989, 30600]",11
+late,hwy30 3: lauhainaluna <- papalaua,E01,"[14:20, 19:30 (end))","[11989, 30600]",11
+late,hwy30 4: papalaua -> kenui,E19,"[17:55, 19:30 (end))","[24871, 30600]",29
+late,hwy30 4: papalaua <- kenui,E19,"[17:55, 19:30 (end))","[24871, 30600]",29
+late,hwy30 5: kenui -> keawe,E19,"[17:55, 19:30 (end))","[24884, 30600]",16
+late,hwy30 5: kenui <- keawe,E19,"[17:55, 19:30 (end))","[24884, 30600]",16
+late,keawe 2: oil road -> bypass,E03,"[15:26, 16:29)","[15908, 19739]",52
+late,lahainaluna left 0: front -> wainee,E02,"[14:40, 19:30 (end))","[13174, 30600]",26
+late,lahainaluna left 2: hwy30 -> kuhua,E06,"[15:28, 19:30 (end))","[16054, 30600]",26
+late,lahainaluna left 3: kuhua -> pauoa,E06,"[15:28, 19:30 (end))","[16071, 30600]",9
+late,lahainaluna left 4: pauoa -> kale,E06,"[15:28, 19:30 (end))","[16063, 30600]",17
+late,lahainaluna left 5: kale -> paunau,E06,"[15:28, 19:30 (end))","[16065, 30600]",15
+late,lahainaluna left 6: paunau -> kelawea,E06,"[15:28, 19:30 (end))","[16069, 30600]",11
+late,lahainaluna left 7: kelawea -> kalena,E06,"[15:28, 19:30 (end))","[16065, 30600]",15
+late,lahainaluna left 8: kalena -> dirt road,E06,"[15:28, 19:30 (end))","[16064, 30600]",16
+late,lahainaluna left 9: dirt road -> bypass,E06,"[15:28, 19:30 (end))","[16076, 30600]",4
+late,lahainaluna right 0: front <- wainee,E02,"[14:40, 19:30 (end))","[13174, 30600]",26
+late,lahainaluna right 10: bypass <- source,E05,"[15:26, 19:30 (end))","[15958, 30600]",2
+late,lahainaluna right 2: hwy30 <- kuhua,E09,"[16:34, 19:30 (end))","[20014, 30600]",26
+late,lahainaluna right 3: kuhua <- pauoa,E08|E09,"[16:20, 19:30 (end)); [16:34, 19:30 (end))","[19191, 30600]; [20031, 30600]",9
+late,lahainaluna right 4: pauoa <- kale,E08|E09,"[16:20, 19:30 (end)); [16:34, 19:30 (end))","[19183, 30600]; [20023, 30600]",17
+late,lahainaluna right 5: kale <- paunau,E09,"[16:34, 19:30 (end))","[20025, 30600]",15
+late,lahainaluna right 6: paunau <- kelawea,E09,"[16:34, 19:30 (end))","[20029, 30600]",11
+late,lahainaluna right 7: kelawea <- kalena,E09,"[16:34, 19:30 (end))","[20025, 30600]",15
+late,lahainaluna right 8: kalena <- dirt road,E09,"[16:34, 19:30 (end))","[20024, 30600]",16
+late,lahainaluna right 9: dirt road <- bypass,E09,"[16:34, 19:30 (end))","[20036, 30600]",4
+late,oil road,E22,"[11:00, 15:26)","[0, 15959]",2
+late,paunau,E10,"[16:32, 19:30 (end))","[19887, 30600]",33
+late,prison left 0: front -> wainee,E20,"[18:00, 19:30 (end))","[25171, 30600]",29
+late,prison left 1: wainee -> hwy30,E20,"[18:00, 19:30 (end))","[25185, 30600]",15
+late,prison right 0: front <- wainee,E20,"[18:00, 19:30 (end))","[25171, 30600]",29
+late,prison right 1: wainee <- hwy30,E20,"[18:00, 19:30 (end))","[25185, 30600]",15
+late,wainee 0: source <- prison,E14,"[11:00, 16:37)","[0, 20219]",2
+late,wainee 2: hale -> dickenson,E12,"[16:36, 19:30 (end))","[20142, 30600]",18
+late,wainee 2: hale <- dickenson,E12,"[16:36, 19:30 (end))","[20142, 30600]",18
+late,wainee 3: dickenson -> panaewa,E12,"[16:36, 19:30 (end))","[20140, 30600]",20
+late,wainee 3: dickenson <- panaewa,E12,"[16:36, 19:30 (end))","[20140, 30600]",20
+paper,bypass 0: source <- lahainaluna,paper,"[11:00, 16:47)","[0, 20819]",2
+paper,bypass 1: lahainaluna -> keawe,paper,"[15:26, 19:30 (end))","[15875, 30600]",85
+paper,dickenson left 1: luakini -> wainee,paper,"[16:36, 19:30 (end))","[20143, 30600]",17
+paper,dickenson right 1: luakini <- wainee,paper,"[16:36, 19:30 (end))","[20143, 30600]",17
+paper,dirt road,paper,"[11:00, 16:47)","[0, 20819]",33
+paper,front 0: source <- prison,paper,"[11:00, 16:47)","[0, 20819]",2
+paper,front 1: prison <- canal,paper,"[11:00, 16:47)","[0, 20819]",11
+paper,front 2: canal <- dickenson,paper,"[11:00, 16:47)","[0, 20819]",26
+paper,front 3: dickenson <- lahainaluna,paper,"[11:00, 16:47)","[0, 20819]",29
+paper,front 4: lahainaluna <- wahie,paper,"[11:00, 16:47)","[0, 20819]",9
+paper,front 5: wahie <- papalaua,paper,"[11:00, 16:47)","[0, 20819]",18
+paper,front 6: papalaua <- baker,paper,"[11:00, 16:47)","[0, 20819]",31
+paper,front 7: baker <- kenui,paper,"[11:00, 16:47)","[0, 20819]",31
+paper,front 8: kenui <- puanoa,paper,"[11:00, 16:47)","[0, 20819]",18
+paper,front 9: puanoa <- hwy30,paper,"[11:00, 16:47)","[0, 20819]",141
+paper,front source -> lahainaluna,paper,"[14:55, 19:30 (end))","[14033, 30600]",67
+paper,gateway,paper,"[11:00, 15:26)","[0, 15959]",2
+paper,hwy30 0: source <- prison,paper,"[11:00, 16:47)","[0, 20819]",2
+paper,hwy30 1: prison <- dickenson,paper,"[11:00, 16:47)","[0, 20819]",29
+paper,hwy30 2: dickenson <- lahainaluna,paper,"[11:00, 16:47)","[0, 20819]",17
+paper,hwy30 3: lauhainaluna <- papalaua,paper,"[11:00, 16:47)","[0, 20819]",11
+paper,hwy30 4: papalaua <- kenui,paper,"[11:00, 16:47)","[0, 20819]",29
+paper,hwy30 5: kenui <- keawe,paper,"[11:00, 16:47)","[0, 20819]",16
+paper,hwy30 source -> lahainaluna,paper,"[14:55, 19:30 (end))","[14053, 30600]",47
+paper,keawe 2: oil road -> bypass,paper,"[15:26, 19:30 (end))","[15908, 30600]",52
+paper,lahainaluna left 0: front -> wainee,paper,"[14:21, 19:30 (end))","[12034, 30600]",26
+paper,lahainaluna left 1: wainee -> hwy30,paper,"[14:21, 19:30 (end))","[12043, 30600]",17
+paper,lahainaluna right 10: bypass <- source,paper,"[14:55, 19:30 (end))","[14098, 30600]",2
+paper,lahainaluna right 1: wainee <- hwy30,paper,"[14:21, 19:30 (end))","[12043, 30600]",17
+paper,oil road,paper,"[11:00, 16:29)","[0, 19739]",2
+paper,papalaua left 0: front -> wainee,paper,"[13:25, 19:30 (end))","[8672, 30600]",28
+paper,papalaua left 1: wainee -> hwy30,paper,"[13:25, 19:30 (end))","[8687, 30600]",13
+paper,papalaua right 1: wainee <- hwy30,paper,"[13:25, 19:30 (end))","[8687, 30600]",13
+paper,wainee 0: source <- prison,paper,"[11:00, 16:47)","[0, 20819]",2
+paper,wainee 1: prison <- hale,paper,"[11:00, 16:47)","[0, 20819]",26
+paper,wainee 2: hale <- dickenson,paper,"[11:00, 16:47)","[0, 20819]",18
+paper,wainee 3: dickenson <- panaewa,paper,"[11:00, 16:47)","[0, 20819]",20
+paper,wainee 4: panaewa <- lahainaluna,paper,"[11:00, 16:47)","[0, 20819]",9
+paper,wainee 5: lahainaluna <- papalaua,paper,"[11:00, 16:47)","[0, 20819]",26
+paper,wainee 6: papalaua <- baker,paper,"[11:00, 16:47)","[0, 20819]",29
+paper,wainee 7: baker <- kenui,paper,"[11:00, 16:47)","[0, 20819]",29
+paper,wainee source -> lahainaluna,paper,"[14:55, 19:30 (end))","[14026, 30600]",74

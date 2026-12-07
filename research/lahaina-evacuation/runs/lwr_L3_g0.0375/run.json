@@ -1,0 +1,140 @@
+{
+ "gamma": 0.0375,
+ "gamma2": 0.0375,
+ "lanes_hwy30_7_PM2_to_PM5": 3,
+ "preferences": "default (equal split, their Network.get_default_preferences)",
+ "networks": [
+  "AM Base",
+  "AM 2",
+  "AM 3",
+  "PM Base",
+  "PM 2",
+  "PM 3",
+  "PM 4",
+  "PM 5"
+ ],
+ "steps": [
+  87000,
+  33600,
+  20400,
+  18600,
+  37800,
+  4200,
+  6600,
+  97800
+ ],
+ "dt_s": 0.1,
+ "horizon_s": 30600,
+ "pm5_extrapolated_from_s": 22200.0,
+ "probe_every_s": 10,
+ "probe_update_s": 1.0,
+ "segments": [
+  [
+   "AM Base",
+   0.0,
+   8700.0,
+   334.15591406822205
+  ],
+  [
+   "AM 2",
+   8700.0,
+   12060.0,
+   463.8244080543518
+  ],
+  [
+   "AM 3",
+   12060.0,
+   14100.0,
+   514.9973928928375
+  ],
+  [
+   "PM Base",
+   14100.0,
+   15960.0,
+   572.6049630641937
+  ],
+  [
+   "PM 2",
+   15960.0,
+   19740.0,
+   692.1363670825958
+  ],
+  [
+   "PM 3",
+   19740.0,
+   20160.0,
+   705.8866651058197
+  ],
+  [
+   "PM 4",
+   20160.0,
+   20820.0,
+   726.7875509262085
+  ],
+  [
+   "PM 5",
+   20820.0,
+   30600.0,
+   1323.500303030014
+  ]
+ ],
+ "exited": [
+  {
+   "network": "AM Base",
+   "start_s": 0.0,
+   "end_s": 8700.0,
+   "cars_exited_cum": 4815.654964367683,
+   "cars_entered_cum": 5528.1901733743925
+  },
+  {
+   "network": "AM 2",
+   "start_s": 8700.0,
+   "end_s": 12060.0,
+   "cars_exited_cum": 1859.8391586512084,
+   "cars_entered_cum": 1867.2740798541151
+  },
+  {
+   "network": "AM 3",
+   "start_s": 12060.0,
+   "end_s": 14100.0,
+   "cars_exited_cum": 1129.1880606102827,
+   "cars_entered_cum": 1065.0993333821225
+  },
+  {
+   "network": "PM Base",
+   "start_s": 14100.0,
+   "end_s": 15960.0,
+   "cars_exited_cum": 1029.5538199683383,
+   "cars_entered_cum": 1270.1380124529774
+  },
+  {
+   "network": "PM 2",
+   "start_s": 15960.0,
+   "end_s": 19740.0,
+   "cars_exited_cum": 2374.7220561344147,
+   "cars_entered_cum": 2064.5009255471473
+  },
+  {
+   "network": "PM 3",
+   "start_s": 19740.0,
+   "end_s": 20160.0,
+   "cars_exited_cum": 238.4648794061192,
+   "cars_entered_cum": 235.92025353221413
+  },
+  {
+   "network": "PM 4",
+   "start_s": 20160.0,
+   "end_s": 20820.0,
+   "cars_exited_cum": 373.09829797392456,
+   "cars_entered_cum": 354.7488823944585
+  },
+  {
+   "network": "PM 5",
+   "start_s": 20820.0,
+   "end_s": 30600.0,
+   "cars_exited_cum": 11535.741548436441,
+   "cars_entered_cum": 11685.600208522466
+  }
+ ],
+ "wall_s": 1323.7810490131378
+}

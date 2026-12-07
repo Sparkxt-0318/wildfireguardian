@@ -1,0 +1,16 @@
+{
+ "networks": 2500,
+ "origins": 13787,
+ "seconds_compared": 631382,
+ "mismatches": 0,
+ "witness_checked": 237361,
+ "witness_invalid": 0,
+ "fixed_point_ok": 2500,
+ "nonempty_sets": 8252,
+ "multi_interval_sets": 2315,
+ "constant_vs_core_networks": 500,
+ "constant_vs_core_mismatch": 0,
+ "wall_s": 18.462778329849243,
+ "seed": 20261204,
+ "first_mismatch": null
+}

@@ -1,0 +1,8 @@
+AM Base        0-   8700 s  wall 335s  exited 4815.7
+AM 2        8700-  12060 s  wall 465s  exited 1859.8
+AM 3       12060-  14100 s  wall 515s  exited 1129.2
+PM Base    14100-  15960 s  wall 573s  exited 1029.6
+PM 2       15960-  19740 s  wall 693s  exited 2256.0
+PM 3       19740-  20160 s  wall 706s  exited 259.0
+PM 4       20160-  20820 s  wall 728s  exited 406.6
+PM 5       20820-  30600 s  wall 1326s  exited 11883.3
