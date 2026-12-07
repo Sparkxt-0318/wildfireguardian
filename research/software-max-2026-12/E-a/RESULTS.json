@@ -1,0 +1,46 @@
+{
+ "build": "E-a",
+ "frozen_commit": "f567f026",
+ "test_fires": [
+  "camp_2018",
+  "palisades_2025",
+  "eaton_2025"
+ ],
+ "delay_sweep_min": [
+  0,
+  30,
+  60,
+  90,
+  120,
+  180
+ ],
+ "leave_by_recheck": [
+  {
+   "fire": "eaton_2025",
+   "communities": 228,
+   "values_compared": 456,
+   "mismatches": 0,
+   "examples": [],
+   "wall_s": 2.2
+  }
+ ],
+ "pass_mark": {
+  "rule": "share of communities (not lost at start in run U) with delay 60 min > L_U - L_E is >= 0.25",
+  "k": 39,
+  "n": 861,
+  "share": 0.04529616724738676,
+  "boot_by_fire_95": [
+   0.0,
+   0.15481171548117154
+  ],
+  "pass": false
+ },
+ "secondary_place_matched": {
+  "k": 0,
+  "n": 400,
+  "share": 0.0
+ },
+ "n_orders_in_table": 21,
+ "n_unmatched_or_out_of_scope": 15,
+ "n_zone_records": 6
+}
