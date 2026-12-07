@@ -2,5 +2,6 @@ __pycache__/
 *.pyc
 .pytest_cache/
 data_cache/
+sources/
 *.parquet
 .DS_Store
