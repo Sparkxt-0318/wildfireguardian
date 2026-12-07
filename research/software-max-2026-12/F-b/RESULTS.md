@@ -1,6 +1,6 @@
 # F-b RESULTS: direction-aware arrival lower bound at road cells, fire-level conformal risk control
 
-Frozen code and calibration: commit a95e75b6 (recorded in RESULTS.json `code_commit`). I ran it once on the 4 test
+Frozen code and fitted conformal scales: commit a95e75b6 (recorded in RESULTS.json `code_commit`). I ran it once on the 4 test
 fires (camp_2018, creek_2020, palisades_2025, eaton_2025), with no crash and no rerun. Every number below comes from
 RESULTS.json or calib.json.
 
@@ -27,7 +27,7 @@ Secondary, alpha = 0.2 (5 h, midpoint label):
 At other horizons (alpha 0.1, midpoint label), every miss is 0.000. Directional radii are 4.49, 5.21, 7.05, 8.91,
 11.58 and 14.86 km for 1, 2, 3, 5, 8 and 12 h. Radial radii are 4.53, 5.30, 6.89, 9.40, 11.78 and 15.44 km.
 
-User's published kcf-margin R(5 h) = 3.8 km (calibrated on all 28 GOFER fires; descriptive only). On the same
+User's published kcf-margin R(5 h) = 3.8 km (set on all 28 GOFER fires; descriptive only). On the same
 test hours it misses 0.071 of Camp's issue hours, 0.003 of Creek's, 0.011 of Palisades' and 0.000 of Eaton's.
 
 ![fig](fig_fb.png)
@@ -38,15 +38,18 @@ almost a circle, 5% smaller in radius. Right: held-out share of issue hours miss
 1,655 informative issue hours in all). At alpha 0.1 no fire has a miss, so those bars are zero. At alpha 0.2
 directional and radial miss the same hours.
 
-**Plain version.** On four fires it never saw, the bound was never beaten at the 10% setting. But the wind shape
-chosen from the training fires is so weak that the zone is almost a plain circle, only 5% smaller.
+**Plain version.** On four fires it never saw, the bound was never beaten at the 10% setting. But the test was too
+weak to tell the wind-shaped buffer from the plain circular one.
 
 ## What this does and does not show
 
 1. **The direction barely matters.** The shape chosen on the 9 FIT fires (BMAX 0.2, UHALF 10 m/s) gives a beta of
-   0.018 in the median test hour. The 5% buffer gain comes mostly from a smaller calibrated scale (8.91 against 9.40
-   km), not from a wind-shaped zone. The directional and radial zones missed exactly the same hours. P2 passes on that
-   small scale difference. I did not tune after the test.
+   0.018 in the median test hour. The 5% buffer gain comes mostly from a smaller conformal scale fitted on the H-dev fires
+   (8.91 against 9.40 km), not from a wind-shaped zone. The directional and radial zones missed exactly the same hours. P2 passes on that
+   small scale difference. That 0.49 km difference is far inside the leave-one-fire-out spread of q_5. In calib.json
+   (lofo_hdev), leaving one H-dev fire out moves q_5 to 14.2 to 16.5 km (directional) and 15.3 to 17.1 km (radial).
+   That is a shift of about 5 to 7.6 km (the verifier gives 7.6 km). So the P2 pass does not show that the
+   directional shape is better than the radial buffer. I did not tune after the test.
 2. **Zero misses at alpha 0.1 are mostly width.** With n = 10 calibration fires, CRC at alpha 0.1 needs a mean
    calibration loss of at most 0.01 (S-D9 5.4 arithmetic), so q is near the largest calibration score (8.9 km at
    5 h). Such a wide zone covers almost everything. The alpha 0.2 rows (about 3 km) show misses, concentrated on Camp.
@@ -62,6 +65,9 @@ chosen from the training fires is so weak that the zone is almost a plain circle
    this result says nothing about how often they would fall outside the zone.
 6. ERA5 wind is used as a perfect forecast, and FIRMS detections are assumed to arrive with no delay. Both choices
    flatter the method.
+7. **Creek wind gap.** The cached ERA5 series for Creek ends 2020-10-15 23:00, but Creek's issue hours run later.
+   About 25% of Creek's informative hours (verifier count) therefore had no wind. The frozen code then set beta to 0,
+   so those hours used a circle of the directional scale. Creek's miss is 0 either way.
 
 ## Secondary: deadline field
 
@@ -72,3 +78,12 @@ new code, and section 12 of the protocol made this step optional.
 
 PROTOCOL.md, calib.json, RESULTS.json, fig_fb.png (figure.py). Per-hour records are in
 RUN/work/F-b/test/*_hours.json, and the run log is RUN/work/F-b/test_run.log.
+
+## Repair round (reporting only; no code, number, outcome or PROTOCOL.md change)
+
+After VERIFY.md (PASS WITH NOTES), these edits were made:
+1. Limit 1 now says the 0.49 km directional-vs-radial gap lies far inside the leave-one-fire-out spread of q_5, so P2
+   does not show that the directional shape is better.
+2. Added limit 7: about 25% of Creek hours had no ERA5 wind, and the frozen code used beta = 0 for them.
+3. Replaced "calibrated" (twice) with neutral wording (wording rule 5).
+4. The plain version now says the test was too weak to tell the two buffers apart.
