@@ -1,0 +1,25 @@
+# Decisions (run software-max, T0 2026-12-08 00:49:46 CST)
+
+- 00:50 RUN = /Users/jp/Desktop/wfg-software-max (PWD at preflight). state/, work/, cache/, bundles/, field/ live directly under it.
+- 00:50 /Users/jp/Desktop/wildfire missing; zip present (13 GB). Data access by single-member zipfile reads into cache/ (cap 3 GB).
+- 00:50 keys.env exists but is empty (0 bytes): treated as no keys. Keyless routes only.
+- 00:50 Free disk 15 GB at T0, only 3 GB above the 12 GB stop line. Decision: total downloads capped at 2 GB tonight (not 6 GB), checked before each download.
+- 00:51 Sandbox blocked git writing .git/config and .git/hooks inside the run folder. Clone retried once outside the sandbox through the permission gate; all git operations (commit, push, bundle) are done by the orchestrator only, never by sub-agents.
+- 00:51 Overpass root returned 406: treated as unusable; roads from cached graphs or Geofabrik.
+- 01:05 GitHub clone ran at about 1 MB/min (repo about 1.2 GB): stopped. Cloned instead from local checkout /Users/jp/wildfireguardian-forecast (remote ends in wildfireguardian, as section 2.5 allows). Its local branch Main was stale (f8765a68); the run branch was created from d311d5f7, which equals GitHub refs/heads/Main (checked with git ls-remote).
+- 01:10 Clone copy dropped free disk to 11 GB. Instead of deleting, clone now borrows objects from /Users/jp/wildfireguardian-forecast/.git/objects (alternates, read only) after git repack -l; .git is 1.7 MB, free disk 15 GB. The final git bundle includes all needed objects. Do not run git gc in the source checkout's name; it is not ours.
+- 01:20 "Main" for this run = GitHub refs/heads/Main = d311d5f7 (git ls-remote at 01:03). The clone's origin/Main ref (f8765a68) is a stale copy from the local checkout, not GitHub.
+- 01:20 PyPI unreachable from A0's sandboxed shell; pip installs need allowed_domains ["pypi.org","files.pythonhosted.org"]. jsonschema and torch suites NOT RUN by A0.
+- 01:25 F-d dropped by A2: Song 2026 gives crown fuel biomass only, not canopy inputs for a crown fire model.
+- 01:37 OpenAlex REST keyless budget exhausted on shared IP and Semantic Scholar 429; agents use OpenAlex MCP and alphaXiv instead. R-a reframed by A3: robust leave-by over interval timing is trivial without spread consistency (earliest bounds suffice); live gap is tightening bounds with a max spread rate.
+- 02:10 Kill search done (K1-K3): no gap CLOSED; partly closed: R-c, R-e, R-b, E-a, E-b, F-e. B-final re-ranks.
+- 02:12 Builds reuse the road-lost-first pipeline read only: import wfgrl from /Users/jp/Desktop/wfg-road-lost-first (git 830a119, clean) with PYTHONDONTWRITEBYTECODE=1, and wfg_roadlayer from the clone's product/wfg-roadlayer (byte-identical to RLF vendor per vendor/SOURCE.md). No wfgrl function that writes (run, run_one with certs, dump_json, write_csv to RLF paths) may be called; all outputs go to the build folder. Orchestrator checks `git status` in RLF after builds.
+- 02:20 R-a Phase 1 accepted with the agent's correction: the card's two-cell tightening E_j - d/v is not a valid lower bound under a maximum spread rate (stalls); bounds come from ignition and timed perimeters only. v = 10 km/h fixed from the 10% wind rule at an assumed 100 km/h wind (not from any test fire), sweep 2-40 km/h. Frozen at 430345ab.
+- 02:25 F-a Phase 1 accepted. Pass mark changed in PROTOCOL.md before any score (persistence loses 0 minutes, so the card's 1.5x rule is degenerate; replaced by 0.5x of a leave-now rule; card mark reported as degenerate). CNN NOT RUN (no input stacks, no torch). Frozen at de134c0c.
+- Note: clock times in DECISIONS entries between 02:05 and 02:30 were written from estimates and run up to about 15 min late; git commit order (protocol commit before results commit) is the record of sequence. F-a was frozen at de134c0c before its run.
+- F-a verifier: PASS WITH NOTES (two numbers recomputed and matching; minor wording in PROTOCOL.md: "windows", "cut off", left unchanged because PROTOCOL.md never changes).
+- F1-Da frozen at 1b32726a. Camera sensor runs with Copernicus GLO-30 range reads (<6 MB).
+- F1-Da: crash on empty L_s_E40 (lost at start) fixed under AMENDMENTS A1 (read as t0, RLF rule) and rerun once. Verdict FAIL; HARDWARE_REQUIREMENTS.md copied to RUN/ with unchecked labels.
+- 02:36 F2 fire = Camp 2018 (best observed data on disk, outside every split). C-a merged into F2. Uiseong-Andong not used (RLF dropped it at G1/G2; descriptive only).
+- 02:37 Sixth build = F-b (score 61, ALIVE application only): second forecast-layer build, chosen over R-c (58, partly closed) because it tests the safety buffer the routing core consumes. Sealed H-test rows must be filtered by allowlist before reading.
+- 02:52 F-b frozen at a95e75b6. GOFER v0.2 (Zenodo, 75.7 MB, keyless) in cache/F-b; only fireProg extracted; H-test rows filtered by fname before decoding.
