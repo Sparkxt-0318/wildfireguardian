@@ -54,7 +54,8 @@
  "bulletin": {
   "date_kst": "2026-12-13",
   "hours": {
-   "00": []
+   "00": [],
+   "01": []
   },
   "single_exit_by_cell": {}
  },
