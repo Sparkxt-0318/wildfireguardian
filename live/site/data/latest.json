@@ -1037,7 +1037,7 @@
   "firms:MODIS_NRT": {
    "bytes": null,
    "error": "no FIRMS map key (secret FIRMS_MAP_KEY empty, no key file)",
-   "fetched_utc": "2026-12-12T11:08:03Z",
+   "fetched_utc": "2026-12-12T11:37:56Z",
    "file": null,
    "http_status": 0,
    "ok": false,
@@ -1048,7 +1048,7 @@
   "firms:VIIRS_NOAA20_NRT": {
    "bytes": null,
    "error": "no FIRMS map key (secret FIRMS_MAP_KEY empty, no key file)",
-   "fetched_utc": "2026-12-12T11:08:03Z",
+   "fetched_utc": "2026-12-12T11:37:56Z",
    "file": null,
    "http_status": 0,
    "ok": false,
@@ -1059,7 +1059,7 @@
   "firms:VIIRS_NOAA21_NRT": {
    "bytes": null,
    "error": "no FIRMS map key (secret FIRMS_MAP_KEY empty, no key file)",
-   "fetched_utc": "2026-12-12T11:08:03Z",
+   "fetched_utc": "2026-12-12T11:37:56Z",
    "file": null,
    "http_status": 0,
    "ok": false,
@@ -1070,7 +1070,7 @@
   "firms:VIIRS_SNPP_NRT": {
    "bytes": null,
    "error": "no FIRMS map key (secret FIRMS_MAP_KEY empty, no key file)",
-   "fetched_utc": "2026-12-12T11:08:03Z",
+   "fetched_utc": "2026-12-12T11:37:56Z",
    "file": null,
    "http_status": 0,
    "ok": false,
@@ -1093,20 +1093,20 @@
    "url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.20261212/06/atmos/gfs.t06z.pgrb2.0p25.f006…f018"
   },
   "kfs": {
-   "bytes": 583,
+   "bytes": 627,
    "error": null,
-   "fetched_utc": "2026-12-12T11:08:02Z",
+   "fetched_utc": "2026-12-12T11:37:55Z",
    "file": "kfs.json",
    "http_status": 200,
    "ok": true,
-   "sha256": "964475ed4b27bbc798224198d3cd4a7c621ed0bebaebc04cef1ab36411a6d862",
+   "sha256": "6a8ea4a1af735bef8da1a4605b3f8ba37fbf369d323f3c68fa97fe05ed260d12",
    "source": "kfs",
    "url": "https://fd.forest.go.kr/ffas/pubConn/selectPublicFireShowList.do"
   }
  },
  "issue_hour_utc": "2026-12-12T11:00:00Z",
- "issue_kst": "2026-12-12 20:08",
- "issue_utc": "2026-12-12T11:08:00Z",
+ "issue_kst": "2026-12-12 20:37",
+ "issue_utc": "2026-12-12T11:37:00Z",
  "kfs_ok": true,
  "listed": [
   {
@@ -1128,8 +1128,8 @@
    "lgdng_cd": "4182031021",
    "lon": 127.48657000000001,
    "report_utc": "2026-12-12T10:31:59Z",
-   "status": "진화중",
-   "status_code": "02",
+   "status": "산불외종료",
+   "status_code": "05",
    "step": "초기 대응"
   }
  ],
@@ -1141,12 +1141,12 @@
  "regions": {},
  "run": {
   "commit": "d311d5f77e14fac91d5437302d9c1a19e965c4a4",
-  "compute_finished_utc": "2026-12-12T11:08:18Z",
+  "compute_finished_utc": "2026-12-12T11:37:57Z",
   "event": "workflow_dispatch",
-  "fetch_finished_utc": "2026-12-12T11:08:16Z",
+  "fetch_finished_utc": "2026-12-12T11:37:56Z",
   "replay": false,
   "trigger": "relay",
-  "workflow_run": "https://github.com/Sparkxt-0318/wildfireguardian/actions/runs/48966806646"
+  "workflow_run": "https://github.com/Sparkxt-0318/wildfireguardian/actions/runs/48969556342"
  },
  "schema": "wfg.live.record/1",
  "settings_sha256": "e7556c207f1f415fe51eee99cb1839c661b24c264c1f266a34e12b5f93161da1",
