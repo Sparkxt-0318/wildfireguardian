@@ -30,3 +30,89 @@ Append-only record across Claude, Codex, and Gemini/Antigravity so every promisi
 
 ### 2026-12-07 · EAEV evidence priorities (discussion)
 The existing last-road study and paired blocked/passable evidence may give the clearest environmental test for the interview. Proposed replication goal: preserve detection of documented blockages while reducing flags on documented passages at comparable decision coverage. Distinguish responder traversal from civilian suitability. Check every candidate extension against the original approved affiliate methodology before using it in competition. See [four-year awards review](2026-12-07_EAEV_awards_and_research_priorities.md). No methodology or experiment status changed in this review.
+
+### 2026-12-13 · EAEV evidence checks (exploratory review)
+- A paired leave-by comparison needs a separate count for transitions from no route. In the R-a 40 km/h replay the median among 393 paired blocks was +484 seconds. The +1,140-second pooled figure includes 534 blocks gaining a route and 14 still without one.
+- A document-level split can reuse underlying sources. Checking full Camp source labels including PPD and 911 flagged 34 of the original 42 pooled rows, leaving at most 8 candidates across two fires. Report alongside the original score, without relabeling the frozen protocol. The threshold of 20 independent observations needs a separate evidence check. [Run record](runs/2026-12-13_1950_codex_eaev-evidence-review.md).
+
+### 2026-12-13 · International routing design (discussion only)
+- Force trips in indistinguishable scenarios to share actions until an actual observation reaches the controller. A counterexample is two hidden fires with opposite usable roads and identical observations. Separate per-scenario optimal routes need not yield an executable decision. Link traffic, fire and report coverage by receipt time. Keep physical fire duration independent of vehicle-specific rules.
+- Test a direction-dependent arrival simulator with shared regional corrections against the frozen kernel, uncorrected simulator and simple baselines on the same eligible masks. Report decision performance separately from fire forecast skill. [Run record](runs/2026-12-13_1959_codex_international-routing-design.md).
+
+### 2026-12-13 · Spotting and fallback coupling (design only)
+- In a fixed wind and fuel scene with fixed random draws, splitting an otherwise identical road should not change a single ember launch or ignition. Keep out-of-horizon ignitions pending. Select spread specialists on each fire-front segment with an explicit unsupported state. Use shared scenario failure masks for rapid primary and fallback comparison, then check observation timing and reachability before any switch. [Run record](runs/2026-12-13_2006_codex_spotting-specialists-routing.md).
+
+### Spotting and fallback tests, 2026-12-13
+- See [the paired studies](runs/2026-12-13_2022_codex_ember-backups.md), isolated commit c6dd9f4. Drawing ignitions from uniformly sampled road edges changes the environmental process when a road is subdivided. Keep source sampling independent and censor late starts. The forced late-launch defect does not reach the cap in the 12 reconstructed eight-hour snapshots.
+- Keep exact incremental repair for localized changes. A threshold based only on the number of changed cells benefited from an artificial all-blocked pair and performed worse without it. Account for higher memory.
+- Reject the recent-vs-older specialist gate for the one-hour objective. A within-hour shuffle did slightly better. Blanket revisits of older fronts multiplied candidate work by 15.26. Test selective revisits at a fixed budget.
+- A successful backup requires joint feasibility and a timely decision. Report-aware gained only 54 completions over joint ranking on mapped roads for 2,494 additional modeled contacts. Isolate the last usable fork by changing only report availability. Track abstention and post-stop outcomes separately.
+
+
+### 2026-12-13 23:35 KST · Physical calibration, repair and the cost of stopping
+
+[Run record](runs/2026-12-13_2335_codex_ember-calibration.md) · [Study](/Users/jp/.codex/worktrees/wfg-forks-20261213/wfg-exp-coupled-defense/research/forks/README.md) · Isolated study commit `74f5ee1`.
+
+- Keep earlier measured gaps as a scenario distribution only. A simple lognormal tied it in practice. The same-source sampler overstated distant pairs. Do not infer individual flight from detected spot separations or multiply ignition in twice. Hold the laboratory interaction and tunnel size adjustment.
+- Screen updates using road-check incidence and the old label. The speed benefit was strongest on broad changes. No primary work-budget restarts occurred, full search can win on high-dependency structures and tiny updates can cost more. Retest under production constraints before promoting.
+- Reactive backup menus can replace a stop with a failed drive. Choosing a first path helped conditional simulations more than adding backup choices. The held-out veto did not improve the unvetoed nominal result. Compare against the learned pair.
+- A wind-only rule failed under source displacement. The 500–2,000 m filter kept only nine of 900 transfer layouts. Dense sampling exposed two adverse active layouts. Do not claim spatial robustness from average gains.
+- The last-fork result is an oracle diagnostic. Giving the first backup-exclusive cell instant reporting gained no arrivals at two-minute delay. At the only apparent fallback improvement the stop cell became affected 36 s past the check.
+- Follow-up duration and the treatment of unsupported cells can reverse which policy has fewer modeled contacts. The next endpoint must account for what happens after stopping, including onward movement, a verified handoff or an unresolved outcome.
+
+
+### 2026-12-14 00:32 KST · Restart decisions, individual information and geographic transfer
+
+[Experiment and audit log](runs/2026-12-14_0032_codex_adaptive-continuation.md)
+
+- Reuse forward and reverse search labels on sparse edits only. Large revisions paid comparison plus rebuild costs. The 22 changed chronological inputs favored shared recomputation. Do not extrapolate the 63.9% synthetic benefit to the general router.
+- A turn remains possible in the absence of waiting authorization only when it is immediate. Never silently convert a junction into a protected waiting site. Require time-stamped occupancy and a matching transfer receipt. Keep the checked incoming road, actual clock, exposure and assigned destination through human review.
+- Reject ranking policies by route-list length without equal access to continuation. One hidden activation can reverse the conclusion. Stationary and continuing groups need equal follow-up.
+- Reject the first season-game fit (236.38 m) because the training random stream depended on other test queries. Corrected fit 236.49 m. The 233.80 m regional result remains exploratory. Reject a universal 50 m claim under one distribution per source. The 36.51 m four-group partition and 49.92 m perfect-sensor threshold require outcome knowledge. Neither is a forecast.
+- Pan capture, mapped gap, ignition and an identified track are different measurements. No flight dispersion calibration from mapped gaps. Wind-only generalization improved means but worsened joint loss. A track interval guarantee requires correct parent association, timing and containment.
+- Reject cross-region substitution from canopy, elevation and rainfall alone. Analog transfer worsened the primary regional omission comparison. Motion-based specialist routing lost to a sham in the follow-up. Incident activity helped on mapped candidates but could encode observation cadence. A simple age-first older-front selection recovered nearly all the extra coverage. Test it against the probability-ranked selector on fresh incidents.
+
+
+### 2026-12-14 01:16 KST • Environmental switching and spot-distance forecast transfer
+
+[Full record](runs/2026-12-14_0116_codex_forecast-transfer.md) · [Code and comparative evidence](/Users/jp/.codex/worktrees/wfg-continuation-20261213/wfg-exp-coupled-defense/research/horizon/README.md)
+
+- The weather switch and approach-time ensemble failed the 5% one-hour criterion. The approach model increased one-hour error by 0.15% on California development and 2.00% on Korean cells with recorded times. Reversing wind was worse in California, yet older weather nearly matched current reports. Do not infer sensor latency benefits.
+- Online multiplicative correction overshot. It worsened one-hour Brier by 2.98% against the unmodified switch even though 560 future-label checks found no change to pre-release probabilities.
+- The guarded environmental switch limits excess score relative to pooling. It cannot guarantee an absolute distance error. Neither a grouped active zone nor an observed future location is a forecast input. Rare tails, unknown associations and correlated omissions prevent a universal sub-50 m assertion.
+- Keep separate the hazard of total incident growth and spatial redistribution at fixed total probability. The latter helped on the first California split, weakened on the next year and did not transfer reliably to Korea. Requiring temperature and dew point for a pure direction calculation silently loses useful wind records. QEN supported 193/194 nonempty Uljin issues with wind-only screening, but distant single-station information requires caution.
+- The local front's neighborhood success rates and age/distance shells were more consistent across the tested settings than the 28-pair advance estimator. Test against a clock-matched convolution forecast on genuinely new material before any promotion.
+
+### 2026-12-14 01:49 KST • Forecast challenge and distribution error
+
+- A single monotone probability transform cannot explain the archived convolution's Uiseong gap. A time-specific past-only update narrows the advantage substantially. Always give competing methods identical access to earlier outcomes and report zeros outside each candidate set.
+- Keep the exact compact implementation for experimental comparisons only. Reversing or aging wind did not reliably weaken results. The spread switch missed the paired score criterion even though an extended radius covered more entries.
+- Per-source transport error and per-spot CRPS answer different questions. Do not report the amount of improvement, hindsight excess, pooled cancellation or lab-scale catch distances as a field error below 50 m. Source weighting can reverse the model ranking. Positive transfer from wind matching in a catch array does not validate a region switch.
+- [Full record](runs/2026-12-14_0149_codex_front-calibration.md) · [Results and scope](/Users/jp/.codex/worktrees/wfg-continuation-20261213/wfg-exp-coupled-defense/research/fan/README.md)
+
+### 2026-12-14 02:48 KST • Can vegetation, moving contours or a quantile forecast transfer?
+
+[Run](runs/2026-12-14_0248_codex_motion-and-gap-transfer.md) · [Design and ledgers](/Users/jp/.codex/worktrees/wfg-continuation-20261213/wfg-exp-coupled-defense/research/tide/README.md)
+
+- **Keep as a challenger.** Multiscale occupancy change divided by spatial gradient with a stabilizer, plus correction from a resolved prior issue. Shared coefficients were more consistent than learning separate class responses. Separate observation footprint from spread before repeating. Exposure to these outcomes disqualifies them as new blind evidence.
+- **Reject for promotion.** Vegetation-only path attenuation and the class-specific speed rule both missed their California criteria. Control comparisons included reversed cover, an eight-cell shift, endpoint-only and pooled variants. Portugal timing masks reverse the apparent direction. One ignition date dominated the wider-search gains. The 2015 raster uses imagery from before all 12 Portuguese files. Its release was later than 11 of those incidents.
+- **Separate distribution and individual losses.** Earlier-season selected quantile hybrid W₁ 201.19 vs 240.58 m. CRPS 239.36 vs 233.80 m. Region alone retained only 44.2% of W₁ gain, severely underpredicting the >500 m event. Do not use same-scan footprint as evidence of advance performance. Removing a target region from training and removing current source descriptors are distinct stress tests. A retrospective arm scoring 182.69 m has no selection role.
+- **Regret and tail constraints.** Finite-grid worst-case relative CRPS guard analytically bounded the loss change but retained only 9.52% of the W₁ gain at a 5 m tolerance. Constraining the entire tail at 500 m led to a 12-source artificial spike. Do not tune a tail threshold on these scores. Dixie single-bin geometry cannot supply individual associations. No spot-distance result reaches the original 50 m objective.
+
+### 2026-12-14 03:54 KST • Fixed-output bottleneck and geographic transfer
+
+[Run](runs/2026-12-14_0354_codex_distance-capacity-and-forecast.md) · [Forecast report](/Users/jp/.codex/worktrees/wfg-continuation-20261213/wfg-exp-coupled-defense/research/drift/README.md)
+
+- Reject the idea that a small geography-only library is sufficient. Eight arbitrary fixed outputs fail mathematically on this split. A ninth succeeds only as a demonstrated hindsight construction. Region-restricted historical CDF averaging has a 56.80 m floor and quantile averaging 57.42 m. Letting training distributions cross regions lowers those hindsight optima to 29.03 and 22.82 m. Test continuous cross-region mixtures with pre-issue features. Never train a selector on the later assignments used in the proof.
+- Reject nearest-airport scaling for now. Median nearest airport 99.23 km. Weather increased distribution error and worsened individual scores under important geographic transfer. An aggregate frequency can conceal regional failure.
+- Reject unconstrained W₁ selection. The apparent US 107.18 m result erased probability beyond 500 m despite 536 observed gaps there. Preserve both tail constraints, score empirical calibration and examine alternative reference geometries.
+- Prior growth improved occurrence and current fragmentation helped range on separate exploratory tests. Freeze untouched fires before testing the combination. A local correction within the four most recent satellite outputs has a retrospective maximum gain of 4.392% on all observed final rows for that comparison. A different candidate footprint or independent physical signal is needed for a meaningful test of larger gains.
+
+### 2026-12-14 04:58 KST • What changed the rankings in map transfer
+
+[Run](runs/2026-12-14_0458_codex_environmental-transfer.md) · [Report](/Users/jp/.codex/worktrees/wfg-continuation-20261213/wfg-exp-coupled-defense/research/latitude/README.md)
+
+- Stop stretching or mixing the same five regional empirical laws. The continuous mixture lower bound is 77.87874 m with hindsight. Also reject a repair confined to the long tail or a ±10 percentage point cumulative adjustment of the fixed sensor forecasts. The latter leaves 82.98 m with the target region withheld. Both the local concentration and source-specific tail need independent identifying inputs.
+- Postpone the geographic specialist. In the 23–24 availability transfer, one incident supplies 56/57 gaps. Switching just the distance forecast looked better by patch and worse by incident. In Australia, the new fit estimated pooled mean excess above 2 km well but assigned it to the wrong sources. Earlier local surveys covered 40/105 cases. Keep occurrence and conditional distance scores separate.
+- Retain the past-growth and prior-mark occurrence candidate. Its advantage extends to all three map comparisons when each incident counts equally. Replicate on a larger independent sample. Preserve the 2025 strict sign fragility. A 2% current-area change can shift the unsmoothed distribution by 8,405 m. Interpolation bounds movement to 32.325 m under that perturbation but predictive error remains 134.27 m.
+- For thermal detections, use a pooled dense-scan control to isolate the value of regime labels, forecast horizon and computational effort. A fixed number of items for human review did not fix the computational cost. For interrupted routing, preserve permission and data coverage separately. An illustrative waiting bay cannot supply missing evidence.
