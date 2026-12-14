@@ -56,7 +56,7 @@ No parameter below may be tuned on Camp Fire 2018 or March 2025 Korea after exec
 | `HUMAN_REVIEW_PROB_BAND` | `(0.35, 0.65)` | probability | **UNSOURCED:** marginal probability band triggering human review |
 | `TELEMETRY_TIMEOUT_S` ($\tau_{\text{stale}}$) | `1800.0` (30 min) | s | **UNSOURCED:** live-feed staleness threshold without heartbeat |
 | `UNOBSERVED_P_PASSABLE` | `0.25` | probability | **UNSOURCED:** conservative default passability when telemetry is absent (`< 0.50`, requires human review) |
-| `UNCONFIRMED_CLEARANCE_P_CAP` | `CIV: 0.35, VAN: 0.40, ENG: 0.45` | probability | **UNSOURCED:** upper bound on `p_passable` for previously hazardous segments during unconfirmed telemetry blackout (all `< 0.50`, monotone `CIV <= VAN <= ENG`) |
+| `UNCONFIRMED_CLEARANCE_P_CAP` | `CIV: 0.20, VAN: 0.22, ENG: 0.25` | probability | **UNSOURCED:** upper bound on `p_passable` for previously hazardous segments during unconfirmed telemetry blackout (all `<= UNOBSERVED_P_PASSABLE = 0.25 < 0.50`, guaranteeing `PERSISTENT_HAZARD <= UNKNOWN_UNOBSERVED` and unconditional `CIV <= VAN <= ENG` monotonicity) |
 | `HAZARD_LATCH_P_THRESHOLD` | `0.85` | probability | **UNSOURCED:** threshold below which `HazardMemory` records a non-trivial hazard observation |
 
 ---
@@ -128,7 +128,7 @@ Let $\sigma(z) = (1 + e^{-z})^{-1}$ denote the standard logistic function. For v
 3. **Dropout / Outage Conservative Clamping:**
    - **Under live telemetry with partial packet drops (`telemetry_observed=True`):** If an active fire packet drops out so `raw_eval.p_passable > p_cap`, `HazardMemory` caps output `p_passable = min(raw_eval.p_passable, p_cap)`, preserving `PERSISTENT_HAZARD` / `blocked=True` whenever `p_passable < 0.50` and flagging `requires_human_review = True`.
    - **Under feed blackout or timeout (`telemetry_observed=False` or silence $> \tau_{\text{stale}}$ without clearance confirmation):**
-     - If the segment has an unconfirmed prior hazard: output `status = PassabilityStatus.PERSISTENT_HAZARD`, `blocked = True`, `telemetry_observed = False`, `requires_human_review = True`, `speed_factor = 0.0`, and `p_passable = min(p_cap, UNCONFIRMED_CLEARANCE_P_CAP[c])` ($\le 0.35 / 0.40 / 0.45 < 0.50$). **Silent transition to `OPEN` is impossible.**
+     - If the segment has an unconfirmed prior hazard: output `status = PassabilityStatus.PERSISTENT_HAZARD`, `blocked = True`, `telemetry_observed = False`, `requires_human_review = True`, `speed_factor = 0.0`, and `p_passable = min(p_cap, UNCONFIRMED_CLEARANCE_P_CAP[c])` ($\le 0.20 / 0.22 / 0.25 < 0.50$). **Silent transition to `OPEN` is impossible.**
      - If the segment had no prior hazard and feed silence exceeds $\tau_{\text{stale}}$: output `status = PassabilityStatus.UNKNOWN_UNOBSERVED`, `dominant_mechanism = HazardMechanism.TELEMETRY_GAP`, `blocked = True`, `telemetry_observed = False`, `requires_human_review = True`, `p_passable = min(last_live_p, UNOBSERVED_P_PASSABLE)`.
    - **Explicit Human Clearance:** `confirm_human_clearance(segment_id, t_clear_s)` clears persisted hazard records upon verified human review.
 
