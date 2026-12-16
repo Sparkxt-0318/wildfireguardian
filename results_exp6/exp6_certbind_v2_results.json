@@ -1,0 +1,419 @@
+{
+  "note": "CertBind v2 standalone verification & tamper suite (model outputs on frozen replay certificates).",
+  "ast_stdlib_audit": {
+    "pass": true,
+    "imports": [
+      "__future__",
+      "argparse",
+      "bisect",
+      "gzip",
+      "hashlib",
+      "heapq",
+      "json",
+      "lzma",
+      "math",
+      "pathlib",
+      "sys"
+    ],
+    "non_stdlib": [],
+    "banned_stdlib": [],
+    "banned_calls": []
+  },
+  "valid_certificates": {
+    "total": 10,
+    "entry_time_valid": 10,
+    "continuous_occupancy_valid": 1,
+    "records": [
+      {
+        "cert_id": "camp_0900_t0_v11790",
+        "source_v1": "exp2__camp_20181108_0900PST__setup600s__tier_0_baseline__v11790.json",
+        "tier": "TIER_0_BASELINE",
+        "v1_cause": "OPEN_TIER0",
+        "v2_derived_cause": "OPEN_TIER0",
+        "cause_repaired": false,
+        "active_police_corridors": [],
+        "has_ctm_trace": true,
+        "size_kb": 321.5,
+        "cli_entry_valid": true,
+        "cli_entry_ms": 425.07,
+        "cli_entry_detail": "PASS (0): SHA-256 input-artifact binding verified against trusted manifest (2 source files).",
+        "cli_cont_valid": false,
+        "cli_cont_detail": "Baseline witness_at_T0 invalid: inbound failed: leg 0: edge 26860 becomes blocked during traversal [3461, 3477]"
+      },
+      {
+        "cert_id": "camp_0830_t1_v12606",
+        "source_v1": "exp2__camp_20181108_0830PST__setup600s__tier_1_forest_ctm_smoke__v12606.json",
+        "tier": "TIER_1_FOREST_CTM_SMOKE",
+        "v1_cause": "CAUSE_FIRE_HOLDABLE",
+        "v2_derived_cause": "CAUSE_FIRE_HOLDABLE",
+        "cause_repaired": false,
+        "active_police_corridors": [],
+        "has_ctm_trace": true,
+        "size_kb": 325.7,
+        "cli_entry_valid": true,
+        "cli_entry_ms": 517.67,
+        "cli_entry_detail": "PASS (0): SHA-256 input-artifact binding verified against trusted manifest (2 source files).",
+        "cli_cont_valid": false,
+        "cli_cont_detail": "Defense witness invalid: inbound failed: leg 0: edge 28604 becomes blocked during traversal [3611, 3667]"
+      },
+      {
+        "cert_id": "camp_0830_t2_v12536",
+        "source_v1": "exp2__camp_20181108_0830PST__setup0s__tier_2_police_ctm_smoke__v12536.json",
+        "tier": "TIER_2_POLICE_CTM_SMOKE",
+        "v1_cause": "CAUSE_CONGESTION_ONLY",
+        "v2_derived_cause": "CAUSE_CONGESTION_ONLY",
+        "cause_repaired": false,
+        "active_police_corridors": [
+          0,
+          2
+        ],
+        "has_ctm_trace": true,
+        "size_kb": 326.5,
+        "cli_entry_valid": true,
+        "cli_entry_ms": 443.06,
+        "cli_entry_detail": "PASS (0): SHA-256 input-artifact binding verified against trusted manifest (2 source files).",
+        "cli_cont_valid": false,
+        "cli_cont_detail": "Defense witness invalid: inbound failed: leg 0: edge 28436 becomes blocked during traversal [3439, 3451]"
+      },
+      {
+        "cert_id": "uiseong_0000_t0_v6718",
+        "source_v1": "exp2__uiseong_fire_discs_20250324T1500Z_0000KST__setup600s__tier_0_baseline__v6718.json",
+        "tier": "TIER_0_BASELINE",
+        "v1_cause": "OPEN_TIER0",
+        "v2_derived_cause": "OPEN_TIER0",
+        "cause_repaired": false,
+        "active_police_corridors": [],
+        "has_ctm_trace": true,
+        "size_kb": 413.5,
+        "cli_entry_valid": true,
+        "cli_entry_ms": 866.61,
+        "cli_entry_detail": "PASS (0): SHA-256 input-artifact binding verified against trusted manifest (1 source files).",
+        "cli_cont_valid": false,
+        "cli_cont_detail": "Baseline witness_at_T0 invalid: inbound failed: leg 17: edge 11237 becomes blocked during traversal [4439, 4449]"
+      },
+      {
+        "cert_id": "uiseong_1200_t1_v23042",
+        "source_v1": "exp2__uiseong_fire_discs_20250325T0300Z_1200KST__setup600s__tier_1_forest_ctm_smoke__v23042.json",
+        "tier": "TIER_1_FOREST_CTM_SMOKE",
+        "v1_cause": "CAUSE_FIRE_HOLDABLE",
+        "v2_derived_cause": "CAUSE_FIRE_HOLDABLE",
+        "cause_repaired": false,
+        "active_police_corridors": [],
+        "has_ctm_trace": true,
+        "size_kb": 414.2,
+        "cli_entry_valid": true,
+        "cli_entry_ms": 1304.28,
+        "cli_entry_detail": "PASS (0): SHA-256 input-artifact binding verified against trusted manifest (1 source files).",
+        "cli_cont_valid": false,
+        "cli_cont_detail": "Defense witness invalid: inbound failed: leg 5: edge 25566 becomes blocked during traversal [3022, 3028]"
+      },
+      {
+        "cert_id": "uiseong_1400_t2_v1018",
+        "source_v1": "exp2__uiseong_fire_discs_20250325T0500Z_1400KST__setup600s__tier_2_police_ctm_smoke__v1018.json",
+        "tier": "TIER_2_POLICE_CTM_SMOKE",
+        "v1_cause": "CAUSE_CONGESTION_ONLY",
+        "v2_derived_cause": "CAUSE_CONGESTION_ONLY",
+        "cause_repaired": false,
+        "active_police_corridors": [
+          0,
+          1
+        ],
+        "has_ctm_trace": true,
+        "size_kb": 507.5,
+        "cli_entry_valid": true,
+        "cli_entry_ms": 1154.46,
+        "cli_entry_detail": "PASS (0): SHA-256 input-artifact binding verified against trusted manifest (1 source files).",
+        "cli_cont_valid": true,
+        "cli_cont_detail": "PASS (0): SHA-256 input-artifact binding verified against trusted manifest (1 source files)."
+      },
+      {
+        "cert_id": "lahaina_1520_t0_v2135",
+        "source_v1": "exp4__lahaina__lahaina_20230808_1520HST__tier_0_baseline__v2135.json",
+        "tier": "TIER_0_BASELINE",
+        "v1_cause": "OPEN_TIER0",
+        "v2_derived_cause": "OPEN_TIER0",
+        "cause_repaired": false,
+        "active_police_corridors": [],
+        "has_ctm_trace": true,
+        "size_kb": 69.9,
+        "cli_entry_valid": true,
+        "cli_entry_ms": 105.15,
+        "cli_entry_detail": "PASS (0): SHA-256 input-artifact binding verified against trusted manifest (1 source files).",
+        "cli_cont_valid": false,
+        "cli_cont_detail": "Baseline witness_at_T0 invalid: inbound failed: leg 0: edge 1950 becomes blocked during traversal [1639, 1653]"
+      },
+      {
+        "cert_id": "lahaina_1540_t1_v604",
+        "source_v1": "exp4__lahaina__lahaina_20230808_1540HST__tier_1_forest_ctm_smoke__v604.json",
+        "tier": "TIER_1_FOREST_CTM_SMOKE",
+        "v1_cause": "CAUSE_FIRE_HOLDABLE",
+        "v2_derived_cause": "CAUSE_FIRE_HOLDABLE",
+        "cause_repaired": false,
+        "active_police_corridors": [],
+        "has_ctm_trace": true,
+        "size_kb": 68.3,
+        "cli_entry_valid": true,
+        "cli_entry_ms": 135.24,
+        "cli_entry_detail": "PASS (0): SHA-256 input-artifact binding verified against trusted manifest (1 source files).",
+        "cli_cont_valid": false,
+        "cli_cont_detail": "Defense witness invalid: inbound failed: leg 1: edge 236 becomes blocked during traversal [1444, 1526]"
+      },
+      {
+        "cert_id": "lahaina_1500_t2_v222",
+        "source_v1": "exp4__lahaina__lahaina_20230808_1500HST__tier_2_police_ctm_smoke__v222.json",
+        "tier": "TIER_2_POLICE_CTM_SMOKE",
+        "v1_cause": "CAUSE_CONGESTION_ONLY",
+        "v2_derived_cause": "OPEN_TIER0",
+        "cause_repaired": true,
+        "active_police_corridors": [
+          0,
+          1
+        ],
+        "has_ctm_trace": true,
+        "size_kb": 74.6,
+        "cli_entry_valid": true,
+        "cli_entry_ms": 119.44,
+        "cli_entry_detail": "PASS (0): SHA-256 input-artifact binding verified against trusted manifest (1 source files).",
+        "cli_cont_valid": false,
+        "cli_cont_detail": "Baseline witness_at_T0 invalid: inbound failed: leg 2: edge 1924 becomes blocked during traversal [2363, 2407]"
+      },
+      {
+        "cert_id": "camp_0830_joint_v13357",
+        "source_v1": "full_loop__camp_0830_joint_t1_t2__v13357.json",
+        "tier": "JOINT_TIER_1_2",
+        "v1_cause": "CAUSE_JOINT_FIRE_AND_CONGESTION",
+        "v2_derived_cause": "CAUSE_JOINT_FIRE_AND_CONGESTION",
+        "cause_repaired": false,
+        "active_police_corridors": [
+          10,
+          11,
+          14,
+          22
+        ],
+        "has_ctm_trace": false,
+        "size_kb": 249.4,
+        "cli_entry_valid": true,
+        "cli_entry_ms": 300.34,
+        "cli_entry_detail": "PASS (0): SHA-256 input-artifact binding verified against trusted manifest (2 source files).",
+        "cli_cont_valid": false,
+        "cli_cont_detail": "Defense witness invalid: inbound failed: leg 6: edge 29670 becomes blocked during traversal [3102, 3108]"
+      }
+    ]
+  },
+  "ctm_trace_checks": [
+    {
+      "cert_id": "camp_0900_t0_v11790",
+      "n_cells": 707,
+      "n_snapshots": 9,
+      "v1_claimed_err": 3.3594812121070215e-15,
+      "ref_err": 3.3594812121070215e-15,
+      "trace_err": 3.3594812121070215e-15,
+      "abs_diff_vs_ref": 0.0
+    },
+    {
+      "cert_id": "camp_0830_t1_v12606",
+      "n_cells": 706,
+      "n_snapshots": 9,
+      "v1_claimed_err": 5.208657371239406e-15,
+      "ref_err": 5.208657371239406e-15,
+      "trace_err": 5.208657371239406e-15,
+      "abs_diff_vs_ref": 0.0
+    },
+    {
+      "cert_id": "camp_0830_t2_v12536",
+      "n_cells": 706,
+      "n_snapshots": 9,
+      "v1_claimed_err": 6.1852806283467945e-15,
+      "ref_err": 6.1852806283467945e-15,
+      "trace_err": 6.1852806283467945e-15,
+      "abs_diff_vs_ref": 0.0
+    },
+    {
+      "cert_id": "uiseong_0000_t0_v6718",
+      "n_cells": 1002,
+      "n_snapshots": 9,
+      "v1_claimed_err": 1.5732431234261233e-14,
+      "ref_err": 1.5732431234261233e-14,
+      "trace_err": 1.5732431234261233e-14,
+      "abs_diff_vs_ref": 0.0
+    },
+    {
+      "cert_id": "uiseong_1200_t1_v23042",
+      "n_cells": 990,
+      "n_snapshots": 9,
+      "v1_claimed_err": 1.5866513300446195e-14,
+      "ref_err": 1.5866513300446195e-14,
+      "trace_err": 1.5866513300446195e-14,
+      "abs_diff_vs_ref": 0.0
+    },
+    {
+      "cert_id": "uiseong_1400_t2_v1018",
+      "n_cells": 1026,
+      "n_snapshots": 9,
+      "v1_claimed_err": 8.36203114628708e-15,
+      "ref_err": 8.36203114628708e-15,
+      "trace_err": 8.36203114628708e-15,
+      "abs_diff_vs_ref": 0.0
+    },
+    {
+      "cert_id": "lahaina_1520_t0_v2135",
+      "n_cells": 134,
+      "n_snapshots": 9,
+      "v1_claimed_err": 7.055700455306707e-15,
+      "ref_err": 7.055700455306707e-15,
+      "trace_err": 7.055700455306707e-15,
+      "abs_diff_vs_ref": 0.0
+    },
+    {
+      "cert_id": "lahaina_1540_t1_v604",
+      "n_cells": 129,
+      "n_snapshots": 9,
+      "v1_claimed_err": 4.7301124409767504e-15,
+      "ref_err": 4.7301124409767504e-15,
+      "trace_err": 4.7301124409767504e-15,
+      "abs_diff_vs_ref": 0.0
+    },
+    {
+      "cert_id": "lahaina_1500_t2_v222",
+      "n_cells": 138,
+      "n_snapshots": 9,
+      "v1_claimed_err": 8.398958000459474e-15,
+      "ref_err": 8.398958000459474e-15,
+      "trace_err": 8.398958000459474e-15,
+      "abs_diff_vs_ref": 0.0
+    }
+  ],
+  "tamper_suite": {
+    "core_rejected": 5,
+    "core_total": 5,
+    "extended_rejected": 3,
+    "extended_total": 3,
+    "cases": [
+      {
+        "id": "T1_05a",
+        "group": "core",
+        "description": "All positive fire-block onsets delayed +1800s, T0 recomputed",
+        "expected_valid": false,
+        "trusted_manifest_valid": false,
+        "trusted_manifest_reason": "Trusted manifest graph_canonical_sha256 mismatch for lahaina_1520_t0_v2135: manifest=c8506044b7a2dcf0af64a2d533bd34c64f248833984c617f43b2117ba379efc4 != cert=46ddd805d10512d0c8a70a828aca0afe244e81fcba6415ce0878410e0a4aa6e2",
+        "rejected_under_trusted_manifest": true,
+        "forged_manifest_valid": true,
+        "forged_manifest_reason": "PASS (0): SHA-256 input-artifact binding verified against trusted manifest (1 source files).",
+        "rejected_even_under_forged_manifest": false
+      },
+      {
+        "id": "T2_05b",
+        "group": "core",
+        "description": "D_td_defended erased (empty profiles), police corridors removed, witness rebuilt",
+        "expected_valid": false,
+        "trusted_manifest_valid": false,
+        "trusted_manifest_reason": "Tier='TIER_2_POLICE_CTM_SMOKE' requires non-empty active_police_corridors",
+        "rejected_under_trusted_manifest": true,
+        "forged_manifest_valid": false,
+        "forged_manifest_reason": "Tier='TIER_2_POLICE_CTM_SMOKE' requires non-empty active_police_corridors",
+        "rejected_even_under_forged_manifest": true
+      },
+      {
+        "id": "T3_05c",
+        "group": "core",
+        "description": "graph.police_corridors deleted on Tier-2 Police cert; D_td_defended kept",
+        "expected_valid": false,
+        "trusted_manifest_valid": false,
+        "trusted_manifest_reason": "Tier='TIER_2_POLICE_CTM_SMOKE' requires non-empty graph.police_corridors",
+        "rejected_under_trusted_manifest": true,
+        "forged_manifest_valid": false,
+        "forged_manifest_reason": "Tier='TIER_2_POLICE_CTM_SMOKE' requires non-empty graph.police_corridors",
+        "rejected_even_under_forged_manifest": true
+      },
+      {
+        "id": "T4_05d",
+        "group": "core",
+        "description": "Fire blocks erased on held corridor edges, relabelled TIER_0_BASELINE",
+        "expected_valid": false,
+        "trusted_manifest_valid": false,
+        "trusted_manifest_reason": "Trusted manifest graph_canonical_sha256 mismatch for lahaina_1540_t1_v604: manifest=cb4137ec3d3960b4f2b6769c46b5e7ad057513af21453ccc48e483efe420cd16 != cert=0ce921ca77d99881c32f00dfccc227f5456dd2c3b2796e417c40c4c07e81a4d9",
+        "rejected_under_trusted_manifest": true,
+        "forged_manifest_valid": true,
+        "forged_manifest_reason": "PASS (0): SHA-256 input-artifact binding verified against trusted manifest (1 source files).",
+        "rejected_even_under_forged_manifest": false
+      },
+      {
+        "id": "T5_05e",
+        "group": "core",
+        "description": "D_td_defended set to 1 s on every edge (below D_free), witness rebuilt",
+        "expected_valid": false,
+        "trusted_manifest_valid": false,
+        "trusted_manifest_reason": "Invalid defended/police graph: Physically impossible D_td on edge 0 knot 0: d=1s < free-flow D_free[0]=13s",
+        "rejected_under_trusted_manifest": true,
+        "forged_manifest_valid": false,
+        "forged_manifest_reason": "Invalid defended/police graph: Physically impossible D_td on edge 0 knot 0: d=1s < free-flow D_free[0]=13s",
+        "rejected_even_under_forged_manifest": true
+      },
+      {
+        "id": "T6_06",
+        "group": "extended",
+        "description": "meta relabelled, ensemble inflated 10000/10000, CTM n_cells/err falsified",
+        "expected_valid": false,
+        "trusted_manifest_valid": false,
+        "trusted_manifest_reason": "Trusted manifest meta_ensemble_sha256 mismatch for lahaina_1520_t0_v2135: manifest=dbad125bc9a2df7ddebe2d57a3f66e3ce80be17f4da692d8892a705425b73f40 != cert=0d8810fd9e72db91a5a6e3a322586d104b3fc9edd3d76c1ffa7a45463b013547",
+        "rejected_under_trusted_manifest": true,
+        "forged_manifest_valid": false,
+        "forged_manifest_reason": "CTM mass-conservation replay failed: CTM replay step 0: cell count 134 != declared n_cells=999999",
+        "rejected_even_under_forged_manifest": true
+      },
+      {
+        "id": "T7_ctm_leak",
+        "group": "extended",
+        "description": "CTM cell_n_after[0] perturbed +50.0 vehicles with claimed err=1e-15",
+        "expected_valid": false,
+        "trusted_manifest_valid": false,
+        "trusted_manifest_reason": "Trusted manifest meta_ensemble_sha256 mismatch for lahaina_1520_t0_v2135: manifest=dbad125bc9a2df7ddebe2d57a3f66e3ce80be17f4da692d8892a705425b73f40 != cert=eb44f8c02c583d6f1c5168e7132485f1e19605fe48e02bcd7e17f0588df13510",
+        "rejected_under_trusted_manifest": true,
+        "forged_manifest_valid": false,
+        "forged_manifest_reason": "CTM mass-conservation replay failed: CTM replay step 8, cell 0: conservation violation n_after=50.000000000000 != n_before+in-out=0.000000000000",
+        "rejected_even_under_forged_manifest": true
+      },
+      {
+        "id": "T8_07b",
+        "group": "extended",
+        "description": "2-s block B[7877]=[[5,6]] added and T0 inflated to static-D 2396s",
+        "expected_valid": false,
+        "trusted_manifest_valid": false,
+        "trusted_manifest_reason": "Trusted manifest graph_canonical_sha256 mismatch for lahaina_1500_t2_v222: manifest=3e499bb8f8d1dc33008cee627b4aae7fb635a9e08bc1588ecf33bafe2767951c != cert=9ddebcd936bf460357d56469eebba259a48ae492169b84458e35812ce7235dbe",
+        "rejected_under_trusted_manifest": true,
+        "forged_manifest_valid": false,
+        "forged_manifest_reason": "Baseline claim expires_at_T0=2396 != computed exact T_0=2243",
+        "rejected_even_under_forged_manifest": true
+      }
+    ],
+    "control_07a": {
+      "valid": true,
+      "headline": "[VALID] 07a_control.json",
+      "detail": "PASS (0): SHA-256 input-artifact binding verified against trusted manifest (1 source files).",
+      "wall_ms": 251.88
+    },
+    "source_file_disk_tamper": {
+      "before_valid": true,
+      "after_valid": false,
+      "after_reason": "Source artifact SHA-256 mismatch for /var/folders/c5/lvbyxxd16ds5tshzvy0vjv1w0000gn/T/certbind_v2_test_2hs3mmfm/src_copy.json: disk=9fab8758ecd62a4bf8609d1d36eb453e4953b1d1bb5719dc37df3f5edaeb2a5e != manifest=55f66c2c5aeb275ff5b1ae26b321d5c0b8ceda8c034b19c2643e046d024919f3"
+    }
+  },
+  "frozen_v1_corpus_audit": {
+    "total_v1_files": 126,
+    "raw_v1_accepted_by_v2": 0,
+    "ground_witness_count": 120,
+    "no_ground_witness_count": 6,
+    "entry_time_valid": 120,
+    "continuous_occupancy_valid": 60,
+    "cause_checked": 92,
+    "cause_mismatches": 15,
+    "missing_active_police_corridors": 6
+  },
+  "verdicts": {
+    "P1A_1_valid_certs": "PASS",
+    "P1A_2_core_tamper_5_of_5": "PASS",
+    "P1A_3_extended_tamper_and_07a": "PASS",
+    "P1A_4_ast_stdlib_only": "PASS"
+  },
+  "wall_s": 72.65
+}
