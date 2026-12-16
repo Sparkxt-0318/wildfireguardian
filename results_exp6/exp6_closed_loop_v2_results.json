@@ -1,0 +1,1022 @@
+{
+  "protocol": "results_exp6/PROTOCOL_EXP6_REVIEW_SOLVER.md",
+  "note": "Model output in simulated scenarios on reconstructed fire timing; strict zero-clairvoyance received-only feeds.",
+  "ast_zero_clairvoyance_pass": true,
+  "ast_violations": [],
+  "hidden_future_invariance_all_pass": true,
+  "hidden_future_invariance": {
+    "camp_0830": {
+      "t_cut": 1800,
+      "ticks_checked": 6,
+      "orig_profiled_edges": 6700,
+      "mut_profiled_edges": 6725,
+      "pass": true,
+      "first_diff": null
+    },
+    "uiseong_1400": {
+      "t_cut": 1800,
+      "ticks_checked": 6,
+      "orig_profiled_edges": 27114,
+      "mut_profiled_edges": 27139,
+      "pass": true,
+      "first_diff": null
+    },
+    "lahaina_1500": {
+      "t_cut": 1800,
+      "ticks_checked": 6,
+      "orig_profiled_edges": 1068,
+      "mut_profiled_edges": 1093,
+      "pass": true,
+      "first_diff": null
+    },
+    "lahaina_1520": {
+      "t_cut": 1800,
+      "ticks_checked": 6,
+      "orig_profiled_edges": 1066,
+      "mut_profiled_edges": 1091,
+      "pass": true,
+      "first_diff": null
+    }
+  },
+  "cadence_s": 300,
+  "n_cal": 20,
+  "n_oos_per_snapshot": 10,
+  "uiseong_default_primary_unburned_self_aborts": 0,
+  "uiseong_green_primary_unburned_self_aborts": 0,
+  "pooled": {
+    "E3_default_causal_noreplan": {
+      "ze_worlds": 39,
+      "n_worlds": 40,
+      "ze_rate": 0.975,
+      "wilson_ci95": [
+        0.8712,
+        0.9956
+      ],
+      "entrapments": 1,
+      "unburned_self_aborts": 0,
+      "mean_residents_per_world": 48.0,
+      "proactive_aborts": 0,
+      "reactive_aborts": 2,
+      "median_latency_ms": 0.4,
+      "p95_latency_ms": 115.92,
+      "entrapped_details": [
+        {
+          "world": 0,
+          "snapshot": "camp_0830",
+          "van": 1,
+          "phase": "abort_node",
+          "node": 11712,
+          "edge": 26595,
+          "t": 1544,
+          "true_V_burned": true
+        }
+      ]
+    },
+    "CL_E3_default_primary": {
+      "ze_worlds": 39,
+      "n_worlds": 40,
+      "ze_rate": 0.975,
+      "wilson_ci95": [
+        0.8712,
+        0.9956
+      ],
+      "entrapments": 1,
+      "unburned_self_aborts": 0,
+      "mean_residents_per_world": 47.8,
+      "proactive_aborts": 0,
+      "reactive_aborts": 3,
+      "median_latency_ms": 0.41,
+      "p95_latency_ms": 117.35,
+      "entrapped_details": [
+        {
+          "world": 0,
+          "snapshot": "camp_0830",
+          "van": 1,
+          "phase": "abort_node",
+          "node": 11712,
+          "edge": 26595,
+          "t": 1544,
+          "true_V_burned": true
+        }
+      ]
+    },
+    "CL_E3_default_van_art": {
+      "ze_worlds": 39,
+      "n_worlds": 40,
+      "ze_rate": 0.975,
+      "wilson_ci95": [
+        0.8712,
+        0.9956
+      ],
+      "entrapments": 2,
+      "unburned_self_aborts": 1,
+      "mean_residents_per_world": 47.6,
+      "proactive_aborts": 1,
+      "reactive_aborts": 2,
+      "median_latency_ms": 0.3,
+      "p95_latency_ms": 106.82,
+      "entrapped_details": [
+        {
+          "world": 0,
+          "snapshot": "camp_0830",
+          "van": 1,
+          "phase": "abort_node",
+          "node": 11712,
+          "edge": 26595,
+          "t": 1544,
+          "true_V_burned": true
+        },
+        {
+          "world": 0,
+          "snapshot": "camp_0830",
+          "van": 0,
+          "phase": "loading_no_causal_escape",
+          "node": 12951,
+          "edge": null,
+          "t": 8100,
+          "true_V_burned": false
+        }
+      ]
+    },
+    "CL_E3_default_full_delayed": {
+      "ze_worlds": 39,
+      "n_worlds": 40,
+      "ze_rate": 0.975,
+      "wilson_ci95": [
+        0.8712,
+        0.9956
+      ],
+      "entrapments": 1,
+      "unburned_self_aborts": 0,
+      "mean_residents_per_world": 47.8,
+      "proactive_aborts": 0,
+      "reactive_aborts": 3,
+      "median_latency_ms": 0.46,
+      "p95_latency_ms": 118.03,
+      "entrapped_details": [
+        {
+          "world": 0,
+          "snapshot": "camp_0830",
+          "van": 1,
+          "phase": "abort_node",
+          "node": 11712,
+          "edge": 26595,
+          "t": 1544,
+          "true_V_burned": true
+        }
+      ]
+    },
+    "E3_green_causal_noreplan": {
+      "ze_worlds": 38,
+      "n_worlds": 40,
+      "ze_rate": 0.95,
+      "wilson_ci95": [
+        0.835,
+        0.9862
+      ],
+      "entrapments": 4,
+      "unburned_self_aborts": 0,
+      "mean_residents_per_world": 54.25,
+      "proactive_aborts": 0,
+      "reactive_aborts": 2,
+      "median_latency_ms": 0.41,
+      "p95_latency_ms": 116.19,
+      "entrapped_details": [
+        {
+          "world": 0,
+          "snapshot": "camp_0830",
+          "van": 1,
+          "phase": "abort_node",
+          "node": 11712,
+          "edge": 26595,
+          "t": 1544,
+          "true_V_burned": true
+        },
+        {
+          "world": 0,
+          "snapshot": "camp_0830",
+          "van": 0,
+          "phase": "loading_burn",
+          "node": 11600,
+          "edge": null,
+          "t": 11445,
+          "true_V_burned": true
+        },
+        {
+          "world": 1,
+          "snapshot": "lahaina_1500",
+          "van": 0,
+          "phase": "outbound_node",
+          "node": 543,
+          "edge": 1293,
+          "t": 657,
+          "true_V_burned": true
+        },
+        {
+          "world": 1,
+          "snapshot": "lahaina_1500",
+          "van": 1,
+          "phase": "outbound_edge",
+          "node": 386,
+          "edge": 1705,
+          "t": 848,
+          "true_V_burned": false
+        }
+      ]
+    },
+    "CL_E3_green_primary": {
+      "ze_worlds": 38,
+      "n_worlds": 40,
+      "ze_rate": 0.95,
+      "wilson_ci95": [
+        0.835,
+        0.9862
+      ],
+      "entrapments": 3,
+      "unburned_self_aborts": 0,
+      "mean_residents_per_world": 53.85,
+      "proactive_aborts": 0,
+      "reactive_aborts": 2,
+      "median_latency_ms": 0.87,
+      "p95_latency_ms": 118.17,
+      "entrapped_details": [
+        {
+          "world": 0,
+          "snapshot": "camp_0830",
+          "van": 1,
+          "phase": "abort_node",
+          "node": 11712,
+          "edge": 26595,
+          "t": 1544,
+          "true_V_burned": true
+        },
+        {
+          "world": 1,
+          "snapshot": "lahaina_1500",
+          "van": 0,
+          "phase": "outbound_node",
+          "node": 543,
+          "edge": 1293,
+          "t": 657,
+          "true_V_burned": true
+        },
+        {
+          "world": 1,
+          "snapshot": "lahaina_1500",
+          "van": 1,
+          "phase": "outbound_edge",
+          "node": 386,
+          "edge": 1705,
+          "t": 848,
+          "true_V_burned": false
+        }
+      ]
+    },
+    "CL_E3_green_van_art": {
+      "ze_worlds": 38,
+      "n_worlds": 40,
+      "ze_rate": 0.95,
+      "wilson_ci95": [
+        0.835,
+        0.9862
+      ],
+      "entrapments": 4,
+      "unburned_self_aborts": 0,
+      "mean_residents_per_world": 54.25,
+      "proactive_aborts": 0,
+      "reactive_aborts": 2,
+      "median_latency_ms": 0.36,
+      "p95_latency_ms": 106.78,
+      "entrapped_details": [
+        {
+          "world": 0,
+          "snapshot": "camp_0830",
+          "van": 1,
+          "phase": "abort_node",
+          "node": 11712,
+          "edge": 26595,
+          "t": 1544,
+          "true_V_burned": true
+        },
+        {
+          "world": 0,
+          "snapshot": "camp_0830",
+          "van": 0,
+          "phase": "loading_burn",
+          "node": 11600,
+          "edge": null,
+          "t": 11445,
+          "true_V_burned": true
+        },
+        {
+          "world": 1,
+          "snapshot": "lahaina_1500",
+          "van": 0,
+          "phase": "outbound_node",
+          "node": 543,
+          "edge": 1293,
+          "t": 657,
+          "true_V_burned": true
+        },
+        {
+          "world": 1,
+          "snapshot": "lahaina_1500",
+          "van": 1,
+          "phase": "outbound_edge",
+          "node": 386,
+          "edge": 1705,
+          "t": 848,
+          "true_V_burned": false
+        }
+      ]
+    },
+    "CL_E3_green_full_delayed": {
+      "ze_worlds": 38,
+      "n_worlds": 40,
+      "ze_rate": 0.95,
+      "wilson_ci95": [
+        0.835,
+        0.9862
+      ],
+      "entrapments": 3,
+      "unburned_self_aborts": 0,
+      "mean_residents_per_world": 53.85,
+      "proactive_aborts": 0,
+      "reactive_aborts": 2,
+      "median_latency_ms": 0.94,
+      "p95_latency_ms": 119.39,
+      "entrapped_details": [
+        {
+          "world": 0,
+          "snapshot": "camp_0830",
+          "van": 1,
+          "phase": "abort_node",
+          "node": 11712,
+          "edge": 26595,
+          "t": 1544,
+          "true_V_burned": true
+        },
+        {
+          "world": 1,
+          "snapshot": "lahaina_1500",
+          "van": 0,
+          "phase": "outbound_node",
+          "node": 543,
+          "edge": 1293,
+          "t": 657,
+          "true_V_burned": true
+        },
+        {
+          "world": 1,
+          "snapshot": "lahaina_1500",
+          "van": 1,
+          "phase": "outbound_edge",
+          "node": 386,
+          "edge": 1705,
+          "t": 848,
+          "true_V_burned": false
+        }
+      ]
+    }
+  },
+  "per_snapshot": {
+    "camp_0830": {
+      "snapshot_id": "camp_20181108_0830PST",
+      "alpha_e3": 1.9875,
+      "e3_holds": {
+        "348": 3600,
+        "346": 3600
+      },
+      "policies": {
+        "E3_default_causal_noreplan": {
+          "ze_worlds": 9,
+          "n_worlds": 10,
+          "ze_rate": 0.9,
+          "entrapments": 1,
+          "unburned_self_aborts": 0,
+          "mean_residents": 60.0,
+          "proactive_aborts": 0,
+          "reactive_aborts": 2,
+          "median_latency_ms": 1.08,
+          "entrapped_details": [
+            {
+              "world": 0,
+              "snapshot": "camp_0830",
+              "van": 1,
+              "phase": "abort_node",
+              "node": 11712,
+              "edge": 26595,
+              "t": 1544,
+              "true_V_burned": true
+            }
+          ]
+        },
+        "CL_E3_default_primary": {
+          "ze_worlds": 9,
+          "n_worlds": 10,
+          "ze_rate": 0.9,
+          "entrapments": 1,
+          "unburned_self_aborts": 0,
+          "mean_residents": 59.2,
+          "proactive_aborts": 0,
+          "reactive_aborts": 3,
+          "median_latency_ms": 1.12,
+          "entrapped_details": [
+            {
+              "world": 0,
+              "snapshot": "camp_0830",
+              "van": 1,
+              "phase": "abort_node",
+              "node": 11712,
+              "edge": 26595,
+              "t": 1544,
+              "true_V_burned": true
+            }
+          ]
+        },
+        "CL_E3_default_van_art": {
+          "ze_worlds": 9,
+          "n_worlds": 10,
+          "ze_rate": 0.9,
+          "entrapments": 2,
+          "unburned_self_aborts": 1,
+          "mean_residents": 58.4,
+          "proactive_aborts": 1,
+          "reactive_aborts": 2,
+          "median_latency_ms": 0.58,
+          "entrapped_details": [
+            {
+              "world": 0,
+              "snapshot": "camp_0830",
+              "van": 1,
+              "phase": "abort_node",
+              "node": 11712,
+              "edge": 26595,
+              "t": 1544,
+              "true_V_burned": true
+            },
+            {
+              "world": 0,
+              "snapshot": "camp_0830",
+              "van": 0,
+              "phase": "loading_no_causal_escape",
+              "node": 12951,
+              "edge": null,
+              "t": 8100,
+              "true_V_burned": false
+            }
+          ]
+        },
+        "CL_E3_default_full_delayed": {
+          "ze_worlds": 9,
+          "n_worlds": 10,
+          "ze_rate": 0.9,
+          "entrapments": 1,
+          "unburned_self_aborts": 0,
+          "mean_residents": 59.2,
+          "proactive_aborts": 0,
+          "reactive_aborts": 3,
+          "median_latency_ms": 1.38,
+          "entrapped_details": [
+            {
+              "world": 0,
+              "snapshot": "camp_0830",
+              "van": 1,
+              "phase": "abort_node",
+              "node": 11712,
+              "edge": 26595,
+              "t": 1544,
+              "true_V_burned": true
+            }
+          ]
+        },
+        "E3_green_causal_noreplan": {
+          "ze_worlds": 9,
+          "n_worlds": 10,
+          "ze_rate": 0.9,
+          "entrapments": 2,
+          "unburned_self_aborts": 0,
+          "mean_residents": 60.8,
+          "proactive_aborts": 0,
+          "reactive_aborts": 2,
+          "median_latency_ms": 1.1,
+          "entrapped_details": [
+            {
+              "world": 0,
+              "snapshot": "camp_0830",
+              "van": 1,
+              "phase": "abort_node",
+              "node": 11712,
+              "edge": 26595,
+              "t": 1544,
+              "true_V_burned": true
+            },
+            {
+              "world": 0,
+              "snapshot": "camp_0830",
+              "van": 0,
+              "phase": "loading_burn",
+              "node": 11600,
+              "edge": null,
+              "t": 11445,
+              "true_V_burned": true
+            }
+          ]
+        },
+        "CL_E3_green_primary": {
+          "ze_worlds": 9,
+          "n_worlds": 10,
+          "ze_rate": 0.9,
+          "entrapments": 1,
+          "unburned_self_aborts": 0,
+          "mean_residents": 61.6,
+          "proactive_aborts": 0,
+          "reactive_aborts": 2,
+          "median_latency_ms": 1.15,
+          "entrapped_details": [
+            {
+              "world": 0,
+              "snapshot": "camp_0830",
+              "van": 1,
+              "phase": "abort_node",
+              "node": 11712,
+              "edge": 26595,
+              "t": 1544,
+              "true_V_burned": true
+            }
+          ]
+        },
+        "CL_E3_green_van_art": {
+          "ze_worlds": 9,
+          "n_worlds": 10,
+          "ze_rate": 0.9,
+          "entrapments": 2,
+          "unburned_self_aborts": 0,
+          "mean_residents": 60.8,
+          "proactive_aborts": 0,
+          "reactive_aborts": 2,
+          "median_latency_ms": 0.58,
+          "entrapped_details": [
+            {
+              "world": 0,
+              "snapshot": "camp_0830",
+              "van": 1,
+              "phase": "abort_node",
+              "node": 11712,
+              "edge": 26595,
+              "t": 1544,
+              "true_V_burned": true
+            },
+            {
+              "world": 0,
+              "snapshot": "camp_0830",
+              "van": 0,
+              "phase": "loading_burn",
+              "node": 11600,
+              "edge": null,
+              "t": 11445,
+              "true_V_burned": true
+            }
+          ]
+        },
+        "CL_E3_green_full_delayed": {
+          "ze_worlds": 9,
+          "n_worlds": 10,
+          "ze_rate": 0.9,
+          "entrapments": 1,
+          "unburned_self_aborts": 0,
+          "mean_residents": 61.6,
+          "proactive_aborts": 0,
+          "reactive_aborts": 2,
+          "median_latency_ms": 1.46,
+          "entrapped_details": [
+            {
+              "world": 0,
+              "snapshot": "camp_0830",
+              "van": 1,
+              "phase": "abort_node",
+              "node": 11712,
+              "edge": 26595,
+              "t": 1544,
+              "true_V_burned": true
+            }
+          ]
+        }
+      }
+    },
+    "uiseong_1400": {
+      "snapshot_id": "uiseong_fire_discs_20250325T0500Z_1400KST",
+      "alpha_e3": 1.9531,
+      "e3_holds": {
+        "127": 3600,
+        "31": 3600
+      },
+      "policies": {
+        "E3_default_causal_noreplan": {
+          "ze_worlds": 10,
+          "n_worlds": 10,
+          "ze_rate": 1.0,
+          "entrapments": 0,
+          "unburned_self_aborts": 0,
+          "mean_residents": 28.0,
+          "proactive_aborts": 0,
+          "reactive_aborts": 0,
+          "median_latency_ms": 105.11,
+          "entrapped_details": []
+        },
+        "CL_E3_default_primary": {
+          "ze_worlds": 10,
+          "n_worlds": 10,
+          "ze_rate": 1.0,
+          "entrapments": 0,
+          "unburned_self_aborts": 0,
+          "mean_residents": 28.0,
+          "proactive_aborts": 0,
+          "reactive_aborts": 0,
+          "median_latency_ms": 105.52,
+          "entrapped_details": []
+        },
+        "CL_E3_default_van_art": {
+          "ze_worlds": 10,
+          "n_worlds": 10,
+          "ze_rate": 1.0,
+          "entrapments": 0,
+          "unburned_self_aborts": 0,
+          "mean_residents": 28.0,
+          "proactive_aborts": 0,
+          "reactive_aborts": 0,
+          "median_latency_ms": 103.69,
+          "entrapped_details": []
+        },
+        "CL_E3_default_full_delayed": {
+          "ze_worlds": 10,
+          "n_worlds": 10,
+          "ze_rate": 1.0,
+          "entrapments": 0,
+          "unburned_self_aborts": 0,
+          "mean_residents": 28.0,
+          "proactive_aborts": 0,
+          "reactive_aborts": 0,
+          "median_latency_ms": 106.61,
+          "entrapped_details": []
+        },
+        "E3_green_causal_noreplan": {
+          "ze_worlds": 10,
+          "n_worlds": 10,
+          "ze_rate": 1.0,
+          "entrapments": 0,
+          "unburned_self_aborts": 0,
+          "mean_residents": 25.0,
+          "proactive_aborts": 0,
+          "reactive_aborts": 0,
+          "median_latency_ms": 104.78,
+          "entrapped_details": []
+        },
+        "CL_E3_green_primary": {
+          "ze_worlds": 10,
+          "n_worlds": 10,
+          "ze_rate": 1.0,
+          "entrapments": 0,
+          "unburned_self_aborts": 0,
+          "mean_residents": 25.0,
+          "proactive_aborts": 0,
+          "reactive_aborts": 0,
+          "median_latency_ms": 104.47,
+          "entrapped_details": []
+        },
+        "CL_E3_green_van_art": {
+          "ze_worlds": 10,
+          "n_worlds": 10,
+          "ze_rate": 1.0,
+          "entrapments": 0,
+          "unburned_self_aborts": 0,
+          "mean_residents": 25.0,
+          "proactive_aborts": 0,
+          "reactive_aborts": 0,
+          "median_latency_ms": 103.53,
+          "entrapped_details": []
+        },
+        "CL_E3_green_full_delayed": {
+          "ze_worlds": 10,
+          "n_worlds": 10,
+          "ze_rate": 1.0,
+          "entrapments": 0,
+          "unburned_self_aborts": 0,
+          "mean_residents": 25.0,
+          "proactive_aborts": 0,
+          "reactive_aborts": 0,
+          "median_latency_ms": 105.94,
+          "entrapped_details": []
+        }
+      }
+    },
+    "lahaina_1500": {
+      "snapshot_id": "lahaina_20230808_1500HST",
+      "alpha_e3": 1.9486,
+      "e3_holds": {
+        "62": 3600,
+        "59": 3600
+      },
+      "policies": {
+        "E3_default_causal_noreplan": {
+          "ze_worlds": 10,
+          "n_worlds": 10,
+          "ze_rate": 1.0,
+          "entrapments": 0,
+          "unburned_self_aborts": 0,
+          "mean_residents": 80.0,
+          "proactive_aborts": 0,
+          "reactive_aborts": 0,
+          "median_latency_ms": 0.29,
+          "entrapped_details": []
+        },
+        "CL_E3_default_primary": {
+          "ze_worlds": 10,
+          "n_worlds": 10,
+          "ze_rate": 1.0,
+          "entrapments": 0,
+          "unburned_self_aborts": 0,
+          "mean_residents": 80.0,
+          "proactive_aborts": 0,
+          "reactive_aborts": 0,
+          "median_latency_ms": 0.3,
+          "entrapped_details": []
+        },
+        "CL_E3_default_van_art": {
+          "ze_worlds": 10,
+          "n_worlds": 10,
+          "ze_rate": 1.0,
+          "entrapments": 0,
+          "unburned_self_aborts": 0,
+          "mean_residents": 80.0,
+          "proactive_aborts": 0,
+          "reactive_aborts": 0,
+          "median_latency_ms": 0.25,
+          "entrapped_details": []
+        },
+        "CL_E3_default_full_delayed": {
+          "ze_worlds": 10,
+          "n_worlds": 10,
+          "ze_rate": 1.0,
+          "entrapments": 0,
+          "unburned_self_aborts": 0,
+          "mean_residents": 80.0,
+          "proactive_aborts": 0,
+          "reactive_aborts": 0,
+          "median_latency_ms": 0.31,
+          "entrapped_details": []
+        },
+        "E3_green_causal_noreplan": {
+          "ze_worlds": 9,
+          "n_worlds": 10,
+          "ze_rate": 0.9,
+          "entrapments": 2,
+          "unburned_self_aborts": 0,
+          "mean_residents": 115.2,
+          "proactive_aborts": 0,
+          "reactive_aborts": 0,
+          "median_latency_ms": 0.29,
+          "entrapped_details": [
+            {
+              "world": 1,
+              "snapshot": "lahaina_1500",
+              "van": 0,
+              "phase": "outbound_node",
+              "node": 543,
+              "edge": 1293,
+              "t": 657,
+              "true_V_burned": true
+            },
+            {
+              "world": 1,
+              "snapshot": "lahaina_1500",
+              "van": 1,
+              "phase": "outbound_edge",
+              "node": 386,
+              "edge": 1705,
+              "t": 848,
+              "true_V_burned": false
+            }
+          ]
+        },
+        "CL_E3_green_primary": {
+          "ze_worlds": 9,
+          "n_worlds": 10,
+          "ze_rate": 0.9,
+          "entrapments": 2,
+          "unburned_self_aborts": 0,
+          "mean_residents": 112.8,
+          "proactive_aborts": 0,
+          "reactive_aborts": 0,
+          "median_latency_ms": 0.33,
+          "entrapped_details": [
+            {
+              "world": 1,
+              "snapshot": "lahaina_1500",
+              "van": 0,
+              "phase": "outbound_node",
+              "node": 543,
+              "edge": 1293,
+              "t": 657,
+              "true_V_burned": true
+            },
+            {
+              "world": 1,
+              "snapshot": "lahaina_1500",
+              "van": 1,
+              "phase": "outbound_edge",
+              "node": 386,
+              "edge": 1705,
+              "t": 848,
+              "true_V_burned": false
+            }
+          ]
+        },
+        "CL_E3_green_van_art": {
+          "ze_worlds": 9,
+          "n_worlds": 10,
+          "ze_rate": 0.9,
+          "entrapments": 2,
+          "unburned_self_aborts": 0,
+          "mean_residents": 115.2,
+          "proactive_aborts": 0,
+          "reactive_aborts": 0,
+          "median_latency_ms": 0.26,
+          "entrapped_details": [
+            {
+              "world": 1,
+              "snapshot": "lahaina_1500",
+              "van": 0,
+              "phase": "outbound_node",
+              "node": 543,
+              "edge": 1293,
+              "t": 657,
+              "true_V_burned": true
+            },
+            {
+              "world": 1,
+              "snapshot": "lahaina_1500",
+              "van": 1,
+              "phase": "outbound_edge",
+              "node": 386,
+              "edge": 1705,
+              "t": 848,
+              "true_V_burned": false
+            }
+          ]
+        },
+        "CL_E3_green_full_delayed": {
+          "ze_worlds": 9,
+          "n_worlds": 10,
+          "ze_rate": 0.9,
+          "entrapments": 2,
+          "unburned_self_aborts": 0,
+          "mean_residents": 112.8,
+          "proactive_aborts": 0,
+          "reactive_aborts": 0,
+          "median_latency_ms": 0.33,
+          "entrapped_details": [
+            {
+              "world": 1,
+              "snapshot": "lahaina_1500",
+              "van": 0,
+              "phase": "outbound_node",
+              "node": 543,
+              "edge": 1293,
+              "t": 657,
+              "true_V_burned": true
+            },
+            {
+              "world": 1,
+              "snapshot": "lahaina_1500",
+              "van": 1,
+              "phase": "outbound_edge",
+              "node": 386,
+              "edge": 1705,
+              "t": 848,
+              "true_V_burned": false
+            }
+          ]
+        }
+      }
+    },
+    "lahaina_1520": {
+      "snapshot_id": "lahaina_20230808_1520HST",
+      "alpha_e3": 1.9597,
+      "e3_holds": {
+        "40": 3600,
+        "37": 3600
+      },
+      "policies": {
+        "E3_default_causal_noreplan": {
+          "ze_worlds": 10,
+          "n_worlds": 10,
+          "ze_rate": 1.0,
+          "entrapments": 0,
+          "unburned_self_aborts": 0,
+          "mean_residents": 24.0,
+          "proactive_aborts": 0,
+          "reactive_aborts": 0,
+          "median_latency_ms": 0.38,
+          "entrapped_details": []
+        },
+        "CL_E3_default_primary": {
+          "ze_worlds": 10,
+          "n_worlds": 10,
+          "ze_rate": 1.0,
+          "entrapments": 0,
+          "unburned_self_aborts": 0,
+          "mean_residents": 24.0,
+          "proactive_aborts": 0,
+          "reactive_aborts": 0,
+          "median_latency_ms": 0.39,
+          "entrapped_details": []
+        },
+        "CL_E3_default_van_art": {
+          "ze_worlds": 10,
+          "n_worlds": 10,
+          "ze_rate": 1.0,
+          "entrapments": 0,
+          "unburned_self_aborts": 0,
+          "mean_residents": 24.0,
+          "proactive_aborts": 0,
+          "reactive_aborts": 0,
+          "median_latency_ms": 0.29,
+          "entrapped_details": []
+        },
+        "CL_E3_default_full_delayed": {
+          "ze_worlds": 10,
+          "n_worlds": 10,
+          "ze_rate": 1.0,
+          "entrapments": 0,
+          "unburned_self_aborts": 0,
+          "mean_residents": 24.0,
+          "proactive_aborts": 0,
+          "reactive_aborts": 0,
+          "median_latency_ms": 0.44,
+          "entrapped_details": []
+        },
+        "E3_green_causal_noreplan": {
+          "ze_worlds": 10,
+          "n_worlds": 10,
+          "ze_rate": 1.0,
+          "entrapments": 0,
+          "unburned_self_aborts": 0,
+          "mean_residents": 16.0,
+          "proactive_aborts": 0,
+          "reactive_aborts": 0,
+          "median_latency_ms": 0.38,
+          "entrapped_details": []
+        },
+        "CL_E3_green_primary": {
+          "ze_worlds": 10,
+          "n_worlds": 10,
+          "ze_rate": 1.0,
+          "entrapments": 0,
+          "unburned_self_aborts": 0,
+          "mean_residents": 16.0,
+          "proactive_aborts": 0,
+          "reactive_aborts": 0,
+          "median_latency_ms": 0.39,
+          "entrapped_details": []
+        },
+        "CL_E3_green_van_art": {
+          "ze_worlds": 10,
+          "n_worlds": 10,
+          "ze_rate": 1.0,
+          "entrapments": 0,
+          "unburned_self_aborts": 0,
+          "mean_residents": 16.0,
+          "proactive_aborts": 0,
+          "reactive_aborts": 0,
+          "median_latency_ms": 0.31,
+          "entrapped_details": []
+        },
+        "CL_E3_green_full_delayed": {
+          "ze_worlds": 10,
+          "n_worlds": 10,
+          "ze_rate": 1.0,
+          "entrapments": 0,
+          "unburned_self_aborts": 0,
+          "mean_residents": 16.0,
+          "proactive_aborts": 0,
+          "reactive_aborts": 0,
+          "median_latency_ms": 0.44,
+          "entrapped_details": []
+        }
+      }
+    }
+  },
+  "verdict_C_2": "PASS",
+  "verdict_C_2_checks": {
+    "ast_zero_clairvoyance": true,
+    "hidden_future_invariance_4_of_4": true,
+    "uiseong_green_primary_unburned_self_aborts_0": true,
+    "default_primary_ge_90pct": true,
+    "green_primary_ge_90pct": true,
+    "default_van_art_ge_90pct": true,
+    "green_van_art_ge_90pct": true,
+    "all_median_latencies_lt_1000ms": true
+  },
+  "wall_s": 380.99
+}
