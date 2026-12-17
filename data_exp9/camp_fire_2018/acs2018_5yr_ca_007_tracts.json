@@ -1,0 +1,553 @@
+{
+  "source": "US Census Bureau ACS 5-Year 2014-2018 Summary File (www2.census.gov, keyless official archive)",
+  "vintage": "acs2018_5yr",
+  "state_fips": "06",
+  "county_fips": "007",
+  "retrieved_utc": "2026-12-17T16:55:08Z",
+  "source_provenance": {
+    "geo": {
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2018/data/5_year_seq_by_state/California/Tracts_Block_Groups_Only/g20185ca.csv",
+      "http_status": 200,
+      "bytes": 6565475,
+      "sha256": "70575ee3a6e0ca8fea2305f5e07094c2173986b1de2ea95001ea8bc9cd614901"
+    },
+    "seq0002": {
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2018/data/5_year_seq_by_state/California/Tracts_Block_Groups_Only/20185ca0002000.zip",
+      "http_status": 200,
+      "bytes": 5980482,
+      "sha256": "da3ea7ccda279d5d0828fdf444380a1cd9fb2e9068e011e8001f26a1ca43538a"
+    },
+    "seq0057": {
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2018/data/5_year_seq_by_state/California/Tracts_Block_Groups_Only/20185ca0057000.zip",
+      "http_status": 200,
+      "bytes": 4101427,
+      "sha256": "46a87050206f2a7107b9cdd5643859b8f3f0992ca774750d7cac2a7ae7b11b06"
+    },
+    "seq0114": {
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2018/data/5_year_seq_by_state/California/Tracts_Block_Groups_Only/20185ca0114000.zip",
+      "http_status": 200,
+      "bytes": 13631143,
+      "sha256": "e9615ad8b6e5e2a6e7bfe9a9b08f3088fa3fea04d7d7dcd3edee0e3db2107385"
+    }
+  },
+  "n_tracts": 51,
+  "county_totals": {
+    "pop_total": 227075,
+    "elderly_65_plus": 40219,
+    "disability_pop": 38146,
+    "occupied_households": 86797,
+    "zero_vehicle_households": 6232
+  },
+  "tracts": {
+    "06007000102": {
+      "geoid": "06007000102",
+      "name": "Census Tract 1.02, Butte County, California",
+      "pop_total": 4159,
+      "elderly_65_plus": 821,
+      "disability_pop": 638,
+      "disability_universe": 4153,
+      "occupied_households": 1588,
+      "zero_vehicle_households": 98
+    },
+    "06007000103": {
+      "geoid": "06007000103",
+      "name": "Census Tract 1.03, Butte County, California",
+      "pop_total": 4801,
+      "elderly_65_plus": 416,
+      "disability_pop": 453,
+      "disability_universe": 4801,
+      "occupied_households": 1640,
+      "zero_vehicle_households": 23
+    },
+    "06007000104": {
+      "geoid": "06007000104",
+      "name": "Census Tract 1.04, Butte County, California",
+      "pop_total": 5387,
+      "elderly_65_plus": 775,
+      "disability_pop": 658,
+      "disability_universe": 5387,
+      "occupied_households": 2286,
+      "zero_vehicle_households": 310
+    },
+    "06007000201": {
+      "geoid": "06007000201",
+      "name": "Census Tract 2.01, Butte County, California",
+      "pop_total": 3982,
+      "elderly_65_plus": 474,
+      "disability_pop": 642,
+      "disability_universe": 3982,
+      "occupied_households": 1832,
+      "zero_vehicle_households": 126
+    },
+    "06007000202": {
+      "geoid": "06007000202",
+      "name": "Census Tract 2.02, Butte County, California",
+      "pop_total": 3568,
+      "elderly_65_plus": 669,
+      "disability_pop": 684,
+      "disability_universe": 3568,
+      "occupied_households": 1714,
+      "zero_vehicle_households": 73
+    },
+    "06007000300": {
+      "geoid": "06007000300",
+      "name": "Census Tract 3, Butte County, California",
+      "pop_total": 4784,
+      "elderly_65_plus": 667,
+      "disability_pop": 705,
+      "disability_universe": 4510,
+      "occupied_households": 1930,
+      "zero_vehicle_households": 296
+    },
+    "06007000401": {
+      "geoid": "06007000401",
+      "name": "Census Tract 4.01, Butte County, California",
+      "pop_total": 3709,
+      "elderly_65_plus": 344,
+      "disability_pop": 318,
+      "disability_universe": 3709,
+      "occupied_households": 1428,
+      "zero_vehicle_households": 31
+    },
+    "06007000402": {
+      "geoid": "06007000402",
+      "name": "Census Tract 4.02, Butte County, California",
+      "pop_total": 7837,
+      "elderly_65_plus": 1716,
+      "disability_pop": 988,
+      "disability_universe": 7821,
+      "occupied_households": 3066,
+      "zero_vehicle_households": 158
+    },
+    "06007000501": {
+      "geoid": "06007000501",
+      "name": "Census Tract 5.01, Butte County, California",
+      "pop_total": 4296,
+      "elderly_65_plus": 676,
+      "disability_pop": 544,
+      "disability_universe": 4296,
+      "occupied_households": 1497,
+      "zero_vehicle_households": 110
+    },
+    "06007000502": {
+      "geoid": "06007000502",
+      "name": "Census Tract 5.02, Butte County, California",
+      "pop_total": 4230,
+      "elderly_65_plus": 196,
+      "disability_pop": 691,
+      "disability_universe": 4230,
+      "occupied_households": 1625,
+      "zero_vehicle_households": 232
+    },
+    "06007000601": {
+      "geoid": "06007000601",
+      "name": "Census Tract 6.01, Butte County, California",
+      "pop_total": 3402,
+      "elderly_65_plus": 505,
+      "disability_pop": 402,
+      "disability_universe": 3402,
+      "occupied_households": 1331,
+      "zero_vehicle_households": 55
+    },
+    "06007000603": {
+      "geoid": "06007000603",
+      "name": "Census Tract 6.03, Butte County, California",
+      "pop_total": 3653,
+      "elderly_65_plus": 233,
+      "disability_pop": 284,
+      "disability_universe": 3653,
+      "occupied_households": 971,
+      "zero_vehicle_households": 74
+    },
+    "06007000604": {
+      "geoid": "06007000604",
+      "name": "Census Tract 6.04, Butte County, California",
+      "pop_total": 4396,
+      "elderly_65_plus": 112,
+      "disability_pop": 371,
+      "disability_universe": 4383,
+      "occupied_households": 1499,
+      "zero_vehicle_households": 192
+    },
+    "06007000700": {
+      "geoid": "06007000700",
+      "name": "Census Tract 7, Butte County, California",
+      "pop_total": 4482,
+      "elderly_65_plus": 671,
+      "disability_pop": 621,
+      "disability_universe": 4482,
+      "occupied_households": 2179,
+      "zero_vehicle_households": 241
+    },
+    "06007000800": {
+      "geoid": "06007000800",
+      "name": "Census Tract 8, Butte County, California",
+      "pop_total": 5647,
+      "elderly_65_plus": 1025,
+      "disability_pop": 718,
+      "disability_universe": 5639,
+      "occupied_households": 2206,
+      "zero_vehicle_households": 94
+    },
+    "06007000901": {
+      "geoid": "06007000901",
+      "name": "Census Tract 9.01, Butte County, California",
+      "pop_total": 2639,
+      "elderly_65_plus": 468,
+      "disability_pop": 242,
+      "disability_universe": 2639,
+      "occupied_households": 1010,
+      "zero_vehicle_households": 6
+    },
+    "06007000903": {
+      "geoid": "06007000903",
+      "name": "Census Tract 9.03, Butte County, California",
+      "pop_total": 6828,
+      "elderly_65_plus": 646,
+      "disability_pop": 765,
+      "disability_universe": 6716,
+      "occupied_households": 2611,
+      "zero_vehicle_households": 281
+    },
+    "06007000904": {
+      "geoid": "06007000904",
+      "name": "Census Tract 9.04, Butte County, California",
+      "pop_total": 7097,
+      "elderly_65_plus": 1414,
+      "disability_pop": 811,
+      "disability_universe": 7015,
+      "occupied_households": 2642,
+      "zero_vehicle_households": 141
+    },
+    "06007001000": {
+      "geoid": "06007001000",
+      "name": "Census Tract 10, Butte County, California",
+      "pop_total": 4448,
+      "elderly_65_plus": 163,
+      "disability_pop": 373,
+      "disability_universe": 4448,
+      "occupied_households": 1820,
+      "zero_vehicle_households": 181
+    },
+    "06007001100": {
+      "geoid": "06007001100",
+      "name": "Census Tract 11, Butte County, California",
+      "pop_total": 4205,
+      "elderly_65_plus": 423,
+      "disability_pop": 373,
+      "disability_universe": 4205,
+      "occupied_households": 1571,
+      "zero_vehicle_households": 114
+    },
+    "06007001200": {
+      "geoid": "06007001200",
+      "name": "Census Tract 12, Butte County, California",
+      "pop_total": 3300,
+      "elderly_65_plus": 288,
+      "disability_pop": 332,
+      "disability_universe": 3300,
+      "occupied_households": 1353,
+      "zero_vehicle_households": 136
+    },
+    "06007001300": {
+      "geoid": "06007001300",
+      "name": "Census Tract 13, Butte County, California",
+      "pop_total": 3952,
+      "elderly_65_plus": 379,
+      "disability_pop": 814,
+      "disability_universe": 3952,
+      "occupied_households": 1393,
+      "zero_vehicle_households": 168
+    },
+    "06007001400": {
+      "geoid": "06007001400",
+      "name": "Census Tract 14, Butte County, California",
+      "pop_total": 5918,
+      "elderly_65_plus": 1161,
+      "disability_pop": 591,
+      "disability_universe": 5896,
+      "occupied_households": 2165,
+      "zero_vehicle_households": 39
+    },
+    "06007001500": {
+      "geoid": "06007001500",
+      "name": "Census Tract 15, Butte County, California",
+      "pop_total": 5636,
+      "elderly_65_plus": 967,
+      "disability_pop": 718,
+      "disability_universe": 5636,
+      "occupied_households": 2039,
+      "zero_vehicle_households": 76
+    },
+    "06007001600": {
+      "geoid": "06007001600",
+      "name": "Census Tract 16, Butte County, California",
+      "pop_total": 4469,
+      "elderly_65_plus": 1198,
+      "disability_pop": 667,
+      "disability_universe": 4469,
+      "occupied_households": 1916,
+      "zero_vehicle_households": 35
+    },
+    "06007001702": {
+      "geoid": "06007001702",
+      "name": "Census Tract 17.02, Butte County, California",
+      "pop_total": 6491,
+      "elderly_65_plus": 1618,
+      "disability_pop": 1604,
+      "disability_universe": 6491,
+      "occupied_households": 2445,
+      "zero_vehicle_households": 123
+    },
+    "06007001703": {
+      "geoid": "06007001703",
+      "name": "Census Tract 17.03, Butte County, California",
+      "pop_total": 3039,
+      "elderly_65_plus": 775,
+      "disability_pop": 613,
+      "disability_universe": 3039,
+      "occupied_households": 1212,
+      "zero_vehicle_households": 49
+    },
+    "06007001704": {
+      "geoid": "06007001704",
+      "name": "Census Tract 17.04, Butte County, California",
+      "pop_total": 3318,
+      "elderly_65_plus": 753,
+      "disability_pop": 899,
+      "disability_universe": 3318,
+      "occupied_households": 1306,
+      "zero_vehicle_households": 93
+    },
+    "06007001800": {
+      "geoid": "06007001800",
+      "name": "Census Tract 18, Butte County, California",
+      "pop_total": 5533,
+      "elderly_65_plus": 1318,
+      "disability_pop": 1471,
+      "disability_universe": 5433,
+      "occupied_households": 2448,
+      "zero_vehicle_households": 203
+    },
+    "06007001900": {
+      "geoid": "06007001900",
+      "name": "Census Tract 19, Butte County, California",
+      "pop_total": 3000,
+      "elderly_65_plus": 993,
+      "disability_pop": 784,
+      "disability_universe": 2925,
+      "occupied_households": 1331,
+      "zero_vehicle_households": 75
+    },
+    "06007002000": {
+      "geoid": "06007002000",
+      "name": "Census Tract 20, Butte County, California",
+      "pop_total": 5648,
+      "elderly_65_plus": 1326,
+      "disability_pop": 911,
+      "disability_universe": 5592,
+      "occupied_households": 2291,
+      "zero_vehicle_households": 166
+    },
+    "06007002100": {
+      "geoid": "06007002100",
+      "name": "Census Tract 21, Butte County, California",
+      "pop_total": 4679,
+      "elderly_65_plus": 1299,
+      "disability_pop": 1015,
+      "disability_universe": 4608,
+      "occupied_households": 1958,
+      "zero_vehicle_households": 150
+    },
+    "06007002200": {
+      "geoid": "06007002200",
+      "name": "Census Tract 22, Butte County, California",
+      "pop_total": 5450,
+      "elderly_65_plus": 1365,
+      "disability_pop": 1165,
+      "disability_universe": 5399,
+      "occupied_households": 2166,
+      "zero_vehicle_households": 154
+    },
+    "06007002300": {
+      "geoid": "06007002300",
+      "name": "Census Tract 23, Butte County, California",
+      "pop_total": 5051,
+      "elderly_65_plus": 1471,
+      "disability_pop": 1159,
+      "disability_universe": 5038,
+      "occupied_households": 2274,
+      "zero_vehicle_households": 118
+    },
+    "06007002400": {
+      "geoid": "06007002400",
+      "name": "Census Tract 24, Butte County, California",
+      "pop_total": 4725,
+      "elderly_65_plus": 1518,
+      "disability_pop": 1162,
+      "disability_universe": 4725,
+      "occupied_households": 2206,
+      "zero_vehicle_households": 110
+    },
+    "06007002500": {
+      "geoid": "06007002500",
+      "name": "Census Tract 25, Butte County, California",
+      "pop_total": 5568,
+      "elderly_65_plus": 587,
+      "disability_pop": 625,
+      "disability_universe": 4221,
+      "occupied_households": 1433,
+      "zero_vehicle_households": 207
+    },
+    "06007002601": {
+      "geoid": "06007002601",
+      "name": "Census Tract 26.01, Butte County, California",
+      "pop_total": 2367,
+      "elderly_65_plus": 792,
+      "disability_pop": 525,
+      "disability_universe": 2367,
+      "occupied_households": 968,
+      "zero_vehicle_households": 64
+    },
+    "06007002602": {
+      "geoid": "06007002602",
+      "name": "Census Tract 26.02, Butte County, California",
+      "pop_total": 3451,
+      "elderly_65_plus": 1334,
+      "disability_pop": 771,
+      "disability_universe": 3451,
+      "occupied_households": 1651,
+      "zero_vehicle_households": 88
+    },
+    "06007002700": {
+      "geoid": "06007002700",
+      "name": "Census Tract 27, Butte County, California",
+      "pop_total": 5516,
+      "elderly_65_plus": 1183,
+      "disability_pop": 1103,
+      "disability_universe": 5358,
+      "occupied_households": 2041,
+      "zero_vehicle_households": 207
+    },
+    "06007002800": {
+      "geoid": "06007002800",
+      "name": "Census Tract 28, Butte County, California",
+      "pop_total": 3969,
+      "elderly_65_plus": 682,
+      "disability_pop": 1080,
+      "disability_universe": 3969,
+      "occupied_households": 1607,
+      "zero_vehicle_households": 428
+    },
+    "06007002900": {
+      "geoid": "06007002900",
+      "name": "Census Tract 29, Butte County, California",
+      "pop_total": 3016,
+      "elderly_65_plus": 456,
+      "disability_pop": 531,
+      "disability_universe": 3004,
+      "occupied_households": 904,
+      "zero_vehicle_households": 75
+    },
+    "06007003001": {
+      "geoid": "06007003001",
+      "name": "Census Tract 30.01, Butte County, California",
+      "pop_total": 2774,
+      "elderly_65_plus": 350,
+      "disability_pop": 801,
+      "disability_universe": 2774,
+      "occupied_households": 812,
+      "zero_vehicle_households": 86
+    },
+    "06007003002": {
+      "geoid": "06007003002",
+      "name": "Census Tract 30.02, Butte County, California",
+      "pop_total": 3437,
+      "elderly_65_plus": 381,
+      "disability_pop": 795,
+      "disability_universe": 3437,
+      "occupied_households": 1073,
+      "zero_vehicle_households": 35
+    },
+    "06007003100": {
+      "geoid": "06007003100",
+      "name": "Census Tract 31, Butte County, California",
+      "pop_total": 4359,
+      "elderly_65_plus": 843,
+      "disability_pop": 822,
+      "disability_universe": 4304,
+      "occupied_households": 1652,
+      "zero_vehicle_households": 65
+    },
+    "06007003200": {
+      "geoid": "06007003200",
+      "name": "Census Tract 32, Butte County, California",
+      "pop_total": 4204,
+      "elderly_65_plus": 829,
+      "disability_pop": 1000,
+      "disability_universe": 4204,
+      "occupied_households": 1519,
+      "zero_vehicle_households": 131
+    },
+    "06007003300": {
+      "geoid": "06007003300",
+      "name": "Census Tract 33, Butte County, California",
+      "pop_total": 4297,
+      "elderly_65_plus": 884,
+      "disability_pop": 971,
+      "disability_universe": 4297,
+      "occupied_households": 1604,
+      "zero_vehicle_households": 26
+    },
+    "06007003400": {
+      "geoid": "06007003400",
+      "name": "Census Tract 34, Butte County, California",
+      "pop_total": 3298,
+      "elderly_65_plus": 514,
+      "disability_pop": 518,
+      "disability_universe": 3287,
+      "occupied_households": 1069,
+      "zero_vehicle_households": 46
+    },
+    "06007003501": {
+      "geoid": "06007003501",
+      "name": "Census Tract 35.01, Butte County, California",
+      "pop_total": 3557,
+      "elderly_65_plus": 451,
+      "disability_pop": 683,
+      "disability_universe": 3557,
+      "occupied_households": 1123,
+      "zero_vehicle_households": 27
+    },
+    "06007003502": {
+      "geoid": "06007003502",
+      "name": "Census Tract 35.02, Butte County, California",
+      "pop_total": 4507,
+      "elderly_65_plus": 745,
+      "disability_pop": 847,
+      "disability_universe": 4424,
+      "occupied_households": 1494,
+      "zero_vehicle_households": 57
+    },
+    "06007003600": {
+      "geoid": "06007003600",
+      "name": "Census Tract 36, Butte County, California",
+      "pop_total": 4250,
+      "elderly_65_plus": 589,
+      "disability_pop": 698,
+      "disability_universe": 4250,
+      "occupied_households": 1311,
+      "zero_vehicle_households": 23
+    },
+    "06007003700": {
+      "geoid": "06007003700",
+      "name": "Census Tract 37, Butte County, California",
+      "pop_total": 4746,
+      "elderly_65_plus": 756,
+      "disability_pop": 1190,
+      "disability_universe": 4746,
+      "occupied_households": 1587,
+      "zero_vehicle_households": 136
+    }
+  }
+}

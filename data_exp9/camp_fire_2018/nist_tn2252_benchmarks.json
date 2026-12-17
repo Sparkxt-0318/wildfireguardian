@@ -1,0 +1,206 @@
+{
+  "generated_utc": "2026-12-17T16:59:11Z",
+  "corridors": {
+    "Skyway_full": {
+      "description": "Skyway/Clark Rd to Skyway at Chico (CA-99)",
+      "src_node": 12991,
+      "dst_node": 7870,
+      "n_edges": 144,
+      "length_km": 24.125,
+      "length_mi": 14.991,
+      "free_flow_min": 25.08
+    },
+    "Skyway_lower_Neal_to_Chico": {
+      "description": "Skyway/Neal Rd to Skyway at Chico (CA-99)",
+      "src_node": 10789,
+      "dst_node": 7870,
+      "n_edges": 45,
+      "length_km": 16.689,
+      "length_mi": 10.37,
+      "free_flow_min": 16.73
+    },
+    "Clark_Rd_full": {
+      "description": "Clark Rd/Wagstaff Rd to Durham-Pentz Rd",
+      "src_node": 13078,
+      "dst_node": 10763,
+      "n_edges": 110,
+      "length_km": 15.141,
+      "length_mi": 9.408,
+      "free_flow_min": 15.97
+    },
+    "Pentz_Rd_full": {
+      "description": "Upper Pentz Rd/Skyway to Durham-Pentz Rd",
+      "src_node": 12500,
+      "dst_node": 12708,
+      "n_edges": 131,
+      "length_km": 16.81,
+      "length_mi": 10.445,
+      "free_flow_min": 21.33
+    },
+    "Pentz_to_ButteCollege": {
+      "description": "Upper Pentz Rd to Butte College / Clark-Durham-Pentz",
+      "src_node": 12500,
+      "dst_node": 10763,
+      "n_edges": 150,
+      "length_km": 17.984,
+      "length_mi": 11.174,
+      "free_flow_min": 19.17
+    },
+    "Neal_Rd_full": {
+      "description": "Skyway/Neal Rd to Neal Rd at CA-99",
+      "src_node": 10789,
+      "dst_node": 9482,
+      "n_edges": 44,
+      "length_km": 14.457,
+      "length_mi": 8.983,
+      "free_flow_min": 17.75
+    },
+    "Neal_Rd_Wayland_to_99": {
+      "description": "Neal Rd/Wayland Rd to CA-99",
+      "src_node": 10536,
+      "dst_node": 9482,
+      "n_edges": 14,
+      "length_km": 11.83,
+      "length_mi": 7.351,
+      "free_flow_min": 14.32
+    },
+    "Clark_Wagstaff_to_Skyway_Neal_TD058": {
+      "description": "B-Line Route 41 TD-058 (Clark/Wagstaff -> Elliott -> Skyway/Neal, ~6 km)",
+      "src_node": 13078,
+      "dst_node": 10789,
+      "n_edges": 90,
+      "length_km": 5.879,
+      "length_mi": 3.653,
+      "free_flow_min": 6.93
+    },
+    "Bille_Skyway_to_PPD_TD078": {
+      "description": "TD-078 (Bille/Skyway -> Almond St -> PPD)",
+      "src_node": 11892,
+      "dst_node": 11190,
+      "n_edges": 58,
+      "length_km": 2.907,
+      "length_mi": 1.806,
+      "free_flow_min": 3.65
+    },
+    "Bille_Pentz_to_Clark_TD042": {
+      "description": "TD-042 (Bille Rd Pentz -> Clark)",
+      "src_node": 12605,
+      "dst_node": 11364,
+      "n_edges": 25,
+      "length_km": 1.687,
+      "length_mi": 1.048,
+      "free_flow_min": 2.25
+    }
+  },
+  "benchmarks": {
+    "travel_time_benchmarks": [
+      {
+        "corridor": "Clark_Wagstaff_to_Skyway_Neal_TD058",
+        "observed_travel_min": 120.0,
+        "observed_range_min": [
+          120.0,
+          120.0
+        ],
+        "kind": "direct_timed_trip",
+        "time_pst": "09:00-11:00+",
+        "source": "NIST TN 2252 sup (July 2023), Appendix J, PDF p. 283 (TD-058): B-Line Route 41 bus took 2 hours for 6 km (3.7 mi) from Clark/Wagstaff via Elliott to Skyway/Neal."
+      },
+      {
+        "corridor": "Bille_Skyway_to_PPD_TD078",
+        "observed_travel_min": 60.0,
+        "observed_range_min": [
+          60.0,
+          60.0
+        ],
+        "observed_normal_min": 5.0,
+        "kind": "direct_timed_trip",
+        "time_pst": "08:45",
+        "source": "NIST TN 2252 sup (July 2023), Appendix A, PDF p. 29 (TD-078): Bille Rd to Skyway to Almond St to PPD; normally 5 min, took 1 hour."
+      },
+      {
+        "corridor": "Bille_Pentz_to_Clark_TD042",
+        "observed_travel_min": 30.0,
+        "observed_range_min": [
+          30.0,
+          45.0
+        ],
+        "kind": "direct_timed_trip",
+        "time_pst": "09:15",
+        "source": "NIST TN 2252 sup (July 2023), Appendix A, PDF p. 39 (TD-042): Bille Rd to Clark Rd took 30 minutes (Table 22 p. 139 also reports <= 2 mi/h 09:00-09:30)."
+      },
+      {
+        "corridor": "Neal_Rd_Wayland_to_99",
+        "observed_travel_min": 44.1,
+        "observed_speed_mph": 10.0,
+        "kind": "speed_implied_moving_time",
+        "time_pst": "12:15-13:00",
+        "source": "NIST TN 2252 (July 2023), Table 25, PDF p. 144: Neal Rd heavy traffic moving ~10 mi/h to CA-99 (after 11:30-12:30 standstill); length 7.35 mi / 10 mi/h = 44.1 min moving time."
+      },
+      {
+        "corridor": "Skyway_lower_Neal_to_Chico",
+        "observed_travel_min": 60.0,
+        "observed_range_min": [
+          45.0,
+          60.0
+        ],
+        "kind": "contraflow_egress_interval",
+        "time_pst": "11:30-12:30",
+        "source": "NIST TN 2252 sup (July 2023), Appendix J, PDF p. 283 (TD-058): B-Line Route 41 evacuated Paradise via Skyway contraflow between 11:30 and 12:30 (~60 min time interval; note contraflow active)."
+      }
+    ],
+    "onset_benchmarks": [
+      {
+        "corridor": "Pentz_Rd_full",
+        "observed_onset_pst": "08:15",
+        "observed_onset_min_since_start": 15.0,
+        "observed_fire_block_pst": "08:45",
+        "source": "NIST TN 2252 (July 2023), Table 18, PDF p. 130: first gridlocks at Wagstaff Rd at 08:15; burnover/blocked 08:45-09:30."
+      },
+      {
+        "corridor": "Clark_Rd_full",
+        "observed_onset_pst": "08:15",
+        "observed_onset_min_since_start": 15.0,
+        "observed_fire_block_pst": "10:15",
+        "source": "NIST TN 2252 (July 2023), Table 19, PDF p. 133: locally gridlocked 08:15-08:45; blocked at American Way 10:15."
+      },
+      {
+        "corridor": "Skyway_full",
+        "observed_onset_pst": "08:30",
+        "observed_onset_min_since_start": 30.0,
+        "observed_fire_block_pst": "08:30",
+        "source": "NIST TN 2252 (July 2023), Table 20, PDF p. 135: gridlocked at Clark Rd at 08:30; extensive gridlock 09:30; lower Skyway burnover 10:15."
+      },
+      {
+        "corridor": "Neal_Rd_full",
+        "observed_onset_pst": "11:00",
+        "observed_onset_min_since_start": 180.0,
+        "observed_fire_block_pst": "12:30",
+        "source": "NIST TN 2252 (July 2023), Table 25, PDF p. 144: light until 09:30, building 10:00, gridlocked 11:00 (diverted from Skyway), standstill 11:30-12:30, burnover 12:30."
+      }
+    ],
+    "free_flow_check": {
+      "corridor": "Pentz_to_ButteCollege",
+      "observed_normal_min": 22.0,
+      "graph_free_flow_min": 19.17,
+      "source": "NIST TN 2252 (July 2023), PDF p. 103: ~22 min normal travel time from upper Pentz Rd to Butte College off Durham-Pentz Rd."
+    },
+    "pems_appendix_g_summary": {
+      "source": "NIST TN 2252 sup (July 2023), Appendix G, PDF pp. 163-166 (4 Caltrans PeMS VDS on CA-99 near Skyway)",
+      "emergency_full_block_times_pst": {
+        "CA-70": "07:45",
+        "CA-191_Clark_Rd": "08:45"
+      },
+      "ca99_sb_mainline": "Normal through 08:00; occupancy rise & speed drop after 08:00; sustained surge 08:00-09:30 and 10:30-12:30; low flow 13:00-15:00.",
+      "ca99_nb_mainline": "Normal through 10:00; sharp slowdown/zero-flow interval ending 14:20 (~40% typical afternoon volume after).",
+      "skyway_to_ca99_nb_onramp": "Flow drop after 08:00 and 10:30; zero measured flow 12:30-14:20; resumed 14:20.",
+      "ca99_sb_to_skyway_offramp": "Elevated 08:00-09:00; CHP requested block at 10:00, apparent block at 10:30."
+    },
+    "nist_table56_acs_cdp_ref": {
+      "source": "NIST TN 2252 (July 2023), Table 56, PDF p. 238 (ACS 2014-2018 5-year CDP totals)",
+      "paradise_cdp": 26543,
+      "magalia_cdp": 12671,
+      "concow_cdp": 743,
+      "sum_three_cdps": 39957
+    }
+  }
+}

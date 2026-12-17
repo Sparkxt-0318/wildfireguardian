@@ -31,3 +31,18 @@ No paywalls, HTTP 403 blocks, or anti-bot HTML checks were bypassed. The followi
    - `Byram (1959)` book chapter; `Van Wagner (1977, 1993)` (*CJFR*); `Butler & Cohen (1998a, 1998b, 2000)`; `Stocks et al. (2004)` (*CJFR* 34:1548–1560, individual ICFME plot table); `Butler et al. (2004)` (*CJFR* 34:1577–1587); `Hirsch & Martell (1996)` (*IJWF* 6:199–220); `Morandini et al. (2006)` (*Fire Safety Journal* 41:229–235).
 6. **Parcel-level Korean Forest Type Map (`임상도` 1:5,000, Korea Forest Service):**
    - Needed whenever spatial stand mapping moves beyond the public Copernicus LC100 375 m proxy.
+
+---
+
+## 4. Experiment 9 — Gated, Key-Required, or Real-Time-Only External Endpoints (Probed 2026-12-17 UTC / 2026-12-18 KST)
+
+All HTTP probes used strict timeouts `<= 30 s`. No login wall, CAPTCHA, or credential check was bypassed.
+
+1. **US Census Bureau JSON API (`CENSUS_API_KEY`):**
+   - **Endpoint probed:** `https://api.census.gov/data/2018/acs/acs5?get=NAME,B01003_001E&for=county:007&in=state:06`
+   - **Observed result:** HTTP `302` redirect to `https://api.census.gov/data/missing_key.html` (header `x-datawebapi-keyerror: 1`). `/Users/jp/wildfireguardian-keys/keys.env` exists (0 bytes, no keys configured).
+   - **Workaround used (official public keyless sources):** ACS 5-year 2014–2018 official bulk Summary Files from `https://www2.census.gov/programs-surveys/acs/summary_file/2018/data/5_year_seq_by_state/California/Tracts_Block_Groups_Only/`, Cartographic Boundary tract shapefiles (`cb_2018_06_tract_500k.zip`, `cb_2020_06_tract_500k.zip`), TIGERweb Decennial `POP100`/`HU100` (`returnGeometry=false`), and Census Reporter (`https://api.censusreporter.org/1.0/data/show/latest`, ACS 5-year 2020–2024). Add `CENSUS_API_KEY` to `keys.env` if direct `api.census.gov` JSON queries are later preferred.
+2. **Caltrans PeMS Historical 5-Minute Traffic Archives (District 3 & District 7):**
+   - **Endpoints probed:** `https://pems.dot.ca.gov/feeds/D3/Data/5min/` (Butte County, SR-99/SR-70) and `https://pems.dot.ca.gov/feeds/D7/Data/5min/` (Los Angeles County, PCH/I-10/I-210).
+   - **Observed result:** HTTP `200`, transitional upgrade page states *"It does not replace the full PeMS interactive application or its historical reporting tools."* Both directory listings serve only rolling current-day files (e.g., `5minagg_20261217080000.txt`); historical `2018-11-08` (Camp Fire) and `2025-01-07..08` (Palisades & Eaton Fires) 5-min CSVs are not exposed without the full PeMS portal.
+   - **What is needed:** Raw 5-min station aggregate files + station metadata (`d03_text_station_5min_2018_11_08.txt.gz`, `d07_text_station_5min_2025_01_07.txt.gz`, `d07_text_station_5min_2025_01_08.txt.gz`) once the upgraded PeMS historical reporting portal is accessible. For Camp Fire, NIST TN 2252 Supplement Appendix G (pp. 163–166) summarizes the four CA-99 PeMS VDS stations near Skyway.
