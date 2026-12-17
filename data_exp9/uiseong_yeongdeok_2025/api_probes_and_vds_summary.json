@@ -1,0 +1,293 @@
+{
+  "generated_utc": "2026-12-17T17:10:01Z",
+  "api_probes": {
+    "korea_ex_openapi": {
+      "url": "https://data.ex.co.kr/openapi/trafficapi/trafficAll",
+      "http_status": 200,
+      "final_url": "https://data.ex.co.kr/openapi/trafficapi/trafficAll",
+      "historical_2025_03_25_available": false,
+      "snippet": "{\"count\":72,\"trafficAll\":[{\"tmType\":\"1\",\"exDivCode\":\"00\",\"exDivName\":\"도공\",\"tmName\":\"1시간\",\"tcsType\":\"1\",\"tcsName\":\"TCS\",\"carType\":\"1\",\"trafficAmout\":\"2244\",\"sumTm\":\"00\",\"sumDate\":\"2",
+      "note": "Key-gated / request blocked without registered EX_API_KEY; historical 2025-03-25..26 speed/volume requires data.ex.co.kr batch download (dataset 148 15-min VDS)."
+    },
+    "korea_its_openapi": {
+      "url": "https://openapi.its.go.kr:9443/trafficInfo",
+      "http_status": 200,
+      "final_url": "https://openapi.its.go.kr:9443/trafficInfo",
+      "historical_2025_03_25_available": false,
+      "snippet": "<?xml version='1.0' encoding='UTF-8'?>\r <response>\r     <header>\r         <resultCode>0</resultCode>\r         <resultMsg>SUCCESS</resultMsg>\r     </header>\r     <body>\r         <to",
+      "note": "Real-time link traffic feed only (apiKey=test returns 20-item sample); does not serve historical 2025-03-25..26 archive. Local derived KEC 15-min VDS tables used instead."
+    }
+  },
+  "vds_evidence": {
+    "source": "KEC Dataset 148 (15-min VDS, 4,658,008 rows, Mar 2025) derived tables in wildfireguardian-forecast/research/kcf-validate/out/vds/ (read-only)",
+    "summary": {
+      "label": "15-minute VDS volumes with the KEC conzone table. Not what happened to people.",
+      "protocol": "PROTOCOL.md amendments 13 (detection) and 15 (mapping)",
+      "conzones_with_interval": 93,
+      "conzones_with_data": 70,
+      "closure_runs": 150,
+      "covered_by_an_official_closure_section": {
+        "n_conzone_directions": 24,
+        "with_a_run_22_27_Mar": 20
+      },
+      "not_covered_(controls)": {
+        "n_conzone_directions": 46,
+        "with_a_run_22_27_Mar": 3
+      },
+      "surge_ratio_before_onset_covered": {
+        "n": 142,
+        "median": 0.10598770382250736,
+        "max": 2.2131147540983607,
+        "n_ge_1.5": 2
+      }
+    },
+    "march25_26_vs_official": [
+      {
+        "official_effective_kst": "2025-03-25 00:15",
+        "time_basis": "stated",
+        "action": "closure",
+        "section": "중앙선 의성IC~남안동JC",
+        "conzone_directions": "4",
+        "with_derived_time_within_6h": "1",
+        "without": "3",
+        "median_derived_minus_official_min": "60.0",
+        "min": "60.0",
+        "max": "60.0",
+        "share_of_slots_within_1h_with_informative_baseline": "1.0"
+      },
+      {
+        "official_effective_kst": "2025-03-25 00:15",
+        "time_basis": "stated",
+        "action": "reopen",
+        "section": "서산영덕선 청송IC~영덕IC",
+        "conzone_directions": "2",
+        "with_derived_time_within_6h": "1",
+        "without": "1",
+        "median_derived_minus_official_min": "345.0",
+        "min": "345.0",
+        "max": "345.0",
+        "share_of_slots_within_1h_with_informative_baseline": "0.0"
+      },
+      {
+        "official_effective_kst": "2025-03-25 05:40",
+        "time_basis": "stated",
+        "action": "reopen",
+        "section": "중앙선 의성IC~안동JC",
+        "conzone_directions": "2",
+        "with_derived_time_within_6h": "1",
+        "without": "1",
+        "median_derived_minus_official_min": "5.0",
+        "min": "5.0",
+        "max": "5.0",
+        "share_of_slots_within_1h_with_informative_baseline": "1.0"
+      },
+      {
+        "official_effective_kst": "2025-03-25 15:30",
+        "time_basis": "stated",
+        "action": "closure",
+        "section": "서산영덕선 안동JC~청송IC",
+        "conzone_directions": "6",
+        "with_derived_time_within_6h": "2",
+        "without": "4",
+        "median_derived_minus_official_min": "-82.5",
+        "min": "-105.0",
+        "max": "-60.0",
+        "share_of_slots_within_1h_with_informative_baseline": "1.0"
+      },
+      {
+        "official_effective_kst": "2025-03-25 15:58",
+        "time_basis": "stated",
+        "action": "closure",
+        "section": "서산영덕선 서의성IC~청송IC",
+        "conzone_directions": "8",
+        "with_derived_time_within_6h": "2",
+        "without": "6",
+        "median_derived_minus_official_min": "-110.5",
+        "min": "-133.0",
+        "max": "-88.0",
+        "share_of_slots_within_1h_with_informative_baseline": "1.0"
+      },
+      {
+        "official_effective_kst": "2025-03-25 18:00",
+        "time_basis": "stated",
+        "action": "closure",
+        "section": "중앙선 의성IC~예천IC",
+        "conzone_directions": "8",
+        "with_derived_time_within_6h": "2",
+        "without": "6",
+        "median_derived_minus_official_min": "0.0",
+        "min": "0.0",
+        "max": "0.0",
+        "share_of_slots_within_1h_with_informative_baseline": "1.0"
+      },
+      {
+        "official_effective_kst": "2025-03-25 21:26",
+        "time_basis": "stated",
+        "action": "closure",
+        "section": "중앙선 의성IC~풍기IC",
+        "conzone_directions": "12",
+        "with_derived_time_within_6h": "3",
+        "without": "9",
+        "median_derived_minus_official_min": "-41.0",
+        "min": "-56.0",
+        "max": "-11.0",
+        "share_of_slots_within_1h_with_informative_baseline": "1.0"
+      },
+      {
+        "official_effective_kst": "2025-03-25 23:10",
+        "time_basis": "stated",
+        "action": "reopen",
+        "section": "중앙선 풍기IC~영주IC",
+        "conzone_directions": "2",
+        "with_derived_time_within_6h": "0",
+        "without": "2",
+        "median_derived_minus_official_min": "",
+        "min": "",
+        "max": "",
+        "share_of_slots_within_1h_with_informative_baseline": "1.0"
+      },
+      {
+        "official_effective_kst": "2025-03-26 10:00",
+        "time_basis": "created (no stated time)",
+        "action": "closure",
+        "section": "서산영덕선 서의성IC~영덕TG",
+        "conzone_directions": "10",
+        "with_derived_time_within_6h": "4",
+        "without": "6",
+        "median_derived_minus_official_min": "292.5",
+        "min": "-165.0",
+        "max": "315.0",
+        "share_of_slots_within_1h_with_informative_baseline": "1.0"
+      },
+      {
+        "official_effective_kst": "2025-03-26 10:00",
+        "time_basis": "created (no stated time)",
+        "action": "closure",
+        "section": "중앙선 의성IC~예천IC",
+        "conzone_directions": "8",
+        "with_derived_time_within_6h": "6",
+        "without": "2",
+        "median_derived_minus_official_min": "30.0",
+        "min": "-45.0",
+        "max": "255.0",
+        "share_of_slots_within_1h_with_informative_baseline": "1.0"
+      },
+      {
+        "official_effective_kst": "2025-03-26 10:31",
+        "time_basis": "created (no stated time)",
+        "action": "closure",
+        "section": "서산영덕선 동상주IC~영덕TG",
+        "conzone_directions": "12",
+        "with_derived_time_within_6h": "7",
+        "without": "5",
+        "median_derived_minus_official_min": "254.0",
+        "min": "-196.0",
+        "max": "359.0",
+        "share_of_slots_within_1h_with_informative_baseline": "1.0"
+      },
+      {
+        "official_effective_kst": "2025-03-26 10:31",
+        "time_basis": "created (no stated time)",
+        "action": "closure",
+        "section": "중앙선 의성IC~예천IC",
+        "conzone_directions": "8",
+        "with_derived_time_within_6h": "6",
+        "without": "2",
+        "median_derived_minus_official_min": "-1.0",
+        "min": "-76.0",
+        "max": "224.0",
+        "share_of_slots_within_1h_with_informative_baseline": "1.0"
+      }
+    ],
+    "vs_model_rd": [
+      {
+        "row": "RD1",
+        "section": "서산영덕선 안동JC~청송IC",
+        "reference_time_kst": "03-25 15:30",
+        "model_closed_by_issue_kst": "03-25 14:00",
+        "conzone_directions": "6",
+        "with_onset_within_12h": "2",
+        "median_onset_kst": "03-25 14:30",
+        "onset_range": "03-25 13:45 .. 03-25 14:30",
+        "bound_issue_minus_median_onset_min": "-30"
+      },
+      {
+        "row": "RD2",
+        "section": "서산영덕선 서의성IC~영덕IC",
+        "reference_time_kst": "03-25 15:58",
+        "model_closed_by_issue_kst": "03-25 16:00",
+        "conzone_directions": "10",
+        "with_onset_within_12h": "2",
+        "median_onset_kst": "03-25 14:30",
+        "onset_range": "03-25 13:45 .. 03-25 14:30",
+        "bound_issue_minus_median_onset_min": "90"
+      },
+      {
+        "row": "RD3",
+        "section": "중앙선 의성IC~서안동IC",
+        "reference_time_kst": "03-25 18:00",
+        "model_closed_by_issue_kst": "03-25 16:00",
+        "conzone_directions": "6",
+        "with_onset_within_12h": "2",
+        "median_onset_kst": "03-25 18:00",
+        "onset_range": "03-25 18:00 .. 03-25 18:00",
+        "bound_issue_minus_median_onset_min": "-120"
+      },
+      {
+        "row": "RD4",
+        "section": "중앙선 의성IC~예천IC",
+        "reference_time_kst": "03-25 18:00",
+        "model_closed_by_issue_kst": "03-25 17:00",
+        "conzone_directions": "8",
+        "with_onset_within_12h": "2",
+        "median_onset_kst": "03-25 18:00",
+        "onset_range": "03-25 18:00 .. 03-25 18:00",
+        "bound_issue_minus_median_onset_min": "-60"
+      },
+      {
+        "row": "RD5",
+        "section": "서산영덕선 동상주IC~영덕IC",
+        "reference_time_kst": "03-25 18:00",
+        "model_closed_by_issue_kst": "03-25 17:00",
+        "conzone_directions": "12",
+        "with_onset_within_12h": "2",
+        "median_onset_kst": "03-25 14:30",
+        "onset_range": "03-25 13:45 .. 03-25 14:30",
+        "bound_issue_minus_median_onset_min": "150"
+      },
+      {
+        "row": "RD6",
+        "section": "서산영덕선 동상주IC~영덕IC",
+        "reference_time_kst": "03-25 22:00",
+        "model_closed_by_issue_kst": "03-25 21:00",
+        "conzone_directions": "12",
+        "with_onset_within_12h": "4",
+        "median_onset_kst": "03-26 07:15",
+        "onset_range": "03-25 13:45 .. 03-26 08:00",
+        "bound_issue_minus_median_onset_min": "-615"
+      },
+      {
+        "row": "RD7",
+        "section": "중앙선 의성IC~풍기IC",
+        "reference_time_kst": "03-25 21:26",
+        "model_closed_by_issue_kst": "03-25 21:00",
+        "conzone_directions": "12",
+        "with_onset_within_12h": "5",
+        "median_onset_kst": "03-25 21:15",
+        "onset_range": "03-25 20:30 .. 03-26 07:45",
+        "bound_issue_minus_median_onset_min": "-15"
+      },
+      {
+        "row": "RD8",
+        "section": "중앙선 의성IC~예천IC",
+        "reference_time_kst": "03-26 10:00",
+        "model_closed_by_issue_kst": "03-26 00:00",
+        "conzone_directions": "8",
+        "with_onset_within_12h": "6",
+        "median_onset_kst": "03-26 10:30",
+        "onset_range": "03-26 09:15 .. 03-26 14:15",
+        "bound_issue_minus_median_onset_min": "-630"
+      }
+    ]
+  }
+}
