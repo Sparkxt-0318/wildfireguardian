@@ -13,7 +13,7 @@ This file tracks external resources that could not be accessed or verified durin
 ## 2. Missing Local Data & Credential Paths
 
 - **`/Users/jp/Desktop/wildfire`:** Directory does not exist on this host (not mounted / unavailable in this environment). Existing cached road graphs and snapshots in `data_cache/` and read-only `/Users/jp/Desktop/wildfireguardian-forecast/` remain intact and untouched.
-- **`/Users/jp/wildfireguardian-keys/keys.env`:** File/directory does not exist on this host. No external API keys were required for the narrowed Experiment V physics and literature audit (`4a–4d`); if future runs require external APIs (e.g., Korea Forest Service / NIFoS Open API, KMA weather API, or paid literature APIs), provide their key names in `keys.env`.
+- **`/Users/jp/wildfireguardian-keys/keys.env`:** File exists on this host but is **0 bytes (empty)** (verified 2026-12-17). No external API keys or login tokens are configured. Missing credential names required for gated satellite archives are listed in Section 4 below.
 
 ## 3. Unopened Primary Literature (Needed to Replace Remaining `UNSOURCED` or Non-Korean Proxy Constants)
 
@@ -31,3 +31,30 @@ No paywalls, HTTP 403 blocks, or anti-bot HTML checks were bypassed. The followi
    - `Byram (1959)` book chapter; `Van Wagner (1977, 1993)` (*CJFR*); `Butler & Cohen (1998a, 1998b, 2000)`; `Stocks et al. (2004)` (*CJFR* 34:1548–1560, individual ICFME plot table); `Butler et al. (2004)` (*CJFR* 34:1577–1587); `Hirsch & Martell (1996)` (*IJWF* 6:199–220); `Morandini et al. (2006)` (*Fire Safety Journal* 41:229–235).
 6. **Parcel-level Korean Forest Type Map (`임상도` 1:5,000, Korea Forest Service):**
    - Needed whenever spatial stand mapping moves beyond the public Copernicus LC100 375 m proxy.
+
+
+---
+
+## 4. Missing Satellite API Keys & Unreachable Historical Archives (Satellite-Layer Ablation, 2026-12-17)
+
+Checked `/Users/jp/wildfireguardian-keys/keys.env` (exists, `0` bytes — empty) and probed official archives without bypassing authentication. The following key names and historical archive gaps prevented downloading certain native target products; no downloads were fabricated.
+
+1. **`NASA_EARTHDATA_TOKEN` (or `NASA_EARTHDATA_USERNAME` + `NASA_EARTHDATA_PASSWORD`) — BLOCKING native NASA SMAP (`L2`) and NASA ECOSTRESS (`L4` thermal):**
+   - **Verified granules & auth response (2026-12-17 via NASA CMR):**
+     - `SPL3SMP_E` (SMAP Enhanced L3 9 km, v006): `8` granules for Camp Fire (`SMAP_L3_SM_P_E_20181108_R19240_001.h5`), `9` for Lahaina (`SMAP_L3_SM_P_E_20230809_R19240_001.h5`), `10` for Uiseong (`SMAP_L3_SM_P_E_20250325_R19240_002.h5`). Direct GET returned **`HTTP 302 -> https://urs.earthdata.nasa.gov/oauth/authorize`**.
+     - `ECO_L2T_LSTE` / `ECO_L4T_ESI` (ECOSTRESS 70 m LST & Evaporative Stress Index): `20` granules for Camp Fire (latest v003 pre-fire), `20` `LSTE` / `12` `ESI` for Lahaina (`ECOv002_L4T_ESI_28631_003_04QGJ_20230725T004507_0712_02`), `20` `LSTE` / `18` `ESI` for Uiseong (`ECOv002_L4T_ESI_38033_005_52SDF_20250322T064323_0713_01`). Direct GET returned **`HTTP 302 -> https://urs.earthdata.nasa.gov/oauth/authorize`**.
+   - **Ablation handling:** Replaced with real, strictly causal, unauthenticated open-access substitutes (`L2*`: MODIS `MOD09A1` 500 m NDII + ERA5-Land 9 km hourly soil moisture & T/RH; `L4*` thermal: Landsat C2 L2 `lwir11` LST + 30 m NDVI -> TVDI), labeled explicitly with `*`. Re-run with `NASA_EARTHDATA_TOKEN` to test native SMAP `SPL3SMP_E`/`SPL4SMGP` and ECOSTRESS `ECO_L2T_LSTE`/`ECO_L4T_ESI`.
+2. **`NOAA_NGFS_ARCHIVE_URL` (no public historical AWS S3 bucket found) — BLOCKING native NOAA NGFS L2 (`L1`):**
+   - **Verified probes (2026-12-17):** `noaa-nesdis-ngfs-pds` and `noaa-ngfs-pds` returned `HTTP 404 (NoSuchBucket)`; `noaa-goes16` and `noaa-goes18` contain `ABI-L1b-Rad*` and `ABI-L2-FDC*` but no `NGFS` prefix. Additionally, NGFS was not operational during Camp Fire (Nov 2018).
+   - **Ablation handling:** Downloaded real `GOES-16 ABI-L1b-RadC` (2018) and `GOES-18 ABI-L1b-RadC` (2023) 5-min C07/C14 radiances and ran a frozen causal contextual+temporal MIR–TIR anomaly detector (`L1*`), plus real cached native 1-min `GOES-18 ABI-L2-FDCM2` on Eaton 2025.
+3. **`KMA_NMSC_API_KEY` (KMA API Hub / NMSC `apihub.kma.go.kr`) — BLOCKING native GK-2A AMI L2 `FF` fire product (`L1` Korea):**
+   - **Verified probe (2026-12-17):** `s3://noaa-gk2a-pds/AMI/L2/` is empty; `s3://noaa-gk2a-pds/AMI/L1B/LA/` **is** publicly accessible at 2-minute cadence (`500 × 500`, 2 km).
+   - **Ablation handling:** Downloaded real 2-minute `GK-2A AMI L1B LA` `sw038` and `ir105` NetCDFs from `noaa-gk2a-pds` and ran the same frozen causal MIR–TIR anomaly detector (`L1*`).
+4. **`USDA_CROPCASMA_LOGIN` / `NOAA_SMOPS_ARCHIVE` (secondary SMAP-blended soil moisture mirrors):**
+   - `cloud.csiss.gmu.edu/Crop-CASMA/` redirected to `cat.csiss.gmu.edu/CropSmart/signin`; `cpc.ncep.noaa.gov/.../SMOPS/DATA/` and `ncei.noaa.gov/data/blended-global-surface-soil-moisture/` returned `HTTP 404`.
+5. **Physical Sensor-Date Gaps (Not Missing Keys — Cannot Be Filled Retroactively):**
+   - **GOES-18** launched March 2022 (did not exist for Camp Fire Nov 2018; used GOES-16).
+   - **GOES-16 Mesoscale M1/M2** did not cover Camp Fire during `14:00–18:00 UTC` (morning run); M1 moved to California by `19:00 UTC`.
+   - **GOES-18 Mesoscale M1/M2** did not cover Maui during Lahaina `2023-08-09 01:00–05:00 UTC`.
+   - **NASA GEDI** launched Dec 2018 (post-dates Camp Fire Nov 2018; excluded from Camp Fire to prevent post-fire leakage; used `LF2016`).
+   - **ESA Sentinel-1** had **0 mid-fire passes** covering West Maui during Lahaina (`2023-08-09 asc 22` swath missed West Maui; `contains=False`) and **0 mid-fire passes** covering Uiseong-Andong during `2025-03-22..03-28` (post-S1B 12-day gap `2025-03-21 -> 2025-04-02`).
