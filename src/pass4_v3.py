@@ -83,6 +83,72 @@ from .pass4 import (
 VALID_UPSTREAM_MODES = frozenset({"none", "isotropic", "wind_ellipse"})
 UPSTREAM_DEFAULT_HORIZON_S = 5400.0  # UNSOURCED; inherited 90-min cap (only applies if use_burnout=False)
 
+# Opt-in G4 physical radiant-heat thresholds & tilted-wide geometry constants
+# (disabled by default in PASS4V3Config to preserve frozen v3 behavior bit-for-bit)
+Q_CRIT_G4_PHYSICAL_KW_M2: dict[VehicleClass, float] = {
+    VehicleClass.CIV: 2.5,   # kW/m^2 | SOURCED: ISO 13571 / NFPA 502 human skin tenability limit
+    VehicleClass.VAN: 7.0,   # kW/m^2 | SOURCED: Cohen & Butler (1998, Table 1 p. 84) firefighter PPE limit
+    VehicleClass.ENG: 12.5,  # kW/m^2 | SOURCED: AS 3959:2018 BAL-12.5 glass-cracking / ignition limit
+}
+G4_ASYMMETRIC_AVOID_P_THRESHOLD = 0.70  # UNSOURCED: opt-in risk-averse avoidance band [0.50, 0.70)
+G4_WIDE_FLAME_MIN_WIDTH_M = 100.0       # m | SOURCED basis: AS 3959:2018 100 m standard flame width
+G4_WIDE_FLAME_LF_MULT = 5.0             # x L_f | UNSOURCED: wide-front scaling floor
+G4_MAX_TILT_DEG = 45.0                  # deg | SOURCED basis: AS 3959 / Rossi et al. (2011) tilt envelope
+
+
+def tilted_wide_radiant_flux_vec(
+    distance_m: np.ndarray,
+    flame_length_m: np.ndarray,
+    front_width_m: np.ndarray,
+    tilt_deg: np.ndarray,
+    flame_temp_k: float = DEFAULT_FLAME_TEMP_K,
+    emissivity: float = 1.0,
+    receiver_height_m: float = 1.5,
+) -> np.ndarray:
+    """AS 3959 / Rossi et al. (2011) wind-tilted solid-flame radiant heat flux (kW/m^2).
+
+    Evaluates the vertical sheet, the wind-tilted sheet at `tilt_deg`, and the AS 3959
+    worst-case tilt angle maximizing view factor for downwind receivers (`tilt_deg > 0`),
+    returning their elementwise maximum so flux is strictly >= vertical planar flux.
+    """
+    d = np.asarray(distance_m, dtype=float)
+    lf = np.asarray(flame_length_m, dtype=float)
+    wf = np.asarray(front_width_m, dtype=float)
+    tilt = np.asarray(tilt_deg, dtype=float)
+
+    q_vert = solid_flame_radiant_flux_vec(
+        distance_m=d,
+        flame_length_m=lf,
+        front_width_m=wf,
+        flame_temp_k=flame_temp_k,
+        emissivity=emissivity,
+        receiver_height_m=receiver_height_m,
+    )
+    rad = np.radians(np.clip(tilt, 0.0, 60.0))
+    d_eff = np.maximum(1.0, d - 0.5 * lf * np.sin(rad))
+    lf_eff = np.maximum(0.5, lf * np.cos(rad))
+    q_tilt = solid_flame_radiant_flux_vec(
+        distance_m=d_eff,
+        flame_length_m=lf_eff,
+        front_width_m=wf,
+        flame_temp_k=flame_temp_k,
+        emissivity=emissivity,
+        receiver_height_m=receiver_height_m,
+    )
+    rad_wc = np.minimum(np.radians(G4_MAX_TILT_DEG), np.arctan2(lf, 2.0 * np.maximum(1.0, d)))
+    rad_wc = np.where(tilt > 0.0, np.maximum(rad, rad_wc), 0.0)
+    d_wc = np.maximum(1.0, d - 0.5 * lf * np.sin(rad_wc))
+    lf_wc = np.maximum(0.5, lf * np.cos(rad_wc))
+    q_wc = solid_flame_radiant_flux_vec(
+        distance_m=d_wc,
+        flame_length_m=lf_wc,
+        front_width_m=wf,
+        flame_temp_k=flame_temp_k,
+        emissivity=emissivity,
+        receiver_height_m=receiver_height_m,
+    )
+    return np.maximum(q_vert, np.maximum(q_tilt, q_wc))
+
 
 # ---------------------------------------------------------------------------
 # 1. Exact Vectorized Point-to-Filled-Ellipse Euclidean Distance & Normal
@@ -428,12 +494,56 @@ class PASS4V3Config:
     human_review_prob_low: float = HUMAN_REVIEW_PROB_BAND[0]
     human_review_prob_high: float = HUMAN_REVIEW_PROB_BAND[1]
     hazard_latch_p_threshold: float = HAZARD_LATCH_P_THRESHOLD
+    # Opt-in G4 physical radiant-heat & asymmetric avoidance controls (all off by default)
+    q_crit_civ_kw_m2: float | None = None
+    q_crit_van_kw_m2: float | None = None
+    q_crit_eng_kw_m2: float | None = None
+    use_tilted_wide_flame: bool = False
+    p_passable_avoid_threshold: float = P_PASSABLE_BLOCK_THRESHOLD
     # Ablation switches (no internal advection flag)
     use_slope_wind: bool = True
     use_smoke: bool = True
     use_burnout: bool = True
     use_vehicle_classes: bool = True
     use_tcp_span: bool = True
+
+    def __post_init__(self) -> None:
+        qc_civ = self.q_crit_for(VehicleClass.CIV)
+        qc_van = self.q_crit_for(VehicleClass.VAN)
+        qc_eng = self.q_crit_for(VehicleClass.ENG)
+        if not (0.0 < qc_civ <= qc_van <= qc_eng):
+            raise ValueError(
+                f"q_crit must satisfy 0 < CIV <= VAN <= ENG; got ({qc_civ}, {qc_van}, {qc_eng})"
+            )
+        if self.p_passable_avoid_threshold < self.p_passable_block_threshold:
+            raise ValueError(
+                f"p_passable_avoid_threshold ({self.p_passable_avoid_threshold}) "
+                f"must be >= p_passable_block_threshold ({self.p_passable_block_threshold})"
+            )
+
+    def q_crit_for(self, vehicle_class: VehicleClass) -> float:
+        """Return active radiant-heat critical threshold (kW/m^2) for `vehicle_class`."""
+        if vehicle_class == VehicleClass.CIV and self.q_crit_civ_kw_m2 is not None:
+            return float(self.q_crit_civ_kw_m2)
+        if vehicle_class == VehicleClass.VAN and self.q_crit_van_kw_m2 is not None:
+            return float(self.q_crit_van_kw_m2)
+        if vehicle_class == VehicleClass.ENG and self.q_crit_eng_kw_m2 is not None:
+            return float(self.q_crit_eng_kw_m2)
+        return float(Q_CRIT_KW_M2[vehicle_class])
+
+    @classmethod
+    def g4_asymmetric_physical(cls, **overrides) -> "PASS4V3Config":
+        """Opt-in G4 preset: physical Q_CRIT (2.5/7.0/12.5 kW/m^2), tilted-wide flame, and [0.50, 0.70) avoid band."""
+        params = dict(
+            q_crit_civ_kw_m2=Q_CRIT_G4_PHYSICAL_KW_M2[VehicleClass.CIV],
+            q_crit_van_kw_m2=Q_CRIT_G4_PHYSICAL_KW_M2[VehicleClass.VAN],
+            q_crit_eng_kw_m2=Q_CRIT_G4_PHYSICAL_KW_M2[VehicleClass.ENG],
+            use_tilted_wide_flame=True,
+            p_passable_avoid_threshold=G4_ASYMMETRIC_AVOID_P_THRESHOLD,
+            human_review_prob_high=max(HUMAN_REVIEW_PROB_BAND[1], G4_ASYMMETRIC_AVOID_P_THRESHOLD),
+        )
+        params.update(overrides)
+        return cls(**params)
 
     def to_v2_compat_config(self) -> PASS4Config:
         """Convert to a v2 PASS4Config with internal advection disabled (for typed callers)."""
@@ -594,8 +704,12 @@ def evaluate_pass4_v3_point(
 
         ib_act = cfg.byram_intensity_kw_m * phi_act
         lf_act = regime_flame_length_vec(ib_act, is_crown_now)
-        wf_act = np.maximum(20.0, 3.5 * lf_act)
+        if cfg.use_tilted_wide_flame:
+            wf_act = np.maximum(G4_WIDE_FLAME_MIN_WIDTH_M, G4_WIDE_FLAME_LF_MULT * lf_act)
+        else:
+            wf_act = np.maximum(20.0, 3.5 * lf_act)
 
+        eff_wind_act = w_loc * np.maximum(0.0, cos_act)
         if cfg.use_slope_wind:
             if road_elev_m is not None and f_elev is not None:
                 dz = float(road_elev_m) - f_elev[active_mask]
@@ -603,26 +717,37 @@ def evaluate_pass4_v3_point(
                 eff_slope = np.where(dz >= 0.0, np.maximum(road_slope_pct, path_slope), 0.0)
             else:
                 eff_slope = np.where(cos_act > 0.0, max(0.0, float(road_slope_pct)), 0.0)
-            eff_wind = w_loc * np.maximum(0.0, cos_act)
-            deltas = campbell_butler_delta_vec(eff_slope, eff_wind, cfg.burn_condition)
+            deltas = campbell_butler_delta_vec(eff_slope, eff_wind_act, cfg.burn_condition)
         else:
             eff_slope = np.zeros_like(d_raw_act)
             deltas = np.ones_like(d_raw_act)
 
-        q_rad_act = solid_flame_radiant_flux_vec(
-            distance_m=np.maximum(1.0, fd_act),
-            flame_length_m=lf_act,
-            front_width_m=wf_act,
-            flame_temp_k=t_flame,
-            emissivity=eps_f,
-        )
+        if cfg.use_tilted_wide_flame:
+            tilt_deg = np.where(cos_act > 0.0, np.minimum(G4_MAX_TILT_DEG, 2.0 * eff_wind_act), 0.0)
+            q_rad_act = tilted_wide_radiant_flux_vec(
+                distance_m=np.maximum(1.0, fd_act),
+                flame_length_m=lf_act,
+                front_width_m=wf_act,
+                tilt_deg=tilt_deg,
+                flame_temp_k=t_flame,
+                emissivity=eps_f,
+            )
+        else:
+            q_rad_act = solid_flame_radiant_flux_vec(
+                distance_m=np.maximum(1.0, fd_act),
+                flame_length_m=lf_act,
+                front_width_m=wf_act,
+                flame_temp_k=t_flame,
+                emissivity=eps_f,
+            )
         q_eff_act = q_rad_act * np.maximum(1.0, deltas / 1.5) if cfg.use_slope_wind else q_rad_act
 
         ssd_eff = 8.0 * cfg.vh_default_m * deltas * np.sqrt(phi_act)
         d_therm = compute_d_therm_v3(ssd_eff, lf_act, eff_cls)
 
+        q_crit_eff = cfg.q_crit_for(eff_cls)
         z_ssd = LOGISTIC_SCALE_SSD * (fd_act - d_therm) / np.maximum(25.0, d_therm)
-        z_flux = LOGISTIC_SCALE_FLUX * np.log(Q_CRIT_KW_M2[eff_cls] / np.maximum(1.0e-3, q_eff_act))
+        z_flux = LOGISTIC_SCALE_FLUX * np.log(q_crit_eff / np.maximum(1.0e-3, q_eff_act))
         z_therm = np.minimum(z_ssd, z_flux)
         p_therm_vec = _sigmoid_vec(z_therm)
 
@@ -641,9 +766,10 @@ def evaluate_pass4_v3_point(
                 thermal_mech = HazardMechanism.HEAT_RAD
 
         # Class-independent CIV reference clock for HazardMemory compatibility
+        q_crit_civ = cfg.q_crit_for(VehicleClass.CIV)
         d_therm_ref = compute_d_therm_v3(ssd_eff, lf_act, VehicleClass.CIV)
         z_ssd_ref = LOGISTIC_SCALE_SSD * (fd_act - d_therm_ref) / np.maximum(25.0, d_therm_ref)
-        z_flux_ref = LOGISTIC_SCALE_FLUX * np.log(Q_CRIT_KW_M2[VehicleClass.CIV] / np.maximum(1.0e-3, q_eff_act))
+        z_flux_ref = LOGISTIC_SCALE_FLUX * np.log(q_crit_civ / np.maximum(1.0e-3, q_eff_act))
         p_therm_ref = _sigmoid_vec(np.minimum(z_ssd_ref, z_flux_ref))
         therm_impact_mask = p_therm_ref < cfg.hazard_latch_p_threshold
         if np.any(therm_impact_mask):
@@ -736,7 +862,9 @@ def evaluate_pass4_v3_point(
         dom_mech = HazardMechanism.SMOKE_VIS if spd_raw < 0.99 else HazardMechanism.NONE
         spd = round(spd_raw, 3)
 
-    requires_human_review = bool(cfg.human_review_prob_low <= p_passable <= cfg.human_review_prob_high)
+    in_review_band = cfg.human_review_prob_low <= p_passable <= cfg.human_review_prob_high
+    in_avoid_band = (not blocked) and (p_passable < cfg.p_passable_avoid_threshold)
+    requires_human_review = bool(in_review_band or in_avoid_band)
 
     return PASS4Evaluation(
         vehicle_class=vehicle_class,
@@ -821,9 +949,14 @@ __all__ = [
     "FLAMING_PEAK_FRAC",
     "FLAMING_RESIDENCE_S",
     "FLANK_SPREAD_RATIO",
+    "G4_ASYMMETRIC_AVOID_P_THRESHOLD",
+    "G4_MAX_TILT_DEG",
+    "G4_WIDE_FLAME_LF_MULT",
+    "G4_WIDE_FLAME_MIN_WIDTH_M",
     "MIN_HEAD_SPREAD_MPS",
     "P_PASSABLE_BLOCK_THRESHOLD",
     "PASS4V3Config",
+    "Q_CRIT_G4_PHYSICAL_KW_M2",
     "Q_CRIT_KW_M2",
     "THERMAL_SSD_MULT",
     "UNCONFIRMED_CLEARANCE_P_CAP",
@@ -857,5 +990,6 @@ __all__ = [
     "regime_flame_length_vec",
     "smoke_speed_factor",
     "solid_flame_radiant_flux_vec",
+    "tilted_wide_radiant_flux_vec",
     "wind_from_deg_to_downwind_unit",
 ]
