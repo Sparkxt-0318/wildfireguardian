@@ -1,0 +1,203 @@
+{
+  "project_name": "WildfireGuardian",
+  "subtitle": "Evacuation-Centered Multi-Agency Decision Framework Grounded in Environmental Mapping",
+  "last_updated": "2026-12-17 17:45 KST",
+  "focus_statement": "Primary focus: mathematically certified assisted wildfire evacuation for elderly and non-driving residents, grounded in environmental mapping (geostationary satellite sensing, Korean forest stand/terrain fuel physics, and multi-biome hazard modeling).",
+  "nodes": [
+    {
+      "id": "env-mapping",
+      "step": "01",
+      "track": "core",
+      "title": "Environmental Mapping & Fire Sensing",
+      "short_title": "Env. Mapping & Sensing",
+      "status": "promoted",
+      "summary": "Forecast-agnostic fire-arrival ingestion combining geostationary + polar satellite sensing (Himawari AHI, GOES-16, VIIRS), Korean forest stand/slope mapping (임상), burned-area verification (firewitness), and external agency spread forecasts.",
+      "owner_agents": ["antigravity", "gemini", "claude"],
+      "tags": ["satellite", "viirs", "goes", "ahi", "firewitness", "fuel", "stand", "im-sang", "wrf-sfire", "creek", "lahaina", "uiseong", "camp", "mapping", "env"],
+      "metrics_worked": [
+        { "label": "Geostationary + VIIRS Korea RD1-RD12", "value": "0/12 late (25 to 66.5 min early)", "detail": "Eliminated polar VIIRS 640 min afternoon gap that missed RD9/RD10 and lagged RD11/RD12 by +365 to +371 min." },
+        { "label": "Geostationary + VIIRS Camp Fire", "value": "12.8% late (down from 64.0%)", "detail": "Median 138 min early across 189/195 matched roads vs. polar VIIRS median +50 min late." },
+        { "label": "Korean Stand & Slope Mapping", "value": "99.5% Uiseong slopes > 20 deg", "detail": "Integrated Won et al. (2006) Uiseong surface fuels + Song et al. (2026) Korean Pinus densiflora crown biomass/CBH." },
+        { "label": "Historical Data Pipeline (firewitness)", "value": "4,343 verified / 0.21% placebo FP", "detail": "42 min median earlier GOES fire-start label (45/240 fires); 2.66M FPA FOD cleaned in 7.9 min (F1 0.91)." }
+      ],
+      "metrics_failed_or_weak": [
+        { "label": "SMOKE CNN Spread Model (RETIRED)", "value": "Lost to 'no new burn' on 6/6 US fires", "detail": "Dec 4 audit showed Wapiti vs. FARSITE did not use equal inputs; retired from routing core." },
+        { "label": "NIFoS Operational Schema", "value": "No real sample file yet", "detail": "Logged in NEEDS.md; router stays forecast-agnostic rather than inventing an unverified NIFoS schema." }
+      ],
+      "limitations_blockers": [
+        "No live NIFoS (산불확산예측시스템) operational output file sample yet (tracked in NEEDS.md).",
+        "Korean broadleaf and mixed-forest crown fuel parameters still rely on North American proxies.",
+        "Historical evaluations use reconstructed fire timing (Choi 375 m, NIST TN 2135, FSRI/MFD Lahaina) rather than live operational telemetry."
+      ],
+      "linked_files": [
+        { "label": "Real-Event Data Loader", "path": "src/data_loader.py", "type": "code" },
+        { "label": "Lahaina 3rd-Biome Loader", "path": "src/lahaina_loader.py", "type": "code" },
+        { "label": "Missing Data Log", "path": "NEEDS.md", "type": "report" },
+        { "label": "Source Citation Audit", "path": "REFERENCES_CHECK.md", "type": "report" }
+      ]
+    },
+    {
+      "id": "uncertainty",
+      "step": "02",
+      "track": "core",
+      "title": "Uncertainty & Conformal Lag Bounds",
+      "short_title": "Uncertainty & Buffers",
+      "status": "promoted",
+      "summary": "Quantifies real satellite arrival lag with split-conformal safety buffers, proves 1-Lipschitz propagation into leave-by deadlines, applies empirical GOFER perimeter tightening, and escalates out-of-distribution regimes to mandatory human review.",
+      "owner_agents": ["antigravity"],
+      "tags": ["conformal", "uncertainty", "lag", "buffer", "abstain", "empirical_spread", "gofer", "lipschitz", "human review", "review-solver"],
+      "metrics_worked": [
+        { "label": "Camp Fire 90% Split-Conformal Buffer", "value": "59.9 min (96.9% coverage)", "detail": "Calibrated on geostationary+polar lag residuals; absorbs asymmetric satellite delay without manual tuning." },
+        { "label": "1-Lipschitz Leave-By Propagation", "value": "0 violations", "detail": "Verified across real and synthetic graphs: shifting arrival earlier by safety buffer shifts leave-by safely." },
+        { "label": "Extreme-Regime Human Review Gate", "value": "10/12 extreme hours flagged", "detail": "Automatically escalates March 25 extreme run and small-sample/uncalibrated regimes to mandatory human review." },
+        { "label": "Empirical R-a Spread Rate (GOFER)", "value": "Zero leakage across 19 FIT+H-dev fires", "detail": "Replaces assumed 10 km/h speed with conformal 1-h front advance rate checked on 4 held-out RLF test fires." }
+      ],
+      "metrics_failed_or_weak": [
+        { "label": "Small-Sample Korea Conformal Calibration", "value": "N = 12 roads (too small for standalone quantile)", "detail": "Correctly escalates to human review rather than claiming a tight Korea-only conformal guarantee." }
+      ],
+      "limitations_blockers": [
+        "Only 12 matched roads in March 2025 Korea RD1-RD12 limits standalone Korea-specific conformal calibration sample size.",
+        "Real-time cloud/smoke occlusion effects on AHI/GOES detection latency need broader multi-fire Korean testing."
+      ],
+      "linked_files": [
+        { "label": "Satellite Lag & Conformal Module", "path": "src/satellite_uncertainty.py", "type": "code" },
+        { "label": "Empirical R-a Spread Rate", "path": "src/empirical_spread_v.py", "type": "code" },
+        { "label": "Exp 6 Review-Solver Summary", "path": "results_exp6/EXP6_REVIEW_SOLVER_SUMMARY.md", "type": "report" }
+      ]
+    },
+    {
+      "id": "road-physics",
+      "step": "03",
+      "track": "core",
+      "title": "Korean Fuel & Road-Hazard Physics (PASS-4 v3)",
+      "short_title": "Fuel & Road Physics",
+      "status": "promoted",
+      "summary": "Audited wildland combustion/radiation model (76 constants) paired with vehicle-specific road passability (PASS-4 v3 + HazardMemoryV2) combining radiant heat, steep-slope convection, smoke visibility, debris, and blackout persistence.",
+      "owner_agents": ["antigravity"],
+      "tags": ["physics", "fuel", "pass4", "pass-4", "radiation", "flame", "song", "won", "korean", "blackout", "slope", "convection", "exp5", "exp6"],
+      "metrics_worked": [
+        { "label": "21 Field Burns Crown Validation", "value": "Flame 0.50x -> 1.65x | Flux 0.41x -> 0.75x", "detail": "Eliminated dangerous crown underprediction (ICFME avg 1.09x; vigorous surface/brush 0.90x; RxCADRE MAE -52.6%, 86.4 -> 41.0 kW/m2)." },
+        { "label": "Korea RD1-RD12 Road Blocking", "value": "12/12 detected | Brier -54.5%", "detail": "Cut expressway false-block hours by 39.6% (CIV) to 60.5% (VAN/ENG)." },
+        { "label": "Camp Fire Specificity & False Blocks", "value": "Specificity 13.0% -> 78.3% (CIV) / 87.0% (CM)", "detail": "Cut false-block hours by 38.4% vs. KCF baseline (0.04 specificity)." },
+        { "label": "Safety & Monotonicity Invariants", "value": "0/34,188 silent false-OPENs", "detail": "0 vehicle-class ordering inversions (CIV <= VAN <= ENG); 9/9 [VALID] PASS-4 -> P3 certs on Uiseong 14:00 KST." },
+        { "label": "Korean Stand Effect (Song et al. 2026)", "value": "D_safe -64% at 0.15 m/s (39.2 -> 14.1 m)", "detail": "Managed pine suppresses crowning at moderate spread; under extreme wind (>=0.50 m/s) pine crowns (61.0-75.5 m) while oak stays surface-only (23.9-28.3 m)." }
+      ],
+      "metrics_failed_or_weak": [
+        { "label": "Camp Fire Strict 500 m Holdout Recall", "value": "56.4% (vs. 86.7% at 100 m)", "detail": "Tightening specificity from 13% to 78-87% created a strict-radius recall trade-off; documented honestly rather than over-tuned." },
+        { "label": "Surface Flame Length Conservatism", "value": "2.59x model/measured ratio", "detail": "Reflects total consumed vs. flaming-front fuel (W_a > W_f); conservative on safety but over-predicts thin surface flames." }
+      ],
+      "limitations_blockers": [
+        "Korean calorific value (H), moisture of extinction (M_x), foliar moisture, flaming residence time (tau_r), and mixed/broadleaf crown parameters still use North American proxies (awaiting 송재학's Korean references).",
+        "Camp Fire strict 500 m holdout recall (56.4%) remains a known specificity-vs-recall trade-off."
+      ],
+      "linked_files": [
+        { "label": "Korean Fuel Physics v2", "path": "src/korean_fuel_physics_v2.py", "type": "code" },
+        { "label": "PASS-4 v3 Evaluator", "path": "src/pass4_v3.py", "type": "code" },
+        { "label": "HazardMemoryV2 Blackout Persistence", "path": "src/pass4_memory_v2.py", "type": "code" },
+        { "label": "Experiment V Fuel-Physics Audit", "path": "EXPERIMENT_V_FUEL_PHYSICS_AUDIT.md", "type": "report" },
+        { "label": "Exp 6 Review-Solver Summary", "path": "results_exp6/EXP6_REVIEW_SOLVER_SUMMARY.md", "type": "report" }
+      ]
+    },
+    {
+      "id": "coupled-routing",
+      "step": "04",
+      "track": "core",
+      "title": "Dynamic Traffic & Coupled Multi-Agency Routing",
+      "short_title": "Coupled Routing & CTM",
+      "status": "promoted",
+      "summary": "Core evacuation decision engine: reachability-aware corridors (G3r_1000m), k-Token Parametric Backward Interval Search (P3), Exact Multi-Trip HiGHS MILP van dispatcher, dynamic CTM traffic spillback, Police contraflow, and Abort-Safe PNR 300 s closed-loop replanning.",
+      "owner_agents": ["antigravity", "gemini"],
+      "tags": ["routing", "p3", "milp", "fleet", "ctm", "traffic", "contraflow", "pnr", "abort", "closed-loop", "corridor", "equity", "exp2", "exp3"],
+      "metrics_worked": [
+        { "label": "P3 Parametric Backward Speedup", "value": "Up to 32,288x vs. P2 (0.123 s vs. 1.1 h)", "detail": "Scales as E^1.068 (k=1) to E^1.484 (k=3) on single CPU core; 0/10,000 graph disagreements." },
+        { "label": "Exact Multi-Trip HiGHS MILP vs. EDF", "value": "237 vs. 198 pickups (0 crews)", "detail": "0/476 monotonicity violations; cut nominal Forest crew commitments from 11 -> 3 (0.0% wasted holds)." },
+        { "label": "Dynamic CTM vs. Static BPR", "value": "BPR fails 52.2% leave-by & 78.6% shock PNR", "detail": "CTM mass error <= 1.80e-14; shows 20-min Police setup delay erases 93-98% of Camp queue relief." },
+        { "label": "Causal 300 s Closed-Loop Replanning", "value": "180/180 (3 biomes) & 39/40 (Exp 6)", "detail": "Zero entrapment in simulated scenarios across 180 3-biome OOS worlds (Exp IV) and 39/40 (97.5%, 10/10 Uiseong 14:00 KST, <1 ms median) in Exp 6." }
+      ],
+      "metrics_failed_or_weak": [
+        { "label": "Simulated Traffic Only (No CCTV/GPS)", "value": "Synthetic CTM demand & S-curve departures", "detail": "Traffic flow is hydrodynamic CTM simulation rather than measured CCTV/GPS vehicle counts." },
+        { "label": "Intra-Cadence Extreme Spotting", "value": "1/360 warmed world entrapment (Lahaina 15:00)", "detail": "A 1.58 km spotting jump within a single 300 s telemetry step caused 1 entrapment in the 360-world sensitivity sweep." }
+      ],
+      "limitations_blockers": [
+        "CTM traffic parameters and elderly assisted-pickup demand are modeled from census/MOIS ratios rather than measured evacuation GPS/CCTV data.",
+        "Manuscript (manuscript/main.tex and .docx) is still frozen at Exp III and needs Exp IV-VI integrated."
+      ],
+      "linked_files": [
+        { "label": "P3 Parametric Backward Solver", "path": "src/solvers.py", "type": "code" },
+        { "label": "Exact Multi-Trip MILP Fleet", "path": "src/fleet_milp.py", "type": "code" },
+        { "label": "Deterministic HiGHS Wrapper", "path": "src/deterministic_milp.py", "type": "code" },
+        { "label": "Hydrodynamic CTM Traffic", "path": "src/ctm_traffic.py", "type": "code" },
+        { "label": "Abort-Safe PNR Recourse", "path": "src/abort_safety.py", "type": "code" },
+        { "label": "Figure 1: P3 Scaling Laws", "path": "manuscript/figures/fig1_scaling_laws.png", "type": "figure" },
+        { "label": "Figure 2: Dynamic CTM vs. BPR", "path": "manuscript/figures/fig2_ctm_vs_bpr.png", "type": "figure" },
+        { "label": "Figure 3: Ensemble Survival", "path": "manuscript/figures/fig3_ensemble_survival.png", "type": "figure" }
+      ]
+    },
+    {
+      "id": "verification",
+      "step": "05",
+      "track": "core",
+      "title": "Zero-Import Verification & Multi-Biome Evaluation",
+      "short_title": "Verification & Biomes",
+      "status": "promoted",
+      "summary": "Standalone Python stdlib-only certificate checker (zero solver imports, CertBind v2), AST code-level mutation testing, 10k fuzzing, and 3-biome reconstructed-timing + warming-scenario sensitivity benchmarks.",
+      "owner_agents": ["antigravity", "gemini"],
+      "tags": ["certificate", "certbind", "verifier", "mutation", "fuzz", "pytest", "lahaina", "warming", "climate", "exp1", "exp4", "isef", "eaev"],
+      "metrics_worked": [
+        { "label": "Exhaustive Real Certificates", "value": "1,244/1,244 (100%) [VALID]", "detail": "Plus 126/126 milestone/biome certs [VALID]; CertBind v2 achieves 8/8 tamper rejection." },
+        { "label": "True Code-Level Mutation Score", "value": "37/37 (100%) killed", "detail": "Semantic faults injected across all 6 core modules; 10,000 randomized dynamic graphs with 0 oracle disagreements." },
+        { "label": "3-Biome + Warming Sensitivity (Simulated)", "value": "180/180 pooled | 240/240 warmed", "detail": "Evaluated on reconstructed timing from Uiseong 2025, Camp 2018, and Lahaina 2023 + 1.20x/1.425x spread multipliers (0/1,019,736 monotonicity violations)." },
+        { "label": "Current Test Suite (exp6 branch)", "value": "131/131 pytest passing", "detail": "All 5 Exp 6 review-solver gates (A-1 to C-3) passing at commit 9fa0cbd." }
+      ],
+      "metrics_failed_or_weak": [
+        { "label": "No Independent Third-Party Code Audit", "value": "Internal recomputation only", "detail": "All metrics are recomputed from committed files and stdlib verifiers, not yet audited by an external human reviewer." },
+        { "label": "Branch Split (exp6 vs. main)", "value": "Not yet merged into main", "detail": "exp6-pass4-and-certbind (9fa0cbd) sits ahead of main (94b3701) and needs a clean merge decision." }
+      ],
+      "limitations_blockers": [
+        "Warming-scenario sensitivity uses fixed literature spread multipliers (1.20x / 1.425x), not CMIP6 climate model outputs.",
+        "exp6-pass4-and-certbind needs to be reconciled/merged with main once you approve.",
+        "ISEF 2027 SAO roster needs final re-check upon 2027 publication."
+      ],
+      "linked_files": [
+        { "label": "Zero-Import Certificate Verifier", "path": "verify_coupled_certificate.py", "type": "code" },
+        { "label": "Warming Sensitivity Module", "path": "src/climate_stress.py", "type": "code" },
+        { "label": "Exp I Verification Report", "path": "EXPERIMENT_I_VERIFICATION_REPORT.md", "type": "report" },
+        { "label": "Exp IV Cross-Biome Report", "path": "EXPERIMENT_IV_CROSS_BIOME_CLIMATE_REPORT.md", "type": "report" },
+        { "label": "ISEF EAEV & SAO Strategy", "path": "ISEF_SAO_AND_EAEV_ANALYSIS_2026-12-08.md", "type": "report" },
+        { "label": "Figure 4: Breakdown Heatmaps", "path": "manuscript/figures/fig4_breakdown_heatmaps.png", "type": "figure" },
+        { "label": "Figure 5: Exp III Reviewer Proof", "path": "manuscript/figures/fig5_exp3_reviewer_proof.png", "type": "figure" }
+      ]
+    },
+    {
+      "id": "experimental-rd",
+      "step": "R&D",
+      "track": "experimental",
+      "title": "Isolated Experimental R&D Track (Opt-In Only)",
+      "short_title": "Experimental R&D",
+      "status": "experimental",
+      "summary": "Isolated multi-agent explorations kept strictly out of core defaults until they pass promotion gates: Codex spotting/forecast transfer studies, Claude WRF-SFIRE Creek Fire test (SJSU/WIRC), and paused hardware/3D tracks.",
+      "owner_agents": ["codex", "claude"],
+      "tags": ["spotting", "transfer", "kinetic", "crosswind", "relief", "reserve", "column", "pulse", "disaggregate", "observation", "clock-audit", "creek-tign", "software-max", "hardware", "3d"],
+      "metrics_worked": [
+        { "label": "Claude: Creek Fire WRF-SFIRE Test 1", "value": "55/80 positive (med lead 42.2 min) | 163/163 certs", "detail": "Dec 17 run with Angel Farguell's creek_tign_g.nc (1,038/1,533 cells overlap public bounds; ready for Dec 18 08:00 SJSU/WIRC call)." },
+        { "label": "Codex: Pickup Reserve Backup Routing", "value": "758 vs. 634 of 1,795 assignments", "detail": "Accepting up to 60 s extra arrival in unrestricted case kept return option across all 3 scenarios (+124 gains); kept opt-in." },
+        { "label": "Codex: Sensor History Regional Spot Transfer", "value": "W1 229.89 -> 209.43 m (-20.47 m)", "detail": "Region-excluded Australian spot-fire improvement [-41.58, -1.29] across 6 seasons, though still far above 50 m target." }
+      ],
+      "metrics_failed_or_weak": [
+        { "label": "Codex: < 50 m Spot-Fire Distance Target", "value": "OPEN (best W1 ~183.9 to 213.9 m)", "detail": "Multiple conditional lower bounds (62 to 147 m) proved current predictors cannot reach < 50 m without new source-timing observations." },
+        { "label": "Codex: 5% Map-Forecast Promotion Gate", "value": "FAILED (+0.4% to +1.9% vs. sequential)", "detail": "Across 35 retrospective hourly series (CA/KR/PT), none cleared the 5% promotion gate; defaults intentionally kept unchanged." },
+        { "label": "Hardware LoRa Sentinel & 3D Sim", "value": "PAUSED", "detail": "Paused per 송재학's advice to finish core physics/framework first; decide hardware track in Jan-Feb 2027." }
+      ],
+      "limitations_blockers": [
+        "Codex worktree (research/continuation-and-spotting-2026-12-13) has 10+ exploratory runs that did not meet promotion gates; keep isolated from core ISEF claims.",
+        "Claude's Creek Fire WRF-SFIRE run lives in separate repo /Users/jp/Desktop/wfg-creek-tign/ awaiting Angel/Adam Kochanski's answers on the 60 s disc and per-cell error model."
+      ],
+      "linked_files": [
+        { "label": "Ideas & Dead-End Trials Ledger", "path": "context/IDEAS_AND_TRIALS.md", "type": "report" },
+        { "label": "Claude Creek Fire Run Log", "path": "context/runs/2026-12-17_1432_claude_creek-tign-test1.md", "type": "report" },
+        { "label": "Codex Latest Column-Transfer Log", "path": "context/runs/2026-12-16_2028_codex_column-transfer.md", "type": "report" },
+        { "label": "2018-2026 Gap & Software Strategy", "path": "RESEARCH_GAP_AND_SOFTWARE_STRATEGY_2026-12-08.md", "type": "report" }
+      ]
+    }
+  ]
+}
