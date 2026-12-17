@@ -174,3 +174,10 @@ Observations are treated as interval-censored `[t_obs - tol, t_obs + tol]`. Prim
 5. **Never** describe this model as "a physics model running in under 10 s"; state **"an analytic kernel calibrated to physics models"**.
 6. Cite Storey et al. (2020a, *IJWF* 29:459–472) accurately for the `0.9 km` mean / `3.9 km` 95th percentile max-spot numbers and Storey et al. (2020b, *Fire* 3(2):10) for multi-modal distance distributions.
 7. Exact repository terminology throughout: `"blocked"` (never `"closed"` or `"cut off"` in prose), `"time interval"`, `"safety buffer"`, `"human review"`, `"burned area"`.
+
+---
+
+## Amendment 1 (Pre-Benchmark, 2026-12-18) — Emission-Flux Grid Dimensional Scale
+During unit-test dimensional verification of `src/spotting_kernel.py` (**prior to writing or executing any benchmark script or viewing any fire score**), we noted that for a single 375 m source cell over $\Delta t = 3600\text{ s}$, $A_s \Delta t = 375^2 \times 3600 = 5.0625 \times 10^8\text{ m}^2\cdot\text{s}$. At $n_0 = 10^{-4}\text{ embers}\cdot\text{m}^{-2}\cdot\text{s}^{-1}$, a single cell emits $\sim 5.06 \times 10^4$ embers/h, saturating $P_{\text{spot}} = 1 - \exp(-\lambda_c)$ to $1.0$ even at the lower end of the original grid ($10^{-6}\text{ m}^{-2}\text{s}^{-1}$ gives $\sim 506$ embers/cell-h). Consistent with Storey et al. (2020a)'s order of magnitude ($\sim 13$ spots per fire snapshot), the calibration grid for $n_0$ in Section 4 is shifted/extended prior to benchmarking to:
+$$n_0 \in \{10^{-11}, 3\times 10^{-11}, 10^{-10}, 3\times 10^{-10}, 10^{-9}, 3\times 10^{-9}, 10^{-8}, 3\times 10^{-8}, 10^{-7}, 3\times 10^{-7}, 10^{-6}, 3\times 10^{-6}, 10^{-5}\}\text{ embers}\cdot\text{m}^{-2}\cdot\text{s}^{-1}$$
+All other protocol rules, splits, baselines, metrics, and hard failure gates remain unchanged.
