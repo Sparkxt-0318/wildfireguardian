@@ -1,0 +1,16 @@
+{
+  "source": "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+  "bbox_swne": [
+    36.93,
+    129.02,
+    37.64,
+    129.45
+  ],
+  "tiles_ok": 10,
+  "tiles_total": 10,
+  "n_ways_raw": 1675,
+  "n_nodes_lcc": 2454,
+  "n_edges_lcc": 3655,
+  "raw_sha256": "8aab8bfef401f9c26e3eabe6cc58899b9ce63e0423a09bffca3375cf93c446bc",
+  "retrieved_utc": "2026-12-17T17:22:03Z"
+}
