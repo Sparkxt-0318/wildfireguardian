@@ -264,7 +264,7 @@ def fetch_tigerweb_tracts(
         "retrieved_utc": utc_now_iso(),
         "features": uniq,
     }
-    save_json(cache_geojson, gj)
+    save_json(cache_geojson, gj, compact=True)
     return {
         "geojson": gj,
         "provenance": {
