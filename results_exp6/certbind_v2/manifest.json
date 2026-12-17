@@ -1,0 +1,151 @@
+{
+  "certificates": {
+    "camp_0830_joint_v13357": {
+      "cert_id": "camp_0830_joint_v13357",
+      "defended_d_td_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "graph_canonical_sha256": "23c7038aaa88a94c92001b7f784409186ba4bbad64beb4b22407ed1fa162e056",
+      "manifest_version": "certbind-v2",
+      "meta_ensemble_sha256": "5cf85e8f6a952ca33054030c39be62fddcace720a1fc3ef0431d7dda14fcd5b8",
+      "source_files": [
+        {
+          "path_rel": "data_cache/paradise_graph.json",
+          "sha256": "bfa48d0165b4c9a4e13e6860fa401446e25b3de7539b6f0746933843ecc987a3"
+        },
+        {
+          "path_rel": "data_cache/paradise_arrival.npz",
+          "sha256": "577d781ee2cb0717c5d157de8c26843a869074f287cb1475c93109c23fed2cc8"
+        }
+      ]
+    },
+    "camp_0830_t1_v12606": {
+      "cert_id": "camp_0830_t1_v12606",
+      "defended_d_td_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "graph_canonical_sha256": "1563acb383b1823dd660d8c7dd7c5485ea2e3b9de446c8179b00b8cabdac9709",
+      "manifest_version": "certbind-v2",
+      "meta_ensemble_sha256": "a51f54ecbd106d6cb95fe01805de53fe0938da6fdbb72bf018dfca4c98271174",
+      "source_files": [
+        {
+          "path_rel": "data_cache/paradise_graph.json",
+          "sha256": "bfa48d0165b4c9a4e13e6860fa401446e25b3de7539b6f0746933843ecc987a3"
+        },
+        {
+          "path_rel": "data_cache/paradise_arrival.npz",
+          "sha256": "577d781ee2cb0717c5d157de8c26843a869074f287cb1475c93109c23fed2cc8"
+        }
+      ]
+    },
+    "camp_0830_t2_v12536": {
+      "cert_id": "camp_0830_t2_v12536",
+      "defended_d_td_sha256": "4a2ee6019f536066e69386c903e94f96aa3ba3823a8019f974269087da7f18bc",
+      "graph_canonical_sha256": "ea148a76b41f0aab147d1a9cdf0ddaeb2446b8c695d39bdeaac9acf776f5afb0",
+      "manifest_version": "certbind-v2",
+      "meta_ensemble_sha256": "7bc283594e5e50c56e219360ef02b7a7fc100166067207a25ff4bb424b3163dd",
+      "source_files": [
+        {
+          "path_rel": "data_cache/paradise_graph.json",
+          "sha256": "bfa48d0165b4c9a4e13e6860fa401446e25b3de7539b6f0746933843ecc987a3"
+        },
+        {
+          "path_rel": "data_cache/paradise_arrival.npz",
+          "sha256": "577d781ee2cb0717c5d157de8c26843a869074f287cb1475c93109c23fed2cc8"
+        }
+      ]
+    },
+    "camp_0900_t0_v11790": {
+      "cert_id": "camp_0900_t0_v11790",
+      "defended_d_td_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "graph_canonical_sha256": "315ad31c7a215e670b01f905b67277fb695837e759745405d30f9b218232f2a5",
+      "manifest_version": "certbind-v2",
+      "meta_ensemble_sha256": "2312ee2a4de16aa8fcbe6f1c427956b8b2dca0a7444a6851f8842e218d54d66e",
+      "source_files": [
+        {
+          "path_rel": "data_cache/paradise_graph.json",
+          "sha256": "bfa48d0165b4c9a4e13e6860fa401446e25b3de7539b6f0746933843ecc987a3"
+        },
+        {
+          "path_rel": "data_cache/paradise_arrival.npz",
+          "sha256": "577d781ee2cb0717c5d157de8c26843a869074f287cb1475c93109c23fed2cc8"
+        }
+      ]
+    },
+    "lahaina_1500_t2_v222": {
+      "cert_id": "lahaina_1500_t2_v222",
+      "defended_d_td_sha256": "7316b66102b50aeebd72f02f54d58490bd62116ac3af3163505b314118994c88",
+      "graph_canonical_sha256": "3e499bb8f8d1dc33008cee627b4aae7fb635a9e08bc1588ecf33bafe2767951c",
+      "manifest_version": "certbind-v2",
+      "meta_ensemble_sha256": "3c82e5cdbd86ecd78687f30cba074856cee2b578aaf67a0c2090a38af4f99515",
+      "source_files": [
+        {
+          "path_rel": "data_cache/lahaina/lahaina_graph.json",
+          "sha256": "809624f8dd638b76910271a52c39570d84e945c58a77b6a1e5a2cc7da7a97cd5"
+        }
+      ]
+    },
+    "lahaina_1520_t0_v2135": {
+      "cert_id": "lahaina_1520_t0_v2135",
+      "defended_d_td_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "graph_canonical_sha256": "c8506044b7a2dcf0af64a2d533bd34c64f248833984c617f43b2117ba379efc4",
+      "manifest_version": "certbind-v2",
+      "meta_ensemble_sha256": "dbad125bc9a2df7ddebe2d57a3f66e3ce80be17f4da692d8892a705425b73f40",
+      "source_files": [
+        {
+          "path_rel": "data_cache/lahaina/lahaina_graph.json",
+          "sha256": "809624f8dd638b76910271a52c39570d84e945c58a77b6a1e5a2cc7da7a97cd5"
+        }
+      ]
+    },
+    "lahaina_1540_t1_v604": {
+      "cert_id": "lahaina_1540_t1_v604",
+      "defended_d_td_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "graph_canonical_sha256": "cb4137ec3d3960b4f2b6769c46b5e7ad057513af21453ccc48e483efe420cd16",
+      "manifest_version": "certbind-v2",
+      "meta_ensemble_sha256": "a986b8f47f31916ff58c0cc1440fd13018f0d45b44f1d842662286dd8a8a9434",
+      "source_files": [
+        {
+          "path_rel": "data_cache/lahaina/lahaina_graph.json",
+          "sha256": "809624f8dd638b76910271a52c39570d84e945c58a77b6a1e5a2cc7da7a97cd5"
+        }
+      ]
+    },
+    "uiseong_0000_t0_v6718": {
+      "cert_id": "uiseong_0000_t0_v6718",
+      "defended_d_td_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "graph_canonical_sha256": "eb622046466aab0f483f9f75d64ba6fd81d0f5a04c5016f94f9c183afd3ae838",
+      "manifest_version": "certbind-v2",
+      "meta_ensemble_sha256": "aaf63a9c9580271705898bd03afad872a338639bf9b551037ce9b524d1f17400",
+      "source_files": [
+        {
+          "path_rel": "/Users/jp/wildfireguardian-forecast/research/kcf-replay/fire_discs.json",
+          "sha256": "ad417ad6640b01685e75950cf95cc8beefaa6b9c27823235f7547962d0b8743b"
+        }
+      ]
+    },
+    "uiseong_1200_t1_v23042": {
+      "cert_id": "uiseong_1200_t1_v23042",
+      "defended_d_td_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "graph_canonical_sha256": "12296fd5aac025fd30f7565ca60e631f046cf4db2764a44f8cb81bb0777c3a6e",
+      "manifest_version": "certbind-v2",
+      "meta_ensemble_sha256": "3cc2cafa083e4e9167a1ce418cf9186708e26cefa3a24d115d997e723a4d27f3",
+      "source_files": [
+        {
+          "path_rel": "/Users/jp/wildfireguardian-forecast/research/kcf-replay/fire_discs.json",
+          "sha256": "ad417ad6640b01685e75950cf95cc8beefaa6b9c27823235f7547962d0b8743b"
+        }
+      ]
+    },
+    "uiseong_1400_t2_v1018": {
+      "cert_id": "uiseong_1400_t2_v1018",
+      "defended_d_td_sha256": "60152aab6ef843323990cdf73bd8541cbc049e88d7dcde60ee35e1d92873c7fe",
+      "graph_canonical_sha256": "8bb32f97fd2f2f6b0a7f9dd1a1e939d31f25c7eb30d45c51e0a670e573da6bf7",
+      "manifest_version": "certbind-v2",
+      "meta_ensemble_sha256": "93347e0dd3cf69f5c021857d5254d060f2e989f2de70ac4d471b7fbefd792dfc",
+      "source_files": [
+        {
+          "path_rel": "/Users/jp/wildfireguardian-forecast/research/kcf-replay/fire_discs.json",
+          "sha256": "ad417ad6640b01685e75950cf95cc8beefaa6b9c27823235f7547962d0b8743b"
+        }
+      ]
+    }
+  },
+  "manifest_version": "certbind-v2"
+}

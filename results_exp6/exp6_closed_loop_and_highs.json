@@ -1,0 +1,1091 @@
+{
+  "deterministic_highs": {
+    "pass": true,
+    "verdict_P1C_1": "PASS",
+    "n_instances": 8,
+    "n_snapshots": 4,
+    "n_repeats": 5,
+    "solver_options": {
+      "node_limit": 2000,
+      "random_seed": 42,
+      "threads": 1,
+      "presolve": true,
+      "time_limit": null
+    },
+    "per_instance": {
+      "camp_0830__E1_nominal": {
+        "snapshot_id": "camp_20181108_0830PST",
+        "config": "E1_nominal",
+        "n_repeats": 5,
+        "last_repeat_cpu_stressed": true,
+        "all_identical": true,
+        "n_milp_calls_per_run": 3,
+        "mip_node_counts": [
+          1,
+          1,
+          1
+        ],
+        "schedule_sha256": "778f9c3671ba431d2139a8cbb9fd039dadc3b3a030e2d1c409909d718a9b14ae",
+        "solver_log_sha256": "898fc7f3c3d18649e707ac47f7b1afce31f8963003b3afd004cf0a43bbc1d3e6",
+        "objective_tuple": [
+          11,
+          11,
+          88,
+          -117646
+        ],
+        "unique_schedule_hashes": 1,
+        "unique_solver_logs": 1,
+        "median_wall_ms": 2588.2
+      },
+      "camp_0830__E2_abort_safe_2x": {
+        "snapshot_id": "camp_20181108_0830PST",
+        "config": "E2_abort_safe_2x",
+        "n_repeats": 5,
+        "last_repeat_cpu_stressed": true,
+        "all_identical": true,
+        "n_milp_calls_per_run": 10,
+        "mip_node_counts": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "schedule_sha256": "693b09b278e1cb9600d87482343b6b47d6abb66bf9c5a0e1532f0d0f1adde6b3",
+        "solver_log_sha256": "3afa093ffb247817b8742e0a48178bc0e2b3618773b92a8f0537d9a2dfb1719e",
+        "objective_tuple": [
+          8,
+          5,
+          56,
+          -61134
+        ],
+        "unique_schedule_hashes": 1,
+        "unique_solver_logs": 1,
+        "median_wall_ms": 784.93
+      },
+      "uiseong_1400__E1_nominal": {
+        "snapshot_id": "uiseong_fire_discs_20250325T0500Z_1400KST",
+        "config": "E1_nominal",
+        "n_repeats": 5,
+        "last_repeat_cpu_stressed": true,
+        "all_identical": true,
+        "n_milp_calls_per_run": 4,
+        "mip_node_counts": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "schedule_sha256": "be94cc44831cfb5fd2ce81ce7bf104fd96da9fb1f8f967e909072b421ddb3506",
+        "solver_log_sha256": "46f6be27e2415d015d52e81508f479cfe1e85c36f09700aa75e2da8f115f89c7",
+        "objective_tuple": [
+          9,
+          5,
+          61,
+          -109230
+        ],
+        "unique_schedule_hashes": 1,
+        "unique_solver_logs": 1,
+        "median_wall_ms": 664.74
+      },
+      "uiseong_1400__E2_abort_safe_2x": {
+        "snapshot_id": "uiseong_fire_discs_20250325T0500Z_1400KST",
+        "config": "E2_abort_safe_2x",
+        "n_repeats": 5,
+        "last_repeat_cpu_stressed": true,
+        "all_identical": true,
+        "n_milp_calls_per_run": 13,
+        "mip_node_counts": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "schedule_sha256": "1641d25267ec8d913a03646e9e47f46facd277757a489e78e9231453ceb26fbe",
+        "solver_log_sha256": "680975d67ec4d3acf494653a6cf99822ea2bc27ef5022e0c1683f1f6b553c481",
+        "objective_tuple": [
+          4,
+          4,
+          32,
+          -27299
+        ],
+        "unique_schedule_hashes": 1,
+        "unique_solver_logs": 1,
+        "median_wall_ms": 670.46
+      },
+      "lahaina_1500__E1_nominal": {
+        "snapshot_id": "lahaina_20230808_1500HST",
+        "config": "E1_nominal",
+        "n_repeats": 5,
+        "last_repeat_cpu_stressed": true,
+        "all_identical": true,
+        "n_milp_calls_per_run": 6,
+        "mip_node_counts": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "schedule_sha256": "44bfdf50ded7baf2a504d5888fe2b419634544affd56df300ce43d39464be1a1",
+        "solver_log_sha256": "a134bbbb174960756ca9b0d5a78369d4e496f562b256b2ca65f690ac6bb21818",
+        "objective_tuple": [
+          9,
+          8,
+          72,
+          -75972
+        ],
+        "unique_schedule_hashes": 1,
+        "unique_solver_logs": 1,
+        "median_wall_ms": 416.5
+      },
+      "lahaina_1500__E2_abort_safe_2x": {
+        "snapshot_id": "lahaina_20230808_1500HST",
+        "config": "E2_abort_safe_2x",
+        "n_repeats": 5,
+        "last_repeat_cpu_stressed": true,
+        "all_identical": true,
+        "n_milp_calls_per_run": 10,
+        "mip_node_counts": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "schedule_sha256": "82210ab6776d04d8814b3dcbd35b0ab0d731addf76f960ac307b41a56de15e0b",
+        "solver_log_sha256": "3cd2514831c02e1db4ec3f29b028db443b8057c61c199251d99dbdf3d956f8a1",
+        "objective_tuple": [
+          3,
+          3,
+          24,
+          -12832
+        ],
+        "unique_schedule_hashes": 1,
+        "unique_solver_logs": 1,
+        "median_wall_ms": 152.88
+      },
+      "lahaina_1520__E1_nominal": {
+        "snapshot_id": "lahaina_20230808_1520HST",
+        "config": "E1_nominal",
+        "n_repeats": 5,
+        "last_repeat_cpu_stressed": true,
+        "all_identical": true,
+        "n_milp_calls_per_run": 3,
+        "mip_node_counts": [
+          1,
+          1,
+          1
+        ],
+        "schedule_sha256": "4ed7bba6adf3c6eb31e690fd8a3c2d6b2d0f4584122ff87517a0f2a2e6ae88d2",
+        "solver_log_sha256": "eba08711dbb48f45a2f84c11b16d129ba1315963a3d1104cbfc41ba1ff74dd18",
+        "objective_tuple": [
+          7,
+          6,
+          56,
+          -49060
+        ],
+        "unique_schedule_hashes": 1,
+        "unique_solver_logs": 1,
+        "median_wall_ms": 169.87
+      },
+      "lahaina_1520__E2_abort_safe_2x": {
+        "snapshot_id": "lahaina_20230808_1520HST",
+        "config": "E2_abort_safe_2x",
+        "n_repeats": 5,
+        "last_repeat_cpu_stressed": true,
+        "all_identical": true,
+        "n_milp_calls_per_run": 3,
+        "mip_node_counts": [
+          1,
+          1,
+          1
+        ],
+        "schedule_sha256": "9054490baa7085d881a829b4681c38203924fa7d41efdd5320ba466b08706d8a",
+        "solver_log_sha256": "7d815fac70409a501ba6c289ab849595eb4e25938748672246038ffcd5a0a907",
+        "objective_tuple": [
+          3,
+          3,
+          24,
+          -12870
+        ],
+        "unique_schedule_hashes": 1,
+        "unique_solver_logs": 1,
+        "median_wall_ms": 79.38
+      }
+    },
+    "wall_s": 37.66
+  },
+  "closed_loop_clean": {
+    "note": "Model output in simulated scenarios on reconstructed fire timing; received-only causal feeds, AST-audited zero clairvoyance, and verified hidden-future invariance. Note: open-loop E1/E2/E3 use frozen `verify_trips_on_td_world` which supplies a true-world detour oracle on blocked edges (optimistic baseline); `E3_green_causal_noreplan` provides an apples-to-apples zero-clairvoyance comparator.",
+    "ast_zero_clairvoyance_pass": true,
+    "ast_violations": [],
+    "hidden_future_invariance_all_pass": true,
+    "hidden_future_invariance": {
+      "camp_0830": {
+        "t_cut": 1800,
+        "ticks_checked": 6,
+        "orig_profiled_edges": 6700,
+        "mut_profiled_edges": 6725,
+        "pass": true,
+        "first_diff": null
+      },
+      "uiseong_1400": {
+        "t_cut": 1800,
+        "ticks_checked": 6,
+        "orig_profiled_edges": 27114,
+        "mut_profiled_edges": 27139,
+        "pass": true,
+        "first_diff": null
+      },
+      "lahaina_1500": {
+        "t_cut": 1800,
+        "ticks_checked": 6,
+        "orig_profiled_edges": 1068,
+        "mut_profiled_edges": 1093,
+        "pass": true,
+        "first_diff": null
+      },
+      "lahaina_1520": {
+        "t_cut": 1800,
+        "ticks_checked": 6,
+        "orig_profiled_edges": 1066,
+        "mut_profiled_edges": 1091,
+        "pass": true,
+        "first_diff": null
+      }
+    },
+    "cadence_s": 300,
+    "n_cal": 20,
+    "n_oos_per_snapshot": 10,
+    "feed_configs": {
+      "primary": {
+        "name": "received_only_partial_delayed",
+        "fire_coverage_frac": 0.5,
+        "fire_delay_s": 300,
+        "speed_sensor_stride": 2,
+        "speed_delay_s": 300,
+        "seed": 20261216,
+        "enable_replan": true
+      },
+      "van_and_arterial_only": {
+        "name": "van_and_arterial_only",
+        "fire_coverage_frac": 0.0,
+        "fire_delay_s": 300,
+        "speed_sensor_stride": 2,
+        "speed_delay_s": 300,
+        "seed": 20261216,
+        "enable_replan": true
+      },
+      "full_delayed": {
+        "name": "received_only_full_delayed",
+        "fire_coverage_frac": 1.0,
+        "fire_delay_s": 300,
+        "speed_sensor_stride": 2,
+        "speed_delay_s": 300,
+        "seed": 20261216,
+        "enable_replan": true
+      }
+    },
+    "pooled": {
+      "E1_default": {
+        "ze_worlds": 11,
+        "n_worlds": 40,
+        "ze_rate": 0.275,
+        "wilson_ci95": [
+          0.1611,
+          0.4284
+        ],
+        "entrapments": 50,
+        "mean_residents_per_world": 31.5,
+        "proactive_aborts": 0,
+        "reactive_aborts": 0,
+        "median_latency_ms": null,
+        "p95_latency_ms": null
+      },
+      "E2_default": {
+        "ze_worlds": 37,
+        "n_worlds": 40,
+        "ze_rate": 0.925,
+        "wilson_ci95": [
+          0.8014,
+          0.9742
+        ],
+        "entrapments": 3,
+        "mean_residents_per_world": 48.7,
+        "proactive_aborts": 0,
+        "reactive_aborts": 0,
+        "median_latency_ms": null,
+        "p95_latency_ms": null
+      },
+      "E3_default": {
+        "ze_worlds": 40,
+        "n_worlds": 40,
+        "ze_rate": 1.0,
+        "wilson_ci95": [
+          0.9124,
+          1.0
+        ],
+        "entrapments": 0,
+        "mean_residents_per_world": 48.0,
+        "proactive_aborts": 0,
+        "reactive_aborts": 0,
+        "median_latency_ms": null,
+        "p95_latency_ms": null
+      },
+      "CL_E3_default_primary": {
+        "ze_worlds": 34,
+        "n_worlds": 40,
+        "ze_rate": 0.85,
+        "wilson_ci95": [
+          0.7093,
+          0.9294
+        ],
+        "entrapments": 6,
+        "mean_residents_per_world": 34.3,
+        "proactive_aborts": 24,
+        "reactive_aborts": 2,
+        "median_latency_ms": 10.3,
+        "p95_latency_ms": 177.83
+      },
+      "CL_E3_default_van_art": {
+        "ze_worlds": 37,
+        "n_worlds": 40,
+        "ze_rate": 0.925,
+        "wilson_ci95": [
+          0.8014,
+          0.9742
+        ],
+        "entrapments": 4,
+        "mean_residents_per_world": 41.0,
+        "proactive_aborts": 8,
+        "reactive_aborts": 2,
+        "median_latency_ms": 0.68,
+        "p95_latency_ms": 122.55
+      },
+      "E1_green": {
+        "ze_worlds": 15,
+        "n_worlds": 40,
+        "ze_rate": 0.375,
+        "wilson_ci95": [
+          0.2422,
+          0.5297
+        ],
+        "entrapments": 42,
+        "mean_residents_per_world": 27.5,
+        "proactive_aborts": 0,
+        "reactive_aborts": 0,
+        "median_latency_ms": null,
+        "p95_latency_ms": null
+      },
+      "E2_green": {
+        "ze_worlds": 37,
+        "n_worlds": 40,
+        "ze_rate": 0.925,
+        "wilson_ci95": [
+          0.8014,
+          0.9742
+        ],
+        "entrapments": 3,
+        "mean_residents_per_world": 22.7,
+        "proactive_aborts": 0,
+        "reactive_aborts": 0,
+        "median_latency_ms": null,
+        "p95_latency_ms": null
+      },
+      "E3_green": {
+        "ze_worlds": 39,
+        "n_worlds": 40,
+        "ze_rate": 0.975,
+        "wilson_ci95": [
+          0.8712,
+          0.9956
+        ],
+        "entrapments": 1,
+        "mean_residents_per_world": 54.25,
+        "proactive_aborts": 0,
+        "reactive_aborts": 0,
+        "median_latency_ms": null,
+        "p95_latency_ms": null
+      },
+      "E3_green_causal_noreplan": {
+        "ze_worlds": 38,
+        "n_worlds": 40,
+        "ze_rate": 0.95,
+        "wilson_ci95": [
+          0.835,
+          0.9862
+        ],
+        "entrapments": 4,
+        "mean_residents_per_world": 54.25,
+        "proactive_aborts": 0,
+        "reactive_aborts": 2,
+        "median_latency_ms": 9.5,
+        "p95_latency_ms": 164.11
+      },
+      "CL_E3_green_primary": {
+        "ze_worlds": 34,
+        "n_worlds": 40,
+        "ze_rate": 0.85,
+        "wilson_ci95": [
+          0.7093,
+          0.9294
+        ],
+        "entrapments": 7,
+        "mean_residents_per_world": 41.92,
+        "proactive_aborts": 15,
+        "reactive_aborts": 2,
+        "median_latency_ms": 36.48,
+        "p95_latency_ms": 188.65
+      },
+      "CL_E3_green_van_art": {
+        "ze_worlds": 36,
+        "n_worlds": 40,
+        "ze_rate": 0.9,
+        "wilson_ci95": [
+          0.7695,
+          0.9604
+        ],
+        "entrapments": 5,
+        "mean_residents_per_world": 45.7,
+        "proactive_aborts": 8,
+        "reactive_aborts": 2,
+        "median_latency_ms": 0.82,
+        "p95_latency_ms": 121.23
+      },
+      "CL_E3_green_full_delayed": {
+        "ze_worlds": 35,
+        "n_worlds": 40,
+        "ze_rate": 0.875,
+        "wilson_ci95": [
+          0.7389,
+          0.9454
+        ],
+        "entrapments": 6,
+        "mean_residents_per_world": 39.33,
+        "proactive_aborts": 19,
+        "reactive_aborts": 2,
+        "median_latency_ms": 36.38,
+        "p95_latency_ms": 184.82
+      }
+    },
+    "per_snapshot": {
+      "camp_0830": {
+        "snapshot_id": "camp_20181108_0830PST",
+        "threatened_pool_n": 98,
+        "default_starts": [
+          9285,
+          10755
+        ],
+        "green_starts": [
+          11686,
+          10755
+        ],
+        "e3_holds": {
+          "348": 3600,
+          "346": 3600
+        },
+        "feed_audit_world0": {
+          "feed_name": "received_only_partial_delayed",
+          "speed_sensor_edges": 710,
+          "fire_report_edges_configured": 16651,
+          "total_edges": 32722,
+          "true_blocked_edges_by_end": 6184,
+          "received_blocked_edges_by_end": 2142,
+          "profiled_edges_in_d_td_real": 6700
+        },
+        "policies": {
+          "E1_default": {
+            "ze_worlds": 1,
+            "n_worlds": 10,
+            "ze_rate": 0.1,
+            "entrapments": 13,
+            "mean_residents": 12.0,
+            "proactive_aborts": 0,
+            "reactive_aborts": 0,
+            "median_latency_ms": null
+          },
+          "E2_default": {
+            "ze_worlds": 10,
+            "n_worlds": 10,
+            "ze_rate": 1.0,
+            "entrapments": 0,
+            "mean_residents": 64.0,
+            "proactive_aborts": 0,
+            "reactive_aborts": 0,
+            "median_latency_ms": null
+          },
+          "E3_default": {
+            "ze_worlds": 10,
+            "n_worlds": 10,
+            "ze_rate": 1.0,
+            "entrapments": 0,
+            "mean_residents": 60.0,
+            "proactive_aborts": 0,
+            "reactive_aborts": 0,
+            "median_latency_ms": null
+          },
+          "CL_E3_default_primary": {
+            "ze_worlds": 7,
+            "n_worlds": 10,
+            "ze_rate": 0.7,
+            "entrapments": 3,
+            "mean_residents": 39.2,
+            "proactive_aborts": 8,
+            "reactive_aborts": 2,
+            "median_latency_ms": 42.42
+          },
+          "CL_E3_default_van_art": {
+            "ze_worlds": 9,
+            "n_worlds": 10,
+            "ze_rate": 0.9,
+            "entrapments": 2,
+            "mean_residents": 58.4,
+            "proactive_aborts": 1,
+            "reactive_aborts": 2,
+            "median_latency_ms": 0.57
+          },
+          "E1_green": {
+            "ze_worlds": 1,
+            "n_worlds": 10,
+            "ze_rate": 0.1,
+            "entrapments": 15,
+            "mean_residents": 23.2,
+            "proactive_aborts": 0,
+            "reactive_aborts": 0,
+            "median_latency_ms": null
+          },
+          "E2_green": {
+            "ze_worlds": 10,
+            "n_worlds": 10,
+            "ze_rate": 1.0,
+            "entrapments": 0,
+            "mean_residents": 24.0,
+            "proactive_aborts": 0,
+            "reactive_aborts": 0,
+            "median_latency_ms": null
+          },
+          "E3_green": {
+            "ze_worlds": 10,
+            "n_worlds": 10,
+            "ze_rate": 1.0,
+            "entrapments": 0,
+            "mean_residents": 60.8,
+            "proactive_aborts": 0,
+            "reactive_aborts": 0,
+            "median_latency_ms": null
+          },
+          "E3_green_causal_noreplan": {
+            "ze_worlds": 9,
+            "n_worlds": 10,
+            "ze_rate": 0.9,
+            "entrapments": 2,
+            "mean_residents": 60.8,
+            "proactive_aborts": 0,
+            "reactive_aborts": 2,
+            "median_latency_ms": 43.11
+          },
+          "CL_E3_green_primary": {
+            "ze_worlds": 9,
+            "n_worlds": 10,
+            "ze_rate": 0.9,
+            "entrapments": 1,
+            "mean_residents": 51.2,
+            "proactive_aborts": 5,
+            "reactive_aborts": 2,
+            "median_latency_ms": 42.99
+          },
+          "CL_E3_green_van_art": {
+            "ze_worlds": 9,
+            "n_worlds": 10,
+            "ze_rate": 0.9,
+            "entrapments": 1,
+            "mean_residents": 60.8,
+            "proactive_aborts": 0,
+            "reactive_aborts": 2,
+            "median_latency_ms": 0.55
+          },
+          "CL_E3_green_full_delayed": {
+            "ze_worlds": 9,
+            "n_worlds": 10,
+            "ze_rate": 0.9,
+            "entrapments": 1,
+            "mean_residents": 48.8,
+            "proactive_aborts": 9,
+            "reactive_aborts": 2,
+            "median_latency_ms": 43.46
+          }
+        }
+      },
+      "uiseong_1400": {
+        "snapshot_id": "uiseong_fire_discs_20250325T0500Z_1400KST",
+        "threatened_pool_n": 24,
+        "default_starts": [
+          13953,
+          7176
+        ],
+        "green_starts": [
+          7176,
+          2584
+        ],
+        "e3_holds": {
+          "127": 3600,
+          "31": 3600
+        },
+        "feed_audit_world0": {
+          "feed_name": "received_only_partial_delayed",
+          "speed_sensor_edges": 1834,
+          "fire_report_edges_configured": 22793,
+          "total_edges": 43826,
+          "true_blocked_edges_by_end": 23805,
+          "received_blocked_edges_by_end": 10440,
+          "profiled_edges_in_d_td_real": 27114
+        },
+        "policies": {
+          "E1_default": {
+            "ze_worlds": 2,
+            "n_worlds": 10,
+            "ze_rate": 0.2,
+            "entrapments": 15,
+            "mean_residents": 23.6,
+            "proactive_aborts": 0,
+            "reactive_aborts": 0,
+            "median_latency_ms": null
+          },
+          "E2_default": {
+            "ze_worlds": 7,
+            "n_worlds": 10,
+            "ze_rate": 0.7,
+            "entrapments": 3,
+            "mean_residents": 34.8,
+            "proactive_aborts": 0,
+            "reactive_aborts": 0,
+            "median_latency_ms": null
+          },
+          "E3_default": {
+            "ze_worlds": 10,
+            "n_worlds": 10,
+            "ze_rate": 1.0,
+            "entrapments": 0,
+            "mean_residents": 28.0,
+            "proactive_aborts": 0,
+            "reactive_aborts": 0,
+            "median_latency_ms": null
+          },
+          "CL_E3_default_primary": {
+            "ze_worlds": 7,
+            "n_worlds": 10,
+            "ze_rate": 0.7,
+            "entrapments": 3,
+            "mean_residents": 22.8,
+            "proactive_aborts": 5,
+            "reactive_aborts": 0,
+            "median_latency_ms": 119.28
+          },
+          "CL_E3_default_van_art": {
+            "ze_worlds": 8,
+            "n_worlds": 10,
+            "ze_rate": 0.8,
+            "entrapments": 2,
+            "mean_residents": 25.6,
+            "proactive_aborts": 2,
+            "reactive_aborts": 0,
+            "median_latency_ms": 116.63
+          },
+          "E1_green": {
+            "ze_worlds": 3,
+            "n_worlds": 10,
+            "ze_rate": 0.3,
+            "entrapments": 14,
+            "mean_residents": 22.8,
+            "proactive_aborts": 0,
+            "reactive_aborts": 0,
+            "median_latency_ms": null
+          },
+          "E2_green": {
+            "ze_worlds": 7,
+            "n_worlds": 10,
+            "ze_rate": 0.7,
+            "entrapments": 3,
+            "mean_residents": 34.8,
+            "proactive_aborts": 0,
+            "reactive_aborts": 0,
+            "median_latency_ms": null
+          },
+          "E3_green": {
+            "ze_worlds": 10,
+            "n_worlds": 10,
+            "ze_rate": 1.0,
+            "entrapments": 0,
+            "mean_residents": 25.0,
+            "proactive_aborts": 0,
+            "reactive_aborts": 0,
+            "median_latency_ms": null
+          },
+          "E3_green_causal_noreplan": {
+            "ze_worlds": 10,
+            "n_worlds": 10,
+            "ze_rate": 1.0,
+            "entrapments": 0,
+            "mean_residents": 25.0,
+            "proactive_aborts": 0,
+            "reactive_aborts": 0,
+            "median_latency_ms": 120.34
+          },
+          "CL_E3_green_primary": {
+            "ze_worlds": 6,
+            "n_worlds": 10,
+            "ze_rate": 0.6,
+            "entrapments": 4,
+            "mean_residents": 20.9,
+            "proactive_aborts": 5,
+            "reactive_aborts": 0,
+            "median_latency_ms": 119.91
+          },
+          "CL_E3_green_van_art": {
+            "ze_worlds": 8,
+            "n_worlds": 10,
+            "ze_rate": 0.8,
+            "entrapments": 2,
+            "mean_residents": 23.2,
+            "proactive_aborts": 2,
+            "reactive_aborts": 0,
+            "median_latency_ms": 116.78
+          },
+          "CL_E3_green_full_delayed": {
+            "ze_worlds": 7,
+            "n_worlds": 10,
+            "ze_rate": 0.7,
+            "entrapments": 3,
+            "mean_residents": 21.3,
+            "proactive_aborts": 5,
+            "reactive_aborts": 0,
+            "median_latency_ms": 120.77
+          }
+        }
+      },
+      "lahaina_1500": {
+        "snapshot_id": "lahaina_20230808_1500HST",
+        "threatened_pool_n": 39,
+        "default_starts": [
+          2553,
+          2315
+        ],
+        "green_starts": [
+          583,
+          1413
+        ],
+        "e3_holds": {
+          "62": 3600,
+          "59": 3600
+        },
+        "feed_audit_world0": {
+          "feed_name": "received_only_partial_delayed",
+          "speed_sensor_edges": 652,
+          "fire_report_edges_configured": 4261,
+          "total_edges": 7878,
+          "true_blocked_edges_by_end": 1000,
+          "received_blocked_edges_by_end": 545,
+          "profiled_edges_in_d_td_real": 1068
+        },
+        "policies": {
+          "E1_default": {
+            "ze_worlds": 5,
+            "n_worlds": 10,
+            "ze_rate": 0.5,
+            "entrapments": 10,
+            "mean_residents": 69.6,
+            "proactive_aborts": 0,
+            "reactive_aborts": 0,
+            "median_latency_ms": null
+          },
+          "E2_default": {
+            "ze_worlds": 10,
+            "n_worlds": 10,
+            "ze_rate": 1.0,
+            "entrapments": 0,
+            "mean_residents": 72.0,
+            "proactive_aborts": 0,
+            "reactive_aborts": 0,
+            "median_latency_ms": null
+          },
+          "E3_default": {
+            "ze_worlds": 10,
+            "n_worlds": 10,
+            "ze_rate": 1.0,
+            "entrapments": 0,
+            "mean_residents": 80.0,
+            "proactive_aborts": 0,
+            "reactive_aborts": 0,
+            "median_latency_ms": null
+          },
+          "CL_E3_default_primary": {
+            "ze_worlds": 10,
+            "n_worlds": 10,
+            "ze_rate": 1.0,
+            "entrapments": 0,
+            "mean_residents": 53.6,
+            "proactive_aborts": 8,
+            "reactive_aborts": 0,
+            "median_latency_ms": 7.86
+          },
+          "CL_E3_default_van_art": {
+            "ze_worlds": 10,
+            "n_worlds": 10,
+            "ze_rate": 1.0,
+            "entrapments": 0,
+            "mean_residents": 56.0,
+            "proactive_aborts": 5,
+            "reactive_aborts": 0,
+            "median_latency_ms": 0.27
+          },
+          "E1_green": {
+            "ze_worlds": 6,
+            "n_worlds": 10,
+            "ze_rate": 0.6,
+            "entrapments": 4,
+            "mean_residents": 38.4,
+            "proactive_aborts": 0,
+            "reactive_aborts": 0,
+            "median_latency_ms": null
+          },
+          "E2_green": {
+            "ze_worlds": 10,
+            "n_worlds": 10,
+            "ze_rate": 1.0,
+            "entrapments": 0,
+            "mean_residents": 16.0,
+            "proactive_aborts": 0,
+            "reactive_aborts": 0,
+            "median_latency_ms": null
+          },
+          "E3_green": {
+            "ze_worlds": 9,
+            "n_worlds": 10,
+            "ze_rate": 0.9,
+            "entrapments": 1,
+            "mean_residents": 115.2,
+            "proactive_aborts": 0,
+            "reactive_aborts": 0,
+            "median_latency_ms": null
+          },
+          "E3_green_causal_noreplan": {
+            "ze_worlds": 9,
+            "n_worlds": 10,
+            "ze_rate": 0.9,
+            "entrapments": 2,
+            "mean_residents": 115.2,
+            "proactive_aborts": 0,
+            "reactive_aborts": 0,
+            "median_latency_ms": 0.3
+          },
+          "CL_E3_green_primary": {
+            "ze_worlds": 9,
+            "n_worlds": 10,
+            "ze_rate": 0.9,
+            "entrapments": 2,
+            "mean_residents": 79.6,
+            "proactive_aborts": 5,
+            "reactive_aborts": 0,
+            "median_latency_ms": 7.86
+          },
+          "CL_E3_green_van_art": {
+            "ze_worlds": 9,
+            "n_worlds": 10,
+            "ze_rate": 0.9,
+            "entrapments": 2,
+            "mean_residents": 82.8,
+            "proactive_aborts": 6,
+            "reactive_aborts": 0,
+            "median_latency_ms": 0.28
+          },
+          "CL_E3_green_full_delayed": {
+            "ze_worlds": 9,
+            "n_worlds": 10,
+            "ze_rate": 0.9,
+            "entrapments": 2,
+            "mean_residents": 71.2,
+            "proactive_aborts": 5,
+            "reactive_aborts": 0,
+            "median_latency_ms": 8.04
+          }
+        }
+      },
+      "lahaina_1520": {
+        "snapshot_id": "lahaina_20230808_1520HST",
+        "threatened_pool_n": 28,
+        "default_starts": [
+          2553,
+          2315
+        ],
+        "green_starts": [
+          583,
+          1413
+        ],
+        "e3_holds": {
+          "40": 3600,
+          "37": 3600
+        },
+        "feed_audit_world0": {
+          "feed_name": "received_only_partial_delayed",
+          "speed_sensor_edges": 652,
+          "fire_report_edges_configured": 4261,
+          "total_edges": 7878,
+          "true_blocked_edges_by_end": 1000,
+          "received_blocked_edges_by_end": 414,
+          "profiled_edges_in_d_td_real": 1066
+        },
+        "policies": {
+          "E1_default": {
+            "ze_worlds": 3,
+            "n_worlds": 10,
+            "ze_rate": 0.3,
+            "entrapments": 12,
+            "mean_residents": 20.8,
+            "proactive_aborts": 0,
+            "reactive_aborts": 0,
+            "median_latency_ms": null
+          },
+          "E2_default": {
+            "ze_worlds": 10,
+            "n_worlds": 10,
+            "ze_rate": 1.0,
+            "entrapments": 0,
+            "mean_residents": 24.0,
+            "proactive_aborts": 0,
+            "reactive_aborts": 0,
+            "median_latency_ms": null
+          },
+          "E3_default": {
+            "ze_worlds": 10,
+            "n_worlds": 10,
+            "ze_rate": 1.0,
+            "entrapments": 0,
+            "mean_residents": 24.0,
+            "proactive_aborts": 0,
+            "reactive_aborts": 0,
+            "median_latency_ms": null
+          },
+          "CL_E3_default_primary": {
+            "ze_worlds": 10,
+            "n_worlds": 10,
+            "ze_rate": 1.0,
+            "entrapments": 0,
+            "mean_residents": 21.6,
+            "proactive_aborts": 3,
+            "reactive_aborts": 0,
+            "median_latency_ms": 7.69
+          },
+          "CL_E3_default_van_art": {
+            "ze_worlds": 10,
+            "n_worlds": 10,
+            "ze_rate": 1.0,
+            "entrapments": 0,
+            "mean_residents": 24.0,
+            "proactive_aborts": 0,
+            "reactive_aborts": 0,
+            "median_latency_ms": 7.13
+          },
+          "E1_green": {
+            "ze_worlds": 5,
+            "n_worlds": 10,
+            "ze_rate": 0.5,
+            "entrapments": 9,
+            "mean_residents": 25.6,
+            "proactive_aborts": 0,
+            "reactive_aborts": 0,
+            "median_latency_ms": null
+          },
+          "E2_green": {
+            "ze_worlds": 10,
+            "n_worlds": 10,
+            "ze_rate": 1.0,
+            "entrapments": 0,
+            "mean_residents": 16.0,
+            "proactive_aborts": 0,
+            "reactive_aborts": 0,
+            "median_latency_ms": null
+          },
+          "E3_green": {
+            "ze_worlds": 10,
+            "n_worlds": 10,
+            "ze_rate": 1.0,
+            "entrapments": 0,
+            "mean_residents": 16.0,
+            "proactive_aborts": 0,
+            "reactive_aborts": 0,
+            "median_latency_ms": null
+          },
+          "E3_green_causal_noreplan": {
+            "ze_worlds": 10,
+            "n_worlds": 10,
+            "ze_rate": 1.0,
+            "entrapments": 0,
+            "mean_residents": 16.0,
+            "proactive_aborts": 0,
+            "reactive_aborts": 0,
+            "median_latency_ms": 7.58
+          },
+          "CL_E3_green_primary": {
+            "ze_worlds": 10,
+            "n_worlds": 10,
+            "ze_rate": 1.0,
+            "entrapments": 0,
+            "mean_residents": 16.0,
+            "proactive_aborts": 0,
+            "reactive_aborts": 0,
+            "median_latency_ms": 7.59
+          },
+          "CL_E3_green_van_art": {
+            "ze_worlds": 10,
+            "n_worlds": 10,
+            "ze_rate": 1.0,
+            "entrapments": 0,
+            "mean_residents": 16.0,
+            "proactive_aborts": 0,
+            "reactive_aborts": 0,
+            "median_latency_ms": 7.27
+          },
+          "CL_E3_green_full_delayed": {
+            "ze_worlds": 10,
+            "n_worlds": 10,
+            "ze_rate": 1.0,
+            "entrapments": 0,
+            "mean_residents": 16.0,
+            "proactive_aborts": 0,
+            "reactive_aborts": 0,
+            "median_latency_ms": 7.72
+          }
+        }
+      }
+    },
+    "verdict_P1B_1_ast": "PASS",
+    "verdict_P1B_1b_hidden_future_invariance": "PASS",
+    "verdict_P1B_2_default_primary": "FAIL",
+    "verdict_P1B_2_green_primary": "FAIL",
+    "verdict_P1B_2_default_van_art": "PASS",
+    "verdict_P1B_2_green_van_art": "PASS",
+    "verdict_P1B_2_green_full_delayed": "FAIL",
+    "wall_s": 480.44
+  }
+}

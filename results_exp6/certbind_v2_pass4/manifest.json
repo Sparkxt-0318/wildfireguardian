@@ -1,0 +1,158 @@
+{
+  "manifest_version": "certbind-v2",
+  "certificates": {
+    "uiseong_1400_pass4_civ_v6415": {
+      "manifest_version": "certbind-v2",
+      "cert_id": "uiseong_1400_pass4_civ_v6415",
+      "graph_canonical_sha256": "691c9237a59a71d2a0aca1f895cdfab6089125ecbdf54fca16417f7a60fe0fc7",
+      "defended_d_td_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "meta_ensemble_sha256": "e89fa582c7d11388091e0726166c5ec488e6340bc316e3fc47b335904d159c37",
+      "source_files": [
+        {
+          "path_rel": "/Users/jp/wildfireguardian-forecast/research/kcf-replay/fire_discs.json",
+          "sha256": "ad417ad6640b01685e75950cf95cc8beefaa6b9c27823235f7547962d0b8743b"
+        },
+        {
+          "path_rel": "/Users/jp/wildfireguardian-forecast/data/routing/graphs/uiseong_andong_2025/graph.json",
+          "sha256": "8c37e5b6440608bc07de71be89dd02fb4d75f7176b4aed9c54df80ecd3de1afc"
+        }
+      ]
+    },
+    "uiseong_1400_pass4_civ_v5143": {
+      "manifest_version": "certbind-v2",
+      "cert_id": "uiseong_1400_pass4_civ_v5143",
+      "graph_canonical_sha256": "691c9237a59a71d2a0aca1f895cdfab6089125ecbdf54fca16417f7a60fe0fc7",
+      "defended_d_td_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "meta_ensemble_sha256": "e88d5c2d14af8800df18595a8e7aa79e77ec0971189720b33f17745a4e0e3dfe",
+      "source_files": [
+        {
+          "path_rel": "/Users/jp/wildfireguardian-forecast/research/kcf-replay/fire_discs.json",
+          "sha256": "ad417ad6640b01685e75950cf95cc8beefaa6b9c27823235f7547962d0b8743b"
+        },
+        {
+          "path_rel": "/Users/jp/wildfireguardian-forecast/data/routing/graphs/uiseong_andong_2025/graph.json",
+          "sha256": "8c37e5b6440608bc07de71be89dd02fb4d75f7176b4aed9c54df80ecd3de1afc"
+        }
+      ]
+    },
+    "uiseong_1400_pass4_civ_v6114": {
+      "manifest_version": "certbind-v2",
+      "cert_id": "uiseong_1400_pass4_civ_v6114",
+      "graph_canonical_sha256": "691c9237a59a71d2a0aca1f895cdfab6089125ecbdf54fca16417f7a60fe0fc7",
+      "defended_d_td_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "meta_ensemble_sha256": "6c48adb3568f3020d32d344158c759a1f15417961c8c8c4866c84d10a0a56028",
+      "source_files": [
+        {
+          "path_rel": "/Users/jp/wildfireguardian-forecast/research/kcf-replay/fire_discs.json",
+          "sha256": "ad417ad6640b01685e75950cf95cc8beefaa6b9c27823235f7547962d0b8743b"
+        },
+        {
+          "path_rel": "/Users/jp/wildfireguardian-forecast/data/routing/graphs/uiseong_andong_2025/graph.json",
+          "sha256": "8c37e5b6440608bc07de71be89dd02fb4d75f7176b4aed9c54df80ecd3de1afc"
+        }
+      ]
+    },
+    "uiseong_1400_pass4_van_v14831": {
+      "manifest_version": "certbind-v2",
+      "cert_id": "uiseong_1400_pass4_van_v14831",
+      "graph_canonical_sha256": "6368c48f38f911da053c0f0eb2e991cf532907f7cf40dabc04b783a4b5c612d4",
+      "defended_d_td_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "meta_ensemble_sha256": "159ea6158a550b92edb46093a5c5c67bc0ffcbcca6c3635200c3aa227722623f",
+      "source_files": [
+        {
+          "path_rel": "/Users/jp/wildfireguardian-forecast/research/kcf-replay/fire_discs.json",
+          "sha256": "ad417ad6640b01685e75950cf95cc8beefaa6b9c27823235f7547962d0b8743b"
+        },
+        {
+          "path_rel": "/Users/jp/wildfireguardian-forecast/data/routing/graphs/uiseong_andong_2025/graph.json",
+          "sha256": "8c37e5b6440608bc07de71be89dd02fb4d75f7176b4aed9c54df80ecd3de1afc"
+        }
+      ]
+    },
+    "uiseong_1400_pass4_van_v6415": {
+      "manifest_version": "certbind-v2",
+      "cert_id": "uiseong_1400_pass4_van_v6415",
+      "graph_canonical_sha256": "0274afa798efdc27a1ab5c12344b6f75235edbfcd31d29d10ce2f146868e5242",
+      "defended_d_td_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "meta_ensemble_sha256": "546f211500b7aab64a342534b4431128a18e42f48d15b53c1fa66579938e9525",
+      "source_files": [
+        {
+          "path_rel": "/Users/jp/wildfireguardian-forecast/research/kcf-replay/fire_discs.json",
+          "sha256": "ad417ad6640b01685e75950cf95cc8beefaa6b9c27823235f7547962d0b8743b"
+        },
+        {
+          "path_rel": "/Users/jp/wildfireguardian-forecast/data/routing/graphs/uiseong_andong_2025/graph.json",
+          "sha256": "8c37e5b6440608bc07de71be89dd02fb4d75f7176b4aed9c54df80ecd3de1afc"
+        }
+      ]
+    },
+    "uiseong_1400_pass4_van_v5143": {
+      "manifest_version": "certbind-v2",
+      "cert_id": "uiseong_1400_pass4_van_v5143",
+      "graph_canonical_sha256": "0274afa798efdc27a1ab5c12344b6f75235edbfcd31d29d10ce2f146868e5242",
+      "defended_d_td_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "meta_ensemble_sha256": "b0f5dd59012afd6d719ae62f9fb1bc63cedc61e318285bc9d5e328797c018632",
+      "source_files": [
+        {
+          "path_rel": "/Users/jp/wildfireguardian-forecast/research/kcf-replay/fire_discs.json",
+          "sha256": "ad417ad6640b01685e75950cf95cc8beefaa6b9c27823235f7547962d0b8743b"
+        },
+        {
+          "path_rel": "/Users/jp/wildfireguardian-forecast/data/routing/graphs/uiseong_andong_2025/graph.json",
+          "sha256": "8c37e5b6440608bc07de71be89dd02fb4d75f7176b4aed9c54df80ecd3de1afc"
+        }
+      ]
+    },
+    "uiseong_1400_pass4_eng_v14831": {
+      "manifest_version": "certbind-v2",
+      "cert_id": "uiseong_1400_pass4_eng_v14831",
+      "graph_canonical_sha256": "96f2282db6b38fabdfbc9cc3a4874fed0434f5a97cf11232fa7ebc18f7388488",
+      "defended_d_td_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "meta_ensemble_sha256": "3a74dbc7f5716fa8ac092016cdee45ddbe8b2871f382f0dcc15ef1da196c645c",
+      "source_files": [
+        {
+          "path_rel": "/Users/jp/wildfireguardian-forecast/research/kcf-replay/fire_discs.json",
+          "sha256": "ad417ad6640b01685e75950cf95cc8beefaa6b9c27823235f7547962d0b8743b"
+        },
+        {
+          "path_rel": "/Users/jp/wildfireguardian-forecast/data/routing/graphs/uiseong_andong_2025/graph.json",
+          "sha256": "8c37e5b6440608bc07de71be89dd02fb4d75f7176b4aed9c54df80ecd3de1afc"
+        }
+      ]
+    },
+    "uiseong_1400_pass4_eng_v9094": {
+      "manifest_version": "certbind-v2",
+      "cert_id": "uiseong_1400_pass4_eng_v9094",
+      "graph_canonical_sha256": "eee2738d64614e2182dce2517cb4f39898c87e622f1afa3ee0673b12585358d5",
+      "defended_d_td_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "meta_ensemble_sha256": "b851cfc8c1c883013431af13d2dfcddc025c47e2fcf916f70b7d2dfce33b0552",
+      "source_files": [
+        {
+          "path_rel": "/Users/jp/wildfireguardian-forecast/research/kcf-replay/fire_discs.json",
+          "sha256": "ad417ad6640b01685e75950cf95cc8beefaa6b9c27823235f7547962d0b8743b"
+        },
+        {
+          "path_rel": "/Users/jp/wildfireguardian-forecast/data/routing/graphs/uiseong_andong_2025/graph.json",
+          "sha256": "8c37e5b6440608bc07de71be89dd02fb4d75f7176b4aed9c54df80ecd3de1afc"
+        }
+      ]
+    },
+    "uiseong_1400_pass4_eng_v6415": {
+      "manifest_version": "certbind-v2",
+      "cert_id": "uiseong_1400_pass4_eng_v6415",
+      "graph_canonical_sha256": "eee2738d64614e2182dce2517cb4f39898c87e622f1afa3ee0673b12585358d5",
+      "defended_d_td_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "meta_ensemble_sha256": "80b406930dff2d6f38562c5ba5325d60f4ebc43cfc8fdb48d5e39fc1697cec4c",
+      "source_files": [
+        {
+          "path_rel": "/Users/jp/wildfireguardian-forecast/research/kcf-replay/fire_discs.json",
+          "sha256": "ad417ad6640b01685e75950cf95cc8beefaa6b9c27823235f7547962d0b8743b"
+        },
+        {
+          "path_rel": "/Users/jp/wildfireguardian-forecast/data/routing/graphs/uiseong_andong_2025/graph.json",
+          "sha256": "8c37e5b6440608bc07de71be89dd02fb4d75f7176b4aed9c54df80ecd3de1afc"
+        }
+      ]
+    }
+  }
+}

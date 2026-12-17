@@ -1,0 +1,726 @@
+{
+  "protocol": "results_exp6/PROTOCOL_EXP6_REVIEW_SOLVER.md",
+  "note": "Model output in retrospective replay scenarios on read-only inputs.",
+  "phase_c1_hazard_memory_v2": {
+    "summary": {
+      "total_prev_blocked_outage_ticks": 34188,
+      "v1_total_mono_violations": 3,
+      "v2_total_mono_violations": 0,
+      "v2_total_block_mono_violations": 0,
+      "v2_total_silent_false_open": 0,
+      "v2_total_cap_violations": 0,
+      "v2_total_stale_ticks": 19536,
+      "v2_total_stale_review_flagged": 19536,
+      "v2_total_projection_events": 359
+    },
+    "yeongdeok_2510_mode2_60m_trace": [
+      {
+        "sid": "yeongdeok_2025:2510",
+        "t_kst": "2025-03-25 18:50 KST",
+        "in_outage": false,
+        "raw_p": {
+          "CIV": 0.994831,
+          "VAN": 0.999082,
+          "ENG": 0.999907
+        },
+        "v1_p": {
+          "CIV": 0.994831,
+          "VAN": 0.999082,
+          "ENG": 0.999907
+        },
+        "v1_status": {
+          "CIV": "OPEN",
+          "VAN": "OPEN",
+          "ENG": "OPEN"
+        },
+        "v2_p": {
+          "CIV": 0.994831,
+          "VAN": 0.999082,
+          "ENG": 0.999907
+        },
+        "v2_status": {
+          "CIV": "OPEN",
+          "VAN": "OPEN",
+          "ENG": "OPEN"
+        },
+        "v2_review": {
+          "CIV": false,
+          "VAN": false,
+          "ENG": false
+        }
+      },
+      {
+        "sid": "yeongdeok_2025:2510",
+        "t_kst": "2025-03-25 19:00 KST",
+        "in_outage": true,
+        "raw_p": {
+          "CIV": 0.347878,
+          "VAN": 0.658352,
+          "ENG": 0.99626
+        },
+        "v1_p": {
+          "CIV": 0.347878,
+          "VAN": 0.658352,
+          "ENG": 0.99626
+        },
+        "v1_status": {
+          "CIV": "BLOCKED",
+          "VAN": "OPEN",
+          "ENG": "OPEN"
+        },
+        "v2_p": {
+          "CIV": 0.347878,
+          "VAN": 0.658352,
+          "ENG": 0.99626
+        },
+        "v2_status": {
+          "CIV": "BLOCKED",
+          "VAN": "OPEN",
+          "ENG": "OPEN"
+        },
+        "v2_review": {
+          "CIV": false,
+          "VAN": false,
+          "ENG": false
+        }
+      },
+      {
+        "sid": "yeongdeok_2025:2510",
+        "t_kst": "2025-03-25 19:10 KST",
+        "in_outage": true,
+        "raw_p": {
+          "CIV": 0.001564,
+          "VAN": 0.005997,
+          "ENG": 0.036427
+        },
+        "v1_p": {
+          "CIV": 0.2,
+          "VAN": 0.22,
+          "ENG": 0.036427
+        },
+        "v1_status": {
+          "CIV": "PERSISTENT_HAZARD",
+          "VAN": "PERSISTENT_HAZARD",
+          "ENG": "BLOCKED"
+        },
+        "v2_p": {
+          "CIV": 0.036427,
+          "VAN": 0.036427,
+          "ENG": 0.036427
+        },
+        "v2_status": {
+          "CIV": "PERSISTENT_HAZARD",
+          "VAN": "PERSISTENT_HAZARD",
+          "ENG": "BLOCKED"
+        },
+        "v2_review": {
+          "CIV": true,
+          "VAN": true,
+          "ENG": false
+        }
+      },
+      {
+        "sid": "yeongdeok_2025:2510",
+        "t_kst": "2025-03-25 19:20 KST",
+        "in_outage": true,
+        "raw_p": {
+          "CIV": 0.999859,
+          "VAN": 0.999975,
+          "ENG": 0.999997
+        },
+        "v1_p": {
+          "CIV": 0.2,
+          "VAN": 0.22,
+          "ENG": 0.25
+        },
+        "v1_status": {
+          "CIV": "PERSISTENT_HAZARD",
+          "VAN": "PERSISTENT_HAZARD",
+          "ENG": "PERSISTENT_HAZARD"
+        },
+        "v2_p": {
+          "CIV": 0.2,
+          "VAN": 0.22,
+          "ENG": 0.25
+        },
+        "v2_status": {
+          "CIV": "PERSISTENT_HAZARD",
+          "VAN": "PERSISTENT_HAZARD",
+          "ENG": "PERSISTENT_HAZARD"
+        },
+        "v2_review": {
+          "CIV": true,
+          "VAN": true,
+          "ENG": true
+        }
+      }
+    ],
+    "korea_full_26h_non_blackout": {
+      "n_cells": 386,
+      "n_ticks": 157,
+      "mono_violations": 0,
+      "block_mono_violations": 0,
+      "projection_events": 56,
+      "civ_corridors_detected_12": 12
+    },
+    "determinism_mode2_60m": {
+      "camp_run1_sha256": "badafa828dd6753e3a1dd2425caefb62589aea814e341a05f9e88458ed6faa22",
+      "camp_run2_sha256": "badafa828dd6753e3a1dd2425caefb62589aea814e341a05f9e88458ed6faa22",
+      "camp_match": true,
+      "korea_run1_sha256": "c65a3bf288d37e1c3a86bf191114e3ba05885d29aa76b3c4582194ddf39d889b",
+      "korea_run2_sha256": "c65a3bf288d37e1c3a86bf191114e3ba05885d29aa76b3c4582194ddf39d889b",
+      "korea_match": true
+    },
+    "scenarios": {
+      "camp_mode1_30m": {
+        "v1_frozen": {
+          "prev_blocked_outage_ticks": 1146,
+          "silent_false_open": 0,
+          "cap_violations": 0,
+          "mono_violations": 0,
+          "block_mono_violations": 0,
+          "stale_ticks": 0,
+          "stale_review_flagged": 0,
+          "mono_examples": []
+        },
+        "v2_lattice": {
+          "prev_blocked_outage_ticks": 1146,
+          "silent_false_open": 0,
+          "cap_violations": 0,
+          "mono_violations": 0,
+          "block_mono_violations": 0,
+          "stale_ticks": 0,
+          "stale_review_flagged": 0,
+          "mono_examples": [],
+          "projection_events": 21,
+          "projection_clamps_by_class": {
+            "CIV": 19,
+            "VAN": 16,
+            "ENG": 0
+          },
+          "sha256_digest": null
+        }
+      },
+      "korea_mode1_30m": {
+        "v1_frozen": {
+          "prev_blocked_outage_ticks": 1296,
+          "silent_false_open": 0,
+          "cap_violations": 0,
+          "mono_violations": 0,
+          "block_mono_violations": 0,
+          "stale_ticks": 0,
+          "stale_review_flagged": 0,
+          "mono_examples": []
+        },
+        "v2_lattice": {
+          "prev_blocked_outage_ticks": 1296,
+          "silent_false_open": 0,
+          "cap_violations": 0,
+          "mono_violations": 0,
+          "block_mono_violations": 0,
+          "stale_ticks": 0,
+          "stale_review_flagged": 0,
+          "mono_examples": [],
+          "projection_events": 41,
+          "projection_clamps_by_class": {
+            "CIV": 33,
+            "VAN": 32,
+            "ENG": 0
+          },
+          "sha256_digest": null
+        }
+      },
+      "camp_mode1_60m": {
+        "v1_frozen": {
+          "prev_blocked_outage_ticks": 2292,
+          "silent_false_open": 0,
+          "cap_violations": 0,
+          "mono_violations": 0,
+          "block_mono_violations": 0,
+          "stale_ticks": 1146,
+          "stale_review_flagged": 1146,
+          "mono_examples": []
+        },
+        "v2_lattice": {
+          "prev_blocked_outage_ticks": 2292,
+          "silent_false_open": 0,
+          "cap_violations": 0,
+          "mono_violations": 0,
+          "block_mono_violations": 0,
+          "stale_ticks": 1146,
+          "stale_review_flagged": 1146,
+          "mono_examples": [],
+          "projection_events": 20,
+          "projection_clamps_by_class": {
+            "CIV": 18,
+            "VAN": 17,
+            "ENG": 0
+          },
+          "sha256_digest": null
+        }
+      },
+      "korea_mode1_60m": {
+        "v1_frozen": {
+          "prev_blocked_outage_ticks": 2592,
+          "silent_false_open": 0,
+          "cap_violations": 0,
+          "mono_violations": 0,
+          "block_mono_violations": 0,
+          "stale_ticks": 1296,
+          "stale_review_flagged": 1296,
+          "mono_examples": []
+        },
+        "v2_lattice": {
+          "prev_blocked_outage_ticks": 2592,
+          "silent_false_open": 0,
+          "cap_violations": 0,
+          "mono_violations": 0,
+          "block_mono_violations": 0,
+          "stale_ticks": 1296,
+          "stale_review_flagged": 1296,
+          "mono_examples": [],
+          "projection_events": 41,
+          "projection_clamps_by_class": {
+            "CIV": 33,
+            "VAN": 32,
+            "ENG": 0
+          },
+          "sha256_digest": null
+        }
+      },
+      "camp_mode1_120m": {
+        "v1_frozen": {
+          "prev_blocked_outage_ticks": 4584,
+          "silent_false_open": 0,
+          "cap_violations": 0,
+          "mono_violations": 0,
+          "block_mono_violations": 0,
+          "stale_ticks": 3438,
+          "stale_review_flagged": 3438,
+          "mono_examples": []
+        },
+        "v2_lattice": {
+          "prev_blocked_outage_ticks": 4584,
+          "silent_false_open": 0,
+          "cap_violations": 0,
+          "mono_violations": 0,
+          "block_mono_violations": 0,
+          "stale_ticks": 3438,
+          "stale_review_flagged": 3438,
+          "mono_examples": [],
+          "projection_events": 17,
+          "projection_clamps_by_class": {
+            "CIV": 16,
+            "VAN": 14,
+            "ENG": 0
+          },
+          "sha256_digest": null
+        }
+      },
+      "korea_mode1_120m": {
+        "v1_frozen": {
+          "prev_blocked_outage_ticks": 5184,
+          "silent_false_open": 0,
+          "cap_violations": 0,
+          "mono_violations": 0,
+          "block_mono_violations": 0,
+          "stale_ticks": 3888,
+          "stale_review_flagged": 3888,
+          "mono_examples": []
+        },
+        "v2_lattice": {
+          "prev_blocked_outage_ticks": 5184,
+          "silent_false_open": 0,
+          "cap_violations": 0,
+          "mono_violations": 0,
+          "block_mono_violations": 0,
+          "stale_ticks": 3888,
+          "stale_review_flagged": 3888,
+          "mono_examples": [],
+          "projection_events": 38,
+          "projection_clamps_by_class": {
+            "CIV": 30,
+            "VAN": 29,
+            "ENG": 0
+          },
+          "sha256_digest": null
+        }
+      },
+      "camp_mode2_30m": {
+        "v1_frozen": {
+          "prev_blocked_outage_ticks": 1146,
+          "silent_false_open": 0,
+          "cap_violations": 0,
+          "mono_violations": 0,
+          "block_mono_violations": 0,
+          "stale_ticks": 0,
+          "stale_review_flagged": 0,
+          "mono_examples": []
+        },
+        "v2_lattice": {
+          "prev_blocked_outage_ticks": 1146,
+          "silent_false_open": 0,
+          "cap_violations": 0,
+          "mono_violations": 0,
+          "block_mono_violations": 0,
+          "stale_ticks": 0,
+          "stale_review_flagged": 0,
+          "mono_examples": [],
+          "projection_events": 21,
+          "projection_clamps_by_class": {
+            "CIV": 19,
+            "VAN": 16,
+            "ENG": 0
+          },
+          "sha256_digest": null
+        }
+      },
+      "korea_mode2_30m": {
+        "v1_frozen": {
+          "prev_blocked_outage_ticks": 1296,
+          "silent_false_open": 0,
+          "cap_violations": 0,
+          "mono_violations": 1,
+          "block_mono_violations": 0,
+          "stale_ticks": 0,
+          "stale_review_flagged": 0,
+          "mono_examples": [
+            {
+              "sid": "yeongdeok_2025:2510",
+              "t_s": 1742897400.0,
+              "CIV": 0.2,
+              "VAN": 0.22,
+              "ENG": 0.036427
+            }
+          ]
+        },
+        "v2_lattice": {
+          "prev_blocked_outage_ticks": 1296,
+          "silent_false_open": 0,
+          "cap_violations": 0,
+          "mono_violations": 0,
+          "block_mono_violations": 0,
+          "stale_ticks": 0,
+          "stale_review_flagged": 0,
+          "mono_examples": [],
+          "projection_events": 42,
+          "projection_clamps_by_class": {
+            "CIV": 34,
+            "VAN": 33,
+            "ENG": 0
+          },
+          "sha256_digest": null
+        }
+      },
+      "camp_mode2_60m": {
+        "v1_frozen": {
+          "prev_blocked_outage_ticks": 2292,
+          "silent_false_open": 0,
+          "cap_violations": 0,
+          "mono_violations": 0,
+          "block_mono_violations": 0,
+          "stale_ticks": 1146,
+          "stale_review_flagged": 1146,
+          "mono_examples": []
+        },
+        "v2_lattice": {
+          "prev_blocked_outage_ticks": 2292,
+          "silent_false_open": 0,
+          "cap_violations": 0,
+          "mono_violations": 0,
+          "block_mono_violations": 0,
+          "stale_ticks": 1146,
+          "stale_review_flagged": 1146,
+          "mono_examples": [],
+          "projection_events": 20,
+          "projection_clamps_by_class": {
+            "CIV": 18,
+            "VAN": 17,
+            "ENG": 0
+          },
+          "sha256_digest": "badafa828dd6753e3a1dd2425caefb62589aea814e341a05f9e88458ed6faa22"
+        }
+      },
+      "korea_mode2_60m": {
+        "v1_frozen": {
+          "prev_blocked_outage_ticks": 2592,
+          "silent_false_open": 0,
+          "cap_violations": 0,
+          "mono_violations": 1,
+          "block_mono_violations": 0,
+          "stale_ticks": 1296,
+          "stale_review_flagged": 1296,
+          "mono_examples": [
+            {
+              "sid": "yeongdeok_2025:2510",
+              "t_s": 1742897400.0,
+              "CIV": 0.2,
+              "VAN": 0.22,
+              "ENG": 0.036427
+            }
+          ]
+        },
+        "v2_lattice": {
+          "prev_blocked_outage_ticks": 2592,
+          "silent_false_open": 0,
+          "cap_violations": 0,
+          "mono_violations": 0,
+          "block_mono_violations": 0,
+          "stale_ticks": 1296,
+          "stale_review_flagged": 1296,
+          "mono_examples": [],
+          "projection_events": 42,
+          "projection_clamps_by_class": {
+            "CIV": 34,
+            "VAN": 33,
+            "ENG": 0
+          },
+          "sha256_digest": "c65a3bf288d37e1c3a86bf191114e3ba05885d29aa76b3c4582194ddf39d889b"
+        }
+      },
+      "camp_mode2_120m": {
+        "v1_frozen": {
+          "prev_blocked_outage_ticks": 4584,
+          "silent_false_open": 0,
+          "cap_violations": 0,
+          "mono_violations": 0,
+          "block_mono_violations": 0,
+          "stale_ticks": 3438,
+          "stale_review_flagged": 3438,
+          "mono_examples": []
+        },
+        "v2_lattice": {
+          "prev_blocked_outage_ticks": 4584,
+          "silent_false_open": 0,
+          "cap_violations": 0,
+          "mono_violations": 0,
+          "block_mono_violations": 0,
+          "stale_ticks": 3438,
+          "stale_review_flagged": 3438,
+          "mono_examples": [],
+          "projection_events": 17,
+          "projection_clamps_by_class": {
+            "CIV": 16,
+            "VAN": 14,
+            "ENG": 0
+          },
+          "sha256_digest": null
+        }
+      },
+      "korea_mode2_120m": {
+        "v1_frozen": {
+          "prev_blocked_outage_ticks": 5184,
+          "silent_false_open": 0,
+          "cap_violations": 0,
+          "mono_violations": 1,
+          "block_mono_violations": 0,
+          "stale_ticks": 3888,
+          "stale_review_flagged": 3888,
+          "mono_examples": [
+            {
+              "sid": "yeongdeok_2025:2510",
+              "t_s": 1742897400.0,
+              "CIV": 0.2,
+              "VAN": 0.22,
+              "ENG": 0.036427
+            }
+          ]
+        },
+        "v2_lattice": {
+          "prev_blocked_outage_ticks": 5184,
+          "silent_false_open": 0,
+          "cap_violations": 0,
+          "mono_violations": 0,
+          "block_mono_violations": 0,
+          "stale_ticks": 3888,
+          "stale_review_flagged": 3888,
+          "mono_examples": [],
+          "projection_events": 39,
+          "projection_clamps_by_class": {
+            "CIV": 31,
+            "VAN": 30,
+            "ENG": 0
+          },
+          "sha256_digest": null
+        }
+      }
+    },
+    "verdict_C_1": "PASS",
+    "verdict_C_1_checks": {
+      "v1_reproduces_3_inversions": true,
+      "v2_zero_prob_mono_violations": true,
+      "v2_zero_block_mono_violations": true,
+      "v2_zero_silent_false_open": true,
+      "v2_zero_burnout_cap_violations": true,
+      "v2_100pct_stale_human_review": true,
+      "v2_deterministic_replay_sha256": true
+    },
+    "wall_s": 201.62
+  },
+  "phase_c3_pass4_p3_coupling": {
+    "snapshot": "2025-03-25T05:00:00+00:00",
+    "tau_block": 0.5,
+    "n_unique_cells_evaluated": 1656,
+    "n_ticks": 49,
+    "n_edges": 43826,
+    "n_villages": 84,
+    "cell_prob_mono_violations": 0,
+    "edge_tblock_mono_violations": 0,
+    "edges_blocked_within_H": {
+      "CIV": 42133,
+      "VAN": 42127,
+      "ENG": 42083
+    },
+    "edges_strictly_separated": {
+      "T_CIV_lt_T_VAN": 6289,
+      "T_VAN_lt_T_ENG": 4162,
+      "T_CIV_lt_T_ENG": 8754
+    },
+    "villages_baseline_feasible": {
+      "CIV": 37,
+      "VAN": 52,
+      "ENG": 53
+    },
+    "village_leaveby_mono_violations": 0,
+    "memory_projection_events": 81,
+    "certbind_v2": {
+      "n_exported": 9,
+      "n_valid_entry_time": 9,
+      "n_valid_continuous_occupancy": 0,
+      "manifest_path": "results_exp6/certbind_v2_pass4/manifest.json",
+      "certificates": [
+        {
+          "cert_id": "uiseong_1400_pass4_civ_v6415",
+          "vehicle_class": "CIV",
+          "tier": "TIER_0_BASELINE",
+          "village": 6415,
+          "corridor_holds": {},
+          "size_kb": 278.5,
+          "cli_entry_valid": true,
+          "cli_entry_ms": 444.17,
+          "cli_entry_headline": "[VALID] uiseong_1400_pass4_civ_v6415.cert_v2.json.xz",
+          "cli_entry_detail": "PASS (iv): Diagnosis cause independently confirmed (OPEN_TIER0).",
+          "cli_continuous_valid": false
+        },
+        {
+          "cert_id": "uiseong_1400_pass4_civ_v5143",
+          "vehicle_class": "CIV",
+          "tier": "TIER_0_BASELINE",
+          "village": 5143,
+          "corridor_holds": {},
+          "size_kb": 280.2,
+          "cli_entry_valid": true,
+          "cli_entry_ms": 428.54,
+          "cli_entry_headline": "[VALID] uiseong_1400_pass4_civ_v5143.cert_v2.json.xz",
+          "cli_entry_detail": "PASS (iv): Diagnosis cause independently confirmed (OPEN_TIER0).",
+          "cli_continuous_valid": false
+        },
+        {
+          "cert_id": "uiseong_1400_pass4_civ_v6114",
+          "vehicle_class": "CIV",
+          "tier": "TIER_0_BASELINE",
+          "village": 6114,
+          "corridor_holds": {},
+          "size_kb": 278.5,
+          "cli_entry_valid": true,
+          "cli_entry_ms": 450.0,
+          "cli_entry_headline": "[VALID] uiseong_1400_pass4_civ_v6114.cert_v2.json.xz",
+          "cli_entry_detail": "PASS (iv): Diagnosis cause independently confirmed (OPEN_TIER0).",
+          "cli_continuous_valid": false
+        },
+        {
+          "cert_id": "uiseong_1400_pass4_van_v14831",
+          "vehicle_class": "VAN",
+          "tier": "TIER_1_FOREST_PASS4",
+          "village": 14831,
+          "corridor_holds": {
+            "325": 15
+          },
+          "size_kb": 282.2,
+          "cli_entry_valid": true,
+          "cli_entry_ms": 578.3,
+          "cli_entry_headline": "[VALID] uiseong_1400_pass4_van_v14831.cert_v2.json.xz",
+          "cli_entry_detail": "PASS (iv): Diagnosis cause independently confirmed (CAUSE_FIRE_HOLDABLE).",
+          "cli_continuous_valid": false
+        },
+        {
+          "cert_id": "uiseong_1400_pass4_van_v6415",
+          "vehicle_class": "VAN",
+          "tier": "TIER_0_BASELINE",
+          "village": 6415,
+          "corridor_holds": {},
+          "size_kb": 281.5,
+          "cli_entry_valid": true,
+          "cli_entry_ms": 450.41,
+          "cli_entry_headline": "[VALID] uiseong_1400_pass4_van_v6415.cert_v2.json.xz",
+          "cli_entry_detail": "PASS (iv): Diagnosis cause independently confirmed (OPEN_TIER0).",
+          "cli_continuous_valid": false
+        },
+        {
+          "cert_id": "uiseong_1400_pass4_van_v5143",
+          "vehicle_class": "VAN",
+          "tier": "TIER_0_BASELINE",
+          "village": 5143,
+          "corridor_holds": {},
+          "size_kb": 281.3,
+          "cli_entry_valid": true,
+          "cli_entry_ms": 431.88,
+          "cli_entry_headline": "[VALID] uiseong_1400_pass4_van_v5143.cert_v2.json.xz",
+          "cli_entry_detail": "PASS (iv): Diagnosis cause independently confirmed (OPEN_TIER0).",
+          "cli_continuous_valid": false
+        },
+        {
+          "cert_id": "uiseong_1400_pass4_eng_v14831",
+          "vehicle_class": "ENG",
+          "tier": "TIER_1_FOREST_PASS4",
+          "village": 14831,
+          "corridor_holds": {
+            "325": 15
+          },
+          "size_kb": 284.2,
+          "cli_entry_valid": true,
+          "cli_entry_ms": 589.65,
+          "cli_entry_headline": "[VALID] uiseong_1400_pass4_eng_v14831.cert_v2.json.xz",
+          "cli_entry_detail": "PASS (iv): Diagnosis cause independently confirmed (CAUSE_FIRE_HOLDABLE).",
+          "cli_continuous_valid": false
+        },
+        {
+          "cert_id": "uiseong_1400_pass4_eng_v9094",
+          "vehicle_class": "ENG",
+          "tier": "TIER_0_BASELINE",
+          "village": 9094,
+          "corridor_holds": {},
+          "size_kb": 282.4,
+          "cli_entry_valid": true,
+          "cli_entry_ms": 433.09,
+          "cli_entry_headline": "[VALID] uiseong_1400_pass4_eng_v9094.cert_v2.json.xz",
+          "cli_entry_detail": "PASS (iv): Diagnosis cause independently confirmed (OPEN_TIER0).",
+          "cli_continuous_valid": false
+        },
+        {
+          "cert_id": "uiseong_1400_pass4_eng_v6415",
+          "vehicle_class": "ENG",
+          "tier": "TIER_0_BASELINE",
+          "village": 6415,
+          "corridor_holds": {},
+          "size_kb": 283.5,
+          "cli_entry_valid": true,
+          "cli_entry_ms": 436.45,
+          "cli_entry_headline": "[VALID] uiseong_1400_pass4_eng_v6415.cert_v2.json.xz",
+          "cli_entry_detail": "PASS (iv): Diagnosis cause independently confirmed (OPEN_TIER0).",
+          "cli_continuous_valid": false
+        }
+      ]
+    },
+    "verdict_C_3": "PASS",
+    "verdict_C_3_checks": {
+      "cell_mono_violations_0": true,
+      "edge_tblock_mono_violations_0": true,
+      "village_leaveby_mono_violations_0": true,
+      "at_least_9_certs_exported": true,
+      "all_certs_valid_certbind_v2": true
+    },
+    "wall_s": 71.38
+  },
+  "wall_s": 273.04
+}
