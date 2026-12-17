@@ -1,0 +1,407 @@
+{
+  "fire": "uiseong_2025",
+  "no_modis": false,
+  "mask": 4,
+  "code": "M04_0100",
+  "name": "[L3]",
+  "flags": {
+    "L1": false,
+    "L2": false,
+    "L3": true,
+    "L4": false
+  },
+  "layer_status": {
+    "L3": {
+      "loaded": true,
+      "has_mid": false,
+      "mid_datetime_utc": null
+    }
+  },
+  "l1_stats": {
+    "active": false
+  },
+  "n_fire_detections": 5138,
+  "primary_civ": {
+    "observed_detection": {
+      "TP": 12,
+      "FN": 0,
+      "FP": 64,
+      "TN": 100,
+      "n_pos": 12,
+      "n_neg": 164,
+      "fnr": 0.0,
+      "recall": 1.0,
+      "recall_ci95": [
+        0.7575,
+        1.0
+      ],
+      "fnr_ci95": [
+        0.0,
+        0.2425
+      ],
+      "fpr": 0.3902,
+      "specificity": 0.6098,
+      "specificity_ci95": [
+        0.5334,
+        0.6811
+      ],
+      "precision": 0.1579,
+      "f1": 0.2727
+    },
+    "at_recorded_exact": 11,
+    "det_exp_8": 8,
+    "det_loc_4": 4,
+    "det_loc_tight_4": 4,
+    "exp_fb_all8_h": 69.17,
+    "exp_fb_dedup3_h": 17.67,
+    "loc_fb_all4_h": 3.67,
+    "unobserved_pos": 0,
+    "unobserved_neg": 0,
+    "calibration_all": {
+      "n": 176,
+      "n_passable": 164,
+      "n_blocked": 12,
+      "brier": 0.29983,
+      "brier_passable": 0.31567,
+      "brier_blocked": 0.08333,
+      "balanced_brier": 0.1995,
+      "ece": 0.32942,
+      "bins": [
+        {
+          "bin": "[0.0, 0.2)",
+          "count": 52,
+          "mean_p_passable": 0.003,
+          "empirical_passable_rate": 0.7885,
+          "abs_gap": 0.7855
+        },
+        {
+          "bin": "[0.2, 0.4)",
+          "count": 16,
+          "mean_p_passable": 0.3035,
+          "empirical_passable_rate": 1.0,
+          "abs_gap": 0.6965
+        },
+        {
+          "bin": "[0.4, 0.6)",
+          "count": 11,
+          "mean_p_passable": 0.474,
+          "empirical_passable_rate": 1.0,
+          "abs_gap": 0.526
+        },
+        {
+          "bin": "[0.6, 0.8)",
+          "count": 0,
+          "mean_p_passable": null,
+          "empirical_passable_rate": null,
+          "abs_gap": null
+        },
+        {
+          "bin": "[0.8, 1.0]",
+          "count": 97,
+          "mean_p_passable": 0.9918,
+          "empirical_passable_rate": 0.9897,
+          "abs_gap": 0.0021
+        }
+      ]
+    },
+    "calibration_observed_only": {
+      "n": 176,
+      "n_passable": 164,
+      "n_blocked": 12,
+      "brier": 0.29983,
+      "brier_passable": 0.31567,
+      "brier_blocked": 0.08333,
+      "balanced_brier": 0.1995,
+      "ece": 0.32942,
+      "bins": [
+        {
+          "bin": "[0.0, 0.2)",
+          "count": 52,
+          "mean_p_passable": 0.003,
+          "empirical_passable_rate": 0.7885,
+          "abs_gap": 0.7855
+        },
+        {
+          "bin": "[0.2, 0.4)",
+          "count": 16,
+          "mean_p_passable": 0.3035,
+          "empirical_passable_rate": 1.0,
+          "abs_gap": 0.6965
+        },
+        {
+          "bin": "[0.4, 0.6)",
+          "count": 11,
+          "mean_p_passable": 0.474,
+          "empirical_passable_rate": 1.0,
+          "abs_gap": 0.526
+        },
+        {
+          "bin": "[0.6, 0.8)",
+          "count": 0,
+          "mean_p_passable": null,
+          "empirical_passable_rate": null,
+          "abs_gap": null
+        },
+        {
+          "bin": "[0.8, 1.0]",
+          "count": 97,
+          "mean_p_passable": 0.9918,
+          "empirical_passable_rate": 0.9897,
+          "abs_gap": 0.0021
+        }
+      ]
+    }
+  },
+  "classes": {
+    "CIV": {
+      "TP": 12,
+      "FN": 0,
+      "FP": 64,
+      "TN": 100,
+      "n_pos": 12,
+      "n_neg": 164,
+      "fnr": 0.0,
+      "recall": 1.0,
+      "recall_ci95": [
+        0.7575,
+        1.0
+      ],
+      "fnr_ci95": [
+        0.0,
+        0.2425
+      ],
+      "fpr": 0.3902,
+      "specificity": 0.6098,
+      "specificity_ci95": [
+        0.5334,
+        0.6811
+      ],
+      "precision": 0.1579,
+      "f1": 0.2727
+    },
+    "VAN": {
+      "TP": 11,
+      "FN": 1,
+      "FP": 40,
+      "TN": 124,
+      "n_pos": 12,
+      "n_neg": 164,
+      "fnr": 0.0833,
+      "recall": 0.9167,
+      "recall_ci95": [
+        0.6461,
+        0.9851
+      ],
+      "fnr_ci95": [
+        0.0149,
+        0.3539
+      ],
+      "fpr": 0.2439,
+      "specificity": 0.7561,
+      "specificity_ci95": [
+        0.685,
+        0.8155
+      ],
+      "precision": 0.2157,
+      "f1": 0.3492
+    },
+    "ENG": {
+      "TP": 11,
+      "FN": 1,
+      "FP": 40,
+      "TN": 124,
+      "n_pos": 12,
+      "n_neg": 164,
+      "fnr": 0.0833,
+      "recall": 0.9167,
+      "recall_ci95": [
+        0.6461,
+        0.9851
+      ],
+      "fnr_ci95": [
+        0.0149,
+        0.3539
+      ],
+      "fpr": 0.2439,
+      "specificity": 0.7561,
+      "specificity_ci95": [
+        0.685,
+        0.8155
+      ],
+      "precision": 0.2157,
+      "f1": 0.3492
+    }
+  },
+  "per_road_civ": {
+    "RD1": {
+      "is_expressway": true,
+      "detected": true,
+      "blocked_at_rec": true,
+      "detected_tight": false,
+      "lead_min": 300.0,
+      "pre_fb_h": 6.5,
+      "p_passable_at_rec": 0.0,
+      "dom_mech_at_rec": "HEAT_CONV"
+    },
+    "RD2": {
+      "is_expressway": true,
+      "detected": true,
+      "blocked_at_rec": true,
+      "detected_tight": false,
+      "lead_min": 390.0,
+      "pre_fb_h": 8.0,
+      "p_passable_at_rec": 0.0,
+      "dom_mech_at_rec": "HEAT_CONV"
+    },
+    "RD3": {
+      "is_expressway": true,
+      "detected": true,
+      "blocked_at_rec": true,
+      "detected_tight": true,
+      "lead_min": 110.0,
+      "pre_fb_h": 3.17,
+      "p_passable_at_rec": 0.0,
+      "dom_mech_at_rec": "HEAT_CONV"
+    },
+    "RD4": {
+      "is_expressway": true,
+      "detected": true,
+      "blocked_at_rec": true,
+      "detected_tight": false,
+      "lead_min": 170.0,
+      "pre_fb_h": 4.17,
+      "p_passable_at_rec": 0.0001,
+      "dom_mech_at_rec": "HEAT_RAD"
+    },
+    "RD5": {
+      "is_expressway": true,
+      "detected": true,
+      "blocked_at_rec": true,
+      "detected_tight": false,
+      "lead_min": 450.0,
+      "pre_fb_h": 9.0,
+      "p_passable_at_rec": 0.0,
+      "dom_mech_at_rec": "HEAT_CONV"
+    },
+    "RD6": {
+      "is_expressway": true,
+      "detected": true,
+      "blocked_at_rec": true,
+      "detected_tight": false,
+      "lead_min": 690.0,
+      "pre_fb_h": 13.0,
+      "p_passable_at_rec": 0.0,
+      "dom_mech_at_rec": "HEAT_CONV"
+    },
+    "RD7": {
+      "is_expressway": true,
+      "detected": true,
+      "blocked_at_rec": true,
+      "detected_tight": false,
+      "lead_min": 410.0,
+      "pre_fb_h": 8.17,
+      "p_passable_at_rec": 0.0,
+      "dom_mech_at_rec": "HEAT_CONV"
+    },
+    "RD8": {
+      "is_expressway": true,
+      "detected": true,
+      "blocked_at_rec": false,
+      "detected_tight": false,
+      "lead_min": 1005.0,
+      "pre_fb_h": 17.17,
+      "p_passable_at_rec": 1.0,
+      "dom_mech_at_rec": "NONE"
+    },
+    "RD9": {
+      "is_expressway": false,
+      "detected": true,
+      "blocked_at_rec": true,
+      "detected_tight": true,
+      "lead_min": 59.0,
+      "pre_fb_h": 1.0,
+      "p_passable_at_rec": 0.0,
+      "dom_mech_at_rec": "HEAT_CONV"
+    },
+    "RD10": {
+      "is_expressway": false,
+      "detected": true,
+      "blocked_at_rec": true,
+      "detected_tight": true,
+      "lead_min": 45.0,
+      "pre_fb_h": 0.83,
+      "p_passable_at_rec": 0.0,
+      "dom_mech_at_rec": "HEAT_CONV"
+    },
+    "RD11": {
+      "is_expressway": false,
+      "detected": true,
+      "blocked_at_rec": true,
+      "detected_tight": true,
+      "lead_min": 48.0,
+      "pre_fb_h": 0.83,
+      "p_passable_at_rec": 0.0,
+      "dom_mech_at_rec": "HEAT_CONV"
+    },
+    "RD12": {
+      "is_expressway": false,
+      "detected": true,
+      "blocked_at_rec": true,
+      "detected_tight": true,
+      "lead_min": 54.0,
+      "pre_fb_h": 1.0,
+      "p_passable_at_rec": 0.0,
+      "dom_mech_at_rec": "HEAT_CONV"
+    }
+  },
+  "lead_time": {
+    "n_detected": 12,
+    "n_missed": 0,
+    "n_early": 12,
+    "n_late": 0,
+    "median_min": 235.0,
+    "mean_min": 310.92,
+    "p05_min": 46.65,
+    "p95_min": 831.75,
+    "median_positive_lag_s": 60
+  },
+  "lead_time_local_4": {
+    "n_detected": 4,
+    "n_missed": 0,
+    "n_early": 4,
+    "n_late": 0,
+    "median_min": 51.0,
+    "mean_min": 51.5,
+    "p05_min": 45.45,
+    "p95_min": 58.25,
+    "median_positive_lag_s": 60
+  },
+  "dominant_mechanisms_civ": {
+    "HEAT_CONV": 10,
+    "HEAT_RAD": 1,
+    "DEBRIS_POST": 1
+  },
+  "diagnostics": {
+    "m_ros_med": 1.0,
+    "m_ros_min": 1.0,
+    "m_ros_max": 1.0,
+    "vh_med_m": 15.0,
+    "digest_civ": "aec74178a4ee3030"
+  },
+  "class_monotonicity_violations": 0,
+  "compute": {
+    "ingest_preprocess_s": 0.0929,
+    "update_latency": {
+      "n_updates": 157,
+      "med_ms": 171.053,
+      "mean_ms": 184.206,
+      "p95_ms": 508.841,
+      "max_ms": 875.325
+    },
+    "peak_rss_mb": 532.28,
+    "tracemalloc_peak_mb": 16.26,
+    "disk_cache_total_mb": 4.093,
+    "disk_cache_base_mb": 0.616,
+    "disk_cache_delta_mb": 3.478
+  }
+}

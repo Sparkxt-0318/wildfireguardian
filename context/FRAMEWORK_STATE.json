@@ -1,7 +1,7 @@
 {
   "project_name": "WildfireGuardian",
   "subtitle": "Evacuation-Centered Multi-Agency Decision Framework Grounded in Environmental Mapping",
-  "last_updated": "2026-12-17 17:45 KST",
+  "last_updated": "2026-12-18 02:58 KST",
   "focus_statement": "Primary focus: mathematically certified assisted wildfire evacuation for elderly and non-driving residents, grounded in environmental mapping (geostationary satellite sensing, Korean forest stand/terrain fuel physics, and multi-biome hazard modeling).",
   "nodes": [
     {
@@ -18,11 +18,13 @@
         { "label": "Geostationary + VIIRS Korea RD1-RD12", "value": "0/12 late (25 to 66.5 min early)", "detail": "Eliminated polar VIIRS 640 min afternoon gap that missed RD9/RD10 and lagged RD11/RD12 by +365 to +371 min." },
         { "label": "Geostationary + VIIRS Camp Fire", "value": "12.8% late (down from 64.0%)", "detail": "Median 138 min early across 189/195 matched roads vs. polar VIIRS median +50 min late." },
         { "label": "Korean Stand & Slope Mapping", "value": "99.5% Uiseong slopes > 20 deg", "detail": "Integrated Won et al. (2006) Uiseong surface fuels + Song et al. (2026) Korean Pinus densiflora crown biomass/CBH." },
-        { "label": "Historical Data Pipeline (firewitness)", "value": "4,343 verified / 0.21% placebo FP", "detail": "42 min median earlier GOES fire-start label (45/240 fires); 2.66M FPA FOD cleaned in 7.9 min (F1 0.91)." }
+        { "label": "Historical Data Pipeline (firewitness)", "value": "4,343 verified / 0.21% placebo FP", "detail": "42 min median earlier GOES fire-start label (45/240 fires); 2.66M FPA FOD cleaned in 7.9 min (F1 0.91)." },
+        { "label": "2^4 Satellite-Layer Ablation (Exp. Branch)", "value": "FNR 0.1135 -> 0.0175 (M03 [L1*+L2*])", "detail": "3-fire pooled (n=229; Camp+Uiseong+Lahaina, satellite-only, zero NIST leakage): -22 FN (26->4, -84.6%); raw C07/C14 bridged audited 55-min GOES-16 FDCC dropout (15:17-16:02Z, 24->4 FN, burnovers 16->23/23); GK-2A 2-min lifted Uiseong RD9-RD12 median lead 51->106 min; 0/32,469 detections >10 km; 0 silent false-OPEN across 36 blackout scenarios. Core defaults unchanged." }
       ],
       "metrics_failed_or_weak": [
         { "label": "SMOKE CNN Spread Model (RETIRED)", "value": "Lost to 'no new burn' on 6/6 US fires", "detail": "Dec 4 audit showed Wapiti vs. FARSITE did not use equal inputs; retired from routing core." },
-        { "label": "NIFoS Operational Schema", "value": "No real sample file yet", "detail": "Logged in NEEDS.md; router stays forecast-agnostic rather than inventing an unverified NIFoS schema." }
+        { "label": "NIFoS Operational Schema", "value": "No real sample file yet", "detail": "Logged in NEEDS.md; router stays forecast-agnostic rather than inventing an unverified NIFoS schema." },
+        { "label": "Satellite-Only Over-Blocking & Missing Keys", "value": "Camp FP 20->23/23; L3 0 FN / L4* -0.0036", "detail": "2 km GOES footprints push Camp satellite-only specificity 0.13->0.00 and Lahaina control FP 10->16 under M03; SMAP/ECOSTRESS/NGFS/GK-2A L2 FF used open-access proxies (keys.env empty, logged in NEEDS.md); L3 SAR & L4* canopy/TVDI dropped/deferred for normal accuracy." }
       ],
       "limitations_blockers": [
         "No live NIFoS (산불확산예측시스템) operational output file sample yet (tracked in NEEDS.md).",
@@ -33,7 +35,10 @@
         { "label": "Real-Event Data Loader", "path": "src/data_loader.py", "type": "code" },
         { "label": "Lahaina 3rd-Biome Loader", "path": "src/lahaina_loader.py", "type": "code" },
         { "label": "Missing Data Log", "path": "NEEDS.md", "type": "report" },
-        { "label": "Source Citation Audit", "path": "REFERENCES_CHECK.md", "type": "report" }
+        { "label": "Source Citation Audit", "path": "REFERENCES_CHECK.md", "type": "report" },
+        { "label": "2^4 Satellite-Layer Ablation Report", "path": "results_sat_ablation/ablation_summary.md", "type": "report" },
+        { "label": "Ablation Figure 1: Pareto Frontier", "path": "results_sat_ablation/figures/fig1_pareto_frontier.png", "type": "figure" },
+        { "label": "Ablation Figure 2: Factorial Heatmap", "path": "results_sat_ablation/figures/fig2_factorial_heatmap.png", "type": "figure" }
       ]
     },
     {
@@ -196,7 +201,8 @@
         { "label": "Ideas & Dead-End Trials Ledger", "path": "context/IDEAS_AND_TRIALS.md", "type": "report" },
         { "label": "Claude Creek Fire Run Log", "path": "context/runs/2026-12-17_1432_claude_creek-tign-test1.md", "type": "report" },
         { "label": "Codex Latest Column-Transfer Log", "path": "context/runs/2026-12-16_2028_codex_column-transfer.md", "type": "report" },
-        { "label": "2018-2026 Gap & Software Strategy", "path": "RESEARCH_GAP_AND_SOFTWARE_STRATEGY_2026-12-08.md", "type": "report" }
+        { "label": "2018-2026 Gap & Software Strategy", "path": "RESEARCH_GAP_AND_SOFTWARE_STRATEGY_2026-12-08.md", "type": "report" },
+        { "label": "2^4 Satellite-Layer Ablation Run Log", "path": "context/runs/2026-12-18_0258_antigravity_sat-layer-ablation.md", "type": "report" }
       ]
     }
   ]

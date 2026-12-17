@@ -1,0 +1,57 @@
+{
+  "lahaina_fdcc": {
+    "cached": true,
+    "file_bytes": 3980
+  },
+  "eaton_fdcc": {
+    "cached": true,
+    "file_bytes": 15070
+  },
+  "eaton_fdcm2": {
+    "cached": true,
+    "file_bytes": 41740
+  },
+  "lahaina_g18_radc": {
+    "collection": "mpc:goes-cmi",
+    "sat": "G18",
+    "dt_range": "2023-08-09T00:00:00Z/2023-08-09T06:00:00Z",
+    "n_scans_listed": 72,
+    "n_scans_ok": 72,
+    "patch_shape": [
+      72,
+      28,
+      26
+    ],
+    "max_t_mir_k": 406.39,
+    "file_bytes": 125296
+  },
+  "camp_g16_radc": {
+    "collection": "mpc:goes-cmi",
+    "sat": "G16",
+    "dt_range": "2018-11-08T13:30:00Z/2018-11-08T20:00:00Z",
+    "n_scans_listed": 78,
+    "n_scans_ok": 78,
+    "patch_shape": [
+      78,
+      33,
+      31
+    ],
+    "max_t_mir_k": 411.86,
+    "file_bytes": 142857
+  },
+  "uiseong_gk2a": {
+    "bucket": "noaa-gk2a-pds",
+    "product": "AMI/L1B/LA",
+    "cadence_s": 120,
+    "n_scans_listed": 166,
+    "n_scans_ok": 166,
+    "patch_shape": [
+      166,
+      31,
+      58
+    ],
+    "max_t_mir_k": 400.06,
+    "file_bytes": 1104996
+  },
+  "fetched_utc": "2026-12-17T17:23:27.747575+00:00"
+}

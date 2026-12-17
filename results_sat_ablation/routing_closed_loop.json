@@ -1,0 +1,1897 @@
+{
+  "note": "Simulated closed-loop routing (CausalClosedLoopControllerV2) coupled to each config's empirical (recall, median_positive_lag_s). Strictly model output in simulated scenarios.",
+  "n_cal": 20,
+  "n_oos_per_snapshot": 10,
+  "snapshots": [
+    "camp_0830",
+    "uiseong_1400",
+    "lahaina_1500"
+  ],
+  "no_replan_pooled": {
+    "green": {
+      "ze": 28,
+      "n": 30,
+      "ent": 4,
+      "res": 2010.0,
+      "mean_residents": 67.0
+    },
+    "default": {
+      "ze": 29,
+      "n": 30,
+      "ent": 1,
+      "res": 1680.0,
+      "mean_residents": 56.0
+    }
+  },
+  "pooled_by_mask": {
+    "M00_0000": {
+      "mask": 0,
+      "name": "Baseline []",
+      "default": {
+        "ze": 29,
+        "n": 30,
+        "ent": 1,
+        "res": 1664.0,
+        "pro_ab": 1,
+        "rea_ab": 1,
+        "replans": 65,
+        "mean_residents": 55.47
+      },
+      "green": {
+        "ze": 28,
+        "n": 30,
+        "ent": 3,
+        "res": 1982.0,
+        "pro_ab": 0,
+        "rea_ab": 1,
+        "replans": 67,
+        "mean_residents": 66.07
+      }
+    },
+    "M01_0001": {
+      "mask": 1,
+      "name": "[L1]",
+      "default": {
+        "ze": 29,
+        "n": 30,
+        "ent": 1,
+        "res": 1664.0,
+        "pro_ab": 1,
+        "rea_ab": 1,
+        "replans": 65,
+        "mean_residents": 55.47
+      },
+      "green": {
+        "ze": 28,
+        "n": 30,
+        "ent": 3,
+        "res": 1982.0,
+        "pro_ab": 0,
+        "rea_ab": 1,
+        "replans": 67,
+        "mean_residents": 66.07
+      }
+    },
+    "M02_0010": {
+      "mask": 2,
+      "name": "[L2]",
+      "default": {
+        "ze": 29,
+        "n": 30,
+        "ent": 1,
+        "res": 1664.0,
+        "pro_ab": 1,
+        "rea_ab": 1,
+        "replans": 65,
+        "mean_residents": 55.47
+      },
+      "green": {
+        "ze": 28,
+        "n": 30,
+        "ent": 3,
+        "res": 1982.0,
+        "pro_ab": 0,
+        "rea_ab": 1,
+        "replans": 67,
+        "mean_residents": 66.07
+      }
+    },
+    "M03_0011": {
+      "mask": 3,
+      "name": "[L1+L2]",
+      "default": {
+        "ze": 29,
+        "n": 30,
+        "ent": 1,
+        "res": 1664.0,
+        "pro_ab": 1,
+        "rea_ab": 1,
+        "replans": 65,
+        "mean_residents": 55.47
+      },
+      "green": {
+        "ze": 28,
+        "n": 30,
+        "ent": 3,
+        "res": 1982.0,
+        "pro_ab": 0,
+        "rea_ab": 1,
+        "replans": 67,
+        "mean_residents": 66.07
+      }
+    },
+    "M04_0100": {
+      "mask": 4,
+      "name": "[L3]",
+      "default": {
+        "ze": 29,
+        "n": 30,
+        "ent": 1,
+        "res": 1664.0,
+        "pro_ab": 1,
+        "rea_ab": 1,
+        "replans": 65,
+        "mean_residents": 55.47
+      },
+      "green": {
+        "ze": 28,
+        "n": 30,
+        "ent": 3,
+        "res": 1982.0,
+        "pro_ab": 0,
+        "rea_ab": 1,
+        "replans": 67,
+        "mean_residents": 66.07
+      }
+    },
+    "M05_0101": {
+      "mask": 5,
+      "name": "[L1+L3]",
+      "default": {
+        "ze": 29,
+        "n": 30,
+        "ent": 1,
+        "res": 1664.0,
+        "pro_ab": 1,
+        "rea_ab": 1,
+        "replans": 65,
+        "mean_residents": 55.47
+      },
+      "green": {
+        "ze": 28,
+        "n": 30,
+        "ent": 3,
+        "res": 1982.0,
+        "pro_ab": 0,
+        "rea_ab": 1,
+        "replans": 67,
+        "mean_residents": 66.07
+      }
+    },
+    "M06_0110": {
+      "mask": 6,
+      "name": "[L2+L3]",
+      "default": {
+        "ze": 29,
+        "n": 30,
+        "ent": 1,
+        "res": 1664.0,
+        "pro_ab": 1,
+        "rea_ab": 1,
+        "replans": 65,
+        "mean_residents": 55.47
+      },
+      "green": {
+        "ze": 28,
+        "n": 30,
+        "ent": 3,
+        "res": 1982.0,
+        "pro_ab": 0,
+        "rea_ab": 1,
+        "replans": 67,
+        "mean_residents": 66.07
+      }
+    },
+    "M07_0111": {
+      "mask": 7,
+      "name": "[L1+L2+L3]",
+      "default": {
+        "ze": 29,
+        "n": 30,
+        "ent": 1,
+        "res": 1664.0,
+        "pro_ab": 1,
+        "rea_ab": 1,
+        "replans": 65,
+        "mean_residents": 55.47
+      },
+      "green": {
+        "ze": 28,
+        "n": 30,
+        "ent": 3,
+        "res": 1982.0,
+        "pro_ab": 0,
+        "rea_ab": 1,
+        "replans": 67,
+        "mean_residents": 66.07
+      }
+    },
+    "M08_1000": {
+      "mask": 8,
+      "name": "[L4]",
+      "default": {
+        "ze": 29,
+        "n": 30,
+        "ent": 1,
+        "res": 1664.0,
+        "pro_ab": 1,
+        "rea_ab": 1,
+        "replans": 65,
+        "mean_residents": 55.47
+      },
+      "green": {
+        "ze": 28,
+        "n": 30,
+        "ent": 3,
+        "res": 1982.0,
+        "pro_ab": 0,
+        "rea_ab": 1,
+        "replans": 67,
+        "mean_residents": 66.07
+      }
+    },
+    "M09_1001": {
+      "mask": 9,
+      "name": "[L1+L4]",
+      "default": {
+        "ze": 29,
+        "n": 30,
+        "ent": 1,
+        "res": 1664.0,
+        "pro_ab": 1,
+        "rea_ab": 1,
+        "replans": 65,
+        "mean_residents": 55.47
+      },
+      "green": {
+        "ze": 28,
+        "n": 30,
+        "ent": 3,
+        "res": 1982.0,
+        "pro_ab": 0,
+        "rea_ab": 1,
+        "replans": 67,
+        "mean_residents": 66.07
+      }
+    },
+    "M10_1010": {
+      "mask": 10,
+      "name": "[L2+L4]",
+      "default": {
+        "ze": 29,
+        "n": 30,
+        "ent": 1,
+        "res": 1664.0,
+        "pro_ab": 1,
+        "rea_ab": 1,
+        "replans": 65,
+        "mean_residents": 55.47
+      },
+      "green": {
+        "ze": 28,
+        "n": 30,
+        "ent": 3,
+        "res": 1982.0,
+        "pro_ab": 0,
+        "rea_ab": 1,
+        "replans": 67,
+        "mean_residents": 66.07
+      }
+    },
+    "M11_1011": {
+      "mask": 11,
+      "name": "[L1+L2+L4]",
+      "default": {
+        "ze": 29,
+        "n": 30,
+        "ent": 1,
+        "res": 1664.0,
+        "pro_ab": 1,
+        "rea_ab": 1,
+        "replans": 65,
+        "mean_residents": 55.47
+      },
+      "green": {
+        "ze": 28,
+        "n": 30,
+        "ent": 3,
+        "res": 1982.0,
+        "pro_ab": 0,
+        "rea_ab": 1,
+        "replans": 67,
+        "mean_residents": 66.07
+      }
+    },
+    "M12_1100": {
+      "mask": 12,
+      "name": "[L3+L4]",
+      "default": {
+        "ze": 29,
+        "n": 30,
+        "ent": 1,
+        "res": 1664.0,
+        "pro_ab": 1,
+        "rea_ab": 1,
+        "replans": 65,
+        "mean_residents": 55.47
+      },
+      "green": {
+        "ze": 28,
+        "n": 30,
+        "ent": 3,
+        "res": 1982.0,
+        "pro_ab": 0,
+        "rea_ab": 1,
+        "replans": 67,
+        "mean_residents": 66.07
+      }
+    },
+    "M13_1101": {
+      "mask": 13,
+      "name": "[L1+L3+L4]",
+      "default": {
+        "ze": 29,
+        "n": 30,
+        "ent": 1,
+        "res": 1664.0,
+        "pro_ab": 1,
+        "rea_ab": 1,
+        "replans": 65,
+        "mean_residents": 55.47
+      },
+      "green": {
+        "ze": 28,
+        "n": 30,
+        "ent": 3,
+        "res": 1982.0,
+        "pro_ab": 0,
+        "rea_ab": 1,
+        "replans": 67,
+        "mean_residents": 66.07
+      }
+    },
+    "M14_1110": {
+      "mask": 14,
+      "name": "[L2+L3+L4]",
+      "default": {
+        "ze": 29,
+        "n": 30,
+        "ent": 1,
+        "res": 1664.0,
+        "pro_ab": 1,
+        "rea_ab": 1,
+        "replans": 65,
+        "mean_residents": 55.47
+      },
+      "green": {
+        "ze": 28,
+        "n": 30,
+        "ent": 3,
+        "res": 1982.0,
+        "pro_ab": 0,
+        "rea_ab": 1,
+        "replans": 67,
+        "mean_residents": 66.07
+      }
+    },
+    "M15_1111": {
+      "mask": 15,
+      "name": "[L1+L2+L3+L4]",
+      "default": {
+        "ze": 29,
+        "n": 30,
+        "ent": 1,
+        "res": 1664.0,
+        "pro_ab": 1,
+        "rea_ab": 1,
+        "replans": 65,
+        "mean_residents": 55.47
+      },
+      "green": {
+        "ze": 28,
+        "n": 30,
+        "ent": 3,
+        "res": 1982.0,
+        "pro_ab": 0,
+        "rea_ab": 1,
+        "replans": 67,
+        "mean_residents": 66.07
+      }
+    }
+  },
+  "per_snapshot": {
+    "camp_0830": {
+      "fire": "camp_2018",
+      "alpha_e3": 1.9875,
+      "unique_feed_evals": 7,
+      "elapsed_s": 218.6,
+      "no_replan": {
+        "default": {
+          "ze": 9,
+          "n": 10,
+          "ent": 1,
+          "res": 600.0,
+          "mean_residents": 60.0,
+          "pro_ab": 0,
+          "rea_ab": 2,
+          "replans": 0
+        },
+        "green": {
+          "ze": 9,
+          "n": 10,
+          "ent": 2,
+          "res": 608.0,
+          "mean_residents": 60.8,
+          "pro_ab": 0,
+          "rea_ab": 2,
+          "replans": 0
+        }
+      },
+      "configs": {
+        "M00_0000": {
+          "mask": 0,
+          "name": "Baseline []",
+          "feed_params": {
+            "recall": 0.8769,
+            "fire_delay_s": 60,
+            "delta_replan_s": 300
+          },
+          "default": {
+            "ze": 9,
+            "n": 10,
+            "ent": 1,
+            "res": 584.0,
+            "mean_residents": 58.4,
+            "pro_ab": 1,
+            "rea_ab": 1,
+            "replans": 25
+          },
+          "green": {
+            "ze": 9,
+            "n": 10,
+            "ent": 1,
+            "res": 616.0,
+            "mean_residents": 61.6,
+            "pro_ab": 0,
+            "rea_ab": 1,
+            "replans": 26
+          }
+        },
+        "M01_0001": {
+          "mask": 1,
+          "name": "[L1]",
+          "feed_params": {
+            "recall": 0.9795,
+            "fire_delay_s": 60,
+            "delta_replan_s": 300
+          },
+          "default": {
+            "ze": 9,
+            "n": 10,
+            "ent": 1,
+            "res": 584.0,
+            "mean_residents": 58.4,
+            "pro_ab": 1,
+            "rea_ab": 1,
+            "replans": 25
+          },
+          "green": {
+            "ze": 9,
+            "n": 10,
+            "ent": 1,
+            "res": 616.0,
+            "mean_residents": 61.6,
+            "pro_ab": 0,
+            "rea_ab": 1,
+            "replans": 26
+          }
+        },
+        "M02_0010": {
+          "mask": 2,
+          "name": "[L2]",
+          "feed_params": {
+            "recall": 0.8872,
+            "fire_delay_s": 60,
+            "delta_replan_s": 300
+          },
+          "default": {
+            "ze": 9,
+            "n": 10,
+            "ent": 1,
+            "res": 584.0,
+            "mean_residents": 58.4,
+            "pro_ab": 1,
+            "rea_ab": 1,
+            "replans": 25
+          },
+          "green": {
+            "ze": 9,
+            "n": 10,
+            "ent": 1,
+            "res": 616.0,
+            "mean_residents": 61.6,
+            "pro_ab": 0,
+            "rea_ab": 1,
+            "replans": 26
+          }
+        },
+        "M03_0011": {
+          "mask": 3,
+          "name": "[L1+L2]",
+          "feed_params": {
+            "recall": 0.9897,
+            "fire_delay_s": 60,
+            "delta_replan_s": 300
+          },
+          "default": {
+            "ze": 9,
+            "n": 10,
+            "ent": 1,
+            "res": 584.0,
+            "mean_residents": 58.4,
+            "pro_ab": 1,
+            "rea_ab": 1,
+            "replans": 25
+          },
+          "green": {
+            "ze": 9,
+            "n": 10,
+            "ent": 1,
+            "res": 616.0,
+            "mean_residents": 61.6,
+            "pro_ab": 0,
+            "rea_ab": 1,
+            "replans": 26
+          }
+        },
+        "M04_0100": {
+          "mask": 4,
+          "name": "[L3]",
+          "feed_params": {
+            "recall": 0.8769,
+            "fire_delay_s": 60,
+            "delta_replan_s": 300
+          },
+          "default": {
+            "ze": 9,
+            "n": 10,
+            "ent": 1,
+            "res": 584.0,
+            "mean_residents": 58.4,
+            "pro_ab": 1,
+            "rea_ab": 1,
+            "replans": 25
+          },
+          "green": {
+            "ze": 9,
+            "n": 10,
+            "ent": 1,
+            "res": 616.0,
+            "mean_residents": 61.6,
+            "pro_ab": 0,
+            "rea_ab": 1,
+            "replans": 26
+          }
+        },
+        "M05_0101": {
+          "mask": 5,
+          "name": "[L1+L3]",
+          "feed_params": {
+            "recall": 0.9795,
+            "fire_delay_s": 60,
+            "delta_replan_s": 300
+          },
+          "default": {
+            "ze": 9,
+            "n": 10,
+            "ent": 1,
+            "res": 584.0,
+            "mean_residents": 58.4,
+            "pro_ab": 1,
+            "rea_ab": 1,
+            "replans": 25
+          },
+          "green": {
+            "ze": 9,
+            "n": 10,
+            "ent": 1,
+            "res": 616.0,
+            "mean_residents": 61.6,
+            "pro_ab": 0,
+            "rea_ab": 1,
+            "replans": 26
+          }
+        },
+        "M06_0110": {
+          "mask": 6,
+          "name": "[L2+L3]",
+          "feed_params": {
+            "recall": 0.8872,
+            "fire_delay_s": 60,
+            "delta_replan_s": 300
+          },
+          "default": {
+            "ze": 9,
+            "n": 10,
+            "ent": 1,
+            "res": 584.0,
+            "mean_residents": 58.4,
+            "pro_ab": 1,
+            "rea_ab": 1,
+            "replans": 25
+          },
+          "green": {
+            "ze": 9,
+            "n": 10,
+            "ent": 1,
+            "res": 616.0,
+            "mean_residents": 61.6,
+            "pro_ab": 0,
+            "rea_ab": 1,
+            "replans": 26
+          }
+        },
+        "M07_0111": {
+          "mask": 7,
+          "name": "[L1+L2+L3]",
+          "feed_params": {
+            "recall": 0.9897,
+            "fire_delay_s": 60,
+            "delta_replan_s": 300
+          },
+          "default": {
+            "ze": 9,
+            "n": 10,
+            "ent": 1,
+            "res": 584.0,
+            "mean_residents": 58.4,
+            "pro_ab": 1,
+            "rea_ab": 1,
+            "replans": 25
+          },
+          "green": {
+            "ze": 9,
+            "n": 10,
+            "ent": 1,
+            "res": 616.0,
+            "mean_residents": 61.6,
+            "pro_ab": 0,
+            "rea_ab": 1,
+            "replans": 26
+          }
+        },
+        "M08_1000": {
+          "mask": 8,
+          "name": "[L4]",
+          "feed_params": {
+            "recall": 0.8821,
+            "fire_delay_s": 60,
+            "delta_replan_s": 300
+          },
+          "default": {
+            "ze": 9,
+            "n": 10,
+            "ent": 1,
+            "res": 584.0,
+            "mean_residents": 58.4,
+            "pro_ab": 1,
+            "rea_ab": 1,
+            "replans": 25
+          },
+          "green": {
+            "ze": 9,
+            "n": 10,
+            "ent": 1,
+            "res": 616.0,
+            "mean_residents": 61.6,
+            "pro_ab": 0,
+            "rea_ab": 1,
+            "replans": 26
+          }
+        },
+        "M09_1001": {
+          "mask": 9,
+          "name": "[L1+L4]",
+          "feed_params": {
+            "recall": 0.9846,
+            "fire_delay_s": 60,
+            "delta_replan_s": 300
+          },
+          "default": {
+            "ze": 9,
+            "n": 10,
+            "ent": 1,
+            "res": 584.0,
+            "mean_residents": 58.4,
+            "pro_ab": 1,
+            "rea_ab": 1,
+            "replans": 25
+          },
+          "green": {
+            "ze": 9,
+            "n": 10,
+            "ent": 1,
+            "res": 616.0,
+            "mean_residents": 61.6,
+            "pro_ab": 0,
+            "rea_ab": 1,
+            "replans": 26
+          }
+        },
+        "M10_1010": {
+          "mask": 10,
+          "name": "[L2+L4]",
+          "feed_params": {
+            "recall": 0.8974,
+            "fire_delay_s": 60,
+            "delta_replan_s": 300
+          },
+          "default": {
+            "ze": 9,
+            "n": 10,
+            "ent": 1,
+            "res": 584.0,
+            "mean_residents": 58.4,
+            "pro_ab": 1,
+            "rea_ab": 1,
+            "replans": 25
+          },
+          "green": {
+            "ze": 9,
+            "n": 10,
+            "ent": 1,
+            "res": 616.0,
+            "mean_residents": 61.6,
+            "pro_ab": 0,
+            "rea_ab": 1,
+            "replans": 26
+          }
+        },
+        "M11_1011": {
+          "mask": 11,
+          "name": "[L1+L2+L4]",
+          "feed_params": {
+            "recall": 0.9897,
+            "fire_delay_s": 60,
+            "delta_replan_s": 300
+          },
+          "default": {
+            "ze": 9,
+            "n": 10,
+            "ent": 1,
+            "res": 584.0,
+            "mean_residents": 58.4,
+            "pro_ab": 1,
+            "rea_ab": 1,
+            "replans": 25
+          },
+          "green": {
+            "ze": 9,
+            "n": 10,
+            "ent": 1,
+            "res": 616.0,
+            "mean_residents": 61.6,
+            "pro_ab": 0,
+            "rea_ab": 1,
+            "replans": 26
+          }
+        },
+        "M12_1100": {
+          "mask": 12,
+          "name": "[L3+L4]",
+          "feed_params": {
+            "recall": 0.8821,
+            "fire_delay_s": 60,
+            "delta_replan_s": 300
+          },
+          "default": {
+            "ze": 9,
+            "n": 10,
+            "ent": 1,
+            "res": 584.0,
+            "mean_residents": 58.4,
+            "pro_ab": 1,
+            "rea_ab": 1,
+            "replans": 25
+          },
+          "green": {
+            "ze": 9,
+            "n": 10,
+            "ent": 1,
+            "res": 616.0,
+            "mean_residents": 61.6,
+            "pro_ab": 0,
+            "rea_ab": 1,
+            "replans": 26
+          }
+        },
+        "M13_1101": {
+          "mask": 13,
+          "name": "[L1+L3+L4]",
+          "feed_params": {
+            "recall": 0.9846,
+            "fire_delay_s": 60,
+            "delta_replan_s": 300
+          },
+          "default": {
+            "ze": 9,
+            "n": 10,
+            "ent": 1,
+            "res": 584.0,
+            "mean_residents": 58.4,
+            "pro_ab": 1,
+            "rea_ab": 1,
+            "replans": 25
+          },
+          "green": {
+            "ze": 9,
+            "n": 10,
+            "ent": 1,
+            "res": 616.0,
+            "mean_residents": 61.6,
+            "pro_ab": 0,
+            "rea_ab": 1,
+            "replans": 26
+          }
+        },
+        "M14_1110": {
+          "mask": 14,
+          "name": "[L2+L3+L4]",
+          "feed_params": {
+            "recall": 0.8974,
+            "fire_delay_s": 60,
+            "delta_replan_s": 300
+          },
+          "default": {
+            "ze": 9,
+            "n": 10,
+            "ent": 1,
+            "res": 584.0,
+            "mean_residents": 58.4,
+            "pro_ab": 1,
+            "rea_ab": 1,
+            "replans": 25
+          },
+          "green": {
+            "ze": 9,
+            "n": 10,
+            "ent": 1,
+            "res": 616.0,
+            "mean_residents": 61.6,
+            "pro_ab": 0,
+            "rea_ab": 1,
+            "replans": 26
+          }
+        },
+        "M15_1111": {
+          "mask": 15,
+          "name": "[L1+L2+L3+L4]",
+          "feed_params": {
+            "recall": 0.9897,
+            "fire_delay_s": 60,
+            "delta_replan_s": 300
+          },
+          "default": {
+            "ze": 9,
+            "n": 10,
+            "ent": 1,
+            "res": 584.0,
+            "mean_residents": 58.4,
+            "pro_ab": 1,
+            "rea_ab": 1,
+            "replans": 25
+          },
+          "green": {
+            "ze": 9,
+            "n": 10,
+            "ent": 1,
+            "res": 616.0,
+            "mean_residents": 61.6,
+            "pro_ab": 0,
+            "rea_ab": 1,
+            "replans": 26
+          }
+        }
+      }
+    },
+    "uiseong_1400": {
+      "fire": "uiseong_2025",
+      "alpha_e3": 1.9531,
+      "unique_feed_evals": 2,
+      "elapsed_s": 273.4,
+      "no_replan": {
+        "default": {
+          "ze": 10,
+          "n": 10,
+          "ent": 0,
+          "res": 280.0,
+          "mean_residents": 28.0,
+          "pro_ab": 0,
+          "rea_ab": 0,
+          "replans": 0
+        },
+        "green": {
+          "ze": 10,
+          "n": 10,
+          "ent": 0,
+          "res": 250.0,
+          "mean_residents": 25.0,
+          "pro_ab": 0,
+          "rea_ab": 0,
+          "replans": 0
+        }
+      },
+      "configs": {
+        "M00_0000": {
+          "mask": 0,
+          "name": "Baseline []",
+          "feed_params": {
+            "recall": 1.0,
+            "fire_delay_s": 60,
+            "delta_replan_s": 300
+          },
+          "default": {
+            "ze": 10,
+            "n": 10,
+            "ent": 0,
+            "res": 280.0,
+            "mean_residents": 28.0,
+            "pro_ab": 0,
+            "rea_ab": 0,
+            "replans": 20
+          },
+          "green": {
+            "ze": 10,
+            "n": 10,
+            "ent": 0,
+            "res": 250.0,
+            "mean_residents": 25.0,
+            "pro_ab": 0,
+            "rea_ab": 0,
+            "replans": 20
+          }
+        },
+        "M01_0001": {
+          "mask": 1,
+          "name": "[L1]",
+          "feed_params": {
+            "recall": 1.0,
+            "fire_delay_s": 60,
+            "delta_replan_s": 120
+          },
+          "default": {
+            "ze": 10,
+            "n": 10,
+            "ent": 0,
+            "res": 280.0,
+            "mean_residents": 28.0,
+            "pro_ab": 0,
+            "rea_ab": 0,
+            "replans": 20
+          },
+          "green": {
+            "ze": 10,
+            "n": 10,
+            "ent": 0,
+            "res": 250.0,
+            "mean_residents": 25.0,
+            "pro_ab": 0,
+            "rea_ab": 0,
+            "replans": 20
+          }
+        },
+        "M02_0010": {
+          "mask": 2,
+          "name": "[L2]",
+          "feed_params": {
+            "recall": 1.0,
+            "fire_delay_s": 60,
+            "delta_replan_s": 300
+          },
+          "default": {
+            "ze": 10,
+            "n": 10,
+            "ent": 0,
+            "res": 280.0,
+            "mean_residents": 28.0,
+            "pro_ab": 0,
+            "rea_ab": 0,
+            "replans": 20
+          },
+          "green": {
+            "ze": 10,
+            "n": 10,
+            "ent": 0,
+            "res": 250.0,
+            "mean_residents": 25.0,
+            "pro_ab": 0,
+            "rea_ab": 0,
+            "replans": 20
+          }
+        },
+        "M03_0011": {
+          "mask": 3,
+          "name": "[L1+L2]",
+          "feed_params": {
+            "recall": 1.0,
+            "fire_delay_s": 60,
+            "delta_replan_s": 120
+          },
+          "default": {
+            "ze": 10,
+            "n": 10,
+            "ent": 0,
+            "res": 280.0,
+            "mean_residents": 28.0,
+            "pro_ab": 0,
+            "rea_ab": 0,
+            "replans": 20
+          },
+          "green": {
+            "ze": 10,
+            "n": 10,
+            "ent": 0,
+            "res": 250.0,
+            "mean_residents": 25.0,
+            "pro_ab": 0,
+            "rea_ab": 0,
+            "replans": 20
+          }
+        },
+        "M04_0100": {
+          "mask": 4,
+          "name": "[L3]",
+          "feed_params": {
+            "recall": 1.0,
+            "fire_delay_s": 60,
+            "delta_replan_s": 300
+          },
+          "default": {
+            "ze": 10,
+            "n": 10,
+            "ent": 0,
+            "res": 280.0,
+            "mean_residents": 28.0,
+            "pro_ab": 0,
+            "rea_ab": 0,
+            "replans": 20
+          },
+          "green": {
+            "ze": 10,
+            "n": 10,
+            "ent": 0,
+            "res": 250.0,
+            "mean_residents": 25.0,
+            "pro_ab": 0,
+            "rea_ab": 0,
+            "replans": 20
+          }
+        },
+        "M05_0101": {
+          "mask": 5,
+          "name": "[L1+L3]",
+          "feed_params": {
+            "recall": 1.0,
+            "fire_delay_s": 60,
+            "delta_replan_s": 120
+          },
+          "default": {
+            "ze": 10,
+            "n": 10,
+            "ent": 0,
+            "res": 280.0,
+            "mean_residents": 28.0,
+            "pro_ab": 0,
+            "rea_ab": 0,
+            "replans": 20
+          },
+          "green": {
+            "ze": 10,
+            "n": 10,
+            "ent": 0,
+            "res": 250.0,
+            "mean_residents": 25.0,
+            "pro_ab": 0,
+            "rea_ab": 0,
+            "replans": 20
+          }
+        },
+        "M06_0110": {
+          "mask": 6,
+          "name": "[L2+L3]",
+          "feed_params": {
+            "recall": 1.0,
+            "fire_delay_s": 60,
+            "delta_replan_s": 300
+          },
+          "default": {
+            "ze": 10,
+            "n": 10,
+            "ent": 0,
+            "res": 280.0,
+            "mean_residents": 28.0,
+            "pro_ab": 0,
+            "rea_ab": 0,
+            "replans": 20
+          },
+          "green": {
+            "ze": 10,
+            "n": 10,
+            "ent": 0,
+            "res": 250.0,
+            "mean_residents": 25.0,
+            "pro_ab": 0,
+            "rea_ab": 0,
+            "replans": 20
+          }
+        },
+        "M07_0111": {
+          "mask": 7,
+          "name": "[L1+L2+L3]",
+          "feed_params": {
+            "recall": 1.0,
+            "fire_delay_s": 60,
+            "delta_replan_s": 120
+          },
+          "default": {
+            "ze": 10,
+            "n": 10,
+            "ent": 0,
+            "res": 280.0,
+            "mean_residents": 28.0,
+            "pro_ab": 0,
+            "rea_ab": 0,
+            "replans": 20
+          },
+          "green": {
+            "ze": 10,
+            "n": 10,
+            "ent": 0,
+            "res": 250.0,
+            "mean_residents": 25.0,
+            "pro_ab": 0,
+            "rea_ab": 0,
+            "replans": 20
+          }
+        },
+        "M08_1000": {
+          "mask": 8,
+          "name": "[L4]",
+          "feed_params": {
+            "recall": 1.0,
+            "fire_delay_s": 60,
+            "delta_replan_s": 300
+          },
+          "default": {
+            "ze": 10,
+            "n": 10,
+            "ent": 0,
+            "res": 280.0,
+            "mean_residents": 28.0,
+            "pro_ab": 0,
+            "rea_ab": 0,
+            "replans": 20
+          },
+          "green": {
+            "ze": 10,
+            "n": 10,
+            "ent": 0,
+            "res": 250.0,
+            "mean_residents": 25.0,
+            "pro_ab": 0,
+            "rea_ab": 0,
+            "replans": 20
+          }
+        },
+        "M09_1001": {
+          "mask": 9,
+          "name": "[L1+L4]",
+          "feed_params": {
+            "recall": 1.0,
+            "fire_delay_s": 60,
+            "delta_replan_s": 120
+          },
+          "default": {
+            "ze": 10,
+            "n": 10,
+            "ent": 0,
+            "res": 280.0,
+            "mean_residents": 28.0,
+            "pro_ab": 0,
+            "rea_ab": 0,
+            "replans": 20
+          },
+          "green": {
+            "ze": 10,
+            "n": 10,
+            "ent": 0,
+            "res": 250.0,
+            "mean_residents": 25.0,
+            "pro_ab": 0,
+            "rea_ab": 0,
+            "replans": 20
+          }
+        },
+        "M10_1010": {
+          "mask": 10,
+          "name": "[L2+L4]",
+          "feed_params": {
+            "recall": 1.0,
+            "fire_delay_s": 60,
+            "delta_replan_s": 300
+          },
+          "default": {
+            "ze": 10,
+            "n": 10,
+            "ent": 0,
+            "res": 280.0,
+            "mean_residents": 28.0,
+            "pro_ab": 0,
+            "rea_ab": 0,
+            "replans": 20
+          },
+          "green": {
+            "ze": 10,
+            "n": 10,
+            "ent": 0,
+            "res": 250.0,
+            "mean_residents": 25.0,
+            "pro_ab": 0,
+            "rea_ab": 0,
+            "replans": 20
+          }
+        },
+        "M11_1011": {
+          "mask": 11,
+          "name": "[L1+L2+L4]",
+          "feed_params": {
+            "recall": 1.0,
+            "fire_delay_s": 60,
+            "delta_replan_s": 120
+          },
+          "default": {
+            "ze": 10,
+            "n": 10,
+            "ent": 0,
+            "res": 280.0,
+            "mean_residents": 28.0,
+            "pro_ab": 0,
+            "rea_ab": 0,
+            "replans": 20
+          },
+          "green": {
+            "ze": 10,
+            "n": 10,
+            "ent": 0,
+            "res": 250.0,
+            "mean_residents": 25.0,
+            "pro_ab": 0,
+            "rea_ab": 0,
+            "replans": 20
+          }
+        },
+        "M12_1100": {
+          "mask": 12,
+          "name": "[L3+L4]",
+          "feed_params": {
+            "recall": 1.0,
+            "fire_delay_s": 60,
+            "delta_replan_s": 300
+          },
+          "default": {
+            "ze": 10,
+            "n": 10,
+            "ent": 0,
+            "res": 280.0,
+            "mean_residents": 28.0,
+            "pro_ab": 0,
+            "rea_ab": 0,
+            "replans": 20
+          },
+          "green": {
+            "ze": 10,
+            "n": 10,
+            "ent": 0,
+            "res": 250.0,
+            "mean_residents": 25.0,
+            "pro_ab": 0,
+            "rea_ab": 0,
+            "replans": 20
+          }
+        },
+        "M13_1101": {
+          "mask": 13,
+          "name": "[L1+L3+L4]",
+          "feed_params": {
+            "recall": 1.0,
+            "fire_delay_s": 60,
+            "delta_replan_s": 120
+          },
+          "default": {
+            "ze": 10,
+            "n": 10,
+            "ent": 0,
+            "res": 280.0,
+            "mean_residents": 28.0,
+            "pro_ab": 0,
+            "rea_ab": 0,
+            "replans": 20
+          },
+          "green": {
+            "ze": 10,
+            "n": 10,
+            "ent": 0,
+            "res": 250.0,
+            "mean_residents": 25.0,
+            "pro_ab": 0,
+            "rea_ab": 0,
+            "replans": 20
+          }
+        },
+        "M14_1110": {
+          "mask": 14,
+          "name": "[L2+L3+L4]",
+          "feed_params": {
+            "recall": 1.0,
+            "fire_delay_s": 60,
+            "delta_replan_s": 300
+          },
+          "default": {
+            "ze": 10,
+            "n": 10,
+            "ent": 0,
+            "res": 280.0,
+            "mean_residents": 28.0,
+            "pro_ab": 0,
+            "rea_ab": 0,
+            "replans": 20
+          },
+          "green": {
+            "ze": 10,
+            "n": 10,
+            "ent": 0,
+            "res": 250.0,
+            "mean_residents": 25.0,
+            "pro_ab": 0,
+            "rea_ab": 0,
+            "replans": 20
+          }
+        },
+        "M15_1111": {
+          "mask": 15,
+          "name": "[L1+L2+L3+L4]",
+          "feed_params": {
+            "recall": 1.0,
+            "fire_delay_s": 60,
+            "delta_replan_s": 120
+          },
+          "default": {
+            "ze": 10,
+            "n": 10,
+            "ent": 0,
+            "res": 280.0,
+            "mean_residents": 28.0,
+            "pro_ab": 0,
+            "rea_ab": 0,
+            "replans": 20
+          },
+          "green": {
+            "ze": 10,
+            "n": 10,
+            "ent": 0,
+            "res": 250.0,
+            "mean_residents": 25.0,
+            "pro_ab": 0,
+            "rea_ab": 0,
+            "replans": 20
+          }
+        }
+      }
+    },
+    "lahaina_1500": {
+      "fire": "lahaina_2023",
+      "alpha_e3": 1.9486,
+      "unique_feed_evals": 1,
+      "elapsed_s": 8.2,
+      "no_replan": {
+        "default": {
+          "ze": 10,
+          "n": 10,
+          "ent": 0,
+          "res": 800.0,
+          "mean_residents": 80.0,
+          "pro_ab": 0,
+          "rea_ab": 0,
+          "replans": 0
+        },
+        "green": {
+          "ze": 9,
+          "n": 10,
+          "ent": 2,
+          "res": 1152.0,
+          "mean_residents": 115.2,
+          "pro_ab": 0,
+          "rea_ab": 0,
+          "replans": 0
+        }
+      },
+      "configs": {
+        "M00_0000": {
+          "mask": 0,
+          "name": "Baseline []",
+          "feed_params": {
+            "recall": 0.9091,
+            "fire_delay_s": 60,
+            "delta_replan_s": 300
+          },
+          "default": {
+            "ze": 10,
+            "n": 10,
+            "ent": 0,
+            "res": 800.0,
+            "mean_residents": 80.0,
+            "pro_ab": 0,
+            "rea_ab": 0,
+            "replans": 20
+          },
+          "green": {
+            "ze": 9,
+            "n": 10,
+            "ent": 2,
+            "res": 1116.0,
+            "mean_residents": 111.6,
+            "pro_ab": 0,
+            "rea_ab": 0,
+            "replans": 21
+          }
+        },
+        "M01_0001": {
+          "mask": 1,
+          "name": "[L1]",
+          "feed_params": {
+            "recall": 0.9091,
+            "fire_delay_s": 60,
+            "delta_replan_s": 300
+          },
+          "default": {
+            "ze": 10,
+            "n": 10,
+            "ent": 0,
+            "res": 800.0,
+            "mean_residents": 80.0,
+            "pro_ab": 0,
+            "rea_ab": 0,
+            "replans": 20
+          },
+          "green": {
+            "ze": 9,
+            "n": 10,
+            "ent": 2,
+            "res": 1116.0,
+            "mean_residents": 111.6,
+            "pro_ab": 0,
+            "rea_ab": 0,
+            "replans": 21
+          }
+        },
+        "M02_0010": {
+          "mask": 2,
+          "name": "[L2]",
+          "feed_params": {
+            "recall": 0.9091,
+            "fire_delay_s": 60,
+            "delta_replan_s": 300
+          },
+          "default": {
+            "ze": 10,
+            "n": 10,
+            "ent": 0,
+            "res": 800.0,
+            "mean_residents": 80.0,
+            "pro_ab": 0,
+            "rea_ab": 0,
+            "replans": 20
+          },
+          "green": {
+            "ze": 9,
+            "n": 10,
+            "ent": 2,
+            "res": 1116.0,
+            "mean_residents": 111.6,
+            "pro_ab": 0,
+            "rea_ab": 0,
+            "replans": 21
+          }
+        },
+        "M03_0011": {
+          "mask": 3,
+          "name": "[L1+L2]",
+          "feed_params": {
+            "recall": 0.9091,
+            "fire_delay_s": 60,
+            "delta_replan_s": 300
+          },
+          "default": {
+            "ze": 10,
+            "n": 10,
+            "ent": 0,
+            "res": 800.0,
+            "mean_residents": 80.0,
+            "pro_ab": 0,
+            "rea_ab": 0,
+            "replans": 20
+          },
+          "green": {
+            "ze": 9,
+            "n": 10,
+            "ent": 2,
+            "res": 1116.0,
+            "mean_residents": 111.6,
+            "pro_ab": 0,
+            "rea_ab": 0,
+            "replans": 21
+          }
+        },
+        "M04_0100": {
+          "mask": 4,
+          "name": "[L3]",
+          "feed_params": {
+            "recall": 0.9091,
+            "fire_delay_s": 60,
+            "delta_replan_s": 300
+          },
+          "default": {
+            "ze": 10,
+            "n": 10,
+            "ent": 0,
+            "res": 800.0,
+            "mean_residents": 80.0,
+            "pro_ab": 0,
+            "rea_ab": 0,
+            "replans": 20
+          },
+          "green": {
+            "ze": 9,
+            "n": 10,
+            "ent": 2,
+            "res": 1116.0,
+            "mean_residents": 111.6,
+            "pro_ab": 0,
+            "rea_ab": 0,
+            "replans": 21
+          }
+        },
+        "M05_0101": {
+          "mask": 5,
+          "name": "[L1+L3]",
+          "feed_params": {
+            "recall": 0.9091,
+            "fire_delay_s": 60,
+            "delta_replan_s": 300
+          },
+          "default": {
+            "ze": 10,
+            "n": 10,
+            "ent": 0,
+            "res": 800.0,
+            "mean_residents": 80.0,
+            "pro_ab": 0,
+            "rea_ab": 0,
+            "replans": 20
+          },
+          "green": {
+            "ze": 9,
+            "n": 10,
+            "ent": 2,
+            "res": 1116.0,
+            "mean_residents": 111.6,
+            "pro_ab": 0,
+            "rea_ab": 0,
+            "replans": 21
+          }
+        },
+        "M06_0110": {
+          "mask": 6,
+          "name": "[L2+L3]",
+          "feed_params": {
+            "recall": 0.9091,
+            "fire_delay_s": 60,
+            "delta_replan_s": 300
+          },
+          "default": {
+            "ze": 10,
+            "n": 10,
+            "ent": 0,
+            "res": 800.0,
+            "mean_residents": 80.0,
+            "pro_ab": 0,
+            "rea_ab": 0,
+            "replans": 20
+          },
+          "green": {
+            "ze": 9,
+            "n": 10,
+            "ent": 2,
+            "res": 1116.0,
+            "mean_residents": 111.6,
+            "pro_ab": 0,
+            "rea_ab": 0,
+            "replans": 21
+          }
+        },
+        "M07_0111": {
+          "mask": 7,
+          "name": "[L1+L2+L3]",
+          "feed_params": {
+            "recall": 0.9091,
+            "fire_delay_s": 60,
+            "delta_replan_s": 300
+          },
+          "default": {
+            "ze": 10,
+            "n": 10,
+            "ent": 0,
+            "res": 800.0,
+            "mean_residents": 80.0,
+            "pro_ab": 0,
+            "rea_ab": 0,
+            "replans": 20
+          },
+          "green": {
+            "ze": 9,
+            "n": 10,
+            "ent": 2,
+            "res": 1116.0,
+            "mean_residents": 111.6,
+            "pro_ab": 0,
+            "rea_ab": 0,
+            "replans": 21
+          }
+        },
+        "M08_1000": {
+          "mask": 8,
+          "name": "[L4]",
+          "feed_params": {
+            "recall": 0.9091,
+            "fire_delay_s": 60,
+            "delta_replan_s": 300
+          },
+          "default": {
+            "ze": 10,
+            "n": 10,
+            "ent": 0,
+            "res": 800.0,
+            "mean_residents": 80.0,
+            "pro_ab": 0,
+            "rea_ab": 0,
+            "replans": 20
+          },
+          "green": {
+            "ze": 9,
+            "n": 10,
+            "ent": 2,
+            "res": 1116.0,
+            "mean_residents": 111.6,
+            "pro_ab": 0,
+            "rea_ab": 0,
+            "replans": 21
+          }
+        },
+        "M09_1001": {
+          "mask": 9,
+          "name": "[L1+L4]",
+          "feed_params": {
+            "recall": 0.9091,
+            "fire_delay_s": 60,
+            "delta_replan_s": 300
+          },
+          "default": {
+            "ze": 10,
+            "n": 10,
+            "ent": 0,
+            "res": 800.0,
+            "mean_residents": 80.0,
+            "pro_ab": 0,
+            "rea_ab": 0,
+            "replans": 20
+          },
+          "green": {
+            "ze": 9,
+            "n": 10,
+            "ent": 2,
+            "res": 1116.0,
+            "mean_residents": 111.6,
+            "pro_ab": 0,
+            "rea_ab": 0,
+            "replans": 21
+          }
+        },
+        "M10_1010": {
+          "mask": 10,
+          "name": "[L2+L4]",
+          "feed_params": {
+            "recall": 0.9091,
+            "fire_delay_s": 60,
+            "delta_replan_s": 300
+          },
+          "default": {
+            "ze": 10,
+            "n": 10,
+            "ent": 0,
+            "res": 800.0,
+            "mean_residents": 80.0,
+            "pro_ab": 0,
+            "rea_ab": 0,
+            "replans": 20
+          },
+          "green": {
+            "ze": 9,
+            "n": 10,
+            "ent": 2,
+            "res": 1116.0,
+            "mean_residents": 111.6,
+            "pro_ab": 0,
+            "rea_ab": 0,
+            "replans": 21
+          }
+        },
+        "M11_1011": {
+          "mask": 11,
+          "name": "[L1+L2+L4]",
+          "feed_params": {
+            "recall": 0.9091,
+            "fire_delay_s": 60,
+            "delta_replan_s": 300
+          },
+          "default": {
+            "ze": 10,
+            "n": 10,
+            "ent": 0,
+            "res": 800.0,
+            "mean_residents": 80.0,
+            "pro_ab": 0,
+            "rea_ab": 0,
+            "replans": 20
+          },
+          "green": {
+            "ze": 9,
+            "n": 10,
+            "ent": 2,
+            "res": 1116.0,
+            "mean_residents": 111.6,
+            "pro_ab": 0,
+            "rea_ab": 0,
+            "replans": 21
+          }
+        },
+        "M12_1100": {
+          "mask": 12,
+          "name": "[L3+L4]",
+          "feed_params": {
+            "recall": 0.9091,
+            "fire_delay_s": 60,
+            "delta_replan_s": 300
+          },
+          "default": {
+            "ze": 10,
+            "n": 10,
+            "ent": 0,
+            "res": 800.0,
+            "mean_residents": 80.0,
+            "pro_ab": 0,
+            "rea_ab": 0,
+            "replans": 20
+          },
+          "green": {
+            "ze": 9,
+            "n": 10,
+            "ent": 2,
+            "res": 1116.0,
+            "mean_residents": 111.6,
+            "pro_ab": 0,
+            "rea_ab": 0,
+            "replans": 21
+          }
+        },
+        "M13_1101": {
+          "mask": 13,
+          "name": "[L1+L3+L4]",
+          "feed_params": {
+            "recall": 0.9091,
+            "fire_delay_s": 60,
+            "delta_replan_s": 300
+          },
+          "default": {
+            "ze": 10,
+            "n": 10,
+            "ent": 0,
+            "res": 800.0,
+            "mean_residents": 80.0,
+            "pro_ab": 0,
+            "rea_ab": 0,
+            "replans": 20
+          },
+          "green": {
+            "ze": 9,
+            "n": 10,
+            "ent": 2,
+            "res": 1116.0,
+            "mean_residents": 111.6,
+            "pro_ab": 0,
+            "rea_ab": 0,
+            "replans": 21
+          }
+        },
+        "M14_1110": {
+          "mask": 14,
+          "name": "[L2+L3+L4]",
+          "feed_params": {
+            "recall": 0.9091,
+            "fire_delay_s": 60,
+            "delta_replan_s": 300
+          },
+          "default": {
+            "ze": 10,
+            "n": 10,
+            "ent": 0,
+            "res": 800.0,
+            "mean_residents": 80.0,
+            "pro_ab": 0,
+            "rea_ab": 0,
+            "replans": 20
+          },
+          "green": {
+            "ze": 9,
+            "n": 10,
+            "ent": 2,
+            "res": 1116.0,
+            "mean_residents": 111.6,
+            "pro_ab": 0,
+            "rea_ab": 0,
+            "replans": 21
+          }
+        },
+        "M15_1111": {
+          "mask": 15,
+          "name": "[L1+L2+L3+L4]",
+          "feed_params": {
+            "recall": 0.9091,
+            "fire_delay_s": 60,
+            "delta_replan_s": 300
+          },
+          "default": {
+            "ze": 10,
+            "n": 10,
+            "ent": 0,
+            "res": 800.0,
+            "mean_residents": 80.0,
+            "pro_ab": 0,
+            "rea_ab": 0,
+            "replans": 20
+          },
+          "green": {
+            "ze": 9,
+            "n": 10,
+            "ent": 2,
+            "res": 1116.0,
+            "mean_residents": 111.6,
+            "pro_ab": 0,
+            "rea_ab": 0,
+            "replans": 21
+          }
+        }
+      }
+    }
+  },
+  "elapsed_s": 500.3
+}
