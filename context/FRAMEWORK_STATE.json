@@ -1,7 +1,7 @@
 {
   "project_name": "WildfireGuardian",
   "subtitle": "Evacuation-Centered Multi-Agency Decision Framework Grounded in Environmental Mapping",
-  "last_updated": "2026-12-18 02:58 KST",
+  "last_updated": "2026-12-18 16:46 KST",
   "focus_statement": "Primary focus: mathematically certified assisted wildfire evacuation for elderly and non-driving residents, grounded in environmental mapping (geostationary satellite sensing, Korean forest stand/terrain fuel physics, and multi-biome hazard modeling).",
   "nodes": [
     {
@@ -117,7 +117,8 @@
         { "label": "P3 Parametric Backward Speedup", "value": "Up to 32,288x vs. P2 (0.123 s vs. 1.1 h)", "detail": "Scales as E^1.068 (k=1) to E^1.484 (k=3) on single CPU core; 0/10,000 graph disagreements." },
         { "label": "Exact Multi-Trip HiGHS MILP vs. EDF", "value": "237 vs. 198 pickups (0 crews)", "detail": "0/476 monotonicity violations; cut nominal Forest crew commitments from 11 -> 3 (0.0% wasted holds)." },
         { "label": "Dynamic CTM vs. Static BPR", "value": "BPR fails 52.2% leave-by & 78.6% shock PNR", "detail": "CTM mass error <= 1.80e-14; shows 20-min Police setup delay erases 93-98% of Camp queue relief." },
-        { "label": "Causal 300 s Closed-Loop Replanning", "value": "180/180 (3 biomes) & 39/40 (Exp 6)", "detail": "Zero entrapment in simulated scenarios across 180 3-biome OOS worlds (Exp IV) and 39/40 (97.5%, 10/10 Uiseong 14:00 KST, <1 ms median) in Exp 6." }
+        { "label": "Causal 300 s Closed-Loop Replanning", "value": "180/180 (3 biomes) & 39/40 (Exp 6)", "detail": "Zero entrapment in simulated scenarios across 180 3-biome OOS worlds (Exp IV) and 39/40 (97.5%, 10/10 Uiseong 14:00 KST, <1 ms median) in Exp 6." },
+        { "label": "Exp 10 Phase 1 Decoupled Dispersed Router (Exp. Branch)", "value": "Camp Peak Q -30.0%/-15.3% | Ent -27.8%/-13.5% | <=0.19 s", "detail": "3-layer decoupled architecture on exp10-decoupled-dispersed-router (all 3 gates G1/G2/G3 PASS; model output on reconstructed timing): 0 FIFO/monotonicity/false-lockout violations, mass err <=6.18e-15, full 32,722-edge S4 update <=0.188 s (1 core); S3/S4 beat S1 & Waze-style S2 on both HistoricalOracle and PASS4G4Spotting M03; S4 2-stage gate (>=0.90) adds 0 civilian entrapment while lifting rescue +7 (Oracle) / +39 res (PASS4+Spot)." }
       ],
       "metrics_failed_or_weak": [
         { "label": "Simulated Traffic Only (No CCTV/GPS)", "value": "Synthetic CTM demand & S-curve departures", "detail": "Traffic flow is hydrodynamic CTM simulation rather than measured CCTV/GPS vehicle counts." },
@@ -133,6 +134,9 @@
         { "label": "Deterministic HiGHS Wrapper", "path": "src/deterministic_milp.py", "type": "code" },
         { "label": "Hydrodynamic CTM Traffic", "path": "src/ctm_traffic.py", "type": "code" },
         { "label": "Abort-Safe PNR Recourse", "path": "src/abort_safety.py", "type": "code" },
+        { "label": "Exp 10 Layer 2 Hazard Interface", "path": "src/hazard_interface.py", "type": "code" },
+        { "label": "Exp 10 Dynamic Dispersed Router", "path": "src/dynamic_router.py", "type": "code" },
+        { "label": "Exp 10 Camp Fire Pilot Summary", "path": "results_exp10/camp_fire_2018/summary.json", "type": "report" },
         { "label": "Figure 1: P3 Scaling Laws", "path": "manuscript/figures/fig1_scaling_laws.png", "type": "figure" },
         { "label": "Figure 2: Dynamic CTM vs. BPR", "path": "manuscript/figures/fig2_ctm_vs_bpr.png", "type": "figure" },
         { "label": "Figure 3: Ensemble Survival", "path": "manuscript/figures/fig3_ensemble_survival.png", "type": "figure" }
