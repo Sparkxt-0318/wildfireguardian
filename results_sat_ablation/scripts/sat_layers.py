@@ -66,6 +66,12 @@ KEEP_LOW = frozenset({15, 35})
 LAYER_NAMES = ("L1", "L2", "L3", "L4")
 LAYER_LABELS = ("L1*", "L2*", "L3", "L4*")  # Explicit * where real open-access proxy is used
 
+# Locked default production satellite stack from 2^4 ablation (Pareto knee: M03_0011 [L1*+L2*])
+DEFAULT_PRODUCTION_SAT_MASK = 0b0011
+DEFAULT_PRODUCTION_SAT_LAYERS = ("L1", "L2")
+OPTIONAL_OUTAGE_FALLBACK_LAYER = "L3"  # Optional blackout-only confirmation; dropped from normal scoring
+DEFERRED_SAT_LAYERS = ("L4",)          # Deferred pending native SMAP/ECOSTRESS keys
+
 
 def mask_to_flags(mask: int) -> dict[str, bool]:
     return {
@@ -756,6 +762,32 @@ def apply_sar_burn_confirmation(ev: PASS4Evaluation, sar_burn: bool, vc: Vehicle
     return ev
 
 
+def _dedup_latest_per_pixel(
+    xy: np.ndarray,
+    t_s: np.ndarray,
+    rad: np.ndarray,
+    elev: np.ndarray | None,
+    grid_m: float = 100.0,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray | None]:
+    """Collapse repeated scans of the same burning pixel to its latest causal observation."""
+    n = len(t_s)
+    if n <= 1:
+        return xy, t_s, rad, elev
+    inv = 1.0 / max(1.0, float(grid_m))
+    qx = np.rint(xy[:, 0] * inv).astype(np.int64)
+    qy = np.rint(xy[:, 1] * inv).astype(np.int64)
+    # Keep latest timestamp per quantized pixel; break ties by largest radius
+    best_idx: dict[tuple[int, int], int] = {}
+    for i in range(n):
+        key = (int(qx[i]), int(qy[i]))
+        prev = best_idx.get(key)
+        if prev is None or t_s[i] > t_s[prev] or (t_s[i] == t_s[prev] and rad[i] > rad[prev]):
+            best_idx[key] = i
+    keep = np.fromiter(best_idx.values(), dtype=np.intp, count=len(best_idx))
+    keep.sort()
+    return xy[keep], t_s[keep], rad[keep], None if elev is None else elev[keep]
+
+
 def causal_slice_fast(
     xy: np.ndarray,
     t_s: np.ndarray,
@@ -763,6 +795,9 @@ def causal_slice_fast(
     elev: np.ndarray | None,
     t_eval_s: float,
     max_age_s: float = 14400.0,
+    *,
+    dedup_pixels: bool = False,
+    dedup_grid_m: float = 100.0,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray | None]:
     causal = t_s <= t_eval_s
     if not np.any(causal):
@@ -776,7 +811,33 @@ def causal_slice_fast(
         idx = int(np.argmax(np.where(causal, t_s, -np.inf)))
         m = np.zeros(len(t_s), dtype=bool)
         m[idx] = True
-    return xy[m], t_s[m], rad[m], None if elev is None else elev[m]
+    s_xy, s_t, s_rad = xy[m], t_s[m], rad[m]
+    s_el = None if elev is None else elev[m]
+    if dedup_pixels:
+        return _dedup_latest_per_pixel(s_xy, s_t, s_rad, s_el, grid_m=dedup_grid_m)
+    return s_xy, s_t, s_rad, s_el
+
+
+def causal_slice_dedup(
+    xy: np.ndarray,
+    t_s: np.ndarray,
+    rad: np.ndarray,
+    elev: np.ndarray | None,
+    t_eval_s: float,
+    max_age_s: float = 14400.0,
+    dedup_grid_m: float = 100.0,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray | None]:
+    """Production causal slice with L1* temporal pixel deduplication enabled by default."""
+    return causal_slice_fast(
+        xy,
+        t_s,
+        rad,
+        elev,
+        t_eval_s,
+        max_age_s=max_age_s,
+        dedup_pixels=True,
+        dedup_grid_m=dedup_grid_m,
+    )
 
 
 def load_fire_wind_era5(fire_name: str):
