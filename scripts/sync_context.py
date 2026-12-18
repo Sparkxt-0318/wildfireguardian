@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Rebuild the auto-generated Multi-Agent Run Index inside PROJECT_MASTER_CONTEXT.md
-from append-only files in context/runs/*.md (zero merge conflicts across agents)."""
+from append-only files in context/runs/*.md (zero merge conflicts across agents)
+and regenerate the private local Research Framework & Multi-Agent Dashboard."""
 from __future__ import annotations
 
+import importlib.util
 import re
 from pathlib import Path
 
@@ -52,6 +54,18 @@ def main() -> None:
 
     MASTER.write_text(new_text, encoding="utf-8")
     print(f"Synced {len(run_files)} run record(s) into {MASTER.name}")
+
+    # Rebuild the private local Research Framework & Multi-Agent Command Dashboard
+    try:
+        dash_script = Path(__file__).resolve().parent / "build_dashboard.py"
+        if dash_script.exists():
+            spec = importlib.util.spec_from_file_location("build_dashboard", dash_script)
+            if spec and spec.loader:
+                mod = importlib.util.module_from_spec(spec)
+                spec.loader.exec_module(mod)
+                mod.main()
+    except Exception as exc:
+        print(f"Warning: dashboard rebuild skipped ({exc})")
 
 
 if __name__ == "__main__":
