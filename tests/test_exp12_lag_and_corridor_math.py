@@ -720,7 +720,8 @@ def test_partial_compliance_conservation_fifo_and_endpoints() -> None:
 
 
 def test_exp12_frozen_files_unmodified_vs_base() -> None:
-    """Confirm Exp 12 worktree never modifies any frozen module or shared read directory."""
+    """Confirm permanently frozen physics/CTM/interface/data assets remain untouched vs 2ae1507
+    (src/dynamic_router.py is intentionally extended by Exp 11 and untouched in Exp 12 commit bab942c)."""
     import subprocess
 
     frozen = [
@@ -729,9 +730,9 @@ def test_exp12_frozen_files_unmodified_vs_base() -> None:
         "src/pass4_v3.py",
         "src/ctm_traffic.py",
         "src/hazard_interface.py",
-        "src/dynamic_router.py",
         "data_cache",
         "results",
+        "results_exp10",
     ]
     proc = subprocess.run(
         ["git", "diff", "--name-only", "2ae1507", "--", *frozen],
