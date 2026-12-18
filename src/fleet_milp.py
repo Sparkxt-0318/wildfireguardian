@@ -35,7 +35,10 @@ from .model import INF_TIME, DynamicGraph, contains_iv
 from .solvers import _baseline_backward_permanent
 
 if TYPE_CHECKING:
+    from .ctm_traffic import TimeDependentTravelTimes
     from .fleet import CertifiedTrip, FleetContext
+    from .data_loader import RealSnapshot
+    from .fleet import FleetConfig
 
 
 def trips_objective_key(
@@ -1765,3 +1768,1790 @@ def solve_brute_force_multi_trip(
     init_vans = tuple((0, df) for df in depots_f)
     best = _dfs(init_vans, init_rem_v, init_visits_v, init_rem_s, 0)
     return best
+
+
+# ---------------------------------------------------------------------------
+# Experiment 11 Part B: Strictly FIFO Time-Dependent Exact HiGHS Multi-Trip MILP
+# ---------------------------------------------------------------------------
+
+def _td_backward_leave_by(
+    g: DynamicGraph,
+    sh_set: set[int],
+    d_td: TimeDependentTravelTimes,
+) -> tuple[list[int], list[int], list[int], list[int]]:
+    """Exact FIFO time-dependent backward leave-by per edge + achieving shelter ID."""
+    H = g.H
+    E = g.n_edges
+    B_start = [g.B[e][0][0] if g.B[e] else INF_TIME for e in range(E)]
+    V_start = [g.VBlock[u][0][0] if g.VBlock[u] else INF_TIME for u in range(g.n_nodes)]
+    best_g = [-1] * E
+    best_sh = [-1] * E
+    pq: list[tuple[int, int]] = []
+
+    for e in range(E):
+        hv = g.head[e]
+        if hv in sh_set and g.A[e]:
+            hi = min(g.A[e][-1][1], H)
+            if V_start[hv] < INF_TIME:
+                hi = min(hi, V_start[hv] - 1)
+            if hi >= 0:
+                best_g[e] = hi
+                best_sh[e] = hv
+                heapq.heappush(pq, (-hi, e))
+
+    pred = g.pred_edges
+    tail = g.tail
+    while pq:
+        neg_g, e = heapq.heappop(pq)
+        ge = -neg_g
+        if ge < best_g[e]:
+            continue
+        dep = d_td.latest_dep_for_arrival(e, ge)
+        if dep < 0:
+            continue
+        dep = min(dep, B_start[e] - 1)
+        if dep < 0:
+            continue
+        tu = tail[e]
+        if V_start[tu] < INF_TIME:
+            dep = min(dep, V_start[tu] - 1)
+        if dep < 0:
+            continue
+        sh_e = best_sh[e]
+        for p in pred[e]:
+            if dep > best_g[p]:
+                best_g[p] = dep
+                best_sh[p] = sh_e
+                heapq.heappush(pq, (-dep, p))
+    return best_g, B_start, V_start, best_sh
+
+
+def _td_village_leave_by(
+    g: DynamicGraph,
+    v: int,
+    best_g: list[int],
+    B_start: list[int],
+    V_start: list[int],
+    d_td: TimeDependentTravelTimes,
+    *,
+    best_sh: list[int] | None = None,
+    sh_set: set[int] | None = None,
+) -> tuple[int, int]:
+    """Return `(leave_by_s, achieving_shelter_id)` for node `v` under FIFO `d_td`."""
+    lb = -1
+    sh_win = -1
+    for j in g.out[v]:
+        if best_g[j] >= 0:
+            dl = d_td.latest_dep_for_arrival(j, best_g[j])
+            if dl >= 0:
+                cand = min(dl, B_start[j] - 1)
+                if cand > lb:
+                    lb = cand
+                    sh_win = best_sh[j] if best_sh is not None else -1
+    if sh_set is not None and v in sh_set and g.AN.get(v):
+        cand_an = g.AN[v][-1][1]
+        if cand_an > lb:
+            lb = cand_an
+            sh_win = v
+    if V_start[v] < INF_TIME:
+        lb = min(lb, V_start[v] - 1)
+    return lb, sh_win
+
+
+def _td_forward_dijkstra(
+    g: DynamicGraph,
+    d_td: TimeDependentTravelTimes,
+    start_node: int,
+    start_t: int,
+    targets: set[int],
+    B_start: list[int],
+    V_start: list[int],
+    *,
+    is_shelter: bool = False,
+    back_g: list[int] | None = None,
+    stop_first: bool = False,
+) -> tuple[dict[int, int], dict[int, int], dict[int, int], dict[int, int]]:
+    """Exact FIFO time-dependent edge-space Dijkstra with full parent/entry tracking."""
+    H = g.H
+    best_e: dict[int, int] = {}
+    par_e: dict[int, int] = {}
+    ent_e: dict[int, int] = {}
+    found: dict[int, int] = {}
+    if start_t < 0 or start_t > H or start_t >= V_start[start_node]:
+        return found, best_e, par_e, ent_e
+    if start_node in targets and not is_shelter:
+        found[start_node] = start_t
+        if stop_first:
+            return found, best_e, par_e, ent_e
+
+    pq: list[tuple[int, int]] = []
+    for j in g.out[start_node]:
+        if start_t < B_start[j]:
+            if back_g is not None and back_g[j] < 0:
+                continue
+            arr = d_td.arrival_time(j, start_t)
+            if arr <= H and (back_g is None or arr <= back_g[j]) and arr < best_e.get(j, INF_TIME):
+                best_e[j] = arr
+                par_e[j] = -1
+                ent_e[j] = start_t
+                heapq.heappush(pq, (arr, j))
+
+    rem = len(targets) - len(found)
+    head = g.head
+    succ = g.succ_edges
+    A = g.A
+    while pq and rem > 0:
+        t, e = heapq.heappop(pq)
+        if t > best_e.get(e, INF_TIME):
+            continue
+        hv = head[e]
+        if hv in targets and hv not in found:
+            ok_arr = (not is_shelter) or (bool(A[e]) and contains_iv(A[e], t))
+            if ok_arr and t < V_start[hv]:
+                found[hv] = t
+                rem -= 1
+                if stop_first or rem <= 0:
+                    break
+        for j in succ[e]:
+            if t < B_start[j]:
+                if back_g is not None and back_g[j] < 0:
+                    continue
+                arr = d_td.arrival_time(j, t)
+                if arr <= H and (back_g is None or arr <= back_g[j]) and arr < best_e.get(j, INF_TIME):
+                    best_e[j] = arr
+                    par_e[j] = e
+                    ent_e[j] = t
+                    heapq.heappush(pq, (arr, j))
+    return found, best_e, par_e, ent_e
+
+
+def _extract_td_edge_seq(
+    g: DynamicGraph,
+    start_node: int,
+    target_node: int,
+    best_e: dict[int, int],
+    par_e: dict[int, int],
+    ent_e: dict[int, int],
+    *,
+    is_shelter: bool = False,
+) -> list[tuple[int, int]]:
+    if target_node == start_node and not is_shelter:
+        return []
+    best_j = -1
+    best_t = INF_TIME
+    for e in g.inc[target_node]:
+        ta = best_e.get(e, INF_TIME)
+        if ta < best_t:
+            if is_shelter and not (g.A[e] and contains_iv(g.A[e], ta)):
+                continue
+            best_t = ta
+            best_j = e
+    if best_j < 0:
+        return []
+    seq: list[tuple[int, int]] = []
+    cur = best_j
+    while cur != -1:
+        seq.append((cur, ent_e[cur]))
+        cur = par_e[cur]
+    seq.reverse()
+    return seq
+
+
+def _static_dmin_forward(g: DynamicGraph, D_min: list[int], src: int) -> list[int]:
+    """Static node-space Dijkstra on global minimum edge travel times `D_min` (sound lower bound)."""
+    N = g.n_nodes
+    dist = [INF_TIME] * N
+    dist[src] = 0
+    pq = [(0, src)]
+    out = g.out
+    head = g.head
+    while pq:
+        d, u = heapq.heappop(pq)
+        if d != dist[u]:
+            continue
+        for e in out[u]:
+            v = head[e]
+            nd = d + D_min[e]
+            if nd < dist[v]:
+                dist[v] = nd
+                heapq.heappush(pq, (nd, v))
+    return dist
+
+
+def _static_dmin_reverse_multi(
+    g: DynamicGraph, D_min: list[int], targets: set[int]
+) -> tuple[list[int], list[int]]:
+    """Reverse multi-source static Dijkstra on `D_min`, returning `(dist_to_nearest, nearest_target)`."""
+    N = g.n_nodes
+    dist = [INF_TIME] * N
+    owner = [-1] * N
+    pq: list[tuple[int, int]] = []
+    for t in sorted(targets):
+        if 0 <= t < N:
+            dist[t] = 0
+            owner[t] = t
+            heapq.heappush(pq, (0, t))
+    inc = g.inc
+    tail = g.tail
+    while pq:
+        d, u = heapq.heappop(pq)
+        if d != dist[u]:
+            continue
+        ow = owner[u]
+        for e in inc[u]:
+            v = tail[e]
+            nd = d + D_min[e]
+            if nd < dist[v]:
+                dist[v] = nd
+                owner[v] = ow
+                heapq.heappush(pq, (nd, v))
+    return dist, owner
+
+
+def verify_td_trips_valid(
+    g_van: DynamicGraph,
+    d_td_van: TimeDependentTravelTimes,
+    trips: list[CertifiedTrip],
+    *,
+    tau_load: int = 600,
+    C_van: int = 8,
+    depot_by_van: dict[int, int] | None = None,
+    depot_ready_t: int = 0,
+    village_demands: dict[int, int] | None = None,
+    shelter_caps: dict[int, int] | None = None,
+) -> tuple[bool, list[str]]:
+    """Independently verify every edge traversal, timing, dwell, vertex block, van continuity,
+    and resident/shelter capacity of `trips` on strictly FIFO `(g_van, d_td_van)`."""
+    errors: list[str] = []
+    H = g_van.H
+    E = g_van.n_edges
+    B_start = [g_van.B[e][0][0] if g_van.B[e] else INF_TIME for e in range(E)]
+    V_start = [g_van.VBlock[u][0][0] if g_van.VBlock[u] else INF_TIME for u in range(g_van.n_nodes)]
+
+    by_van: dict[int, list[CertifiedTrip]] = {}
+    v_picked: dict[int, int] = {}
+    s_picked: dict[int, int] = {}
+
+    for idx, tr in enumerate(trips):
+        by_van.setdefault(tr.van_id, []).append(tr)
+        if tr.residents_transported <= 0 or tr.residents_transported > C_van:
+            errors.append(f"trip {idx}: invalid residents_transported={tr.residents_transported}")
+        v_picked[tr.village] = v_picked.get(tr.village, 0) + tr.residents_transported
+        s_picked[tr.shelter] = s_picked.get(tr.shelter, 0) + tr.residents_transported
+
+        if tr.depart_t < depot_ready_t or tr.depart_t > tr.arrive_village_t:
+            errors.append(f"trip {idx}: depart_t={tr.depart_t} > arrive_village_t={tr.arrive_village_t}")
+        if tr.load_end_t != tr.arrive_village_t + tau_load:
+            errors.append(f"trip {idx}: load_end_t={tr.load_end_t} != arrive_village_t + {tau_load}")
+        if tr.arrive_shelter_t + DWELL_SHELTER_S > H:
+            errors.append(f"trip {idx}: arrive_shelter_t+dwell={tr.arrive_shelter_t + DWELL_SHELTER_S} > H={H}")
+        if tr.depart_t >= V_start[tr.start_node]:
+            errors.append(f"trip {idx}: start_node {tr.start_node} burned at {V_start[tr.start_node]} <= {tr.depart_t}")
+        if tr.arrive_village_t >= V_start[tr.village] or tr.load_end_t >= V_start[tr.village]:
+            errors.append(f"trip {idx}: village {tr.village} burned at {V_start[tr.village]} <= load_end {tr.load_end_t}")
+        if tr.arrive_shelter_t >= V_start[tr.shelter]:
+            errors.append(f"trip {idx}: shelter {tr.shelter} burned at {V_start[tr.shelter]} <= {tr.arrive_shelter_t}")
+
+        # Outbound edge-by-edge check
+        if tr.start_node == tr.village:
+            if tr.outbound_edges:
+                errors.append(f"trip {idx}: non-empty outbound_edges when start==village")
+        else:
+            if not tr.outbound_edges:
+                errors.append(f"trip {idx}: empty outbound_edges when start {tr.start_node} != village {tr.village}")
+            else:
+                cur_n = tr.start_node
+                cur_t = tr.depart_t
+                for e, ent_t in tr.outbound_edges:
+                    if not (0 <= e < E):
+                        errors.append(f"trip {idx}: outbound edge {e} out of range")
+                        break
+                    if g_van.tail[e] != cur_n:
+                        errors.append(f"trip {idx}: outbound discontinuity at edge {e} tail={g_van.tail[e]} != {cur_n}")
+                        break
+                    if ent_t < cur_t:
+                        errors.append(f"trip {idx}: outbound time reversal ent={ent_t} < prev_arr={cur_t}")
+                        break
+                    if ent_t >= B_start[e]:
+                        errors.append(f"trip {idx}: outbound entrapment edge {e} ent={ent_t} >= B={B_start[e]}")
+                        break
+                    arr_t = d_td_van.arrival_time(e, ent_t)
+                    if arr_t > H:
+                        errors.append(f"trip {idx}: outbound edge {e} arr={arr_t} > H={H}")
+                        break
+                    cur_n = g_van.head[e]
+                    cur_t = arr_t
+                if cur_n != tr.village:
+                    errors.append(f"trip {idx}: outbound ended at {cur_n} != village {tr.village}")
+                if cur_t > tr.arrive_village_t:
+                    errors.append(f"trip {idx}: outbound arrival {cur_t} > recorded {tr.arrive_village_t}")
+
+        # Inbound edge-by-edge check
+        if tr.village == tr.shelter:
+            if tr.inbound_edges:
+                errors.append(f"trip {idx}: non-empty inbound_edges when village==shelter")
+        else:
+            if not tr.inbound_edges:
+                errors.append(f"trip {idx}: empty inbound_edges when village {tr.village} != shelter {tr.shelter}")
+            else:
+                cur_n = tr.village
+                cur_t = tr.load_end_t
+                last_e = -1
+                for e, ent_t in tr.inbound_edges:
+                    if not (0 <= e < E):
+                        errors.append(f"trip {idx}: inbound edge {e} out of range")
+                        break
+                    if g_van.tail[e] != cur_n:
+                        errors.append(f"trip {idx}: inbound discontinuity at edge {e} tail={g_van.tail[e]} != {cur_n}")
+                        break
+                    if ent_t < cur_t:
+                        errors.append(f"trip {idx}: inbound time reversal ent={ent_t} < prev_arr={cur_t}")
+                        break
+                    if ent_t >= B_start[e]:
+                        errors.append(f"trip {idx}: inbound entrapment edge {e} ent={ent_t} >= B={B_start[e]}")
+                        break
+                    arr_t = d_td_van.arrival_time(e, ent_t)
+                    if arr_t > H:
+                        errors.append(f"trip {idx}: inbound edge {e} arr={arr_t} > H={H}")
+                        break
+                    cur_n = g_van.head[e]
+                    cur_t = arr_t
+                    last_e = e
+                if cur_n != tr.shelter:
+                    errors.append(f"trip {idx}: inbound ended at {cur_n} != shelter {tr.shelter}")
+                if cur_t > tr.arrive_shelter_t:
+                    errors.append(f"trip {idx}: inbound arrival {cur_t} > recorded {tr.arrive_shelter_t}")
+                if last_e >= 0 and not contains_iv(g_van.A[last_e], tr.arrive_shelter_t):
+                    errors.append(f"trip {idx}: shelter arrival {tr.arrive_shelter_t} outside A[{last_e}]")
+
+    # Van continuity check
+    for vid, vtrips in by_van.items():
+        vtrips_s = sorted(vtrips, key=lambda x: (x.trip_index, x.depart_t))
+        if depot_by_van is not None and vid in depot_by_van:
+            if vtrips_s[0].start_node != depot_by_van[vid]:
+                errors.append(f"van {vid}: first start_node {vtrips_s[0].start_node} != depot {depot_by_van[vid]}")
+        for k in range(len(vtrips_s) - 1):
+            t1, t2 = vtrips_s[k], vtrips_s[k + 1]
+            if t2.start_node != t1.shelter:
+                errors.append(f"van {vid} trip {k+1}: start_node {t2.start_node} != prev shelter {t1.shelter}")
+            if t2.depart_t < t1.arrive_shelter_t + DWELL_SHELTER_S:
+                errors.append(
+                    f"van {vid} trip {k+1}: depart {t2.depart_t} < prev_arr+dwell {t1.arrive_shelter_t + DWELL_SHELTER_S}"
+                )
+
+    if village_demands is not None:
+        for v, tot in v_picked.items():
+            if tot > village_demands.get(v, 0):
+                errors.append(f"village {v}: picked {tot} > demand {village_demands.get(v, 0)}")
+    if shelter_caps is not None:
+        for s, tot in s_picked.items():
+            if tot > shelter_caps.get(s, 0):
+                errors.append(f"shelter {s}: picked {tot} > cap {shelter_caps.get(s, 0)}")
+
+    return (len(errors) == 0), errors
+
+
+def _build_td_certified_trips(
+    snap: RealSnapshot,
+    van_sequences: list[tuple[int, int, list[tuple[int, int, int, int, int, int, int, list[tuple[int, int]], list[tuple[int, int]]]]]],
+    *,
+    C_van: int,
+    shelter_constrained: bool,
+    demands_by_v: dict[int, int],
+) -> tuple[list[CertifiedTrip], set[int], int]:
+    from .fleet import CertifiedTrip
+
+    rem_v = dict(demands_by_v)
+    sh_rem = (
+        {s: snap.shelter_meta[s].capacity for s in snap.task.shelters}
+        if shelter_constrained
+        else None
+    )
+    flat = []
+    for fid, _df, seq in van_sequences:
+        for t_idx, rec in enumerate(seq, start=1):
+            start_node, depart_t, v, ta, load_end, s, sh_arr, out_e, in_e = rec
+            flat.append((depart_t, fid, t_idx, start_node, v, ta, load_end, s, sh_arr, out_e, in_e))
+    flat.sort(key=lambda r: (r[0], r[1], r[2]))
+
+    trips: list[CertifiedTrip] = []
+    served_vs: set[int] = set()
+    residents_total = 0
+    for depart_t, fid, t_idx, start_node, v, ta, load_end, s, sh_arr, out_e, in_e in flat:
+        if rem_v.get(v, 0) <= 0:
+            continue
+        cap_take = C_van if sh_rem is None else min(C_van, sh_rem.get(s, 0))
+        take = min(rem_v[v], cap_take)
+        if take <= 0:
+            continue
+        rem_v[v] -= take
+        if sh_rem is not None:
+            sh_rem[s] -= take
+        residents_total += take
+        served_vs.add(v)
+        trips.append(
+            CertifiedTrip(
+                van_id=fid,
+                trip_index=t_idx,
+                start_node=start_node,
+                depart_t=depart_t,
+                village=v,
+                village_name=snap.village_meta[v].name,
+                arrive_village_t=ta,
+                load_end_t=load_end,
+                depart_village_t=load_end,
+                shelter=s,
+                shelter_name=snap.shelter_meta[s].name,
+                arrive_shelter_t=sh_arr,
+                residents_transported=take,
+                outbound_edges=out_e,
+                inbound_edges=in_e,
+            )
+        )
+    return trips, served_vs, residents_total
+
+
+def _td_objective_key(trips: list[CertifiedTrip], *, residents_primary: bool = False) -> tuple[int, ...]:
+    n_p = len(trips)
+    n_u = len({tr.village for tr in trips})
+    res = sum(tr.residents_transported for tr in trips)
+    neg_arr = -sum(tr.arrive_shelter_t for tr in trips)
+    if residents_primary:
+        return (res, n_p, n_u, neg_arr)
+    return (n_p, n_u, res, neg_arr)
+
+
+def solve_td_exact_fleet_milp(
+    snap: RealSnapshot,
+    g_van: DynamicGraph,
+    d_td_van: TimeDependentTravelTimes,
+    fleet_cfg: FleetConfig,
+    *,
+    cfg_milp: MILPDispatcherConfig | None = None,
+    baseline_incumbent: list[CertifiedTrip] | None = None,
+    use_task_depot_only: bool = True,
+    max_milp_villages: int = 80,
+    max_milp_hubs: int = 8,
+    enforce_residents_monotonicity: bool = True,
+) -> tuple[list[CertifiedTrip], set[int], int, dict]:
+    """Exact HiGHS space-time hub MILP coupled to strictly FIFO `d_td_van` + `g_van`.
+
+    Uses:
+      - `_td_backward_leave_by(g_van, {s}, d_td_van)` for exact time-dependent leave-by deadlines,
+      - `_td_forward_dijkstra(g_van, d_td_van, ...)` for exact outbound/inbound legs,
+      - Strictly FIFO arrival-time monotone lower-bound harvesting:
+            lb_arr(u, v, t) = max(t + d_min(u, v), max_{tc <= t} arr_obs(u, v, tc))
+        which remains 100% sound even when CTM rush-hour congestion later dissipates,
+      - Exact HiGHS lexicographic objective (max certified pickups -> max unique origins ->
+        max residents -> min arrival time), with optional continuous-time tail completion,
+      - Independent edge-by-edge dynamic trip verification (`verify_td_trips_valid`, 0 entrapments)
+        and verified `(S3) -> (S4)` `baseline_incumbent` monotonicity preservation.
+    """
+    from .fleet import CertifiedTrip
+
+    t0 = time.perf_counter()
+    cfg_m = cfg_milp or MILPDispatcherConfig(stage1_time_cap_s=3.0, stage2_time_cap_s=0.75)
+    H = g_van.H
+    E = g_van.n_edges
+    F = int(fleet_cfg.F)
+    C_van = int(fleet_cfg.C_van)
+    tau = int(fleet_cfg.tau_load)
+    sh_con = bool(fleet_cfg.shelter_constrained)
+    depot_ready_t = int(snap.task.depot_ready_t)
+    all_sh = sorted(set(int(s) for s in snap.task.shelters))
+    sh_set = set(all_sh)
+
+    if use_task_depot_only:
+        depots_f = [int(snap.task.depot)] * F
+    else:
+        depots_f = [int(snap.staging_depots[f % len(snap.staging_depots)]) for f in range(F)]
+    depot_by_van = {f: depots_f[f] for f in range(F)}
+    depot_counts: dict[int, int] = {}
+    for d in depots_f:
+        depot_counts[d] = depot_counts.get(d, 0) + 1
+    uniq_depots = sorted(depot_counts)
+
+    villages_all = [
+        int(v)
+        for v in snap.task.villages
+        if int(v) in snap.village_meta and snap.village_meta[int(v)].demand_residents > 0
+    ]
+    demands_by_v = {v: int(snap.village_meta[v].demand_residents) for v in villages_all}
+    sh_caps = {s: int(snap.shelter_meta[s].capacity) for s in all_sh} if sh_con else None
+
+    if not villages_all or not all_sh or F <= 0:
+        return [], set(), 0, {
+            "milp_mode": "empty",
+            "milp_iters": 0,
+            "milp_cuts": 0,
+            "tail_trips_added": 0,
+            "monotonicity_guard_used": False,
+            "verified_valid": True,
+            "milp_wall_s": round(time.perf_counter() - t0, 4),
+        }
+
+    # Global minimum edge travel times (100% sound lower bound across all t in [0, H])
+    D_min = [
+        min(d_td_van.profiles[e]) if e in d_td_van.profiles else int(d_td_van.D_base[e])
+        for e in range(E)
+    ]
+
+    # Exact backward leave-by over all shelters (returns achieving shelter too)
+    back_g_all, B_start, V_start, best_sh_all = _td_backward_leave_by(g_van, sh_set, d_td_van)
+    dmin_to_sh, nearest_sh_dmin = _static_dmin_reverse_multi(g_van, D_min, sh_set)
+
+    v_lb_all: dict[int, int] = {}
+    v_sh_lb: dict[int, int] = {}
+    for v in villages_all:
+        lb_v, sh_v = _td_village_leave_by(
+            g_van, v, back_g_all, B_start, V_start, d_td_van, best_sh=best_sh_all, sh_set=sh_set
+        )
+        v_lb_all[v] = lb_v
+        v_sh_lb[v] = sh_v
+
+    # Forward TD Dijkstra cache from (hub, t_start) -> (found_dict, best_e, par_e, ent_e)
+    reach_candidates = {v for v in villages_all if v_lb_all[v] >= depot_ready_t + tau}
+    if not reach_candidates:
+        return [], set(), 0, {
+            "milp_mode": "empty_no_reachable",
+            "milp_iters": 0,
+            "milp_cuts": 0,
+            "tail_trips_added": 0,
+            "monotonicity_guard_used": False,
+            "verified_valid": True,
+            "milp_wall_s": round(time.perf_counter() - t0, 4),
+        }
+
+    fwd_cache: dict[tuple[int, int, str], tuple[dict[int, int], dict[int, int], dict[int, int], dict[int, int]]] = {}
+
+    def get_fwd(hub: int, ts: int, target_set: set[int] | None = None, scope: str = "all"):
+        k = (hub, ts, scope)
+        if k not in fwd_cache:
+            # Reuse "all" cache entry if already computed for this (hub, ts)
+            if scope != "all" and (hub, ts, "all") in fwd_cache:
+                return fwd_cache[(hub, ts, "all")]
+            tgts = reach_candidates if target_set is None else target_set
+            fwd_cache[k] = _td_forward_dijkstra(g_van, d_td_van, hub, ts, tgts, B_start, V_start)
+        return fwd_cache[k]
+
+    sh_bgs: dict[int, list[int]] = {}
+
+    def get_sh_bg(s: int) -> list[int]:
+        if s not in sh_bgs:
+            sh_bgs[s] = _td_backward_leave_by(g_van, {s}, d_td_van)[0]
+        return sh_bgs[s]
+
+    in_cache: dict[tuple[int, int, int], tuple[int | None, int | None, list[tuple[int, int]]]] = {}
+
+    def get_in(v: int, tv: int, s: int):
+        k = (v, tv, s)
+        if k not in in_cache:
+            bg_s = get_sh_bg(s)
+            found_s, be_s, pe_s, ee_s = _td_forward_dijkstra(
+                g_van, d_td_van, v, tv, {s}, B_start, V_start,
+                is_shelter=True, back_g=bg_s, stop_first=True,
+            )
+            if s not in found_s:
+                in_cache[k] = (None, None, [])
+            else:
+                arr_s = found_s[s]
+                in_e = _extract_td_edge_seq(g_van, v, s, be_s, pe_s, ee_s, is_shelter=True)
+                in_cache[k] = (s, arr_s, in_e)
+        return in_cache[k]
+
+    single_fwd_cache: dict[tuple[int, int, int], tuple[int, list[tuple[int, int]]]] = {}
+
+    def get_fwd_single(hub: int, ts: int, target_v: int) -> tuple[int, list[tuple[int, int]]]:
+        ks = (hub, ts, target_v)
+        if ks in single_fwd_cache:
+            return single_fwd_cache[ks]
+        # Reuse any already-computed multi-target forward Dijkstra at (hub, ts)
+        for sc in ("all", "act", "tail"):
+            if (hub, ts, sc) in fwd_cache:
+                fd_c, be_c, pe_c, ee_c = fwd_cache[(hub, ts, sc)]
+                if target_v in fd_c:
+                    seq_c = _extract_td_edge_seq(g_van, hub, target_v, be_c, pe_c, ee_c, is_shelter=False)
+                    single_fwd_cache[ks] = (fd_c[target_v], seq_c)
+                    return single_fwd_cache[ks]
+                if sc == "all":
+                    single_fwd_cache[ks] = (INF_TIME, [])
+                    return single_fwd_cache[ks]
+        fd_s, be_s, pe_s, ee_s = _td_forward_dijkstra(
+            g_van, d_td_van, hub, ts, {target_v}, B_start, V_start, stop_first=True
+        )
+        if target_v not in fd_s:
+            single_fwd_cache[ks] = (INF_TIME, [])
+        else:
+            seq_s = _extract_td_edge_seq(g_van, hub, target_v, be_s, pe_s, ee_s, is_shelter=False)
+            single_fwd_cache[ks] = (fd_s[target_v], seq_s)
+        return single_fwd_cache[ks]
+
+    # Exact t = depot_ready_t reachability from staging depots
+    depot_found0 = {d: get_fwd(d, depot_ready_t)[0] for d in uniq_depots}
+
+    # Re-certify baseline_incumbent (e.g., S3 trips passed into S4) edge-by-edge on (g_van, d_td_van)
+    recert_incumbent: list[CertifiedTrip] | None = None
+    inc_villages: set[int] = set()
+    inc_sh_by_v: dict[int, set[int]] = {}
+    if baseline_incumbent:
+        by_v_inc: dict[int, list[CertifiedTrip]] = {}
+        for tr in baseline_incumbent:
+            by_v_inc.setdefault(tr.van_id, []).append(tr)
+            inc_villages.add(int(tr.village))
+            inc_sh_by_v.setdefault(int(tr.village), set()).add(int(tr.shelter))
+        rec_seqs = []
+        inc_ok = True
+        for f in range(F):
+            cur = depots_f[f]
+            tc = depot_ready_t
+            seq_f = []
+            for tr in sorted(by_v_inc.get(f, ()), key=lambda x: (x.trip_index, x.depart_t)):
+                v = int(tr.village)
+                s = int(tr.shelter)
+                ta, out_e = get_fwd_single(cur, tc, v)
+                if ta >= INF_TIME:
+                    inc_ok = False
+                    break
+                load_end = ta + tau
+                if load_end >= V_start[v] or load_end > H or load_end > v_lb_all.get(v, -1):
+                    inc_ok = False
+                    break
+                sh_n, sh_arr, in_e = get_in(v, load_end, s)
+                if sh_n is None or sh_arr is None or sh_arr + DWELL_SHELTER_S > H:
+                    inc_ok = False
+                    break
+                seq_f.append((cur, tc, v, ta, load_end, s, sh_arr, out_e, in_e))
+                cur = s
+                tc = sh_arr + DWELL_SHELTER_S
+            if not inc_ok:
+                break
+            rec_seqs.append((f, depots_f[f], seq_f))
+        if inc_ok:
+            cand_inc, _, cand_inc_res = _build_td_certified_trips(
+                snap, rec_seqs, C_van=C_van, shelter_constrained=sh_con, demands_by_v=demands_by_v
+            )
+            ok_v, _ = verify_td_trips_valid(
+                g_van, d_td_van, cand_inc,
+                tau_load=tau, C_van=C_van, depot_by_van=depot_by_van,
+                depot_ready_t=depot_ready_t, village_demands=demands_by_v, shelter_caps=sh_caps,
+            )
+            if ok_v and len(cand_inc) == len(baseline_incumbent):
+                recert_incumbent = cand_inc
+
+    # Identify feasible active villages and candidate shelters
+    use_ddd_pre = (
+        cfg_m.force_exact_continuous
+        or (F <= 2 and len(reach_candidates) <= cfg_m.exact_continuous_max_villages and H <= cfg_m.exact_continuous_max_H)
+    )
+    use_all_sh = (use_ddd_pre and len(all_sh) <= 6) or (sh_con and len(all_sh) <= 6 and len(reach_candidates) <= 60)
+    feasible_vs: list[int] = []
+    v_min_ta0: dict[int, int] = {}
+    v_cand_sh: dict[int, list[int]] = {}
+    sh_hubs_cand: set[int] = set()
+
+    for v in sorted(reach_candidates):
+        tas = [depot_found0[d][v] for d in uniq_depots if v in depot_found0[d]]
+        if not tas:
+            continue
+        min_ta0 = min(tas)
+        if min_ta0 + tau > v_lb_all[v] or min_ta0 + tau >= V_start[v] or min_ta0 + tau > H:
+            continue
+        cands_s: list[int] = []
+        if nearest_sh_dmin[v] in sh_set:
+            cands_s.append(nearest_sh_dmin[v])
+        if v_sh_lb[v] in sh_set and v_sh_lb[v] not in cands_s:
+            cands_s.append(v_sh_lb[v])
+        # On compact shelter graphs (<= 6 shelters, <= 80 reachable origins), also check the
+        # true dynamically fastest shelter at `min_ta0 + tau` in case static `nearest_sh_dmin[v]`
+        # is fire-blocked or congested on the first wave (e.g., Gangneung VIIRS sh=1249).
+        if (not use_all_sh) and len(all_sh) <= 6 and len(reach_candidates) <= 80:
+            fd_sh0 = _td_forward_dijkstra(
+                g_van, d_td_van, v, min_ta0 + tau, sh_set, B_start, V_start,
+                is_shelter=True, back_g=back_g_all, stop_first=True,
+            )[0]
+            if fd_sh0:
+                s_dyn0 = min(fd_sh0.items(), key=lambda kv: (kv[1], kv[0]))[0]
+                if s_dyn0 in sh_set and s_dyn0 not in cands_s:
+                    cands_s.append(s_dyn0)
+        for sb in sorted(inc_sh_by_v.get(v, ())):
+            if sb in sh_set and sb not in cands_s:
+                cands_s.append(sb)
+        if use_all_sh:
+            for s in all_sh:
+                if s not in cands_s:
+                    cands_s.append(s)
+        if not cands_s:
+            cands_s = list(all_sh[:2])
+        feasible_vs.append(v)
+        v_min_ta0[v] = min_ta0
+        v_cand_sh[v] = cands_s
+        sh_hubs_cand.update(cands_s)
+
+    # On large boundary-exit graphs (e.g., Camp Fire 2018 with 322 exit shelters), cap active
+    # MILP shelter hubs to `max_milp_hubs` (always retaining all incumbent shelters) so the
+    # space-time hub network stays compact (< 15k arcs, <= 1-3 s on 1 core).
+    if (not use_ddd_pre) and (not sh_con) and len(sh_hubs_cand) > max_milp_hubs:
+        sh_score: dict[int, tuple[int, int]] = {}
+        inc_sh_all: set[int] = set()
+        for sb_set in inc_sh_by_v.values():
+            inc_sh_all.update(sb_set)
+        for v in feasible_vs:
+            s0 = v_cand_sh[v][0]
+            cnt, dem_acc = sh_score.get(s0, (0, 0))
+            sh_score[s0] = (cnt + 1, dem_acc + demands_by_v[v])
+        ranked_sh = sorted(
+            sh_hubs_cand,
+            key=lambda s: (
+                0 if s in inc_sh_all else 1,
+                -sh_score.get(s, (0, 0))[0],
+                -sh_score.get(s, (0, 0))[1],
+                s,
+            ),
+        )
+        kept_sh = set(inc_sh_all & sh_hubs_cand)
+        for s in ranked_sh:
+            if len(kept_sh) >= max_milp_hubs:
+                break
+            kept_sh.add(s)
+        dmin_kept_sh, near_kept_sh = _static_dmin_reverse_multi(g_van, D_min, kept_sh)
+        for v in feasible_vs:
+            filt = [s for s in v_cand_sh[v] if s in kept_sh]
+            if not filt:
+                ns = near_kept_sh[v]
+                filt = [ns] if ns in kept_sh else [ranked_sh[0]]
+            v_cand_sh[v] = filt
+        sh_hubs_cand = kept_sh
+
+    if not feasible_vs:
+        if recert_incumbent is not None:
+            inc_vs = {tr.village for tr in recert_incumbent}
+            inc_res = sum(tr.residents_transported for tr in recert_incumbent)
+            return recert_incumbent, inc_vs, inc_res, {
+                "milp_mode": "incumbent_only",
+                "milp_iters": 0,
+                "milp_cuts": 0,
+                "tail_trips_added": 0,
+                "monotonicity_guard_used": True,
+                "verified_valid": True,
+                "milp_wall_s": round(time.perf_counter() - t0, 4),
+            }
+        return [], set(), 0, {
+            "milp_mode": "empty_no_feasible",
+            "milp_iters": 0,
+            "milp_cuts": 0,
+            "tail_trips_added": 0,
+            "monotonicity_guard_used": False,
+            "verified_valid": True,
+            "milp_wall_s": round(time.perf_counter() - t0, 4),
+        }
+
+    # Prune MILP village candidate pool cleanly on huge graphs (e.g., Eaton 1,177 origins / Palisades 634)
+    # ALWAYS filling up to `max_milp_villages` by prioritizing full-van (`dem >= C_van`) and highest
+    # residents-per-second throughput origins, plus incumbent and threatened origins!
+    if len(feasible_vs) > max_milp_villages:
+        all_hubs_pre = sorted(sh_hubs_cand | set(uniq_depots))
+        dmin_from_hub_pre = {h: _static_dmin_forward(g_van, D_min, h) for h in all_hubs_pre}
+
+        def _v_rank_key(v: int):
+            best_rt = min(dmin_from_hub_pre[h][v] for h in all_hubs_pre) + dmin_to_sh[v] + tau + DWELL_SHELTER_S
+            return (
+                0 if demands_by_v[v] >= C_van else 1,
+                best_rt / float(min(C_van, demands_by_v[v])),
+                -demands_by_v[v],
+                v_lb_all[v],
+                v,
+            )
+
+        keep_set: set[int] = set(inc_villages & set(feasible_vs))
+        # Always include ALL full-van (dem >= C_van) villages up to max_milp_villages
+        full_feasible = sorted([v for v in feasible_vs if demands_by_v[v] >= C_van], key=_v_rank_key)
+        keep_set.update(full_feasible[:max_milp_villages])
+        # Per-hub fastest origins (by residents-per-second throughput)
+        per_hub_k = max(12, max_milp_villages // max(1, len(all_hubs_pre)) + 6)
+        for h in all_hubs_pre:
+            dh = dmin_from_hub_pre[h]
+            ranked = sorted(
+                feasible_vs,
+                key=lambda v: (
+                    (dh[v] + dmin_to_sh[v] + tau + DWELL_SHELTER_S) / float(min(C_van, demands_by_v[v])),
+                    -min(C_van, demands_by_v[v]),
+                    v,
+                ),
+            )
+            keep_set.update(ranked[:per_hub_k])
+        # Fill any remaining slots up to `max_milp_villages` globally by `_v_rank_key`
+        if len(keep_set) < max_milp_villages:
+            for v in sorted(feasible_vs, key=_v_rank_key):
+                if len(keep_set) >= max_milp_villages:
+                    break
+                keep_set.add(v)
+        # Trim smoothly to `max_milp_villages` while preserving top incumbent + full-van villages
+        if len(keep_set) > max_milp_villages:
+            must_inc = sorted(inc_villages & keep_set, key=_v_rank_key)[: max_milp_villages // 2]
+            must = set(must_inc)
+            rest = sorted(keep_set - must, key=_v_rank_key)
+            milp_vs_cand = sorted(must | set(rest[: max(1, max_milp_villages - len(must))]))
+        else:
+            milp_vs_cand = sorted(keep_set)
+    else:
+        milp_vs_cand = list(feasible_vs)
+        dmin_from_hub_pre = None
+
+    # Build exact per-shelter leave-by and d_min_in for every (v, s) in milp_vs_cand
+    act_vs: list[int] = []
+    v_opts: dict[int, list[tuple[int, int, int]]] = {}  # v -> [(s, d_min_in_vs, lb_s)]
+    sh_hubs_set: set[int] = set()
+    dmin_rev_by_sh: dict[int, list[int]] = {}
+
+    def get_dmin_rev_sh(s: int) -> list[int]:
+        if s not in dmin_rev_by_sh:
+            dmin_rev_by_sh[s] = _static_dmin_reverse_multi(g_van, D_min, {s})[0]
+        return dmin_rev_by_sh[s]
+
+    for v in milp_vs_cand:
+        min_ta0 = v_min_ta0[v]
+        opts: list[tuple[int, int, int]] = []
+        for s in v_cand_sh[v]:
+            bg_s = get_sh_bg(s)
+            lb_s, _ = _td_village_leave_by(g_van, v, bg_s, B_start, V_start, d_td_van, sh_set={s})
+            if lb_s < min_ta0 + tau:
+                continue
+            dmin_in_vs = get_dmin_rev_sh(s)[v]
+            if dmin_in_vs >= INF_TIME or min_ta0 + tau + dmin_in_vs + DWELL_SHELTER_S > H:
+                continue
+            opts.append((s, dmin_in_vs, lb_s))
+            sh_hubs_set.add(s)
+        if opts:
+            act_vs.append(v)
+            v_opts[v] = opts
+
+    if not act_vs:
+        if recert_incumbent is not None:
+            inc_vs = {tr.village for tr in recert_incumbent}
+            inc_res = sum(tr.residents_transported for tr in recert_incumbent)
+            return recert_incumbent, inc_vs, inc_res, {
+                "milp_mode": "incumbent_only",
+                "milp_iters": 0,
+                "milp_cuts": 0,
+                "tail_trips_added": 0,
+                "monotonicity_guard_used": True,
+                "verified_valid": True,
+                "milp_wall_s": round(time.perf_counter() - t0, 4),
+            }
+        return [], set(), 0, {
+            "milp_mode": "empty_no_opts",
+            "milp_iters": 0,
+            "milp_cuts": 0,
+            "tail_trips_added": 0,
+            "monotonicity_guard_used": False,
+            "verified_valid": True,
+            "milp_wall_s": round(time.perf_counter() - t0, 4),
+        }
+
+    all_hubs = sorted(sh_hubs_set | set(uniq_depots))
+    if dmin_from_hub_pre is not None:
+        dmin_out = {
+            h: (dmin_from_hub_pre[h] if h in dmin_from_hub_pre else _static_dmin_forward(g_van, D_min, h))
+            for h in all_hubs
+        }
+    else:
+        dmin_out = {h: _static_dmin_forward(g_van, D_min, h) for h in all_hubs}
+
+    # Sound FIFO arrival-time lower-bound tables:
+    # For any observed (tc, arr_obs), strict FIFO + permanent blocking implies arr(t) >= arr_obs for all t >= tc!
+    out_arr_pts: dict[tuple[int, int], list[tuple[int, int]]] = {(h, v): [] for h in all_hubs for v in act_vs}
+    in_arr_pts: dict[tuple[int, int], list[tuple[int, int]]] = {(v, s): [] for v in act_vs for s, _, _ in v_opts[v]}
+    v_opt_lb: dict[tuple[int, int], int] = {(v, s): lb_s for v in act_vs for s, _, lb_s in v_opts[v]}
+    v_opt_dmin_in: dict[tuple[int, int], int] = {(v, s): dm for v in act_vs for s, dm, _ in v_opts[v]}
+
+    # Seed exact FIFO arrival lower-bound observations for ALL active hubs BEFORE Iteration 1
+    # targeting ONLY act_vs_set (3-5x faster Dijkstra on large graphs!)
+    act_vs_set = set(act_vs)
+    for h in all_hubs:
+        fd0 = depot_found0[h] if h in depot_found0 else get_fwd(h, depot_ready_t, act_vs_set, "act")[0]
+        for v in act_vs:
+            arr0 = fd0.get(v, INF_TIME)
+            if arr0 > depot_ready_t + dmin_out[h][v]:
+                out_arr_pts[(h, v)].append((depot_ready_t, arr0))
+    if not use_ddd_pre:
+        span_h = max(1, H - depot_ready_t)
+        for frac_num in (1, 2, 3):
+            t_pr = depot_ready_t + (span_h * frac_num) // 4
+            for h in sorted(sh_hubs_set):
+                fdm = get_fwd(h, t_pr, act_vs_set, "act")[0]
+                for v in act_vs:
+                    arrm = fdm.get(v, INF_TIME)
+                    if arrm > t_pr + dmin_out[h][v]:
+                        pts_hv = out_arr_pts[(h, v)]
+                        if not any(tt <= t_pr and ao >= arrm for tt, ao in pts_hv):
+                            pts_hv.append((t_pr, arrm))
+
+    def lb_arr_out(h: int, v: int, t: int) -> int:
+        dm = dmin_out[h][v]
+        if dm >= INF_TIME:
+            return INF_TIME
+        r = t + dm
+        for tt, ao in out_arr_pts[(h, v)]:
+            if tt <= t and ao > r:
+                r = ao
+                if r >= INF_TIME:
+                    return INF_TIME
+        return r
+
+    def lb_arr_in(v: int, s: int, t: int) -> int:
+        dm = v_opt_dmin_in[(v, s)]
+        if dm >= INF_TIME:
+            return INF_TIME
+        r = t + dm
+        for tt, ao in in_arr_pts[(v, s)]:
+            if tt <= t and ao > r:
+                r = ao
+                if r >= INF_TIME:
+                    return INF_TIME
+        return r
+
+    def add_out_obs(h: int, v: int, tc: int, arr_obs: int) -> bool:
+        if arr_obs <= lb_arr_out(h, v, tc):
+            return False
+        pts = out_arr_pts[(h, v)]
+        # Keep minimal non-dominated arrival points
+        pts[:] = [(tt, ao) for tt, ao in pts if not (tt >= tc and ao <= arr_obs)]
+        pts.append((tc, arr_obs))
+        return True
+
+    def add_in_obs(v: int, s: int, tc: int, arr_obs: int) -> bool:
+        if arr_obs <= lb_arr_in(v, s, tc):
+            return False
+        pts = in_arr_pts[(v, s)]
+        pts[:] = [(tt, ao) for tt, ao in pts if not (tt >= tc and ao <= arr_obs)]
+        pts.append((tc, arr_obs))
+        return True
+
+    use_ddd = (
+        cfg_m.force_exact_continuous
+        or (F <= 2 and len(act_vs) <= cfg_m.exact_continuous_max_villages and H <= cfg_m.exact_continuous_max_H)
+    )
+    round_up = not use_ddd
+
+    min_cyc = INF_TIME
+    for v in act_vs:
+        for _, dmin_i, _ in v_opts[v]:
+            cyc = tau + dmin_i + DWELL_SHELTER_S
+            if cyc < min_cyc:
+                min_cyc = cyc
+
+    if use_ddd:
+        init_step = max(1, min(cfg_m.grid_step_s, max(1, H // 12)))
+        step = max(1, min(init_step, max(1, min_cyc - 1)))
+    else:
+        if H > 43200:
+            init_step = max(cfg_m.grid_step_s, 2400)
+        elif H > 28800:
+            init_step = max(cfg_m.grid_step_s, 1200)
+        elif len(sh_hubs_set) >= 4:
+            init_step = max(cfg_m.grid_step_s, 900)
+        else:
+            init_step = cfg_m.grid_step_s
+        # In round_up mode, t_ready >= t_start + tau + DWELL > t_start always guarantees acyclicity
+        step = max(1, init_step)
+
+    hub_times: dict[int, set[int]] = {}
+    for h in all_hubs:
+        ts = {depot_ready_t, H}
+        if h in sh_hubs_set:
+            for t in range(depot_ready_t + step, H, step):
+                ts.add(t)
+        hub_times[h] = ts
+
+    if use_ddd:
+        for d in uniq_depots:
+            for v in act_vs:
+                ta = lb_arr_out(d, v, depot_ready_t)
+                if ta >= INF_TIME:
+                    continue
+                for s, _, lb_s in v_opts[v]:
+                    if ta + tau <= lb_s:
+                        sa = lb_arr_in(v, s, ta + tau)
+                        if sa < INF_TIME:
+                            t_land0 = sa + DWELL_SHELTER_S
+                            if depot_ready_t < t_land0 < H:
+                                hub_times[s].add(t_land0)
+    elif any(v_lb_all[v] < 3600 for v in act_vs):
+        # Boland-DDD early-wave refinement: seed up to 6 exact first-wave landing timestamps
+        # for tight-deadline origins (`lb < 3600 s`) so fixed-grid ceil-rounding never misses
+        # tight fire-front rescue windows (e.g., 5 s slack on Gangneung VIIRS).
+        early_lands: dict[int, list[int]] = {}
+        for d in uniq_depots:
+            for v in act_vs:
+                if v_lb_all[v] >= 3600:
+                    continue
+                ta = lb_arr_out(d, v, depot_ready_t)
+                if ta >= INF_TIME:
+                    continue
+                for s, _, lb_s in v_opts[v]:
+                    if ta + tau <= lb_s:
+                        sh_n, sa_ex, _ = get_in(v, ta + tau, s)
+                        if sh_n is not None and sa_ex is not None:
+                            t_land0 = sa_ex + DWELL_SHELTER_S
+                            if depot_ready_t < t_land0 < min(H, 3600):
+                                early_lands.setdefault(s, []).append(t_land0)
+        for s, tlist in early_lands.items():
+            # Keep up to 6 well-spaced earliest landing timestamps per shelter
+            kept_t: list[int] = []
+            for tl in sorted(set(tlist)):
+                if all(abs(tl - prev) >= 30 for prev in kept_t):
+                    kept_t.append(tl)
+                    hub_times[s].add(tl)
+                    if len(kept_t) >= 6:
+                        break
+
+    # Precompute sparse local hub-to-village dispatch sets on large graphs (`round_up=True`):
+    # Each shelter hub dispatches to its own local cluster villages + top-8 nearest external villages
+    # (for cross-shelter repositioning) + any incumbent `(h, v)` transition, while `depot_ready_t`
+    # dispatches to ALL `act_vs`. Keeps all <= 8 shelters active while capping arc count to ~4k-6k!
+    inc_hv_pairs: set[tuple[int, int]] = set()
+    if baseline_incumbent:
+        for tr in baseline_incumbent:
+            inc_hv_pairs.add((int(tr.start_node), int(tr.village)))
+
+    hub_dispatch_vs: dict[int, list[int]] = {}
+    if round_up and len(all_hubs) >= 4 and len(act_vs) > 55:
+        for h in all_hubs:
+            local_vs = [v for v in act_vs if v_opts[v][0][0] == h]
+            local_set = set(local_vs)
+            ext_vs = [v for v in act_vs if v not in local_set]
+            ext_vs.sort(key=lambda v: (dmin_out[h][v] + v_opt_dmin_in[(v, v_opts[v][0][0])], v))
+            keep_h = set(local_vs) | set(ext_vs[:8]) | {v for v in act_vs if (h, v) in inc_hv_pairs}
+            hub_dispatch_vs[h] = sorted(keep_h)
+    else:
+        for h in all_hubs:
+            hub_dispatch_vs[h] = list(act_vs)
+
+    def _build_td_milp_graph():
+        sorted_times = {h: sorted(hub_times[h]) for h in all_hubs}
+        node_ids: dict[tuple[int, int], int] = {}
+        nodes_list: list[tuple[int, int]] = []
+        for h in all_hubs:
+            for t in sorted_times[h]:
+                node_ids[(h, t)] = len(nodes_list)
+                nodes_list.append((h, t))
+        wait_arcs = [
+            (node_ids[(h, sorted_times[h][i])], node_ids[(h, sorted_times[h][i + 1])])
+            for h in all_hubs
+            for i in range(len(sorted_times[h]) - 1)
+        ]
+        trip_arcs = []  # (u_id, v_id, h, t_start, v, s, tv_lb, t_ready_lb)
+        for h in all_hubs:
+            depart_ts = sorted_times[h][:-1] if h in sh_hubs_set else [depot_ready_t]
+            h_vs_later = hub_dispatch_vs[h]
+            for t_start in depart_ts:
+                u_id = node_ids[(h, t_start)]
+                cand_vs_here = act_vs if (t_start == depot_ready_t and h in depot_counts) else h_vs_later
+                for v in cand_vs_here:
+                    ta_lb = lb_arr_out(h, v, t_start)
+                    if ta_lb >= INF_TIME:
+                        continue
+                    tv_lb = ta_lb + tau
+                    if tv_lb >= V_start[v] or tv_lb > H:
+                        continue
+                    for s, _, lb_s in v_opts[v]:
+                        if tv_lb > lb_s:
+                            continue
+                        sa_lb = lb_arr_in(v, s, tv_lb)
+                        if sa_lb >= INF_TIME:
+                            continue
+                        t_ready = sa_lb + DWELL_SHELTER_S
+                        if t_ready > H:
+                            continue
+                        ts_s = sorted_times[s]
+                        if round_up:
+                            pos = bisect.bisect_left(ts_s, t_ready)
+                            if pos >= len(ts_s):
+                                continue
+                            t_land = ts_s[pos]
+                        else:
+                            pos = bisect.bisect_right(ts_s, t_ready) - 1
+                            t_land = ts_s[max(0, pos)]
+                            if s == h and t_land <= t_start:
+                                pos_up = bisect.bisect_left(ts_s, t_ready)
+                                if pos_up >= len(ts_s):
+                                    continue
+                                t_land = ts_s[pos_up]
+                        trip_arcs.append((u_id, node_ids[(s, t_land)], h, t_start, v, s, tv_lb, t_ready))
+        return sorted_times, node_ids, nodes_list, wait_arcs, trip_arcs
+
+    def _solve_td_2stage_milp(
+        nodes_list, wait_arcs, trip_arcs, run_stage2: bool, res_floor: int = 0, fixed_P_star: int | None = None
+    ):
+        n_nodes = len(nodes_list)
+        n_w = len(wait_arcs)
+        n_tr = len(trip_arcs)
+        n_v = len(act_vs)
+        if n_tr == 0:
+            return None, 0, -1, -1
+
+        v_to_i = {v: i for i, v in enumerate(act_vs)}
+        v_tr_cols: list[list[int]] = [[] for _ in range(n_v)]
+        in_cols: list[list[int]] = [[] for _ in range(n_nodes)]
+        out_cols: list[list[int]] = [[] for _ in range(n_nodes)]
+        sh_tr_cols: dict[int, list[int]] = {}
+
+        for idx, (u_id, v_id, h, t_start, v, s, tv, t_ready) in enumerate(trip_arcs):
+            vi = v_to_i[v]
+            v_tr_cols[vi].append(idx)
+            out_cols[u_id].append(idx)
+            in_cols[v_id].append(idx)
+            if sh_con:
+                sh_tr_cols.setdefault(s, []).append(idx)
+        for idx, (u_id, v_id) in enumerate(wait_arcs):
+            col = n_tr + idx
+            out_cols[u_id].append(col)
+            in_cols[v_id].append(col)
+
+        # Build concave piecewise-linear resident/village variables y_{v, k} in [0, 1]
+        y_cols_by_v: list[list[int]] = [[] for _ in range(n_v)]
+        y_res_gains: list[float] = []
+        y_u_gains: list[float] = []
+        off_y = n_tr + n_w
+        for vi, v in enumerate(act_vs):
+            dem = demands_by_v[v]
+            mv = math.ceil(dem / C_van)
+            for k in range(mv):
+                g_res = float(min(C_van, dem - C_van * k))
+                y_cols_by_v[vi].append(off_y + len(y_res_gains))
+                y_res_gains.append(g_res)
+                y_u_gains.append(1.0 if k == 0 else 0.0)
+        n_y = len(y_res_gains)
+        n_vars_full = off_y + n_y
+
+        R: list[int] = []
+        C_idx: list[int] = []
+        V_val: list[float] = []
+        rlb: list[float] = []
+        rub: list[float] = []
+        rid = 0
+
+        def _add(entries, lo, hi):
+            nonlocal rid
+            for col, val in entries:
+                R.append(rid)
+                C_idx.append(col)
+                V_val.append(val)
+            rlb.append(lo)
+            rub.append(hi)
+            rid += 1
+
+        # Flow conservation at every space-time node except t == H
+        for nid, (h, t) in enumerate(nodes_list):
+            if t == H:
+                continue
+            supply = float(depot_counts.get(h, 0)) if t == depot_ready_t else 0.0
+            ent = [(col, 1.0) for col in out_cols[nid]] + [(col, -1.0) for col in in_cols[nid]]
+            if ent or supply != 0.0:
+                _add(ent, supply, supply)
+
+        # Village trip cap <= M_v
+        for vi, v in enumerate(act_vs):
+            mv = math.ceil(demands_by_v[v] / C_van)
+            cols = v_tr_cols[vi]
+            if cols:
+                _add([(col, 1.0) for col in cols], -np.inf, float(mv))
+
+        if sh_con:
+            for s, cols_s in sh_tr_cols.items():
+                cap_s = snap.shelter_meta[s].capacity
+                max_tr_s = math.ceil(cap_s / C_van) if cap_s > 0 else 0
+                _add([(col, 1.0) for col in cols_s], -np.inf, float(max_tr_s))
+
+        # Stage 1: pure exact integer objective so HiGHS integer-rounds the dual bound!
+        # - In exact DDD mode or uniform (>= C_van) demand graphs: maximize certified pickups P* (c1 = -1.0).
+        # - In large fixed-grid graphs with heterogeneous sub-capacity (< C_van) origins (e.g., Palisades/Eaton
+        #   where >90% of origins have 2 residents while 40-52 hubs have 8-50 residents): maximize exact integer
+        #   residents_transported R* directly via continuous concave piecewise-linear y_{v,k} (zero extra integers!).
+        has_sub_cap = any(demands_by_v[v] < C_van for v in act_vs)
+        res_stage1 = bool(enforce_residents_monotonicity and round_up and has_sub_cap)
+        use_res_in_s1 = res_stage1 or ((res_floor > 0) and (not round_up))
+        n_v1 = n_vars_full if use_res_in_s1 else (n_tr + n_w)
+        c1 = np.zeros(n_v1)
+        lb1 = np.zeros(n_v1)
+        ub1 = np.ones(n_v1)
+        int1 = np.zeros(n_v1, dtype=int)
+        int1[:n_tr] = 1
+        ub1[n_tr : n_tr + n_w] = float(F)
+        for idx, tr in enumerate(trip_arcs):
+            mv = math.ceil(demands_by_v[tr[4]] / C_van)
+            ub1[idx] = float(min(F, mv))
+            if not res_stage1:
+                c1[idx] = -1.0
+        if res_stage1:
+            for y_i, gr in enumerate(y_res_gains):
+                c1[off_y + y_i] = -float(gr)
+
+        R1, C1, V1, rlb1, rub1, rid1 = list(R), list(C_idx), list(V_val), list(rlb), list(rub), rid
+        if use_res_in_s1:
+            for vi, v in enumerate(act_vs):
+                cols = v_tr_cols[vi]
+                ycols = y_cols_by_v[vi]
+                if not cols or not ycols:
+                    continue
+                for col in cols:
+                    R1.append(rid1); C1.append(col); V1.append(1.0)
+                for ycol in ycols:
+                    R1.append(rid1); C1.append(ycol); V1.append(-1.0)
+                rlb1.append(0.0); rub1.append(0.0); rid1 += 1
+            if (res_floor > 0) and (not round_up):
+                for y_i, gr in enumerate(y_res_gains):
+                    R1.append(rid1); C1.append(off_y + y_i); V1.append(gr)
+                rlb1.append(float(res_floor)); rub1.append(np.inf); rid1 += 1
+
+        if fixed_P_star is not None:
+            P_star = int(fixed_P_star)
+            res1_x = None
+            res1_status = 0
+        else:
+            A1 = csc_matrix((V1, (R1, C1)), shape=(rid1, n_v1))
+            opts1 = {"time_limit": cfg_m.stage1_time_cap_s}
+            res1 = milp(c=c1, integrality=int1, bounds=Bounds(lb1, ub1), constraints=LinearConstraint(A1, rlb1, rub1), options=opts1)
+            if res1.x is None and use_res_in_s1 and (not res_stage1):
+                # Retry unconstrained Stage 1 if fixed-grid rounding made res_floor temporarily infeasible
+                n_v1 = n_tr + n_w
+                A1u = csc_matrix((V_val, (R, C_idx)), shape=(rid, n_v1))
+                res1 = milp(
+                    c=c1[:n_v1], integrality=int1[:n_v1], bounds=Bounds(lb1[:n_v1], ub1[:n_v1]),
+                    constraints=LinearConstraint(A1u, rlb, rub), options=opts1,
+                )
+                use_res_in_s1 = False
+            if res1.x is None:
+                return None, 0, res1.status, -1
+            res1_x = res1.x[: n_tr + n_w]
+            res1_status = res1.status
+            if res_stage1:
+                P_star = int(round(sum(y_res_gains[y_i] * res1.x[off_y + y_i] for y_i in range(n_y))))
+            else:
+                P_star = int(round(res1.x[:n_tr].sum()))
+            if not run_stage2 or P_star == 0:
+                return res1_x, P_star, res1_status, -1
+
+        # Stage 2: lock Stage 1 optimum (R_star if res_stage1 else P_star) and optimize secondary lex terms
+        c2 = np.zeros(n_vars_full)
+        if res_stage1:
+            # Lock residents >= R_star, maximize (unique origins, pickups, -arrival)
+            W_U = float(n_v + 10)
+            for y_i in range(n_y):
+                c2[off_y + y_i] = -(W_U * y_u_gains[y_i])
+            inv_H = 1.0e-4 / float(max(1, H * max(1, P_star)))
+            for idx, tr in enumerate(trip_arcs):
+                c2[idx] = -1.0 + float(tr[7]) * inv_H
+        else:
+            max_res_ub = max(1, P_star * C_van)
+            W_RES = 1.0
+            W_VILL = float(max_res_ub + 10)
+            for y_i in range(n_y):
+                c2[off_y + y_i] = -(W_VILL * y_u_gains[y_i] + W_RES * y_res_gains[y_i])
+            inv_H = 1.0e-4 / float(max(1, H * max(1, P_star)))
+            for idx, tr in enumerate(trip_arcs):
+                c2[idx] = float(tr[7]) * inv_H
+
+        lb2 = np.zeros(n_vars_full)
+        ub2 = np.ones(n_vars_full)
+        ub2[: n_tr + n_w] = ub1[: n_tr + n_w]
+        int2 = np.zeros(n_vars_full, dtype=int)
+        int2[:n_tr] = 1
+
+        R2, C2, V2, rlb2, rub2, rid2 = list(R), list(C_idx), list(V_val), list(rlb), list(rub), rid
+        if res_stage1:
+            for y_i, gr in enumerate(y_res_gains):
+                R2.append(rid2); C2.append(off_y + y_i); V2.append(gr)
+            rlb2.append(float(P_star) - 1.0e-3); rub2.append(np.inf); rid2 += 1
+        else:
+            for idx in range(n_tr):
+                R2.append(rid2); C2.append(idx); V2.append(1.0)
+            rlb2.append(float(P_star)); rub2.append(float(P_star)); rid2 += 1
+        for vi, v in enumerate(act_vs):
+            cols = v_tr_cols[vi]
+            ycols = y_cols_by_v[vi]
+            if not cols or not ycols:
+                continue
+            for col in cols:
+                R2.append(rid2); C2.append(col); V2.append(1.0)
+            for ycol in ycols:
+                R2.append(rid2); C2.append(ycol); V2.append(-1.0)
+            rlb2.append(0.0); rub2.append(0.0); rid2 += 1
+
+        A2 = csc_matrix((V2, (R2, C2)), shape=(rid2, n_vars_full))
+        s2_gap = 1.0e-4 if not round_up else cfg_m.stage2_rel_gap_grid
+        s2_lim = 0.5 if not round_up else max(0.5, cfg_m.stage2_time_cap_s)
+        res2 = milp(
+            c=c2, integrality=int2, bounds=Bounds(lb2, ub2),
+            constraints=LinearConstraint(A2, rlb2, rub2),
+            options={"time_limit": s2_lim, "mip_rel_gap": s2_gap},
+        )
+        if res2.x is None:
+            return res1_x, P_star, res1_status, res2.status
+        return res2.x[: n_tr + n_w], P_star, res1_status, res2.status
+
+    def _decompose_td_flow(x_sol, node_ids, nodes_list, wait_arcs, trip_arcs):
+        n_nodes = len(nodes_list)
+        n_tr = len(trip_arcs)
+        adj_tr: list[list[tuple]] = [[] for _ in range(n_nodes)]
+        wait_from: dict[int, list[int]] = {}
+        for idx, (u_id, v_id) in enumerate(wait_arcs):
+            cnt = int(round(x_sol[n_tr + idx]))
+            if cnt > 0:
+                wait_from[u_id] = [v_id, cnt]
+        for idx, tr in enumerate(trip_arcs):
+            cnt = int(round(x_sol[idx]))
+            for _ in range(cnt):
+                adj_tr[tr[0]].append(tr)
+        for u_id in range(n_nodes):
+            adj_tr[u_id].sort(key=lambda tr: (v_opt_lb[(tr[4], tr[5])], tr[7], tr[4], tr[5]))
+
+        van_paths = []
+        for f, df in enumerate(depots_f):
+            cur_id = node_ids[(df, depot_ready_t)]
+            path = []
+            while True:
+                if adj_tr[cur_id]:
+                    tr = adj_tr[cur_id].pop(0)
+                    path.append(tr)
+                    cur_id = tr[1]
+                elif cur_id in wait_from and wait_from[cur_id][1] > 0:
+                    wait_from[cur_id][1] -= 1
+                    cur_id = wait_from[cur_id][0]
+                else:
+                    break
+            van_paths.append((f, df, path))
+        return van_paths
+
+    harvested_fwd: set[tuple[int, int]] = set()
+
+    def _replay_td_dynamic(van_seqs_to_check):
+        certified_seqs = []
+        all_ok = True
+        cuts_added = 0
+        bulk_cuts = 0
+        for f, df, items in van_seqs_to_check:
+            cur = df
+            tc = depot_ready_t
+            seq_cert = []
+            for v, s, t_grid in items:
+                ta, out_e = get_fwd_single(cur, tc, v)
+                lb_s = v_opt_lb[(v, s)]
+                if ta >= INF_TIME or ta + tau > lb_s or ta + tau >= V_start[v] or ta + tau > H:
+                    # On failure, harvest bulk FIFO arrival lower bounds for ALL active villages at (cur, tc)!
+                    fkey = (cur, tc)
+                    if fkey not in harvested_fwd:
+                        harvested_fwd.add(fkey)
+                        fd_bulk = get_fwd(cur, tc, act_vs_set, "act")[0]
+                        for w in act_vs:
+                            aw = fd_bulk.get(w, INF_TIME)
+                            if add_out_obs(cur, w, tc, aw):
+                                bulk_cuts += 1
+                    if add_out_obs(cur, v, tc, ta):
+                        cuts_added += 1
+                    if tc != t_grid:
+                        # Also probe exact t_grid so grid-mode lazy cuts always converge finitely
+                        ta_g, _ = get_fwd_single(cur, t_grid, v)
+                        if add_out_obs(cur, v, t_grid, ta_g):
+                            cuts_added += 1
+                    if not round_up:
+                        if depot_ready_t < tc < H and tc not in hub_times[cur]:
+                            hub_times[cur].add(tc)
+                            cuts_added += 1
+                        if ta < INF_TIME:
+                            do_dyn = ta - tc
+                            tc_thr = min(lb_s, V_start[v] - 1, H) - do_dyn - tau + 1
+                            if depot_ready_t < tc_thr < H and tc_thr not in hub_times[cur]:
+                                hub_times[cur].add(tc_thr)
+                                cuts_added += 1
+                    all_ok = False
+                    break
+
+                if add_out_obs(cur, v, tc, ta):
+                    cuts_added += 1
+                load_end = ta + tau
+                sh_n, sh_arr, in_e = get_in(v, load_end, s)
+                if sh_n is None or sh_arr is None or sh_arr + DWELL_SHELTER_S > H:
+                    if add_in_obs(v, s, load_end, INF_TIME if sh_arr is None else sh_arr):
+                        cuts_added += 1
+                    if not round_up and depot_ready_t < tc < H and tc not in hub_times[cur]:
+                        hub_times[cur].add(tc)
+                        cuts_added += 1
+                    all_ok = False
+                    break
+                if add_in_obs(v, s, load_end, sh_arr):
+                    cuts_added += 1
+                seq_cert.append((cur, tc, v, ta, load_end, s, sh_arr, out_e, in_e))
+                cur = s
+                tc = sh_arr + DWELL_SHELTER_S
+            if not all_ok and not round_up:
+                c2, t2 = df, depot_ready_t
+                for v, s, _ in items:
+                    if depot_ready_t < t2 < H and t2 not in hub_times[c2]:
+                        hub_times[c2].add(t2)
+                        cuts_added += 1
+                    fd2 = get_fwd(c2, t2)[0]
+                    if v not in fd2:
+                        break
+                    _, sa2, _ = get_in(v, fd2[v] + tau, s)
+                    if sa2 is None:
+                        break
+                    t2 = sa2 + DWELL_SHELTER_S
+                    c2 = s
+            certified_seqs.append((f, df, seq_cert))
+        return all_ok, certified_seqs, cuts_added + bulk_cuts
+
+    # Lazy-cut / Boland-DDD loop
+    iters = 0
+    total_cuts = 0
+    last_st1 = -1
+    last_st2 = -1
+    best_pack = None  # (key, trips, served_vs, res_tot)
+    stage2_unlocked = not round_up
+    max_iters = 35 if not round_up else cfg_m.max_lazy_iters
+    res_floor = sum(tr.residents_transported for tr in recert_incumbent) if (recert_incumbent and enforce_residents_monotonicity) else 0
+    has_sub_cap_all = any(demands_by_v[v] < C_van for v in act_vs)
+    res_prim = bool(enforce_residents_monotonicity and has_sub_cap_all and round_up)
+
+    while iters < max_iters:
+        if round_up and iters >= 2 and (time.perf_counter() - t0) >= 5.5:
+            break
+        iters += 1
+        _, node_ids, nodes_list, wait_arcs, trip_arcs = _build_td_milp_graph()
+        x_sol, P_star, st1, st2 = _solve_td_2stage_milp(
+            nodes_list, wait_arcs, trip_arcs, run_stage2=stage2_unlocked, res_floor=res_floor
+        )
+        last_st1, last_st2 = st1, st2
+        if x_sol is None or P_star == 0:
+            break
+
+        van_paths = _decompose_td_flow(x_sol, node_ids, nodes_list, wait_arcs, trip_arcs)
+        check_items = [
+            (f, df, [(tr[4], tr[5], tr[3]) for tr in path])
+            for f, df, path in van_paths
+        ]
+        all_ok, cert_seqs, cuts_added = _replay_td_dynamic(check_items)
+        total_cuts += cuts_added
+
+        cand_trips, cand_vs, cand_res = _build_td_certified_trips(
+            snap, cert_seqs, C_van=C_van, shelter_constrained=sh_con, demands_by_v=demands_by_v
+        )
+        cand_key = _td_objective_key(cand_trips, residents_primary=res_prim)
+        if best_pack is None or cand_key > best_pack[0]:
+            best_pack = (cand_key, cand_trips, cand_vs, cand_res)
+
+        if all_ok:
+            if round_up and not stage2_unlocked:
+                x2, P2, _, st2_f = _solve_td_2stage_milp(
+                    nodes_list, wait_arcs, trip_arcs, run_stage2=True, res_floor=res_floor, fixed_P_star=P_star
+                )
+                last_st2 = st2_f
+                if x2 is not None and P2 == P_star:
+                    vp2 = _decompose_td_flow(x2, node_ids, nodes_list, wait_arcs, trip_arcs)
+                    chk2 = [(f, df, [(tr[4], tr[5], tr[3]) for tr in path]) for f, df, path in vp2]
+                    ok2, seqs2, cuts2 = _replay_td_dynamic(chk2)
+                    total_cuts += cuts2
+                    t2, vs2, r2 = _build_td_certified_trips(
+                        snap, seqs2, C_van=C_van, shelter_constrained=sh_con, demands_by_v=demands_by_v
+                    )
+                    k2 = _td_objective_key(t2, residents_primary=res_prim)
+                    if k2 > best_pack[0]:
+                        best_pack = (k2, t2, vs2, r2)
+                    if ok2:
+                        break
+                    if cuts2 > 0 and iters < max_iters:
+                        continue
+            break
+
+        if cuts_added == 0:
+            # In DDD mode, insert landing times of failed trips to refine
+            if not round_up:
+                added_ref = 0
+                for _, _, path in van_paths:
+                    for tr in path:
+                        if depot_ready_t < tr[7] < H and tr[7] not in hub_times[tr[5]]:
+                            hub_times[tr[5]].add(tr[7])
+                            added_ref += 1
+                total_cuts += added_ref
+                if added_ref == 0:
+                    break
+            else:
+                break
+
+    if best_pack is None:
+        trips, served_vs, res_tot = [], set(), 0
+    else:
+        _, trips, served_vs, res_tot = best_pack
+
+    # Continuous-time tail completion on leftover slack (recovers trips lost to fixed-grid ceil rounding)
+    def _run_td_tail_completion(
+        seed_trips: list[CertifiedTrip],
+        seed_served: set[int],
+        seed_res: int,
+    ) -> tuple[list[CertifiedTrip], set[int], int, int]:
+        rem_v = dict(demands_by_v)
+        sh_rem = dict(sh_caps) if sh_caps is not None else None
+        van_state = [[depot_ready_t, depots_f[f], 0] for f in range(F)]
+        for tr in seed_trips:
+            rem_v[tr.village] = max(0, rem_v.get(tr.village, 0) - tr.residents_transported)
+            if sh_rem is not None:
+                sh_rem[tr.shelter] = max(0, sh_rem.get(tr.shelter, 0) - tr.residents_transported)
+            t_fin = tr.arrive_shelter_t + DWELL_SHELTER_S
+            st = van_state[tr.van_id]
+            if t_fin > st[0] or tr.trip_index > st[2]:
+                st[0] = t_fin
+                st[1] = tr.shelter
+                st[2] = max(st[2], tr.trip_index)
+
+        van_heap = [(van_state[f][0], f, van_state[f][1], van_state[f][2]) for f in range(F)]
+        heapq.heapify(van_heap)
+        out_trips = list(seed_trips)
+        out_served = set(seed_served)
+        out_res = seed_res
+        added_cnt = 0
+        if len(feasible_vs) > 160:
+            extra_tail = sorted(
+                [v for v in feasible_vs if v not in act_vs_set],
+                key=lambda v: (
+                    -min(C_van, demands_by_v[v]),
+                    (dmin_to_sh[v] + tau) / float(min(C_van, demands_by_v[v])),
+                    v,
+                ),
+            )[:120]
+            tail_vs = list(act_vs) + extra_tail
+        else:
+            tail_vs = list(act_vs) + [v for v in feasible_vs if v not in act_vs_set]
+        tail_vs_set = set(tail_vs)
+
+        while van_heap:
+            tc, fid, cur_n, t_cnt = heapq.heappop(van_heap)
+            if tc + tau + DWELL_SHELTER_S > H:
+                continue
+            fd_o, be_o, pe_o, ee_o = get_fwd(cur_n, tc, tail_vs_set, "tail")
+            # Rank candidates in O(1) via residents-per-second upper bound
+            # and evaluate exact inbound TD Dijkstra ONLY on the top-10 candidates!
+            pre_cands = []
+            for v in tail_vs:
+                rv = rem_v.get(v, 0)
+                if rv <= 0 or v not in fd_o:
+                    continue
+                ta = fd_o[v]
+                load_end = ta + tau
+                if load_end >= V_start[v] or load_end > H or load_end > v_lb_all.get(v, -1):
+                    continue
+                dmi = dmin_to_sh[v]
+                if dmi >= INF_TIME or load_end + dmi + DWELL_SHELTER_S > H:
+                    continue
+                take_ub = min(rv, C_van)
+                est_cyc = max(60.0, float(load_end + dmi + DWELL_SHELTER_S - tc))
+                rate_ub = float(take_ub) / est_cyc
+                pre_cands.append((-rate_ub, load_end + dmi, -take_ub, 0 if v not in out_served else 1, v, ta, load_end))
+            if not pre_cands:
+                continue
+            pre_cands.sort()
+
+            cands = []
+            best_neg_rate = 1.0
+            for neg_rate_ub, _, _, _, v, ta, load_end in pre_cands[:10]:
+                if cands and neg_rate_ub >= best_neg_rate:
+                    break
+                best_s = None
+                best_arr = INF_TIME
+                best_in_e: list[tuple[int, int]] = []
+                cand_shs = [s for s, _, lb_s in v_opts[v] if load_end <= lb_s] if v in v_opts else v_cand_sh.get(v, [])
+                for s in cand_shs:
+                    if sh_rem is not None and sh_rem.get(s, 0) <= 0:
+                        continue
+                    sh_n, sh_a, in_e = get_in(v, load_end, s)
+                    if sh_n is not None and sh_a is not None and sh_a + DWELL_SHELTER_S <= H and sh_a < best_arr:
+                        best_s, best_arr, best_in_e = sh_n, sh_a, in_e
+                if best_s is None:
+                    continue
+                cap_take = C_van if sh_rem is None else min(C_van, sh_rem.get(best_s, 0))
+                take = min(rem_v[v], cap_take)
+                if take <= 0:
+                    continue
+                ex_cyc = max(60.0, float(best_arr + DWELL_SHELTER_S - tc))
+                neg_rate_ex = -(float(take) / ex_cyc)
+                if neg_rate_ex < best_neg_rate:
+                    best_neg_rate = neg_rate_ex
+                cands.append((neg_rate_ex, best_arr, -take, 0 if v not in out_served else 1, v, best_s, ta, load_end, take, best_in_e))
+            if not cands:
+                continue
+            cands.sort(key=lambda r: (r[0], r[1], r[2], r[3], r[4]))
+            _, best_arr, _, _, v, best_s, ta, load_end, take, best_in_e = cands[0]
+            out_e = _extract_td_edge_seq(g_van, cur_n, v, be_o, pe_o, ee_o, is_shelter=False)
+            rem_v[v] -= take
+            if sh_rem is not None:
+                sh_rem[best_s] -= take
+            t_cnt += 1
+            out_res += take
+            out_served.add(v)
+            added_cnt += 1
+            out_trips.append(
+                CertifiedTrip(
+                    van_id=fid,
+                    trip_index=t_cnt,
+                    start_node=cur_n,
+                    depart_t=tc,
+                    village=v,
+                    village_name=snap.village_meta[v].name,
+                    arrive_village_t=ta,
+                    load_end_t=load_end,
+                    depart_village_t=load_end,
+                    shelter=best_s,
+                    shelter_name=snap.shelter_meta[best_s].name,
+                    arrive_shelter_t=best_arr,
+                    residents_transported=take,
+                    outbound_edges=out_e,
+                    inbound_edges=best_in_e,
+                )
+            )
+            heapq.heappush(van_heap, (best_arr + DWELL_SHELTER_S, fid, best_s, t_cnt))
+        return out_trips, out_served, out_res, added_cnt
+
+    tail_added = 0
+    if round_up and fleet_cfg.tail_completion:
+        trips, served_vs, res_tot, tail_added = _run_td_tail_completion(trips, served_vs, res_tot)
+
+    # Mathematical monotonicity safety guard against verified baseline_incumbent (S3 -> S4)
+    mono_guard_used = False
+    if recert_incumbent is not None:
+        inc_vs_0 = {tr.village for tr in recert_incumbent}
+        inc_res_0 = sum(tr.residents_transported for tr in recert_incumbent)
+        cur_key_f = _td_objective_key(trips, residents_primary=enforce_residents_monotonicity)
+        inc_key_0 = _td_objective_key(recert_incumbent, residents_primary=enforce_residents_monotonicity)
+        if inc_key_0 > cur_key_f or (enforce_residents_monotonicity and res_tot < inc_res_0):
+            if round_up and fleet_cfg.tail_completion:
+                inc_t, inc_v, inc_r, inc_tail = _run_td_tail_completion(recert_incumbent, inc_vs_0, inc_res_0)
+                trips, served_vs, res_tot = inc_t, inc_v, inc_r
+                tail_added = inc_tail
+            else:
+                trips, served_vs, res_tot = list(recert_incumbent), inc_vs_0, inc_res_0
+            mono_guard_used = True
+
+    ok_final, final_errs = verify_td_trips_valid(
+        g_van, d_td_van, trips,
+        tau_load=tau, C_van=C_van, depot_by_van=depot_by_van,
+        depot_ready_t=depot_ready_t, village_demands=demands_by_v, shelter_caps=sh_caps,
+    )
+    if not ok_final:
+        raise RuntimeError(f"solve_td_exact_fleet_milp produced uncertified trips: {final_errs[:5]}")
+
+    meta = {
+        "milp_mode": "td_exact_continuous_ddd" if not round_up else f"td_exact_grid_{step}s_lazy",
+        "milp_iters": int(iters),
+        "milp_cuts": int(total_cuts),
+        "tail_trips_added": int(tail_added),
+        "milp_stage1_status": int(last_st1),
+        "milp_stage2_status": int(last_st2),
+        "n_feasible_villages": int(len(feasible_vs)),
+        "n_milp_villages": int(len(act_vs)),
+        "n_active_hubs": int(len(all_hubs)),
+        "recert_incumbent_valid": bool(recert_incumbent is not None),
+        "monotonicity_guard_used": bool(mono_guard_used),
+        "verified_valid": bool(ok_final),
+        "milp_wall_s": round(time.perf_counter() - t0, 4),
+    }
+    return trips, served_vs, res_tot, meta
+
+
+def solve_td_brute_force_multi_trip(
+    snap: RealSnapshot,
+    g_van: DynamicGraph,
+    d_td_van: TimeDependentTravelTimes,
+    fleet_cfg: FleetConfig,
+    *,
+    use_task_depot_only: bool = True,
+) -> tuple[int, int, int, int]:
+    """Exhaustive exact multi-trip scheduling oracle under FIFO `d_td_van` (small graphs F<=2, |V|<=6).
+    Returns exact optimal `(certified_pickups, unique_villages, residents_transported, -sum_arrival_t)`."""
+    H = g_van.H
+    F = int(fleet_cfg.F)
+    C_van = int(fleet_cfg.C_van)
+    tau = int(fleet_cfg.tau_load)
+    sh_con = bool(fleet_cfg.shelter_constrained)
+    t0_ready = int(snap.task.depot_ready_t)
+    all_sh = sorted(set(int(s) for s in snap.task.shelters))
+    depots_f = (
+        [int(snap.task.depot)] * F
+        if use_task_depot_only
+        else [int(snap.staging_depots[f % len(snap.staging_depots)]) for f in range(F)]
+    )
+    vs = [int(v) for v in snap.task.villages if int(v) in snap.village_meta and snap.village_meta[int(v)].demand_residents > 0]
+    B_start = [g_van.B[e][0][0] if g_van.B[e] else INF_TIME for e in range(g_van.n_edges)]
+    V_start = [g_van.VBlock[u][0][0] if g_van.VBlock[u] else INF_TIME for u in range(g_van.n_nodes)]
+    sh_bgs = {s: _td_backward_leave_by(g_van, {s}, d_td_van)[0] for s in all_sh}
+    fwd_c: dict[tuple[int, int], dict[int, int]] = {}
+    in_c: dict[tuple[int, int, int], int | None] = {}
+    v_set = set(vs)
+
+    def get_ta(cur: int, ts: int, v: int) -> int:
+        k = (cur, ts)
+        if k not in fwd_c:
+            fwd_c[k] = _td_forward_dijkstra(g_van, d_td_van, cur, ts, v_set, B_start, V_start)[0]
+        return fwd_c[k].get(v, INF_TIME)
+
+    def get_sa(v: int, tv: int, s: int) -> int | None:
+        k = (v, tv, s)
+        if k not in in_c:
+            fd = _td_forward_dijkstra(
+                g_van, d_td_van, v, tv, {s}, B_start, V_start,
+                is_shelter=True, back_g=sh_bgs[s], stop_first=True,
+            )[0]
+            in_c[k] = fd.get(s)
+        return in_c[k]
+
+    init_rem_v = tuple(snap.village_meta[v].demand_residents for v in vs)
+    max_vis_v = tuple(math.ceil(snap.village_meta[v].demand_residents / C_van) for v in vs)
+    init_rem_s = tuple(snap.shelter_meta[s].capacity for s in all_sh) if sh_con else None
+    memo: dict[tuple, tuple[int, int, int, int]] = {}
+
+    def _dfs(vans, rem_v, vis_v, rem_s, mask):
+        act = -1
+        best_t = H + 1
+        for i, (tr, _n) in enumerate(vans):
+            if tr <= H and tr < best_t:
+                best_t = tr
+                act = i
+        if act == -1:
+            return (0, bin(mask).count("1"), 0, 0)
+        key = (tuple(sorted(vans)), rem_v, vis_v, rem_s, mask)
+        if key in memo:
+            return memo[key]
+        t_r, cur_n = vans[act]
+        ret = list(vans)
+        ret[act] = (H + 1, cur_n)
+        best = _dfs(tuple(ret), rem_v, vis_v, rem_s, mask)
+        for vi, v in enumerate(vs):
+            if rem_v[vi] <= 0 or vis_v[vi] >= max_vis_v[vi]:
+                continue
+            ta = get_ta(cur_n, t_r, v)
+            if ta >= INF_TIME:
+                continue
+            le = ta + tau
+            if le >= V_start[v] or le > H:
+                continue
+            for si, s in enumerate(all_sh):
+                if rem_s is not None and rem_s[si] <= 0:
+                    continue
+                sa = get_sa(v, le, s)
+                if sa is None or sa + DWELL_SHELTER_S > H:
+                    continue
+                take = min(rem_v[vi], C_van if rem_s is None else min(C_van, rem_s[si]))
+                if take <= 0:
+                    continue
+                nr = list(rem_v); nr[vi] -= take
+                nv = list(vis_v); nv[vi] += 1
+                ns = None
+                if rem_s is not None:
+                    ns = list(rem_s); ns[si] -= take; ns = tuple(ns)
+                nvn = list(vans); nvn[act] = (sa + DWELL_SHELTER_S, s)
+                sub = _dfs(tuple(nvn), tuple(nr), tuple(nv), ns, mask | (1 << vi))
+                cand = (sub[0] + 1, sub[1], sub[2] + take, sub[3] - sa)
+                if cand > best:
+                    best = cand
+        memo[key] = best
+        return best
+
+    return _dfs(tuple((t0_ready, df) for df in depots_f), init_rem_v, tuple(0 for _ in vs), init_rem_s, 0)

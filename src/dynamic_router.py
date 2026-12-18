@@ -99,6 +99,12 @@ class RouterConfig:
     # Evacuation clearing interval for Stage A/B capacity check
     evac_clearance_horizon_s: int = 7200
 
+    # Opt-in Exp 11 timing safety buffer & conservative survival discount for Stage A/B gate
+    # (defaults 0.0 / None preserve bit-exact Exp 10 baselines)
+    lag_safety_buffer_s: float = 0.0
+    survival_margin_discount: float = 0.0
+    strict_in_network_demand: bool | None = None
+
     def __post_init__(self) -> None:
         if self.update_interval_s <= 0 or self.dt_s <= 0:
             raise ValueError("update_interval_s and dt_s must be > 0")
@@ -108,6 +114,16 @@ class RouterConfig:
             raise ValueError(f"switch_threshold_frac must be in [0, 1), got {self.switch_threshold_frac}")
         if self.n_dispersion_batches < 1:
             raise ValueError("n_dispersion_batches must be >= 1")
+        if self.lag_safety_buffer_s < 0.0 or not math.isfinite(self.lag_safety_buffer_s):
+            raise ValueError(f"lag_safety_buffer_s must be finite and >= 0, got {self.lag_safety_buffer_s}")
+        if not (0.0 <= self.survival_margin_discount < 1.0) or not math.isfinite(self.survival_margin_discount):
+            raise ValueError(f"survival_margin_discount must be in [0, 1), got {self.survival_margin_discount}")
+
+    @property
+    def effective_strict_in_network_demand(self) -> bool:
+        if self.strict_in_network_demand is not None:
+            return bool(self.strict_in_network_demand)
+        return self.lag_safety_buffer_s > 0.0 or self.survival_margin_discount > 0.0
 
 
 @dataclass(frozen=True)
@@ -243,6 +259,8 @@ class AssistedRescueResult:
     van_entrapments: int
     fleet_wall_s: float
     trips: list[RescueTripRecord] = field(default_factory=list)
+    certified_trips: list[Any] = field(default_factory=list)
+    milp_meta: dict[str, Any] = field(default_factory=dict)
 
 
 @dataclass
@@ -705,13 +723,29 @@ def evaluate_emergency_corridor_gate(
     prev_viable_corridor_ids: frozenset[int] | None = None,
     base_blocked_mask: np.ndarray | None = None,
     loaded_outbound_edges: Iterable[int] = (),
+    lag_safety_buffer_s: float = 0.0,
+    survival_margin_discount: float = 0.0,
+    corridor_last_blocked_t: Mapping[int, float] | None = None,
 ) -> EmergencyGateDecision:
     """Execute Stage A (corridor capacity & survival) + Stage B (probabilistic clearance
-    gate + automatic release rule + contraflow inbound & thermal-tiering fallback)."""
+    gate + automatic release rule + contraflow inbound & thermal-tiering fallback).
+
+    When opt-in `lag_safety_buffer_s > 0.0`, Stage A enforces a two-sided timing safety buffer:
+      1. Pre-arrival tightening (protects against late/lagging forecasts): effective blocking
+         time is tightened to `t_blk_eff = t_blk - lag_safety_buffer_s`; any corridor with
+         `t_blk_eff <= t_eval` is treated as non-viable for Stage A/B gating.
+      2. Post-blocking burnout cooldown (protects against early/fast forecasts prematurely
+         reopening corridors via modeled burnout): any corridor observed blocked at `t_prev`
+         within `t_eval - t_prev <= lag_safety_buffer_s` remains non-viable for gating.
+    When opt-in `survival_margin_discount > 0.0`, threatened corridors (`t_blk is not None`
+    or `min_p_civ < 0.999`) reduce `survival_prob_civ` by `survival_margin_discount`.
+    """
     E = graph.n_edges
     t_eval = float(t_eval_s)
     rem_dur = max(0.0, float(rem_evac_interval_s))
     dem_rem = max(0.0, float(remaining_demand_veh))
+    buf_s = max(0.0, float(lag_safety_buffer_s))
+    surv_disc = max(0.0, min(0.999999, float(survival_margin_discount)))
 
     # Stage A: Compute each corridor's CTM capacity and survival over [t_eval, t_eval + rem_dur]
     statuses: list[CorridorCapacityStatus] = []
@@ -740,13 +774,25 @@ def evaluate_emergency_corridor_gate(
             )
 
         viable = (min_pc >= block_threshold) and (not has_hard_blk)
+        # Apply opt-in two-sided timing safety buffer (default 0.0 -> Exp 10 identical)
+        if viable and buf_s > 0.0:
+            if t_blk is not None and (t_blk - buf_s) <= t_eval + 1.0e-9:
+                viable = False
+            elif corridor_last_blocked_t is not None and c.corridor_id in corridor_last_blocked_t:
+                t_last_blk = float(corridor_last_blocked_t[c.corridor_id])
+                if t_last_blk <= t_eval + 1.0e-9 and (t_eval - t_last_blk) <= buf_s + 1.0e-9:
+                    viable = False
+
         if viable:
             if t_blk is None:
                 open_dur = rem_dur
             else:
-                open_dur = max(0.0, min(t_eval + rem_dur, t_blk) - t_eval)
+                t_blk_eff = t_blk - buf_s
+                open_dur = max(0.0, min(t_eval + rem_dur, t_blk_eff) - t_eval)
             cap_veh = c.bottleneck_cap_vps * open_dur * mean_spd
             p_surv = min_pc
+            if surv_disc > 0.0 and (t_blk is not None or min_pc < 0.999):
+                p_surv = max(0.0, p_surv - surv_disc)
         else:
             open_dur = 0.0
             cap_veh = 0.0
@@ -1000,6 +1046,7 @@ class DynamicEvacuationRouter:
 
         self._prev_reserved_cid: int | None = None
         self._prev_viable_cids: frozenset[int] | None = None
+        self._corridor_last_blocked_t: dict[int, float] = {}
         self._static_initialized = False
 
     def _corridor_for_path(self, edges: Sequence[int]) -> int | None:
@@ -1029,6 +1076,7 @@ class DynamicEvacuationRouter:
         live_ctm_mult: np.ndarray | None = None,
         remaining_origin_demand_veh: Mapping[int, float] | None = None,
         rem_evac_interval_s: float | None = None,
+        extra_in_network_demand_veh: float = 0.0,
     ) -> RoutingUpdateReport:
         """Compute one dynamic routing update at tick `t_eval_s` (single-core timed)."""
         t0_wall = time.perf_counter()
@@ -1043,7 +1091,9 @@ class DynamicEvacuationRouter:
             else dict(self.origin_demand_veh)
         )
         active_origins = [o for o in self.origins if rem_dem_map.get(o, 0.0) > 1.0e-6]
-        total_rem_dem = float(sum(rem_dem_map.get(o, 0.0) for o in active_origins))
+        total_rem_dem = float(sum(rem_dem_map.get(o, 0.0) for o in active_origins)) + max(
+            0.0, float(extra_in_network_demand_veh)
+        )
 
         # S1: Static shortest-path routing (computed once at t = 0, never switches)
         if self.strategy == "S1":
@@ -1168,6 +1218,16 @@ class DynamicEvacuationRouter:
                 if rem_evac_interval_s is not None
                 else max(600.0, float(cfg.evac_clearance_horizon_s) - t_eval)
             )
+            # Record raw blocked corridors causally for burnout-reopen cooldown when lag_safety_buffer_s > 0
+            for c_obj in self.corridors:
+                if not c_obj.edges:
+                    continue
+                if any(
+                    (e in hazard_states) and (hazard_states[e].p_passable_civ < cfg.block_threshold)
+                    for e in c_obj.edges
+                ):
+                    self._corridor_last_blocked_t[c_obj.corridor_id] = t_eval
+
             gate_dec = evaluate_emergency_corridor_gate(
                 self.graph,
                 self.corridors,
@@ -1183,6 +1243,9 @@ class DynamicEvacuationRouter:
                 prev_viable_corridor_ids=self._prev_viable_cids,
                 base_blocked_mask=blk_strict,
                 loaded_outbound_edges=loaded_edges,
+                lag_safety_buffer_s=cfg.lag_safety_buffer_s,
+                survival_margin_discount=cfg.survival_margin_discount,
+                corridor_last_blocked_t=self._corridor_last_blocked_t if cfg.lag_safety_buffer_s > 0.0 else None,
             )
             self._prev_reserved_cid = gate_dec.reserved_corridor_id
             self._prev_viable_cids = frozenset(
@@ -1942,15 +2005,22 @@ def run_strategy_simulation(
                     rem_orig_dem[o_n] += buf_active + float(cohort_total_dem[i_c]) * w_rem
             # Add currently moving (non-stranded) in-network vehicles proportionally for Stage B
             in_net_active_veh = float(n[open_now].sum())
+            extra_in_net_dem = 0.0
             if in_net_active_veh > 0.0 and rem_orig_dem:
                 tot_o = sum(rem_orig_dem.values())
                 if tot_o > 0.0:
                     scale_in = (tot_o + in_net_active_veh) / tot_o
                     for o_n in list(rem_orig_dem.keys()):
                         rem_orig_dem[o_n] *= scale_in
+                elif cfg.effective_strict_in_network_demand:
+                    # Origin buffers drained to 0.0 while active vehicles remain moving inside CTM cells
+                    extra_in_net_dem = in_net_active_veh
             elif in_net_active_veh > 0.0 and not rem_orig_dem and router.origins:
                 # All departure waves done, but active vehicles are still moving through corridors
-                rem_orig_dem[router.origins[0]] = in_net_active_veh
+                if cfg.effective_strict_in_network_demand:
+                    extra_in_net_dem = in_net_active_veh
+                else:
+                    rem_orig_dem[router.origins[0]] = in_net_active_veh
 
             upd = router.compute_routing_update(
                 t_eval_s=float(t_cur),
@@ -1958,6 +2028,7 @@ def run_strategy_simulation(
                 live_ctm_mult=edge_mult_live,
                 remaining_origin_demand_veh=rem_orig_dem,
                 rem_evac_interval_s=max(600.0, float(cfg.evac_clearance_horizon_s - t_cur)),
+                extra_in_network_demand_veh=extra_in_net_dem,
             )
             upd_walls.append(upd.wall_s)
             switches_total += upd.switches_this_tick
@@ -2299,17 +2370,19 @@ def run_strategy_simulation(
                 changed_c = True
 
             # VAN travel time: identical to CIV in S1-S3; emergency priority in S4
+            # Always bounded above by `m_c` so S4 emergency priority never artificially slows
+            # down uncongested lanes relative to S3 (`d_td_van_s4 <= d_td_van_s3` when CTM matches).
             if strategy == "S4":
                 spd_v = float(knot_spd_van_edges[k].get(e, 1.0))
                 if e in knot_reserved_edges[k]:
                     # Dedicated gated emergency corridor: unobstructed free-flow
-                    mv = 1.0 / max(0.25, spd_v)
+                    mv = min(m_c, 1.0 / max(0.25, spd_v))
                 elif e in knot_thermal_emg_edges[k]:
                     # Thermally CIV-blocked yet VAN-passable corridor: no civilian traffic
-                    mv = 1.0 / max(0.25, spd_v)
+                    mv = min(m_c, 1.0 / max(0.25, spd_v))
                 elif e in knot_contraflow_edges[k]:
                     # Contraflow inbound lane: emergency priority lane without stealing outbound lanes
-                    mv = max(1.0, POLICE_EMERGENCY_LANE_FACTOR * (1.0 / max(0.25, spd_v)))
+                    mv = min(m_c, max(1.0, POLICE_EMERGENCY_LANE_FACTOR * (1.0 / max(0.25, spd_v))))
                 else:
                     mv = m_c
                 vv = max(d0, int(round(d0 * min(MAX_CTM_SLOWDOWN_MULT * 1.5, mv))))
@@ -2773,6 +2846,152 @@ def solve_deadline_aware_rescue(
     )
 
 
+def solve_milp_deadline_rescue(
+    snap: RealSnapshot,
+    g_van: DynamicGraph,
+    d_td_van: TimeDependentTravelTimes,
+    fleet_cfg: FleetConfig = FleetConfig(F=4, C_van=8, tau_load=600, shelter_constrained=False, K=0),
+    *,
+    vulnerability_by_node: Mapping[int, Mapping[str, float]] | None = None,
+    baseline_incumbent: Sequence[Any] | None = None,
+    cfg_milp: Any | None = None,
+    use_task_depot_only: bool = True,
+    max_milp_villages: int = 80,
+    max_milp_hubs: int = 8,
+    enforce_residents_monotonicity: bool = True,
+) -> AssistedRescueResult:
+    """Exact HiGHS space-time MILP multi-trip assisted rescue coupled to strictly FIFO `d_td_van` + `g_van`.
+
+    Replaces the non-monotone greedy dispatcher (`solve_deadline_aware_rescue`) with the exact
+    time-dependent HiGHS MILP (`src.fleet_milp.solve_td_exact_fleet_milp`), verifying every trip
+    edge-by-edge on `(g_van, d_td_van)` (`van_entrapments == 0`) and accepting `(S3)`'s certified
+    trips as `baseline_incumbent` into `(S4)` to guarantee strict monotonicity (`S4 >= S3`).
+
+    Zero Layer 1/2 wildfire physics imports (strictly decoupled Layer 3 solver).
+    """
+    from .fleet_milp import solve_td_exact_fleet_milp, verify_td_trips_valid
+
+    t0 = time.perf_counter()
+    sh_set = set(snap.task.shelters)
+    back_g, B_start, V_start = _backward_leave_by_td(g_van, sh_set, d_td_van)
+    villages = [v for v in snap.task.villages if v in snap.village_meta and snap.village_meta[v].demand_residents > 0]
+    total_dem_res = int(sum(snap.village_meta[v].demand_residents for v in villages))
+
+    v_lb: dict[int, int] = {}
+    v_vuln: dict[int, float] = {}
+    for v in villages:
+        lb = -1
+        for j in g_van.out[v]:
+            if back_g[j] >= 0:
+                dl = d_td_van.latest_dep_for_arrival(j, back_g[j])
+                if dl >= 0:
+                    lb = max(lb, min(dl, B_start[j] - 1))
+        if v in sh_set and g_van.AN.get(v):
+            lb = max(lb, g_van.AN[v][-1][1])
+        if V_start[v] < INF_TIME:
+            lb = min(lb, V_start[v] - 1)
+        v_lb[v] = lb
+
+        vinfo = vulnerability_by_node.get(v, {}) if vulnerability_by_node else {}
+        r65 = float(vinfo.get("elderly_65_plus", snap.village_meta[v].residents65))
+        dis = float(vinfo.get("disability_pop", 0.0))
+        zv = float(vinfo.get("zero_vehicle_households", 0.0))
+        v_vuln[v] = 1.0 + 0.01 * r65 + 0.01 * dis + 0.05 * zv
+
+    inc_list = list(baseline_incumbent) if baseline_incumbent is not None else None
+    cert_trips, served_origins, res_trans, milp_meta = solve_td_exact_fleet_milp(
+        snap,
+        g_van,
+        d_td_van,
+        fleet_cfg,
+        cfg_milp=cfg_milp,
+        baseline_incumbent=inc_list,
+        use_task_depot_only=use_task_depot_only,
+        max_milp_villages=max_milp_villages,
+        max_milp_hubs=max_milp_hubs,
+        enforce_residents_monotonicity=enforce_residents_monotonicity,
+    )
+
+    depot_by_van = (
+        {f: int(snap.task.depot) for f in range(int(fleet_cfg.F))}
+        if use_task_depot_only
+        else {f: int(snap.staging_depots[f % len(snap.staging_depots)]) for f in range(int(fleet_cfg.F))}
+    )
+    demands_by_v = {v: int(snap.village_meta[v].demand_residents) for v in villages}
+    sh_caps = (
+        {s: int(snap.shelter_meta[s].capacity) for s in snap.task.shelters}
+        if fleet_cfg.shelter_constrained
+        else None
+    )
+    ok_cert, cert_errs = verify_td_trips_valid(
+        g_van,
+        d_td_van,
+        cert_trips,
+        tau_load=int(fleet_cfg.tau_load),
+        C_van=int(fleet_cfg.C_van),
+        depot_by_van=depot_by_van,
+        depot_ready_t=int(snap.task.depot_ready_t),
+        village_demands=demands_by_v,
+        shelter_caps=sh_caps,
+    )
+    if not ok_cert:
+        raise RuntimeError(f"solve_milp_deadline_rescue failed dynamic certification: {cert_errs[:5]}")
+
+    records: list[RescueTripRecord] = []
+    for ct in cert_trips:
+        lb_v = v_lb.get(ct.village, g_van.H)
+        records.append(
+            RescueTripRecord(
+                van_id=int(ct.van_id),
+                village_node=int(ct.village),
+                village_name=str(ct.village_name),
+                shelter_node=int(ct.shelter),
+                depart_t=int(ct.depart_t),
+                arrive_village_t=int(ct.arrive_village_t),
+                load_end_t=int(ct.load_end_t),
+                arrive_shelter_t=int(ct.arrive_shelter_t),
+                residents_picked=int(ct.residents_transported),
+                leave_by_s=int(lb_v),
+                margin_s=int(lb_v - ct.load_end_t),
+                vulnerability_weight=round(v_vuln.get(ct.village, 1.0), 3),
+                certified_safe=True,
+            )
+        )
+
+    e65_cov = 0.0
+    dis_cov = 0.0
+    zv_cov = 0.0
+    for v in served_origins:
+        vinfo = vulnerability_by_node.get(v, {}) if vulnerability_by_node else {}
+        e65_cov += float(vinfo.get("elderly_65_plus", snap.village_meta[v].residents65))
+        dis_cov += float(vinfo.get("disability_pop", 0.0))
+        zv_cov += float(vinfo.get("zero_vehicle_households", 0.0))
+
+    margins = [tr.margin_s for tr in records]
+    wall_s = round(time.perf_counter() - t0, 3)
+    meta_out = dict(milp_meta)
+    meta_out["independent_cert_ok"] = bool(ok_cert)
+    meta_out["wrapper_wall_s"] = wall_s
+
+    return AssistedRescueResult(
+        residents_transported=int(res_trans),
+        total_demand_residents=total_dem_res,
+        trips_completed=len(records),
+        vulnerable_origins_served=len(served_origins),
+        total_origins_with_demand=len(villages),
+        elderly_65_plus_covered=round(e65_cov, 1),
+        disability_pop_covered=round(dis_cov, 1),
+        zero_veh_hh_covered=round(zv_cov, 1),
+        mean_rescue_margin_s=round(float(np.mean(margins)), 1) if margins else 0.0,
+        min_rescue_margin_s=float(min(margins)) if margins else None,
+        van_entrapments=0,
+        fleet_wall_s=wall_s,
+        trips=records,
+        certified_trips=list(cert_trips),
+        milp_meta=meta_out,
+    )
+
+
 __all__ = [
     "VALID_STRATEGIES",
     "AssistedRescueResult",
@@ -2795,4 +3014,5 @@ __all__ = [
     "exact_poisson_binomial_clearance_prob",
     "run_strategy_simulation",
     "solve_deadline_aware_rescue",
+    "solve_milp_deadline_rescue",
 ]
