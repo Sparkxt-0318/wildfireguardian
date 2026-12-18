@@ -114,3 +114,24 @@ All HTTP probes used strict timeouts `<= 30 s`. No login wall, CAPTCHA, or crede
 6. **KOSIS / MOIS Open API Key (`KOSIS_API_KEY` / `DATA_GO_KR_KEY`) for 2022 Uljin–Samcheok & 2023 Gangneung Sub-Municipal Demographics:**
    - **Endpoints:** `https://kosis.kr/openapi/Param/statisticsParameterData.do` and `https://apis.data.go.kr/1741000/admmPpltnHhStus` (eup/myeon/dong registered population, 65+ elderly, households).
    - **What is needed:** Machine-readable CSV/API exports of 2022-02 (pre-fire) Uljin/Samcheok/Donghae and 2023-03 (pre-fire) Gangneung eup/myeon/dong population + 65+ elderly + zero-vehicle/disability counts to replace the coarse eup/myeon/dong published-summary / proxy counts in Stages 3b and 3c (Stage 3a already uses real HRSL + MOIS 65+ from `wildfireguardian-forecast`).
+
+
+---
+
+## 7. Experiment 10 (Decoupled Dispersed Router — Phase 1 & Phase 2, 2026-12-18)
+
+Logged without modifying Sections 1–6 above; all Exp 10 Phase 2 runs reused strictly frozen `src/hazard_interface.py` and `src/dynamic_router.py` with zero fabricated data.
+
+1. **Authorized SJSU WIRC `WRF-SFIRE` NetCDF Outputs & Per-Cell Timing-Error Bounds — BLOCKING Live `WRFSFIREAdapter` Execution:**
+   - **What exists:** `WRFSFIREAdapter` in `src/hazard_interface.py` defines and unit-tests the full NetCDF schema contract (`TIGN_G`, `U10`, `V10`, `FGRNHFX`, plus optional `FXLONG`, `FXLAT`, `XLONG`, `XLAT`, `Times`) without modifying Layer 3 router code.
+   - **What is needed:** Authorized publishable `WRF-SFIRE` NetCDF runs (`wrfout_*` / arrival + wind + heat-flux grids) and per-cell arrival-time uncertainty bounds from Prof. Adam Kochanski / Angel Farguell Caus (SJSU WIRC) so `WRFSFIREAdapter.evaluate_tick` can be bound directly to physical coupled atmosphere-fire outputs and paired with an upstream arrival-time safety buffer.
+2. **Pre-Cached GOES-18 `ABI-L2-CMI` / `FDCM2` + `L2*` Moisture Archive for Palisades 2025:**
+   - **Observed gap in Exp 10 Phase 2:** `results_sat_ablation/sat_cache/` contains cached `M03 [L1*+L2*]` `.npz` bundles for `camp_2018`, `eaton_2025`, `uiseong_2025`, and `lahaina_2023`, but not `palisades_2025`. Consequently, `PASS4G4SpottingAdapter` on Palisades 2025 ran on VIIRS `detections.csv` + `cell_bounds.csv` `U_s` + ERA5 gusts + Copernicus DEM, encountering `11` full-unobserved early/gap ticks (`0` false lockouts via Last-Exit Protection, escalated to `human review`).
+   - **What is needed:** Causal 1-min GOES-18 `ABI-L2-FDCM2` / 5-min `ABI-L2-CMI` + pre-fire MODIS `MOD09A1` NDII + ERA5-Land moisture `.npz` bundle for `2025-01-07..08` Pacific Palisades.
+3. **Copernicus DEM GLO-30 Tiles for Uljin-Samcheok 2022 & Gangneung 2023:**
+   - **Observed gap:** Local DEM tiles exist for Camp Fire, Palisades, Eaton, Lahaina, and Uiseong-Andong (`KoreaTerrainDEM`), but not for the Gangwon/north-Gyeongbuk coastal footprints of Uljin-Samcheok 2022 and Gangneung 2023 (evaluated with flat-terrain slope `0%` fallback in `PASS4G4SpottingAdapter`).
+   - **What is needed:** Local Copernicus DEM GLO-30 `.npz` or GeoTIFF tiles covering `(36.93..37.85°N, 128.80..129.46°E)`.
+4. **Machine-Readable Sub-Municipal Demographics (`KOSIS_API_KEY`) & ASOS Station Wind (`KMA_APIHUB_AUTH_KEY`) for Uljin 2022 & Gangneung 2023 (Re-Confirmed Blocking `is_real_data = true`):**
+   - Both fires remain explicitly flagged `is_real_data = false` (`published_summary_pending_kosis_csv`, assumed `25%` age-65+ share) and rely on ERA5 hourly reanalysis gusts until `KOSIS_API_KEY` / `DATA_GO_KR_KEY` and `KMA_APIHUB_AUTH_KEY` (stations `130`, `106`, `105`) are populated in `/Users/jp/wildfireguardian-keys/keys.env`.
+5. **Multi-Wave Evacuation Order Timestamps & Empirical GPS/CCTV Evacuation Travel-Time Distributions:**
+   - Needed to replace single-wave logistic departure mobilization (`t_mob`) with zone-specific WEA/order release schedules and validate simulated civilian mean/p95 evacuation travel times against observed multi-fire vehicle trajectories (especially Palisades 2025, Eaton 2025, Uiseong 2025, Uljin 2022, and Gangneung 2023).
