@@ -215,13 +215,14 @@ def test_layer3_ast_decoupling_and_frozen_modules_unmodified() -> None:
                 assert fb not in node.module, f"Forbidden from-import in Layer 3: {node.module}"
 
     # Frozen modules check against Phase 1 base 3f22f18
+    # (src/dynamic_router.py is intentionally extended in Exp 11 with opt-in lag_safety_buffer_s
+    #  and solve_milp_deadline_rescue per results_exp11/PROTOCOL_EXP11_MILP_AND_LAG_DIAGNOSTIC.md)
     frozen = [
         "src/pass4.py",
         "src/pass4_memory.py",
         "src/pass4_v3.py",
         "src/ctm_traffic.py",
         "src/hazard_interface.py",
-        "src/dynamic_router.py",
     ]
     proc = subprocess.run(
         ["git", "diff", "--name-only", "3f22f18", "--", *frozen],

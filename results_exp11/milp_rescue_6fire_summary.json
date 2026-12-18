@@ -1,0 +1,1684 @@
+{
+  "experiment": "exp11_partB_exact_td_milp_rescue",
+  "generated_utc": "2026-12-18T17:12:03Z",
+  "disclaimer": "All traffic, routing, passability, queue, entrapment-exposure, and assisted-rescue metrics reported here are strictly model outputs on reconstructed fire timing in simulated scenarios. They are not claims about real-world outcomes for real people.",
+  "threads_pinned_to_1_core": true,
+  "fleet_config": {
+    "F": 4,
+    "C_van": 8,
+    "tau_load": 600,
+    "shelter_constrained": false,
+    "K": 0
+  },
+  "lag_safety_buffer_s": 0.0,
+  "fires_evaluated": [
+    "camp_fire_2018",
+    "palisades_2025",
+    "eaton_2025",
+    "uiseong_yeongdeok_2025",
+    "uljin_samcheok_2022",
+    "gangneung_2023"
+  ],
+  "aggregate_gates": {
+    "total_pairs": 12,
+    "greedy_s4_lt_s3_dip_pairs": 3,
+    "milp_s4_lt_s3_dip_pairs": 0,
+    "G1_pass_pairs": 12,
+    "G2_monotonicity_pass_pairs": 12,
+    "G2_beats_greedy_pass_pairs": 12,
+    "G2_full_pass_pairs": 12,
+    "G3_under_10s_pass_pairs": 12,
+    "G1_all_pass": true,
+    "G2_all_pass": true,
+    "G3_all_pass": true,
+    "milp_1core_median_wall_s": 4.052,
+    "milp_1core_max_wall_s": 8.855,
+    "total_residents_greedy_s3": 4487,
+    "total_residents_greedy_s4": 4845,
+    "total_residents_milp_s3": 6506,
+    "total_residents_milp_s4": 6853,
+    "total_gain_milp_vs_greedy_s3": 2019,
+    "total_gain_milp_vs_greedy_s4": 2008,
+    "benchmark_total_wall_s": 763.53
+  },
+  "fires": {
+    "camp_fire_2018": {
+      "fire_id": "camp_fire_2018",
+      "graph_nodes": 14440,
+      "graph_edges": 32722,
+      "horizon_s": 28800,
+      "n_villages_with_demand": 147,
+      "n_shelters": 322,
+      "wall_s": 48.19,
+      "adapters": {
+        "historical_oracle": {
+          "stream_cached": true,
+          "stream_load_s": 1.08,
+          "stream_monotonicity_violations": 0,
+          "s3_ctm": {
+            "entrapped_vehicles": 7204.46,
+            "arrived_vehicles": 29268.54,
+            "fifo_violations_van": 0,
+            "max_mass_err": 2.3938669842007113e-15
+          },
+          "s4_ctm": {
+            "entrapped_vehicles": 7204.46,
+            "arrived_vehicles": 29268.54,
+            "gate_pass_ticks": 2,
+            "fifo_violations_van": 0,
+            "max_mass_err": 2.3938669842007113e-15
+          },
+          "greedy": {
+            "S3": {
+              "residents_transported": 401,
+              "total_demand_residents": 2187,
+              "trips_completed": 52,
+              "vulnerable_origins_served": 22,
+              "total_origins_with_demand": 147,
+              "elderly_65_plus_covered": 2990.3,
+              "disability_pop_covered": 2920.2,
+              "zero_veh_hh_covered": 331.2,
+              "mean_rescue_margin_s": 8729.7,
+              "min_rescue_margin_s": 67.0,
+              "van_entrapments": 0,
+              "fleet_wall_s": 0.883
+            },
+            "S4": {
+              "residents_transported": 439,
+              "total_demand_residents": 2187,
+              "trips_completed": 56,
+              "vulnerable_origins_served": 27,
+              "total_origins_with_demand": 147,
+              "elderly_65_plus_covered": 3819.8,
+              "disability_pop_covered": 3492.5,
+              "zero_veh_hh_covered": 402.4,
+              "mean_rescue_margin_s": 8662.1,
+              "min_rescue_margin_s": 29.0,
+              "van_entrapments": 0,
+              "fleet_wall_s": 0.894
+            },
+            "delta_s4_minus_s3_residents": 38,
+            "delta_s4_minus_s3_trips": 4
+          },
+          "milp": {
+            "S3": {
+              "residents_transported": 565,
+              "total_demand_residents": 2187,
+              "trips_completed": 82,
+              "vulnerable_origins_served": 31,
+              "total_origins_with_demand": 147,
+              "elderly_65_plus_covered": 4570.0,
+              "disability_pop_covered": 3762.5,
+              "zero_veh_hh_covered": 592.6,
+              "mean_rescue_margin_s": 13496.9,
+              "min_rescue_margin_s": 89.0,
+              "van_entrapments": 0,
+              "fleet_wall_s": 3.494,
+              "milp_meta": {
+                "milp_mode": "td_exact_grid_900s_lazy",
+                "milp_iters": 5,
+                "milp_cuts": 344,
+                "tail_trips_added": 16,
+                "milp_stage1_status": 0,
+                "milp_stage2_status": 1,
+                "n_feasible_villages": 131,
+                "n_milp_villages": 80,
+                "n_active_hubs": 8,
+                "recert_incumbent_valid": false,
+                "monotonicity_guard_used": false,
+                "verified_valid": true,
+                "milp_wall_s": 3.4385,
+                "independent_cert_ok": true,
+                "wrapper_wall_s": 3.494
+              }
+            },
+            "S4": {
+              "residents_transported": 628,
+              "total_demand_residents": 2187,
+              "trips_completed": 83,
+              "vulnerable_origins_served": 41,
+              "total_origins_with_demand": 147,
+              "elderly_65_plus_covered": 5918.7,
+              "disability_pop_covered": 5110.1,
+              "zero_veh_hh_covered": 732.5,
+              "mean_rescue_margin_s": 12711.2,
+              "min_rescue_margin_s": 83.0,
+              "van_entrapments": 0,
+              "fleet_wall_s": 2.214,
+              "milp_meta": {
+                "milp_mode": "td_exact_grid_900s_lazy",
+                "milp_iters": 1,
+                "milp_cuts": 39,
+                "tail_trips_added": 17,
+                "milp_stage1_status": 0,
+                "milp_stage2_status": 0,
+                "n_feasible_villages": 134,
+                "n_milp_villages": 80,
+                "n_active_hubs": 8,
+                "recert_incumbent_valid": true,
+                "monotonicity_guard_used": false,
+                "verified_valid": true,
+                "milp_wall_s": 2.1637,
+                "independent_cert_ok": true,
+                "wrapper_wall_s": 2.214
+              }
+            },
+            "delta_s4_minus_s3_residents": 63,
+            "delta_s4_minus_s3_trips": 1,
+            "independent_cert_s3_ok": true,
+            "independent_cert_s4_ok": true,
+            "cert_errors_s3": [],
+            "cert_errors_s4": []
+          },
+          "milp_minus_greedy": {
+            "S3_residents": 164,
+            "S4_residents": 189,
+            "S3_trips": 30,
+            "S4_trips": 27
+          },
+          "gates": {
+            "G1_zero_entrapment_and_cert": true,
+            "G2_strict_monotonicity_and_beats_greedy": true,
+            "G3_1core_under_10s": true
+          }
+        },
+        "pass4_g4_spotting_m03": {
+          "stream_cached": true,
+          "stream_load_s": 1.089,
+          "stream_monotonicity_violations": 0,
+          "s3_ctm": {
+            "entrapped_vehicles": 10957.88,
+            "arrived_vehicles": 23807.95,
+            "fifo_violations_van": 0,
+            "max_mass_err": 2.3938669842007113e-15
+          },
+          "s4_ctm": {
+            "entrapped_vehicles": 10957.88,
+            "arrived_vehicles": 23807.95,
+            "gate_pass_ticks": 8,
+            "fifo_violations_van": 0,
+            "max_mass_err": 2.3938669842007113e-15
+          },
+          "greedy": {
+            "S3": {
+              "residents_transported": 228,
+              "total_demand_residents": 2187,
+              "trips_completed": 29,
+              "vulnerable_origins_served": 15,
+              "total_origins_with_demand": 147,
+              "elderly_65_plus_covered": 2222.6,
+              "disability_pop_covered": 1858.7,
+              "zero_veh_hh_covered": 245.1,
+              "mean_rescue_margin_s": 11800.4,
+              "min_rescue_margin_s": 53.0,
+              "van_entrapments": 0,
+              "fleet_wall_s": 0.508
+            },
+            "S4": {
+              "residents_transported": 235,
+              "total_demand_residents": 2187,
+              "trips_completed": 30,
+              "vulnerable_origins_served": 15,
+              "total_origins_with_demand": 147,
+              "elderly_65_plus_covered": 2050.4,
+              "disability_pop_covered": 2036.8,
+              "zero_veh_hh_covered": 186.2,
+              "mean_rescue_margin_s": 3374.2,
+              "min_rescue_margin_s": 31.0,
+              "van_entrapments": 0,
+              "fleet_wall_s": 0.603
+            },
+            "delta_s4_minus_s3_residents": 7,
+            "delta_s4_minus_s3_trips": 1
+          },
+          "milp": {
+            "S3": {
+              "residents_transported": 455,
+              "total_demand_residents": 2187,
+              "trips_completed": 69,
+              "vulnerable_origins_served": 26,
+              "total_origins_with_demand": 147,
+              "elderly_65_plus_covered": 3632.5,
+              "disability_pop_covered": 2836.0,
+              "zero_veh_hh_covered": 519.4,
+              "mean_rescue_margin_s": 13149.9,
+              "min_rescue_margin_s": 273.0,
+              "van_entrapments": 0,
+              "fleet_wall_s": 4.972,
+              "milp_meta": {
+                "milp_mode": "td_exact_grid_900s_lazy",
+                "milp_iters": 7,
+                "milp_cuts": 447,
+                "tail_trips_added": 8,
+                "milp_stage1_status": 0,
+                "milp_stage2_status": 1,
+                "n_feasible_villages": 127,
+                "n_milp_villages": 80,
+                "n_active_hubs": 8,
+                "recert_incumbent_valid": false,
+                "monotonicity_guard_used": false,
+                "verified_valid": true,
+                "milp_wall_s": 4.9275,
+                "independent_cert_ok": true,
+                "wrapper_wall_s": 4.972
+              }
+            },
+            "S4": {
+              "residents_transported": 537,
+              "total_demand_residents": 2187,
+              "trips_completed": 72,
+              "vulnerable_origins_served": 32,
+              "total_origins_with_demand": 147,
+              "elderly_65_plus_covered": 4253.7,
+              "disability_pop_covered": 3501.5,
+              "zero_veh_hh_covered": 573.8,
+              "mean_rescue_margin_s": 13105.4,
+              "min_rescue_margin_s": 133.0,
+              "van_entrapments": 0,
+              "fleet_wall_s": 8.19,
+              "milp_meta": {
+                "milp_mode": "td_exact_grid_900s_lazy",
+                "milp_iters": 3,
+                "milp_cuts": 173,
+                "tail_trips_added": 10,
+                "milp_stage1_status": 1,
+                "milp_stage2_status": -1,
+                "n_feasible_villages": 130,
+                "n_milp_villages": 80,
+                "n_active_hubs": 8,
+                "recert_incumbent_valid": true,
+                "monotonicity_guard_used": false,
+                "verified_valid": true,
+                "milp_wall_s": 8.1463,
+                "independent_cert_ok": true,
+                "wrapper_wall_s": 8.19
+              }
+            },
+            "delta_s4_minus_s3_residents": 82,
+            "delta_s4_minus_s3_trips": 3,
+            "independent_cert_s3_ok": true,
+            "independent_cert_s4_ok": true,
+            "cert_errors_s3": [],
+            "cert_errors_s4": []
+          },
+          "milp_minus_greedy": {
+            "S3_residents": 227,
+            "S4_residents": 302,
+            "S3_trips": 40,
+            "S4_trips": 42
+          },
+          "gates": {
+            "G1_zero_entrapment_and_cert": true,
+            "G2_strict_monotonicity_and_beats_greedy": true,
+            "G3_1core_under_10s": true
+          }
+        }
+      }
+    },
+    "palisades_2025": {
+      "fire_id": "palisades_2025",
+      "graph_nodes": 15052,
+      "graph_edges": 34433,
+      "horizon_s": 43200,
+      "n_villages_with_demand": 634,
+      "n_shelters": 8,
+      "wall_s": 167.96,
+      "adapters": {
+        "historical_oracle": {
+          "stream_cached": true,
+          "stream_load_s": 1.885,
+          "stream_monotonicity_violations": 0,
+          "s3_ctm": {
+            "entrapped_vehicles": 1615.78,
+            "arrived_vehicles": 32799.32,
+            "fifo_violations_van": 0,
+            "max_mass_err": 3.382680890860581e-15
+          },
+          "s4_ctm": {
+            "entrapped_vehicles": 1615.78,
+            "arrived_vehicles": 32799.32,
+            "gate_pass_ticks": 0,
+            "fifo_violations_van": 0,
+            "max_mass_err": 3.382680890860581e-15
+          },
+          "greedy": {
+            "S3": {
+              "residents_transported": 576,
+              "total_demand_residents": 2138,
+              "trips_completed": 95,
+              "vulnerable_origins_served": 68,
+              "total_origins_with_demand": 634,
+              "elderly_65_plus_covered": 6794.0,
+              "disability_pop_covered": 2456.4,
+              "zero_veh_hh_covered": 607.1,
+              "mean_rescue_margin_s": 20343.5,
+              "min_rescue_margin_s": 1.0,
+              "van_entrapments": 0,
+              "fleet_wall_s": 2.801
+            },
+            "S4": {
+              "residents_transported": 587,
+              "total_demand_residents": 2138,
+              "trips_completed": 98,
+              "vulnerable_origins_served": 71,
+              "total_origins_with_demand": 634,
+              "elderly_65_plus_covered": 7181.8,
+              "disability_pop_covered": 2618.7,
+              "zero_veh_hh_covered": 610.5,
+              "mean_rescue_margin_s": 20365.7,
+              "min_rescue_margin_s": 23.0,
+              "van_entrapments": 0,
+              "fleet_wall_s": 2.993
+            },
+            "delta_s4_minus_s3_residents": 11,
+            "delta_s4_minus_s3_trips": 3
+          },
+          "milp": {
+            "S3": {
+              "residents_transported": 848,
+              "total_demand_residents": 2138,
+              "trips_completed": 133,
+              "vulnerable_origins_served": 84,
+              "total_origins_with_demand": 634,
+              "elderly_65_plus_covered": 7386.3,
+              "disability_pop_covered": 3024.4,
+              "zero_veh_hh_covered": 1322.8,
+              "mean_rescue_margin_s": 20394.1,
+              "min_rescue_margin_s": 165.0,
+              "van_entrapments": 0,
+              "fleet_wall_s": 3.583,
+              "milp_meta": {
+                "milp_mode": "td_exact_grid_1200s_lazy",
+                "milp_iters": 1,
+                "milp_cuts": 110,
+                "tail_trips_added": 18,
+                "milp_stage1_status": 0,
+                "milp_stage2_status": 1,
+                "n_feasible_villages": 565,
+                "n_milp_villages": 80,
+                "n_active_hubs": 5,
+                "recert_incumbent_valid": false,
+                "monotonicity_guard_used": false,
+                "verified_valid": true,
+                "milp_wall_s": 3.5252,
+                "independent_cert_ok": true,
+                "wrapper_wall_s": 3.583
+              }
+            },
+            "S4": {
+              "residents_transported": 855,
+              "total_demand_residents": 2138,
+              "trips_completed": 135,
+              "vulnerable_origins_served": 85,
+              "total_origins_with_demand": 634,
+              "elderly_65_plus_covered": 7196.3,
+              "disability_pop_covered": 2957.9,
+              "zero_veh_hh_covered": 1327.6,
+              "mean_rescue_margin_s": 20785.4,
+              "min_rescue_margin_s": 58.0,
+              "van_entrapments": 0,
+              "fleet_wall_s": 3.69,
+              "milp_meta": {
+                "milp_mode": "td_exact_grid_1200s_lazy",
+                "milp_iters": 1,
+                "milp_cuts": 113,
+                "tail_trips_added": 19,
+                "milp_stage1_status": 0,
+                "milp_stage2_status": 0,
+                "n_feasible_villages": 565,
+                "n_milp_villages": 80,
+                "n_active_hubs": 4,
+                "recert_incumbent_valid": true,
+                "monotonicity_guard_used": false,
+                "verified_valid": true,
+                "milp_wall_s": 3.6324,
+                "independent_cert_ok": true,
+                "wrapper_wall_s": 3.69
+              }
+            },
+            "delta_s4_minus_s3_residents": 7,
+            "delta_s4_minus_s3_trips": 2,
+            "independent_cert_s3_ok": true,
+            "independent_cert_s4_ok": true,
+            "cert_errors_s3": [],
+            "cert_errors_s4": []
+          },
+          "milp_minus_greedy": {
+            "S3_residents": 272,
+            "S4_residents": 268,
+            "S3_trips": 38,
+            "S4_trips": 37
+          },
+          "gates": {
+            "G1_zero_entrapment_and_cert": true,
+            "G2_strict_monotonicity_and_beats_greedy": true,
+            "G3_1core_under_10s": true
+          }
+        },
+        "pass4_g4_spotting_viirs": {
+          "stream_cached": true,
+          "stream_load_s": 2.211,
+          "stream_monotonicity_violations": 0,
+          "s3_ctm": {
+            "entrapped_vehicles": 1871.91,
+            "arrived_vehicles": 32543.2,
+            "fifo_violations_van": 0,
+            "max_mass_err": 2.3255931124666495e-15
+          },
+          "s4_ctm": {
+            "entrapped_vehicles": 1871.91,
+            "arrived_vehicles": 32543.2,
+            "gate_pass_ticks": 49,
+            "fifo_violations_van": 0,
+            "max_mass_err": 2.537010668145436e-15
+          },
+          "greedy": {
+            "S3": {
+              "residents_transported": 703,
+              "total_demand_residents": 2138,
+              "trips_completed": 110,
+              "vulnerable_origins_served": 65,
+              "total_origins_with_demand": 634,
+              "elderly_65_plus_covered": 6815.3,
+              "disability_pop_covered": 2769.4,
+              "zero_veh_hh_covered": 1046.0,
+              "mean_rescue_margin_s": 15331.2,
+              "min_rescue_margin_s": 17.0,
+              "van_entrapments": 0,
+              "fleet_wall_s": 3.071
+            },
+            "S4": {
+              "residents_transported": 691,
+              "total_demand_residents": 2138,
+              "trips_completed": 105,
+              "vulnerable_origins_served": 61,
+              "total_origins_with_demand": 634,
+              "elderly_65_plus_covered": 6678.8,
+              "disability_pop_covered": 2725.2,
+              "zero_veh_hh_covered": 1044.0,
+              "mean_rescue_margin_s": 14978.6,
+              "min_rescue_margin_s": 9.0,
+              "van_entrapments": 0,
+              "fleet_wall_s": 3.167
+            },
+            "delta_s4_minus_s3_residents": -12,
+            "delta_s4_minus_s3_trips": -5
+          },
+          "milp": {
+            "S3": {
+              "residents_transported": 839,
+              "total_demand_residents": 2138,
+              "trips_completed": 135,
+              "vulnerable_origins_served": 86,
+              "total_origins_with_demand": 634,
+              "elderly_65_plus_covered": 6994.1,
+              "disability_pop_covered": 2843.5,
+              "zero_veh_hh_covered": 1315.6,
+              "mean_rescue_margin_s": 14259.6,
+              "min_rescue_margin_s": 24.0,
+              "van_entrapments": 0,
+              "fleet_wall_s": 6.138,
+              "milp_meta": {
+                "milp_mode": "td_exact_grid_1200s_lazy",
+                "milp_iters": 2,
+                "milp_cuts": 208,
+                "tail_trips_added": 21,
+                "milp_stage1_status": 0,
+                "milp_stage2_status": 1,
+                "n_feasible_villages": 554,
+                "n_milp_villages": 80,
+                "n_active_hubs": 5,
+                "recert_incumbent_valid": false,
+                "monotonicity_guard_used": false,
+                "verified_valid": true,
+                "milp_wall_s": 6.0691,
+                "independent_cert_ok": true,
+                "wrapper_wall_s": 6.138
+              }
+            },
+            "S4": {
+              "residents_transported": 853,
+              "total_demand_residents": 2138,
+              "trips_completed": 133,
+              "vulnerable_origins_served": 84,
+              "total_origins_with_demand": 634,
+              "elderly_65_plus_covered": 7346.5,
+              "disability_pop_covered": 3026.7,
+              "zero_veh_hh_covered": 1318.0,
+              "mean_rescue_margin_s": 15925.1,
+              "min_rescue_margin_s": 146.0,
+              "van_entrapments": 0,
+              "fleet_wall_s": 4.565,
+              "milp_meta": {
+                "milp_mode": "td_exact_grid_1200s_lazy",
+                "milp_iters": 2,
+                "milp_cuts": 302,
+                "tail_trips_added": 17,
+                "milp_stage1_status": 0,
+                "milp_stage2_status": 1,
+                "n_feasible_villages": 555,
+                "n_milp_villages": 80,
+                "n_active_hubs": 4,
+                "recert_incumbent_valid": true,
+                "monotonicity_guard_used": false,
+                "verified_valid": true,
+                "milp_wall_s": 4.4978,
+                "independent_cert_ok": true,
+                "wrapper_wall_s": 4.565
+              }
+            },
+            "delta_s4_minus_s3_residents": 14,
+            "delta_s4_minus_s3_trips": -2,
+            "independent_cert_s3_ok": true,
+            "independent_cert_s4_ok": true,
+            "cert_errors_s3": [],
+            "cert_errors_s4": []
+          },
+          "milp_minus_greedy": {
+            "S3_residents": 136,
+            "S4_residents": 162,
+            "S3_trips": 25,
+            "S4_trips": 28
+          },
+          "gates": {
+            "G1_zero_entrapment_and_cert": true,
+            "G2_strict_monotonicity_and_beats_greedy": true,
+            "G3_1core_under_10s": true
+          }
+        }
+      }
+    },
+    "eaton_2025": {
+      "fire_id": "eaton_2025",
+      "graph_nodes": 15378,
+      "graph_edges": 35395,
+      "horizon_s": 43200,
+      "n_villages_with_demand": 1177,
+      "n_shelters": 8,
+      "wall_s": 410.21,
+      "adapters": {
+        "historical_oracle": {
+          "stream_cached": true,
+          "stream_load_s": 2.587,
+          "stream_monotonicity_violations": 0,
+          "s3_ctm": {
+            "entrapped_vehicles": 211.19,
+            "arrived_vehicles": 45815.38,
+            "fifo_violations_van": 0,
+            "max_mass_err": 1.2528163302258227e-15
+          },
+          "s4_ctm": {
+            "entrapped_vehicles": 211.19,
+            "arrived_vehicles": 45815.38,
+            "gate_pass_ticks": 0,
+            "fifo_violations_van": 0,
+            "max_mass_err": 1.2528163302258227e-15
+          },
+          "greedy": {
+            "S3": {
+              "residents_transported": 710,
+              "total_demand_residents": 3591,
+              "trips_completed": 115,
+              "vulnerable_origins_served": 96,
+              "total_origins_with_demand": 1177,
+              "elderly_65_plus_covered": 5905.9,
+              "disability_pop_covered": 2774.0,
+              "zero_veh_hh_covered": 849.1,
+              "mean_rescue_margin_s": 20700.3,
+              "min_rescue_margin_s": 54.0,
+              "van_entrapments": 0,
+              "fleet_wall_s": 3.293
+            },
+            "S4": {
+              "residents_transported": 716,
+              "total_demand_residents": 3591,
+              "trips_completed": 117,
+              "vulnerable_origins_served": 97,
+              "total_origins_with_demand": 1177,
+              "elderly_65_plus_covered": 5972.7,
+              "disability_pop_covered": 2787.3,
+              "zero_veh_hh_covered": 857.7,
+              "mean_rescue_margin_s": 20848.3,
+              "min_rescue_margin_s": 18.0,
+              "van_entrapments": 0,
+              "fleet_wall_s": 3.314
+            },
+            "delta_s4_minus_s3_residents": 6,
+            "delta_s4_minus_s3_trips": 2
+          },
+          "milp": {
+            "S3": {
+              "residents_transported": 846,
+              "total_demand_residents": 3591,
+              "trips_completed": 124,
+              "vulnerable_origins_served": 103,
+              "total_origins_with_demand": 1177,
+              "elderly_65_plus_covered": 7167.2,
+              "disability_pop_covered": 3307.2,
+              "zero_veh_hh_covered": 1103.2,
+              "mean_rescue_margin_s": 19862.3,
+              "min_rescue_margin_s": 214.0,
+              "van_entrapments": 0,
+              "fleet_wall_s": 3.596,
+              "milp_meta": {
+                "milp_mode": "td_exact_grid_1200s_lazy",
+                "milp_iters": 1,
+                "milp_cuts": 197,
+                "tail_trips_added": 26,
+                "milp_stage1_status": 0,
+                "milp_stage2_status": 0,
+                "n_feasible_villages": 793,
+                "n_milp_villages": 80,
+                "n_active_hubs": 5,
+                "recert_incumbent_valid": false,
+                "monotonicity_guard_used": false,
+                "verified_valid": true,
+                "milp_wall_s": 3.539,
+                "independent_cert_ok": true,
+                "wrapper_wall_s": 3.596
+              }
+            },
+            "S4": {
+              "residents_transported": 861,
+              "total_demand_residents": 3591,
+              "trips_completed": 127,
+              "vulnerable_origins_served": 106,
+              "total_origins_with_demand": 1177,
+              "elderly_65_plus_covered": 7251.0,
+              "disability_pop_covered": 3352.1,
+              "zero_veh_hh_covered": 1114.6,
+              "mean_rescue_margin_s": 20123.5,
+              "min_rescue_margin_s": 115.0,
+              "van_entrapments": 0,
+              "fleet_wall_s": 4.052,
+              "milp_meta": {
+                "milp_mode": "td_exact_grid_1200s_lazy",
+                "milp_iters": 1,
+                "milp_cuts": 197,
+                "tail_trips_added": 3,
+                "milp_stage1_status": 0,
+                "milp_stage2_status": 0,
+                "n_feasible_villages": 793,
+                "n_milp_villages": 80,
+                "n_active_hubs": 5,
+                "recert_incumbent_valid": true,
+                "monotonicity_guard_used": true,
+                "verified_valid": true,
+                "milp_wall_s": 3.9941,
+                "independent_cert_ok": true,
+                "wrapper_wall_s": 4.052
+              }
+            },
+            "delta_s4_minus_s3_residents": 15,
+            "delta_s4_minus_s3_trips": 3,
+            "independent_cert_s3_ok": true,
+            "independent_cert_s4_ok": true,
+            "cert_errors_s3": [],
+            "cert_errors_s4": []
+          },
+          "milp_minus_greedy": {
+            "S3_residents": 136,
+            "S4_residents": 145,
+            "S3_trips": 9,
+            "S4_trips": 10
+          },
+          "gates": {
+            "G1_zero_entrapment_and_cert": true,
+            "G2_strict_monotonicity_and_beats_greedy": true,
+            "G3_1core_under_10s": true
+          }
+        },
+        "pass4_g4_spotting_m03": {
+          "stream_cached": true,
+          "stream_load_s": 2.972,
+          "stream_monotonicity_violations": 0,
+          "s3_ctm": {
+            "entrapped_vehicles": 197.45,
+            "arrived_vehicles": 44598.36,
+            "fifo_violations_van": 0,
+            "max_mass_err": 2.662234701729873e-15
+          },
+          "s4_ctm": {
+            "entrapped_vehicles": 197.45,
+            "arrived_vehicles": 44598.36,
+            "gate_pass_ticks": 0,
+            "fifo_violations_van": 0,
+            "max_mass_err": 2.662234701729873e-15
+          },
+          "greedy": {
+            "S3": {
+              "residents_transported": 386,
+              "total_demand_residents": 3591,
+              "trips_completed": 81,
+              "vulnerable_origins_served": 69,
+              "total_origins_with_demand": 1177,
+              "elderly_65_plus_covered": 5509.9,
+              "disability_pop_covered": 1731.9,
+              "zero_veh_hh_covered": 527.0,
+              "mean_rescue_margin_s": 9032.8,
+              "min_rescue_margin_s": 8.0,
+              "van_entrapments": 0,
+              "fleet_wall_s": 1.428
+            },
+            "S4": {
+              "residents_transported": 393,
+              "total_demand_residents": 3591,
+              "trips_completed": 81,
+              "vulnerable_origins_served": 71,
+              "total_origins_with_demand": 1177,
+              "elderly_65_plus_covered": 5683.9,
+              "disability_pop_covered": 1829.8,
+              "zero_veh_hh_covered": 557.1,
+              "mean_rescue_margin_s": 9826.5,
+              "min_rescue_margin_s": 9.0,
+              "van_entrapments": 0,
+              "fleet_wall_s": 1.52
+            },
+            "delta_s4_minus_s3_residents": 7,
+            "delta_s4_minus_s3_trips": 0
+          },
+          "milp": {
+            "S3": {
+              "residents_transported": 418,
+              "total_demand_residents": 3591,
+              "trips_completed": 61,
+              "vulnerable_origins_served": 50,
+              "total_origins_with_demand": 1177,
+              "elderly_65_plus_covered": 4689.4,
+              "disability_pop_covered": 1937.1,
+              "zero_veh_hh_covered": 638.4,
+              "mean_rescue_margin_s": 10869.1,
+              "min_rescue_margin_s": 0.0,
+              "van_entrapments": 0,
+              "fleet_wall_s": 8.855,
+              "milp_meta": {
+                "milp_mode": "td_exact_grid_1200s_lazy",
+                "milp_iters": 4,
+                "milp_cuts": 1272,
+                "tail_trips_added": 29,
+                "milp_stage1_status": 0,
+                "milp_stage2_status": -1,
+                "n_feasible_villages": 793,
+                "n_milp_villages": 80,
+                "n_active_hubs": 5,
+                "recert_incumbent_valid": false,
+                "monotonicity_guard_used": false,
+                "verified_valid": true,
+                "milp_wall_s": 8.781,
+                "independent_cert_ok": true,
+                "wrapper_wall_s": 8.855
+              }
+            },
+            "S4": {
+              "residents_transported": 517,
+              "total_demand_residents": 3591,
+              "trips_completed": 74,
+              "vulnerable_origins_served": 61,
+              "total_origins_with_demand": 1177,
+              "elderly_65_plus_covered": 5526.6,
+              "disability_pop_covered": 2268.3,
+              "zero_veh_hh_covered": 783.2,
+              "mean_rescue_margin_s": 12455.9,
+              "min_rescue_margin_s": 372.0,
+              "van_entrapments": 0,
+              "fleet_wall_s": 8.76,
+              "milp_meta": {
+                "milp_mode": "td_exact_grid_1200s_lazy",
+                "milp_iters": 4,
+                "milp_cuts": 1354,
+                "tail_trips_added": 43,
+                "milp_stage1_status": 0,
+                "milp_stage2_status": -1,
+                "n_feasible_villages": 793,
+                "n_milp_villages": 80,
+                "n_active_hubs": 5,
+                "recert_incumbent_valid": true,
+                "monotonicity_guard_used": false,
+                "verified_valid": true,
+                "milp_wall_s": 8.6778,
+                "independent_cert_ok": true,
+                "wrapper_wall_s": 8.76
+              }
+            },
+            "delta_s4_minus_s3_residents": 99,
+            "delta_s4_minus_s3_trips": 13,
+            "independent_cert_s3_ok": true,
+            "independent_cert_s4_ok": true,
+            "cert_errors_s3": [],
+            "cert_errors_s4": []
+          },
+          "milp_minus_greedy": {
+            "S3_residents": 32,
+            "S4_residents": 124,
+            "S3_trips": -20,
+            "S4_trips": -7
+          },
+          "gates": {
+            "G1_zero_entrapment_and_cert": true,
+            "G2_strict_monotonicity_and_beats_greedy": true,
+            "G3_1core_under_10s": true
+          }
+        }
+      }
+    },
+    "uiseong_yeongdeok_2025": {
+      "fire_id": "uiseong_yeongdeok_2025",
+      "graph_nodes": 23158,
+      "graph_edges": 43826,
+      "horizon_s": 28800,
+      "n_villages_with_demand": 84,
+      "n_shelters": 12,
+      "wall_s": 76.21,
+      "adapters": {
+        "historical_oracle": {
+          "stream_cached": true,
+          "stream_load_s": 4.42,
+          "stream_monotonicity_violations": 0,
+          "s3_ctm": {
+            "entrapped_vehicles": 526.05,
+            "arrived_vehicles": 15138.99,
+            "fifo_violations_van": 0,
+            "max_mass_err": 2.6350670138576136e-15
+          },
+          "s4_ctm": {
+            "entrapped_vehicles": 526.05,
+            "arrived_vehicles": 15138.99,
+            "gate_pass_ticks": 0,
+            "fifo_violations_van": 0,
+            "max_mass_err": 2.6350670138576136e-15
+          },
+          "greedy": {
+            "S3": {
+              "residents_transported": 311,
+              "total_demand_residents": 1224,
+              "trips_completed": 40,
+              "vulnerable_origins_served": 33,
+              "total_origins_with_demand": 84,
+              "elderly_65_plus_covered": 3644.3,
+              "disability_pop_covered": 0.0,
+              "zero_veh_hh_covered": 0.0,
+              "mean_rescue_margin_s": 12078.6,
+              "min_rescue_margin_s": 25.0,
+              "van_entrapments": 0,
+              "fleet_wall_s": 0.575
+            },
+            "S4": {
+              "residents_transported": 370,
+              "total_demand_residents": 1224,
+              "trips_completed": 47,
+              "vulnerable_origins_served": 36,
+              "total_origins_with_demand": 84,
+              "elderly_65_plus_covered": 4011.4,
+              "disability_pop_covered": 0.0,
+              "zero_veh_hh_covered": 0.0,
+              "mean_rescue_margin_s": 12722.7,
+              "min_rescue_margin_s": 271.0,
+              "van_entrapments": 0,
+              "fleet_wall_s": 0.644
+            },
+            "delta_s4_minus_s3_residents": 59,
+            "delta_s4_minus_s3_trips": 7
+          },
+          "milp": {
+            "S3": {
+              "residents_transported": 384,
+              "total_demand_residents": 1224,
+              "trips_completed": 59,
+              "vulnerable_origins_served": 28,
+              "total_origins_with_demand": 84,
+              "elderly_65_plus_covered": 3136.6,
+              "disability_pop_covered": 0.0,
+              "zero_veh_hh_covered": 0.0,
+              "mean_rescue_margin_s": 13884.3,
+              "min_rescue_margin_s": 5.0,
+              "van_entrapments": 0,
+              "fleet_wall_s": 2.585,
+              "milp_meta": {
+                "milp_mode": "td_exact_grid_900s_lazy",
+                "milp_iters": 1,
+                "milp_cuts": 16,
+                "tail_trips_added": 2,
+                "milp_stage1_status": 0,
+                "milp_stage2_status": 1,
+                "n_feasible_villages": 47,
+                "n_milp_villages": 47,
+                "n_active_hubs": 5,
+                "recert_incumbent_valid": false,
+                "monotonicity_guard_used": false,
+                "verified_valid": true,
+                "milp_wall_s": 2.5515,
+                "independent_cert_ok": true,
+                "wrapper_wall_s": 2.585
+              }
+            },
+            "S4": {
+              "residents_transported": 396,
+              "total_demand_residents": 1224,
+              "trips_completed": 60,
+              "vulnerable_origins_served": 30,
+              "total_origins_with_demand": 84,
+              "elderly_65_plus_covered": 3347.6,
+              "disability_pop_covered": 0.0,
+              "zero_veh_hh_covered": 0.0,
+              "mean_rescue_margin_s": 14133.9,
+              "min_rescue_margin_s": 955.0,
+              "van_entrapments": 0,
+              "fleet_wall_s": 2.816,
+              "milp_meta": {
+                "milp_mode": "td_exact_grid_900s_lazy",
+                "milp_iters": 1,
+                "milp_cuts": 17,
+                "tail_trips_added": 3,
+                "milp_stage1_status": 0,
+                "milp_stage2_status": 1,
+                "n_feasible_villages": 47,
+                "n_milp_villages": 47,
+                "n_active_hubs": 5,
+                "recert_incumbent_valid": true,
+                "monotonicity_guard_used": false,
+                "verified_valid": true,
+                "milp_wall_s": 2.7827,
+                "independent_cert_ok": true,
+                "wrapper_wall_s": 2.816
+              }
+            },
+            "delta_s4_minus_s3_residents": 12,
+            "delta_s4_minus_s3_trips": 1,
+            "independent_cert_s3_ok": true,
+            "independent_cert_s4_ok": true,
+            "cert_errors_s3": [],
+            "cert_errors_s4": []
+          },
+          "milp_minus_greedy": {
+            "S3_residents": 73,
+            "S4_residents": 26,
+            "S3_trips": 19,
+            "S4_trips": 13
+          },
+          "gates": {
+            "G1_zero_entrapment_and_cert": true,
+            "G2_strict_monotonicity_and_beats_greedy": true,
+            "G3_1core_under_10s": true
+          }
+        },
+        "pass4_g4_spotting_m03": {
+          "stream_cached": true,
+          "stream_load_s": 4.36,
+          "stream_monotonicity_violations": 0,
+          "s3_ctm": {
+            "entrapped_vehicles": 513.85,
+            "arrived_vehicles": 14618.37,
+            "fifo_violations_van": 0,
+            "max_mass_err": 6.415815338088103e-15
+          },
+          "s4_ctm": {
+            "entrapped_vehicles": 513.85,
+            "arrived_vehicles": 14618.37,
+            "gate_pass_ticks": 0,
+            "fifo_violations_van": 0,
+            "max_mass_err": 6.415815338088103e-15
+          },
+          "greedy": {
+            "S3": {
+              "residents_transported": 232,
+              "total_demand_residents": 1224,
+              "trips_completed": 29,
+              "vulnerable_origins_served": 24,
+              "total_origins_with_demand": 84,
+              "elderly_65_plus_covered": 2689.4,
+              "disability_pop_covered": 0.0,
+              "zero_veh_hh_covered": 0.0,
+              "mean_rescue_margin_s": 16528.8,
+              "min_rescue_margin_s": 137.0,
+              "van_entrapments": 0,
+              "fleet_wall_s": 0.449
+            },
+            "S4": {
+              "residents_transported": 229,
+              "total_demand_residents": 1224,
+              "trips_completed": 29,
+              "vulnerable_origins_served": 24,
+              "total_origins_with_demand": 84,
+              "elderly_65_plus_covered": 2588.6,
+              "disability_pop_covered": 0.0,
+              "zero_veh_hh_covered": 0.0,
+              "mean_rescue_margin_s": 15455.6,
+              "min_rescue_margin_s": 33.0,
+              "van_entrapments": 0,
+              "fleet_wall_s": 0.445
+            },
+            "delta_s4_minus_s3_residents": -3,
+            "delta_s4_minus_s3_trips": 0
+          },
+          "milp": {
+            "S3": {
+              "residents_transported": 262,
+              "total_demand_residents": 1224,
+              "trips_completed": 37,
+              "vulnerable_origins_served": 22,
+              "total_origins_with_demand": 84,
+              "elderly_65_plus_covered": 2502.9,
+              "disability_pop_covered": 0.0,
+              "zero_veh_hh_covered": 0.0,
+              "mean_rescue_margin_s": 14010.4,
+              "min_rescue_margin_s": 166.0,
+              "van_entrapments": 0,
+              "fleet_wall_s": 6.648,
+              "milp_meta": {
+                "milp_mode": "td_exact_grid_900s_lazy",
+                "milp_iters": 4,
+                "milp_cuts": 651,
+                "tail_trips_added": 3,
+                "milp_stage1_status": 0,
+                "milp_stage2_status": -1,
+                "n_feasible_villages": 46,
+                "n_milp_villages": 46,
+                "n_active_hubs": 5,
+                "recert_incumbent_valid": false,
+                "monotonicity_guard_used": false,
+                "verified_valid": true,
+                "milp_wall_s": 6.5957,
+                "independent_cert_ok": true,
+                "wrapper_wall_s": 6.648
+              }
+            },
+            "S4": {
+              "residents_transported": 285,
+              "total_demand_residents": 1224,
+              "trips_completed": 41,
+              "vulnerable_origins_served": 23,
+              "total_origins_with_demand": 84,
+              "elderly_65_plus_covered": 2643.0,
+              "disability_pop_covered": 0.0,
+              "zero_veh_hh_covered": 0.0,
+              "mean_rescue_margin_s": 14172.9,
+              "min_rescue_margin_s": 124.0,
+              "van_entrapments": 0,
+              "fleet_wall_s": 5.809,
+              "milp_meta": {
+                "milp_mode": "td_exact_grid_900s_lazy",
+                "milp_iters": 4,
+                "milp_cuts": 721,
+                "tail_trips_added": 3,
+                "milp_stage1_status": 0,
+                "milp_stage2_status": -1,
+                "n_feasible_villages": 46,
+                "n_milp_villages": 46,
+                "n_active_hubs": 5,
+                "recert_incumbent_valid": true,
+                "monotonicity_guard_used": false,
+                "verified_valid": true,
+                "milp_wall_s": 5.7591,
+                "independent_cert_ok": true,
+                "wrapper_wall_s": 5.809
+              }
+            },
+            "delta_s4_minus_s3_residents": 23,
+            "delta_s4_minus_s3_trips": 4,
+            "independent_cert_s3_ok": true,
+            "independent_cert_s4_ok": true,
+            "cert_errors_s3": [],
+            "cert_errors_s4": []
+          },
+          "milp_minus_greedy": {
+            "S3_residents": 30,
+            "S4_residents": 56,
+            "S3_trips": 8,
+            "S4_trips": 12
+          },
+          "gates": {
+            "G1_zero_entrapment_and_cert": true,
+            "G2_strict_monotonicity_and_beats_greedy": true,
+            "G3_1core_under_10s": true
+          }
+        }
+      }
+    },
+    "uljin_samcheok_2022": {
+      "fire_id": "uljin_samcheok_2022",
+      "graph_nodes": 2454,
+      "graph_edges": 3655,
+      "horizon_s": 86400,
+      "n_villages_with_demand": 64,
+      "n_shelters": 5,
+      "wall_s": 55.05,
+      "adapters": {
+        "historical_oracle": {
+          "stream_cached": true,
+          "stream_load_s": 0.852,
+          "stream_monotonicity_violations": 0,
+          "s3_ctm": {
+            "entrapped_vehicles": 4.18,
+            "arrived_vehicles": 24918.67,
+            "fifo_violations_van": 0,
+            "max_mass_err": 1.1677570462649042e-15
+          },
+          "s4_ctm": {
+            "entrapped_vehicles": 4.18,
+            "arrived_vehicles": 24918.67,
+            "gate_pass_ticks": 0,
+            "fifo_violations_van": 0,
+            "max_mass_err": 1.1677570462649042e-15
+          },
+          "greedy": {
+            "S3": {
+              "residents_transported": 424,
+              "total_demand_residents": 1104,
+              "trips_completed": 59,
+              "vulnerable_origins_served": 21,
+              "total_origins_with_demand": 64,
+              "elderly_65_plus_covered": 4615.5,
+              "disability_pop_covered": 0.0,
+              "zero_veh_hh_covered": 0.0,
+              "mean_rescue_margin_s": 58086.0,
+              "min_rescue_margin_s": 1624.0,
+              "van_entrapments": 0,
+              "fleet_wall_s": 0.062
+            },
+            "S4": {
+              "residents_transported": 424,
+              "total_demand_residents": 1104,
+              "trips_completed": 59,
+              "vulnerable_origins_served": 21,
+              "total_origins_with_demand": 64,
+              "elderly_65_plus_covered": 4615.5,
+              "disability_pop_covered": 0.0,
+              "zero_veh_hh_covered": 0.0,
+              "mean_rescue_margin_s": 58665.3,
+              "min_rescue_margin_s": 906.0,
+              "van_entrapments": 0,
+              "fleet_wall_s": 0.069
+            },
+            "delta_s4_minus_s3_residents": 0,
+            "delta_s4_minus_s3_trips": 0
+          },
+          "milp": {
+            "S3": {
+              "residents_transported": 813,
+              "total_demand_residents": 1104,
+              "trips_completed": 117,
+              "vulnerable_origins_served": 52,
+              "total_origins_with_demand": 64,
+              "elderly_65_plus_covered": 8892.7,
+              "disability_pop_covered": 0.0,
+              "zero_veh_hh_covered": 0.0,
+              "mean_rescue_margin_s": 40262.0,
+              "min_rescue_margin_s": 3295.0,
+              "van_entrapments": 0,
+              "fleet_wall_s": 6.019,
+              "milp_meta": {
+                "milp_mode": "td_exact_grid_2400s_lazy",
+                "milp_iters": 6,
+                "milp_cuts": 344,
+                "tail_trips_added": 18,
+                "milp_stage1_status": 0,
+                "milp_stage2_status": 0,
+                "n_feasible_villages": 61,
+                "n_milp_villages": 61,
+                "n_active_hubs": 4,
+                "recert_incumbent_valid": false,
+                "monotonicity_guard_used": false,
+                "verified_valid": true,
+                "milp_wall_s": 6.0093,
+                "independent_cert_ok": true,
+                "wrapper_wall_s": 6.019
+              }
+            },
+            "S4": {
+              "residents_transported": 813,
+              "total_demand_residents": 1104,
+              "trips_completed": 117,
+              "vulnerable_origins_served": 57,
+              "total_origins_with_demand": 64,
+              "elderly_65_plus_covered": 9918.4,
+              "disability_pop_covered": 0.0,
+              "zero_veh_hh_covered": 0.0,
+              "mean_rescue_margin_s": 39923.7,
+              "min_rescue_margin_s": 136.0,
+              "van_entrapments": 0,
+              "fleet_wall_s": 3.172,
+              "milp_meta": {
+                "milp_mode": "td_exact_grid_2400s_lazy",
+                "milp_iters": 3,
+                "milp_cuts": 241,
+                "tail_trips_added": 18,
+                "milp_stage1_status": 0,
+                "milp_stage2_status": 0,
+                "n_feasible_villages": 61,
+                "n_milp_villages": 61,
+                "n_active_hubs": 4,
+                "recert_incumbent_valid": true,
+                "monotonicity_guard_used": false,
+                "verified_valid": true,
+                "milp_wall_s": 3.162,
+                "independent_cert_ok": true,
+                "wrapper_wall_s": 3.172
+              }
+            },
+            "delta_s4_minus_s3_residents": 0,
+            "delta_s4_minus_s3_trips": 0,
+            "independent_cert_s3_ok": true,
+            "independent_cert_s4_ok": true,
+            "cert_errors_s3": [],
+            "cert_errors_s4": []
+          },
+          "milp_minus_greedy": {
+            "S3_residents": 389,
+            "S4_residents": 389,
+            "S3_trips": 58,
+            "S4_trips": 58
+          },
+          "gates": {
+            "G1_zero_entrapment_and_cert": true,
+            "G2_strict_monotonicity_and_beats_greedy": true,
+            "G3_1core_under_10s": true
+          }
+        },
+        "pass4_g4_spotting_viirs": {
+          "stream_cached": true,
+          "stream_load_s": 0.844,
+          "stream_monotonicity_violations": 0,
+          "s3_ctm": {
+            "entrapped_vehicles": 0.02,
+            "arrived_vehicles": 24922.82,
+            "fifo_violations_van": 0,
+            "max_mass_err": 1.3137266770480172e-15
+          },
+          "s4_ctm": {
+            "entrapped_vehicles": 0.02,
+            "arrived_vehicles": 24922.82,
+            "gate_pass_ticks": 141,
+            "fifo_violations_van": 0,
+            "max_mass_err": 1.3137266770480172e-15
+          },
+          "greedy": {
+            "S3": {
+              "residents_transported": 344,
+              "total_demand_residents": 1104,
+              "trips_completed": 47,
+              "vulnerable_origins_served": 17,
+              "total_origins_with_demand": 64,
+              "elderly_65_plus_covered": 3804.3,
+              "disability_pop_covered": 0.0,
+              "zero_veh_hh_covered": 0.0,
+              "mean_rescue_margin_s": 67725.3,
+              "min_rescue_margin_s": 994.0,
+              "van_entrapments": 0,
+              "fleet_wall_s": 0.046
+            },
+            "S4": {
+              "residents_transported": 344,
+              "total_demand_residents": 1104,
+              "trips_completed": 47,
+              "vulnerable_origins_served": 17,
+              "total_origins_with_demand": 64,
+              "elderly_65_plus_covered": 3804.3,
+              "disability_pop_covered": 0.0,
+              "zero_veh_hh_covered": 0.0,
+              "mean_rescue_margin_s": 68203.3,
+              "min_rescue_margin_s": 1185.0,
+              "van_entrapments": 0,
+              "fleet_wall_s": 0.05
+            },
+            "delta_s4_minus_s3_residents": 0,
+            "delta_s4_minus_s3_trips": 0
+          },
+          "milp": {
+            "S3": {
+              "residents_transported": 655,
+              "total_demand_residents": 1104,
+              "trips_completed": 85,
+              "vulnerable_origins_served": 41,
+              "total_origins_with_demand": 64,
+              "elderly_65_plus_covered": 7771.1,
+              "disability_pop_covered": 0.0,
+              "zero_veh_hh_covered": 0.0,
+              "mean_rescue_margin_s": 36938.4,
+              "min_rescue_margin_s": 149.0,
+              "van_entrapments": 0,
+              "fleet_wall_s": 7.084,
+              "milp_meta": {
+                "milp_mode": "td_exact_grid_2400s_lazy",
+                "milp_iters": 2,
+                "milp_cuts": 148,
+                "tail_trips_added": 7,
+                "milp_stage1_status": 1,
+                "milp_stage2_status": 1,
+                "n_feasible_villages": 57,
+                "n_milp_villages": 57,
+                "n_active_hubs": 4,
+                "recert_incumbent_valid": false,
+                "monotonicity_guard_used": false,
+                "verified_valid": true,
+                "milp_wall_s": 7.075,
+                "independent_cert_ok": true,
+                "wrapper_wall_s": 7.084
+              }
+            },
+            "S4": {
+              "residents_transported": 687,
+              "total_demand_residents": 1104,
+              "trips_completed": 93,
+              "vulnerable_origins_served": 49,
+              "total_origins_with_demand": 64,
+              "elderly_65_plus_covered": 8096.1,
+              "disability_pop_covered": 0.0,
+              "zero_veh_hh_covered": 0.0,
+              "mean_rescue_margin_s": 36049.5,
+              "min_rescue_margin_s": 610.0,
+              "van_entrapments": 0,
+              "fleet_wall_s": 6.775,
+              "milp_meta": {
+                "milp_mode": "td_exact_grid_2400s_lazy",
+                "milp_iters": 3,
+                "milp_cuts": 232,
+                "tail_trips_added": 15,
+                "milp_stage1_status": 0,
+                "milp_stage2_status": 1,
+                "n_feasible_villages": 57,
+                "n_milp_villages": 57,
+                "n_active_hubs": 4,
+                "recert_incumbent_valid": true,
+                "monotonicity_guard_used": false,
+                "verified_valid": true,
+                "milp_wall_s": 6.7648,
+                "independent_cert_ok": true,
+                "wrapper_wall_s": 6.775
+              }
+            },
+            "delta_s4_minus_s3_residents": 32,
+            "delta_s4_minus_s3_trips": 8,
+            "independent_cert_s3_ok": true,
+            "independent_cert_s4_ok": true,
+            "cert_errors_s3": [],
+            "cert_errors_s4": []
+          },
+          "milp_minus_greedy": {
+            "S3_residents": 311,
+            "S4_residents": 343,
+            "S3_trips": 38,
+            "S4_trips": 46
+          },
+          "gates": {
+            "G1_zero_entrapment_and_cert": true,
+            "G2_strict_monotonicity_and_beats_greedy": true,
+            "G3_1core_under_10s": true
+          }
+        }
+      }
+    },
+    "gangneung_2023": {
+      "fire_id": "gangneung_2023",
+      "graph_nodes": 1591,
+      "graph_edges": 3033,
+      "horizon_s": 28800,
+      "n_villages_with_demand": 71,
+      "n_shelters": 5,
+      "wall_s": 4.93,
+      "adapters": {
+        "historical_oracle": {
+          "stream_cached": true,
+          "stream_load_s": 0.091,
+          "stream_monotonicity_violations": 0,
+          "s3_ctm": {
+            "entrapped_vehicles": 0.0,
+            "arrived_vehicles": 5814.55,
+            "fifo_violations_van": 0,
+            "max_mass_err": 6.355500571395882e-16
+          },
+          "s4_ctm": {
+            "entrapped_vehicles": 0.0,
+            "arrived_vehicles": 5814.55,
+            "gate_pass_ticks": 83,
+            "fifo_violations_van": 0,
+            "max_mass_err": 4.766625428546912e-16
+          },
+          "greedy": {
+            "S3": {
+              "residents_transported": 83,
+              "total_demand_residents": 400,
+              "trips_completed": 11,
+              "vulnerable_origins_served": 11,
+              "total_origins_with_demand": 71,
+              "elderly_65_plus_covered": 821.9,
+              "disability_pop_covered": 0.0,
+              "zero_veh_hh_covered": 0.0,
+              "mean_rescue_margin_s": 25092.2,
+              "min_rescue_margin_s": 15345.0,
+              "van_entrapments": 0,
+              "fleet_wall_s": 0.027
+            },
+            "S4": {
+              "residents_transported": 330,
+              "total_demand_residents": 400,
+              "trips_completed": 58,
+              "vulnerable_origins_served": 57,
+              "total_origins_with_demand": 71,
+              "elderly_65_plus_covered": 3198.0,
+              "disability_pop_covered": 0.0,
+              "zero_veh_hh_covered": 0.0,
+              "mean_rescue_margin_s": 14856.4,
+              "min_rescue_margin_s": 1024.0,
+              "van_entrapments": 0,
+              "fleet_wall_s": 0.091
+            },
+            "delta_s4_minus_s3_residents": 247,
+            "delta_s4_minus_s3_trips": 47
+          },
+          "milp": {
+            "S3": {
+              "residents_transported": 330,
+              "total_demand_residents": 400,
+              "trips_completed": 58,
+              "vulnerable_origins_served": 57,
+              "total_origins_with_demand": 71,
+              "elderly_65_plus_covered": 3198.0,
+              "disability_pop_covered": 0.0,
+              "zero_veh_hh_covered": 0.0,
+              "mean_rescue_margin_s": 14984.3,
+              "min_rescue_margin_s": 2724.0,
+              "van_entrapments": 0,
+              "fleet_wall_s": 0.522,
+              "milp_meta": {
+                "milp_mode": "td_exact_grid_600s_lazy",
+                "milp_iters": 1,
+                "milp_cuts": 85,
+                "tail_trips_added": 0,
+                "milp_stage1_status": 0,
+                "milp_stage2_status": 0,
+                "n_feasible_villages": 57,
+                "n_milp_villages": 57,
+                "n_active_hubs": 3,
+                "recert_incumbent_valid": false,
+                "monotonicity_guard_used": false,
+                "verified_valid": true,
+                "milp_wall_s": 0.5183,
+                "independent_cert_ok": true,
+                "wrapper_wall_s": 0.522
+              }
+            },
+            "S4": {
+              "residents_transported": 330,
+              "total_demand_residents": 400,
+              "trips_completed": 58,
+              "vulnerable_origins_served": 57,
+              "total_origins_with_demand": 71,
+              "elderly_65_plus_covered": 3198.0,
+              "disability_pop_covered": 0.0,
+              "zero_veh_hh_covered": 0.0,
+              "mean_rescue_margin_s": 15646.9,
+              "min_rescue_margin_s": 1616.0,
+              "van_entrapments": 0,
+              "fleet_wall_s": 0.566,
+              "milp_meta": {
+                "milp_mode": "td_exact_grid_600s_lazy",
+                "milp_iters": 1,
+                "milp_cuts": 101,
+                "tail_trips_added": 0,
+                "milp_stage1_status": 0,
+                "milp_stage2_status": 0,
+                "n_feasible_villages": 57,
+                "n_milp_villages": 57,
+                "n_active_hubs": 3,
+                "recert_incumbent_valid": true,
+                "monotonicity_guard_used": false,
+                "verified_valid": true,
+                "milp_wall_s": 0.5609,
+                "independent_cert_ok": true,
+                "wrapper_wall_s": 0.566
+              }
+            },
+            "delta_s4_minus_s3_residents": 0,
+            "delta_s4_minus_s3_trips": 0,
+            "independent_cert_s3_ok": true,
+            "independent_cert_s4_ok": true,
+            "cert_errors_s3": [],
+            "cert_errors_s4": []
+          },
+          "milp_minus_greedy": {
+            "S3_residents": 247,
+            "S4_residents": 0,
+            "S3_trips": 47,
+            "S4_trips": 0
+          },
+          "gates": {
+            "G1_zero_entrapment_and_cert": true,
+            "G2_strict_monotonicity_and_beats_greedy": true,
+            "G3_1core_under_10s": true
+          }
+        },
+        "pass4_g4_spotting_viirs": {
+          "stream_cached": true,
+          "stream_load_s": 0.095,
+          "stream_monotonicity_violations": 0,
+          "s3_ctm": {
+            "entrapped_vehicles": 0.0,
+            "arrived_vehicles": 5814.55,
+            "fifo_violations_van": 0,
+            "max_mass_err": 4.766625428546912e-16
+          },
+          "s4_ctm": {
+            "entrapped_vehicles": 0.0,
+            "arrived_vehicles": 5518.39,
+            "gate_pass_ticks": 81,
+            "fifo_violations_van": 0,
+            "max_mass_err": 9.533250857093823e-16
+          },
+          "greedy": {
+            "S3": {
+              "residents_transported": 89,
+              "total_demand_residents": 400,
+              "trips_completed": 13,
+              "vulnerable_origins_served": 13,
+              "total_origins_with_demand": 71,
+              "elderly_65_plus_covered": 856.2,
+              "disability_pop_covered": 0.0,
+              "zero_veh_hh_covered": 0.0,
+              "mean_rescue_margin_s": 7760.8,
+              "min_rescue_margin_s": 5.0,
+              "van_entrapments": 0,
+              "fleet_wall_s": 0.029
+            },
+            "S4": {
+              "residents_transported": 87,
+              "total_demand_residents": 400,
+              "trips_completed": 13,
+              "vulnerable_origins_served": 13,
+              "total_origins_with_demand": 71,
+              "elderly_65_plus_covered": 834.4,
+              "disability_pop_covered": 0.0,
+              "zero_veh_hh_covered": 0.0,
+              "mean_rescue_margin_s": 7903.3,
+              "min_rescue_margin_s": 7.0,
+              "van_entrapments": 0,
+              "fleet_wall_s": 0.029
+            },
+            "delta_s4_minus_s3_residents": -2,
+            "delta_s4_minus_s3_trips": 0
+          },
+          "milp": {
+            "S3": {
+              "residents_transported": 91,
+              "total_demand_residents": 400,
+              "trips_completed": 13,
+              "vulnerable_origins_served": 13,
+              "total_origins_with_demand": 71,
+              "elderly_65_plus_covered": 878.1,
+              "disability_pop_covered": 0.0,
+              "zero_veh_hh_covered": 0.0,
+              "mean_rescue_margin_s": 7899.2,
+              "min_rescue_margin_s": 5.0,
+              "van_entrapments": 0,
+              "fleet_wall_s": 0.249,
+              "milp_meta": {
+                "milp_mode": "td_exact_grid_900s_lazy",
+                "milp_iters": 7,
+                "milp_cuts": 246,
+                "tail_trips_added": 0,
+                "milp_stage1_status": 0,
+                "milp_stage2_status": 0,
+                "n_feasible_villages": 46,
+                "n_milp_villages": 46,
+                "n_active_hubs": 4,
+                "recert_incumbent_valid": false,
+                "monotonicity_guard_used": false,
+                "verified_valid": true,
+                "milp_wall_s": 0.2451,
+                "independent_cert_ok": true,
+                "wrapper_wall_s": 0.249
+              }
+            },
+            "S4": {
+              "residents_transported": 91,
+              "total_demand_residents": 400,
+              "trips_completed": 13,
+              "vulnerable_origins_served": 13,
+              "total_origins_with_demand": 71,
+              "elderly_65_plus_covered": 878.1,
+              "disability_pop_covered": 0.0,
+              "zero_veh_hh_covered": 0.0,
+              "mean_rescue_margin_s": 8175.8,
+              "min_rescue_margin_s": 20.0,
+              "van_entrapments": 0,
+              "fleet_wall_s": 0.265,
+              "milp_meta": {
+                "milp_mode": "td_exact_grid_600s_lazy",
+                "milp_iters": 5,
+                "milp_cuts": 266,
+                "tail_trips_added": 0,
+                "milp_stage1_status": 0,
+                "milp_stage2_status": 0,
+                "n_feasible_villages": 47,
+                "n_milp_villages": 47,
+                "n_active_hubs": 3,
+                "recert_incumbent_valid": true,
+                "monotonicity_guard_used": false,
+                "verified_valid": true,
+                "milp_wall_s": 0.2606,
+                "independent_cert_ok": true,
+                "wrapper_wall_s": 0.265
+              }
+            },
+            "delta_s4_minus_s3_residents": 0,
+            "delta_s4_minus_s3_trips": 0,
+            "independent_cert_s3_ok": true,
+            "independent_cert_s4_ok": true,
+            "cert_errors_s3": [],
+            "cert_errors_s4": []
+          },
+          "milp_minus_greedy": {
+            "S3_residents": 2,
+            "S4_residents": 4,
+            "S3_trips": 0,
+            "S4_trips": 0
+          },
+          "gates": {
+            "G1_zero_entrapment_and_cert": true,
+            "G2_strict_monotonicity_and_beats_greedy": true,
+            "G3_1core_under_10s": true
+          }
+        }
+      }
+    }
+  }
+}
