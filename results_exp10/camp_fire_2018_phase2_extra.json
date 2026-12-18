@@ -1,0 +1,394 @@
+{
+  "schema_version": "exp10.phase2.camp_supplement.v1",
+  "fire_id": "camp_fire_2018",
+  "generated_utc": "2026-12-18T08:16:01Z",
+  "model_output_disclaimer": "All traffic, routing, passability, queue, travel-time, entrapment-exposure, and assisted-rescue metrics reported here are strictly model outputs on reconstructed fire timing in simulated scenarios. They are not claims about real-world outcomes for real people.",
+  "adapters": {
+    "historical_oracle": {
+      "S1": {
+        "civilian_evac_travel_time": {
+          "mean_min": 26.59,
+          "p50_min": 21.33,
+          "p95_min": 75.78,
+          "max_min": 106.45,
+          "completed_demand_frac": 0.9581,
+          "unreached_demand_frac": 0.0419,
+          "n_samples": 1647
+        },
+        "dispersion": {
+          "corridor_dispersion_index_max_share": 0.5607,
+          "dominant_artery_name": "Steiffer Road (C0)",
+          "corridor_hhi": 0.3485,
+          "effective_corridors_2_pow_H": 4.436,
+          "n_active_corridors": 8
+        },
+        "emergency_corridor_gate_summary": {
+          "status": "not_applicable",
+          "peak_surge_activated_ticks": 0,
+          "late_tail_activated_ticks": 0,
+          "gate_pass_ticks": 0,
+          "gate_fail_ticks": 0,
+          "reservation_releases": 0,
+          "min_clearance_prob_when_reserved": null,
+          "fallback_contraflow_active_ticks": 0,
+          "fallback_thermal_emg_active_ticks": 0,
+          "explanation": "Strategy S1 does not use emergency corridor reservation."
+        },
+        "assisted_rescue_ENG_F4_C8_tau600": {
+          "residents_transported": 421,
+          "total_demand_residents": 2187,
+          "trips_completed": 54,
+          "vulnerable_origins_served": 28,
+          "total_origins_with_demand": 147,
+          "elderly_65_plus_covered": 3824.6,
+          "disability_pop_covered": 3407.0,
+          "zero_veh_hh_covered": 386.1,
+          "mean_rescue_margin_s": 8682.6,
+          "min_rescue_margin_s": 3.0,
+          "entrapments": 0,
+          "fleet_wall_s": 0.691
+        },
+        "eng_fifo_violations": 0
+      },
+      "S2": {
+        "civilian_evac_travel_time": {
+          "mean_min": 32.66,
+          "p50_min": 25.25,
+          "p95_min": 88.83,
+          "max_min": 118.35,
+          "completed_demand_frac": 0.9531,
+          "unreached_demand_frac": 0.0469,
+          "n_samples": 1639
+        },
+        "dispersion": {
+          "corridor_dispersion_index_max_share": 0.2701,
+          "dominant_artery_name": "Skyway (C2)",
+          "corridor_hhi": 0.1878,
+          "effective_corridors_2_pow_H": 6.107,
+          "n_active_corridors": 9
+        },
+        "emergency_corridor_gate_summary": {
+          "status": "not_applicable",
+          "peak_surge_activated_ticks": 0,
+          "late_tail_activated_ticks": 0,
+          "gate_pass_ticks": 0,
+          "gate_fail_ticks": 0,
+          "reservation_releases": 0,
+          "min_clearance_prob_when_reserved": null,
+          "fallback_contraflow_active_ticks": 0,
+          "fallback_thermal_emg_active_ticks": 0,
+          "explanation": "Strategy S2 does not use emergency corridor reservation."
+        },
+        "assisted_rescue_ENG_F4_C8_tau600": {
+          "residents_transported": 407,
+          "total_demand_residents": 2187,
+          "trips_completed": 52,
+          "vulnerable_origins_served": 24,
+          "total_origins_with_demand": 147,
+          "elderly_65_plus_covered": 3716.6,
+          "disability_pop_covered": 3286.8,
+          "zero_veh_hh_covered": 372.9,
+          "mean_rescue_margin_s": 9351.5,
+          "min_rescue_margin_s": 31.0,
+          "entrapments": 0,
+          "fleet_wall_s": 0.645
+        },
+        "eng_fifo_violations": 0
+      },
+      "S3": {
+        "civilian_evac_travel_time": {
+          "mean_min": 28.17,
+          "p50_min": 20.62,
+          "p95_min": 78.18,
+          "max_min": 118.87,
+          "completed_demand_frac": 0.9404,
+          "unreached_demand_frac": 0.0596,
+          "n_samples": 1623
+        },
+        "dispersion": {
+          "corridor_dispersion_index_max_share": 0.3208,
+          "dominant_artery_name": "Steiffer Road (C0)",
+          "corridor_hhi": 0.1842,
+          "effective_corridors_2_pow_H": 6.362,
+          "n_active_corridors": 8
+        },
+        "emergency_corridor_gate_summary": {
+          "status": "not_applicable",
+          "peak_surge_activated_ticks": 0,
+          "late_tail_activated_ticks": 0,
+          "gate_pass_ticks": 0,
+          "gate_fail_ticks": 0,
+          "reservation_releases": 0,
+          "min_clearance_prob_when_reserved": null,
+          "fallback_contraflow_active_ticks": 0,
+          "fallback_thermal_emg_active_ticks": 0,
+          "explanation": "Strategy S3 does not use emergency corridor reservation."
+        },
+        "assisted_rescue_ENG_F4_C8_tau600": {
+          "residents_transported": 401,
+          "total_demand_residents": 2187,
+          "trips_completed": 52,
+          "vulnerable_origins_served": 22,
+          "total_origins_with_demand": 147,
+          "elderly_65_plus_covered": 2990.3,
+          "disability_pop_covered": 2920.2,
+          "zero_veh_hh_covered": 331.2,
+          "mean_rescue_margin_s": 8729.7,
+          "min_rescue_margin_s": 67.0,
+          "entrapments": 0,
+          "fleet_wall_s": 0.684
+        },
+        "eng_fifo_violations": 0
+      },
+      "S4": {
+        "civilian_evac_travel_time": {
+          "mean_min": 28.17,
+          "p50_min": 20.62,
+          "p95_min": 78.18,
+          "max_min": 118.87,
+          "completed_demand_frac": 0.9404,
+          "unreached_demand_frac": 0.0596,
+          "n_samples": 1623
+        },
+        "dispersion": {
+          "corridor_dispersion_index_max_share": 0.3208,
+          "dominant_artery_name": "Steiffer Road (C0)",
+          "corridor_hhi": 0.1842,
+          "effective_corridors_2_pow_H": 6.362,
+          "n_active_corridors": 8
+        },
+        "emergency_corridor_gate_summary": {
+          "status": "activated_and_auto_released",
+          "peak_surge_activated_ticks": 0,
+          "peak_surge_sampled_ticks": 19,
+          "late_tail_activated_ticks": 2,
+          "late_tail_sampled_ticks": 31,
+          "gate_pass_ticks": 2,
+          "gate_fail_ticks": 94,
+          "reservation_releases": 1,
+          "release_reasons": [
+            "civilian_exit_blocked_mid_evacuation"
+          ],
+          "reserved_corridors_used": [
+            "Skyway (C2)"
+          ],
+          "first_pass_t_s": 24900.0,
+          "last_pass_t_s": 25200.0,
+          "min_clearance_prob_when_reserved": 1.0,
+          "peak_surge_p_clear_min": 0.0,
+          "peak_surge_p_clear_max": 0.0,
+          "fallback_contraflow_active_ticks": 96,
+          "fallback_thermal_emg_active_ticks": 96,
+          "explanation": "Gate ACTIVATED on 2/96 ticks (0/19 sampled peak-surge ticks and 2/31 sampled late-tail ticks; corridors: Skyway (C2); min P_clear=1.000) and AUTO-RELEASED 1 time(s) mid-fire (civilian_exit_blocked_mid_evacuation); fallback contraflow active 96 ticks, thermal-only 96 ticks."
+        },
+        "assisted_rescue_ENG_F4_C8_tau600": {
+          "residents_transported": 414,
+          "total_demand_residents": 2187,
+          "trips_completed": 53,
+          "vulnerable_origins_served": 25,
+          "total_origins_with_demand": 147,
+          "elderly_65_plus_covered": 3605.4,
+          "disability_pop_covered": 3215.1,
+          "zero_veh_hh_covered": 377.3,
+          "mean_rescue_margin_s": 8470.7,
+          "min_rescue_margin_s": 10.0,
+          "entrapments": 0,
+          "fleet_wall_s": 0.678
+        },
+        "eng_fifo_violations": 0
+      }
+    },
+    "pass4_g4_spotting_m03": {
+      "S1": {
+        "civilian_evac_travel_time": {
+          "mean_min": 39.64,
+          "p50_min": 33.7,
+          "p95_min": 94.73,
+          "max_min": 207.57,
+          "completed_demand_frac": 0.9006,
+          "unreached_demand_frac": 0.0994,
+          "n_samples": 1545
+        },
+        "dispersion": {
+          "corridor_dispersion_index_max_share": 0.5607,
+          "dominant_artery_name": "Steiffer Road (C0)",
+          "corridor_hhi": 0.3485,
+          "effective_corridors_2_pow_H": 4.436,
+          "n_active_corridors": 8
+        },
+        "emergency_corridor_gate_summary": {
+          "status": "not_applicable",
+          "peak_surge_activated_ticks": 0,
+          "late_tail_activated_ticks": 0,
+          "gate_pass_ticks": 0,
+          "gate_fail_ticks": 0,
+          "reservation_releases": 0,
+          "min_clearance_prob_when_reserved": null,
+          "fallback_contraflow_active_ticks": 0,
+          "fallback_thermal_emg_active_ticks": 0,
+          "explanation": "Strategy S1 does not use emergency corridor reservation."
+        },
+        "assisted_rescue_ENG_F4_C8_tau600": {
+          "residents_transported": 210,
+          "total_demand_residents": 2187,
+          "trips_completed": 27,
+          "vulnerable_origins_served": 12,
+          "total_origins_with_demand": 147,
+          "elderly_65_plus_covered": 2174.3,
+          "disability_pop_covered": 1894.4,
+          "zero_veh_hh_covered": 250.3,
+          "mean_rescue_margin_s": 10902.1,
+          "min_rescue_margin_s": 100.0,
+          "entrapments": 0,
+          "fleet_wall_s": 0.364
+        },
+        "eng_fifo_violations": 0
+      },
+      "S2": {
+        "civilian_evac_travel_time": {
+          "mean_min": 37.06,
+          "p50_min": 26.75,
+          "p95_min": 93.52,
+          "max_min": 164.17,
+          "completed_demand_frac": 0.9084,
+          "unreached_demand_frac": 0.0916,
+          "n_samples": 1524
+        },
+        "dispersion": {
+          "corridor_dispersion_index_max_share": 0.2983,
+          "dominant_artery_name": "Skyway (C2)",
+          "corridor_hhi": 0.1698,
+          "effective_corridors_2_pow_H": 7.165,
+          "n_active_corridors": 9
+        },
+        "emergency_corridor_gate_summary": {
+          "status": "not_applicable",
+          "peak_surge_activated_ticks": 0,
+          "late_tail_activated_ticks": 0,
+          "gate_pass_ticks": 0,
+          "gate_fail_ticks": 0,
+          "reservation_releases": 0,
+          "min_clearance_prob_when_reserved": null,
+          "fallback_contraflow_active_ticks": 0,
+          "fallback_thermal_emg_active_ticks": 0,
+          "explanation": "Strategy S2 does not use emergency corridor reservation."
+        },
+        "assisted_rescue_ENG_F4_C8_tau600": {
+          "residents_transported": 267,
+          "total_demand_residents": 2187,
+          "trips_completed": 34,
+          "vulnerable_origins_served": 16,
+          "total_origins_with_demand": 147,
+          "elderly_65_plus_covered": 2255.0,
+          "disability_pop_covered": 2172.3,
+          "zero_veh_hh_covered": 277.7,
+          "mean_rescue_margin_s": 10284.2,
+          "min_rescue_margin_s": 43.0,
+          "entrapments": 0,
+          "fleet_wall_s": 0.43
+        },
+        "eng_fifo_violations": 0
+      },
+      "S3": {
+        "civilian_evac_travel_time": {
+          "mean_min": 38.92,
+          "p50_min": 31.53,
+          "p95_min": 95.47,
+          "max_min": 192.23,
+          "completed_demand_frac": 0.8954,
+          "unreached_demand_frac": 0.1046,
+          "n_samples": 1539
+        },
+        "dispersion": {
+          "corridor_dispersion_index_max_share": 0.2486,
+          "dominant_artery_name": "Steiffer Road (C0)",
+          "corridor_hhi": 0.1578,
+          "effective_corridors_2_pow_H": 7.186,
+          "n_active_corridors": 9
+        },
+        "emergency_corridor_gate_summary": {
+          "status": "not_applicable",
+          "peak_surge_activated_ticks": 0,
+          "late_tail_activated_ticks": 0,
+          "gate_pass_ticks": 0,
+          "gate_fail_ticks": 0,
+          "reservation_releases": 0,
+          "min_clearance_prob_when_reserved": null,
+          "fallback_contraflow_active_ticks": 0,
+          "fallback_thermal_emg_active_ticks": 0,
+          "explanation": "Strategy S3 does not use emergency corridor reservation."
+        },
+        "assisted_rescue_ENG_F4_C8_tau600": {
+          "residents_transported": 228,
+          "total_demand_residents": 2187,
+          "trips_completed": 29,
+          "vulnerable_origins_served": 15,
+          "total_origins_with_demand": 147,
+          "elderly_65_plus_covered": 2222.6,
+          "disability_pop_covered": 1858.7,
+          "zero_veh_hh_covered": 245.1,
+          "mean_rescue_margin_s": 11800.4,
+          "min_rescue_margin_s": 53.0,
+          "entrapments": 0,
+          "fleet_wall_s": 0.396
+        },
+        "eng_fifo_violations": 0
+      },
+      "S4": {
+        "civilian_evac_travel_time": {
+          "mean_min": 38.92,
+          "p50_min": 31.53,
+          "p95_min": 95.47,
+          "max_min": 192.23,
+          "completed_demand_frac": 0.8954,
+          "unreached_demand_frac": 0.1046,
+          "n_samples": 1539
+        },
+        "dispersion": {
+          "corridor_dispersion_index_max_share": 0.2486,
+          "dominant_artery_name": "Steiffer Road (C0)",
+          "corridor_hhi": 0.1578,
+          "effective_corridors_2_pow_H": 7.186,
+          "n_active_corridors": 9
+        },
+        "emergency_corridor_gate_summary": {
+          "status": "activated_late_tail_only",
+          "peak_surge_activated_ticks": 0,
+          "peak_surge_sampled_ticks": 42,
+          "late_tail_activated_ticks": 8,
+          "late_tail_sampled_ticks": 10,
+          "gate_pass_ticks": 8,
+          "gate_fail_ticks": 88,
+          "reservation_releases": 0,
+          "release_reasons": [],
+          "reserved_corridors_used": [
+            "Honey Run Road (C4)"
+          ],
+          "first_pass_t_s": 26400.0,
+          "last_pass_t_s": 28500.0,
+          "min_clearance_prob_when_reserved": 1.0,
+          "peak_surge_p_clear_min": 0.0,
+          "peak_surge_p_clear_max": 0.0,
+          "fallback_contraflow_active_ticks": 96,
+          "fallback_thermal_emg_active_ticks": 96,
+          "explanation": "Gate ACTIVATED on 8/96 ticks (0/42 sampled peak-surge, 8/10 sampled late-tail; corridors: Honey Run Road (C4); min P_clear=1.000) with 0 mid-fire releases; peak-surge P_clear range [0.000, 0.000]; fallback contraflow active 96 ticks, thermal-only 96 ticks."
+        },
+        "assisted_rescue_ENG_F4_C8_tau600": {
+          "residents_transported": 297,
+          "total_demand_residents": 2187,
+          "trips_completed": 38,
+          "vulnerable_origins_served": 18,
+          "total_origins_with_demand": 147,
+          "elderly_65_plus_covered": 2635.8,
+          "disability_pop_covered": 2515.6,
+          "zero_veh_hh_covered": 297.4,
+          "mean_rescue_margin_s": 8329.3,
+          "min_rescue_margin_s": 30.0,
+          "entrapments": 0,
+          "fleet_wall_s": 0.49
+        },
+        "eng_fifo_violations": 0
+      }
+    }
+  }
+}

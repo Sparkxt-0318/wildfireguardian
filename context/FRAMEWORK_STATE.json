@@ -1,7 +1,7 @@
 {
   "project_name": "WildfireGuardian",
   "subtitle": "Evacuation-Centered Multi-Agency Decision Framework Grounded in Environmental Mapping",
-  "last_updated": "2026-12-18 16:46 KST",
+  "last_updated": "2026-12-18 17:45 KST",
   "focus_statement": "Primary focus: mathematically certified assisted wildfire evacuation for elderly and non-driving residents, grounded in environmental mapping (geostationary satellite sensing, Korean forest stand/terrain fuel physics, and multi-biome hazard modeling).",
   "nodes": [
     {
@@ -118,7 +118,8 @@
         { "label": "Exact Multi-Trip HiGHS MILP vs. EDF", "value": "237 vs. 198 pickups (0 crews)", "detail": "0/476 monotonicity violations; cut nominal Forest crew commitments from 11 -> 3 (0.0% wasted holds)." },
         { "label": "Dynamic CTM vs. Static BPR", "value": "BPR fails 52.2% leave-by & 78.6% shock PNR", "detail": "CTM mass error <= 1.80e-14; shows 20-min Police setup delay erases 93-98% of Camp queue relief." },
         { "label": "Causal 300 s Closed-Loop Replanning", "value": "180/180 (3 biomes) & 39/40 (Exp 6)", "detail": "Zero entrapment in simulated scenarios across 180 3-biome OOS worlds (Exp IV) and 39/40 (97.5%, 10/10 Uiseong 14:00 KST, <1 ms median) in Exp 6." },
-        { "label": "Exp 10 Phase 1 Decoupled Dispersed Router (Exp. Branch)", "value": "Camp Peak Q -30.0%/-15.3% | Ent -27.8%/-13.5% | <=0.19 s", "detail": "3-layer decoupled architecture on exp10-decoupled-dispersed-router (all 3 gates G1/G2/G3 PASS; model output on reconstructed timing): 0 FIFO/monotonicity/false-lockout violations, mass err <=6.18e-15, full 32,722-edge S4 update <=0.188 s (1 core); S3/S4 beat S1 & Waze-style S2 on both HistoricalOracle and PASS4G4Spotting M03; S4 2-stage gate (>=0.90) adds 0 civilian entrapment while lifting rescue +7 (Oracle) / +39 res (PASS4+Spot)." }
+        { "label": "Exp 10 Phase 1 Decoupled Dispersed Router (Exp. Branch)", "value": "Camp Peak Q -30.0%/-15.3% | Ent -27.8%/-13.5% | <=0.19 s", "detail": "3-layer decoupled architecture on exp10-decoupled-dispersed-router (all 3 gates G1/G2/G3 PASS; model output on reconstructed timing): 0 FIFO/monotonicity/false-lockout violations, mass err <=6.18e-15, full 32,722-edge S4 update <=0.188 s (1 core); S3/S4 beat S1 & Waze-style S2 on both HistoricalOracle and PASS4G4Spotting M03; S4 2-stage gate (>=0.90) adds 0 civilian entrapment while lifting rescue +7 (Oracle) / +39 res (PASS4+Spot)." },
+        { "label": "Exp 10 Phase 2: 6-Fire Expansion & Layer 3 Stress Tests (Exp. Branch)", "value": "6/6 Fires G1/G2/G3 PASS | 43.8k-edge <=0.17 s | 0 Silent FO", "detail": "Zero hold-out tuning on frozen src/hazard_interface.py & src/dynamic_router.py across Camp, Palisades, Eaton, Uiseong (43,826 edges, 1-core S4 router <=0.169 s / PASS4+M03 adapter <=3.307 s), Uljin (is_real_data=false), and Gangneung (is_real_data=false; gate activated peak +188% rescue, auto-released 2x on PASS4). Across 36 Layer 3 perturbations (+/-15/30m, 0.7/1.3x flux, 60/120m blackouts): 0 silent false-OPEN, 0 false lockouts, 0 FIFO/monotonicity/blackout-gate violations, 36/36 S3 beats S1 & S2 (35/36 strict S4<=S3; +0.01 frac veh on Camp Oracle +30m); 58/58 pytest pass." }
       ],
       "metrics_failed_or_weak": [
         { "label": "Simulated Traffic Only (No CCTV/GPS)", "value": "Synthetic CTM demand & S-curve departures", "detail": "Traffic flow is hydrodynamic CTM simulation rather than measured CCTV/GPS vehicle counts." },
@@ -137,6 +138,8 @@
         { "label": "Exp 10 Layer 2 Hazard Interface", "path": "src/hazard_interface.py", "type": "code" },
         { "label": "Exp 10 Dynamic Dispersed Router", "path": "src/dynamic_router.py", "type": "code" },
         { "label": "Exp 10 Camp Fire Pilot Summary", "path": "results_exp10/camp_fire_2018/summary.json", "type": "report" },
+        { "label": "Exp 10 Consolidated 6-Fire & Stress Report", "path": "results_exp10/EXP10_DECOUPLED_ROUTER_REPORT.md", "type": "report" },
+        { "label": "Exp 10 Layer 3 Stress-Test Summary", "path": "results_exp10/stress_test_summary.json", "type": "report" },
         { "label": "Figure 1: P3 Scaling Laws", "path": "manuscript/figures/fig1_scaling_laws.png", "type": "figure" },
         { "label": "Figure 2: Dynamic CTM vs. BPR", "path": "manuscript/figures/fig2_ctm_vs_bpr.png", "type": "figure" },
         { "label": "Figure 3: Ensemble Survival", "path": "manuscript/figures/fig3_ensemble_survival.png", "type": "figure" }
