@@ -58,3 +58,29 @@ Checked `/Users/jp/wildfireguardian-keys/keys.env` (exists, `0` bytes — empty)
    - **GOES-18 Mesoscale M1/M2** did not cover Maui during Lahaina `2023-08-09 01:00–05:00 UTC`.
    - **NASA GEDI** launched Dec 2018 (post-dates Camp Fire Nov 2018; excluded from Camp Fire to prevent post-fire leakage; used `LF2016`).
    - **ESA Sentinel-1** had **0 mid-fire passes** covering West Maui during Lahaina (`2023-08-09 asc 22` swath missed West Maui; `contains=False`) and **0 mid-fire passes** covering Uiseong-Andong during `2025-03-22..03-28` (post-S1B 12-day gap `2025-03-21 -> 2025-04-02`).
+
+---
+
+## 5. Experiment 8 (Spotting Kernel) — Missing Historical Road-Blockage Logs, Weather, Forecasts & Paywalled PDFs
+
+Logged during the 2026-12-18 Experiment 8 audit (`exp8-spotting-kernel`); no timestamps, weather values, or paywalled literature coefficients were fabricated.
+
+1. **Uljin-Samcheok 2022 Timestamped Road-Blockage Log (Route 7 & Donghae Expressway) — BLOCKING Uljin Road-Level Scoring:**
+   - **What exists on disk:** Road graph (`/Users/jp/wildfireguardian-forecast/data/routing/graphs/uljin_2022/graph.json`), VIIRS 2022 detections (`kcf-spot/DATA/firms/viirs-{snpp,jpss1}_2022_Republic_of_Korea.csv`, `2,221` rows), hourly wind (`kcf-spot/WORK/wind/KFS_02.json`), and Choi 375 m reconstructed TOA raster (`KFS_02_pswt_ok_toa.tif`, used for spatial FSS only).
+   - **What is needed:** Verified CSV/JSON of official timestamped road-blockage (and reopening/passable) events for National Route 7 (`국도 7호선`) and Donghae Expressway (`동해고속도로`) during 4–13 March 2022, with coordinates/IC bounds, timestamps (KST/UTC), and source citations.
+2. **Explicit Passable-Road Eyewitness Reports for Hold-Out Fires (Lahaina 2023, Yeongdeok 2025, Palisades 2025):**
+   - Only Camp Fire 2018 contains an explicit paired `ROAD_PASSABLE` table (`n = 23`, `kcf-camp/out/test1_road_state.csv`). On Yeongdeok 2025, Lahaina 2023, and Palisades 2025, negative controls in Exp 8 are deduplicated pre-blocking open-road checkpoints (strictly preceding the earliest reported blockage by `30–60 min`). Explicit timestamped responder/civilian passable-road observations are needed for true negative-class verification.
+3. **High-Resolution Local Station RH, Temperature, Live Fuel Moisture (LFM), and Gust Records:**
+   - **Camp Fire 2018:** `rlf_camp_2018.json` provides hourly 10-m Open-Meteo/ERA5 wind only (`<= 9.3 m/s`, no gusts, no RH/temperature). Missing: Jarbo Gap RAWS / Paradise station 10-min/hourly wind gusts, 2-m temperature, RH, and 1-h dead / live FMC (Exp 8 uses assumed regime `FMC = 5%`, `T = 18 °C` with `{3, 5, 8}%` sensitivity).
+   - **Lahaina 2023:** `rlf_lahaina_2023.json` provides hourly 10-m wind (`~8.4–9.4 m/s`, strongly underestimating Hurricane Dora downslope gusts ~`25 m/s`), with no RH/temperature/LFM. Missing: West Maui / Lahaina RAWS or Kahului/Kapalua ASOS observations (Exp 8 uses assumed `FMC = 5%`, `T = 30 °C` and reports a `2.5×` gust-sensitivity check).
+   - **Palisades 2025:** `rlf_palisades_2025.json` provides hourly 10-m wind only (`<= 10.25 m/s`, no Santa Ana gusts or RH/temp/LFM). Missing: Topanga/Temescal/Will Rogers RAWS hourly/10-min records.
+   - **Uljin-Samcheok 2022:** `KFS_02.json` provides hourly wind/gusts only, no RH/temperature/LFM. Missing: KMA ASOS Uljin (`130`) / Donghae (`106`) hourly `ta`, `hm`, `ws`, `gst_ws`.
+   - **Live Fuel Moisture (LFM) grids/measurements** for all evaluated fires (Exp 8 uses `permanentwater_cover_percent_375m.tif` on Korea for non-receptive masking and verifies the strict binary LFM gate via unit tests).
+4. **Continuous Hourly Agency / ML Spread-Forecast Archives for Tier 2 Evaluation:**
+   - On-disk `c651` `HAZARD.json` packets (`latest_inputs_try02/packets/`) cover only 1-h intervals at `2025-03-23 01Z`, `2025-03-24 09Z`, `2025-03-25 17Z` (Uiseong) and `2025-03-25 19Z/23Z`, `2025-03-26 08Z` (Yeongdeok), which do not overlap the `RD1–RD12` blockage timestamps (`2025-03-25 06:30–13:00Z`). No operational NIFoS, WRF-SFIRE, ELMFIRE, or FARSITE forecast archive is present on disk for Camp, Uiseong, Yeongdeok, Lahaina, or Palisades blockage timestamps. Exp 8 therefore evaluates Tier 2 using the repository's causal kinematic wind-ellipse propagator (`src/pass4_v3.propagate_fire_front_upstream`, 60-min lead).
+5. **Unopened / Paywalled Primary Literature for Spotting Constants (Tagged `UNSOURCED` in `src/spotting_kernel.py`):**
+   - `Sardoy et al. (2008)` (*Combust. Flame* 154:478–488, doi:10.1016/j.combustflame.2008.05.006) — exact flaming-on-landing fraction $f_{\text{state}}$ and verified $\mu$ units (resolving Perryman 2013 / Pagnini & Mentrelli 2014 unit discrepancy).
+   - `Ellis (2015)` (*Int. J. Wildland Fire* 24(2):225–235, doi:10.1071/WF14048) — verbatim logistic regression coefficients for flaming vs. glowing dry-eucalypt litter ignition.
+   - `Speer, Quaife & Sun (2026)` (*Models of Wildland Fire and Ember Spread*, arXiv) — full-text verification of Fokker-Planck burnout/diffusivity constants.
+   - `Tian et al. (2025)` (*Int. J. Wildland Fire* 34(6), doi:10.1071/WF24133) — tandem-firebrand ignition enhancement factor (beyond Poisson independence).
+   - **Korean *Pinus densiflora* firebrand ignition-probability dataset/curve:** No validated ignition curve exists in open literature; required to narrow the `[0.45, 1.60]` multiplier uncertainty band in `FUEL_CLASSES["korean_pinus_densiflora"]`.
