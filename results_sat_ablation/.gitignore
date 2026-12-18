@@ -1,0 +1,6 @@
+# Ignore cached binary satellite raster arrays (~29 MB total) and Python bytecode;
+# keep static_manifest.json, l1_manifest.json, worker_runs/, scripts/, tables, and figures tracked.
+sat_cache/*/*.npz
+__pycache__/
+*.pyc
+

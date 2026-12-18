@@ -1,0 +1,302 @@
+{
+  "fire": "eaton_2025",
+  "mask": 8,
+  "code": "M08_1000",
+  "name": "[L4]",
+  "flags": {
+    "L1": false,
+    "L2": false,
+    "L3": false,
+    "L4": true
+  },
+  "layer_status": {
+    "L4": {
+      "loaded": true,
+      "has_ch": true,
+      "has_cbh": true,
+      "has_cbd": true,
+      "has_tvdi": true,
+      "has_hls": true,
+      "has_wc": false
+    }
+  },
+  "l1_stats": {
+    "active": false
+  },
+  "n_fire_detections": 2934,
+  "primary_civ": {
+    "observed_detection": {
+      "TP": 20,
+      "FN": 0,
+      "FP": 193,
+      "TN": 75,
+      "n_pos": 20,
+      "n_neg": 268,
+      "fnr": 0.0,
+      "recall": 1.0,
+      "recall_ci95": [
+        0.8389,
+        1.0
+      ],
+      "fnr_ci95": [
+        0.0,
+        0.1611
+      ],
+      "fpr": 0.7201,
+      "specificity": 0.2799,
+      "specificity_ci95": [
+        0.2295,
+        0.3364
+      ],
+      "precision": 0.0939,
+      "f1": 0.1717
+    },
+    "fail_safe_all": {
+      "TP": 20,
+      "FN": 0,
+      "FP": 193,
+      "TN": 75,
+      "n_pos": 20,
+      "n_neg": 268,
+      "fnr": 0.0,
+      "recall": 1.0,
+      "recall_ci95": [
+        0.8389,
+        1.0
+      ],
+      "fnr_ci95": [
+        0.0,
+        0.1611
+      ],
+      "fpr": 0.7201,
+      "specificity": 0.2799,
+      "specificity_ci95": [
+        0.2295,
+        0.3364
+      ],
+      "precision": 0.0939,
+      "f1": 0.1717
+    },
+    "unobserved_pos": 0,
+    "unobserved_neg": 0,
+    "calibration_all": {
+      "n": 288,
+      "n_passable": 268,
+      "n_blocked": 20,
+      "brier": 0.65985,
+      "brier_passable": 0.70872,
+      "brier_blocked": 0.00495,
+      "balanced_brier": 0.35684,
+      "ece": 0.66467,
+      "bins": [
+        {
+          "bin": "[0.0, 0.2)",
+          "count": 209,
+          "mean_p_passable": 0.0052,
+          "empirical_passable_rate": 0.9091,
+          "abs_gap": 0.9039
+        },
+        {
+          "bin": "[0.2, 0.4)",
+          "count": 3,
+          "mean_p_passable": 0.2769,
+          "empirical_passable_rate": 0.6667,
+          "abs_gap": 0.3898
+        },
+        {
+          "bin": "[0.4, 0.6)",
+          "count": 2,
+          "mean_p_passable": 0.4895,
+          "empirical_passable_rate": 1.0,
+          "abs_gap": 0.5105
+        },
+        {
+          "bin": "[0.6, 0.8)",
+          "count": 0,
+          "mean_p_passable": null,
+          "empirical_passable_rate": null,
+          "abs_gap": null
+        },
+        {
+          "bin": "[0.8, 1.0]",
+          "count": 74,
+          "mean_p_passable": 0.9956,
+          "empirical_passable_rate": 1.0,
+          "abs_gap": 0.0044
+        }
+      ]
+    },
+    "calibration_observed_only": {
+      "n": 288,
+      "n_passable": 268,
+      "n_blocked": 20,
+      "brier": 0.65985,
+      "brier_passable": 0.70872,
+      "brier_blocked": 0.00495,
+      "balanced_brier": 0.35684,
+      "ece": 0.66467,
+      "bins": [
+        {
+          "bin": "[0.0, 0.2)",
+          "count": 209,
+          "mean_p_passable": 0.0052,
+          "empirical_passable_rate": 0.9091,
+          "abs_gap": 0.9039
+        },
+        {
+          "bin": "[0.2, 0.4)",
+          "count": 3,
+          "mean_p_passable": 0.2769,
+          "empirical_passable_rate": 0.6667,
+          "abs_gap": 0.3898
+        },
+        {
+          "bin": "[0.4, 0.6)",
+          "count": 2,
+          "mean_p_passable": 0.4895,
+          "empirical_passable_rate": 1.0,
+          "abs_gap": 0.5105
+        },
+        {
+          "bin": "[0.6, 0.8)",
+          "count": 0,
+          "mean_p_passable": null,
+          "empirical_passable_rate": null,
+          "abs_gap": null
+        },
+        {
+          "bin": "[0.8, 1.0]",
+          "count": 74,
+          "mean_p_passable": 0.9956,
+          "empirical_passable_rate": 1.0,
+          "abs_gap": 0.0044
+        }
+      ]
+    }
+  },
+  "classes": {
+    "CIV": {
+      "TP": 20,
+      "FN": 0,
+      "FP": 193,
+      "TN": 75,
+      "n_pos": 20,
+      "n_neg": 268,
+      "fnr": 0.0,
+      "recall": 1.0,
+      "recall_ci95": [
+        0.8389,
+        1.0
+      ],
+      "fnr_ci95": [
+        0.0,
+        0.1611
+      ],
+      "fpr": 0.7201,
+      "specificity": 0.2799,
+      "specificity_ci95": [
+        0.2295,
+        0.3364
+      ],
+      "precision": 0.0939,
+      "f1": 0.1717
+    },
+    "VAN": {
+      "TP": 18,
+      "FN": 2,
+      "FP": 185,
+      "TN": 83,
+      "n_pos": 20,
+      "n_neg": 268,
+      "fnr": 0.1,
+      "recall": 0.9,
+      "recall_ci95": [
+        0.699,
+        0.9721
+      ],
+      "fnr_ci95": [
+        0.0279,
+        0.301
+      ],
+      "fpr": 0.6903,
+      "specificity": 0.3097,
+      "specificity_ci95": [
+        0.2574,
+        0.3674
+      ],
+      "precision": 0.0887,
+      "f1": 0.1614
+    },
+    "ENG": {
+      "TP": 18,
+      "FN": 2,
+      "FP": 185,
+      "TN": 83,
+      "n_pos": 20,
+      "n_neg": 268,
+      "fnr": 0.1,
+      "recall": 0.9,
+      "recall_ci95": [
+        0.699,
+        0.9721
+      ],
+      "fnr_ci95": [
+        0.0279,
+        0.301
+      ],
+      "fpr": 0.6903,
+      "specificity": 0.3097,
+      "specificity_ci95": [
+        0.2574,
+        0.3674
+      ],
+      "precision": 0.0887,
+      "f1": 0.1614
+    }
+  },
+  "secondary_all_fire_events": null,
+  "neg_breakdown": {
+    "prefire_fp": 193,
+    "prefire_n": 268,
+    "control_fp": 0,
+    "control_n": 0
+  },
+  "lead_time": {
+    "n_detected": 20,
+    "n_missed": 0,
+    "n_early": 20,
+    "n_late": 0,
+    "median_min": 540.0,
+    "mean_min": 641.3,
+    "p05_min": 415.9,
+    "p95_min": 1002.3,
+    "median_positive_lag_s": 60
+  },
+  "dominant_mechanisms_civ": {
+    "HEAT_RAD": 18,
+    "DEBRIS_POST": 2
+  },
+  "diagnostics": {
+    "m_ros_med": 1.0,
+    "m_ros_min": 1.0,
+    "m_ros_max": 1.0,
+    "vh_med_m": 1.5,
+    "digest_civ": "840036c0088647d0"
+  },
+  "class_monotonicity_violations": 0,
+  "compute": {
+    "ingest_preprocess_s": 0.1144,
+    "update_latency": {
+      "n_updates": 301,
+      "med_ms": 14.122,
+      "mean_ms": 13.67,
+      "p95_ms": 20.169,
+      "max_ms": 22.527
+    },
+    "peak_rss_mb": 122.95,
+    "tracemalloc_peak_mb": 6.33,
+    "disk_cache_total_mb": 2.366,
+    "disk_cache_base_mb": 0.628,
+    "disk_cache_delta_mb": 1.738
+  }
+}

@@ -1,0 +1,306 @@
+{
+  "fire": "eaton_2025",
+  "mask": 10,
+  "code": "M10_1010",
+  "name": "[L2+L4]",
+  "flags": {
+    "L1": false,
+    "L2": true,
+    "L3": false,
+    "L4": true
+  },
+  "layer_status": {
+    "L2": {
+      "loaded": true,
+      "has_modis": true
+    },
+    "L4": {
+      "loaded": true,
+      "has_ch": true,
+      "has_cbh": true,
+      "has_cbd": true,
+      "has_tvdi": true,
+      "has_hls": true,
+      "has_wc": false
+    }
+  },
+  "l1_stats": {
+    "active": false
+  },
+  "n_fire_detections": 2934,
+  "primary_civ": {
+    "observed_detection": {
+      "TP": 20,
+      "FN": 0,
+      "FP": 199,
+      "TN": 69,
+      "n_pos": 20,
+      "n_neg": 268,
+      "fnr": 0.0,
+      "recall": 1.0,
+      "recall_ci95": [
+        0.8389,
+        1.0
+      ],
+      "fnr_ci95": [
+        0.0,
+        0.1611
+      ],
+      "fpr": 0.7425,
+      "specificity": 0.2575,
+      "specificity_ci95": [
+        0.2088,
+        0.313
+      ],
+      "precision": 0.0913,
+      "f1": 0.1674
+    },
+    "fail_safe_all": {
+      "TP": 20,
+      "FN": 0,
+      "FP": 199,
+      "TN": 69,
+      "n_pos": 20,
+      "n_neg": 268,
+      "fnr": 0.0,
+      "recall": 1.0,
+      "recall_ci95": [
+        0.8389,
+        1.0
+      ],
+      "fnr_ci95": [
+        0.0,
+        0.1611
+      ],
+      "fpr": 0.7425,
+      "specificity": 0.2575,
+      "specificity_ci95": [
+        0.2088,
+        0.313
+      ],
+      "precision": 0.0913,
+      "f1": 0.1674
+    },
+    "unobserved_pos": 0,
+    "unobserved_neg": 0,
+    "calibration_all": {
+      "n": 288,
+      "n_passable": 268,
+      "n_blocked": 20,
+      "brier": 0.68277,
+      "brier_passable": 0.7335,
+      "brier_blocked": 0.00297,
+      "balanced_brier": 0.36824,
+      "ece": 0.68534,
+      "bins": [
+        {
+          "bin": "[0.0, 0.2)",
+          "count": 215,
+          "mean_p_passable": 0.0019,
+          "empirical_passable_rate": 0.9116,
+          "abs_gap": 0.9098
+        },
+        {
+          "bin": "[0.2, 0.4)",
+          "count": 3,
+          "mean_p_passable": 0.2769,
+          "empirical_passable_rate": 0.6667,
+          "abs_gap": 0.3898
+        },
+        {
+          "bin": "[0.4, 0.6)",
+          "count": 1,
+          "mean_p_passable": 0.4435,
+          "empirical_passable_rate": 1.0,
+          "abs_gap": 0.5565
+        },
+        {
+          "bin": "[0.6, 0.8)",
+          "count": 0,
+          "mean_p_passable": null,
+          "empirical_passable_rate": null,
+          "abs_gap": null
+        },
+        {
+          "bin": "[0.8, 1.0]",
+          "count": 69,
+          "mean_p_passable": 0.9992,
+          "empirical_passable_rate": 1.0,
+          "abs_gap": 0.0008
+        }
+      ]
+    },
+    "calibration_observed_only": {
+      "n": 288,
+      "n_passable": 268,
+      "n_blocked": 20,
+      "brier": 0.68277,
+      "brier_passable": 0.7335,
+      "brier_blocked": 0.00297,
+      "balanced_brier": 0.36824,
+      "ece": 0.68534,
+      "bins": [
+        {
+          "bin": "[0.0, 0.2)",
+          "count": 215,
+          "mean_p_passable": 0.0019,
+          "empirical_passable_rate": 0.9116,
+          "abs_gap": 0.9098
+        },
+        {
+          "bin": "[0.2, 0.4)",
+          "count": 3,
+          "mean_p_passable": 0.2769,
+          "empirical_passable_rate": 0.6667,
+          "abs_gap": 0.3898
+        },
+        {
+          "bin": "[0.4, 0.6)",
+          "count": 1,
+          "mean_p_passable": 0.4435,
+          "empirical_passable_rate": 1.0,
+          "abs_gap": 0.5565
+        },
+        {
+          "bin": "[0.6, 0.8)",
+          "count": 0,
+          "mean_p_passable": null,
+          "empirical_passable_rate": null,
+          "abs_gap": null
+        },
+        {
+          "bin": "[0.8, 1.0]",
+          "count": 69,
+          "mean_p_passable": 0.9992,
+          "empirical_passable_rate": 1.0,
+          "abs_gap": 0.0008
+        }
+      ]
+    }
+  },
+  "classes": {
+    "CIV": {
+      "TP": 20,
+      "FN": 0,
+      "FP": 199,
+      "TN": 69,
+      "n_pos": 20,
+      "n_neg": 268,
+      "fnr": 0.0,
+      "recall": 1.0,
+      "recall_ci95": [
+        0.8389,
+        1.0
+      ],
+      "fnr_ci95": [
+        0.0,
+        0.1611
+      ],
+      "fpr": 0.7425,
+      "specificity": 0.2575,
+      "specificity_ci95": [
+        0.2088,
+        0.313
+      ],
+      "precision": 0.0913,
+      "f1": 0.1674
+    },
+    "VAN": {
+      "TP": 19,
+      "FN": 1,
+      "FP": 194,
+      "TN": 74,
+      "n_pos": 20,
+      "n_neg": 268,
+      "fnr": 0.05,
+      "recall": 0.95,
+      "recall_ci95": [
+        0.7639,
+        0.9911
+      ],
+      "fnr_ci95": [
+        0.0089,
+        0.2361
+      ],
+      "fpr": 0.7239,
+      "specificity": 0.2761,
+      "specificity_ci95": [
+        0.226,
+        0.3325
+      ],
+      "precision": 0.0892,
+      "f1": 0.1631
+    },
+    "ENG": {
+      "TP": 19,
+      "FN": 1,
+      "FP": 194,
+      "TN": 74,
+      "n_pos": 20,
+      "n_neg": 268,
+      "fnr": 0.05,
+      "recall": 0.95,
+      "recall_ci95": [
+        0.7639,
+        0.9911
+      ],
+      "fnr_ci95": [
+        0.0089,
+        0.2361
+      ],
+      "fpr": 0.7239,
+      "specificity": 0.2761,
+      "specificity_ci95": [
+        0.226,
+        0.3325
+      ],
+      "precision": 0.0892,
+      "f1": 0.1631
+    }
+  },
+  "secondary_all_fire_events": null,
+  "neg_breakdown": {
+    "prefire_fp": 199,
+    "prefire_n": 268,
+    "control_fp": 0,
+    "control_n": 0
+  },
+  "lead_time": {
+    "n_detected": 20,
+    "n_missed": 0,
+    "n_early": 20,
+    "n_late": 0,
+    "median_min": 571.0,
+    "mean_min": 661.3,
+    "p05_min": 436.1,
+    "p95_min": 1002.8,
+    "median_positive_lag_s": 60
+  },
+  "dominant_mechanisms_civ": {
+    "HEAT_RAD": 19,
+    "DEBRIS_POST": 1
+  },
+  "diagnostics": {
+    "m_ros_med": 1.2858,
+    "m_ros_min": 1.1781,
+    "m_ros_max": 1.3791,
+    "vh_med_m": 1.5,
+    "digest_civ": "95346af115a14456"
+  },
+  "class_monotonicity_violations": 0,
+  "compute": {
+    "ingest_preprocess_s": 0.1134,
+    "update_latency": {
+      "n_updates": 301,
+      "med_ms": 13.878,
+      "mean_ms": 13.547,
+      "p95_ms": 19.862,
+      "max_ms": 22.353
+    },
+    "peak_rss_mb": 120.3,
+    "tracemalloc_peak_mb": 6.36,
+    "disk_cache_total_mb": 2.386,
+    "disk_cache_base_mb": 0.628,
+    "disk_cache_delta_mb": 1.758
+  }
+}

@@ -1,0 +1,320 @@
+{
+  "camp_2018": {
+    "bbox": [
+      -121.74,
+      39.65,
+      -121.38,
+      39.88
+    ],
+    "t0_utc": "2018-11-08T14:15:00Z",
+    "l2_era5": {
+      "cached": true,
+      "file_bytes": 10406,
+      "fetch_s": 0.0
+    },
+    "l2_modis": {
+      "cached": true,
+      "file_bytes": 42690,
+      "fetch_s": 0.0
+    },
+    "l3_s1": {
+      "pre_id": "S1A_IW_GRDH_1SDV_20181028T141513_20181028T141538_024337_02AA29_rtc",
+      "pre_id_adj": "S1A_IW_GRDH_1SDV_20181028T141538_20181028T141603_024337_02AA29_rtc",
+      "pre_datetime_utc": "2018-10-28T14:15:26.325274Z",
+      "relative_orbit": 115,
+      "shape": [
+        640,
+        800
+      ],
+      "pre_valid_frac": 1.0,
+      "mid_id": "S1A_IW_GRDH_1SDV_20181109T141513_20181109T141538_024512_02B05D_rtc",
+      "mid_id_adj": "S1A_IW_GRDH_1SDV_20181109T141538_20181109T141603_024512_02B05D_rtc",
+      "mid_datetime_utc": "2018-11-09T14:15:26.111866Z",
+      "mid_valid_frac": 1.0,
+      "mid_dvh_drop_2p5db_frac": 0.1452,
+      "file_bytes": 7301227,
+      "fetch_s": 23.8,
+      "mosaic_note": "Mosaicked adjacent same-orbit rel_orbit=115 slices (141538_141603) over initial 141513_141538 slices (0.7386/0.7382 -> 1.0000/1.0000 valid)."
+    },
+    "l4_landsat_tvdi": {
+      "collection": "landsat-c2-l2",
+      "items": [
+        "LC08_L2SP_044033_20180921_ (cc=0.0%)",
+        "LC08_L2SP_044032_20181007_ (cc=0.0%)"
+      ],
+      "valid_frac": 1.0,
+      "dry_edge": [
+        -23.235,
+        323.996
+      ],
+      "wet_edge": [
+        -22.396,
+        305.916
+      ],
+      "file_bytes": 1937278,
+      "fetch_s": 12.5
+    },
+    "l4_hls_ndvi": {
+      "collection": "hls2-s30",
+      "items": [
+        "HLS.S30.T10TFK.2018300T185459.v2.0"
+      ],
+      "valid_frac": 0.4523,
+      "file_bytes": 342348,
+      "fetch_s": 8.4
+    }
+  },
+  "uiseong_2025": {
+    "bbox": [
+      128.5,
+      36.26,
+      129.48,
+      36.66
+    ],
+    "t0_utc": "2025-03-22T02:24:00Z",
+    "l2_era5": {
+      "cached": true,
+      "file_bytes": 13303
+    },
+    "l2_modis": {
+      "collection": "modis-09A1-061",
+      "item_ids": [
+        "MOD09A1.A2025073.h28v05.061.2025085123159"
+      ],
+      "shape": [
+        89,
+        218
+      ],
+      "ndii_median": -0.0064,
+      "file_bytes": 123682,
+      "fetch_s": 4.7
+    },
+    "l3_s1": {
+      "pre_id": "S1A_IW_GRDH_1SDV_20250309T092352_20250309T092417_058226_0731FA_rtc",
+      "pre_datetime_utc": "2025-03-09T09:24:05.176700Z",
+      "relative_orbit": 54,
+      "shape": [
+        500,
+        1024
+      ],
+      "pre_valid_frac": 1.0,
+      "mid_id": null,
+      "mid_datetime_utc": null,
+      "file_bytes": 3646485,
+      "fetch_s": 18.4
+    },
+    "l4_landsat_tvdi": {
+      "collection": "landsat-c2-l2",
+      "items": [
+        "LC08_L2SP_114035_20250311_ (cc=2.1%)"
+      ],
+      "valid_frac": 0.9163,
+      "dry_edge": [
+        -8.065,
+        295.074
+      ],
+      "wet_edge": [
+        1.226,
+        283.51
+      ],
+      "file_bytes": 2234596,
+      "fetch_s": 6.2
+    },
+    "l4_hls_ndvi": {
+      "collection": "hls2-s30",
+      "items": [
+        "HLS.S30.T52SDF.2025073T022131.v2.0",
+        "HLS.S30.T52SDF.2025073T020659.v2.0",
+        "HLS.S30.T52SEF.2025073T020659.v2.0"
+      ],
+      "valid_frac": 0.9595,
+      "file_bytes": 949736,
+      "fetch_s": 14.3
+    },
+    "l4_worldcover": {
+      "collection": "esa-worldcover-2021",
+      "n_tiles": 2,
+      "tree_frac": 0.7498,
+      "file_bytes": 42195,
+      "fetch_s": 4.1
+    },
+    "l4_meta_chm": {
+      "source": "UMD GLAD GLCLU2000-2020 v2 (2020, 40N_120E.tif, Potapov et al. 2022, GEDI-calibrated 30 m)",
+      "legend": "https://storage.googleapis.com/earthenginepartners-hansen/GLCLU2000-2020/legend.xlsx (25-47 -> DN-22 m, 48 -> 26 m, 125-148 wetland)",
+      "shape": [
+        400,
+        820
+      ],
+      "valid_frac": 0.9344,
+      "tree_frac": 0.7232,
+      "pos_median_m": 18.0,
+      "file_bytes": 211060
+    }
+  },
+  "lahaina_2023": {
+    "bbox": [
+      -156.73,
+      20.8,
+      -156.59,
+      20.95
+    ],
+    "t0_utc": "2023-08-08T16:34:00Z",
+    "l2_era5": {
+      "cached": true,
+      "file_bytes": 6857
+    },
+    "l2_modis": {
+      "collection": "modis-09A1-061",
+      "item_ids": [
+        "MOD09A1.A2023209.h03v06.061.2023220023322"
+      ],
+      "shape": [
+        33,
+        31
+      ],
+      "ndii_median": -0.0577,
+      "file_bytes": 9250,
+      "fetch_s": 2.2
+    },
+    "l3_s1": {
+      "pre_id": "S1A_IW_GRDH_1SDV_20230806T162417_20230806T162446_049757_05FBAF_rtc",
+      "pre_datetime_utc": "2023-08-06T16:24:31.736546Z",
+      "relative_orbit": 160,
+      "shape": [
+        550,
+        480
+      ],
+      "pre_valid_frac": 1.0,
+      "mid_id": null,
+      "mid_datetime_utc": null,
+      "file_bytes": 1906525,
+      "fetch_s": 10.3
+    },
+    "l4_landsat_tvdi": {
+      "collection": "landsat-c2-l2",
+      "items": [
+        "LC09_L2SP_063046_20230714_ (cc=5.9%)",
+        "LC08_L2SP_064046_20230526_ (cc=6.1%)",
+        "LC09_L2SP_064046_20230806_ (cc=7.2%)",
+        "LC09_L2SP_064045_20230806_ (cc=10.9%)",
+        "LC08_L2SP_064045_20230611_ (cc=11.0%)",
+        "LC09_L2SP_064046_20230705_ (cc=14.1%)"
+      ],
+      "valid_frac": 0.866,
+      "dry_edge": [
+        -20.064,
+        330.718
+      ],
+      "wet_edge": [
+        1.046,
+        300.129
+      ],
+      "file_bytes": 743247,
+      "fetch_s": 23.1
+    },
+    "l4_hls_ndvi": {
+      "collection": "hls2-s30",
+      "items": [
+        "HLS.S30.T04QGJ.2023220T210929.v2.0",
+        "HLS.S30.T04QGJ.2023195T210931.v2.0",
+        "HLS.S30.T04QGJ.2023215T210931.v2.0",
+        "HLS.S30.T04QGJ.2023205T210931.v2.0",
+        "HLS.S30.T04QGJ.2023210T210929.v2.0"
+      ],
+      "valid_frac": 0.7736,
+      "file_bytes": 351110,
+      "fetch_s": 23.6,
+      "causality_note": "HLS.S30.T04QGJ.2023220T210929.v2.0 was acquired 2023-08-08T21:09:29Z (11:09 HST), between the 06:34 HST morning fire and 14:55 HST afternoon re-ignition. For US fires (including Lahaina), L4CanopyThermalLayer.query_static uses LANDFIRE LF2016 directly and does not use hls_ndvi in any physics calculation; file is retained only for uniform L4 disk/RAM accounting."
+    },
+    "l4_worldcover": {
+      "collection": "esa-worldcover-2021",
+      "n_tiles": 1,
+      "tree_frac": 0.163,
+      "file_bytes": 9516,
+      "fetch_s": 3.8
+    },
+    "base_copdem30": {
+      "collection": "cop-dem-glo-30",
+      "shape": [
+        550,
+        480
+      ],
+      "file_bytes": 535052,
+      "fetch_s": 4.9
+    },
+    "l4_meta_chm": {
+      "status": "not_used",
+      "note": "Native 30 m LANDFIRE LF2016_CH/CBH/CBD used instead (strictly pre-2023)."
+    }
+  },
+  "eaton_2025": {
+    "bbox": [
+      -118.2,
+      34.13,
+      -118.0,
+      34.26
+    ],
+    "t0_utc": "2025-01-08T02:11:00Z",
+    "l2_era5": {
+      "cached": true,
+      "file_bytes": 9802
+    },
+    "l2_modis": {
+      "collection": "modis-09A1-061",
+      "item_ids": [
+        "MOD09A1.A2024353.h08v05.061.2024366031355"
+      ],
+      "shape": [
+        29,
+        44
+      ],
+      "ndii_median": 0.1071,
+      "file_bytes": 11311,
+      "fetch_s": 2.1
+    },
+    "l3_s1": {
+      "pre_id": "S1A_IW_GRDH_1SDV_20241228T015042_20241228T015107_057186_070853_rtc",
+      "pre_datetime_utc": "2024-12-28T01:50:54.750933Z",
+      "relative_orbit": 64,
+      "shape": [
+        480,
+        620
+      ],
+      "pre_valid_frac": 1.0,
+      "mid_id": "S1A_IW_GRDH_1SDV_20250109T015041_20250109T015106_057361_070F36_rtc",
+      "mid_datetime_utc": "2025-01-09T01:50:53.692721Z",
+      "mid_valid_frac": 1.0,
+      "mid_dvh_drop_2p5db_frac": 0.0914,
+      "file_bytes": 4239885,
+      "fetch_s": 19.1
+    },
+    "l4_landsat_tvdi": {
+      "collection": "landsat-c2-l2",
+      "items": [
+        "LC08_L2SP_041036_20241018_ (cc=0.0%)"
+      ],
+      "valid_frac": 0.9977,
+      "dry_edge": [
+        -14.286,
+        309.22
+      ],
+      "wet_edge": [
+        -24.262,
+        304.083
+      ],
+      "file_bytes": 1182885,
+      "fetch_s": 3.6
+    },
+    "l4_hls_ndvi": {
+      "collection": "hls2-s30",
+      "items": [
+        "HLS.S30.T11SLU.2025002T183751.v2.0",
+        "HLS.S30.T11SLT.2024353T183709.v2.0"
+      ],
+      "valid_frac": 0.9855,
+      "file_bytes": 465629,
+      "fetch_s": 9.3
+    }
+  },
+  "fetched_utc": "2026-12-17T16:45:01.660845+00:00"
+}
