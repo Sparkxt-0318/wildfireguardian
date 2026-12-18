@@ -84,3 +84,33 @@ Logged during the 2026-12-18 Experiment 8 audit (`exp8-spotting-kernel`); no tim
    - `Speer, Quaife & Sun (2026)` (*Models of Wildland Fire and Ember Spread*, arXiv) — full-text verification of Fokker-Planck burnout/diffusivity constants.
    - `Tian et al. (2025)` (*Int. J. Wildland Fire* 34(6), doi:10.1071/WF24133) — tandem-firebrand ignition enhancement factor (beyond Poisson independence).
    - **Korean *Pinus densiflora* firebrand ignition-probability dataset/curve:** No validated ignition curve exists in open literature; required to narrow the `[0.45, 1.60]` multiplier uncertainty band in `FUEL_CLASSES["korean_pinus_densiflora"]`.
+
+---
+
+## 6. Experiment 9 — Gated, Key-Required, or Real-Time-Only External Endpoints (Probed 2026-12-17 UTC / 2026-12-18 KST)
+
+All HTTP probes used strict timeouts `<= 30 s`. No login wall, CAPTCHA, or credential check was bypassed.
+
+1. **US Census Bureau JSON API (`CENSUS_API_KEY`):**
+   - **Endpoint probed:** `https://api.census.gov/data/2018/acs/acs5?get=NAME,B01003_001E&for=county:007&in=state:06`
+   - **Observed result:** HTTP `302` redirect to `https://api.census.gov/data/missing_key.html` (header `x-datawebapi-keyerror: 1`). `/Users/jp/wildfireguardian-keys/keys.env` exists (0 bytes, no keys configured).
+   - **Workaround used (official public keyless sources):** ACS 5-year 2014–2018 official bulk Summary Files from `https://www2.census.gov/programs-surveys/acs/summary_file/2018/data/5_year_seq_by_state/California/Tracts_Block_Groups_Only/`, Cartographic Boundary tract shapefiles (`cb_2018_06_tract_500k.zip`, `cb_2020_06_tract_500k.zip`), TIGERweb Decennial `POP100`/`HU100` (`returnGeometry=false`), and Census Reporter (`https://api.censusreporter.org/1.0/data/show/latest`, ACS 5-year 2020–2024). Add `CENSUS_API_KEY` to `keys.env` if direct `api.census.gov` JSON queries are later preferred.
+2. **Caltrans PeMS Historical 5-Minute Traffic Archives (District 3 & District 7):**
+   - **Endpoints probed:** `https://pems.dot.ca.gov/feeds/D3/Data/5min/` (Butte County, SR-99/SR-70) and `https://pems.dot.ca.gov/feeds/D7/Data/5min/` (Los Angeles County, PCH/I-10/I-210).
+   - **Observed result:** HTTP `200`, transitional upgrade page states *"It does not replace the full PeMS interactive application or its historical reporting tools."* Both directory listings serve only rolling current-day files (e.g., `5minagg_20261217080000.txt`); historical `2018-11-08` (Camp Fire) and `2025-01-07..08` (Palisades & Eaton Fires) 5-min CSVs are not exposed without the full PeMS portal.
+   - **What is needed:** Raw 5-min station aggregate files + station metadata (`d03_text_station_5min_2018_11_08.txt.gz`, `d07_text_station_5min_2025_01_07.txt.gz`, `d07_text_station_5min_2025_01_08.txt.gz`) once the upgraded PeMS historical reporting portal is accessible. For Camp Fire, NIST TN 2252 Supplement Appendix G (pp. 163–166) summarizes the four CA-99 PeMS VDS stations near Skyway.
+3. **Korea Expressway Corporation Open API (`EX_API_KEY`) & Raw Historical VDS/Speed Files:**
+   - **Endpoints probed:** `https://data.ex.co.kr/openapi/trafficapi/trafficAll?key=test&type=json&sumDate=20250325&tmType=1` and `https://data.ex.co.kr/openapi/odtraffic/trafficAmountByRealtime?key=test&type=json`
+   - **Observed result:** Returns HTTP `400 Bad Request` (`Request Blocked`) without a standard User-Agent header; with a User-Agent header returns HTTP `200`, but ignores `sumDate=20250325` and returns only current-day (`sumDate=20261218`) national aggregate / real-time VDS sample records.
+   - **What is needed:** Registered `EX_API_KEY` (and batch download from `data.ex.co.kr` for Dataset 148 15-min VDS & section speed CSVs) covering `2025-03-25..26` (Seosan–Yeongdeok & Jungang Expressways) and `2022-03-04..06` (Donghae Expressway). For March 2025, derived verified tables from Dataset 148 (4,658,008 rows) already cached in read-only `wildfireguardian-forecast/research/kcf-validate/out/vds/` were used.
+4. **Korea ITS National Traffic Information Open API (`ITS_API_KEY`):**
+   - **Endpoint probed:** `https://openapi.its.go.kr:9443/trafficInfo?apiKey=test&type=all&getType=json`
+   - **Observed result:** HTTP `200` (20-item live sample for `apiKey=test`). Real-time link traffic feed only; does not expose historical `2025-03-25..26`, `2022-03-04..05`, or `2023-04-11` archives.
+   - **What is needed:** Historical National Route 7 / Route 36 / Gyeongpo link speed archive from MOCT/ITS historical portal (`its.go.kr`, requires account request).
+5. **Korea Meteorological Administration (KMA) API Hub (`KMA_APIHUB_AUTH_KEY`):**
+   - **Endpoint probed:** `https://apihub.kma.go.kr/api/typ01/url/kma_sfctm2.php?tm=202203041200&stn=130&help=0`
+   - **Observed result:** HTTP `401 Unauthorized` (`"유효한 인증키가 아닙니다."`).
+   - **What is needed:** `KMA_APIHUB_AUTH_KEY` to fetch ASOS hourly/minute station observations for Uljin (`130`, March 2022), Donghae (`106`, March 2022), and Gangneung (`105`, April 2023). For Stage 3a (March 2025), real KMA ASOS stations (`136, 276, 277, 278`) are already cached locally in `kma_asos_hourly.json`. For Stages 3b and 3c, keyless Open-Meteo ERA5 hourly reanalysis (`wind_speed_10m`, `wind_direction_10m`, `wind_gusts_10m`) is used and clearly labeled as reanalysis rather than ASOS gauge observations.
+6. **KOSIS / MOIS Open API Key (`KOSIS_API_KEY` / `DATA_GO_KR_KEY`) for 2022 Uljin–Samcheok & 2023 Gangneung Sub-Municipal Demographics:**
+   - **Endpoints:** `https://kosis.kr/openapi/Param/statisticsParameterData.do` and `https://apis.data.go.kr/1741000/admmPpltnHhStus` (eup/myeon/dong registered population, 65+ elderly, households).
+   - **What is needed:** Machine-readable CSV/API exports of 2022-02 (pre-fire) Uljin/Samcheok/Donghae and 2023-03 (pre-fire) Gangneung eup/myeon/dong population + 65+ elderly + zero-vehicle/disability counts to replace the coarse eup/myeon/dong published-summary / proxy counts in Stages 3b and 3c (Stage 3a already uses real HRSL + MOIS 65+ from `wildfireguardian-forecast`).

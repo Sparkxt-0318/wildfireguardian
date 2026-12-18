@@ -1,0 +1,42 @@
+{
+  "read_only_path": "/Users/jp/Desktop/wfg-road-lost-first/scratch/palisades_2025/graph.json.gz",
+  "graph_gz_sha256": "ba513bb955659981f8d88360dad24989fc2a1b7e2dfdd0f0525a36e8feefd801",
+  "roads_json": {
+    "graph_file": "scratch/palisades_2025/graph.json.gz (rebuilt by: python3 -m wfgrl.osm build palisades_2025)",
+    "graph_sha256_uncompressed": "3de801d09b1efa941debdbe8cc1ce191112ed9c0693596a47b6e6741812f2f7b",
+    "source": {
+      "kind": "pbf",
+      "publisher": "download.openstreetmap.fr daily OpenStreetMap extracts (county polygons)",
+      "files": [
+        {
+          "path": "raw/osm_extracts/los_angeles.osm.pbf",
+          "url": "https://download.openstreetmap.fr/extracts/north-america/us-west/california/los_angeles.osm.pbf",
+          "osm_timestamp": "2026-12-07T01:27:34Z",
+          "bytes": 334797978,
+          "md5": "eb932bb58cc7209d7968151cdb9b6583",
+          "sha256": "6250a338c5417a7b33295976bb1f6ade74e2746d802810d7e1568afd80280da0",
+          "last_modified": "Mon, 07 Dec 2026 01:30:09 GMT",
+          "retrieved_utc": "2026-12-07T14:28:57Z"
+        }
+      ],
+      "note": "AMENDMENTS A3: Overpass API unreachable from this network on 2026-12-07; same OpenStreetMap data read from the Los Angeles County extract. The final perimeter widened by 7 km lies wholly inside the extract's county polygon (raw/osm_extracts/poly/los_angeles.poly), checked before the build."
+    },
+    "ways_read": 22854,
+    "ways_merged_across_extracts": 0,
+    "nodes_in_extent": 15294,
+    "strongly_connected_components": 116,
+    "nodes": 15052,
+    "edges": 34433,
+    "two_way_pairs": 15616,
+    "road_cells": 2140,
+    "total_length_km": 4340.2,
+    "grid": {
+      "x0": 334875.0,
+      "y0": 3758250.0,
+      "resolution": 375.0,
+      "width": 97,
+      "height": 78
+    },
+    "crs": "EPSG:32611"
+  }
+}

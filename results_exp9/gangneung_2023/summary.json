@@ -1,0 +1,3803 @@
+{
+  "schema_version": "exp9.v1",
+  "fire_id": "gangneung_2023",
+  "display_name": "Gangneung 2023 (Nangok-dong / Gyeongpo, KR)",
+  "region": "KR",
+  "event_date_local": "2023-04-11",
+  "local_tz": "Asia/Seoul (KST, UTC+9)",
+  "generated_utc": "2026-12-17T17:22:31Z",
+  "wall_s": 4.44,
+  "model_output_disclaimer": "All CTM travel times, queue metrics, PASS-4 v3 passability statuses, and fleet dispatch counts are model outputs on reconstructed fire timing in simulated scenarios. They are separated from real observed inputs and documented historical benchmarks, and are not claims about what happened to real people or counterfactual outcomes.",
+  "data_provenance": {
+    "real_inputs": [
+      "OpenStreetMap road network fetched via Overpass (https://maps.mail.ru/osm/tools/overpass/api/interpreter, 1591 nodes, 3033 edges)",
+      "NASA FIRMS VIIRS 375 m detections (11 rows from S-NPP + NOAA-20 annual Republic of Korea CSVs)",
+      "Official KFS ignition record(s) (kfs_fire_status_history.csv, 1 anchor(s))",
+      "Open-Meteo ERA5 hourly 10 m wind speed, direction, and gusts (m/s) [reanalysis, not ASOS station gauge]"
+    ],
+    "proxy_or_modeled_inputs": [
+      "Published eup/myeon/dong population summaries split across 8 local OSM nodes each (pending machine-readable KOSIS/MOIS CSV; is_real_data=False)",
+      "Assumed 25% age-65+ share and 10% assisted-pickup share (pending KOSIS CSV)",
+      "Flat terrain (no DEM raster locally bundled for Uljin/Gangneung)",
+      "Synthetic exterior shelter anchors & frozen src/ctm_traffic.py lane/capacity/7.5x crawl parameters",
+      "Documented road-blockage timestamps sourced from web/news summaries (official police/KEC dispatch logs not locally cached)"
+    ],
+    "gated_or_missing_in_needs": [
+      "KMA_APIHUB_AUTH_KEY for https://apihub.kma.go.kr/api/typ01/url/kma_sfctm2.php (HTTP 401; Uljin 130 / Donghae 106 / Gangneung 105 ASOS)",
+      "KOSIS_API_KEY / DATA_GO_KR_KEY for machine-readable sub-municipal eup/myeon/dong population + 65+ CSV",
+      "EX_API_KEY / ITS historical speed & volume archive (real-time only without batch download)"
+    ],
+    "probes": {
+      "kma_apihub": {
+        "url": "https://apihub.kma.go.kr/api/typ01/url/kma_sfctm2.php",
+        "http_status": 401,
+        "ok": false,
+        "snippet": "{   \"result\" : {     \"status\" : 401,     \"message\" : \"유효한 인증키가 아닙니다.\"   } }",
+        "note": "Requires KMA_APIHUB_AUTH_KEY (logged in NEEDS.md); Open-Meteo ERA5 reanalysis used instead."
+      }
+    },
+    "files": [
+      "data_exp9/gangneung_2023/firms_viirs_20230411_12.csv",
+      "data_exp9/gangneung_2023/era5_hourly.json",
+      "data_exp9/gangneung_2023/osm_provenance.json"
+    ]
+  },
+  "network_stats": {
+    "n_nodes": 1591,
+    "n_edges": 3033,
+    "crs": "EPSG:5179",
+    "n_origins": 71,
+    "n_shelters": 5,
+    "key_corridors_found": [
+      "Route7_Gyeongpo_to_South",
+      "Route7_South_to_Gyeongpo",
+      "Gyeongpo_to_IceArena",
+      "Haean_ro_coastal_SB",
+      "Nangok_to_GangneungIC",
+      "Donghae_Expwy_BukGN_to_GN"
+    ],
+    "corridor_geometry": {
+      "Route7_Gyeongpo_to_South": {
+        "description": "National Route 7 southbound past Gyeongpo / Jeumu overpass",
+        "n_edges": 39,
+        "length_km": 7.471,
+        "free_flow_min": 8.98
+      },
+      "Route7_South_to_Gyeongpo": {
+        "description": "National Route 7 northbound toward Gyeongpo",
+        "n_edges": 38,
+        "length_km": 7.466,
+        "free_flow_min": 9.0
+      },
+      "Gyeongpo_to_IceArena": {
+        "description": "Gyeongpo Beach / Gyeongpo-ro south to Gangneung Ice Arena",
+        "n_edges": 14,
+        "length_km": 3.848,
+        "free_flow_min": 4.62
+      },
+      "Haean_ro_coastal_SB": {
+        "description": "Coastal Haean-ro / Changhae-ro southbound",
+        "n_edges": 35,
+        "length_km": 5.914,
+        "free_flow_min": 7.17
+      },
+      "Nangok_to_GangneungIC": {
+        "description": "Nangok-dong southwest to Gangneung IC",
+        "n_edges": 44,
+        "length_km": 6.218,
+        "free_flow_min": 5.5
+      },
+      "Donghae_Expwy_BukGN_to_GN": {
+        "description": "Donghae Expressway Bukgangneung IC to Gangneung IC",
+        "n_edges": 56,
+        "length_km": 9.053,
+        "free_flow_min": 7.75
+      }
+    },
+    "local_uljin_2022_ref": null
+  },
+  "demographics": {
+    "source": "Published MOIS eup/myeon/dong summary totals (pending machine-readable KOSIS/MOIS CSV; see NEEDS.md)",
+    "is_real_data": false,
+    "status": "published_summary_pending_kosis_csv",
+    "proxy_total_pop": 12780.0,
+    "real_total_pop": 15592.0,
+    "elderly_65_plus": null,
+    "disability_pop": null,
+    "zero_vehicle_households": null,
+    "occupied_households": null,
+    "conservation_rel_err": 0.0,
+    "details": {
+      "anchors": [
+        {
+          "name": "Nangok-dong (난곡동)",
+          "lon": 128.88,
+          "lat": 37.786,
+          "pop_summary": 1800.0,
+          "note": "Gyeongpo-dong sub-split (total 11,292, MOIS May 2023)"
+        },
+        {
+          "name": "Daejeon-dong / Science Park",
+          "lon": 128.868,
+          "lat": 37.798,
+          "pop_summary": 2200.0,
+          "note": "Gyeongpo-dong sub-split"
+        },
+        {
+          "name": "Unjeong-dong (운정동)",
+          "lon": 128.892,
+          "lat": 37.792,
+          "pop_summary": 1600.0,
+          "note": "Gyeongpo-dong sub-split"
+        },
+        {
+          "name": "Jukheon-dong (죽헌동)",
+          "lon": 128.878,
+          "lat": 37.779,
+          "pop_summary": 1400.0,
+          "note": "Gyeongpo-dong sub-split"
+        },
+        {
+          "name": "Anhyeon-dong / Gyeongpo Beach",
+          "lon": 128.907,
+          "lat": 37.806,
+          "pop_summary": 1800.0,
+          "note": "Gyeongpo-dong sub-split (incl. coastal resorts)"
+        },
+        {
+          "name": "Gangmun-dong (강문동)",
+          "lon": 128.918,
+          "lat": 37.796,
+          "pop_summary": 1292.0,
+          "note": "Gyeongpo-dong sub-split"
+        },
+        {
+          "name": "Jeo-dong (저동)",
+          "lon": 128.901,
+          "lat": 37.798,
+          "pop_summary": 1200.0,
+          "note": "Gyeongpo-dong sub-split"
+        },
+        {
+          "name": "Chodang-dong (초당동 fringe)",
+          "lon": 128.914,
+          "lat": 37.788,
+          "pop_summary": 2500.0,
+          "note": "Adjacent coastal neighborhood summary"
+        },
+        {
+          "name": "Sacheon-myeon South (사천진)",
+          "lon": 128.882,
+          "lat": 37.832,
+          "pop_summary": 1800.0,
+          "note": "Adjacent northern coastal summary"
+        }
+      ],
+      "note": "real_total_pop stores the published eup/myeon/dong summary total used for the CTM sweep; is_real_data is set to False until replaced by machine-readable KOSIS/MOIS CSV."
+    }
+  },
+  "ctm_calibration": {
+    "snapshot_label": "2023-04-11 08:30 KST (H = 8 h)",
+    "horizon_s": 28800,
+    "dt_s": 15,
+    "knot_step_s": 300,
+    "max_mass_conservation_rel_err_all": 1.429205959928887e-14,
+    "all_strictly_fifo": true,
+    "era5_wind_summary": {
+      "max_gust_ms": 29.1,
+      "max_sustained_ms": 15.78
+    },
+    "proxy_baseline": {
+      "t_mob_s": 3600,
+      "occupancy": 2.2,
+      "dt_s": 15,
+      "n_cells": 115,
+      "n_steps": 1920,
+      "total_demand_vehicles": 5809.09,
+      "total_injected_vehicles": 4581.82,
+      "total_arrived_vehicles": 4009.09,
+      "total_remaining_vehicles": 572.73,
+      "fire_stranded_vehicles": 0.0,
+      "max_mass_conservation_rel_err": 1.429205959928887e-14,
+      "spillback_junction_steps": 29200,
+      "spillback_cells_count": 60,
+      "max_density_ratio": 1.0,
+      "peak_network_queue_vehicles": 2345.22,
+      "peak_queue_time_s": 2505,
+      "mean_peak_multiplier_loaded": 7.063,
+      "max_travel_time_multiplier": 8.0,
+      "strict_fifo_ok": true,
+      "fifo_violations": 0,
+      "wall_s": 0.0452,
+      "corridors": {
+        "Route7_Gyeongpo_to_South": {
+          "n_edges": 39,
+          "length_km": 7.471,
+          "free_flow_min": 8.98,
+          "peak_min": 30.05,
+          "peak_multiplier": 3.345,
+          "max_edge_multiplier": 7.5,
+          "mean_interval_min": 13.98,
+          "peak_dep_s": 2400,
+          "earliest_fire_block_s": 16408,
+          "first_congested_1_5x_s": 600,
+          "first_congested_2x_s": 600,
+          "congested_2x_duration_min": 125.0,
+          "path_fifo_ok": true,
+          "series_15m": [
+            {
+              "dep_min": 0.0,
+              "travel_min": 8.98
+            },
+            {
+              "dep_min": 15.0,
+              "travel_min": 25.22
+            },
+            {
+              "dep_min": 30.0,
+              "travel_min": 28.58
+            },
+            {
+              "dep_min": 45.0,
+              "travel_min": 30.05
+            },
+            {
+              "dep_min": 60.0,
+              "travel_min": 29.98
+            },
+            {
+              "dep_min": 75.0,
+              "travel_min": 29.98
+            },
+            {
+              "dep_min": 90.0,
+              "travel_min": 29.37
+            },
+            {
+              "dep_min": 105.0,
+              "travel_min": 26.63
+            },
+            {
+              "dep_min": 120.0,
+              "travel_min": 24.02
+            },
+            {
+              "dep_min": 135.0,
+              "travel_min": 16.77
+            },
+            {
+              "dep_min": 150.0,
+              "travel_min": 12.3
+            },
+            {
+              "dep_min": 165.0,
+              "travel_min": 8.98
+            },
+            {
+              "dep_min": 180.0,
+              "travel_min": 8.98
+            },
+            {
+              "dep_min": 195.0,
+              "travel_min": 8.98
+            },
+            {
+              "dep_min": 210.0,
+              "travel_min": 8.98
+            },
+            {
+              "dep_min": 225.0,
+              "travel_min": 8.98
+            },
+            {
+              "dep_min": 240.0,
+              "travel_min": 8.98
+            },
+            {
+              "dep_min": 255.0,
+              "travel_min": 8.98
+            },
+            {
+              "dep_min": 270.0,
+              "travel_min": 8.98
+            },
+            {
+              "dep_min": 285.0,
+              "travel_min": 8.98
+            },
+            {
+              "dep_min": 300.0,
+              "travel_min": 8.98
+            },
+            {
+              "dep_min": 315.0,
+              "travel_min": 8.98
+            },
+            {
+              "dep_min": 330.0,
+              "travel_min": 8.98
+            },
+            {
+              "dep_min": 345.0,
+              "travel_min": 8.98
+            },
+            {
+              "dep_min": 360.0,
+              "travel_min": 8.98
+            },
+            {
+              "dep_min": 375.0,
+              "travel_min": 8.98
+            },
+            {
+              "dep_min": 390.0,
+              "travel_min": 8.98
+            },
+            {
+              "dep_min": 405.0,
+              "travel_min": 8.98
+            },
+            {
+              "dep_min": 420.0,
+              "travel_min": 8.98
+            },
+            {
+              "dep_min": 435.0,
+              "travel_min": 8.98
+            },
+            {
+              "dep_min": 450.0,
+              "travel_min": 8.98
+            },
+            {
+              "dep_min": 465.0,
+              "travel_min": 8.98
+            },
+            {
+              "dep_min": 480.0,
+              "travel_min": 8.98
+            }
+          ]
+        },
+        "Route7_South_to_Gyeongpo": {
+          "n_edges": 38,
+          "length_km": 7.466,
+          "free_flow_min": 9.0,
+          "peak_min": 30.1,
+          "peak_multiplier": 3.344,
+          "max_edge_multiplier": 7.5,
+          "mean_interval_min": 14.1,
+          "peak_dep_s": 1200,
+          "earliest_fire_block_s": 16400,
+          "first_congested_1_5x_s": 300,
+          "first_congested_2x_s": 600,
+          "congested_2x_duration_min": 125.0,
+          "path_fifo_ok": true,
+          "series_15m": [
+            {
+              "dep_min": 0.0,
+              "travel_min": 9.0
+            },
+            {
+              "dep_min": 15.0,
+              "travel_min": 30.03
+            },
+            {
+              "dep_min": 30.0,
+              "travel_min": 30.1
+            },
+            {
+              "dep_min": 45.0,
+              "travel_min": 30.1
+            },
+            {
+              "dep_min": 60.0,
+              "travel_min": 30.05
+            },
+            {
+              "dep_min": 75.0,
+              "travel_min": 26.85
+            },
+            {
+              "dep_min": 90.0,
+              "travel_min": 26.65
+            },
+            {
+              "dep_min": 105.0,
+              "travel_min": 26.65
+            },
+            {
+              "dep_min": 120.0,
+              "travel_min": 25.4
+            },
+            {
+              "dep_min": 135.0,
+              "travel_min": 14.73
+            },
+            {
+              "dep_min": 150.0,
+              "travel_min": 11.4
+            },
+            {
+              "dep_min": 165.0,
+              "travel_min": 9.0
+            },
+            {
+              "dep_min": 180.0,
+              "travel_min": 9.0
+            },
+            {
+              "dep_min": 195.0,
+              "travel_min": 9.0
+            },
+            {
+              "dep_min": 210.0,
+              "travel_min": 9.0
+            },
+            {
+              "dep_min": 225.0,
+              "travel_min": 9.0
+            },
+            {
+              "dep_min": 240.0,
+              "travel_min": 9.0
+            },
+            {
+              "dep_min": 255.0,
+              "travel_min": 9.0
+            },
+            {
+              "dep_min": 270.0,
+              "travel_min": 9.0
+            },
+            {
+              "dep_min": 285.0,
+              "travel_min": 9.0
+            },
+            {
+              "dep_min": 300.0,
+              "travel_min": 9.0
+            },
+            {
+              "dep_min": 315.0,
+              "travel_min": 9.0
+            },
+            {
+              "dep_min": 330.0,
+              "travel_min": 9.0
+            },
+            {
+              "dep_min": 345.0,
+              "travel_min": 9.0
+            },
+            {
+              "dep_min": 360.0,
+              "travel_min": 9.0
+            },
+            {
+              "dep_min": 375.0,
+              "travel_min": 9.0
+            },
+            {
+              "dep_min": 390.0,
+              "travel_min": 9.0
+            },
+            {
+              "dep_min": 405.0,
+              "travel_min": 9.0
+            },
+            {
+              "dep_min": 420.0,
+              "travel_min": 9.0
+            },
+            {
+              "dep_min": 435.0,
+              "travel_min": 9.0
+            },
+            {
+              "dep_min": 450.0,
+              "travel_min": 9.0
+            },
+            {
+              "dep_min": 465.0,
+              "travel_min": 9.0
+            },
+            {
+              "dep_min": 480.0,
+              "travel_min": 9.0
+            }
+          ]
+        },
+        "Gyeongpo_to_IceArena": {
+          "n_edges": 14,
+          "length_km": 3.848,
+          "free_flow_min": 4.62,
+          "peak_min": 23.68,
+          "peak_multiplier": 5.13,
+          "max_edge_multiplier": 7.538,
+          "mean_interval_min": 8.67,
+          "peak_dep_s": 1200,
+          "earliest_fire_block_s": null,
+          "first_congested_1_5x_s": 600,
+          "first_congested_2x_s": 600,
+          "congested_2x_duration_min": 110.0,
+          "path_fifo_ok": true,
+          "series_15m": [
+            {
+              "dep_min": 0.0,
+              "travel_min": 4.62
+            },
+            {
+              "dep_min": 15.0,
+              "travel_min": 22.2
+            },
+            {
+              "dep_min": 30.0,
+              "travel_min": 23.68
+            },
+            {
+              "dep_min": 45.0,
+              "travel_min": 23.68
+            },
+            {
+              "dep_min": 60.0,
+              "travel_min": 23.68
+            },
+            {
+              "dep_min": 75.0,
+              "travel_min": 23.68
+            },
+            {
+              "dep_min": 90.0,
+              "travel_min": 23.68
+            },
+            {
+              "dep_min": 105.0,
+              "travel_min": 21.62
+            },
+            {
+              "dep_min": 120.0,
+              "travel_min": 8.75
+            },
+            {
+              "dep_min": 135.0,
+              "travel_min": 4.62
+            },
+            {
+              "dep_min": 150.0,
+              "travel_min": 4.62
+            },
+            {
+              "dep_min": 165.0,
+              "travel_min": 4.62
+            },
+            {
+              "dep_min": 180.0,
+              "travel_min": 4.62
+            },
+            {
+              "dep_min": 195.0,
+              "travel_min": 4.62
+            },
+            {
+              "dep_min": 210.0,
+              "travel_min": 4.62
+            },
+            {
+              "dep_min": 225.0,
+              "travel_min": 4.62
+            },
+            {
+              "dep_min": 240.0,
+              "travel_min": 4.62
+            },
+            {
+              "dep_min": 255.0,
+              "travel_min": 4.62
+            },
+            {
+              "dep_min": 270.0,
+              "travel_min": 4.62
+            },
+            {
+              "dep_min": 285.0,
+              "travel_min": 4.62
+            },
+            {
+              "dep_min": 300.0,
+              "travel_min": 4.62
+            },
+            {
+              "dep_min": 315.0,
+              "travel_min": 4.62
+            },
+            {
+              "dep_min": 330.0,
+              "travel_min": 4.62
+            },
+            {
+              "dep_min": 345.0,
+              "travel_min": 4.62
+            },
+            {
+              "dep_min": 360.0,
+              "travel_min": 4.62
+            },
+            {
+              "dep_min": 375.0,
+              "travel_min": 4.62
+            },
+            {
+              "dep_min": 390.0,
+              "travel_min": 4.62
+            },
+            {
+              "dep_min": 405.0,
+              "travel_min": 4.62
+            },
+            {
+              "dep_min": 420.0,
+              "travel_min": 4.62
+            },
+            {
+              "dep_min": 435.0,
+              "travel_min": 4.62
+            },
+            {
+              "dep_min": 450.0,
+              "travel_min": 4.62
+            },
+            {
+              "dep_min": 465.0,
+              "travel_min": 4.62
+            },
+            {
+              "dep_min": 480.0,
+              "travel_min": 4.62
+            }
+          ]
+        },
+        "Haean_ro_coastal_SB": {
+          "n_edges": 35,
+          "length_km": 5.914,
+          "free_flow_min": 7.17,
+          "peak_min": 8.12,
+          "peak_multiplier": 1.133,
+          "max_edge_multiplier": 7.333,
+          "mean_interval_min": 7.34,
+          "peak_dep_s": 1800,
+          "earliest_fire_block_s": null,
+          "first_congested_1_5x_s": null,
+          "first_congested_2x_s": null,
+          "congested_2x_duration_min": 0.0,
+          "path_fifo_ok": true,
+          "series_15m": [
+            {
+              "dep_min": 0.0,
+              "travel_min": 7.17
+            },
+            {
+              "dep_min": 15.0,
+              "travel_min": 7.2
+            },
+            {
+              "dep_min": 30.0,
+              "travel_min": 8.12
+            },
+            {
+              "dep_min": 45.0,
+              "travel_min": 8.12
+            },
+            {
+              "dep_min": 60.0,
+              "travel_min": 7.8
+            },
+            {
+              "dep_min": 75.0,
+              "travel_min": 7.8
+            },
+            {
+              "dep_min": 90.0,
+              "travel_min": 7.8
+            },
+            {
+              "dep_min": 105.0,
+              "travel_min": 7.8
+            },
+            {
+              "dep_min": 120.0,
+              "travel_min": 7.8
+            },
+            {
+              "dep_min": 135.0,
+              "travel_min": 7.48
+            },
+            {
+              "dep_min": 150.0,
+              "travel_min": 7.25
+            },
+            {
+              "dep_min": 165.0,
+              "travel_min": 7.17
+            },
+            {
+              "dep_min": 180.0,
+              "travel_min": 7.17
+            },
+            {
+              "dep_min": 195.0,
+              "travel_min": 7.17
+            },
+            {
+              "dep_min": 210.0,
+              "travel_min": 7.17
+            },
+            {
+              "dep_min": 225.0,
+              "travel_min": 7.17
+            },
+            {
+              "dep_min": 240.0,
+              "travel_min": 7.17
+            },
+            {
+              "dep_min": 255.0,
+              "travel_min": 7.17
+            },
+            {
+              "dep_min": 270.0,
+              "travel_min": 7.17
+            },
+            {
+              "dep_min": 285.0,
+              "travel_min": 7.17
+            },
+            {
+              "dep_min": 300.0,
+              "travel_min": 7.17
+            },
+            {
+              "dep_min": 315.0,
+              "travel_min": 7.17
+            },
+            {
+              "dep_min": 330.0,
+              "travel_min": 7.17
+            },
+            {
+              "dep_min": 345.0,
+              "travel_min": 7.17
+            },
+            {
+              "dep_min": 360.0,
+              "travel_min": 7.17
+            },
+            {
+              "dep_min": 375.0,
+              "travel_min": 7.17
+            },
+            {
+              "dep_min": 390.0,
+              "travel_min": 7.17
+            },
+            {
+              "dep_min": 405.0,
+              "travel_min": 7.17
+            },
+            {
+              "dep_min": 420.0,
+              "travel_min": 7.17
+            },
+            {
+              "dep_min": 435.0,
+              "travel_min": 7.17
+            },
+            {
+              "dep_min": 450.0,
+              "travel_min": 7.17
+            },
+            {
+              "dep_min": 465.0,
+              "travel_min": 7.17
+            },
+            {
+              "dep_min": 480.0,
+              "travel_min": 7.17
+            }
+          ]
+        },
+        "Nangok_to_GangneungIC": {
+          "n_edges": 44,
+          "length_km": 6.218,
+          "free_flow_min": 5.5,
+          "peak_min": 5.82,
+          "peak_multiplier": 1.058,
+          "max_edge_multiplier": 7.333,
+          "mean_interval_min": 5.81,
+          "peak_dep_s": 600,
+          "earliest_fire_block_s": 0,
+          "first_congested_1_5x_s": null,
+          "first_congested_2x_s": null,
+          "congested_2x_duration_min": 0.0,
+          "path_fifo_ok": true,
+          "series_15m": [
+            {
+              "dep_min": 0.0,
+              "travel_min": 5.5
+            },
+            {
+              "dep_min": 15.0,
+              "travel_min": 5.82
+            },
+            {
+              "dep_min": 30.0,
+              "travel_min": 5.82
+            },
+            {
+              "dep_min": 45.0,
+              "travel_min": 5.82
+            },
+            {
+              "dep_min": 60.0,
+              "travel_min": 5.82
+            },
+            {
+              "dep_min": 75.0,
+              "travel_min": 5.82
+            },
+            {
+              "dep_min": 90.0,
+              "travel_min": 5.82
+            },
+            {
+              "dep_min": 105.0,
+              "travel_min": 5.82
+            },
+            {
+              "dep_min": 120.0,
+              "travel_min": 5.82
+            },
+            {
+              "dep_min": 135.0,
+              "travel_min": 5.82
+            },
+            {
+              "dep_min": 150.0,
+              "travel_min": 5.82
+            },
+            {
+              "dep_min": 165.0,
+              "travel_min": 5.82
+            },
+            {
+              "dep_min": 180.0,
+              "travel_min": 5.82
+            },
+            {
+              "dep_min": 195.0,
+              "travel_min": 5.82
+            },
+            {
+              "dep_min": 210.0,
+              "travel_min": 5.82
+            },
+            {
+              "dep_min": 225.0,
+              "travel_min": 5.82
+            },
+            {
+              "dep_min": 240.0,
+              "travel_min": 5.82
+            },
+            {
+              "dep_min": 255.0,
+              "travel_min": 5.82
+            },
+            {
+              "dep_min": 270.0,
+              "travel_min": 5.82
+            },
+            {
+              "dep_min": 285.0,
+              "travel_min": 5.82
+            },
+            {
+              "dep_min": 300.0,
+              "travel_min": 5.82
+            },
+            {
+              "dep_min": 315.0,
+              "travel_min": 5.82
+            },
+            {
+              "dep_min": 330.0,
+              "travel_min": 5.82
+            },
+            {
+              "dep_min": 345.0,
+              "travel_min": 5.82
+            },
+            {
+              "dep_min": 360.0,
+              "travel_min": 5.82
+            },
+            {
+              "dep_min": 375.0,
+              "travel_min": 5.82
+            },
+            {
+              "dep_min": 390.0,
+              "travel_min": 5.82
+            },
+            {
+              "dep_min": 405.0,
+              "travel_min": 5.82
+            },
+            {
+              "dep_min": 420.0,
+              "travel_min": 5.82
+            },
+            {
+              "dep_min": 435.0,
+              "travel_min": 5.82
+            },
+            {
+              "dep_min": 450.0,
+              "travel_min": 5.82
+            },
+            {
+              "dep_min": 465.0,
+              "travel_min": 5.82
+            },
+            {
+              "dep_min": 480.0,
+              "travel_min": 5.82
+            }
+          ]
+        },
+        "Donghae_Expwy_BukGN_to_GN": {
+          "n_edges": 56,
+          "length_km": 9.053,
+          "free_flow_min": 7.75,
+          "peak_min": 15.9,
+          "peak_multiplier": 2.052,
+          "max_edge_multiplier": 8.0,
+          "mean_interval_min": 15.56,
+          "peak_dep_s": 2100,
+          "earliest_fire_block_s": 0,
+          "first_congested_1_5x_s": 1200,
+          "first_congested_2x_s": 2100,
+          "congested_2x_duration_min": 450.0,
+          "path_fifo_ok": true,
+          "series_15m": [
+            {
+              "dep_min": 0.0,
+              "travel_min": 7.77
+            },
+            {
+              "dep_min": 15.0,
+              "travel_min": 10.92
+            },
+            {
+              "dep_min": 30.0,
+              "travel_min": 14.8
+            },
+            {
+              "dep_min": 45.0,
+              "travel_min": 15.9
+            },
+            {
+              "dep_min": 60.0,
+              "travel_min": 15.9
+            },
+            {
+              "dep_min": 75.0,
+              "travel_min": 15.9
+            },
+            {
+              "dep_min": 90.0,
+              "travel_min": 15.9
+            },
+            {
+              "dep_min": 105.0,
+              "travel_min": 15.9
+            },
+            {
+              "dep_min": 120.0,
+              "travel_min": 15.9
+            },
+            {
+              "dep_min": 135.0,
+              "travel_min": 15.9
+            },
+            {
+              "dep_min": 150.0,
+              "travel_min": 15.9
+            },
+            {
+              "dep_min": 165.0,
+              "travel_min": 15.9
+            },
+            {
+              "dep_min": 180.0,
+              "travel_min": 15.9
+            },
+            {
+              "dep_min": 195.0,
+              "travel_min": 15.9
+            },
+            {
+              "dep_min": 210.0,
+              "travel_min": 15.9
+            },
+            {
+              "dep_min": 225.0,
+              "travel_min": 15.9
+            },
+            {
+              "dep_min": 240.0,
+              "travel_min": 15.9
+            },
+            {
+              "dep_min": 255.0,
+              "travel_min": 15.9
+            },
+            {
+              "dep_min": 270.0,
+              "travel_min": 15.9
+            },
+            {
+              "dep_min": 285.0,
+              "travel_min": 15.9
+            },
+            {
+              "dep_min": 300.0,
+              "travel_min": 15.9
+            },
+            {
+              "dep_min": 315.0,
+              "travel_min": 15.9
+            },
+            {
+              "dep_min": 330.0,
+              "travel_min": 15.9
+            },
+            {
+              "dep_min": 345.0,
+              "travel_min": 15.9
+            },
+            {
+              "dep_min": 360.0,
+              "travel_min": 15.9
+            },
+            {
+              "dep_min": 375.0,
+              "travel_min": 15.9
+            },
+            {
+              "dep_min": 390.0,
+              "travel_min": 15.9
+            },
+            {
+              "dep_min": 405.0,
+              "travel_min": 15.9
+            },
+            {
+              "dep_min": 420.0,
+              "travel_min": 15.9
+            },
+            {
+              "dep_min": 435.0,
+              "travel_min": 15.9
+            },
+            {
+              "dep_min": 450.0,
+              "travel_min": 15.9
+            },
+            {
+              "dep_min": 465.0,
+              "travel_min": 15.9
+            },
+            {
+              "dep_min": 480.0,
+              "travel_min": 15.9
+            }
+          ]
+        }
+      },
+      "onset_score": {
+        "n_matched": 1,
+        "mae_min": 20.0,
+        "rmse_min": 20.0,
+        "bias_min": -20.0,
+        "rows": [
+          {
+            "corridor": "Route7_Gyeongpo_to_South",
+            "observed_onset_min": 30.0,
+            "simulated_onset_min": 10.0,
+            "signed_err_min": -20.0,
+            "abs_err_min": 20.0,
+            "peak_multiplier": 3.345,
+            "source": "2023-04-11 ~09:00 KST National Route 7 blocked both directions near Jeumu overpass - Gyeongpo (Kangwon Ilbo / news reports)."
+          }
+        ]
+      }
+    },
+    "sweep": [
+      {
+        "t_mob_s": 1800,
+        "occupancy": 1.8,
+        "dt_s": 15,
+        "n_cells": 115,
+        "n_steps": 1920,
+        "total_demand_vehicles": 8662.22,
+        "total_injected_vehicles": 7009.44,
+        "total_arrived_vehicles": 5940.0,
+        "total_remaining_vehicles": 1069.44,
+        "fire_stranded_vehicles": 0.0,
+        "max_mass_conservation_rel_err": 1.3234780632916666e-14,
+        "spillback_junction_steps": 51372,
+        "spillback_cells_count": 72,
+        "max_density_ratio": 1.0,
+        "peak_network_queue_vehicles": 5258.18,
+        "peak_queue_time_s": 1530,
+        "mean_peak_multiplier_loaded": 7.17,
+        "max_travel_time_multiplier": 8.0,
+        "strict_fifo_ok": true,
+        "fifo_violations": 0,
+        "wall_s": 0.0644,
+        "onset_score": {
+          "n_matched": 1,
+          "mae_min": 30.0,
+          "rmse_min": 30.0,
+          "bias_min": -30.0,
+          "rows": [
+            {
+              "corridor": "Route7_Gyeongpo_to_South",
+              "observed_onset_min": 30.0,
+              "simulated_onset_min": 0.0,
+              "signed_err_min": -30.0,
+              "abs_err_min": 30.0,
+              "peak_multiplier": 3.345,
+              "source": "2023-04-11 ~09:00 KST National Route 7 blocked both directions near Jeumu overpass - Gyeongpo (Kangwon Ilbo / news reports)."
+            }
+          ]
+        },
+        "corridors": {
+          "Route7_Gyeongpo_to_South": {
+            "n_edges": 39,
+            "length_km": 7.471,
+            "free_flow_min": 8.98,
+            "peak_min": 30.05,
+            "peak_multiplier": 3.345,
+            "max_edge_multiplier": 7.5,
+            "mean_interval_min": 17.3,
+            "peak_dep_s": 1200,
+            "earliest_fire_block_s": 16408,
+            "first_congested_1_5x_s": 0,
+            "first_congested_2x_s": 300,
+            "congested_2x_duration_min": 205.0,
+            "path_fifo_ok": true
+          },
+          "Route7_South_to_Gyeongpo": {
+            "n_edges": 38,
+            "length_km": 7.466,
+            "free_flow_min": 9.0,
+            "peak_min": 30.1,
+            "peak_multiplier": 3.344,
+            "max_edge_multiplier": 7.5,
+            "mean_interval_min": 17.33,
+            "peak_dep_s": 600,
+            "earliest_fire_block_s": 16400,
+            "first_congested_1_5x_s": 0,
+            "first_congested_2x_s": 0,
+            "congested_2x_duration_min": 210.0,
+            "path_fifo_ok": true
+          },
+          "Gyeongpo_to_IceArena": {
+            "n_edges": 14,
+            "length_km": 3.848,
+            "free_flow_min": 4.62,
+            "peak_min": 23.68,
+            "peak_multiplier": 5.13,
+            "max_edge_multiplier": 7.538,
+            "mean_interval_min": 12.0,
+            "peak_dep_s": 600,
+            "earliest_fire_block_s": null,
+            "first_congested_1_5x_s": 0,
+            "first_congested_2x_s": 0,
+            "congested_2x_duration_min": 200.0,
+            "path_fifo_ok": true
+          },
+          "Haean_ro_coastal_SB": {
+            "n_edges": 35,
+            "length_km": 5.914,
+            "free_flow_min": 7.17,
+            "peak_min": 12.45,
+            "peak_multiplier": 1.737,
+            "max_edge_multiplier": 7.5,
+            "mean_interval_min": 8.14,
+            "peak_dep_s": 900,
+            "earliest_fire_block_s": null,
+            "first_congested_1_5x_s": 600,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "Nangok_to_GangneungIC": {
+            "n_edges": 44,
+            "length_km": 6.218,
+            "free_flow_min": 5.5,
+            "peak_min": 5.82,
+            "peak_multiplier": 1.058,
+            "max_edge_multiplier": 7.333,
+            "mean_interval_min": 5.81,
+            "peak_dep_s": 300,
+            "earliest_fire_block_s": 0,
+            "first_congested_1_5x_s": null,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "Donghae_Expwy_BukGN_to_GN": {
+            "n_edges": 56,
+            "length_km": 9.053,
+            "free_flow_min": 7.75,
+            "peak_min": 15.9,
+            "peak_multiplier": 2.052,
+            "max_edge_multiplier": 8.0,
+            "mean_interval_min": 15.65,
+            "peak_dep_s": 1800,
+            "earliest_fire_block_s": 0,
+            "first_congested_1_5x_s": 900,
+            "first_congested_2x_s": 1800,
+            "congested_2x_duration_min": 455.0,
+            "path_fifo_ok": true
+          }
+        }
+      },
+      {
+        "t_mob_s": 1800,
+        "occupancy": 2.2,
+        "dt_s": 15,
+        "n_cells": 115,
+        "n_steps": 1920,
+        "total_demand_vehicles": 7087.27,
+        "total_injected_vehicles": 5735.0,
+        "total_arrived_vehicles": 4860.0,
+        "total_remaining_vehicles": 875.0,
+        "fire_stranded_vehicles": 0.0,
+        "max_mass_conservation_rel_err": 6.3434678414851175e-15,
+        "spillback_junction_steps": 44772,
+        "spillback_cells_count": 72,
+        "max_density_ratio": 1.0,
+        "peak_network_queue_vehicles": 4024.86,
+        "peak_queue_time_s": 1485,
+        "mean_peak_multiplier_loaded": 7.383,
+        "max_travel_time_multiplier": 8.0,
+        "strict_fifo_ok": true,
+        "fifo_violations": 0,
+        "wall_s": 0.064,
+        "onset_score": {
+          "n_matched": 1,
+          "mae_min": 25.0,
+          "rmse_min": 25.0,
+          "bias_min": -25.0,
+          "rows": [
+            {
+              "corridor": "Route7_Gyeongpo_to_South",
+              "observed_onset_min": 30.0,
+              "simulated_onset_min": 5.0,
+              "signed_err_min": -25.0,
+              "abs_err_min": 25.0,
+              "peak_multiplier": 3.34,
+              "source": "2023-04-11 ~09:00 KST National Route 7 blocked both directions near Jeumu overpass - Gyeongpo (Kangwon Ilbo / news reports)."
+            }
+          ]
+        },
+        "corridors": {
+          "Route7_Gyeongpo_to_South": {
+            "n_edges": 39,
+            "length_km": 7.471,
+            "free_flow_min": 8.98,
+            "peak_min": 30.0,
+            "peak_multiplier": 3.34,
+            "max_edge_multiplier": 7.5,
+            "mean_interval_min": 15.64,
+            "peak_dep_s": 1800,
+            "earliest_fire_block_s": 16408,
+            "first_congested_1_5x_s": 300,
+            "first_congested_2x_s": 300,
+            "congested_2x_duration_min": 170.0,
+            "path_fifo_ok": true
+          },
+          "Route7_South_to_Gyeongpo": {
+            "n_edges": 38,
+            "length_km": 7.466,
+            "free_flow_min": 9.0,
+            "peak_min": 30.05,
+            "peak_multiplier": 3.339,
+            "max_edge_multiplier": 7.5,
+            "mean_interval_min": 15.67,
+            "peak_dep_s": 600,
+            "earliest_fire_block_s": 16400,
+            "first_congested_1_5x_s": 0,
+            "first_congested_2x_s": 0,
+            "congested_2x_duration_min": 170.0,
+            "path_fifo_ok": true
+          },
+          "Gyeongpo_to_IceArena": {
+            "n_edges": 14,
+            "length_km": 3.848,
+            "free_flow_min": 4.62,
+            "peak_min": 23.68,
+            "peak_multiplier": 5.13,
+            "max_edge_multiplier": 7.538,
+            "mean_interval_min": 10.55,
+            "peak_dep_s": 600,
+            "earliest_fire_block_s": null,
+            "first_congested_1_5x_s": 300,
+            "first_congested_2x_s": 300,
+            "congested_2x_duration_min": 155.0,
+            "path_fifo_ok": true
+          },
+          "Haean_ro_coastal_SB": {
+            "n_edges": 35,
+            "length_km": 5.914,
+            "free_flow_min": 7.17,
+            "peak_min": 12.45,
+            "peak_multiplier": 1.737,
+            "max_edge_multiplier": 7.5,
+            "mean_interval_min": 7.85,
+            "peak_dep_s": 1200,
+            "earliest_fire_block_s": null,
+            "first_congested_1_5x_s": 600,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "Nangok_to_GangneungIC": {
+            "n_edges": 44,
+            "length_km": 6.218,
+            "free_flow_min": 5.5,
+            "peak_min": 5.82,
+            "peak_multiplier": 1.058,
+            "max_edge_multiplier": 7.333,
+            "mean_interval_min": 5.81,
+            "peak_dep_s": 300,
+            "earliest_fire_block_s": 0,
+            "first_congested_1_5x_s": null,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "Donghae_Expwy_BukGN_to_GN": {
+            "n_edges": 56,
+            "length_km": 9.053,
+            "free_flow_min": 7.75,
+            "peak_min": 15.9,
+            "peak_multiplier": 2.052,
+            "max_edge_multiplier": 8.0,
+            "mean_interval_min": 15.65,
+            "peak_dep_s": 1800,
+            "earliest_fire_block_s": 0,
+            "first_congested_1_5x_s": 900,
+            "first_congested_2x_s": 1800,
+            "congested_2x_duration_min": 455.0,
+            "path_fifo_ok": true
+          }
+        }
+      },
+      {
+        "t_mob_s": 1800,
+        "occupancy": 2.6,
+        "dt_s": 15,
+        "n_cells": 115,
+        "n_steps": 1920,
+        "total_demand_vehicles": 5996.92,
+        "total_injected_vehicles": 4852.69,
+        "total_arrived_vehicles": 4112.31,
+        "total_remaining_vehicles": 740.38,
+        "fire_stranded_vehicles": 0.0,
+        "max_mass_conservation_rel_err": 1.1807500368582533e-14,
+        "spillback_junction_steps": 38381,
+        "spillback_cells_count": 69,
+        "max_density_ratio": 1.0,
+        "peak_network_queue_vehicles": 3173.57,
+        "peak_queue_time_s": 1365,
+        "mean_peak_multiplier_loaded": 7.275,
+        "max_travel_time_multiplier": 8.0,
+        "strict_fifo_ok": true,
+        "fifo_violations": 0,
+        "wall_s": 0.0648,
+        "onset_score": {
+          "n_matched": 1,
+          "mae_min": 25.0,
+          "rmse_min": 25.0,
+          "bias_min": -25.0,
+          "rows": [
+            {
+              "corridor": "Route7_Gyeongpo_to_South",
+              "observed_onset_min": 30.0,
+              "simulated_onset_min": 5.0,
+              "signed_err_min": -25.0,
+              "abs_err_min": 25.0,
+              "peak_multiplier": 3.117,
+              "source": "2023-04-11 ~09:00 KST National Route 7 blocked both directions near Jeumu overpass - Gyeongpo (Kangwon Ilbo / news reports)."
+            }
+          ]
+        },
+        "corridors": {
+          "Route7_Gyeongpo_to_South": {
+            "n_edges": 39,
+            "length_km": 7.471,
+            "free_flow_min": 8.98,
+            "peak_min": 28.0,
+            "peak_multiplier": 3.117,
+            "max_edge_multiplier": 7.5,
+            "mean_interval_min": 14.28,
+            "peak_dep_s": 1800,
+            "earliest_fire_block_s": 16408,
+            "first_congested_1_5x_s": 300,
+            "first_congested_2x_s": 300,
+            "congested_2x_duration_min": 145.0,
+            "path_fifo_ok": true
+          },
+          "Route7_South_to_Gyeongpo": {
+            "n_edges": 38,
+            "length_km": 7.466,
+            "free_flow_min": 9.0,
+            "peak_min": 28.05,
+            "peak_multiplier": 3.117,
+            "max_edge_multiplier": 7.5,
+            "mean_interval_min": 14.3,
+            "peak_dep_s": 600,
+            "earliest_fire_block_s": 16400,
+            "first_congested_1_5x_s": 0,
+            "first_congested_2x_s": 300,
+            "congested_2x_duration_min": 140.0,
+            "path_fifo_ok": true
+          },
+          "Gyeongpo_to_IceArena": {
+            "n_edges": 14,
+            "length_km": 3.848,
+            "free_flow_min": 4.62,
+            "peak_min": 23.68,
+            "peak_multiplier": 5.13,
+            "max_edge_multiplier": 7.538,
+            "mean_interval_min": 9.52,
+            "peak_dep_s": 600,
+            "earliest_fire_block_s": null,
+            "first_congested_1_5x_s": 300,
+            "first_congested_2x_s": 300,
+            "congested_2x_duration_min": 130.0,
+            "path_fifo_ok": true
+          },
+          "Haean_ro_coastal_SB": {
+            "n_edges": 35,
+            "length_km": 5.914,
+            "free_flow_min": 7.17,
+            "peak_min": 12.45,
+            "peak_multiplier": 1.737,
+            "max_edge_multiplier": 7.5,
+            "mean_interval_min": 7.63,
+            "peak_dep_s": 1200,
+            "earliest_fire_block_s": null,
+            "first_congested_1_5x_s": 900,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "Nangok_to_GangneungIC": {
+            "n_edges": 44,
+            "length_km": 6.218,
+            "free_flow_min": 5.5,
+            "peak_min": 5.82,
+            "peak_multiplier": 1.058,
+            "max_edge_multiplier": 7.333,
+            "mean_interval_min": 5.81,
+            "peak_dep_s": 300,
+            "earliest_fire_block_s": 0,
+            "first_congested_1_5x_s": null,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "Donghae_Expwy_BukGN_to_GN": {
+            "n_edges": 56,
+            "length_km": 9.053,
+            "free_flow_min": 7.75,
+            "peak_min": 15.9,
+            "peak_multiplier": 2.052,
+            "max_edge_multiplier": 8.0,
+            "mean_interval_min": 15.65,
+            "peak_dep_s": 1800,
+            "earliest_fire_block_s": 0,
+            "first_congested_1_5x_s": 900,
+            "first_congested_2x_s": 1800,
+            "congested_2x_duration_min": 455.0,
+            "path_fifo_ok": true
+          }
+        }
+      },
+      {
+        "t_mob_s": 2700,
+        "occupancy": 1.8,
+        "dt_s": 15,
+        "n_cells": 115,
+        "n_steps": 1920,
+        "total_demand_vehicles": 8662.22,
+        "total_injected_vehicles": 7009.44,
+        "total_arrived_vehicles": 5940.0,
+        "total_remaining_vehicles": 1069.44,
+        "fire_stranded_vehicles": 0.0,
+        "max_mass_conservation_rel_err": 1.2456264125098036e-14,
+        "spillback_junction_steps": 50664,
+        "spillback_cells_count": 70,
+        "max_density_ratio": 1.0,
+        "peak_network_queue_vehicles": 4839.51,
+        "peak_queue_time_s": 2145,
+        "mean_peak_multiplier_loaded": 7.445,
+        "max_travel_time_multiplier": 8.0,
+        "strict_fifo_ok": true,
+        "fifo_violations": 0,
+        "wall_s": 0.0619,
+        "onset_score": {
+          "n_matched": 1,
+          "mae_min": 25.0,
+          "rmse_min": 25.0,
+          "bias_min": -25.0,
+          "rows": [
+            {
+              "corridor": "Route7_Gyeongpo_to_South",
+              "observed_onset_min": 30.0,
+              "simulated_onset_min": 5.0,
+              "signed_err_min": -25.0,
+              "abs_err_min": 25.0,
+              "peak_multiplier": 3.345,
+              "source": "2023-04-11 ~09:00 KST National Route 7 blocked both directions near Jeumu overpass - Gyeongpo (Kangwon Ilbo / news reports)."
+            }
+          ]
+        },
+        "corridors": {
+          "Route7_Gyeongpo_to_South": {
+            "n_edges": 39,
+            "length_km": 7.471,
+            "free_flow_min": 8.98,
+            "peak_min": 30.05,
+            "peak_multiplier": 3.345,
+            "max_edge_multiplier": 7.5,
+            "mean_interval_min": 17.22,
+            "peak_dep_s": 1500,
+            "earliest_fire_block_s": 16408,
+            "first_congested_1_5x_s": 300,
+            "first_congested_2x_s": 300,
+            "congested_2x_duration_min": 205.0,
+            "path_fifo_ok": true
+          },
+          "Route7_South_to_Gyeongpo": {
+            "n_edges": 38,
+            "length_km": 7.466,
+            "free_flow_min": 9.0,
+            "peak_min": 30.1,
+            "peak_multiplier": 3.344,
+            "max_edge_multiplier": 7.5,
+            "mean_interval_min": 17.25,
+            "peak_dep_s": 600,
+            "earliest_fire_block_s": 16400,
+            "first_congested_1_5x_s": 300,
+            "first_congested_2x_s": 300,
+            "congested_2x_duration_min": 205.0,
+            "path_fifo_ok": true
+          },
+          "Gyeongpo_to_IceArena": {
+            "n_edges": 14,
+            "length_km": 3.848,
+            "free_flow_min": 4.62,
+            "peak_min": 23.68,
+            "peak_multiplier": 5.13,
+            "max_edge_multiplier": 7.538,
+            "mean_interval_min": 11.92,
+            "peak_dep_s": 600,
+            "earliest_fire_block_s": null,
+            "first_congested_1_5x_s": 300,
+            "first_congested_2x_s": 300,
+            "congested_2x_duration_min": 195.0,
+            "path_fifo_ok": true
+          },
+          "Haean_ro_coastal_SB": {
+            "n_edges": 35,
+            "length_km": 5.914,
+            "free_flow_min": 7.17,
+            "peak_min": 12.45,
+            "peak_multiplier": 1.737,
+            "max_edge_multiplier": 7.5,
+            "mean_interval_min": 8.13,
+            "peak_dep_s": 1200,
+            "earliest_fire_block_s": null,
+            "first_congested_1_5x_s": 900,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "Nangok_to_GangneungIC": {
+            "n_edges": 44,
+            "length_km": 6.218,
+            "free_flow_min": 5.5,
+            "peak_min": 5.82,
+            "peak_multiplier": 1.058,
+            "max_edge_multiplier": 7.333,
+            "mean_interval_min": 5.81,
+            "peak_dep_s": 300,
+            "earliest_fire_block_s": 0,
+            "first_congested_1_5x_s": null,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "Donghae_Expwy_BukGN_to_GN": {
+            "n_edges": 56,
+            "length_km": 9.053,
+            "free_flow_min": 7.75,
+            "peak_min": 15.9,
+            "peak_multiplier": 2.052,
+            "max_edge_multiplier": 8.0,
+            "mean_interval_min": 15.64,
+            "peak_dep_s": 1800,
+            "earliest_fire_block_s": 0,
+            "first_congested_1_5x_s": 900,
+            "first_congested_2x_s": 1800,
+            "congested_2x_duration_min": 455.0,
+            "path_fifo_ok": true
+          }
+        }
+      },
+      {
+        "t_mob_s": 2700,
+        "occupancy": 2.2,
+        "dt_s": 15,
+        "n_cells": 115,
+        "n_steps": 1920,
+        "total_demand_vehicles": 7087.27,
+        "total_injected_vehicles": 5735.0,
+        "total_arrived_vehicles": 4860.0,
+        "total_remaining_vehicles": 875.0,
+        "fire_stranded_vehicles": 0.0,
+        "max_mass_conservation_rel_err": 7.612161409782136e-15,
+        "spillback_junction_steps": 43995,
+        "spillback_cells_count": 69,
+        "max_density_ratio": 1.0,
+        "peak_network_queue_vehicles": 3623.37,
+        "peak_queue_time_s": 2115,
+        "mean_peak_multiplier_loaded": 7.386,
+        "max_travel_time_multiplier": 8.0,
+        "strict_fifo_ok": true,
+        "fifo_violations": 0,
+        "wall_s": 0.0639,
+        "onset_score": {
+          "n_matched": 1,
+          "mae_min": 25.0,
+          "rmse_min": 25.0,
+          "bias_min": -25.0,
+          "rows": [
+            {
+              "corridor": "Route7_Gyeongpo_to_South",
+              "observed_onset_min": 30.0,
+              "simulated_onset_min": 5.0,
+              "signed_err_min": -25.0,
+              "abs_err_min": 25.0,
+              "peak_multiplier": 3.345,
+              "source": "2023-04-11 ~09:00 KST National Route 7 blocked both directions near Jeumu overpass - Gyeongpo (Kangwon Ilbo / news reports)."
+            }
+          ]
+        },
+        "corridors": {
+          "Route7_Gyeongpo_to_South": {
+            "n_edges": 39,
+            "length_km": 7.471,
+            "free_flow_min": 8.98,
+            "peak_min": 30.05,
+            "peak_multiplier": 3.345,
+            "max_edge_multiplier": 7.5,
+            "mean_interval_min": 15.56,
+            "peak_dep_s": 2400,
+            "earliest_fire_block_s": 16408,
+            "first_congested_1_5x_s": 300,
+            "first_congested_2x_s": 300,
+            "congested_2x_duration_min": 170.0,
+            "path_fifo_ok": true
+          },
+          "Route7_South_to_Gyeongpo": {
+            "n_edges": 38,
+            "length_km": 7.466,
+            "free_flow_min": 9.0,
+            "peak_min": 30.1,
+            "peak_multiplier": 3.344,
+            "max_edge_multiplier": 7.5,
+            "mean_interval_min": 15.61,
+            "peak_dep_s": 1200,
+            "earliest_fire_block_s": 16400,
+            "first_congested_1_5x_s": 300,
+            "first_congested_2x_s": 300,
+            "congested_2x_duration_min": 165.0,
+            "path_fifo_ok": true
+          },
+          "Gyeongpo_to_IceArena": {
+            "n_edges": 14,
+            "length_km": 3.848,
+            "free_flow_min": 4.62,
+            "peak_min": 23.68,
+            "peak_multiplier": 5.13,
+            "max_edge_multiplier": 7.538,
+            "mean_interval_min": 10.47,
+            "peak_dep_s": 600,
+            "earliest_fire_block_s": null,
+            "first_congested_1_5x_s": 300,
+            "first_congested_2x_s": 300,
+            "congested_2x_duration_min": 155.0,
+            "path_fifo_ok": true
+          },
+          "Haean_ro_coastal_SB": {
+            "n_edges": 35,
+            "length_km": 5.914,
+            "free_flow_min": 7.17,
+            "peak_min": 12.45,
+            "peak_multiplier": 1.737,
+            "max_edge_multiplier": 7.5,
+            "mean_interval_min": 7.81,
+            "peak_dep_s": 1500,
+            "earliest_fire_block_s": null,
+            "first_congested_1_5x_s": 1200,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "Nangok_to_GangneungIC": {
+            "n_edges": 44,
+            "length_km": 6.218,
+            "free_flow_min": 5.5,
+            "peak_min": 5.82,
+            "peak_multiplier": 1.058,
+            "max_edge_multiplier": 7.333,
+            "mean_interval_min": 5.81,
+            "peak_dep_s": 600,
+            "earliest_fire_block_s": 0,
+            "first_congested_1_5x_s": null,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "Donghae_Expwy_BukGN_to_GN": {
+            "n_edges": 56,
+            "length_km": 9.053,
+            "free_flow_min": 7.75,
+            "peak_min": 15.9,
+            "peak_multiplier": 2.052,
+            "max_edge_multiplier": 8.0,
+            "mean_interval_min": 15.63,
+            "peak_dep_s": 1800,
+            "earliest_fire_block_s": 0,
+            "first_congested_1_5x_s": 900,
+            "first_congested_2x_s": 1800,
+            "congested_2x_duration_min": 455.0,
+            "path_fifo_ok": true
+          }
+        }
+      },
+      {
+        "t_mob_s": 2700,
+        "occupancy": 2.6,
+        "dt_s": 15,
+        "n_cells": 115,
+        "n_steps": 1920,
+        "total_demand_vehicles": 5996.92,
+        "total_injected_vehicles": 4852.69,
+        "total_arrived_vehicles": 4112.31,
+        "total_remaining_vehicles": 740.38,
+        "fire_stranded_vehicles": 0.0,
+        "max_mass_conservation_rel_err": 1.424396869860748e-14,
+        "spillback_junction_steps": 37482,
+        "spillback_cells_count": 69,
+        "max_density_ratio": 1.0,
+        "peak_network_queue_vehicles": 2796.69,
+        "peak_queue_time_s": 2010,
+        "mean_peak_multiplier_loaded": 6.997,
+        "max_travel_time_multiplier": 8.0,
+        "strict_fifo_ok": true,
+        "fifo_violations": 0,
+        "wall_s": 0.0599,
+        "onset_score": {
+          "n_matched": 1,
+          "mae_min": 25.0,
+          "rmse_min": 25.0,
+          "bias_min": -25.0,
+          "rows": [
+            {
+              "corridor": "Route7_Gyeongpo_to_South",
+              "observed_onset_min": 30.0,
+              "simulated_onset_min": 5.0,
+              "signed_err_min": -25.0,
+              "abs_err_min": 25.0,
+              "peak_multiplier": 3.141,
+              "source": "2023-04-11 ~09:00 KST National Route 7 blocked both directions near Jeumu overpass - Gyeongpo (Kangwon Ilbo / news reports)."
+            }
+          ]
+        },
+        "corridors": {
+          "Route7_Gyeongpo_to_South": {
+            "n_edges": 39,
+            "length_km": 7.471,
+            "free_flow_min": 8.98,
+            "peak_min": 28.22,
+            "peak_multiplier": 3.141,
+            "max_edge_multiplier": 7.5,
+            "mean_interval_min": 14.21,
+            "peak_dep_s": 2700,
+            "earliest_fire_block_s": 16408,
+            "first_congested_1_5x_s": 300,
+            "first_congested_2x_s": 300,
+            "congested_2x_duration_min": 145.0,
+            "path_fifo_ok": true
+          },
+          "Route7_South_to_Gyeongpo": {
+            "n_edges": 38,
+            "length_km": 7.466,
+            "free_flow_min": 9.0,
+            "peak_min": 28.27,
+            "peak_multiplier": 3.141,
+            "max_edge_multiplier": 7.5,
+            "mean_interval_min": 14.27,
+            "peak_dep_s": 1500,
+            "earliest_fire_block_s": 16400,
+            "first_congested_1_5x_s": 300,
+            "first_congested_2x_s": 300,
+            "congested_2x_duration_min": 140.0,
+            "path_fifo_ok": true
+          },
+          "Gyeongpo_to_IceArena": {
+            "n_edges": 14,
+            "length_km": 3.848,
+            "free_flow_min": 4.62,
+            "peak_min": 23.68,
+            "peak_multiplier": 5.13,
+            "max_edge_multiplier": 7.538,
+            "mean_interval_min": 9.43,
+            "peak_dep_s": 900,
+            "earliest_fire_block_s": null,
+            "first_congested_1_5x_s": 300,
+            "first_congested_2x_s": 300,
+            "congested_2x_duration_min": 130.0,
+            "path_fifo_ok": true
+          },
+          "Haean_ro_coastal_SB": {
+            "n_edges": 35,
+            "length_km": 5.914,
+            "free_flow_min": 7.17,
+            "peak_min": 12.45,
+            "peak_multiplier": 1.737,
+            "max_edge_multiplier": 7.5,
+            "mean_interval_min": 7.56,
+            "peak_dep_s": 2100,
+            "earliest_fire_block_s": null,
+            "first_congested_1_5x_s": 1800,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "Nangok_to_GangneungIC": {
+            "n_edges": 44,
+            "length_km": 6.218,
+            "free_flow_min": 5.5,
+            "peak_min": 5.82,
+            "peak_multiplier": 1.058,
+            "max_edge_multiplier": 7.333,
+            "mean_interval_min": 5.81,
+            "peak_dep_s": 600,
+            "earliest_fire_block_s": 0,
+            "first_congested_1_5x_s": null,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "Donghae_Expwy_BukGN_to_GN": {
+            "n_edges": 56,
+            "length_km": 9.053,
+            "free_flow_min": 7.75,
+            "peak_min": 15.9,
+            "peak_multiplier": 2.052,
+            "max_edge_multiplier": 8.0,
+            "mean_interval_min": 15.62,
+            "peak_dep_s": 1800,
+            "earliest_fire_block_s": 0,
+            "first_congested_1_5x_s": 900,
+            "first_congested_2x_s": 1800,
+            "congested_2x_duration_min": 455.0,
+            "path_fifo_ok": true
+          }
+        }
+      },
+      {
+        "t_mob_s": 3600,
+        "occupancy": 1.8,
+        "dt_s": 15,
+        "n_cells": 115,
+        "n_steps": 1920,
+        "total_demand_vehicles": 8662.22,
+        "total_injected_vehicles": 7009.44,
+        "total_arrived_vehicles": 5940.0,
+        "total_remaining_vehicles": 1069.44,
+        "fire_stranded_vehicles": 0.0,
+        "max_mass_conservation_rel_err": 1.2975275130310457e-14,
+        "spillback_junction_steps": 49826,
+        "spillback_cells_count": 69,
+        "max_density_ratio": 1.0,
+        "peak_network_queue_vehicles": 4463.68,
+        "peak_queue_time_s": 2790,
+        "mean_peak_multiplier_loaded": 7.445,
+        "max_travel_time_multiplier": 8.0,
+        "strict_fifo_ok": true,
+        "fifo_violations": 0,
+        "wall_s": 0.0627,
+        "onset_score": {
+          "n_matched": 1,
+          "mae_min": 25.0,
+          "rmse_min": 25.0,
+          "bias_min": -25.0,
+          "rows": [
+            {
+              "corridor": "Route7_Gyeongpo_to_South",
+              "observed_onset_min": 30.0,
+              "simulated_onset_min": 5.0,
+              "signed_err_min": -25.0,
+              "abs_err_min": 25.0,
+              "peak_multiplier": 3.349,
+              "source": "2023-04-11 ~09:00 KST National Route 7 blocked both directions near Jeumu overpass - Gyeongpo (Kangwon Ilbo / news reports)."
+            }
+          ]
+        },
+        "corridors": {
+          "Route7_Gyeongpo_to_South": {
+            "n_edges": 39,
+            "length_km": 7.471,
+            "free_flow_min": 8.98,
+            "peak_min": 30.08,
+            "peak_multiplier": 3.349,
+            "max_edge_multiplier": 7.5,
+            "mean_interval_min": 17.15,
+            "peak_dep_s": 2100,
+            "earliest_fire_block_s": 16408,
+            "first_congested_1_5x_s": 300,
+            "first_congested_2x_s": 600,
+            "congested_2x_duration_min": 205.0,
+            "path_fifo_ok": true
+          },
+          "Route7_South_to_Gyeongpo": {
+            "n_edges": 38,
+            "length_km": 7.466,
+            "free_flow_min": 9.0,
+            "peak_min": 30.1,
+            "peak_multiplier": 3.344,
+            "max_edge_multiplier": 7.5,
+            "mean_interval_min": 17.25,
+            "peak_dep_s": 900,
+            "earliest_fire_block_s": 16400,
+            "first_congested_1_5x_s": 300,
+            "first_congested_2x_s": 300,
+            "congested_2x_duration_min": 205.0,
+            "path_fifo_ok": true
+          },
+          "Gyeongpo_to_IceArena": {
+            "n_edges": 14,
+            "length_km": 3.848,
+            "free_flow_min": 4.62,
+            "peak_min": 23.68,
+            "peak_multiplier": 5.13,
+            "max_edge_multiplier": 7.538,
+            "mean_interval_min": 11.83,
+            "peak_dep_s": 900,
+            "earliest_fire_block_s": null,
+            "first_congested_1_5x_s": 300,
+            "first_congested_2x_s": 300,
+            "congested_2x_duration_min": 195.0,
+            "path_fifo_ok": true
+          },
+          "Haean_ro_coastal_SB": {
+            "n_edges": 35,
+            "length_km": 5.914,
+            "free_flow_min": 7.17,
+            "peak_min": 12.45,
+            "peak_multiplier": 1.737,
+            "max_edge_multiplier": 7.5,
+            "mean_interval_min": 8.09,
+            "peak_dep_s": 1800,
+            "earliest_fire_block_s": null,
+            "first_congested_1_5x_s": 1500,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "Nangok_to_GangneungIC": {
+            "n_edges": 44,
+            "length_km": 6.218,
+            "free_flow_min": 5.5,
+            "peak_min": 5.82,
+            "peak_multiplier": 1.058,
+            "max_edge_multiplier": 7.333,
+            "mean_interval_min": 5.81,
+            "peak_dep_s": 600,
+            "earliest_fire_block_s": 0,
+            "first_congested_1_5x_s": null,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "Donghae_Expwy_BukGN_to_GN": {
+            "n_edges": 56,
+            "length_km": 9.053,
+            "free_flow_min": 7.75,
+            "peak_min": 15.9,
+            "peak_multiplier": 2.052,
+            "max_edge_multiplier": 8.0,
+            "mean_interval_min": 15.62,
+            "peak_dep_s": 1800,
+            "earliest_fire_block_s": 0,
+            "first_congested_1_5x_s": 900,
+            "first_congested_2x_s": 1800,
+            "congested_2x_duration_min": 455.0,
+            "path_fifo_ok": true
+          }
+        }
+      },
+      {
+        "t_mob_s": 3600,
+        "occupancy": 2.2,
+        "dt_s": 15,
+        "n_cells": 115,
+        "n_steps": 1920,
+        "total_demand_vehicles": 7087.27,
+        "total_injected_vehicles": 5735.0,
+        "total_arrived_vehicles": 4860.0,
+        "total_remaining_vehicles": 875.0,
+        "fire_stranded_vehicles": 0.0,
+        "max_mass_conservation_rel_err": 7.136401321670756e-15,
+        "spillback_junction_steps": 43049,
+        "spillback_cells_count": 69,
+        "max_density_ratio": 1.0,
+        "peak_network_queue_vehicles": 3259.76,
+        "peak_queue_time_s": 2625,
+        "mean_peak_multiplier_loaded": 7.138,
+        "max_travel_time_multiplier": 8.0,
+        "strict_fifo_ok": true,
+        "fifo_violations": 0,
+        "wall_s": 0.0595,
+        "onset_score": {
+          "n_matched": 1,
+          "mae_min": 20.0,
+          "rmse_min": 20.0,
+          "bias_min": -20.0,
+          "rows": [
+            {
+              "corridor": "Route7_Gyeongpo_to_South",
+              "observed_onset_min": 30.0,
+              "simulated_onset_min": 10.0,
+              "signed_err_min": -20.0,
+              "abs_err_min": 20.0,
+              "peak_multiplier": 3.345,
+              "source": "2023-04-11 ~09:00 KST National Route 7 blocked both directions near Jeumu overpass - Gyeongpo (Kangwon Ilbo / news reports)."
+            }
+          ]
+        },
+        "corridors": {
+          "Route7_Gyeongpo_to_South": {
+            "n_edges": 39,
+            "length_km": 7.471,
+            "free_flow_min": 8.98,
+            "peak_min": 30.05,
+            "peak_multiplier": 3.345,
+            "max_edge_multiplier": 7.5,
+            "mean_interval_min": 15.44,
+            "peak_dep_s": 2700,
+            "earliest_fire_block_s": 16408,
+            "first_congested_1_5x_s": 600,
+            "first_congested_2x_s": 600,
+            "congested_2x_duration_min": 165.0,
+            "path_fifo_ok": true
+          },
+          "Route7_South_to_Gyeongpo": {
+            "n_edges": 38,
+            "length_km": 7.466,
+            "free_flow_min": 9.0,
+            "peak_min": 30.1,
+            "peak_multiplier": 3.344,
+            "max_edge_multiplier": 7.5,
+            "mean_interval_min": 15.57,
+            "peak_dep_s": 1500,
+            "earliest_fire_block_s": 16400,
+            "first_congested_1_5x_s": 300,
+            "first_congested_2x_s": 300,
+            "congested_2x_duration_min": 165.0,
+            "path_fifo_ok": true
+          },
+          "Gyeongpo_to_IceArena": {
+            "n_edges": 14,
+            "length_km": 3.848,
+            "free_flow_min": 4.62,
+            "peak_min": 23.68,
+            "peak_multiplier": 5.13,
+            "max_edge_multiplier": 7.538,
+            "mean_interval_min": 10.36,
+            "peak_dep_s": 900,
+            "earliest_fire_block_s": null,
+            "first_congested_1_5x_s": 300,
+            "first_congested_2x_s": 600,
+            "congested_2x_duration_min": 150.0,
+            "path_fifo_ok": true
+          },
+          "Haean_ro_coastal_SB": {
+            "n_edges": 35,
+            "length_km": 5.914,
+            "free_flow_min": 7.17,
+            "peak_min": 12.45,
+            "peak_multiplier": 1.737,
+            "max_edge_multiplier": 7.5,
+            "mean_interval_min": 7.76,
+            "peak_dep_s": 2100,
+            "earliest_fire_block_s": null,
+            "first_congested_1_5x_s": 1800,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "Nangok_to_GangneungIC": {
+            "n_edges": 44,
+            "length_km": 6.218,
+            "free_flow_min": 5.5,
+            "peak_min": 5.82,
+            "peak_multiplier": 1.058,
+            "max_edge_multiplier": 7.333,
+            "mean_interval_min": 5.81,
+            "peak_dep_s": 600,
+            "earliest_fire_block_s": 0,
+            "first_congested_1_5x_s": null,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "Donghae_Expwy_BukGN_to_GN": {
+            "n_edges": 56,
+            "length_km": 9.053,
+            "free_flow_min": 7.75,
+            "peak_min": 15.9,
+            "peak_multiplier": 2.052,
+            "max_edge_multiplier": 8.0,
+            "mean_interval_min": 15.6,
+            "peak_dep_s": 2100,
+            "earliest_fire_block_s": 0,
+            "first_congested_1_5x_s": 900,
+            "first_congested_2x_s": 1800,
+            "congested_2x_duration_min": 455.0,
+            "path_fifo_ok": true
+          }
+        }
+      },
+      {
+        "t_mob_s": 3600,
+        "occupancy": 2.6,
+        "dt_s": 15,
+        "n_cells": 115,
+        "n_steps": 1920,
+        "total_demand_vehicles": 5996.92,
+        "total_injected_vehicles": 4852.69,
+        "total_arrived_vehicles": 4112.31,
+        "total_remaining_vehicles": 740.38,
+        "fire_stranded_vehicles": 0.0,
+        "max_mass_conservation_rel_err": 1.3119444853980585e-14,
+        "spillback_junction_steps": 37889,
+        "spillback_cells_count": 67,
+        "max_density_ratio": 1.0,
+        "peak_network_queue_vehicles": 2513.58,
+        "peak_queue_time_s": 2535,
+        "mean_peak_multiplier_loaded": 7.142,
+        "max_travel_time_multiplier": 8.0,
+        "strict_fifo_ok": true,
+        "fifo_violations": 0,
+        "wall_s": 0.0602,
+        "onset_score": {
+          "n_matched": 1,
+          "mae_min": 20.0,
+          "rmse_min": 20.0,
+          "bias_min": -20.0,
+          "rows": [
+            {
+              "corridor": "Route7_Gyeongpo_to_South",
+              "observed_onset_min": 30.0,
+              "simulated_onset_min": 10.0,
+              "signed_err_min": -20.0,
+              "abs_err_min": 20.0,
+              "peak_multiplier": 3.15,
+              "source": "2023-04-11 ~09:00 KST National Route 7 blocked both directions near Jeumu overpass - Gyeongpo (Kangwon Ilbo / news reports)."
+            }
+          ]
+        },
+        "corridors": {
+          "Route7_Gyeongpo_to_South": {
+            "n_edges": 39,
+            "length_km": 7.471,
+            "free_flow_min": 8.98,
+            "peak_min": 28.3,
+            "peak_multiplier": 3.15,
+            "max_edge_multiplier": 7.5,
+            "mean_interval_min": 14.09,
+            "peak_dep_s": 3300,
+            "earliest_fire_block_s": 16408,
+            "first_congested_1_5x_s": 600,
+            "first_congested_2x_s": 600,
+            "congested_2x_duration_min": 140.0,
+            "path_fifo_ok": true
+          },
+          "Route7_South_to_Gyeongpo": {
+            "n_edges": 38,
+            "length_km": 7.466,
+            "free_flow_min": 9.0,
+            "peak_min": 28.4,
+            "peak_multiplier": 3.156,
+            "max_edge_multiplier": 7.5,
+            "mean_interval_min": 14.16,
+            "peak_dep_s": 2400,
+            "earliest_fire_block_s": 16400,
+            "first_congested_1_5x_s": 600,
+            "first_congested_2x_s": 600,
+            "congested_2x_duration_min": 135.0,
+            "path_fifo_ok": true
+          },
+          "Gyeongpo_to_IceArena": {
+            "n_edges": 14,
+            "length_km": 3.848,
+            "free_flow_min": 4.62,
+            "peak_min": 23.68,
+            "peak_multiplier": 5.13,
+            "max_edge_multiplier": 7.538,
+            "mean_interval_min": 9.3,
+            "peak_dep_s": 1200,
+            "earliest_fire_block_s": null,
+            "first_congested_1_5x_s": 600,
+            "first_congested_2x_s": 600,
+            "congested_2x_duration_min": 125.0,
+            "path_fifo_ok": true
+          },
+          "Haean_ro_coastal_SB": {
+            "n_edges": 35,
+            "length_km": 5.914,
+            "free_flow_min": 7.17,
+            "peak_min": 11.17,
+            "peak_multiplier": 1.558,
+            "max_edge_multiplier": 7.333,
+            "mean_interval_min": 7.47,
+            "peak_dep_s": 2700,
+            "earliest_fire_block_s": null,
+            "first_congested_1_5x_s": 2400,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "Nangok_to_GangneungIC": {
+            "n_edges": 44,
+            "length_km": 6.218,
+            "free_flow_min": 5.5,
+            "peak_min": 5.82,
+            "peak_multiplier": 1.058,
+            "max_edge_multiplier": 7.333,
+            "mean_interval_min": 5.81,
+            "peak_dep_s": 600,
+            "earliest_fire_block_s": 0,
+            "first_congested_1_5x_s": null,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "Donghae_Expwy_BukGN_to_GN": {
+            "n_edges": 56,
+            "length_km": 9.053,
+            "free_flow_min": 7.75,
+            "peak_min": 15.9,
+            "peak_multiplier": 2.052,
+            "max_edge_multiplier": 8.0,
+            "mean_interval_min": 15.59,
+            "peak_dep_s": 2100,
+            "earliest_fire_block_s": 0,
+            "first_congested_1_5x_s": 1200,
+            "first_congested_2x_s": 2100,
+            "congested_2x_duration_min": 450.0,
+            "path_fifo_ok": true
+          }
+        }
+      },
+      {
+        "t_mob_s": 5400,
+        "occupancy": 1.8,
+        "dt_s": 15,
+        "n_cells": 115,
+        "n_steps": 1920,
+        "total_demand_vehicles": 8662.22,
+        "total_injected_vehicles": 7009.44,
+        "total_arrived_vehicles": 5940.0,
+        "total_remaining_vehicles": 1069.44,
+        "fire_stranded_vehicles": 0.0,
+        "max_mass_conservation_rel_err": 1.3364533384219775e-14,
+        "spillback_junction_steps": 47857,
+        "spillback_cells_count": 69,
+        "max_density_ratio": 1.0,
+        "peak_network_queue_vehicles": 3786.64,
+        "peak_queue_time_s": 3945,
+        "mean_peak_multiplier_loaded": 7.193,
+        "max_travel_time_multiplier": 8.0,
+        "strict_fifo_ok": true,
+        "fifo_violations": 0,
+        "wall_s": 0.0598,
+        "onset_score": {
+          "n_matched": 1,
+          "mae_min": 20.0,
+          "rmse_min": 20.0,
+          "bias_min": -20.0,
+          "rows": [
+            {
+              "corridor": "Route7_Gyeongpo_to_South",
+              "observed_onset_min": 30.0,
+              "simulated_onset_min": 10.0,
+              "signed_err_min": -20.0,
+              "abs_err_min": 20.0,
+              "peak_multiplier": 3.349,
+              "source": "2023-04-11 ~09:00 KST National Route 7 blocked both directions near Jeumu overpass - Gyeongpo (Kangwon Ilbo / news reports)."
+            }
+          ]
+        },
+        "corridors": {
+          "Route7_Gyeongpo_to_South": {
+            "n_edges": 39,
+            "length_km": 7.471,
+            "free_flow_min": 8.98,
+            "peak_min": 30.08,
+            "peak_multiplier": 3.349,
+            "max_edge_multiplier": 7.5,
+            "mean_interval_min": 16.91,
+            "peak_dep_s": 3000,
+            "earliest_fire_block_s": 16408,
+            "first_congested_1_5x_s": 600,
+            "first_congested_2x_s": 900,
+            "congested_2x_duration_min": 200.0,
+            "path_fifo_ok": true
+          },
+          "Route7_South_to_Gyeongpo": {
+            "n_edges": 38,
+            "length_km": 7.466,
+            "free_flow_min": 9.0,
+            "peak_min": 30.1,
+            "peak_multiplier": 3.344,
+            "max_edge_multiplier": 7.5,
+            "mean_interval_min": 17.07,
+            "peak_dep_s": 1800,
+            "earliest_fire_block_s": 16400,
+            "first_congested_1_5x_s": 600,
+            "first_congested_2x_s": 600,
+            "congested_2x_duration_min": 200.0,
+            "path_fifo_ok": true
+          },
+          "Gyeongpo_to_IceArena": {
+            "n_edges": 14,
+            "length_km": 3.848,
+            "free_flow_min": 4.62,
+            "peak_min": 23.68,
+            "peak_multiplier": 5.13,
+            "max_edge_multiplier": 7.538,
+            "mean_interval_min": 11.64,
+            "peak_dep_s": 1500,
+            "earliest_fire_block_s": null,
+            "first_congested_1_5x_s": 600,
+            "first_congested_2x_s": 600,
+            "congested_2x_duration_min": 190.0,
+            "path_fifo_ok": true
+          },
+          "Haean_ro_coastal_SB": {
+            "n_edges": 35,
+            "length_km": 5.914,
+            "free_flow_min": 7.17,
+            "peak_min": 12.45,
+            "peak_multiplier": 1.737,
+            "max_edge_multiplier": 7.5,
+            "mean_interval_min": 7.99,
+            "peak_dep_s": 2700,
+            "earliest_fire_block_s": null,
+            "first_congested_1_5x_s": 2400,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "Nangok_to_GangneungIC": {
+            "n_edges": 44,
+            "length_km": 6.218,
+            "free_flow_min": 5.5,
+            "peak_min": 5.82,
+            "peak_multiplier": 1.058,
+            "max_edge_multiplier": 7.333,
+            "mean_interval_min": 5.81,
+            "peak_dep_s": 600,
+            "earliest_fire_block_s": 0,
+            "first_congested_1_5x_s": null,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "Donghae_Expwy_BukGN_to_GN": {
+            "n_edges": 56,
+            "length_km": 9.053,
+            "free_flow_min": 7.75,
+            "peak_min": 15.9,
+            "peak_multiplier": 2.052,
+            "max_edge_multiplier": 8.0,
+            "mean_interval_min": 15.56,
+            "peak_dep_s": 2100,
+            "earliest_fire_block_s": 0,
+            "first_congested_1_5x_s": 1200,
+            "first_congested_2x_s": 2100,
+            "congested_2x_duration_min": 450.0,
+            "path_fifo_ok": true
+          }
+        }
+      },
+      {
+        "t_mob_s": 5400,
+        "occupancy": 2.2,
+        "dt_s": 15,
+        "n_cells": 115,
+        "n_steps": 1920,
+        "total_demand_vehicles": 7087.27,
+        "total_injected_vehicles": 5735.0,
+        "total_arrived_vehicles": 4860.0,
+        "total_remaining_vehicles": 875.0,
+        "fire_stranded_vehicles": 0.0,
+        "max_mass_conservation_rel_err": 5.391947665262352e-15,
+        "spillback_junction_steps": 40361,
+        "spillback_cells_count": 64,
+        "max_density_ratio": 1.0,
+        "peak_network_queue_vehicles": 2690.41,
+        "peak_queue_time_s": 3660,
+        "mean_peak_multiplier_loaded": 7.259,
+        "max_travel_time_multiplier": 8.0,
+        "strict_fifo_ok": true,
+        "fifo_violations": 0,
+        "wall_s": 0.0585,
+        "onset_score": {
+          "n_matched": 1,
+          "mae_min": 15.0,
+          "rmse_min": 15.0,
+          "bias_min": -15.0,
+          "rows": [
+            {
+              "corridor": "Route7_Gyeongpo_to_South",
+              "observed_onset_min": 30.0,
+              "simulated_onset_min": 15.0,
+              "signed_err_min": -15.0,
+              "abs_err_min": 15.0,
+              "peak_multiplier": 3.343,
+              "source": "2023-04-11 ~09:00 KST National Route 7 blocked both directions near Jeumu overpass - Gyeongpo (Kangwon Ilbo / news reports)."
+            }
+          ]
+        },
+        "corridors": {
+          "Route7_Gyeongpo_to_South": {
+            "n_edges": 39,
+            "length_km": 7.471,
+            "free_flow_min": 8.98,
+            "peak_min": 30.03,
+            "peak_multiplier": 3.343,
+            "max_edge_multiplier": 7.5,
+            "mean_interval_min": 15.17,
+            "peak_dep_s": 3900,
+            "earliest_fire_block_s": 16408,
+            "first_congested_1_5x_s": 900,
+            "first_congested_2x_s": 900,
+            "congested_2x_duration_min": 160.0,
+            "path_fifo_ok": true,
+            "series_15m": [
+              {
+                "dep_min": 0.0,
+                "travel_min": 8.98
+              },
+              {
+                "dep_min": 15.0,
+                "travel_min": 18.7
+              },
+              {
+                "dep_min": 30.0,
+                "travel_min": 26.73
+              },
+              {
+                "dep_min": 45.0,
+                "travel_min": 27.88
+              },
+              {
+                "dep_min": 60.0,
+                "travel_min": 29.68
+              },
+              {
+                "dep_min": 75.0,
+                "travel_min": 29.98
+              },
+              {
+                "dep_min": 90.0,
+                "travel_min": 29.98
+              },
+              {
+                "dep_min": 105.0,
+                "travel_min": 29.98
+              },
+              {
+                "dep_min": 120.0,
+                "travel_min": 26.63
+              },
+              {
+                "dep_min": 135.0,
+                "travel_min": 26.63
+              },
+              {
+                "dep_min": 150.0,
+                "travel_min": 26.38
+              },
+              {
+                "dep_min": 165.0,
+                "travel_min": 21.83
+              },
+              {
+                "dep_min": 180.0,
+                "travel_min": 14.42
+              },
+              {
+                "dep_min": 195.0,
+                "travel_min": 8.98
+              },
+              {
+                "dep_min": 210.0,
+                "travel_min": 8.98
+              },
+              {
+                "dep_min": 225.0,
+                "travel_min": 8.98
+              },
+              {
+                "dep_min": 240.0,
+                "travel_min": 8.98
+              },
+              {
+                "dep_min": 255.0,
+                "travel_min": 8.98
+              },
+              {
+                "dep_min": 270.0,
+                "travel_min": 8.98
+              },
+              {
+                "dep_min": 285.0,
+                "travel_min": 8.98
+              },
+              {
+                "dep_min": 300.0,
+                "travel_min": 8.98
+              },
+              {
+                "dep_min": 315.0,
+                "travel_min": 8.98
+              },
+              {
+                "dep_min": 330.0,
+                "travel_min": 8.98
+              },
+              {
+                "dep_min": 345.0,
+                "travel_min": 8.98
+              },
+              {
+                "dep_min": 360.0,
+                "travel_min": 8.98
+              },
+              {
+                "dep_min": 375.0,
+                "travel_min": 8.98
+              },
+              {
+                "dep_min": 390.0,
+                "travel_min": 8.98
+              },
+              {
+                "dep_min": 405.0,
+                "travel_min": 8.98
+              },
+              {
+                "dep_min": 420.0,
+                "travel_min": 8.98
+              },
+              {
+                "dep_min": 435.0,
+                "travel_min": 8.98
+              },
+              {
+                "dep_min": 450.0,
+                "travel_min": 8.98
+              },
+              {
+                "dep_min": 465.0,
+                "travel_min": 8.98
+              },
+              {
+                "dep_min": 480.0,
+                "travel_min": 8.98
+              }
+            ]
+          },
+          "Route7_South_to_Gyeongpo": {
+            "n_edges": 38,
+            "length_km": 7.466,
+            "free_flow_min": 9.0,
+            "peak_min": 30.1,
+            "peak_multiplier": 3.344,
+            "max_edge_multiplier": 7.5,
+            "mean_interval_min": 15.36,
+            "peak_dep_s": 3000,
+            "earliest_fire_block_s": 16400,
+            "first_congested_1_5x_s": 600,
+            "first_congested_2x_s": 600,
+            "congested_2x_duration_min": 165.0,
+            "path_fifo_ok": true,
+            "series_15m": [
+              {
+                "dep_min": 0.0,
+                "travel_min": 9.0
+              },
+              {
+                "dep_min": 15.0,
+                "travel_min": 27.12
+              },
+              {
+                "dep_min": 30.0,
+                "travel_min": 28.85
+              },
+              {
+                "dep_min": 45.0,
+                "travel_min": 30.08
+              },
+              {
+                "dep_min": 60.0,
+                "travel_min": 30.1
+              },
+              {
+                "dep_min": 75.0,
+                "travel_min": 30.07
+              },
+              {
+                "dep_min": 90.0,
+                "travel_min": 27.2
+              },
+              {
+                "dep_min": 105.0,
+                "travel_min": 26.65
+              },
+              {
+                "dep_min": 120.0,
+                "travel_min": 26.65
+              },
+              {
+                "dep_min": 135.0,
+                "travel_min": 26.65
+              },
+              {
+                "dep_min": 150.0,
+                "travel_min": 26.65
+              },
+              {
+                "dep_min": 165.0,
+                "travel_min": 22.9
+              },
+              {
+                "dep_min": 180.0,
+                "travel_min": 12.0
+              },
+              {
+                "dep_min": 195.0,
+                "travel_min": 9.0
+              },
+              {
+                "dep_min": 210.0,
+                "travel_min": 9.0
+              },
+              {
+                "dep_min": 225.0,
+                "travel_min": 9.0
+              },
+              {
+                "dep_min": 240.0,
+                "travel_min": 9.0
+              },
+              {
+                "dep_min": 255.0,
+                "travel_min": 9.0
+              },
+              {
+                "dep_min": 270.0,
+                "travel_min": 9.0
+              },
+              {
+                "dep_min": 285.0,
+                "travel_min": 9.0
+              },
+              {
+                "dep_min": 300.0,
+                "travel_min": 9.0
+              },
+              {
+                "dep_min": 315.0,
+                "travel_min": 9.0
+              },
+              {
+                "dep_min": 330.0,
+                "travel_min": 9.0
+              },
+              {
+                "dep_min": 345.0,
+                "travel_min": 9.0
+              },
+              {
+                "dep_min": 360.0,
+                "travel_min": 9.0
+              },
+              {
+                "dep_min": 375.0,
+                "travel_min": 9.0
+              },
+              {
+                "dep_min": 390.0,
+                "travel_min": 9.0
+              },
+              {
+                "dep_min": 405.0,
+                "travel_min": 9.0
+              },
+              {
+                "dep_min": 420.0,
+                "travel_min": 9.0
+              },
+              {
+                "dep_min": 435.0,
+                "travel_min": 9.0
+              },
+              {
+                "dep_min": 450.0,
+                "travel_min": 9.0
+              },
+              {
+                "dep_min": 465.0,
+                "travel_min": 9.0
+              },
+              {
+                "dep_min": 480.0,
+                "travel_min": 9.0
+              }
+            ]
+          },
+          "Gyeongpo_to_IceArena": {
+            "n_edges": 14,
+            "length_km": 3.848,
+            "free_flow_min": 4.62,
+            "peak_min": 23.68,
+            "peak_multiplier": 5.13,
+            "max_edge_multiplier": 7.538,
+            "mean_interval_min": 10.06,
+            "peak_dep_s": 1500,
+            "earliest_fire_block_s": null,
+            "first_congested_1_5x_s": 600,
+            "first_congested_2x_s": 900,
+            "congested_2x_duration_min": 145.0,
+            "path_fifo_ok": true,
+            "series_15m": [
+              {
+                "dep_min": 0.0,
+                "travel_min": 4.62
+              },
+              {
+                "dep_min": 15.0,
+                "travel_min": 13.85
+              },
+              {
+                "dep_min": 30.0,
+                "travel_min": 23.68
+              },
+              {
+                "dep_min": 45.0,
+                "travel_min": 23.68
+              },
+              {
+                "dep_min": 60.0,
+                "travel_min": 23.68
+              },
+              {
+                "dep_min": 75.0,
+                "travel_min": 23.68
+              },
+              {
+                "dep_min": 90.0,
+                "travel_min": 23.68
+              },
+              {
+                "dep_min": 105.0,
+                "travel_min": 23.68
+              },
+              {
+                "dep_min": 120.0,
+                "travel_min": 23.68
+              },
+              {
+                "dep_min": 135.0,
+                "travel_min": 23.68
+              },
+              {
+                "dep_min": 150.0,
+                "travel_min": 17.05
+              },
+              {
+                "dep_min": 165.0,
+                "travel_min": 5.22
+              },
+              {
+                "dep_min": 180.0,
+                "travel_min": 4.62
+              },
+              {
+                "dep_min": 195.0,
+                "travel_min": 4.62
+              },
+              {
+                "dep_min": 210.0,
+                "travel_min": 4.62
+              },
+              {
+                "dep_min": 225.0,
+                "travel_min": 4.62
+              },
+              {
+                "dep_min": 240.0,
+                "travel_min": 4.62
+              },
+              {
+                "dep_min": 255.0,
+                "travel_min": 4.62
+              },
+              {
+                "dep_min": 270.0,
+                "travel_min": 4.62
+              },
+              {
+                "dep_min": 285.0,
+                "travel_min": 4.62
+              },
+              {
+                "dep_min": 300.0,
+                "travel_min": 4.62
+              },
+              {
+                "dep_min": 315.0,
+                "travel_min": 4.62
+              },
+              {
+                "dep_min": 330.0,
+                "travel_min": 4.62
+              },
+              {
+                "dep_min": 345.0,
+                "travel_min": 4.62
+              },
+              {
+                "dep_min": 360.0,
+                "travel_min": 4.62
+              },
+              {
+                "dep_min": 375.0,
+                "travel_min": 4.62
+              },
+              {
+                "dep_min": 390.0,
+                "travel_min": 4.62
+              },
+              {
+                "dep_min": 405.0,
+                "travel_min": 4.62
+              },
+              {
+                "dep_min": 420.0,
+                "travel_min": 4.62
+              },
+              {
+                "dep_min": 435.0,
+                "travel_min": 4.62
+              },
+              {
+                "dep_min": 450.0,
+                "travel_min": 4.62
+              },
+              {
+                "dep_min": 465.0,
+                "travel_min": 4.62
+              },
+              {
+                "dep_min": 480.0,
+                "travel_min": 4.62
+              }
+            ]
+          },
+          "Haean_ro_coastal_SB": {
+            "n_edges": 35,
+            "length_km": 5.914,
+            "free_flow_min": 7.17,
+            "peak_min": 12.38,
+            "peak_multiplier": 1.728,
+            "max_edge_multiplier": 7.5,
+            "mean_interval_min": 7.6,
+            "peak_dep_s": 3300,
+            "earliest_fire_block_s": null,
+            "first_congested_1_5x_s": 3000,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true,
+            "series_15m": [
+              {
+                "dep_min": 0.0,
+                "travel_min": 7.17
+              },
+              {
+                "dep_min": 15.0,
+                "travel_min": 7.17
+              },
+              {
+                "dep_min": 30.0,
+                "travel_min": 7.72
+              },
+              {
+                "dep_min": 45.0,
+                "travel_min": 10.18
+              },
+              {
+                "dep_min": 60.0,
+                "travel_min": 12.33
+              },
+              {
+                "dep_min": 75.0,
+                "travel_min": 9.07
+              },
+              {
+                "dep_min": 90.0,
+                "travel_min": 8.12
+              },
+              {
+                "dep_min": 105.0,
+                "travel_min": 7.8
+              },
+              {
+                "dep_min": 120.0,
+                "travel_min": 7.8
+              },
+              {
+                "dep_min": 135.0,
+                "travel_min": 7.8
+              },
+              {
+                "dep_min": 150.0,
+                "travel_min": 7.48
+              },
+              {
+                "dep_min": 165.0,
+                "travel_min": 7.48
+              },
+              {
+                "dep_min": 180.0,
+                "travel_min": 7.37
+              },
+              {
+                "dep_min": 195.0,
+                "travel_min": 7.17
+              },
+              {
+                "dep_min": 210.0,
+                "travel_min": 7.17
+              },
+              {
+                "dep_min": 225.0,
+                "travel_min": 7.17
+              },
+              {
+                "dep_min": 240.0,
+                "travel_min": 7.17
+              },
+              {
+                "dep_min": 255.0,
+                "travel_min": 7.17
+              },
+              {
+                "dep_min": 270.0,
+                "travel_min": 7.17
+              },
+              {
+                "dep_min": 285.0,
+                "travel_min": 7.17
+              },
+              {
+                "dep_min": 300.0,
+                "travel_min": 7.17
+              },
+              {
+                "dep_min": 315.0,
+                "travel_min": 7.17
+              },
+              {
+                "dep_min": 330.0,
+                "travel_min": 7.17
+              },
+              {
+                "dep_min": 345.0,
+                "travel_min": 7.17
+              },
+              {
+                "dep_min": 360.0,
+                "travel_min": 7.17
+              },
+              {
+                "dep_min": 375.0,
+                "travel_min": 7.17
+              },
+              {
+                "dep_min": 390.0,
+                "travel_min": 7.17
+              },
+              {
+                "dep_min": 405.0,
+                "travel_min": 7.17
+              },
+              {
+                "dep_min": 420.0,
+                "travel_min": 7.17
+              },
+              {
+                "dep_min": 435.0,
+                "travel_min": 7.17
+              },
+              {
+                "dep_min": 450.0,
+                "travel_min": 7.17
+              },
+              {
+                "dep_min": 465.0,
+                "travel_min": 7.17
+              },
+              {
+                "dep_min": 480.0,
+                "travel_min": 7.17
+              }
+            ]
+          },
+          "Nangok_to_GangneungIC": {
+            "n_edges": 44,
+            "length_km": 6.218,
+            "free_flow_min": 5.5,
+            "peak_min": 5.82,
+            "peak_multiplier": 1.058,
+            "max_edge_multiplier": 7.333,
+            "mean_interval_min": 5.81,
+            "peak_dep_s": 600,
+            "earliest_fire_block_s": 0,
+            "first_congested_1_5x_s": null,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true,
+            "series_15m": [
+              {
+                "dep_min": 0.0,
+                "travel_min": 5.5
+              },
+              {
+                "dep_min": 15.0,
+                "travel_min": 5.82
+              },
+              {
+                "dep_min": 30.0,
+                "travel_min": 5.82
+              },
+              {
+                "dep_min": 45.0,
+                "travel_min": 5.82
+              },
+              {
+                "dep_min": 60.0,
+                "travel_min": 5.82
+              },
+              {
+                "dep_min": 75.0,
+                "travel_min": 5.82
+              },
+              {
+                "dep_min": 90.0,
+                "travel_min": 5.82
+              },
+              {
+                "dep_min": 105.0,
+                "travel_min": 5.82
+              },
+              {
+                "dep_min": 120.0,
+                "travel_min": 5.82
+              },
+              {
+                "dep_min": 135.0,
+                "travel_min": 5.82
+              },
+              {
+                "dep_min": 150.0,
+                "travel_min": 5.82
+              },
+              {
+                "dep_min": 165.0,
+                "travel_min": 5.82
+              },
+              {
+                "dep_min": 180.0,
+                "travel_min": 5.82
+              },
+              {
+                "dep_min": 195.0,
+                "travel_min": 5.82
+              },
+              {
+                "dep_min": 210.0,
+                "travel_min": 5.82
+              },
+              {
+                "dep_min": 225.0,
+                "travel_min": 5.82
+              },
+              {
+                "dep_min": 240.0,
+                "travel_min": 5.82
+              },
+              {
+                "dep_min": 255.0,
+                "travel_min": 5.82
+              },
+              {
+                "dep_min": 270.0,
+                "travel_min": 5.82
+              },
+              {
+                "dep_min": 285.0,
+                "travel_min": 5.82
+              },
+              {
+                "dep_min": 300.0,
+                "travel_min": 5.82
+              },
+              {
+                "dep_min": 315.0,
+                "travel_min": 5.82
+              },
+              {
+                "dep_min": 330.0,
+                "travel_min": 5.82
+              },
+              {
+                "dep_min": 345.0,
+                "travel_min": 5.82
+              },
+              {
+                "dep_min": 360.0,
+                "travel_min": 5.82
+              },
+              {
+                "dep_min": 375.0,
+                "travel_min": 5.82
+              },
+              {
+                "dep_min": 390.0,
+                "travel_min": 5.82
+              },
+              {
+                "dep_min": 405.0,
+                "travel_min": 5.82
+              },
+              {
+                "dep_min": 420.0,
+                "travel_min": 5.82
+              },
+              {
+                "dep_min": 435.0,
+                "travel_min": 5.82
+              },
+              {
+                "dep_min": 450.0,
+                "travel_min": 5.82
+              },
+              {
+                "dep_min": 465.0,
+                "travel_min": 5.82
+              },
+              {
+                "dep_min": 480.0,
+                "travel_min": 5.82
+              }
+            ]
+          },
+          "Donghae_Expwy_BukGN_to_GN": {
+            "n_edges": 56,
+            "length_km": 9.053,
+            "free_flow_min": 7.75,
+            "peak_min": 15.9,
+            "peak_multiplier": 2.052,
+            "max_edge_multiplier": 8.0,
+            "mean_interval_min": 15.53,
+            "peak_dep_s": 2400,
+            "earliest_fire_block_s": 0,
+            "first_congested_1_5x_s": 1200,
+            "first_congested_2x_s": 2100,
+            "congested_2x_duration_min": 450.0,
+            "path_fifo_ok": true,
+            "series_15m": [
+              {
+                "dep_min": 0.0,
+                "travel_min": 7.77
+              },
+              {
+                "dep_min": 15.0,
+                "travel_min": 10.48
+              },
+              {
+                "dep_min": 30.0,
+                "travel_min": 14.62
+              },
+              {
+                "dep_min": 45.0,
+                "travel_min": 15.9
+              },
+              {
+                "dep_min": 60.0,
+                "travel_min": 15.9
+              },
+              {
+                "dep_min": 75.0,
+                "travel_min": 15.9
+              },
+              {
+                "dep_min": 90.0,
+                "travel_min": 15.9
+              },
+              {
+                "dep_min": 105.0,
+                "travel_min": 15.9
+              },
+              {
+                "dep_min": 120.0,
+                "travel_min": 15.9
+              },
+              {
+                "dep_min": 135.0,
+                "travel_min": 15.9
+              },
+              {
+                "dep_min": 150.0,
+                "travel_min": 15.9
+              },
+              {
+                "dep_min": 165.0,
+                "travel_min": 15.9
+              },
+              {
+                "dep_min": 180.0,
+                "travel_min": 15.9
+              },
+              {
+                "dep_min": 195.0,
+                "travel_min": 15.9
+              },
+              {
+                "dep_min": 210.0,
+                "travel_min": 15.9
+              },
+              {
+                "dep_min": 225.0,
+                "travel_min": 15.9
+              },
+              {
+                "dep_min": 240.0,
+                "travel_min": 15.9
+              },
+              {
+                "dep_min": 255.0,
+                "travel_min": 15.9
+              },
+              {
+                "dep_min": 270.0,
+                "travel_min": 15.9
+              },
+              {
+                "dep_min": 285.0,
+                "travel_min": 15.9
+              },
+              {
+                "dep_min": 300.0,
+                "travel_min": 15.9
+              },
+              {
+                "dep_min": 315.0,
+                "travel_min": 15.9
+              },
+              {
+                "dep_min": 330.0,
+                "travel_min": 15.9
+              },
+              {
+                "dep_min": 345.0,
+                "travel_min": 15.9
+              },
+              {
+                "dep_min": 360.0,
+                "travel_min": 15.9
+              },
+              {
+                "dep_min": 375.0,
+                "travel_min": 15.9
+              },
+              {
+                "dep_min": 390.0,
+                "travel_min": 15.9
+              },
+              {
+                "dep_min": 405.0,
+                "travel_min": 15.9
+              },
+              {
+                "dep_min": 420.0,
+                "travel_min": 15.9
+              },
+              {
+                "dep_min": 435.0,
+                "travel_min": 15.9
+              },
+              {
+                "dep_min": 450.0,
+                "travel_min": 15.9
+              },
+              {
+                "dep_min": 465.0,
+                "travel_min": 15.9
+              },
+              {
+                "dep_min": 480.0,
+                "travel_min": 15.9
+              }
+            ]
+          }
+        }
+      },
+      {
+        "t_mob_s": 5400,
+        "occupancy": 2.6,
+        "dt_s": 15,
+        "n_cells": 115,
+        "n_steps": 1920,
+        "total_demand_vehicles": 5996.92,
+        "total_injected_vehicles": 4852.69,
+        "total_arrived_vehicles": 4112.31,
+        "total_remaining_vehicles": 740.38,
+        "fire_stranded_vehicles": 0.0,
+        "max_mass_conservation_rel_err": 1.0870397164726764e-14,
+        "spillback_junction_steps": 33252,
+        "spillback_cells_count": 58,
+        "max_density_ratio": 1.0,
+        "peak_network_queue_vehicles": 2004.55,
+        "peak_queue_time_s": 3960,
+        "mean_peak_multiplier_loaded": 6.811,
+        "max_travel_time_multiplier": 8.0,
+        "strict_fifo_ok": true,
+        "fifo_violations": 0,
+        "wall_s": 0.0543,
+        "onset_score": {
+          "n_matched": 1,
+          "mae_min": 15.0,
+          "rmse_min": 15.0,
+          "bias_min": -15.0,
+          "rows": [
+            {
+              "corridor": "Route7_Gyeongpo_to_South",
+              "observed_onset_min": 30.0,
+              "simulated_onset_min": 15.0,
+              "signed_err_min": -15.0,
+              "abs_err_min": 15.0,
+              "peak_multiplier": 3.143,
+              "source": "2023-04-11 ~09:00 KST National Route 7 blocked both directions near Jeumu overpass - Gyeongpo (Kangwon Ilbo / news reports)."
+            }
+          ]
+        },
+        "corridors": {
+          "Route7_Gyeongpo_to_South": {
+            "n_edges": 39,
+            "length_km": 7.471,
+            "free_flow_min": 8.98,
+            "peak_min": 28.23,
+            "peak_multiplier": 3.143,
+            "max_edge_multiplier": 7.5,
+            "mean_interval_min": 13.79,
+            "peak_dep_s": 5100,
+            "earliest_fire_block_s": 16408,
+            "first_congested_1_5x_s": 900,
+            "first_congested_2x_s": 1200,
+            "congested_2x_duration_min": 130.0,
+            "path_fifo_ok": true
+          },
+          "Route7_South_to_Gyeongpo": {
+            "n_edges": 38,
+            "length_km": 7.466,
+            "free_flow_min": 9.0,
+            "peak_min": 28.35,
+            "peak_multiplier": 3.15,
+            "max_edge_multiplier": 7.5,
+            "mean_interval_min": 13.95,
+            "peak_dep_s": 3900,
+            "earliest_fire_block_s": 16400,
+            "first_congested_1_5x_s": 900,
+            "first_congested_2x_s": 900,
+            "congested_2x_duration_min": 130.0,
+            "path_fifo_ok": true
+          },
+          "Gyeongpo_to_IceArena": {
+            "n_edges": 14,
+            "length_km": 3.848,
+            "free_flow_min": 4.62,
+            "peak_min": 23.68,
+            "peak_multiplier": 5.13,
+            "max_edge_multiplier": 7.538,
+            "mean_interval_min": 8.96,
+            "peak_dep_s": 1800,
+            "earliest_fire_block_s": null,
+            "first_congested_1_5x_s": 900,
+            "first_congested_2x_s": 900,
+            "congested_2x_duration_min": 120.0,
+            "path_fifo_ok": true
+          },
+          "Haean_ro_coastal_SB": {
+            "n_edges": 35,
+            "length_km": 5.914,
+            "free_flow_min": 7.17,
+            "peak_min": 8.45,
+            "peak_multiplier": 1.179,
+            "max_edge_multiplier": 7.333,
+            "mean_interval_min": 7.33,
+            "peak_dep_s": 3000,
+            "earliest_fire_block_s": null,
+            "first_congested_1_5x_s": null,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "Nangok_to_GangneungIC": {
+            "n_edges": 44,
+            "length_km": 6.218,
+            "free_flow_min": 5.5,
+            "peak_min": 5.82,
+            "peak_multiplier": 1.058,
+            "max_edge_multiplier": 7.333,
+            "mean_interval_min": 5.81,
+            "peak_dep_s": 600,
+            "earliest_fire_block_s": 0,
+            "first_congested_1_5x_s": null,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "Donghae_Expwy_BukGN_to_GN": {
+            "n_edges": 56,
+            "length_km": 9.053,
+            "free_flow_min": 7.75,
+            "peak_min": 15.9,
+            "peak_multiplier": 2.052,
+            "max_edge_multiplier": 8.0,
+            "mean_interval_min": 15.51,
+            "peak_dep_s": 2400,
+            "earliest_fire_block_s": 0,
+            "first_congested_1_5x_s": 1500,
+            "first_congested_2x_s": 2400,
+            "congested_2x_duration_min": 445.0,
+            "path_fifo_ok": true
+          }
+        }
+      }
+    ],
+    "best_config": {
+      "t_mob_s": 5400,
+      "occupancy": 2.2,
+      "total_demand_vehicles": 7087.27,
+      "peak_network_queue_vehicles": 2690.41,
+      "fire_stranded_vehicles": 0.0,
+      "max_travel_time_multiplier": 8.0,
+      "max_mass_conservation_rel_err": 5.391947665262352e-15,
+      "onset_score": {
+        "n_matched": 1,
+        "mae_min": 15.0,
+        "rmse_min": 15.0,
+        "bias_min": -15.0,
+        "rows": [
+          {
+            "corridor": "Route7_Gyeongpo_to_South",
+            "observed_onset_min": 30.0,
+            "simulated_onset_min": 15.0,
+            "signed_err_min": -15.0,
+            "abs_err_min": 15.0,
+            "peak_multiplier": 3.343,
+            "source": "2023-04-11 ~09:00 KST National Route 7 blocked both directions near Jeumu overpass - Gyeongpo (Kangwon Ilbo / news reports)."
+          }
+        ]
+      },
+      "travel_time_mae_min": null,
+      "travel_time_rmse_min": null
+    },
+    "benchmark_metric_type": "documented_blockage_onset_only",
+    "benchmarks": [
+      {
+        "id": "GN_R7_JEUMU",
+        "corridor": "Route7_Gyeongpo_to_South",
+        "name": "National Route 7 Jeumu overpass - Gyeongpo (~5 km, both directions)",
+        "lon": 128.892,
+        "lat": 37.793,
+        "observed_kst": "2023-04-11 09:00",
+        "observed_onset_min_since_start": 30.0,
+        "source": "2023-04-11 ~09:00 KST National Route 7 blocked both directions near Jeumu overpass - Gyeongpo (Kangwon Ilbo / news reports)."
+      }
+    ]
+  },
+  "fleet_comparison": {
+    "executed": true,
+    "config": {
+      "F": 4,
+      "C_van": 8,
+      "tau_load": 600,
+      "shelter_constrained": false,
+      "K": 0
+    },
+    "proxy_ctm": {
+      "t_mob_s": 3600,
+      "occupancy": 2.2,
+      "total_demand_residents": 816,
+      "residents_transported": 552,
+      "demand_served_frac": 0.6765,
+      "certified_pickups": 69,
+      "trips_completed": 69,
+      "villages_served": 55,
+      "ctm_total_demand_vehicles": 5809.09,
+      "ctm_peak_queue_vehicles": 2345.22,
+      "ctm_fire_stranded_vehicles": 0.0,
+      "ctm_arrived_vehicles": 4009.09,
+      "ctm_mass_err": 1.429205959928887e-14,
+      "fleet_wall_s": 0.247
+    },
+    "real_calibrated_ctm_proxy_demand": {
+      "t_mob_s": 5400,
+      "occupancy": 2.2,
+      "total_demand_residents": 816,
+      "residents_transported": 524,
+      "demand_served_frac": 0.6422,
+      "certified_pickups": 66,
+      "trips_completed": 66,
+      "villages_served": 52,
+      "ctm_total_demand_vehicles": 7087.27,
+      "ctm_peak_queue_vehicles": 2690.41,
+      "ctm_fire_stranded_vehicles": 0.0,
+      "ctm_arrived_vehicles": 4860.0,
+      "ctm_mass_err": 5.391947665262352e-15,
+      "fleet_wall_s": 0.258
+    },
+    "real_calibrated_ctm": {
+      "t_mob_s": 5400,
+      "occupancy": 2.2,
+      "total_demand_residents": 400,
+      "residents_transported": 311,
+      "demand_served_frac": 0.7775,
+      "certified_pickups": 53,
+      "trips_completed": 53,
+      "villages_served": 53,
+      "ctm_total_demand_vehicles": 7087.27,
+      "ctm_peak_queue_vehicles": 2690.41,
+      "ctm_fire_stranded_vehicles": 0.0,
+      "ctm_arrived_vehicles": 4860.0,
+      "ctm_mass_err": 5.391947665262352e-15,
+      "fleet_wall_s": 0.151
+    },
+    "notes": "Compares flat 180-pop proxy vs. published-summary calibrated CTM."
+  },
+  "pass4_v3_comparison": {
+    "vh_default_m_primary": 15.0,
+    "legacy": {
+      "CIV": {
+        "n_eval": 1824,
+        "blocked_count": 289,
+        "blocked_rate": 0.1584,
+        "human_review_count": 6,
+        "avoid_band_050_070_count": 3,
+        "mean_p_passable": 0.8423
+      },
+      "VAN": {
+        "n_eval": 1824,
+        "blocked_count": 277,
+        "blocked_rate": 0.1519,
+        "human_review_count": 2,
+        "avoid_band_050_070_count": 5,
+        "mean_p_passable": 0.8464
+      },
+      "ENG": {
+        "n_eval": 1824,
+        "blocked_count": 274,
+        "blocked_rate": 0.1502,
+        "human_review_count": 2,
+        "avoid_band_050_070_count": 2,
+        "mean_p_passable": 0.8486
+      }
+    },
+    "g4_physical": {
+      "CIV": {
+        "n_eval": 1824,
+        "blocked_count": 293,
+        "blocked_rate": 0.1606,
+        "human_review_count": 5,
+        "avoid_band_050_070_count": 2,
+        "mean_p_passable": 0.8401
+      },
+      "VAN": {
+        "n_eval": 1824,
+        "blocked_count": 277,
+        "blocked_rate": 0.1519,
+        "human_review_count": 6,
+        "avoid_band_050_070_count": 6,
+        "mean_p_passable": 0.8456
+      },
+      "ENG": {
+        "n_eval": 1824,
+        "blocked_count": 277,
+        "blocked_rate": 0.1519,
+        "human_review_count": 1,
+        "avoid_band_050_070_count": 0,
+        "mean_p_passable": 0.8474
+      }
+    },
+    "deltas": {
+      "CIV": {
+        "blocked_diff": 4,
+        "blocked_rate_diff": 0.0022,
+        "human_review_diff": -1,
+        "flips_open_to_blocked": 4,
+        "flips_blocked_to_open": 0
+      },
+      "VAN": {
+        "blocked_diff": 0,
+        "blocked_rate_diff": 0.0,
+        "human_review_diff": 4,
+        "flips_open_to_blocked": 0,
+        "flips_blocked_to_open": 0
+      },
+      "ENG": {
+        "blocked_diff": 3,
+        "blocked_rate_diff": 0.0016,
+        "human_review_diff": -1,
+        "flips_open_to_blocked": 3,
+        "flips_blocked_to_open": 0
+      }
+    },
+    "sensitivity_vh6m": {
+      "legacy": {
+        "CIV": {
+          "n_eval": 1824,
+          "blocked_count": 287,
+          "blocked_rate": 0.1573,
+          "human_review_count": 3,
+          "avoid_band_050_070_count": 0,
+          "mean_p_passable": 0.8444
+        },
+        "VAN": {
+          "n_eval": 1824,
+          "blocked_count": 276,
+          "blocked_rate": 0.1513,
+          "human_review_count": 2,
+          "avoid_band_050_070_count": 5,
+          "mean_p_passable": 0.8472
+        },
+        "ENG": {
+          "n_eval": 1824,
+          "blocked_count": 274,
+          "blocked_rate": 0.1502,
+          "human_review_count": 0,
+          "avoid_band_050_070_count": 2,
+          "mean_p_passable": 0.8489
+        }
+      },
+      "g4_physical": {
+        "CIV": {
+          "n_eval": 1824,
+          "blocked_count": 293,
+          "blocked_rate": 0.1606,
+          "human_review_count": 5,
+          "avoid_band_050_070_count": 2,
+          "mean_p_passable": 0.8403
+        },
+        "VAN": {
+          "n_eval": 1824,
+          "blocked_count": 277,
+          "blocked_rate": 0.1519,
+          "human_review_count": 6,
+          "avoid_band_050_070_count": 6,
+          "mean_p_passable": 0.8456
+        },
+        "ENG": {
+          "n_eval": 1824,
+          "blocked_count": 277,
+          "blocked_rate": 0.1519,
+          "human_review_count": 1,
+          "avoid_band_050_070_count": 0,
+          "mean_p_passable": 0.8474
+        }
+      },
+      "deltas": {
+        "CIV": {
+          "blocked_diff": 6,
+          "blocked_rate_diff": 0.0033,
+          "human_review_diff": 2,
+          "flips_open_to_blocked": 6,
+          "flips_blocked_to_open": 0
+        },
+        "VAN": {
+          "blocked_diff": 1,
+          "blocked_rate_diff": 0.0005,
+          "human_review_diff": 4,
+          "flips_open_to_blocked": 1,
+          "flips_blocked_to_open": 0
+        },
+        "ENG": {
+          "blocked_diff": 3,
+          "blocked_rate_diff": 0.0016,
+          "human_review_diff": 1,
+          "flips_open_to_blocked": 3,
+          "flips_blocked_to_open": 0
+        }
+      }
+    },
+    "by_corridor_or_event": [
+      {
+        "id": "GN_R7_JEUMU",
+        "name": "National Route 7 Jeumu overpass - Gyeongpo (~5 km, both directions)",
+        "observed_kst": "2023-04-11 09:00",
+        "wind_gust_ms": 29.1,
+        "n_causal_fire_obs": 1,
+        "n_causal_fire_obs_all_prior": 1,
+        "latest_causal_fire_age_min": 30.0,
+        "source": "2023-04-11 ~09:00 KST National Route 7 blocked both directions near Jeumu overpass - Gyeongpo (Kangwon Ilbo / news reports).",
+        "CIV_legacy_blocked": true,
+        "CIV_g4_blocked": true,
+        "CIV_g4_p": 0.0,
+        "CIV_telemetry_obs": true,
+        "VAN_legacy_blocked": true,
+        "VAN_g4_blocked": true,
+        "VAN_g4_p": 0.0,
+        "VAN_telemetry_obs": true,
+        "ENG_legacy_blocked": true,
+        "ENG_g4_blocked": true,
+        "ENG_g4_p": 0.0002,
+        "ENG_telemetry_obs": true
+      }
+    ],
+    "notes": "Evaluated 114 sampled corridor segments across 8 h (vh=15 m pine default + vh=6 m coastal sensitivity) using 11 VIIRS 375 m detections, official KFS ignition anchor(s), ERA5 gusts, and flat terrain (no DEM)."
+  },
+  "limitations": [
+    "No machine-readable KOSIS/MOIS sub-municipal CSV or DEM raster locally bundled for this fire; published eup/myeon/dong summaries and flat terrain are used (logged in NEEDS.md).",
+    "KMA ASOS station observations (HTTP 401 without KMA_APIHUB_AUTH_KEY) are substituted with Open-Meteo ERA5 ~25 km hourly reanalysis.",
+    "Polar VIIRS passes have multi-hour gaps (notably Gangneung 2023-04-11: ignition 08:30 KST, first VIIRS pass 13:04 KST = 4.5 h gap; no Himawari AHI archive ingested here).",
+    "No historical KEC/ITS VDS speed/volume dataset or GPS evacuation travel times exist locally for this event (logged in NEEDS.md); travel_time_mae_min=null."
+  ]
+}

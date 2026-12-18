@@ -1,0 +1,275 @@
+{
+  "source": "US Census Bureau ACS 2024 5-year (2020-2024) via Census Reporter public API",
+  "vintage": "acs2024_5yr",
+  "release": {
+    "id": "acs2024_5yr",
+    "name": "ACS 2024 5-year",
+    "years": "2020-2024"
+  },
+  "retrieved_utc": "2026-12-17T17:02:55Z",
+  "n_batches": 1,
+  "n_tracts_requested": 26,
+  "n_tracts_returned": 26,
+  "tracts": {
+    "06037139703": {
+      "geoid": "06037139703",
+      "name": "Census Tract 1397.03, Los Angeles, CA",
+      "pop_total": 2663,
+      "elderly_65_plus": 718,
+      "disability_pop": 251,
+      "disability_universe": 2662,
+      "occupied_households": 940,
+      "zero_vehicle_households": 13
+    },
+    "06037139704": {
+      "geoid": "06037139704",
+      "name": "Census Tract 1397.04, Los Angeles, CA",
+      "pop_total": 2752,
+      "elderly_65_plus": 574,
+      "disability_pop": 125,
+      "disability_universe": 2752,
+      "occupied_households": 1029,
+      "zero_vehicle_households": 59
+    },
+    "06037139705": {
+      "geoid": "06037139705",
+      "name": "Census Tract 1397.05, Los Angeles, CA",
+      "pop_total": 3777,
+      "elderly_65_plus": 1072,
+      "disability_pop": 386,
+      "disability_universe": 3777,
+      "occupied_households": 1257,
+      "zero_vehicle_households": 39
+    },
+    "06037139802": {
+      "geoid": "06037139802",
+      "name": "Census Tract 1398.02, Los Angeles, CA",
+      "pop_total": 3528,
+      "elderly_65_plus": 840,
+      "disability_pop": 335,
+      "disability_universe": 3528,
+      "occupied_households": 1305,
+      "zero_vehicle_households": 0
+    },
+    "06037262301": {
+      "geoid": "06037262301",
+      "name": "Census Tract 2623.01, Los Angeles, CA",
+      "pop_total": 2988,
+      "elderly_65_plus": 585,
+      "disability_pop": 233,
+      "disability_universe": 2988,
+      "occupied_households": 865,
+      "zero_vehicle_households": 9
+    },
+    "06037262302": {
+      "geoid": "06037262302",
+      "name": "Census Tract 2623.02, Los Angeles, CA",
+      "pop_total": 2973,
+      "elderly_65_plus": 939,
+      "disability_pop": 217,
+      "disability_universe": 2973,
+      "occupied_households": 1292,
+      "zero_vehicle_households": 28
+    },
+    "06037262303": {
+      "geoid": "06037262303",
+      "name": "Census Tract 2623.03, Los Angeles, CA",
+      "pop_total": 2953,
+      "elderly_65_plus": 645,
+      "disability_pop": 197,
+      "disability_universe": 2953,
+      "occupied_households": 1028,
+      "zero_vehicle_households": 3
+    },
+    "06037262400": {
+      "geoid": "06037262400",
+      "name": "Census Tract 2624, Los Angeles, CA",
+      "pop_total": 2816,
+      "elderly_65_plus": 988,
+      "disability_pop": 187,
+      "disability_universe": 2816,
+      "occupied_households": 1074,
+      "zero_vehicle_households": 0
+    },
+    "06037262501": {
+      "geoid": "06037262501",
+      "name": "Census Tract 2625.01, Los Angeles, CA",
+      "pop_total": 3711,
+      "elderly_65_plus": 734,
+      "disability_pop": 191,
+      "disability_universe": 3711,
+      "occupied_households": 1346,
+      "zero_vehicle_households": 17
+    },
+    "06037262601": {
+      "geoid": "06037262601",
+      "name": "Census Tract 2626.01, Los Angeles, CA",
+      "pop_total": 3446,
+      "elderly_65_plus": 853,
+      "disability_pop": 107,
+      "disability_universe": 3446,
+      "occupied_households": 1284,
+      "zero_vehicle_households": 12
+    },
+    "06037262604": {
+      "geoid": "06037262604",
+      "name": "Census Tract 2626.04, Los Angeles, CA",
+      "pop_total": 6106,
+      "elderly_65_plus": 1630,
+      "disability_pop": 451,
+      "disability_universe": 6106,
+      "occupied_households": 2266,
+      "zero_vehicle_households": 61
+    },
+    "06037262704": {
+      "geoid": "06037262704",
+      "name": "Census Tract 2627.04, Los Angeles, CA",
+      "pop_total": 3481,
+      "elderly_65_plus": 792,
+      "disability_pop": 353,
+      "disability_universe": 3481,
+      "occupied_households": 1574,
+      "zero_vehicle_households": 74
+    },
+    "06037262706": {
+      "geoid": "06037262706",
+      "name": "Census Tract 2627.06, Los Angeles, CA",
+      "pop_total": 3292,
+      "elderly_65_plus": 805,
+      "disability_pop": 219,
+      "disability_universe": 3292,
+      "occupied_households": 1349,
+      "zero_vehicle_households": 44
+    },
+    "06037262802": {
+      "geoid": "06037262802",
+      "name": "Census Tract 2628.02, Los Angeles, CA",
+      "pop_total": 3522,
+      "elderly_65_plus": 1244,
+      "disability_pop": 242,
+      "disability_universe": 3522,
+      "occupied_households": 1558,
+      "zero_vehicle_households": 44
+    },
+    "06037264000": {
+      "geoid": "06037264000",
+      "name": "Census Tract 2640, Los Angeles, CA",
+      "pop_total": 3145,
+      "elderly_65_plus": 833,
+      "disability_pop": 205,
+      "disability_universe": 3145,
+      "occupied_households": 1303,
+      "zero_vehicle_households": 10
+    },
+    "06037264305": {
+      "geoid": "06037264305",
+      "name": "Census Tract 2643.05, Los Angeles, CA",
+      "pop_total": 4518,
+      "elderly_65_plus": 852,
+      "disability_pop": 358,
+      "disability_universe": 4518,
+      "occupied_households": 1813,
+      "zero_vehicle_households": 65
+    },
+    "06037701201": {
+      "geoid": "06037701201",
+      "name": "Census Tract 7012.01, Los Angeles, CA",
+      "pop_total": 3730,
+      "elderly_65_plus": 1135,
+      "disability_pop": 256,
+      "disability_universe": 3730,
+      "occupied_households": 1549,
+      "zero_vehicle_households": 62
+    },
+    "06037701302": {
+      "geoid": "06037701302",
+      "name": "Census Tract 7013.02, Los Angeles, CA",
+      "pop_total": 4789,
+      "elderly_65_plus": 789,
+      "disability_pop": 508,
+      "disability_universe": 4789,
+      "occupied_households": 2812,
+      "zero_vehicle_households": 251
+    },
+    "06037701304": {
+      "geoid": "06037701304",
+      "name": "Census Tract 7013.04, Los Angeles, CA",
+      "pop_total": 5965,
+      "elderly_65_plus": 1224,
+      "disability_pop": 446,
+      "disability_universe": 5965,
+      "occupied_households": 2811,
+      "zero_vehicle_households": 105
+    },
+    "06037701402": {
+      "geoid": "06037701402",
+      "name": "Census Tract 7014.02, Los Angeles, CA",
+      "pop_total": 5975,
+      "elderly_65_plus": 1231,
+      "disability_pop": 792,
+      "disability_universe": 5905,
+      "occupied_households": 3743,
+      "zero_vehicle_households": 790
+    },
+    "06037800103": {
+      "geoid": "06037800103",
+      "name": "Census Tract 8001.03, Los Angeles, CA",
+      "pop_total": 3818,
+      "elderly_65_plus": 721,
+      "disability_pop": 362,
+      "disability_universe": 3818,
+      "occupied_households": 1157,
+      "zero_vehicle_households": 14
+    },
+    "06037800104": {
+      "geoid": "06037800104",
+      "name": "Census Tract 8001.04, Los Angeles, CA",
+      "pop_total": 3728,
+      "elderly_65_plus": 801,
+      "disability_pop": 291,
+      "disability_universe": 3728,
+      "occupied_households": 1454,
+      "zero_vehicle_households": 11
+    },
+    "06037800202": {
+      "geoid": "06037800202",
+      "name": "Census Tract 8002.02, Los Angeles, CA",
+      "pop_total": 5912,
+      "elderly_65_plus": 1057,
+      "disability_pop": 415,
+      "disability_universe": 5912,
+      "occupied_households": 1921,
+      "zero_vehicle_households": 19
+    },
+    "06037800504": {
+      "geoid": "06037800504",
+      "name": "Census Tract 8005.04, Los Angeles, CA",
+      "pop_total": 2049,
+      "elderly_65_plus": 659,
+      "disability_pop": 85,
+      "disability_universe": 2049,
+      "occupied_households": 931,
+      "zero_vehicle_households": 31
+    },
+    "06037800506": {
+      "geoid": "06037800506",
+      "name": "Census Tract 8005.06, Los Angeles, CA",
+      "pop_total": 2987,
+      "elderly_65_plus": 956,
+      "disability_pop": 190,
+      "disability_universe": 2987,
+      "occupied_households": 1296,
+      "zero_vehicle_households": 24
+    },
+    "06037980019": {
+      "geoid": "06037980019",
+      "name": "Census Tract 9800.19, Los Angeles, CA",
+      "pop_total": 133,
+      "elderly_65_plus": 25,
+      "disability_pop": 7,
+      "disability_universe": 133,
+      "occupied_households": 61,
+      "zero_vehicle_households": 6
+    }
+  }
+}

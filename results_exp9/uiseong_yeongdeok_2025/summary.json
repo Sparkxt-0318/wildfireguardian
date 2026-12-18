@@ -1,0 +1,5125 @@
+{
+  "schema_version": "exp9.v1",
+  "fire_id": "uiseong_yeongdeok_2025",
+  "display_name": "Uiseong-Andong & Yeongdeok 2025 (North Gyeongsang, KR)",
+  "region": "KR",
+  "event_date_local": "2025-03-25",
+  "local_tz": "Asia/Seoul (KST, UTC+9)",
+  "generated_utc": "2026-12-17T17:10:01Z",
+  "wall_s": 8.06,
+  "model_output_disclaimer": "All CTM travel times, queue metrics, PASS-4 v3 passability statuses, and fleet dispatch counts are model outputs on reconstructed fire timing in simulated scenarios. They are separated from real observed inputs and documented historical benchmarks, and are not claims about what happened to real people or counterfactual outcomes.",
+  "data_provenance": {
+    "real_inputs": [
+      "HRSL high-resolution population (population.csv, Uiseong 84 origins + Yeongdeok 90 origins, read-only)",
+      "MOIS 65+ elderly resident counts (per_place_real.csv, read-only)",
+      "KMA ASOS hourly wind + gusts (kma_asos_hourly.json, exact stations 136 Andong, 276 Cheongsong, 277 Yeongdeok, 278 Uiseong)",
+      "Choi 375 m arrival-time raster (KFS_01_pswt_ok_toa.tif, read-only) & VIIRS/MODIS/AHI fire_discs.json",
+      "KEC Dataset 148 15-min VDS derived blockage-run tables (vds2_summary.json, vds2_vs_official_events.csv, 70 conzones with data)",
+      "Official KEC expressway blockage notices (kec_official_closure_events.csv) & kcf-roadcut RD1-RD12 validation table",
+      "OSM road graphs for uiseong_andong_2025 (23,158 nodes) and yeongdeok_2025 (56,369 nodes) + KoreaTerrainDEM"
+    ],
+    "proxy_or_modeled_inputs": [
+      "CTM lane counts, saturation flow, logistic S-curve departures, and 7.5x crawl-speed cap (frozen src/ctm_traffic.py)",
+      "Assisted-pickup resident demand derived from MOIS 65+ (12% or 20% capped at 24 for care facilities in frozen src/data_loader.py)",
+      "Single-wave CTM run on Uiseong-Andong 14:00 KST (8 h); Yeongdeok evaluated in PASS-4 v3 + demographic totals (Route 7)"
+    ],
+    "gated_or_missing_in_needs": [
+      "EX_API_KEY for live https://data.ex.co.kr/openapi/trafficapi/trafficAll (returned HTTP 400 / key-gated; raw 212 MB March 2025 VDS CSV not stored on disk, derived tables used instead)",
+      "Korea ITS https://openapi.its.go.kr:9443/trafficInfo is real-time only (no historical 2025-03-25..26 archive)",
+      "Per-vehicle GPS speed/travel-time traces for 2025-03-25..26 expressway evacuation"
+    ],
+    "probes": {
+      "korea_ex_openapi": {
+        "url": "https://data.ex.co.kr/openapi/trafficapi/trafficAll",
+        "http_status": 200,
+        "final_url": "https://data.ex.co.kr/openapi/trafficapi/trafficAll",
+        "historical_2025_03_25_available": false,
+        "snippet": "{\"count\":72,\"trafficAll\":[{\"tmType\":\"1\",\"exDivCode\":\"00\",\"exDivName\":\"도공\",\"tmName\":\"1시간\",\"tcsType\":\"1\",\"tcsName\":\"TCS\",\"carType\":\"1\",\"trafficAmout\":\"2244\",\"sumTm\":\"00\",\"sumDate\":\"2",
+        "note": "Key-gated / request blocked without registered EX_API_KEY; historical 2025-03-25..26 speed/volume requires data.ex.co.kr batch download (dataset 148 15-min VDS)."
+      },
+      "korea_its_openapi": {
+        "url": "https://openapi.its.go.kr:9443/trafficInfo",
+        "http_status": 200,
+        "final_url": "https://openapi.its.go.kr:9443/trafficInfo",
+        "historical_2025_03_25_available": false,
+        "snippet": "<?xml version='1.0' encoding='UTF-8'?>\r <response>\r     <header>\r         <resultCode>0</resultCode>\r         <resultMsg>SUCCESS</resultMsg>\r     </header>\r     <body>\r         <to",
+        "note": "Real-time link traffic feed only (apiKey=test returns 20-item sample); does not serve historical 2025-03-25..26 archive. Local derived KEC 15-min VDS tables used instead."
+      }
+    },
+    "files": [
+      "data_exp9/uiseong_yeongdeok_2025/api_probes_and_vds_summary.json"
+    ]
+  },
+  "network_stats": {
+    "n_nodes": 23158,
+    "n_edges": 43826,
+    "crs": "EPSG:5179",
+    "n_origins": 84,
+    "n_shelters": 12,
+    "key_corridors_found": [
+      "SeosanYeongdeok_Exp30_EB",
+      "SeosanYeongdeok_Exp30_WB",
+      "Jungang_Exp55_NB",
+      "Jungang_Exp55_SB",
+      "National_Route5_NB",
+      "National_Route34_EB",
+      "National_Route28_WB"
+    ],
+    "corridor_geometry": {
+      "SeosanYeongdeok_Exp30_EB": {
+        "ref": "30",
+        "n_edges": 153,
+        "length_km": 27.376,
+        "free_flow_min": 42.32
+      },
+      "SeosanYeongdeok_Exp30_WB": {
+        "ref": "30",
+        "n_edges": 154,
+        "length_km": 27.363,
+        "free_flow_min": 42.35
+      },
+      "Jungang_Exp55_NB": {
+        "ref": "55",
+        "n_edges": 281,
+        "length_km": 27.914,
+        "free_flow_min": 44.13
+      },
+      "Jungang_Exp55_SB": {
+        "ref": "55",
+        "n_edges": 278,
+        "length_km": 27.912,
+        "free_flow_min": 44.33
+      },
+      "National_Route5_NB": {
+        "ref": "5",
+        "n_edges": 298,
+        "length_km": 26.698,
+        "free_flow_min": 42.67
+      },
+      "National_Route34_EB": {
+        "ref": "34",
+        "n_edges": 96,
+        "length_km": 7.083,
+        "free_flow_min": 11.37
+      },
+      "National_Route28_WB": {
+        "ref": "28",
+        "n_edges": 37,
+        "length_km": 4.068,
+        "free_flow_min": 6.4
+      }
+    },
+    "yeongdeok_graph_ref": {
+      "n_nodes": 56369,
+      "n_edges": 111924,
+      "route7_sampled_cells": 35
+    }
+  },
+  "demographics": {
+    "source": "HRSL Voronoi 2 km + MOIS 65+ elderly counts (wildfireguardian-forecast, read-only)",
+    "is_real_data": true,
+    "proxy_total_pop": 15120.0,
+    "real_total_pop": 47422.9,
+    "elderly_65_plus": 10388.1,
+    "disability_pop": null,
+    "zero_vehicle_households": null,
+    "occupied_households": null,
+    "conservation_rel_err": 0.0,
+    "details": {
+      "uiseong_andong_84_origins": {
+        "pop_hrsl": 47422.9,
+        "residents65_mois": 10388.1
+      },
+      "yeongdeok_90_origins_ref": {
+        "n_origins": 90,
+        "pop_hrsl": 22804.1,
+        "residents65_mois": 12166.71
+      },
+      "combined_two_regions_pop_hrsl": 70227.0,
+      "note": "Disability and zero-vehicle household counts are not bundled in the MOIS CSV and remain null (not fabricated)."
+    }
+  },
+  "ctm_calibration": {
+    "snapshot_label": "2025-03-25 14:00 KST (Choi 375 m raster, H = 8 h)",
+    "horizon_s": 28800,
+    "dt_s": 15,
+    "knot_step_s": 300,
+    "max_mass_conservation_rel_err_all": 1.901830975218972e-14,
+    "all_strictly_fifo": true,
+    "proxy_baseline": {
+      "t_mob_s": 3600,
+      "occupancy": 2.2,
+      "dt_s": 15,
+      "n_cells": 820,
+      "n_steps": 1920,
+      "total_demand_vehicles": 6872.73,
+      "total_injected_vehicles": 4581.82,
+      "total_arrived_vehicles": 3567.19,
+      "total_remaining_vehicles": 1014.63,
+      "fire_stranded_vehicles": 847.49,
+      "max_mass_conservation_rel_err": 3.7715157275901185e-15,
+      "spillback_junction_steps": 26533,
+      "spillback_cells_count": 52,
+      "max_density_ratio": 1.0,
+      "peak_network_queue_vehicles": 1426.88,
+      "peak_queue_time_s": 3390,
+      "mean_peak_multiplier_loaded": 6.218,
+      "max_travel_time_multiplier": 8.0,
+      "strict_fifo_ok": true,
+      "fifo_violations": 0,
+      "wall_s": 0.3414,
+      "corridors": {
+        "SeosanYeongdeok_Exp30_EB": {
+          "n_edges": 153,
+          "length_km": 27.376,
+          "free_flow_min": 42.32,
+          "peak_min": 42.32,
+          "peak_multiplier": 1.0,
+          "max_edge_multiplier": 1.0,
+          "mean_interval_min": 42.32,
+          "peak_dep_s": 0,
+          "earliest_fire_block_s": 0,
+          "first_congested_1_5x_s": null,
+          "first_congested_2x_s": null,
+          "congested_2x_duration_min": 0.0,
+          "path_fifo_ok": true,
+          "series_15m": [
+            {
+              "dep_min": 0.0,
+              "travel_min": 42.32
+            },
+            {
+              "dep_min": 15.0,
+              "travel_min": 42.32
+            },
+            {
+              "dep_min": 30.0,
+              "travel_min": 42.32
+            },
+            {
+              "dep_min": 45.0,
+              "travel_min": 42.32
+            },
+            {
+              "dep_min": 60.0,
+              "travel_min": 42.32
+            },
+            {
+              "dep_min": 75.0,
+              "travel_min": 42.32
+            },
+            {
+              "dep_min": 90.0,
+              "travel_min": 42.32
+            },
+            {
+              "dep_min": 105.0,
+              "travel_min": 42.32
+            },
+            {
+              "dep_min": 120.0,
+              "travel_min": 42.32
+            },
+            {
+              "dep_min": 135.0,
+              "travel_min": 42.32
+            },
+            {
+              "dep_min": 150.0,
+              "travel_min": 42.32
+            },
+            {
+              "dep_min": 165.0,
+              "travel_min": 42.32
+            },
+            {
+              "dep_min": 180.0,
+              "travel_min": 42.32
+            },
+            {
+              "dep_min": 195.0,
+              "travel_min": 42.32
+            },
+            {
+              "dep_min": 210.0,
+              "travel_min": 42.32
+            },
+            {
+              "dep_min": 225.0,
+              "travel_min": 42.32
+            },
+            {
+              "dep_min": 240.0,
+              "travel_min": 42.32
+            },
+            {
+              "dep_min": 255.0,
+              "travel_min": 42.32
+            },
+            {
+              "dep_min": 270.0,
+              "travel_min": 42.32
+            },
+            {
+              "dep_min": 285.0,
+              "travel_min": 42.32
+            },
+            {
+              "dep_min": 300.0,
+              "travel_min": 42.32
+            },
+            {
+              "dep_min": 315.0,
+              "travel_min": 42.32
+            },
+            {
+              "dep_min": 330.0,
+              "travel_min": 42.32
+            },
+            {
+              "dep_min": 345.0,
+              "travel_min": 42.32
+            },
+            {
+              "dep_min": 360.0,
+              "travel_min": 42.32
+            },
+            {
+              "dep_min": 375.0,
+              "travel_min": 42.32
+            },
+            {
+              "dep_min": 390.0,
+              "travel_min": 42.32
+            },
+            {
+              "dep_min": 405.0,
+              "travel_min": 42.32
+            },
+            {
+              "dep_min": 420.0,
+              "travel_min": 42.32
+            },
+            {
+              "dep_min": 435.0,
+              "travel_min": 42.32
+            },
+            {
+              "dep_min": 450.0,
+              "travel_min": 42.32
+            },
+            {
+              "dep_min": 465.0,
+              "travel_min": 42.32
+            },
+            {
+              "dep_min": 480.0,
+              "travel_min": 42.32
+            }
+          ]
+        },
+        "SeosanYeongdeok_Exp30_WB": {
+          "n_edges": 154,
+          "length_km": 27.363,
+          "free_flow_min": 42.35,
+          "peak_min": 42.35,
+          "peak_multiplier": 1.0,
+          "max_edge_multiplier": 1.0,
+          "mean_interval_min": 42.35,
+          "peak_dep_s": 0,
+          "earliest_fire_block_s": 0,
+          "first_congested_1_5x_s": null,
+          "first_congested_2x_s": null,
+          "congested_2x_duration_min": 0.0,
+          "path_fifo_ok": true,
+          "series_15m": [
+            {
+              "dep_min": 0.0,
+              "travel_min": 42.35
+            },
+            {
+              "dep_min": 15.0,
+              "travel_min": 42.35
+            },
+            {
+              "dep_min": 30.0,
+              "travel_min": 42.35
+            },
+            {
+              "dep_min": 45.0,
+              "travel_min": 42.35
+            },
+            {
+              "dep_min": 60.0,
+              "travel_min": 42.35
+            },
+            {
+              "dep_min": 75.0,
+              "travel_min": 42.35
+            },
+            {
+              "dep_min": 90.0,
+              "travel_min": 42.35
+            },
+            {
+              "dep_min": 105.0,
+              "travel_min": 42.35
+            },
+            {
+              "dep_min": 120.0,
+              "travel_min": 42.35
+            },
+            {
+              "dep_min": 135.0,
+              "travel_min": 42.35
+            },
+            {
+              "dep_min": 150.0,
+              "travel_min": 42.35
+            },
+            {
+              "dep_min": 165.0,
+              "travel_min": 42.35
+            },
+            {
+              "dep_min": 180.0,
+              "travel_min": 42.35
+            },
+            {
+              "dep_min": 195.0,
+              "travel_min": 42.35
+            },
+            {
+              "dep_min": 210.0,
+              "travel_min": 42.35
+            },
+            {
+              "dep_min": 225.0,
+              "travel_min": 42.35
+            },
+            {
+              "dep_min": 240.0,
+              "travel_min": 42.35
+            },
+            {
+              "dep_min": 255.0,
+              "travel_min": 42.35
+            },
+            {
+              "dep_min": 270.0,
+              "travel_min": 42.35
+            },
+            {
+              "dep_min": 285.0,
+              "travel_min": 42.35
+            },
+            {
+              "dep_min": 300.0,
+              "travel_min": 42.35
+            },
+            {
+              "dep_min": 315.0,
+              "travel_min": 42.35
+            },
+            {
+              "dep_min": 330.0,
+              "travel_min": 42.35
+            },
+            {
+              "dep_min": 345.0,
+              "travel_min": 42.35
+            },
+            {
+              "dep_min": 360.0,
+              "travel_min": 42.35
+            },
+            {
+              "dep_min": 375.0,
+              "travel_min": 42.35
+            },
+            {
+              "dep_min": 390.0,
+              "travel_min": 42.35
+            },
+            {
+              "dep_min": 405.0,
+              "travel_min": 42.35
+            },
+            {
+              "dep_min": 420.0,
+              "travel_min": 42.35
+            },
+            {
+              "dep_min": 435.0,
+              "travel_min": 42.35
+            },
+            {
+              "dep_min": 450.0,
+              "travel_min": 42.35
+            },
+            {
+              "dep_min": 465.0,
+              "travel_min": 42.35
+            },
+            {
+              "dep_min": 480.0,
+              "travel_min": 42.35
+            }
+          ]
+        },
+        "Jungang_Exp55_NB": {
+          "n_edges": 281,
+          "length_km": 27.914,
+          "free_flow_min": 44.13,
+          "peak_min": 44.13,
+          "peak_multiplier": 1.0,
+          "max_edge_multiplier": 1.0,
+          "mean_interval_min": 44.13,
+          "peak_dep_s": 0,
+          "earliest_fire_block_s": 1012,
+          "first_congested_1_5x_s": null,
+          "first_congested_2x_s": null,
+          "congested_2x_duration_min": 0.0,
+          "path_fifo_ok": true,
+          "series_15m": [
+            {
+              "dep_min": 0.0,
+              "travel_min": 44.13
+            },
+            {
+              "dep_min": 15.0,
+              "travel_min": 44.13
+            },
+            {
+              "dep_min": 30.0,
+              "travel_min": 44.13
+            },
+            {
+              "dep_min": 45.0,
+              "travel_min": 44.13
+            },
+            {
+              "dep_min": 60.0,
+              "travel_min": 44.13
+            },
+            {
+              "dep_min": 75.0,
+              "travel_min": 44.13
+            },
+            {
+              "dep_min": 90.0,
+              "travel_min": 44.13
+            },
+            {
+              "dep_min": 105.0,
+              "travel_min": 44.13
+            },
+            {
+              "dep_min": 120.0,
+              "travel_min": 44.13
+            },
+            {
+              "dep_min": 135.0,
+              "travel_min": 44.13
+            },
+            {
+              "dep_min": 150.0,
+              "travel_min": 44.13
+            },
+            {
+              "dep_min": 165.0,
+              "travel_min": 44.13
+            },
+            {
+              "dep_min": 180.0,
+              "travel_min": 44.13
+            },
+            {
+              "dep_min": 195.0,
+              "travel_min": 44.13
+            },
+            {
+              "dep_min": 210.0,
+              "travel_min": 44.13
+            },
+            {
+              "dep_min": 225.0,
+              "travel_min": 44.13
+            },
+            {
+              "dep_min": 240.0,
+              "travel_min": 44.13
+            },
+            {
+              "dep_min": 255.0,
+              "travel_min": 44.13
+            },
+            {
+              "dep_min": 270.0,
+              "travel_min": 44.13
+            },
+            {
+              "dep_min": 285.0,
+              "travel_min": 44.13
+            },
+            {
+              "dep_min": 300.0,
+              "travel_min": 44.13
+            },
+            {
+              "dep_min": 315.0,
+              "travel_min": 44.13
+            },
+            {
+              "dep_min": 330.0,
+              "travel_min": 44.13
+            },
+            {
+              "dep_min": 345.0,
+              "travel_min": 44.13
+            },
+            {
+              "dep_min": 360.0,
+              "travel_min": 44.13
+            },
+            {
+              "dep_min": 375.0,
+              "travel_min": 44.13
+            },
+            {
+              "dep_min": 390.0,
+              "travel_min": 44.13
+            },
+            {
+              "dep_min": 405.0,
+              "travel_min": 44.13
+            },
+            {
+              "dep_min": 420.0,
+              "travel_min": 44.13
+            },
+            {
+              "dep_min": 435.0,
+              "travel_min": 44.13
+            },
+            {
+              "dep_min": 450.0,
+              "travel_min": 44.13
+            },
+            {
+              "dep_min": 465.0,
+              "travel_min": 44.13
+            },
+            {
+              "dep_min": 480.0,
+              "travel_min": 44.13
+            }
+          ]
+        },
+        "Jungang_Exp55_SB": {
+          "n_edges": 278,
+          "length_km": 27.912,
+          "free_flow_min": 44.33,
+          "peak_min": 44.33,
+          "peak_multiplier": 1.0,
+          "max_edge_multiplier": 1.0,
+          "mean_interval_min": 44.33,
+          "peak_dep_s": 0,
+          "earliest_fire_block_s": 1013,
+          "first_congested_1_5x_s": null,
+          "first_congested_2x_s": null,
+          "congested_2x_duration_min": 0.0,
+          "path_fifo_ok": true,
+          "series_15m": [
+            {
+              "dep_min": 0.0,
+              "travel_min": 44.33
+            },
+            {
+              "dep_min": 15.0,
+              "travel_min": 44.33
+            },
+            {
+              "dep_min": 30.0,
+              "travel_min": 44.33
+            },
+            {
+              "dep_min": 45.0,
+              "travel_min": 44.33
+            },
+            {
+              "dep_min": 60.0,
+              "travel_min": 44.33
+            },
+            {
+              "dep_min": 75.0,
+              "travel_min": 44.33
+            },
+            {
+              "dep_min": 90.0,
+              "travel_min": 44.33
+            },
+            {
+              "dep_min": 105.0,
+              "travel_min": 44.33
+            },
+            {
+              "dep_min": 120.0,
+              "travel_min": 44.33
+            },
+            {
+              "dep_min": 135.0,
+              "travel_min": 44.33
+            },
+            {
+              "dep_min": 150.0,
+              "travel_min": 44.33
+            },
+            {
+              "dep_min": 165.0,
+              "travel_min": 44.33
+            },
+            {
+              "dep_min": 180.0,
+              "travel_min": 44.33
+            },
+            {
+              "dep_min": 195.0,
+              "travel_min": 44.33
+            },
+            {
+              "dep_min": 210.0,
+              "travel_min": 44.33
+            },
+            {
+              "dep_min": 225.0,
+              "travel_min": 44.33
+            },
+            {
+              "dep_min": 240.0,
+              "travel_min": 44.33
+            },
+            {
+              "dep_min": 255.0,
+              "travel_min": 44.33
+            },
+            {
+              "dep_min": 270.0,
+              "travel_min": 44.33
+            },
+            {
+              "dep_min": 285.0,
+              "travel_min": 44.33
+            },
+            {
+              "dep_min": 300.0,
+              "travel_min": 44.33
+            },
+            {
+              "dep_min": 315.0,
+              "travel_min": 44.33
+            },
+            {
+              "dep_min": 330.0,
+              "travel_min": 44.33
+            },
+            {
+              "dep_min": 345.0,
+              "travel_min": 44.33
+            },
+            {
+              "dep_min": 360.0,
+              "travel_min": 44.33
+            },
+            {
+              "dep_min": 375.0,
+              "travel_min": 44.33
+            },
+            {
+              "dep_min": 390.0,
+              "travel_min": 44.33
+            },
+            {
+              "dep_min": 405.0,
+              "travel_min": 44.33
+            },
+            {
+              "dep_min": 420.0,
+              "travel_min": 44.33
+            },
+            {
+              "dep_min": 435.0,
+              "travel_min": 44.33
+            },
+            {
+              "dep_min": 450.0,
+              "travel_min": 44.33
+            },
+            {
+              "dep_min": 465.0,
+              "travel_min": 44.33
+            },
+            {
+              "dep_min": 480.0,
+              "travel_min": 44.33
+            }
+          ]
+        },
+        "National_Route5_NB": {
+          "n_edges": 298,
+          "length_km": 26.698,
+          "free_flow_min": 42.67,
+          "peak_min": 52.03,
+          "peak_multiplier": 1.22,
+          "max_edge_multiplier": 8.0,
+          "mean_interval_min": 43.65,
+          "peak_dep_s": 900,
+          "earliest_fire_block_s": 0,
+          "first_congested_1_5x_s": null,
+          "first_congested_2x_s": null,
+          "congested_2x_duration_min": 0.0,
+          "path_fifo_ok": true,
+          "series_15m": [
+            {
+              "dep_min": 0.0,
+              "travel_min": 46.65
+            },
+            {
+              "dep_min": 15.0,
+              "travel_min": 52.03
+            },
+            {
+              "dep_min": 30.0,
+              "travel_min": 52.03
+            },
+            {
+              "dep_min": 45.0,
+              "travel_min": 50.98
+            },
+            {
+              "dep_min": 60.0,
+              "travel_min": 43.02
+            },
+            {
+              "dep_min": 75.0,
+              "travel_min": 42.67
+            },
+            {
+              "dep_min": 90.0,
+              "travel_min": 42.67
+            },
+            {
+              "dep_min": 105.0,
+              "travel_min": 42.67
+            },
+            {
+              "dep_min": 120.0,
+              "travel_min": 42.67
+            },
+            {
+              "dep_min": 135.0,
+              "travel_min": 42.67
+            },
+            {
+              "dep_min": 150.0,
+              "travel_min": 42.67
+            },
+            {
+              "dep_min": 165.0,
+              "travel_min": 42.67
+            },
+            {
+              "dep_min": 180.0,
+              "travel_min": 42.67
+            },
+            {
+              "dep_min": 195.0,
+              "travel_min": 42.67
+            },
+            {
+              "dep_min": 210.0,
+              "travel_min": 42.67
+            },
+            {
+              "dep_min": 225.0,
+              "travel_min": 42.67
+            },
+            {
+              "dep_min": 240.0,
+              "travel_min": 42.67
+            },
+            {
+              "dep_min": 255.0,
+              "travel_min": 42.67
+            },
+            {
+              "dep_min": 270.0,
+              "travel_min": 42.67
+            },
+            {
+              "dep_min": 285.0,
+              "travel_min": 42.67
+            },
+            {
+              "dep_min": 300.0,
+              "travel_min": 42.67
+            },
+            {
+              "dep_min": 315.0,
+              "travel_min": 42.67
+            },
+            {
+              "dep_min": 330.0,
+              "travel_min": 42.67
+            },
+            {
+              "dep_min": 345.0,
+              "travel_min": 42.67
+            },
+            {
+              "dep_min": 360.0,
+              "travel_min": 42.67
+            },
+            {
+              "dep_min": 375.0,
+              "travel_min": 42.67
+            },
+            {
+              "dep_min": 390.0,
+              "travel_min": 42.67
+            },
+            {
+              "dep_min": 405.0,
+              "travel_min": 42.67
+            },
+            {
+              "dep_min": 420.0,
+              "travel_min": 42.67
+            },
+            {
+              "dep_min": 435.0,
+              "travel_min": 42.67
+            },
+            {
+              "dep_min": 450.0,
+              "travel_min": 42.67
+            },
+            {
+              "dep_min": 465.0,
+              "travel_min": 42.67
+            },
+            {
+              "dep_min": 480.0,
+              "travel_min": 42.67
+            }
+          ]
+        },
+        "National_Route34_EB": {
+          "n_edges": 96,
+          "length_km": 7.083,
+          "free_flow_min": 11.37,
+          "peak_min": 11.37,
+          "peak_multiplier": 1.0,
+          "max_edge_multiplier": 1.0,
+          "mean_interval_min": 11.37,
+          "peak_dep_s": 0,
+          "earliest_fire_block_s": null,
+          "first_congested_1_5x_s": null,
+          "first_congested_2x_s": null,
+          "congested_2x_duration_min": 0.0,
+          "path_fifo_ok": true,
+          "series_15m": [
+            {
+              "dep_min": 0.0,
+              "travel_min": 11.37
+            },
+            {
+              "dep_min": 15.0,
+              "travel_min": 11.37
+            },
+            {
+              "dep_min": 30.0,
+              "travel_min": 11.37
+            },
+            {
+              "dep_min": 45.0,
+              "travel_min": 11.37
+            },
+            {
+              "dep_min": 60.0,
+              "travel_min": 11.37
+            },
+            {
+              "dep_min": 75.0,
+              "travel_min": 11.37
+            },
+            {
+              "dep_min": 90.0,
+              "travel_min": 11.37
+            },
+            {
+              "dep_min": 105.0,
+              "travel_min": 11.37
+            },
+            {
+              "dep_min": 120.0,
+              "travel_min": 11.37
+            },
+            {
+              "dep_min": 135.0,
+              "travel_min": 11.37
+            },
+            {
+              "dep_min": 150.0,
+              "travel_min": 11.37
+            },
+            {
+              "dep_min": 165.0,
+              "travel_min": 11.37
+            },
+            {
+              "dep_min": 180.0,
+              "travel_min": 11.37
+            },
+            {
+              "dep_min": 195.0,
+              "travel_min": 11.37
+            },
+            {
+              "dep_min": 210.0,
+              "travel_min": 11.37
+            },
+            {
+              "dep_min": 225.0,
+              "travel_min": 11.37
+            },
+            {
+              "dep_min": 240.0,
+              "travel_min": 11.37
+            },
+            {
+              "dep_min": 255.0,
+              "travel_min": 11.37
+            },
+            {
+              "dep_min": 270.0,
+              "travel_min": 11.37
+            },
+            {
+              "dep_min": 285.0,
+              "travel_min": 11.37
+            },
+            {
+              "dep_min": 300.0,
+              "travel_min": 11.37
+            },
+            {
+              "dep_min": 315.0,
+              "travel_min": 11.37
+            },
+            {
+              "dep_min": 330.0,
+              "travel_min": 11.37
+            },
+            {
+              "dep_min": 345.0,
+              "travel_min": 11.37
+            },
+            {
+              "dep_min": 360.0,
+              "travel_min": 11.37
+            },
+            {
+              "dep_min": 375.0,
+              "travel_min": 11.37
+            },
+            {
+              "dep_min": 390.0,
+              "travel_min": 11.37
+            },
+            {
+              "dep_min": 405.0,
+              "travel_min": 11.37
+            },
+            {
+              "dep_min": 420.0,
+              "travel_min": 11.37
+            },
+            {
+              "dep_min": 435.0,
+              "travel_min": 11.37
+            },
+            {
+              "dep_min": 450.0,
+              "travel_min": 11.37
+            },
+            {
+              "dep_min": 465.0,
+              "travel_min": 11.37
+            },
+            {
+              "dep_min": 480.0,
+              "travel_min": 11.37
+            }
+          ]
+        },
+        "National_Route28_WB": {
+          "n_edges": 37,
+          "length_km": 4.068,
+          "free_flow_min": 6.4,
+          "peak_min": 6.4,
+          "peak_multiplier": 1.0,
+          "max_edge_multiplier": 1.0,
+          "mean_interval_min": 6.4,
+          "peak_dep_s": 0,
+          "earliest_fire_block_s": 0,
+          "first_congested_1_5x_s": null,
+          "first_congested_2x_s": null,
+          "congested_2x_duration_min": 0.0,
+          "path_fifo_ok": true,
+          "series_15m": [
+            {
+              "dep_min": 0.0,
+              "travel_min": 6.4
+            },
+            {
+              "dep_min": 15.0,
+              "travel_min": 6.4
+            },
+            {
+              "dep_min": 30.0,
+              "travel_min": 6.4
+            },
+            {
+              "dep_min": 45.0,
+              "travel_min": 6.4
+            },
+            {
+              "dep_min": 60.0,
+              "travel_min": 6.4
+            },
+            {
+              "dep_min": 75.0,
+              "travel_min": 6.4
+            },
+            {
+              "dep_min": 90.0,
+              "travel_min": 6.4
+            },
+            {
+              "dep_min": 105.0,
+              "travel_min": 6.4
+            },
+            {
+              "dep_min": 120.0,
+              "travel_min": 6.4
+            },
+            {
+              "dep_min": 135.0,
+              "travel_min": 6.4
+            },
+            {
+              "dep_min": 150.0,
+              "travel_min": 6.4
+            },
+            {
+              "dep_min": 165.0,
+              "travel_min": 6.4
+            },
+            {
+              "dep_min": 180.0,
+              "travel_min": 6.4
+            },
+            {
+              "dep_min": 195.0,
+              "travel_min": 6.4
+            },
+            {
+              "dep_min": 210.0,
+              "travel_min": 6.4
+            },
+            {
+              "dep_min": 225.0,
+              "travel_min": 6.4
+            },
+            {
+              "dep_min": 240.0,
+              "travel_min": 6.4
+            },
+            {
+              "dep_min": 255.0,
+              "travel_min": 6.4
+            },
+            {
+              "dep_min": 270.0,
+              "travel_min": 6.4
+            },
+            {
+              "dep_min": 285.0,
+              "travel_min": 6.4
+            },
+            {
+              "dep_min": 300.0,
+              "travel_min": 6.4
+            },
+            {
+              "dep_min": 315.0,
+              "travel_min": 6.4
+            },
+            {
+              "dep_min": 330.0,
+              "travel_min": 6.4
+            },
+            {
+              "dep_min": 345.0,
+              "travel_min": 6.4
+            },
+            {
+              "dep_min": 360.0,
+              "travel_min": 6.4
+            },
+            {
+              "dep_min": 375.0,
+              "travel_min": 6.4
+            },
+            {
+              "dep_min": 390.0,
+              "travel_min": 6.4
+            },
+            {
+              "dep_min": 405.0,
+              "travel_min": 6.4
+            },
+            {
+              "dep_min": 420.0,
+              "travel_min": 6.4
+            },
+            {
+              "dep_min": 435.0,
+              "travel_min": 6.4
+            },
+            {
+              "dep_min": 450.0,
+              "travel_min": 6.4
+            },
+            {
+              "dep_min": 465.0,
+              "travel_min": 6.4
+            },
+            {
+              "dep_min": 480.0,
+              "travel_min": 6.4
+            }
+          ]
+        }
+      },
+      "onset_score": {
+        "n_matched": 0,
+        "mae_min": null,
+        "rmse_min": null,
+        "rows": [
+          {
+            "corridor": "SeosanYeongdeok_Exp30_EB",
+            "observed_onset_min": 90.0,
+            "simulated_onset_min": null,
+            "signed_err_min": null,
+            "peak_multiplier": 1.0,
+            "source": "KEC official notice #231858 (RD1, 15:30 KST AndongJC-CheongsongIC) & KEC 15-min VDS median 14:30 KST (13:45-14:30)."
+          },
+          {
+            "corridor": "SeosanYeongdeok_Exp30_WB",
+            "observed_onset_min": 118.0,
+            "simulated_onset_min": null,
+            "signed_err_min": null,
+            "peak_multiplier": 1.0,
+            "source": "KEC official notice #231887 (15:58 KST Seouiseong-CheongsongIC)."
+          },
+          {
+            "corridor": "Jungang_Exp55_NB",
+            "observed_onset_min": 240.0,
+            "simulated_onset_min": null,
+            "signed_err_min": null,
+            "peak_multiplier": 1.0,
+            "source": "KEC official notice #231977 (RD3/RD4, 18:00 KST UiseongIC-YecheonIC); KEC 15-min VDS onset matches 18:00 KST (0.0 min offset)."
+          },
+          {
+            "corridor": "National_Route34_EB",
+            "observed_onset_min": 265.0,
+            "simulated_onset_min": null,
+            "signed_err_min": null,
+            "peak_multiplier": 1.0,
+            "source": "kcf-roadcut validation RD10 (Route 34 Hwangjangjae, 18:25 KST)."
+          }
+        ]
+      }
+    },
+    "sweep": [
+      {
+        "t_mob_s": 1800,
+        "occupancy": 1.8,
+        "dt_s": 15,
+        "n_cells": 820,
+        "n_steps": 1920,
+        "total_demand_vehicles": 26346.06,
+        "total_injected_vehicles": 22933.33,
+        "total_arrived_vehicles": 21535.99,
+        "total_remaining_vehicles": 1397.35,
+        "fire_stranded_vehicles": 1084.63,
+        "max_mass_conservation_rel_err": 1.3325154932952208e-14,
+        "spillback_junction_steps": 155045,
+        "spillback_cells_count": 268,
+        "max_density_ratio": 1.0,
+        "peak_network_queue_vehicles": 16207.53,
+        "peak_queue_time_s": 1695,
+        "mean_peak_multiplier_loaded": 6.503,
+        "max_travel_time_multiplier": 8.0,
+        "strict_fifo_ok": true,
+        "fifo_violations": 0,
+        "wall_s": 0.4572,
+        "onset_score": {
+          "n_matched": 1,
+          "mae_min": 260.0,
+          "rmse_min": 260.0,
+          "bias_min": -260.0,
+          "rows": [
+            {
+              "corridor": "SeosanYeongdeok_Exp30_EB",
+              "observed_onset_min": 90.0,
+              "simulated_onset_min": null,
+              "signed_err_min": null,
+              "peak_multiplier": 1.0,
+              "source": "KEC official notice #231858 (RD1, 15:30 KST AndongJC-CheongsongIC) & KEC 15-min VDS median 14:30 KST (13:45-14:30)."
+            },
+            {
+              "corridor": "SeosanYeongdeok_Exp30_WB",
+              "observed_onset_min": 118.0,
+              "simulated_onset_min": null,
+              "signed_err_min": null,
+              "peak_multiplier": 1.0,
+              "source": "KEC official notice #231887 (15:58 KST Seouiseong-CheongsongIC)."
+            },
+            {
+              "corridor": "Jungang_Exp55_NB",
+              "observed_onset_min": 240.0,
+              "simulated_onset_min": null,
+              "signed_err_min": null,
+              "peak_multiplier": 1.0,
+              "source": "KEC official notice #231977 (RD3/RD4, 18:00 KST UiseongIC-YecheonIC); KEC 15-min VDS onset matches 18:00 KST (0.0 min offset)."
+            },
+            {
+              "corridor": "National_Route34_EB",
+              "observed_onset_min": 265.0,
+              "simulated_onset_min": 5.0,
+              "signed_err_min": -260.0,
+              "abs_err_min": 260.0,
+              "peak_multiplier": 3.113,
+              "source": "kcf-roadcut validation RD10 (Route 34 Hwangjangjae, 18:25 KST)."
+            }
+          ]
+        },
+        "corridors": {
+          "SeosanYeongdeok_Exp30_EB": {
+            "n_edges": 153,
+            "length_km": 27.376,
+            "free_flow_min": 42.32,
+            "peak_min": 42.32,
+            "peak_multiplier": 1.0,
+            "max_edge_multiplier": 1.0,
+            "mean_interval_min": 42.32,
+            "peak_dep_s": 0,
+            "earliest_fire_block_s": 0,
+            "first_congested_1_5x_s": null,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "SeosanYeongdeok_Exp30_WB": {
+            "n_edges": 154,
+            "length_km": 27.363,
+            "free_flow_min": 42.35,
+            "peak_min": 42.35,
+            "peak_multiplier": 1.0,
+            "max_edge_multiplier": 1.0,
+            "mean_interval_min": 42.35,
+            "peak_dep_s": 0,
+            "earliest_fire_block_s": 0,
+            "first_congested_1_5x_s": null,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "Jungang_Exp55_NB": {
+            "n_edges": 281,
+            "length_km": 27.914,
+            "free_flow_min": 44.13,
+            "peak_min": 44.13,
+            "peak_multiplier": 1.0,
+            "max_edge_multiplier": 1.0,
+            "mean_interval_min": 44.13,
+            "peak_dep_s": 0,
+            "earliest_fire_block_s": 1012,
+            "first_congested_1_5x_s": null,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "Jungang_Exp55_SB": {
+            "n_edges": 278,
+            "length_km": 27.912,
+            "free_flow_min": 44.33,
+            "peak_min": 44.33,
+            "peak_multiplier": 1.0,
+            "max_edge_multiplier": 1.0,
+            "mean_interval_min": 44.33,
+            "peak_dep_s": 0,
+            "earliest_fire_block_s": 1013,
+            "first_congested_1_5x_s": null,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "National_Route5_NB": {
+            "n_edges": 298,
+            "length_km": 26.698,
+            "free_flow_min": 42.67,
+            "peak_min": 83.38,
+            "peak_multiplier": 1.954,
+            "max_edge_multiplier": 8.0,
+            "mean_interval_min": 54.3,
+            "peak_dep_s": 600,
+            "earliest_fire_block_s": 0,
+            "first_congested_1_5x_s": 0,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "National_Route34_EB": {
+            "n_edges": 96,
+            "length_km": 7.083,
+            "free_flow_min": 11.37,
+            "peak_min": 35.38,
+            "peak_multiplier": 3.113,
+            "max_edge_multiplier": 7.6,
+            "mean_interval_min": 18.18,
+            "peak_dep_s": 900,
+            "earliest_fire_block_s": null,
+            "first_congested_1_5x_s": 300,
+            "first_congested_2x_s": 600,
+            "congested_2x_duration_min": 195.0,
+            "path_fifo_ok": true
+          },
+          "National_Route28_WB": {
+            "n_edges": 37,
+            "length_km": 4.068,
+            "free_flow_min": 6.4,
+            "peak_min": 6.4,
+            "peak_multiplier": 1.0,
+            "max_edge_multiplier": 1.0,
+            "mean_interval_min": 6.4,
+            "peak_dep_s": 0,
+            "earliest_fire_block_s": 0,
+            "first_congested_1_5x_s": null,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          }
+        }
+      },
+      {
+        "t_mob_s": 1800,
+        "occupancy": 2.2,
+        "dt_s": 15,
+        "n_cells": 820,
+        "n_steps": 1920,
+        "total_demand_vehicles": 21555.86,
+        "total_injected_vehicles": 18763.64,
+        "total_arrived_vehicles": 17620.35,
+        "total_remaining_vehicles": 1143.28,
+        "fire_stranded_vehicles": 891.05,
+        "max_mass_conservation_rel_err": 1.5898531414712814e-14,
+        "spillback_junction_steps": 114271,
+        "spillback_cells_count": 240,
+        "max_density_ratio": 1.0,
+        "peak_network_queue_vehicles": 12481.08,
+        "peak_queue_time_s": 1605,
+        "mean_peak_multiplier_loaded": 6.277,
+        "max_travel_time_multiplier": 8.0,
+        "strict_fifo_ok": true,
+        "fifo_violations": 0,
+        "wall_s": 0.4506,
+        "onset_score": {
+          "n_matched": 1,
+          "mae_min": 260.0,
+          "rmse_min": 260.0,
+          "bias_min": -260.0,
+          "rows": [
+            {
+              "corridor": "SeosanYeongdeok_Exp30_EB",
+              "observed_onset_min": 90.0,
+              "simulated_onset_min": null,
+              "signed_err_min": null,
+              "peak_multiplier": 1.0,
+              "source": "KEC official notice #231858 (RD1, 15:30 KST AndongJC-CheongsongIC) & KEC 15-min VDS median 14:30 KST (13:45-14:30)."
+            },
+            {
+              "corridor": "SeosanYeongdeok_Exp30_WB",
+              "observed_onset_min": 118.0,
+              "simulated_onset_min": null,
+              "signed_err_min": null,
+              "peak_multiplier": 1.0,
+              "source": "KEC official notice #231887 (15:58 KST Seouiseong-CheongsongIC)."
+            },
+            {
+              "corridor": "Jungang_Exp55_NB",
+              "observed_onset_min": 240.0,
+              "simulated_onset_min": null,
+              "signed_err_min": null,
+              "peak_multiplier": 1.0,
+              "source": "KEC official notice #231977 (RD3/RD4, 18:00 KST UiseongIC-YecheonIC); KEC 15-min VDS onset matches 18:00 KST (0.0 min offset)."
+            },
+            {
+              "corridor": "National_Route34_EB",
+              "observed_onset_min": 265.0,
+              "simulated_onset_min": 5.0,
+              "signed_err_min": -260.0,
+              "abs_err_min": 260.0,
+              "peak_multiplier": 2.801,
+              "source": "kcf-roadcut validation RD10 (Route 34 Hwangjangjae, 18:25 KST)."
+            }
+          ]
+        },
+        "corridors": {
+          "SeosanYeongdeok_Exp30_EB": {
+            "n_edges": 153,
+            "length_km": 27.376,
+            "free_flow_min": 42.32,
+            "peak_min": 42.32,
+            "peak_multiplier": 1.0,
+            "max_edge_multiplier": 1.0,
+            "mean_interval_min": 42.32,
+            "peak_dep_s": 0,
+            "earliest_fire_block_s": 0,
+            "first_congested_1_5x_s": null,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "SeosanYeongdeok_Exp30_WB": {
+            "n_edges": 154,
+            "length_km": 27.363,
+            "free_flow_min": 42.35,
+            "peak_min": 42.35,
+            "peak_multiplier": 1.0,
+            "max_edge_multiplier": 1.0,
+            "mean_interval_min": 42.35,
+            "peak_dep_s": 0,
+            "earliest_fire_block_s": 0,
+            "first_congested_1_5x_s": null,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "Jungang_Exp55_NB": {
+            "n_edges": 281,
+            "length_km": 27.914,
+            "free_flow_min": 44.13,
+            "peak_min": 44.13,
+            "peak_multiplier": 1.0,
+            "max_edge_multiplier": 1.0,
+            "mean_interval_min": 44.13,
+            "peak_dep_s": 0,
+            "earliest_fire_block_s": 1012,
+            "first_congested_1_5x_s": null,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "Jungang_Exp55_SB": {
+            "n_edges": 278,
+            "length_km": 27.912,
+            "free_flow_min": 44.33,
+            "peak_min": 44.33,
+            "peak_multiplier": 1.0,
+            "max_edge_multiplier": 1.0,
+            "mean_interval_min": 44.33,
+            "peak_dep_s": 0,
+            "earliest_fire_block_s": 1013,
+            "first_congested_1_5x_s": null,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "National_Route5_NB": {
+            "n_edges": 298,
+            "length_km": 26.698,
+            "free_flow_min": 42.67,
+            "peak_min": 78.92,
+            "peak_multiplier": 1.85,
+            "max_edge_multiplier": 8.0,
+            "mean_interval_min": 51.03,
+            "peak_dep_s": 600,
+            "earliest_fire_block_s": 0,
+            "first_congested_1_5x_s": 0,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "National_Route34_EB": {
+            "n_edges": 96,
+            "length_km": 7.083,
+            "free_flow_min": 11.37,
+            "peak_min": 31.83,
+            "peak_multiplier": 2.801,
+            "max_edge_multiplier": 7.6,
+            "mean_interval_min": 16.57,
+            "peak_dep_s": 1200,
+            "earliest_fire_block_s": null,
+            "first_congested_1_5x_s": 300,
+            "first_congested_2x_s": 600,
+            "congested_2x_duration_min": 155.0,
+            "path_fifo_ok": true
+          },
+          "National_Route28_WB": {
+            "n_edges": 37,
+            "length_km": 4.068,
+            "free_flow_min": 6.4,
+            "peak_min": 6.4,
+            "peak_multiplier": 1.0,
+            "max_edge_multiplier": 1.0,
+            "mean_interval_min": 6.4,
+            "peak_dep_s": 0,
+            "earliest_fire_block_s": 0,
+            "first_congested_1_5x_s": null,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          }
+        }
+      },
+      {
+        "t_mob_s": 1800,
+        "occupancy": 2.6,
+        "dt_s": 15,
+        "n_cells": 820,
+        "n_steps": 1920,
+        "total_demand_vehicles": 18239.58,
+        "total_injected_vehicles": 15876.92,
+        "total_arrived_vehicles": 14909.53,
+        "total_remaining_vehicles": 967.39,
+        "fire_stranded_vehicles": 755.5,
+        "max_mass_conservation_rel_err": 1.901830975218972e-14,
+        "spillback_junction_steps": 86454,
+        "spillback_cells_count": 220,
+        "max_density_ratio": 1.0,
+        "peak_network_queue_vehicles": 10005.85,
+        "peak_queue_time_s": 1740,
+        "mean_peak_multiplier_loaded": 5.812,
+        "max_travel_time_multiplier": 8.0,
+        "strict_fifo_ok": true,
+        "fifo_violations": 0,
+        "wall_s": 0.4512,
+        "onset_score": {
+          "n_matched": 1,
+          "mae_min": 255.0,
+          "rmse_min": 255.0,
+          "bias_min": -255.0,
+          "rows": [
+            {
+              "corridor": "SeosanYeongdeok_Exp30_EB",
+              "observed_onset_min": 90.0,
+              "simulated_onset_min": null,
+              "signed_err_min": null,
+              "peak_multiplier": 1.0,
+              "source": "KEC official notice #231858 (RD1, 15:30 KST AndongJC-CheongsongIC) & KEC 15-min VDS median 14:30 KST (13:45-14:30)."
+            },
+            {
+              "corridor": "SeosanYeongdeok_Exp30_WB",
+              "observed_onset_min": 118.0,
+              "simulated_onset_min": null,
+              "signed_err_min": null,
+              "peak_multiplier": 1.0,
+              "source": "KEC official notice #231887 (15:58 KST Seouiseong-CheongsongIC)."
+            },
+            {
+              "corridor": "Jungang_Exp55_NB",
+              "observed_onset_min": 240.0,
+              "simulated_onset_min": null,
+              "signed_err_min": null,
+              "peak_multiplier": 1.0,
+              "source": "KEC official notice #231977 (RD3/RD4, 18:00 KST UiseongIC-YecheonIC); KEC 15-min VDS onset matches 18:00 KST (0.0 min offset)."
+            },
+            {
+              "corridor": "National_Route34_EB",
+              "observed_onset_min": 265.0,
+              "simulated_onset_min": 10.0,
+              "signed_err_min": -255.0,
+              "abs_err_min": 255.0,
+              "peak_multiplier": 2.705,
+              "source": "kcf-roadcut validation RD10 (Route 34 Hwangjangjae, 18:25 KST)."
+            }
+          ]
+        },
+        "corridors": {
+          "SeosanYeongdeok_Exp30_EB": {
+            "n_edges": 153,
+            "length_km": 27.376,
+            "free_flow_min": 42.32,
+            "peak_min": 42.32,
+            "peak_multiplier": 1.0,
+            "max_edge_multiplier": 1.0,
+            "mean_interval_min": 42.32,
+            "peak_dep_s": 0,
+            "earliest_fire_block_s": 0,
+            "first_congested_1_5x_s": null,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "SeosanYeongdeok_Exp30_WB": {
+            "n_edges": 154,
+            "length_km": 27.363,
+            "free_flow_min": 42.35,
+            "peak_min": 42.35,
+            "peak_multiplier": 1.0,
+            "max_edge_multiplier": 1.0,
+            "mean_interval_min": 42.35,
+            "peak_dep_s": 0,
+            "earliest_fire_block_s": 0,
+            "first_congested_1_5x_s": null,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "Jungang_Exp55_NB": {
+            "n_edges": 281,
+            "length_km": 27.914,
+            "free_flow_min": 44.13,
+            "peak_min": 44.13,
+            "peak_multiplier": 1.0,
+            "max_edge_multiplier": 1.0,
+            "mean_interval_min": 44.13,
+            "peak_dep_s": 0,
+            "earliest_fire_block_s": 1012,
+            "first_congested_1_5x_s": null,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "Jungang_Exp55_SB": {
+            "n_edges": 278,
+            "length_km": 27.912,
+            "free_flow_min": 44.33,
+            "peak_min": 44.33,
+            "peak_multiplier": 1.0,
+            "max_edge_multiplier": 1.0,
+            "mean_interval_min": 44.33,
+            "peak_dep_s": 0,
+            "earliest_fire_block_s": 1013,
+            "first_congested_1_5x_s": null,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "National_Route5_NB": {
+            "n_edges": 298,
+            "length_km": 26.698,
+            "free_flow_min": 42.67,
+            "peak_min": 76.7,
+            "peak_multiplier": 1.798,
+            "max_edge_multiplier": 8.0,
+            "mean_interval_min": 48.97,
+            "peak_dep_s": 300,
+            "earliest_fire_block_s": 0,
+            "first_congested_1_5x_s": 0,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "National_Route34_EB": {
+            "n_edges": 96,
+            "length_km": 7.083,
+            "free_flow_min": 11.37,
+            "peak_min": 30.75,
+            "peak_multiplier": 2.705,
+            "max_edge_multiplier": 7.6,
+            "mean_interval_min": 15.49,
+            "peak_dep_s": 600,
+            "earliest_fire_block_s": null,
+            "first_congested_1_5x_s": 600,
+            "first_congested_2x_s": 600,
+            "congested_2x_duration_min": 125.0,
+            "path_fifo_ok": true
+          },
+          "National_Route28_WB": {
+            "n_edges": 37,
+            "length_km": 4.068,
+            "free_flow_min": 6.4,
+            "peak_min": 6.4,
+            "peak_multiplier": 1.0,
+            "max_edge_multiplier": 1.0,
+            "mean_interval_min": 6.4,
+            "peak_dep_s": 0,
+            "earliest_fire_block_s": 0,
+            "first_congested_1_5x_s": null,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          }
+        }
+      },
+      {
+        "t_mob_s": 2700,
+        "occupancy": 1.8,
+        "dt_s": 15,
+        "n_cells": 820,
+        "n_steps": 1920,
+        "total_demand_vehicles": 26346.06,
+        "total_injected_vehicles": 22933.33,
+        "total_arrived_vehicles": 21518.85,
+        "total_remaining_vehicles": 1414.48,
+        "fire_stranded_vehicles": 1092.15,
+        "max_mass_conservation_rel_err": 1.3801053323414783e-14,
+        "spillback_junction_steps": 151883,
+        "spillback_cells_count": 254,
+        "max_density_ratio": 1.0,
+        "peak_network_queue_vehicles": 15149.54,
+        "peak_queue_time_s": 2340,
+        "mean_peak_multiplier_loaded": 6.514,
+        "max_travel_time_multiplier": 8.0,
+        "strict_fifo_ok": true,
+        "fifo_violations": 0,
+        "wall_s": 0.4621,
+        "onset_score": {
+          "n_matched": 1,
+          "mae_min": 255.0,
+          "rmse_min": 255.0,
+          "bias_min": -255.0,
+          "rows": [
+            {
+              "corridor": "SeosanYeongdeok_Exp30_EB",
+              "observed_onset_min": 90.0,
+              "simulated_onset_min": null,
+              "signed_err_min": null,
+              "peak_multiplier": 1.0,
+              "source": "KEC official notice #231858 (RD1, 15:30 KST AndongJC-CheongsongIC) & KEC 15-min VDS median 14:30 KST (13:45-14:30)."
+            },
+            {
+              "corridor": "SeosanYeongdeok_Exp30_WB",
+              "observed_onset_min": 118.0,
+              "simulated_onset_min": null,
+              "signed_err_min": null,
+              "peak_multiplier": 1.0,
+              "source": "KEC official notice #231887 (15:58 KST Seouiseong-CheongsongIC)."
+            },
+            {
+              "corridor": "Jungang_Exp55_NB",
+              "observed_onset_min": 240.0,
+              "simulated_onset_min": null,
+              "signed_err_min": null,
+              "peak_multiplier": 1.0,
+              "source": "KEC official notice #231977 (RD3/RD4, 18:00 KST UiseongIC-YecheonIC); KEC 15-min VDS onset matches 18:00 KST (0.0 min offset)."
+            },
+            {
+              "corridor": "National_Route34_EB",
+              "observed_onset_min": 265.0,
+              "simulated_onset_min": 10.0,
+              "signed_err_min": -255.0,
+              "abs_err_min": 255.0,
+              "peak_multiplier": 3.133,
+              "source": "kcf-roadcut validation RD10 (Route 34 Hwangjangjae, 18:25 KST)."
+            }
+          ]
+        },
+        "corridors": {
+          "SeosanYeongdeok_Exp30_EB": {
+            "n_edges": 153,
+            "length_km": 27.376,
+            "free_flow_min": 42.32,
+            "peak_min": 42.32,
+            "peak_multiplier": 1.0,
+            "max_edge_multiplier": 1.0,
+            "mean_interval_min": 42.32,
+            "peak_dep_s": 0,
+            "earliest_fire_block_s": 0,
+            "first_congested_1_5x_s": null,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "SeosanYeongdeok_Exp30_WB": {
+            "n_edges": 154,
+            "length_km": 27.363,
+            "free_flow_min": 42.35,
+            "peak_min": 42.35,
+            "peak_multiplier": 1.0,
+            "max_edge_multiplier": 1.0,
+            "mean_interval_min": 42.35,
+            "peak_dep_s": 0,
+            "earliest_fire_block_s": 0,
+            "first_congested_1_5x_s": null,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "Jungang_Exp55_NB": {
+            "n_edges": 281,
+            "length_km": 27.914,
+            "free_flow_min": 44.13,
+            "peak_min": 44.13,
+            "peak_multiplier": 1.0,
+            "max_edge_multiplier": 1.0,
+            "mean_interval_min": 44.13,
+            "peak_dep_s": 0,
+            "earliest_fire_block_s": 1012,
+            "first_congested_1_5x_s": null,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "Jungang_Exp55_SB": {
+            "n_edges": 278,
+            "length_km": 27.912,
+            "free_flow_min": 44.33,
+            "peak_min": 44.33,
+            "peak_multiplier": 1.0,
+            "max_edge_multiplier": 1.0,
+            "mean_interval_min": 44.33,
+            "peak_dep_s": 0,
+            "earliest_fire_block_s": 1013,
+            "first_congested_1_5x_s": null,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "National_Route5_NB": {
+            "n_edges": 298,
+            "length_km": 26.698,
+            "free_flow_min": 42.67,
+            "peak_min": 82.0,
+            "peak_multiplier": 1.922,
+            "max_edge_multiplier": 8.0,
+            "mean_interval_min": 54.28,
+            "peak_dep_s": 1200,
+            "earliest_fire_block_s": 0,
+            "first_congested_1_5x_s": 0,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "National_Route34_EB": {
+            "n_edges": 96,
+            "length_km": 7.083,
+            "free_flow_min": 11.37,
+            "peak_min": 35.62,
+            "peak_multiplier": 3.133,
+            "max_edge_multiplier": 7.6,
+            "mean_interval_min": 18.16,
+            "peak_dep_s": 1200,
+            "earliest_fire_block_s": null,
+            "first_congested_1_5x_s": 600,
+            "first_congested_2x_s": 600,
+            "congested_2x_duration_min": 195.0,
+            "path_fifo_ok": true
+          },
+          "National_Route28_WB": {
+            "n_edges": 37,
+            "length_km": 4.068,
+            "free_flow_min": 6.4,
+            "peak_min": 6.4,
+            "peak_multiplier": 1.0,
+            "max_edge_multiplier": 1.0,
+            "mean_interval_min": 6.4,
+            "peak_dep_s": 0,
+            "earliest_fire_block_s": 0,
+            "first_congested_1_5x_s": null,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          }
+        }
+      },
+      {
+        "t_mob_s": 2700,
+        "occupancy": 2.2,
+        "dt_s": 15,
+        "n_cells": 820,
+        "n_steps": 1920,
+        "total_demand_vehicles": 21555.86,
+        "total_injected_vehicles": 18763.64,
+        "total_arrived_vehicles": 17606.33,
+        "total_remaining_vehicles": 1157.3,
+        "fire_stranded_vehicles": 900.5,
+        "max_mass_conservation_rel_err": 1.6480185003055963e-14,
+        "spillback_junction_steps": 111031,
+        "spillback_cells_count": 225,
+        "max_density_ratio": 1.0,
+        "peak_network_queue_vehicles": 11573.58,
+        "peak_queue_time_s": 2205,
+        "mean_peak_multiplier_loaded": 6.201,
+        "max_travel_time_multiplier": 8.0,
+        "strict_fifo_ok": true,
+        "fifo_violations": 0,
+        "wall_s": 0.447,
+        "onset_score": {
+          "n_matched": 1,
+          "mae_min": 255.0,
+          "rmse_min": 255.0,
+          "bias_min": -255.0,
+          "rows": [
+            {
+              "corridor": "SeosanYeongdeok_Exp30_EB",
+              "observed_onset_min": 90.0,
+              "simulated_onset_min": null,
+              "signed_err_min": null,
+              "peak_multiplier": 1.0,
+              "source": "KEC official notice #231858 (RD1, 15:30 KST AndongJC-CheongsongIC) & KEC 15-min VDS median 14:30 KST (13:45-14:30)."
+            },
+            {
+              "corridor": "SeosanYeongdeok_Exp30_WB",
+              "observed_onset_min": 118.0,
+              "simulated_onset_min": null,
+              "signed_err_min": null,
+              "peak_multiplier": 1.0,
+              "source": "KEC official notice #231887 (15:58 KST Seouiseong-CheongsongIC)."
+            },
+            {
+              "corridor": "Jungang_Exp55_NB",
+              "observed_onset_min": 240.0,
+              "simulated_onset_min": null,
+              "signed_err_min": null,
+              "peak_multiplier": 1.0,
+              "source": "KEC official notice #231977 (RD3/RD4, 18:00 KST UiseongIC-YecheonIC); KEC 15-min VDS onset matches 18:00 KST (0.0 min offset)."
+            },
+            {
+              "corridor": "National_Route34_EB",
+              "observed_onset_min": 265.0,
+              "simulated_onset_min": 10.0,
+              "signed_err_min": -255.0,
+              "abs_err_min": 255.0,
+              "peak_multiplier": 2.802,
+              "source": "kcf-roadcut validation RD10 (Route 34 Hwangjangjae, 18:25 KST)."
+            }
+          ]
+        },
+        "corridors": {
+          "SeosanYeongdeok_Exp30_EB": {
+            "n_edges": 153,
+            "length_km": 27.376,
+            "free_flow_min": 42.32,
+            "peak_min": 42.32,
+            "peak_multiplier": 1.0,
+            "max_edge_multiplier": 1.0,
+            "mean_interval_min": 42.32,
+            "peak_dep_s": 0,
+            "earliest_fire_block_s": 0,
+            "first_congested_1_5x_s": null,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "SeosanYeongdeok_Exp30_WB": {
+            "n_edges": 154,
+            "length_km": 27.363,
+            "free_flow_min": 42.35,
+            "peak_min": 42.35,
+            "peak_multiplier": 1.0,
+            "max_edge_multiplier": 1.0,
+            "mean_interval_min": 42.35,
+            "peak_dep_s": 0,
+            "earliest_fire_block_s": 0,
+            "first_congested_1_5x_s": null,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "Jungang_Exp55_NB": {
+            "n_edges": 281,
+            "length_km": 27.914,
+            "free_flow_min": 44.13,
+            "peak_min": 44.13,
+            "peak_multiplier": 1.0,
+            "max_edge_multiplier": 1.0,
+            "mean_interval_min": 44.13,
+            "peak_dep_s": 0,
+            "earliest_fire_block_s": 1012,
+            "first_congested_1_5x_s": null,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "Jungang_Exp55_SB": {
+            "n_edges": 278,
+            "length_km": 27.912,
+            "free_flow_min": 44.33,
+            "peak_min": 44.33,
+            "peak_multiplier": 1.0,
+            "max_edge_multiplier": 1.0,
+            "mean_interval_min": 44.33,
+            "peak_dep_s": 0,
+            "earliest_fire_block_s": 1013,
+            "first_congested_1_5x_s": null,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "National_Route5_NB": {
+            "n_edges": 298,
+            "length_km": 26.698,
+            "free_flow_min": 42.67,
+            "peak_min": 77.65,
+            "peak_multiplier": 1.82,
+            "max_edge_multiplier": 8.0,
+            "mean_interval_min": 51.02,
+            "peak_dep_s": 1200,
+            "earliest_fire_block_s": 0,
+            "first_congested_1_5x_s": 0,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "National_Route34_EB": {
+            "n_edges": 96,
+            "length_km": 7.083,
+            "free_flow_min": 11.37,
+            "peak_min": 31.85,
+            "peak_multiplier": 2.802,
+            "max_edge_multiplier": 7.6,
+            "mean_interval_min": 16.54,
+            "peak_dep_s": 1200,
+            "earliest_fire_block_s": null,
+            "first_congested_1_5x_s": 600,
+            "first_congested_2x_s": 600,
+            "congested_2x_duration_min": 155.0,
+            "path_fifo_ok": true
+          },
+          "National_Route28_WB": {
+            "n_edges": 37,
+            "length_km": 4.068,
+            "free_flow_min": 6.4,
+            "peak_min": 6.4,
+            "peak_multiplier": 1.0,
+            "max_edge_multiplier": 1.0,
+            "mean_interval_min": 6.4,
+            "peak_dep_s": 0,
+            "earliest_fire_block_s": 0,
+            "first_congested_1_5x_s": null,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          }
+        }
+      },
+      {
+        "t_mob_s": 2700,
+        "occupancy": 2.6,
+        "dt_s": 15,
+        "n_cells": 820,
+        "n_steps": 1920,
+        "total_demand_vehicles": 18239.58,
+        "total_injected_vehicles": 15876.92,
+        "total_arrived_vehicles": 14897.67,
+        "total_remaining_vehicles": 979.26,
+        "fire_stranded_vehicles": 765.92,
+        "max_mass_conservation_rel_err": 1.8330900965965995e-14,
+        "spillback_junction_steps": 80871,
+        "spillback_cells_count": 197,
+        "max_density_ratio": 1.0,
+        "peak_network_queue_vehicles": 9224.75,
+        "peak_queue_time_s": 2295,
+        "mean_peak_multiplier_loaded": 6.015,
+        "max_travel_time_multiplier": 8.0,
+        "strict_fifo_ok": true,
+        "fifo_violations": 0,
+        "wall_s": 0.466,
+        "onset_score": {
+          "n_matched": 1,
+          "mae_min": 255.0,
+          "rmse_min": 255.0,
+          "bias_min": -255.0,
+          "rows": [
+            {
+              "corridor": "SeosanYeongdeok_Exp30_EB",
+              "observed_onset_min": 90.0,
+              "simulated_onset_min": null,
+              "signed_err_min": null,
+              "peak_multiplier": 1.0,
+              "source": "KEC official notice #231858 (RD1, 15:30 KST AndongJC-CheongsongIC) & KEC 15-min VDS median 14:30 KST (13:45-14:30)."
+            },
+            {
+              "corridor": "SeosanYeongdeok_Exp30_WB",
+              "observed_onset_min": 118.0,
+              "simulated_onset_min": null,
+              "signed_err_min": null,
+              "peak_multiplier": 1.0,
+              "source": "KEC official notice #231887 (15:58 KST Seouiseong-CheongsongIC)."
+            },
+            {
+              "corridor": "Jungang_Exp55_NB",
+              "observed_onset_min": 240.0,
+              "simulated_onset_min": null,
+              "signed_err_min": null,
+              "peak_multiplier": 1.0,
+              "source": "KEC official notice #231977 (RD3/RD4, 18:00 KST UiseongIC-YecheonIC); KEC 15-min VDS onset matches 18:00 KST (0.0 min offset)."
+            },
+            {
+              "corridor": "National_Route34_EB",
+              "observed_onset_min": 265.0,
+              "simulated_onset_min": 10.0,
+              "signed_err_min": -255.0,
+              "abs_err_min": 255.0,
+              "peak_multiplier": 2.597,
+              "source": "kcf-roadcut validation RD10 (Route 34 Hwangjangjae, 18:25 KST)."
+            }
+          ]
+        },
+        "corridors": {
+          "SeosanYeongdeok_Exp30_EB": {
+            "n_edges": 153,
+            "length_km": 27.376,
+            "free_flow_min": 42.32,
+            "peak_min": 42.32,
+            "peak_multiplier": 1.0,
+            "max_edge_multiplier": 1.0,
+            "mean_interval_min": 42.32,
+            "peak_dep_s": 0,
+            "earliest_fire_block_s": 0,
+            "first_congested_1_5x_s": null,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "SeosanYeongdeok_Exp30_WB": {
+            "n_edges": 154,
+            "length_km": 27.363,
+            "free_flow_min": 42.35,
+            "peak_min": 42.35,
+            "peak_multiplier": 1.0,
+            "max_edge_multiplier": 1.0,
+            "mean_interval_min": 42.35,
+            "peak_dep_s": 0,
+            "earliest_fire_block_s": 0,
+            "first_congested_1_5x_s": null,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "Jungang_Exp55_NB": {
+            "n_edges": 281,
+            "length_km": 27.914,
+            "free_flow_min": 44.13,
+            "peak_min": 44.13,
+            "peak_multiplier": 1.0,
+            "max_edge_multiplier": 1.0,
+            "mean_interval_min": 44.13,
+            "peak_dep_s": 0,
+            "earliest_fire_block_s": 1012,
+            "first_congested_1_5x_s": null,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "Jungang_Exp55_SB": {
+            "n_edges": 278,
+            "length_km": 27.912,
+            "free_flow_min": 44.33,
+            "peak_min": 44.33,
+            "peak_multiplier": 1.0,
+            "max_edge_multiplier": 1.0,
+            "mean_interval_min": 44.33,
+            "peak_dep_s": 0,
+            "earliest_fire_block_s": 1013,
+            "first_congested_1_5x_s": null,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "National_Route5_NB": {
+            "n_edges": 298,
+            "length_km": 26.698,
+            "free_flow_min": 42.67,
+            "peak_min": 76.63,
+            "peak_multiplier": 1.796,
+            "max_edge_multiplier": 8.0,
+            "mean_interval_min": 48.95,
+            "peak_dep_s": 900,
+            "earliest_fire_block_s": 0,
+            "first_congested_1_5x_s": 0,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "National_Route34_EB": {
+            "n_edges": 96,
+            "length_km": 7.083,
+            "free_flow_min": 11.37,
+            "peak_min": 29.52,
+            "peak_multiplier": 2.597,
+            "max_edge_multiplier": 7.6,
+            "mean_interval_min": 15.46,
+            "peak_dep_s": 900,
+            "earliest_fire_block_s": null,
+            "first_congested_1_5x_s": 600,
+            "first_congested_2x_s": 600,
+            "congested_2x_duration_min": 125.0,
+            "path_fifo_ok": true
+          },
+          "National_Route28_WB": {
+            "n_edges": 37,
+            "length_km": 4.068,
+            "free_flow_min": 6.4,
+            "peak_min": 6.4,
+            "peak_multiplier": 1.0,
+            "max_edge_multiplier": 1.0,
+            "mean_interval_min": 6.4,
+            "peak_dep_s": 0,
+            "earliest_fire_block_s": 0,
+            "first_congested_1_5x_s": null,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          }
+        }
+      },
+      {
+        "t_mob_s": 3600,
+        "occupancy": 1.8,
+        "dt_s": 15,
+        "n_cells": 820,
+        "n_steps": 1920,
+        "total_demand_vehicles": 26346.06,
+        "total_injected_vehicles": 22933.33,
+        "total_arrived_vehicles": 21471.36,
+        "total_remaining_vehicles": 1461.98,
+        "fire_stranded_vehicles": 1133.92,
+        "max_mass_conservation_rel_err": 1.3959686120235643e-14,
+        "spillback_junction_steps": 148469,
+        "spillback_cells_count": 240,
+        "max_density_ratio": 1.0,
+        "peak_network_queue_vehicles": 14232.81,
+        "peak_queue_time_s": 2940,
+        "mean_peak_multiplier_loaded": 6.412,
+        "max_travel_time_multiplier": 8.0,
+        "strict_fifo_ok": true,
+        "fifo_violations": 0,
+        "wall_s": 0.4694,
+        "onset_score": {
+          "n_matched": 1,
+          "mae_min": 255.0,
+          "rmse_min": 255.0,
+          "bias_min": -255.0,
+          "rows": [
+            {
+              "corridor": "SeosanYeongdeok_Exp30_EB",
+              "observed_onset_min": 90.0,
+              "simulated_onset_min": null,
+              "signed_err_min": null,
+              "peak_multiplier": 1.0,
+              "source": "KEC official notice #231858 (RD1, 15:30 KST AndongJC-CheongsongIC) & KEC 15-min VDS median 14:30 KST (13:45-14:30)."
+            },
+            {
+              "corridor": "SeosanYeongdeok_Exp30_WB",
+              "observed_onset_min": 118.0,
+              "simulated_onset_min": null,
+              "signed_err_min": null,
+              "peak_multiplier": 1.0,
+              "source": "KEC official notice #231887 (15:58 KST Seouiseong-CheongsongIC)."
+            },
+            {
+              "corridor": "Jungang_Exp55_NB",
+              "observed_onset_min": 240.0,
+              "simulated_onset_min": null,
+              "signed_err_min": null,
+              "peak_multiplier": 1.0,
+              "source": "KEC official notice #231977 (RD3/RD4, 18:00 KST UiseongIC-YecheonIC); KEC 15-min VDS onset matches 18:00 KST (0.0 min offset)."
+            },
+            {
+              "corridor": "National_Route34_EB",
+              "observed_onset_min": 265.0,
+              "simulated_onset_min": 10.0,
+              "signed_err_min": -255.0,
+              "abs_err_min": 255.0,
+              "peak_multiplier": 3.133,
+              "source": "kcf-roadcut validation RD10 (Route 34 Hwangjangjae, 18:25 KST)."
+            }
+          ]
+        },
+        "corridors": {
+          "SeosanYeongdeok_Exp30_EB": {
+            "n_edges": 153,
+            "length_km": 27.376,
+            "free_flow_min": 42.32,
+            "peak_min": 42.32,
+            "peak_multiplier": 1.0,
+            "max_edge_multiplier": 1.0,
+            "mean_interval_min": 42.32,
+            "peak_dep_s": 0,
+            "earliest_fire_block_s": 0,
+            "first_congested_1_5x_s": null,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "SeosanYeongdeok_Exp30_WB": {
+            "n_edges": 154,
+            "length_km": 27.363,
+            "free_flow_min": 42.35,
+            "peak_min": 42.35,
+            "peak_multiplier": 1.0,
+            "max_edge_multiplier": 1.0,
+            "mean_interval_min": 42.35,
+            "peak_dep_s": 0,
+            "earliest_fire_block_s": 0,
+            "first_congested_1_5x_s": null,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "Jungang_Exp55_NB": {
+            "n_edges": 281,
+            "length_km": 27.914,
+            "free_flow_min": 44.13,
+            "peak_min": 44.13,
+            "peak_multiplier": 1.0,
+            "max_edge_multiplier": 1.0,
+            "mean_interval_min": 44.13,
+            "peak_dep_s": 0,
+            "earliest_fire_block_s": 1012,
+            "first_congested_1_5x_s": null,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "Jungang_Exp55_SB": {
+            "n_edges": 278,
+            "length_km": 27.912,
+            "free_flow_min": 44.33,
+            "peak_min": 44.33,
+            "peak_multiplier": 1.0,
+            "max_edge_multiplier": 1.0,
+            "mean_interval_min": 44.33,
+            "peak_dep_s": 0,
+            "earliest_fire_block_s": 1013,
+            "first_congested_1_5x_s": null,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "National_Route5_NB": {
+            "n_edges": 298,
+            "length_km": 26.698,
+            "free_flow_min": 42.67,
+            "peak_min": 81.15,
+            "peak_multiplier": 1.902,
+            "max_edge_multiplier": 8.0,
+            "mean_interval_min": 54.2,
+            "peak_dep_s": 1800,
+            "earliest_fire_block_s": 0,
+            "first_congested_1_5x_s": 0,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "National_Route34_EB": {
+            "n_edges": 96,
+            "length_km": 7.083,
+            "free_flow_min": 11.37,
+            "peak_min": 35.62,
+            "peak_multiplier": 3.133,
+            "max_edge_multiplier": 7.6,
+            "mean_interval_min": 18.17,
+            "peak_dep_s": 1200,
+            "earliest_fire_block_s": null,
+            "first_congested_1_5x_s": 600,
+            "first_congested_2x_s": 600,
+            "congested_2x_duration_min": 195.0,
+            "path_fifo_ok": true
+          },
+          "National_Route28_WB": {
+            "n_edges": 37,
+            "length_km": 4.068,
+            "free_flow_min": 6.4,
+            "peak_min": 6.4,
+            "peak_multiplier": 1.0,
+            "max_edge_multiplier": 1.0,
+            "mean_interval_min": 6.4,
+            "peak_dep_s": 0,
+            "earliest_fire_block_s": 0,
+            "first_congested_1_5x_s": null,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          }
+        }
+      },
+      {
+        "t_mob_s": 3600,
+        "occupancy": 2.2,
+        "dt_s": 15,
+        "n_cells": 820,
+        "n_steps": 1920,
+        "total_demand_vehicles": 21555.86,
+        "total_injected_vehicles": 18763.64,
+        "total_arrived_vehicles": 17567.47,
+        "total_remaining_vehicles": 1196.16,
+        "fire_stranded_vehicles": 936.19,
+        "max_mass_conservation_rel_err": 1.4735224238026498e-14,
+        "spillback_junction_steps": 107153,
+        "spillback_cells_count": 207,
+        "max_density_ratio": 1.0,
+        "peak_network_queue_vehicles": 10807.75,
+        "peak_queue_time_s": 2865,
+        "mean_peak_multiplier_loaded": 6.224,
+        "max_travel_time_multiplier": 8.0,
+        "strict_fifo_ok": true,
+        "fifo_violations": 0,
+        "wall_s": 0.4546,
+        "onset_score": {
+          "n_matched": 1,
+          "mae_min": 255.0,
+          "rmse_min": 255.0,
+          "bias_min": -255.0,
+          "rows": [
+            {
+              "corridor": "SeosanYeongdeok_Exp30_EB",
+              "observed_onset_min": 90.0,
+              "simulated_onset_min": null,
+              "signed_err_min": null,
+              "peak_multiplier": 1.0,
+              "source": "KEC official notice #231858 (RD1, 15:30 KST AndongJC-CheongsongIC) & KEC 15-min VDS median 14:30 KST (13:45-14:30)."
+            },
+            {
+              "corridor": "SeosanYeongdeok_Exp30_WB",
+              "observed_onset_min": 118.0,
+              "simulated_onset_min": null,
+              "signed_err_min": null,
+              "peak_multiplier": 1.0,
+              "source": "KEC official notice #231887 (15:58 KST Seouiseong-CheongsongIC)."
+            },
+            {
+              "corridor": "Jungang_Exp55_NB",
+              "observed_onset_min": 240.0,
+              "simulated_onset_min": null,
+              "signed_err_min": null,
+              "peak_multiplier": 1.0,
+              "source": "KEC official notice #231977 (RD3/RD4, 18:00 KST UiseongIC-YecheonIC); KEC 15-min VDS onset matches 18:00 KST (0.0 min offset)."
+            },
+            {
+              "corridor": "National_Route34_EB",
+              "observed_onset_min": 265.0,
+              "simulated_onset_min": 10.0,
+              "signed_err_min": -255.0,
+              "abs_err_min": 255.0,
+              "peak_multiplier": 2.802,
+              "source": "kcf-roadcut validation RD10 (Route 34 Hwangjangjae, 18:25 KST)."
+            }
+          ]
+        },
+        "corridors": {
+          "SeosanYeongdeok_Exp30_EB": {
+            "n_edges": 153,
+            "length_km": 27.376,
+            "free_flow_min": 42.32,
+            "peak_min": 42.32,
+            "peak_multiplier": 1.0,
+            "max_edge_multiplier": 1.0,
+            "mean_interval_min": 42.32,
+            "peak_dep_s": 0,
+            "earliest_fire_block_s": 0,
+            "first_congested_1_5x_s": null,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "SeosanYeongdeok_Exp30_WB": {
+            "n_edges": 154,
+            "length_km": 27.363,
+            "free_flow_min": 42.35,
+            "peak_min": 42.35,
+            "peak_multiplier": 1.0,
+            "max_edge_multiplier": 1.0,
+            "mean_interval_min": 42.35,
+            "peak_dep_s": 0,
+            "earliest_fire_block_s": 0,
+            "first_congested_1_5x_s": null,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "Jungang_Exp55_NB": {
+            "n_edges": 281,
+            "length_km": 27.914,
+            "free_flow_min": 44.13,
+            "peak_min": 44.13,
+            "peak_multiplier": 1.0,
+            "max_edge_multiplier": 1.0,
+            "mean_interval_min": 44.13,
+            "peak_dep_s": 0,
+            "earliest_fire_block_s": 1012,
+            "first_congested_1_5x_s": null,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "Jungang_Exp55_SB": {
+            "n_edges": 278,
+            "length_km": 27.912,
+            "free_flow_min": 44.33,
+            "peak_min": 44.33,
+            "peak_multiplier": 1.0,
+            "max_edge_multiplier": 1.0,
+            "mean_interval_min": 44.33,
+            "peak_dep_s": 0,
+            "earliest_fire_block_s": 1013,
+            "first_congested_1_5x_s": null,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "National_Route5_NB": {
+            "n_edges": 298,
+            "length_km": 26.698,
+            "free_flow_min": 42.67,
+            "peak_min": 76.7,
+            "peak_multiplier": 1.798,
+            "max_edge_multiplier": 8.0,
+            "mean_interval_min": 50.99,
+            "peak_dep_s": 900,
+            "earliest_fire_block_s": 0,
+            "first_congested_1_5x_s": 0,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "National_Route34_EB": {
+            "n_edges": 96,
+            "length_km": 7.083,
+            "free_flow_min": 11.37,
+            "peak_min": 31.85,
+            "peak_multiplier": 2.802,
+            "max_edge_multiplier": 7.6,
+            "mean_interval_min": 16.52,
+            "peak_dep_s": 1200,
+            "earliest_fire_block_s": null,
+            "first_congested_1_5x_s": 600,
+            "first_congested_2x_s": 600,
+            "congested_2x_duration_min": 155.0,
+            "path_fifo_ok": true
+          },
+          "National_Route28_WB": {
+            "n_edges": 37,
+            "length_km": 4.068,
+            "free_flow_min": 6.4,
+            "peak_min": 6.4,
+            "peak_multiplier": 1.0,
+            "max_edge_multiplier": 1.0,
+            "mean_interval_min": 6.4,
+            "peak_dep_s": 0,
+            "earliest_fire_block_s": 0,
+            "first_congested_1_5x_s": null,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          }
+        }
+      },
+      {
+        "t_mob_s": 3600,
+        "occupancy": 2.6,
+        "dt_s": 15,
+        "n_cells": 820,
+        "n_steps": 1920,
+        "total_demand_vehicles": 18239.58,
+        "total_injected_vehicles": 15876.92,
+        "total_arrived_vehicles": 14864.79,
+        "total_remaining_vehicles": 1012.14,
+        "fire_stranded_vehicles": 797.57,
+        "max_mass_conservation_rel_err": 1.752892404870497e-14,
+        "spillback_junction_steps": 77332,
+        "spillback_cells_count": 170,
+        "max_density_ratio": 1.0,
+        "peak_network_queue_vehicles": 8526.5,
+        "peak_queue_time_s": 3000,
+        "mean_peak_multiplier_loaded": 6.22,
+        "max_travel_time_multiplier": 8.0,
+        "strict_fifo_ok": true,
+        "fifo_violations": 0,
+        "wall_s": 0.4447,
+        "onset_score": {
+          "n_matched": 1,
+          "mae_min": 255.0,
+          "rmse_min": 255.0,
+          "bias_min": -255.0,
+          "rows": [
+            {
+              "corridor": "SeosanYeongdeok_Exp30_EB",
+              "observed_onset_min": 90.0,
+              "simulated_onset_min": null,
+              "signed_err_min": null,
+              "peak_multiplier": 1.0,
+              "source": "KEC official notice #231858 (RD1, 15:30 KST AndongJC-CheongsongIC) & KEC 15-min VDS median 14:30 KST (13:45-14:30)."
+            },
+            {
+              "corridor": "SeosanYeongdeok_Exp30_WB",
+              "observed_onset_min": 118.0,
+              "simulated_onset_min": null,
+              "signed_err_min": null,
+              "peak_multiplier": 1.0,
+              "source": "KEC official notice #231887 (15:58 KST Seouiseong-CheongsongIC)."
+            },
+            {
+              "corridor": "Jungang_Exp55_NB",
+              "observed_onset_min": 240.0,
+              "simulated_onset_min": null,
+              "signed_err_min": null,
+              "peak_multiplier": 1.0,
+              "source": "KEC official notice #231977 (RD3/RD4, 18:00 KST UiseongIC-YecheonIC); KEC 15-min VDS onset matches 18:00 KST (0.0 min offset)."
+            },
+            {
+              "corridor": "National_Route34_EB",
+              "observed_onset_min": 265.0,
+              "simulated_onset_min": 10.0,
+              "signed_err_min": -255.0,
+              "abs_err_min": 255.0,
+              "peak_multiplier": 2.484,
+              "source": "kcf-roadcut validation RD10 (Route 34 Hwangjangjae, 18:25 KST)."
+            }
+          ]
+        },
+        "corridors": {
+          "SeosanYeongdeok_Exp30_EB": {
+            "n_edges": 153,
+            "length_km": 27.376,
+            "free_flow_min": 42.32,
+            "peak_min": 42.32,
+            "peak_multiplier": 1.0,
+            "max_edge_multiplier": 1.0,
+            "mean_interval_min": 42.32,
+            "peak_dep_s": 0,
+            "earliest_fire_block_s": 0,
+            "first_congested_1_5x_s": null,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "SeosanYeongdeok_Exp30_WB": {
+            "n_edges": 154,
+            "length_km": 27.363,
+            "free_flow_min": 42.35,
+            "peak_min": 42.35,
+            "peak_multiplier": 1.0,
+            "max_edge_multiplier": 1.0,
+            "mean_interval_min": 42.35,
+            "peak_dep_s": 0,
+            "earliest_fire_block_s": 0,
+            "first_congested_1_5x_s": null,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "Jungang_Exp55_NB": {
+            "n_edges": 281,
+            "length_km": 27.914,
+            "free_flow_min": 44.13,
+            "peak_min": 44.13,
+            "peak_multiplier": 1.0,
+            "max_edge_multiplier": 1.0,
+            "mean_interval_min": 44.13,
+            "peak_dep_s": 0,
+            "earliest_fire_block_s": 1012,
+            "first_congested_1_5x_s": null,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "Jungang_Exp55_SB": {
+            "n_edges": 278,
+            "length_km": 27.912,
+            "free_flow_min": 44.33,
+            "peak_min": 44.33,
+            "peak_multiplier": 1.0,
+            "max_edge_multiplier": 1.0,
+            "mean_interval_min": 44.33,
+            "peak_dep_s": 0,
+            "earliest_fire_block_s": 1013,
+            "first_congested_1_5x_s": null,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "National_Route5_NB": {
+            "n_edges": 298,
+            "length_km": 26.698,
+            "free_flow_min": 42.67,
+            "peak_min": 73.5,
+            "peak_multiplier": 1.723,
+            "max_edge_multiplier": 8.0,
+            "mean_interval_min": 48.85,
+            "peak_dep_s": 1500,
+            "earliest_fire_block_s": 0,
+            "first_congested_1_5x_s": 0,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "National_Route34_EB": {
+            "n_edges": 96,
+            "length_km": 7.083,
+            "free_flow_min": 11.37,
+            "peak_min": 28.23,
+            "peak_multiplier": 2.484,
+            "max_edge_multiplier": 7.6,
+            "mean_interval_min": 15.4,
+            "peak_dep_s": 1200,
+            "earliest_fire_block_s": null,
+            "first_congested_1_5x_s": 600,
+            "first_congested_2x_s": 900,
+            "congested_2x_duration_min": 125.0,
+            "path_fifo_ok": true
+          },
+          "National_Route28_WB": {
+            "n_edges": 37,
+            "length_km": 4.068,
+            "free_flow_min": 6.4,
+            "peak_min": 6.4,
+            "peak_multiplier": 1.0,
+            "max_edge_multiplier": 1.0,
+            "mean_interval_min": 6.4,
+            "peak_dep_s": 0,
+            "earliest_fire_block_s": 0,
+            "first_congested_1_5x_s": null,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          }
+        }
+      },
+      {
+        "t_mob_s": 5400,
+        "occupancy": 1.8,
+        "dt_s": 15,
+        "n_cells": 820,
+        "n_steps": 1920,
+        "total_demand_vehicles": 26346.06,
+        "total_injected_vehicles": 22933.33,
+        "total_arrived_vehicles": 21366.92,
+        "total_remaining_vehicles": 1566.42,
+        "fire_stranded_vehicles": 1232.19,
+        "max_mass_conservation_rel_err": 1.0945662980639296e-14,
+        "spillback_junction_steps": 139841,
+        "spillback_cells_count": 210,
+        "max_density_ratio": 1.0,
+        "peak_network_queue_vehicles": 12644.76,
+        "peak_queue_time_s": 4140,
+        "mean_peak_multiplier_loaded": 6.609,
+        "max_travel_time_multiplier": 8.0,
+        "strict_fifo_ok": true,
+        "fifo_violations": 0,
+        "wall_s": 0.4422,
+        "onset_score": {
+          "n_matched": 1,
+          "mae_min": 250.0,
+          "rmse_min": 250.0,
+          "bias_min": -250.0,
+          "rows": [
+            {
+              "corridor": "SeosanYeongdeok_Exp30_EB",
+              "observed_onset_min": 90.0,
+              "simulated_onset_min": null,
+              "signed_err_min": null,
+              "peak_multiplier": 1.0,
+              "source": "KEC official notice #231858 (RD1, 15:30 KST AndongJC-CheongsongIC) & KEC 15-min VDS median 14:30 KST (13:45-14:30)."
+            },
+            {
+              "corridor": "SeosanYeongdeok_Exp30_WB",
+              "observed_onset_min": 118.0,
+              "simulated_onset_min": null,
+              "signed_err_min": null,
+              "peak_multiplier": 1.0,
+              "source": "KEC official notice #231887 (15:58 KST Seouiseong-CheongsongIC)."
+            },
+            {
+              "corridor": "Jungang_Exp55_NB",
+              "observed_onset_min": 240.0,
+              "simulated_onset_min": null,
+              "signed_err_min": null,
+              "peak_multiplier": 1.0,
+              "source": "KEC official notice #231977 (RD3/RD4, 18:00 KST UiseongIC-YecheonIC); KEC 15-min VDS onset matches 18:00 KST (0.0 min offset)."
+            },
+            {
+              "corridor": "National_Route34_EB",
+              "observed_onset_min": 265.0,
+              "simulated_onset_min": 15.0,
+              "signed_err_min": -250.0,
+              "abs_err_min": 250.0,
+              "peak_multiplier": 2.804,
+              "source": "kcf-roadcut validation RD10 (Route 34 Hwangjangjae, 18:25 KST)."
+            }
+          ]
+        },
+        "corridors": {
+          "SeosanYeongdeok_Exp30_EB": {
+            "n_edges": 153,
+            "length_km": 27.376,
+            "free_flow_min": 42.32,
+            "peak_min": 42.32,
+            "peak_multiplier": 1.0,
+            "max_edge_multiplier": 1.0,
+            "mean_interval_min": 42.32,
+            "peak_dep_s": 0,
+            "earliest_fire_block_s": 0,
+            "first_congested_1_5x_s": null,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "SeosanYeongdeok_Exp30_WB": {
+            "n_edges": 154,
+            "length_km": 27.363,
+            "free_flow_min": 42.35,
+            "peak_min": 42.35,
+            "peak_multiplier": 1.0,
+            "max_edge_multiplier": 1.0,
+            "mean_interval_min": 42.35,
+            "peak_dep_s": 0,
+            "earliest_fire_block_s": 0,
+            "first_congested_1_5x_s": null,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "Jungang_Exp55_NB": {
+            "n_edges": 281,
+            "length_km": 27.914,
+            "free_flow_min": 44.13,
+            "peak_min": 44.13,
+            "peak_multiplier": 1.0,
+            "max_edge_multiplier": 1.0,
+            "mean_interval_min": 44.13,
+            "peak_dep_s": 0,
+            "earliest_fire_block_s": 1012,
+            "first_congested_1_5x_s": null,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "Jungang_Exp55_SB": {
+            "n_edges": 278,
+            "length_km": 27.912,
+            "free_flow_min": 44.33,
+            "peak_min": 44.33,
+            "peak_multiplier": 1.0,
+            "max_edge_multiplier": 1.0,
+            "mean_interval_min": 44.33,
+            "peak_dep_s": 0,
+            "earliest_fire_block_s": 1013,
+            "first_congested_1_5x_s": null,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "National_Route5_NB": {
+            "n_edges": 298,
+            "length_km": 26.698,
+            "free_flow_min": 42.67,
+            "peak_min": 80.85,
+            "peak_multiplier": 1.895,
+            "max_edge_multiplier": 8.0,
+            "mean_interval_min": 53.97,
+            "peak_dep_s": 2400,
+            "earliest_fire_block_s": 0,
+            "first_congested_1_5x_s": 300,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "National_Route34_EB": {
+            "n_edges": 96,
+            "length_km": 7.083,
+            "free_flow_min": 11.37,
+            "peak_min": 31.87,
+            "peak_multiplier": 2.804,
+            "max_edge_multiplier": 7.6,
+            "mean_interval_min": 17.89,
+            "peak_dep_s": 2100,
+            "earliest_fire_block_s": null,
+            "first_congested_1_5x_s": 900,
+            "first_congested_2x_s": 900,
+            "congested_2x_duration_min": 190.0,
+            "path_fifo_ok": true
+          },
+          "National_Route28_WB": {
+            "n_edges": 37,
+            "length_km": 4.068,
+            "free_flow_min": 6.4,
+            "peak_min": 6.4,
+            "peak_multiplier": 1.0,
+            "max_edge_multiplier": 1.0,
+            "mean_interval_min": 6.4,
+            "peak_dep_s": 0,
+            "earliest_fire_block_s": 0,
+            "first_congested_1_5x_s": null,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          }
+        }
+      },
+      {
+        "t_mob_s": 5400,
+        "occupancy": 2.2,
+        "dt_s": 15,
+        "n_cells": 820,
+        "n_steps": 1920,
+        "total_demand_vehicles": 21555.86,
+        "total_injected_vehicles": 18763.64,
+        "total_arrived_vehicles": 17482.02,
+        "total_remaining_vehicles": 1281.61,
+        "fire_stranded_vehicles": 1017.94,
+        "max_mass_conservation_rel_err": 1.5898531414712808e-14,
+        "spillback_junction_steps": 101591,
+        "spillback_cells_count": 175,
+        "max_density_ratio": 1.0,
+        "peak_network_queue_vehicles": 9452.96,
+        "peak_queue_time_s": 3930,
+        "mean_peak_multiplier_loaded": 6.523,
+        "max_travel_time_multiplier": 8.0,
+        "strict_fifo_ok": true,
+        "fifo_violations": 0,
+        "wall_s": 0.4323,
+        "onset_score": {
+          "n_matched": 1,
+          "mae_min": 250.0,
+          "rmse_min": 250.0,
+          "bias_min": -250.0,
+          "rows": [
+            {
+              "corridor": "SeosanYeongdeok_Exp30_EB",
+              "observed_onset_min": 90.0,
+              "simulated_onset_min": null,
+              "signed_err_min": null,
+              "peak_multiplier": 1.0,
+              "source": "KEC official notice #231858 (RD1, 15:30 KST AndongJC-CheongsongIC) & KEC 15-min VDS median 14:30 KST (13:45-14:30)."
+            },
+            {
+              "corridor": "SeosanYeongdeok_Exp30_WB",
+              "observed_onset_min": 118.0,
+              "simulated_onset_min": null,
+              "signed_err_min": null,
+              "peak_multiplier": 1.0,
+              "source": "KEC official notice #231887 (15:58 KST Seouiseong-CheongsongIC)."
+            },
+            {
+              "corridor": "Jungang_Exp55_NB",
+              "observed_onset_min": 240.0,
+              "simulated_onset_min": null,
+              "signed_err_min": null,
+              "peak_multiplier": 1.0,
+              "source": "KEC official notice #231977 (RD3/RD4, 18:00 KST UiseongIC-YecheonIC); KEC 15-min VDS onset matches 18:00 KST (0.0 min offset)."
+            },
+            {
+              "corridor": "National_Route34_EB",
+              "observed_onset_min": 265.0,
+              "simulated_onset_min": 15.0,
+              "signed_err_min": -250.0,
+              "abs_err_min": 250.0,
+              "peak_multiplier": 2.515,
+              "source": "kcf-roadcut validation RD10 (Route 34 Hwangjangjae, 18:25 KST)."
+            }
+          ]
+        },
+        "corridors": {
+          "SeosanYeongdeok_Exp30_EB": {
+            "n_edges": 153,
+            "length_km": 27.376,
+            "free_flow_min": 42.32,
+            "peak_min": 42.32,
+            "peak_multiplier": 1.0,
+            "max_edge_multiplier": 1.0,
+            "mean_interval_min": 42.32,
+            "peak_dep_s": 0,
+            "earliest_fire_block_s": 0,
+            "first_congested_1_5x_s": null,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "SeosanYeongdeok_Exp30_WB": {
+            "n_edges": 154,
+            "length_km": 27.363,
+            "free_flow_min": 42.35,
+            "peak_min": 42.35,
+            "peak_multiplier": 1.0,
+            "max_edge_multiplier": 1.0,
+            "mean_interval_min": 42.35,
+            "peak_dep_s": 0,
+            "earliest_fire_block_s": 0,
+            "first_congested_1_5x_s": null,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "Jungang_Exp55_NB": {
+            "n_edges": 281,
+            "length_km": 27.914,
+            "free_flow_min": 44.13,
+            "peak_min": 44.13,
+            "peak_multiplier": 1.0,
+            "max_edge_multiplier": 1.0,
+            "mean_interval_min": 44.13,
+            "peak_dep_s": 0,
+            "earliest_fire_block_s": 1012,
+            "first_congested_1_5x_s": null,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "Jungang_Exp55_SB": {
+            "n_edges": 278,
+            "length_km": 27.912,
+            "free_flow_min": 44.33,
+            "peak_min": 44.33,
+            "peak_multiplier": 1.0,
+            "max_edge_multiplier": 1.0,
+            "mean_interval_min": 44.33,
+            "peak_dep_s": 0,
+            "earliest_fire_block_s": 1013,
+            "first_congested_1_5x_s": null,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "National_Route5_NB": {
+            "n_edges": 298,
+            "length_km": 26.698,
+            "free_flow_min": 42.67,
+            "peak_min": 75.75,
+            "peak_multiplier": 1.775,
+            "max_edge_multiplier": 8.0,
+            "mean_interval_min": 50.68,
+            "peak_dep_s": 2400,
+            "earliest_fire_block_s": 0,
+            "first_congested_1_5x_s": 600,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          },
+          "National_Route34_EB": {
+            "n_edges": 96,
+            "length_km": 7.083,
+            "free_flow_min": 11.37,
+            "peak_min": 28.58,
+            "peak_multiplier": 2.515,
+            "max_edge_multiplier": 7.6,
+            "mean_interval_min": 16.2,
+            "peak_dep_s": 2100,
+            "earliest_fire_block_s": null,
+            "first_congested_1_5x_s": 900,
+            "first_congested_2x_s": 1200,
+            "congested_2x_duration_min": 145.0,
+            "path_fifo_ok": true
+          },
+          "National_Route28_WB": {
+            "n_edges": 37,
+            "length_km": 4.068,
+            "free_flow_min": 6.4,
+            "peak_min": 6.4,
+            "peak_multiplier": 1.0,
+            "max_edge_multiplier": 1.0,
+            "mean_interval_min": 6.4,
+            "peak_dep_s": 0,
+            "earliest_fire_block_s": 0,
+            "first_congested_1_5x_s": null,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true
+          }
+        }
+      },
+      {
+        "t_mob_s": 5400,
+        "occupancy": 2.6,
+        "dt_s": 15,
+        "n_cells": 820,
+        "n_steps": 1920,
+        "total_demand_vehicles": 18239.58,
+        "total_injected_vehicles": 15876.92,
+        "total_arrived_vehicles": 14792.48,
+        "total_remaining_vehicles": 1084.44,
+        "fire_stranded_vehicles": 868.33,
+        "max_mass_conservation_rel_err": 1.890374162115245e-14,
+        "spillback_junction_steps": 73480,
+        "spillback_cells_count": 148,
+        "max_density_ratio": 1.0,
+        "peak_network_queue_vehicles": 7340.97,
+        "peak_queue_time_s": 4125,
+        "mean_peak_multiplier_loaded": 6.571,
+        "max_travel_time_multiplier": 8.0,
+        "strict_fifo_ok": true,
+        "fifo_violations": 0,
+        "wall_s": 0.4191,
+        "onset_score": {
+          "n_matched": 1,
+          "mae_min": 245.0,
+          "rmse_min": 245.0,
+          "bias_min": -245.0,
+          "rows": [
+            {
+              "corridor": "SeosanYeongdeok_Exp30_EB",
+              "observed_onset_min": 90.0,
+              "simulated_onset_min": null,
+              "signed_err_min": null,
+              "peak_multiplier": 1.0,
+              "source": "KEC official notice #231858 (RD1, 15:30 KST AndongJC-CheongsongIC) & KEC 15-min VDS median 14:30 KST (13:45-14:30)."
+            },
+            {
+              "corridor": "SeosanYeongdeok_Exp30_WB",
+              "observed_onset_min": 118.0,
+              "simulated_onset_min": null,
+              "signed_err_min": null,
+              "peak_multiplier": 1.0,
+              "source": "KEC official notice #231887 (15:58 KST Seouiseong-CheongsongIC)."
+            },
+            {
+              "corridor": "Jungang_Exp55_NB",
+              "observed_onset_min": 240.0,
+              "simulated_onset_min": null,
+              "signed_err_min": null,
+              "peak_multiplier": 1.0,
+              "source": "KEC official notice #231977 (RD3/RD4, 18:00 KST UiseongIC-YecheonIC); KEC 15-min VDS onset matches 18:00 KST (0.0 min offset)."
+            },
+            {
+              "corridor": "National_Route34_EB",
+              "observed_onset_min": 265.0,
+              "simulated_onset_min": 20.0,
+              "signed_err_min": -245.0,
+              "abs_err_min": 245.0,
+              "peak_multiplier": 2.433,
+              "source": "kcf-roadcut validation RD10 (Route 34 Hwangjangjae, 18:25 KST)."
+            }
+          ]
+        },
+        "corridors": {
+          "SeosanYeongdeok_Exp30_EB": {
+            "n_edges": 153,
+            "length_km": 27.376,
+            "free_flow_min": 42.32,
+            "peak_min": 42.32,
+            "peak_multiplier": 1.0,
+            "max_edge_multiplier": 1.0,
+            "mean_interval_min": 42.32,
+            "peak_dep_s": 0,
+            "earliest_fire_block_s": 0,
+            "first_congested_1_5x_s": null,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true,
+            "series_15m": [
+              {
+                "dep_min": 0.0,
+                "travel_min": 42.32
+              },
+              {
+                "dep_min": 15.0,
+                "travel_min": 42.32
+              },
+              {
+                "dep_min": 30.0,
+                "travel_min": 42.32
+              },
+              {
+                "dep_min": 45.0,
+                "travel_min": 42.32
+              },
+              {
+                "dep_min": 60.0,
+                "travel_min": 42.32
+              },
+              {
+                "dep_min": 75.0,
+                "travel_min": 42.32
+              },
+              {
+                "dep_min": 90.0,
+                "travel_min": 42.32
+              },
+              {
+                "dep_min": 105.0,
+                "travel_min": 42.32
+              },
+              {
+                "dep_min": 120.0,
+                "travel_min": 42.32
+              },
+              {
+                "dep_min": 135.0,
+                "travel_min": 42.32
+              },
+              {
+                "dep_min": 150.0,
+                "travel_min": 42.32
+              },
+              {
+                "dep_min": 165.0,
+                "travel_min": 42.32
+              },
+              {
+                "dep_min": 180.0,
+                "travel_min": 42.32
+              },
+              {
+                "dep_min": 195.0,
+                "travel_min": 42.32
+              },
+              {
+                "dep_min": 210.0,
+                "travel_min": 42.32
+              },
+              {
+                "dep_min": 225.0,
+                "travel_min": 42.32
+              },
+              {
+                "dep_min": 240.0,
+                "travel_min": 42.32
+              },
+              {
+                "dep_min": 255.0,
+                "travel_min": 42.32
+              },
+              {
+                "dep_min": 270.0,
+                "travel_min": 42.32
+              },
+              {
+                "dep_min": 285.0,
+                "travel_min": 42.32
+              },
+              {
+                "dep_min": 300.0,
+                "travel_min": 42.32
+              },
+              {
+                "dep_min": 315.0,
+                "travel_min": 42.32
+              },
+              {
+                "dep_min": 330.0,
+                "travel_min": 42.32
+              },
+              {
+                "dep_min": 345.0,
+                "travel_min": 42.32
+              },
+              {
+                "dep_min": 360.0,
+                "travel_min": 42.32
+              },
+              {
+                "dep_min": 375.0,
+                "travel_min": 42.32
+              },
+              {
+                "dep_min": 390.0,
+                "travel_min": 42.32
+              },
+              {
+                "dep_min": 405.0,
+                "travel_min": 42.32
+              },
+              {
+                "dep_min": 420.0,
+                "travel_min": 42.32
+              },
+              {
+                "dep_min": 435.0,
+                "travel_min": 42.32
+              },
+              {
+                "dep_min": 450.0,
+                "travel_min": 42.32
+              },
+              {
+                "dep_min": 465.0,
+                "travel_min": 42.32
+              },
+              {
+                "dep_min": 480.0,
+                "travel_min": 42.32
+              }
+            ]
+          },
+          "SeosanYeongdeok_Exp30_WB": {
+            "n_edges": 154,
+            "length_km": 27.363,
+            "free_flow_min": 42.35,
+            "peak_min": 42.35,
+            "peak_multiplier": 1.0,
+            "max_edge_multiplier": 1.0,
+            "mean_interval_min": 42.35,
+            "peak_dep_s": 0,
+            "earliest_fire_block_s": 0,
+            "first_congested_1_5x_s": null,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true,
+            "series_15m": [
+              {
+                "dep_min": 0.0,
+                "travel_min": 42.35
+              },
+              {
+                "dep_min": 15.0,
+                "travel_min": 42.35
+              },
+              {
+                "dep_min": 30.0,
+                "travel_min": 42.35
+              },
+              {
+                "dep_min": 45.0,
+                "travel_min": 42.35
+              },
+              {
+                "dep_min": 60.0,
+                "travel_min": 42.35
+              },
+              {
+                "dep_min": 75.0,
+                "travel_min": 42.35
+              },
+              {
+                "dep_min": 90.0,
+                "travel_min": 42.35
+              },
+              {
+                "dep_min": 105.0,
+                "travel_min": 42.35
+              },
+              {
+                "dep_min": 120.0,
+                "travel_min": 42.35
+              },
+              {
+                "dep_min": 135.0,
+                "travel_min": 42.35
+              },
+              {
+                "dep_min": 150.0,
+                "travel_min": 42.35
+              },
+              {
+                "dep_min": 165.0,
+                "travel_min": 42.35
+              },
+              {
+                "dep_min": 180.0,
+                "travel_min": 42.35
+              },
+              {
+                "dep_min": 195.0,
+                "travel_min": 42.35
+              },
+              {
+                "dep_min": 210.0,
+                "travel_min": 42.35
+              },
+              {
+                "dep_min": 225.0,
+                "travel_min": 42.35
+              },
+              {
+                "dep_min": 240.0,
+                "travel_min": 42.35
+              },
+              {
+                "dep_min": 255.0,
+                "travel_min": 42.35
+              },
+              {
+                "dep_min": 270.0,
+                "travel_min": 42.35
+              },
+              {
+                "dep_min": 285.0,
+                "travel_min": 42.35
+              },
+              {
+                "dep_min": 300.0,
+                "travel_min": 42.35
+              },
+              {
+                "dep_min": 315.0,
+                "travel_min": 42.35
+              },
+              {
+                "dep_min": 330.0,
+                "travel_min": 42.35
+              },
+              {
+                "dep_min": 345.0,
+                "travel_min": 42.35
+              },
+              {
+                "dep_min": 360.0,
+                "travel_min": 42.35
+              },
+              {
+                "dep_min": 375.0,
+                "travel_min": 42.35
+              },
+              {
+                "dep_min": 390.0,
+                "travel_min": 42.35
+              },
+              {
+                "dep_min": 405.0,
+                "travel_min": 42.35
+              },
+              {
+                "dep_min": 420.0,
+                "travel_min": 42.35
+              },
+              {
+                "dep_min": 435.0,
+                "travel_min": 42.35
+              },
+              {
+                "dep_min": 450.0,
+                "travel_min": 42.35
+              },
+              {
+                "dep_min": 465.0,
+                "travel_min": 42.35
+              },
+              {
+                "dep_min": 480.0,
+                "travel_min": 42.35
+              }
+            ]
+          },
+          "Jungang_Exp55_NB": {
+            "n_edges": 281,
+            "length_km": 27.914,
+            "free_flow_min": 44.13,
+            "peak_min": 44.13,
+            "peak_multiplier": 1.0,
+            "max_edge_multiplier": 1.0,
+            "mean_interval_min": 44.13,
+            "peak_dep_s": 0,
+            "earliest_fire_block_s": 1012,
+            "first_congested_1_5x_s": null,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true,
+            "series_15m": [
+              {
+                "dep_min": 0.0,
+                "travel_min": 44.13
+              },
+              {
+                "dep_min": 15.0,
+                "travel_min": 44.13
+              },
+              {
+                "dep_min": 30.0,
+                "travel_min": 44.13
+              },
+              {
+                "dep_min": 45.0,
+                "travel_min": 44.13
+              },
+              {
+                "dep_min": 60.0,
+                "travel_min": 44.13
+              },
+              {
+                "dep_min": 75.0,
+                "travel_min": 44.13
+              },
+              {
+                "dep_min": 90.0,
+                "travel_min": 44.13
+              },
+              {
+                "dep_min": 105.0,
+                "travel_min": 44.13
+              },
+              {
+                "dep_min": 120.0,
+                "travel_min": 44.13
+              },
+              {
+                "dep_min": 135.0,
+                "travel_min": 44.13
+              },
+              {
+                "dep_min": 150.0,
+                "travel_min": 44.13
+              },
+              {
+                "dep_min": 165.0,
+                "travel_min": 44.13
+              },
+              {
+                "dep_min": 180.0,
+                "travel_min": 44.13
+              },
+              {
+                "dep_min": 195.0,
+                "travel_min": 44.13
+              },
+              {
+                "dep_min": 210.0,
+                "travel_min": 44.13
+              },
+              {
+                "dep_min": 225.0,
+                "travel_min": 44.13
+              },
+              {
+                "dep_min": 240.0,
+                "travel_min": 44.13
+              },
+              {
+                "dep_min": 255.0,
+                "travel_min": 44.13
+              },
+              {
+                "dep_min": 270.0,
+                "travel_min": 44.13
+              },
+              {
+                "dep_min": 285.0,
+                "travel_min": 44.13
+              },
+              {
+                "dep_min": 300.0,
+                "travel_min": 44.13
+              },
+              {
+                "dep_min": 315.0,
+                "travel_min": 44.13
+              },
+              {
+                "dep_min": 330.0,
+                "travel_min": 44.13
+              },
+              {
+                "dep_min": 345.0,
+                "travel_min": 44.13
+              },
+              {
+                "dep_min": 360.0,
+                "travel_min": 44.13
+              },
+              {
+                "dep_min": 375.0,
+                "travel_min": 44.13
+              },
+              {
+                "dep_min": 390.0,
+                "travel_min": 44.13
+              },
+              {
+                "dep_min": 405.0,
+                "travel_min": 44.13
+              },
+              {
+                "dep_min": 420.0,
+                "travel_min": 44.13
+              },
+              {
+                "dep_min": 435.0,
+                "travel_min": 44.13
+              },
+              {
+                "dep_min": 450.0,
+                "travel_min": 44.13
+              },
+              {
+                "dep_min": 465.0,
+                "travel_min": 44.13
+              },
+              {
+                "dep_min": 480.0,
+                "travel_min": 44.13
+              }
+            ]
+          },
+          "Jungang_Exp55_SB": {
+            "n_edges": 278,
+            "length_km": 27.912,
+            "free_flow_min": 44.33,
+            "peak_min": 44.33,
+            "peak_multiplier": 1.0,
+            "max_edge_multiplier": 1.0,
+            "mean_interval_min": 44.33,
+            "peak_dep_s": 0,
+            "earliest_fire_block_s": 1013,
+            "first_congested_1_5x_s": null,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true,
+            "series_15m": [
+              {
+                "dep_min": 0.0,
+                "travel_min": 44.33
+              },
+              {
+                "dep_min": 15.0,
+                "travel_min": 44.33
+              },
+              {
+                "dep_min": 30.0,
+                "travel_min": 44.33
+              },
+              {
+                "dep_min": 45.0,
+                "travel_min": 44.33
+              },
+              {
+                "dep_min": 60.0,
+                "travel_min": 44.33
+              },
+              {
+                "dep_min": 75.0,
+                "travel_min": 44.33
+              },
+              {
+                "dep_min": 90.0,
+                "travel_min": 44.33
+              },
+              {
+                "dep_min": 105.0,
+                "travel_min": 44.33
+              },
+              {
+                "dep_min": 120.0,
+                "travel_min": 44.33
+              },
+              {
+                "dep_min": 135.0,
+                "travel_min": 44.33
+              },
+              {
+                "dep_min": 150.0,
+                "travel_min": 44.33
+              },
+              {
+                "dep_min": 165.0,
+                "travel_min": 44.33
+              },
+              {
+                "dep_min": 180.0,
+                "travel_min": 44.33
+              },
+              {
+                "dep_min": 195.0,
+                "travel_min": 44.33
+              },
+              {
+                "dep_min": 210.0,
+                "travel_min": 44.33
+              },
+              {
+                "dep_min": 225.0,
+                "travel_min": 44.33
+              },
+              {
+                "dep_min": 240.0,
+                "travel_min": 44.33
+              },
+              {
+                "dep_min": 255.0,
+                "travel_min": 44.33
+              },
+              {
+                "dep_min": 270.0,
+                "travel_min": 44.33
+              },
+              {
+                "dep_min": 285.0,
+                "travel_min": 44.33
+              },
+              {
+                "dep_min": 300.0,
+                "travel_min": 44.33
+              },
+              {
+                "dep_min": 315.0,
+                "travel_min": 44.33
+              },
+              {
+                "dep_min": 330.0,
+                "travel_min": 44.33
+              },
+              {
+                "dep_min": 345.0,
+                "travel_min": 44.33
+              },
+              {
+                "dep_min": 360.0,
+                "travel_min": 44.33
+              },
+              {
+                "dep_min": 375.0,
+                "travel_min": 44.33
+              },
+              {
+                "dep_min": 390.0,
+                "travel_min": 44.33
+              },
+              {
+                "dep_min": 405.0,
+                "travel_min": 44.33
+              },
+              {
+                "dep_min": 420.0,
+                "travel_min": 44.33
+              },
+              {
+                "dep_min": 435.0,
+                "travel_min": 44.33
+              },
+              {
+                "dep_min": 450.0,
+                "travel_min": 44.33
+              },
+              {
+                "dep_min": 465.0,
+                "travel_min": 44.33
+              },
+              {
+                "dep_min": 480.0,
+                "travel_min": 44.33
+              }
+            ]
+          },
+          "National_Route5_NB": {
+            "n_edges": 298,
+            "length_km": 26.698,
+            "free_flow_min": 42.67,
+            "peak_min": 71.18,
+            "peak_multiplier": 1.668,
+            "max_edge_multiplier": 8.0,
+            "mean_interval_min": 48.6,
+            "peak_dep_s": 1800,
+            "earliest_fire_block_s": 0,
+            "first_congested_1_5x_s": 900,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true,
+            "series_15m": [
+              {
+                "dep_min": 0.0,
+                "travel_min": 57.35
+              },
+              {
+                "dep_min": 15.0,
+                "travel_min": 68.75
+              },
+              {
+                "dep_min": 30.0,
+                "travel_min": 71.18
+              },
+              {
+                "dep_min": 45.0,
+                "travel_min": 71.18
+              },
+              {
+                "dep_min": 60.0,
+                "travel_min": 69.28
+              },
+              {
+                "dep_min": 75.0,
+                "travel_min": 64.4
+              },
+              {
+                "dep_min": 90.0,
+                "travel_min": 59.1
+              },
+              {
+                "dep_min": 105.0,
+                "travel_min": 58.58
+              },
+              {
+                "dep_min": 120.0,
+                "travel_min": 54.67
+              },
+              {
+                "dep_min": 135.0,
+                "travel_min": 49.05
+              },
+              {
+                "dep_min": 150.0,
+                "travel_min": 42.67
+              },
+              {
+                "dep_min": 165.0,
+                "travel_min": 42.67
+              },
+              {
+                "dep_min": 180.0,
+                "travel_min": 42.67
+              },
+              {
+                "dep_min": 195.0,
+                "travel_min": 42.67
+              },
+              {
+                "dep_min": 210.0,
+                "travel_min": 42.67
+              },
+              {
+                "dep_min": 225.0,
+                "travel_min": 42.67
+              },
+              {
+                "dep_min": 240.0,
+                "travel_min": 42.67
+              },
+              {
+                "dep_min": 255.0,
+                "travel_min": 42.67
+              },
+              {
+                "dep_min": 270.0,
+                "travel_min": 42.67
+              },
+              {
+                "dep_min": 285.0,
+                "travel_min": 42.67
+              },
+              {
+                "dep_min": 300.0,
+                "travel_min": 42.67
+              },
+              {
+                "dep_min": 315.0,
+                "travel_min": 42.67
+              },
+              {
+                "dep_min": 330.0,
+                "travel_min": 42.67
+              },
+              {
+                "dep_min": 345.0,
+                "travel_min": 42.67
+              },
+              {
+                "dep_min": 360.0,
+                "travel_min": 42.67
+              },
+              {
+                "dep_min": 375.0,
+                "travel_min": 42.67
+              },
+              {
+                "dep_min": 390.0,
+                "travel_min": 42.67
+              },
+              {
+                "dep_min": 405.0,
+                "travel_min": 42.67
+              },
+              {
+                "dep_min": 420.0,
+                "travel_min": 42.67
+              },
+              {
+                "dep_min": 435.0,
+                "travel_min": 42.67
+              },
+              {
+                "dep_min": 450.0,
+                "travel_min": 42.67
+              },
+              {
+                "dep_min": 465.0,
+                "travel_min": 42.67
+              },
+              {
+                "dep_min": 480.0,
+                "travel_min": 42.67
+              }
+            ]
+          },
+          "National_Route34_EB": {
+            "n_edges": 96,
+            "length_km": 7.083,
+            "free_flow_min": 11.37,
+            "peak_min": 27.65,
+            "peak_multiplier": 2.433,
+            "max_edge_multiplier": 7.6,
+            "mean_interval_min": 15.13,
+            "peak_dep_s": 2100,
+            "earliest_fire_block_s": null,
+            "first_congested_1_5x_s": 1200,
+            "first_congested_2x_s": 1500,
+            "congested_2x_duration_min": 115.0,
+            "path_fifo_ok": true,
+            "series_15m": [
+              {
+                "dep_min": 0.0,
+                "travel_min": 11.37
+              },
+              {
+                "dep_min": 15.0,
+                "travel_min": 13.53
+              },
+              {
+                "dep_min": 30.0,
+                "travel_min": 27.5
+              },
+              {
+                "dep_min": 45.0,
+                "travel_min": 27.6
+              },
+              {
+                "dep_min": 60.0,
+                "travel_min": 25.03
+              },
+              {
+                "dep_min": 75.0,
+                "travel_min": 24.93
+              },
+              {
+                "dep_min": 90.0,
+                "travel_min": 24.93
+              },
+              {
+                "dep_min": 105.0,
+                "travel_min": 24.93
+              },
+              {
+                "dep_min": 120.0,
+                "travel_min": 24.93
+              },
+              {
+                "dep_min": 135.0,
+                "travel_min": 24.02
+              },
+              {
+                "dep_min": 150.0,
+                "travel_min": 16.63
+              },
+              {
+                "dep_min": 165.0,
+                "travel_min": 11.7
+              },
+              {
+                "dep_min": 180.0,
+                "travel_min": 11.37
+              },
+              {
+                "dep_min": 195.0,
+                "travel_min": 11.37
+              },
+              {
+                "dep_min": 210.0,
+                "travel_min": 11.37
+              },
+              {
+                "dep_min": 225.0,
+                "travel_min": 11.37
+              },
+              {
+                "dep_min": 240.0,
+                "travel_min": 11.37
+              },
+              {
+                "dep_min": 255.0,
+                "travel_min": 11.37
+              },
+              {
+                "dep_min": 270.0,
+                "travel_min": 11.37
+              },
+              {
+                "dep_min": 285.0,
+                "travel_min": 11.37
+              },
+              {
+                "dep_min": 300.0,
+                "travel_min": 11.37
+              },
+              {
+                "dep_min": 315.0,
+                "travel_min": 11.37
+              },
+              {
+                "dep_min": 330.0,
+                "travel_min": 11.37
+              },
+              {
+                "dep_min": 345.0,
+                "travel_min": 11.37
+              },
+              {
+                "dep_min": 360.0,
+                "travel_min": 11.37
+              },
+              {
+                "dep_min": 375.0,
+                "travel_min": 11.37
+              },
+              {
+                "dep_min": 390.0,
+                "travel_min": 11.37
+              },
+              {
+                "dep_min": 405.0,
+                "travel_min": 11.37
+              },
+              {
+                "dep_min": 420.0,
+                "travel_min": 11.37
+              },
+              {
+                "dep_min": 435.0,
+                "travel_min": 11.37
+              },
+              {
+                "dep_min": 450.0,
+                "travel_min": 11.37
+              },
+              {
+                "dep_min": 465.0,
+                "travel_min": 11.37
+              },
+              {
+                "dep_min": 480.0,
+                "travel_min": 11.37
+              }
+            ]
+          },
+          "National_Route28_WB": {
+            "n_edges": 37,
+            "length_km": 4.068,
+            "free_flow_min": 6.4,
+            "peak_min": 6.4,
+            "peak_multiplier": 1.0,
+            "max_edge_multiplier": 1.0,
+            "mean_interval_min": 6.4,
+            "peak_dep_s": 0,
+            "earliest_fire_block_s": 0,
+            "first_congested_1_5x_s": null,
+            "first_congested_2x_s": null,
+            "congested_2x_duration_min": 0.0,
+            "path_fifo_ok": true,
+            "series_15m": [
+              {
+                "dep_min": 0.0,
+                "travel_min": 6.4
+              },
+              {
+                "dep_min": 15.0,
+                "travel_min": 6.4
+              },
+              {
+                "dep_min": 30.0,
+                "travel_min": 6.4
+              },
+              {
+                "dep_min": 45.0,
+                "travel_min": 6.4
+              },
+              {
+                "dep_min": 60.0,
+                "travel_min": 6.4
+              },
+              {
+                "dep_min": 75.0,
+                "travel_min": 6.4
+              },
+              {
+                "dep_min": 90.0,
+                "travel_min": 6.4
+              },
+              {
+                "dep_min": 105.0,
+                "travel_min": 6.4
+              },
+              {
+                "dep_min": 120.0,
+                "travel_min": 6.4
+              },
+              {
+                "dep_min": 135.0,
+                "travel_min": 6.4
+              },
+              {
+                "dep_min": 150.0,
+                "travel_min": 6.4
+              },
+              {
+                "dep_min": 165.0,
+                "travel_min": 6.4
+              },
+              {
+                "dep_min": 180.0,
+                "travel_min": 6.4
+              },
+              {
+                "dep_min": 195.0,
+                "travel_min": 6.4
+              },
+              {
+                "dep_min": 210.0,
+                "travel_min": 6.4
+              },
+              {
+                "dep_min": 225.0,
+                "travel_min": 6.4
+              },
+              {
+                "dep_min": 240.0,
+                "travel_min": 6.4
+              },
+              {
+                "dep_min": 255.0,
+                "travel_min": 6.4
+              },
+              {
+                "dep_min": 270.0,
+                "travel_min": 6.4
+              },
+              {
+                "dep_min": 285.0,
+                "travel_min": 6.4
+              },
+              {
+                "dep_min": 300.0,
+                "travel_min": 6.4
+              },
+              {
+                "dep_min": 315.0,
+                "travel_min": 6.4
+              },
+              {
+                "dep_min": 330.0,
+                "travel_min": 6.4
+              },
+              {
+                "dep_min": 345.0,
+                "travel_min": 6.4
+              },
+              {
+                "dep_min": 360.0,
+                "travel_min": 6.4
+              },
+              {
+                "dep_min": 375.0,
+                "travel_min": 6.4
+              },
+              {
+                "dep_min": 390.0,
+                "travel_min": 6.4
+              },
+              {
+                "dep_min": 405.0,
+                "travel_min": 6.4
+              },
+              {
+                "dep_min": 420.0,
+                "travel_min": 6.4
+              },
+              {
+                "dep_min": 435.0,
+                "travel_min": 6.4
+              },
+              {
+                "dep_min": 450.0,
+                "travel_min": 6.4
+              },
+              {
+                "dep_min": 465.0,
+                "travel_min": 6.4
+              },
+              {
+                "dep_min": 480.0,
+                "travel_min": 6.4
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "best_config": {
+      "t_mob_s": 5400,
+      "occupancy": 2.6,
+      "total_demand_vehicles": 18239.58,
+      "peak_network_queue_vehicles": 7340.97,
+      "fire_stranded_vehicles": 868.33,
+      "max_travel_time_multiplier": 8.0,
+      "max_mass_conservation_rel_err": 1.890374162115245e-14,
+      "onset_score": {
+        "n_matched": 1,
+        "mae_min": 245.0,
+        "rmse_min": 245.0,
+        "bias_min": -245.0,
+        "rows": [
+          {
+            "corridor": "SeosanYeongdeok_Exp30_EB",
+            "observed_onset_min": 90.0,
+            "simulated_onset_min": null,
+            "signed_err_min": null,
+            "peak_multiplier": 1.0,
+            "source": "KEC official notice #231858 (RD1, 15:30 KST AndongJC-CheongsongIC) & KEC 15-min VDS median 14:30 KST (13:45-14:30)."
+          },
+          {
+            "corridor": "SeosanYeongdeok_Exp30_WB",
+            "observed_onset_min": 118.0,
+            "simulated_onset_min": null,
+            "signed_err_min": null,
+            "peak_multiplier": 1.0,
+            "source": "KEC official notice #231887 (15:58 KST Seouiseong-CheongsongIC)."
+          },
+          {
+            "corridor": "Jungang_Exp55_NB",
+            "observed_onset_min": 240.0,
+            "simulated_onset_min": null,
+            "signed_err_min": null,
+            "peak_multiplier": 1.0,
+            "source": "KEC official notice #231977 (RD3/RD4, 18:00 KST UiseongIC-YecheonIC); KEC 15-min VDS onset matches 18:00 KST (0.0 min offset)."
+          },
+          {
+            "corridor": "National_Route34_EB",
+            "observed_onset_min": 265.0,
+            "simulated_onset_min": 20.0,
+            "signed_err_min": -245.0,
+            "abs_err_min": 245.0,
+            "peak_multiplier": 2.433,
+            "source": "kcf-roadcut validation RD10 (Route 34 Hwangjangjae, 18:25 KST)."
+          }
+        ]
+      },
+      "travel_time_mae_min": null,
+      "travel_time_rmse_min": null
+    },
+    "benchmark_metric_type": "kec_official_and_vds_blockage_onset",
+    "benchmarks": [
+      {
+        "corridor": "SeosanYeongdeok_Exp30_EB",
+        "observed_kst": "2025-03-25 15:30",
+        "observed_onset_min_since_start": 90.0,
+        "vds_median_onset_kst": "2025-03-25 14:30",
+        "vds_median_onset_min": 30.0,
+        "source": "KEC official notice #231858 (RD1, 15:30 KST AndongJC-CheongsongIC) & KEC 15-min VDS median 14:30 KST (13:45-14:30)."
+      },
+      {
+        "corridor": "SeosanYeongdeok_Exp30_WB",
+        "observed_kst": "2025-03-25 15:58",
+        "observed_onset_min_since_start": 118.0,
+        "vds_median_onset_kst": "2025-03-25 14:30",
+        "vds_median_onset_min": 30.0,
+        "source": "KEC official notice #231887 (15:58 KST Seouiseong-CheongsongIC)."
+      },
+      {
+        "corridor": "Jungang_Exp55_NB",
+        "observed_kst": "2025-03-25 18:00",
+        "observed_onset_min_since_start": 240.0,
+        "vds_median_onset_kst": "2025-03-25 18:00",
+        "vds_median_onset_min": 240.0,
+        "source": "KEC official notice #231977 (RD3/RD4, 18:00 KST UiseongIC-YecheonIC); KEC 15-min VDS onset matches 18:00 KST (0.0 min offset)."
+      },
+      {
+        "corridor": "National_Route34_EB",
+        "observed_kst": "2025-03-25 18:25",
+        "observed_onset_min_since_start": 265.0,
+        "source": "kcf-roadcut validation RD10 (Route 34 Hwangjangjae, 18:25 KST)."
+      }
+    ],
+    "kec_vds_15min_evidence": {
+      "source": "KEC Dataset 148 (15-min VDS, 4,658,008 rows, Mar 2025) derived tables in wildfireguardian-forecast/research/kcf-validate/out/vds/ (read-only)",
+      "summary": {
+        "label": "15-minute VDS volumes with the KEC conzone table. Not what happened to people.",
+        "protocol": "PROTOCOL.md amendments 13 (detection) and 15 (mapping)",
+        "conzones_with_interval": 93,
+        "conzones_with_data": 70,
+        "closure_runs": 150,
+        "covered_by_an_official_closure_section": {
+          "n_conzone_directions": 24,
+          "with_a_run_22_27_Mar": 20
+        },
+        "not_covered_(controls)": {
+          "n_conzone_directions": 46,
+          "with_a_run_22_27_Mar": 3
+        },
+        "surge_ratio_before_onset_covered": {
+          "n": 142,
+          "median": 0.10598770382250736,
+          "max": 2.2131147540983607,
+          "n_ge_1.5": 2
+        }
+      },
+      "march25_26_vs_official": [
+        {
+          "official_effective_kst": "2025-03-25 00:15",
+          "time_basis": "stated",
+          "action": "closure",
+          "section": "중앙선 의성IC~남안동JC",
+          "conzone_directions": "4",
+          "with_derived_time_within_6h": "1",
+          "without": "3",
+          "median_derived_minus_official_min": "60.0",
+          "min": "60.0",
+          "max": "60.0",
+          "share_of_slots_within_1h_with_informative_baseline": "1.0"
+        },
+        {
+          "official_effective_kst": "2025-03-25 00:15",
+          "time_basis": "stated",
+          "action": "reopen",
+          "section": "서산영덕선 청송IC~영덕IC",
+          "conzone_directions": "2",
+          "with_derived_time_within_6h": "1",
+          "without": "1",
+          "median_derived_minus_official_min": "345.0",
+          "min": "345.0",
+          "max": "345.0",
+          "share_of_slots_within_1h_with_informative_baseline": "0.0"
+        },
+        {
+          "official_effective_kst": "2025-03-25 05:40",
+          "time_basis": "stated",
+          "action": "reopen",
+          "section": "중앙선 의성IC~안동JC",
+          "conzone_directions": "2",
+          "with_derived_time_within_6h": "1",
+          "without": "1",
+          "median_derived_minus_official_min": "5.0",
+          "min": "5.0",
+          "max": "5.0",
+          "share_of_slots_within_1h_with_informative_baseline": "1.0"
+        },
+        {
+          "official_effective_kst": "2025-03-25 15:30",
+          "time_basis": "stated",
+          "action": "closure",
+          "section": "서산영덕선 안동JC~청송IC",
+          "conzone_directions": "6",
+          "with_derived_time_within_6h": "2",
+          "without": "4",
+          "median_derived_minus_official_min": "-82.5",
+          "min": "-105.0",
+          "max": "-60.0",
+          "share_of_slots_within_1h_with_informative_baseline": "1.0"
+        },
+        {
+          "official_effective_kst": "2025-03-25 15:58",
+          "time_basis": "stated",
+          "action": "closure",
+          "section": "서산영덕선 서의성IC~청송IC",
+          "conzone_directions": "8",
+          "with_derived_time_within_6h": "2",
+          "without": "6",
+          "median_derived_minus_official_min": "-110.5",
+          "min": "-133.0",
+          "max": "-88.0",
+          "share_of_slots_within_1h_with_informative_baseline": "1.0"
+        },
+        {
+          "official_effective_kst": "2025-03-25 18:00",
+          "time_basis": "stated",
+          "action": "closure",
+          "section": "중앙선 의성IC~예천IC",
+          "conzone_directions": "8",
+          "with_derived_time_within_6h": "2",
+          "without": "6",
+          "median_derived_minus_official_min": "0.0",
+          "min": "0.0",
+          "max": "0.0",
+          "share_of_slots_within_1h_with_informative_baseline": "1.0"
+        },
+        {
+          "official_effective_kst": "2025-03-25 21:26",
+          "time_basis": "stated",
+          "action": "closure",
+          "section": "중앙선 의성IC~풍기IC",
+          "conzone_directions": "12",
+          "with_derived_time_within_6h": "3",
+          "without": "9",
+          "median_derived_minus_official_min": "-41.0",
+          "min": "-56.0",
+          "max": "-11.0",
+          "share_of_slots_within_1h_with_informative_baseline": "1.0"
+        },
+        {
+          "official_effective_kst": "2025-03-25 23:10",
+          "time_basis": "stated",
+          "action": "reopen",
+          "section": "중앙선 풍기IC~영주IC",
+          "conzone_directions": "2",
+          "with_derived_time_within_6h": "0",
+          "without": "2",
+          "median_derived_minus_official_min": "",
+          "min": "",
+          "max": "",
+          "share_of_slots_within_1h_with_informative_baseline": "1.0"
+        },
+        {
+          "official_effective_kst": "2025-03-26 10:00",
+          "time_basis": "created (no stated time)",
+          "action": "closure",
+          "section": "서산영덕선 서의성IC~영덕TG",
+          "conzone_directions": "10",
+          "with_derived_time_within_6h": "4",
+          "without": "6",
+          "median_derived_minus_official_min": "292.5",
+          "min": "-165.0",
+          "max": "315.0",
+          "share_of_slots_within_1h_with_informative_baseline": "1.0"
+        },
+        {
+          "official_effective_kst": "2025-03-26 10:00",
+          "time_basis": "created (no stated time)",
+          "action": "closure",
+          "section": "중앙선 의성IC~예천IC",
+          "conzone_directions": "8",
+          "with_derived_time_within_6h": "6",
+          "without": "2",
+          "median_derived_minus_official_min": "30.0",
+          "min": "-45.0",
+          "max": "255.0",
+          "share_of_slots_within_1h_with_informative_baseline": "1.0"
+        },
+        {
+          "official_effective_kst": "2025-03-26 10:31",
+          "time_basis": "created (no stated time)",
+          "action": "closure",
+          "section": "서산영덕선 동상주IC~영덕TG",
+          "conzone_directions": "12",
+          "with_derived_time_within_6h": "7",
+          "without": "5",
+          "median_derived_minus_official_min": "254.0",
+          "min": "-196.0",
+          "max": "359.0",
+          "share_of_slots_within_1h_with_informative_baseline": "1.0"
+        },
+        {
+          "official_effective_kst": "2025-03-26 10:31",
+          "time_basis": "created (no stated time)",
+          "action": "closure",
+          "section": "중앙선 의성IC~예천IC",
+          "conzone_directions": "8",
+          "with_derived_time_within_6h": "6",
+          "without": "2",
+          "median_derived_minus_official_min": "-1.0",
+          "min": "-76.0",
+          "max": "224.0",
+          "share_of_slots_within_1h_with_informative_baseline": "1.0"
+        }
+      ],
+      "vs_model_rd": [
+        {
+          "row": "RD1",
+          "section": "서산영덕선 안동JC~청송IC",
+          "reference_time_kst": "03-25 15:30",
+          "model_closed_by_issue_kst": "03-25 14:00",
+          "conzone_directions": "6",
+          "with_onset_within_12h": "2",
+          "median_onset_kst": "03-25 14:30",
+          "onset_range": "03-25 13:45 .. 03-25 14:30",
+          "bound_issue_minus_median_onset_min": "-30"
+        },
+        {
+          "row": "RD2",
+          "section": "서산영덕선 서의성IC~영덕IC",
+          "reference_time_kst": "03-25 15:58",
+          "model_closed_by_issue_kst": "03-25 16:00",
+          "conzone_directions": "10",
+          "with_onset_within_12h": "2",
+          "median_onset_kst": "03-25 14:30",
+          "onset_range": "03-25 13:45 .. 03-25 14:30",
+          "bound_issue_minus_median_onset_min": "90"
+        },
+        {
+          "row": "RD3",
+          "section": "중앙선 의성IC~서안동IC",
+          "reference_time_kst": "03-25 18:00",
+          "model_closed_by_issue_kst": "03-25 16:00",
+          "conzone_directions": "6",
+          "with_onset_within_12h": "2",
+          "median_onset_kst": "03-25 18:00",
+          "onset_range": "03-25 18:00 .. 03-25 18:00",
+          "bound_issue_minus_median_onset_min": "-120"
+        },
+        {
+          "row": "RD4",
+          "section": "중앙선 의성IC~예천IC",
+          "reference_time_kst": "03-25 18:00",
+          "model_closed_by_issue_kst": "03-25 17:00",
+          "conzone_directions": "8",
+          "with_onset_within_12h": "2",
+          "median_onset_kst": "03-25 18:00",
+          "onset_range": "03-25 18:00 .. 03-25 18:00",
+          "bound_issue_minus_median_onset_min": "-60"
+        },
+        {
+          "row": "RD5",
+          "section": "서산영덕선 동상주IC~영덕IC",
+          "reference_time_kst": "03-25 18:00",
+          "model_closed_by_issue_kst": "03-25 17:00",
+          "conzone_directions": "12",
+          "with_onset_within_12h": "2",
+          "median_onset_kst": "03-25 14:30",
+          "onset_range": "03-25 13:45 .. 03-25 14:30",
+          "bound_issue_minus_median_onset_min": "150"
+        },
+        {
+          "row": "RD6",
+          "section": "서산영덕선 동상주IC~영덕IC",
+          "reference_time_kst": "03-25 22:00",
+          "model_closed_by_issue_kst": "03-25 21:00",
+          "conzone_directions": "12",
+          "with_onset_within_12h": "4",
+          "median_onset_kst": "03-26 07:15",
+          "onset_range": "03-25 13:45 .. 03-26 08:00",
+          "bound_issue_minus_median_onset_min": "-615"
+        },
+        {
+          "row": "RD7",
+          "section": "중앙선 의성IC~풍기IC",
+          "reference_time_kst": "03-25 21:26",
+          "model_closed_by_issue_kst": "03-25 21:00",
+          "conzone_directions": "12",
+          "with_onset_within_12h": "5",
+          "median_onset_kst": "03-25 21:15",
+          "onset_range": "03-25 20:30 .. 03-26 07:45",
+          "bound_issue_minus_median_onset_min": "-15"
+        },
+        {
+          "row": "RD8",
+          "section": "중앙선 의성IC~예천IC",
+          "reference_time_kst": "03-26 10:00",
+          "model_closed_by_issue_kst": "03-26 00:00",
+          "conzone_directions": "8",
+          "with_onset_within_12h": "6",
+          "median_onset_kst": "03-26 10:30",
+          "onset_range": "03-26 09:15 .. 03-26 14:15",
+          "bound_issue_minus_median_onset_min": "-630"
+        }
+      ]
+    }
+  },
+  "fleet_comparison": {
+    "executed": true,
+    "config": {
+      "F": 4,
+      "C_van": 8,
+      "tau_load": 600,
+      "shelter_constrained": false,
+      "K": 0
+    },
+    "proxy_ctm": {
+      "t_mob_s": 3600,
+      "occupancy": 2.2,
+      "total_demand_residents": 1008,
+      "residents_transported": 360,
+      "demand_served_frac": 0.3571,
+      "certified_pickups": 46,
+      "trips_completed": 46,
+      "villages_served": 34,
+      "ctm_total_demand_vehicles": 6872.73,
+      "ctm_peak_queue_vehicles": 1426.88,
+      "ctm_fire_stranded_vehicles": 847.49,
+      "ctm_arrived_vehicles": 3567.19,
+      "ctm_mass_err": 3.7715157275901185e-15,
+      "fleet_wall_s": 1.016
+    },
+    "real_calibrated_ctm_proxy_demand": {
+      "t_mob_s": 5400,
+      "occupancy": 2.6,
+      "total_demand_residents": 1008,
+      "residents_transported": 332,
+      "demand_served_frac": 0.3294,
+      "certified_pickups": 42,
+      "trips_completed": 42,
+      "villages_served": 32,
+      "ctm_total_demand_vehicles": 18239.58,
+      "ctm_peak_queue_vehicles": 7340.97,
+      "ctm_fire_stranded_vehicles": 868.33,
+      "ctm_arrived_vehicles": 14792.48,
+      "ctm_mass_err": 1.890374162115245e-14,
+      "fleet_wall_s": 0.986
+    },
+    "real_calibrated_ctm": {
+      "t_mob_s": 5400,
+      "occupancy": 2.6,
+      "total_demand_residents": 1224,
+      "residents_transported": 340,
+      "demand_served_frac": 0.2778,
+      "certified_pickups": 44,
+      "trips_completed": 44,
+      "villages_served": 37,
+      "ctm_total_demand_vehicles": 18239.58,
+      "ctm_peak_queue_vehicles": 7340.97,
+      "ctm_fire_stranded_vehicles": 868.33,
+      "ctm_arrived_vehicles": 14792.48,
+      "ctm_mass_err": 1.890374162115245e-14,
+      "fleet_wall_s": 1.067
+    },
+    "notes": "Compares flat 180-pop proxy vs. real HRSL+MOIS calibrated CTM on Uiseong-Andong 14:00 KST."
+  },
+  "pass4_v3_comparison": {
+    "n_unique_cells": 421,
+    "n_ticks": 73,
+    "step_s": 1200,
+    "primary_config": "vh=15.0m, KMA gust (exact stations 136/276/277/278)",
+    "legacy": {
+      "CIV": {
+        "n_eval": 30733,
+        "blocked_count": 10440,
+        "blocked_rate": 0.3397,
+        "human_review_count": 1776,
+        "avoid_band_050_070_count": 167,
+        "mean_p_passable": 0.7081
+      },
+      "VAN": {
+        "n_eval": 30733,
+        "blocked_count": 5065,
+        "blocked_rate": 0.1648,
+        "human_review_count": 1670,
+        "avoid_band_050_070_count": 2436,
+        "mean_p_passable": 0.7887
+      },
+      "ENG": {
+        "n_eval": 30733,
+        "blocked_count": 4666,
+        "blocked_rate": 0.1518,
+        "human_review_count": 181,
+        "avoid_band_050_070_count": 132,
+        "mean_p_passable": 0.8227
+      }
+    },
+    "g4_physical": {
+      "CIV": {
+        "n_eval": 30733,
+        "blocked_count": 10442,
+        "blocked_rate": 0.3398,
+        "human_review_count": 1816,
+        "avoid_band_050_070_count": 165,
+        "mean_p_passable": 0.708
+      },
+      "VAN": {
+        "n_eval": 30733,
+        "blocked_count": 5066,
+        "blocked_rate": 0.1648,
+        "human_review_count": 2536,
+        "avoid_band_050_070_count": 2435,
+        "mean_p_passable": 0.7885
+      },
+      "ENG": {
+        "n_eval": 30733,
+        "blocked_count": 4674,
+        "blocked_rate": 0.1521,
+        "human_review_count": 220,
+        "avoid_band_050_070_count": 133,
+        "mean_p_passable": 0.8214
+      }
+    },
+    "deltas": {
+      "CIV": {
+        "blocked_diff": 2,
+        "blocked_rate_diff": 0.0001,
+        "human_review_diff": 40,
+        "flips_open_to_blocked": 2,
+        "flips_blocked_to_open": 0
+      },
+      "VAN": {
+        "blocked_diff": 1,
+        "blocked_rate_diff": 0.0,
+        "human_review_diff": 866,
+        "flips_open_to_blocked": 1,
+        "flips_blocked_to_open": 0
+      },
+      "ENG": {
+        "blocked_diff": 8,
+        "blocked_rate_diff": 0.0003,
+        "human_review_diff": 39,
+        "flips_open_to_blocked": 8,
+        "flips_blocked_to_open": 0
+      }
+    },
+    "rd1_12_detected_civ": {
+      "legacy": 12,
+      "g4": 12,
+      "total": 12
+    },
+    "kma_station_assignment_counts": {
+      "136": 2774,
+      "276": 4345,
+      "277": 12372,
+      "278": 11242
+    },
+    "by_corridor_or_event": [
+      {
+        "id": "RD1",
+        "what": "서산영덕선 안동JC~청송IC both ways, closure (도로공사)",
+        "n_cells": 72,
+        "is_expressway": true,
+        "recorded_kst": "2025-03-25 15:30",
+        "legacy_first_blocked_kst": "2025-03-25 10:40",
+        "g4_first_blocked_kst": "2025-03-25 10:40",
+        "legacy_err_min": -290.0,
+        "g4_err_min": -290.0,
+        "legacy_detected_by_rec": true,
+        "g4_detected_by_rec": true,
+        "legacy_blocked_cell_ticks_civ": 2080,
+        "g4_blocked_cell_ticks_civ": 2080
+      },
+      {
+        "id": "RD2",
+        "what": "서산영덕선 서의성IC~영덕IC both ways, closure",
+        "n_cells": 182,
+        "is_expressway": true,
+        "recorded_kst": "2025-03-25 17:00",
+        "legacy_first_blocked_kst": "2025-03-25 10:40",
+        "g4_first_blocked_kst": "2025-03-25 10:40",
+        "legacy_err_min": -380.0,
+        "g4_err_min": -380.0,
+        "legacy_detected_by_rec": true,
+        "g4_detected_by_rec": true,
+        "legacy_blocked_cell_ticks_civ": 4817,
+        "g4_blocked_cell_ticks_civ": 4817
+      },
+      {
+        "id": "RD3",
+        "what": "중앙선 의성IC~서안동IC both ways, closure",
+        "n_cells": 98,
+        "is_expressway": true,
+        "recorded_kst": "2025-03-25 17:00",
+        "legacy_first_blocked_kst": "2025-03-25 14:20",
+        "g4_first_blocked_kst": "2025-03-25 14:20",
+        "legacy_err_min": -160.0,
+        "g4_err_min": -160.0,
+        "legacy_detected_by_rec": true,
+        "g4_detected_by_rec": true,
+        "legacy_blocked_cell_ticks_civ": 2194,
+        "g4_blocked_cell_ticks_civ": 2195
+      },
+      {
+        "id": "RD4",
+        "what": "중앙선 의성IC~예천IC, closure 'from 18:00' (outlet unidentified)",
+        "n_cells": 98,
+        "is_expressway": true,
+        "recorded_kst": "2025-03-25 18:00",
+        "legacy_first_blocked_kst": "2025-03-25 14:20",
+        "g4_first_blocked_kst": "2025-03-25 14:20",
+        "legacy_err_min": -220.0,
+        "g4_err_min": -220.0,
+        "legacy_detected_by_rec": true,
+        "g4_detected_by_rec": true,
+        "legacy_blocked_cell_ticks_civ": 2194,
+        "g4_blocked_cell_ticks_civ": 2195
+      },
+      {
+        "id": "RD5",
+        "what": "서산영덕선 동상주IC~영덕IC, closure 'from 18:00' (outlet unidentified)",
+        "n_cells": 182,
+        "is_expressway": true,
+        "recorded_kst": "2025-03-25 18:00",
+        "legacy_first_blocked_kst": "2025-03-25 10:40",
+        "g4_first_blocked_kst": "2025-03-25 10:40",
+        "legacy_err_min": -440.0,
+        "g4_err_min": -440.0,
+        "legacy_detected_by_rec": true,
+        "g4_detected_by_rec": true,
+        "legacy_blocked_cell_ticks_civ": 4817,
+        "g4_blocked_cell_ticks_civ": 4817
+      },
+      {
+        "id": "RD6",
+        "what": "서산영덕선 동상주IC~영덕IC both ways, closure",
+        "n_cells": 182,
+        "is_expressway": true,
+        "recorded_kst": "2025-03-25 22:00",
+        "legacy_first_blocked_kst": "2025-03-25 10:40",
+        "g4_first_blocked_kst": "2025-03-25 10:40",
+        "legacy_err_min": -680.0,
+        "g4_err_min": -680.0,
+        "legacy_detected_by_rec": true,
+        "g4_detected_by_rec": true,
+        "legacy_blocked_cell_ticks_civ": 4817,
+        "g4_blocked_cell_ticks_civ": 4817
+      },
+      {
+        "id": "RD7",
+        "what": "중앙선 의성IC~풍기IC both ways, closure",
+        "n_cells": 98,
+        "is_expressway": true,
+        "recorded_kst": "2025-03-25 22:00",
+        "legacy_first_blocked_kst": "2025-03-25 14:20",
+        "g4_first_blocked_kst": "2025-03-25 14:20",
+        "legacy_err_min": -460.0,
+        "g4_err_min": -460.0,
+        "legacy_detected_by_rec": true,
+        "g4_detected_by_rec": true,
+        "legacy_blocked_cell_ticks_civ": 2194,
+        "g4_blocked_cell_ticks_civ": 2195
+      },
+      {
+        "id": "RD8",
+        "what": "중앙선 의성IC~예천IC both ways, closure 'from 07:55'",
+        "n_cells": 98,
+        "is_expressway": true,
+        "recorded_kst": "2025-03-26 07:55",
+        "legacy_first_blocked_kst": "2025-03-25 14:20",
+        "g4_first_blocked_kst": "2025-03-25 14:20",
+        "legacy_err_min": -1055.0,
+        "g4_err_min": -1055.0,
+        "legacy_detected_by_rec": true,
+        "g4_detected_by_rec": true,
+        "legacy_blocked_cell_ticks_civ": 2194,
+        "g4_blocked_cell_ticks_civ": 2195
+      },
+      {
+        "id": "RD9",
+        "what": "지방도 911 지품면 황장리~석보면 화매리, control (time of the county text)",
+        "n_cells": 16,
+        "is_expressway": false,
+        "recorded_kst": "2025-03-25 19:09",
+        "legacy_first_blocked_kst": "2025-03-25 18:00",
+        "g4_first_blocked_kst": "2025-03-25 18:00",
+        "legacy_err_min": -69.0,
+        "g4_err_min": -69.0,
+        "legacy_detected_by_rec": true,
+        "g4_detected_by_rec": true,
+        "legacy_blocked_cell_ticks_civ": 278,
+        "g4_blocked_cell_ticks_civ": 278
+      },
+      {
+        "id": "RD10",
+        "what": "황장재 통행제한 (CBS time)",
+        "n_cells": 8,
+        "is_expressway": false,
+        "recorded_kst": "2025-03-25 18:25",
+        "legacy_first_blocked_kst": "2025-03-25 18:00",
+        "g4_first_blocked_kst": "2025-03-25 18:00",
+        "legacy_err_min": -25.0,
+        "g4_err_min": -25.0,
+        "legacy_detected_by_rec": true,
+        "g4_detected_by_rec": true,
+        "legacy_blocked_cell_ticks_civ": 141,
+        "g4_blocked_cell_ticks_civ": 141
+      },
+      {
+        "id": "RD11",
+        "what": "국도 34 (구미~황장) 교통 통제",
+        "n_cells": 81,
+        "is_expressway": false,
+        "recorded_kst": "2025-03-25 18:58",
+        "legacy_first_blocked_kst": "2025-03-25 18:00",
+        "g4_first_blocked_kst": "2025-03-25 18:00",
+        "legacy_err_min": -58.0,
+        "g4_err_min": -58.0,
+        "legacy_detected_by_rec": true,
+        "g4_detected_by_rec": true,
+        "legacy_blocked_cell_ticks_civ": 2161,
+        "g4_blocked_cell_ticks_civ": 2161
+      },
+      {
+        "id": "RD12",
+        "what": "지품면 도계 → 영양 방향 도로통제",
+        "n_cells": 72,
+        "is_expressway": false,
+        "recorded_kst": "2025-03-25 19:04",
+        "legacy_first_blocked_kst": "2025-03-25 18:20",
+        "g4_first_blocked_kst": "2025-03-25 18:20",
+        "legacy_err_min": -44.0,
+        "g4_err_min": -44.0,
+        "legacy_detected_by_rec": true,
+        "g4_detected_by_rec": true,
+        "legacy_blocked_cell_ticks_civ": 1853,
+        "g4_blocked_cell_ticks_civ": 1853
+      },
+      {
+        "id": "ROUTE7_YD",
+        "what": "National Route 7 (Yeongdeok coastal corridor, sampled 35 cells)",
+        "n_cells": 35,
+        "is_expressway": false,
+        "recorded_kst": "2025-03-25 21:00",
+        "legacy_first_blocked_kst": "2025-03-25 21:00",
+        "g4_first_blocked_kst": "2025-03-25 21:00",
+        "legacy_err_min": 0.0,
+        "g4_err_min": 0.0,
+        "legacy_detected_by_rec": true,
+        "g4_detected_by_rec": true,
+        "legacy_blocked_cell_ticks_civ": 694,
+        "g4_blocked_cell_ticks_civ": 695
+      }
+    ],
+    "sensitivity_sustained_vh15": {
+      "legacy": {
+        "CIV": {
+          "n_eval": 30733,
+          "blocked_count": 10164,
+          "blocked_rate": 0.3307,
+          "human_review_count": 1803,
+          "avoid_band_050_070_count": 186,
+          "mean_p_passable": 0.7184
+        },
+        "VAN": {
+          "n_eval": 30733,
+          "blocked_count": 4528,
+          "blocked_rate": 0.1473,
+          "human_review_count": 1843,
+          "avoid_band_050_070_count": 2637,
+          "mean_p_passable": 0.8032
+        },
+        "ENG": {
+          "n_eval": 30733,
+          "blocked_count": 4118,
+          "blocked_rate": 0.134,
+          "human_review_count": 188,
+          "avoid_band_050_070_count": 134,
+          "mean_p_passable": 0.8395
+        }
+      },
+      "g4_physical": {
+        "CIV": {
+          "n_eval": 30733,
+          "blocked_count": 10165,
+          "blocked_rate": 0.3308,
+          "human_review_count": 1851,
+          "avoid_band_050_070_count": 186,
+          "mean_p_passable": 0.7183
+        },
+        "VAN": {
+          "n_eval": 30733,
+          "blocked_count": 4528,
+          "blocked_rate": 0.1473,
+          "human_review_count": 2738,
+          "avoid_band_050_070_count": 2638,
+          "mean_p_passable": 0.803
+        },
+        "ENG": {
+          "n_eval": 30733,
+          "blocked_count": 4122,
+          "blocked_rate": 0.1341,
+          "human_review_count": 226,
+          "avoid_band_050_070_count": 132,
+          "mean_p_passable": 0.8378
+        }
+      },
+      "deltas": {
+        "CIV": {
+          "blocked_diff": 1,
+          "blocked_rate_diff": 0.0,
+          "human_review_diff": 48,
+          "flips_open_to_blocked": 1,
+          "flips_blocked_to_open": 0
+        },
+        "VAN": {
+          "blocked_diff": 0,
+          "blocked_rate_diff": 0.0,
+          "human_review_diff": 895,
+          "flips_open_to_blocked": 0,
+          "flips_blocked_to_open": 0
+        },
+        "ENG": {
+          "blocked_diff": 4,
+          "blocked_rate_diff": 0.0001,
+          "human_review_diff": 38,
+          "flips_open_to_blocked": 4,
+          "flips_blocked_to_open": 0
+        }
+      },
+      "rd1_12_detected_civ": {
+        "legacy": 12,
+        "g4": 12,
+        "total": 12
+      }
+    },
+    "sensitivity_gust_vh8": {
+      "legacy": {
+        "CIV": {
+          "n_eval": 30733,
+          "blocked_count": 10360,
+          "blocked_rate": 0.3371,
+          "human_review_count": 1760,
+          "avoid_band_050_070_count": 161,
+          "mean_p_passable": 0.7108
+        },
+        "VAN": {
+          "n_eval": 30733,
+          "blocked_count": 4986,
+          "blocked_rate": 0.1622,
+          "human_review_count": 1659,
+          "avoid_band_050_070_count": 2438,
+          "mean_p_passable": 0.791
+        },
+        "ENG": {
+          "n_eval": 30733,
+          "blocked_count": 4636,
+          "blocked_rate": 0.1508,
+          "human_review_count": 169,
+          "avoid_band_050_070_count": 120,
+          "mean_p_passable": 0.8236
+        }
+      },
+      "g4_physical": {
+        "CIV": {
+          "n_eval": 30733,
+          "blocked_count": 10387,
+          "blocked_rate": 0.338,
+          "human_review_count": 1804,
+          "avoid_band_050_070_count": 156,
+          "mean_p_passable": 0.7097
+        },
+        "VAN": {
+          "n_eval": 30733,
+          "blocked_count": 4995,
+          "blocked_rate": 0.1625,
+          "human_review_count": 2524,
+          "avoid_band_050_070_count": 2433,
+          "mean_p_passable": 0.7905
+        },
+        "ENG": {
+          "n_eval": 30733,
+          "blocked_count": 4658,
+          "blocked_rate": 0.1516,
+          "human_review_count": 211,
+          "avoid_band_050_070_count": 127,
+          "mean_p_passable": 0.8218
+        }
+      },
+      "deltas": {
+        "CIV": {
+          "blocked_diff": 27,
+          "blocked_rate_diff": 0.0009,
+          "human_review_diff": 44,
+          "flips_open_to_blocked": 27,
+          "flips_blocked_to_open": 0
+        },
+        "VAN": {
+          "blocked_diff": 9,
+          "blocked_rate_diff": 0.0003,
+          "human_review_diff": 865,
+          "flips_open_to_blocked": 9,
+          "flips_blocked_to_open": 0
+        },
+        "ENG": {
+          "blocked_diff": 22,
+          "blocked_rate_diff": 0.0007,
+          "human_review_diff": 42,
+          "flips_open_to_blocked": 22,
+          "flips_blocked_to_open": 0
+        }
+      },
+      "rd1_12_detected_civ": {
+        "legacy": 12,
+        "g4": 12,
+        "total": 12
+      }
+    },
+    "notes": "Evaluated 421 unique 375 m road cells across RD1-RD12 + 35 sampled National Route 7 Yeongdeok cells every 20 min from 2025-03-25 09:00 to 2025-03-26 09:00 KST using exact KMA ASOS stations (136 Andong, 276 Cheongsong, 277 Yeongdeok, 278 Uiseong), KoreaTerrainDEM, and fire_discs.json."
+  },
+  "limitations": [
+    "KEC 15-min VDS shows 20/24 blocked conzone-directions had a blockage run (vs 3/46 controls), but median surge ratio before onset was 0.11 (no outbound surge above weekday variation); thus VDS validates blockage onset rather than free-flow-to-gridlock travel-time multipliers.",
+    "Raw 212 MB March 2025 KEC VDS CSV and live data.ex.co.kr historical API are unavailable without credentials (logged in NEEDS.md); derived verified CSVs from kcf-validate are used.",
+    "KMA station 276 (Cheongsong) dropped out 2025-03-25 21:00 to 2025-03-26 02:00 KST; KoreaKMAWindV3 falls back causally to nearest live station (136/277/278).",
+    "Coarse 1-2 km MODIS/AHI discs in fire_discs.json overlap expressway corridors before official notices when no afternoon VIIRS pass occurs (15:00-21:00 KST), consistent with Exp 6 findings."
+  ]
+}
