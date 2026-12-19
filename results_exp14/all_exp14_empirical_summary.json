@@ -1,0 +1,167 @@
+{
+  "schema_version": "exp14.all_empirical_summary.v1",
+  "generated_utc": "2026-12-19T10:21:20Z",
+  "protocol_doc": "results_exp14/PROTOCOL_EXP14_EMPIRICAL_VALIDATION.md",
+  "disclaimer": "All Track 2 routing, corridor redistribution, queue reduction, entrapment-exposure, leave-by, and MILP assisted-rescue metrics are strictly counterfactual model outputs in simulated scenarios; they are not claims of real-world lives saved.",
+  "gates": {
+    "G1_physical_mathematical_invariants": {
+      "pass": true,
+      "max_mass_conservation_rel_err": 3.155126237406886e-14,
+      "fifo_violations_total": 0,
+      "monotonicity_violations_total": 0,
+      "false_last_exit_lockouts_total": 0,
+      "van_entrapments_total": 0,
+      "independent_edge_cert_100pct": true
+    },
+    "G2_1core_operational_latency": {
+      "pass": true,
+      "per_fire": {
+        "kincade_2019": {
+          "n_nodes": 7312,
+          "n_edges": 13684,
+          "n_origins": 203,
+          "n_corridors": 7,
+          "s4_update_median_s": 0.0786,
+          "s4_update_max_s": 0.0802,
+          "s4_budget_s": 10.0,
+          "glift_B10_median_s": 0.008,
+          "glift_B10_max_s": 0.0083,
+          "glift_budget_s": 1.0,
+          "gate_g2_pass": true
+        },
+        "glass_2020": {
+          "n_nodes": 7110,
+          "n_edges": 13336,
+          "n_origins": 138,
+          "n_corridors": 6,
+          "s4_update_median_s": 0.0746,
+          "s4_update_max_s": 0.0761,
+          "s4_budget_s": 10.0,
+          "glift_B10_median_s": 0.0075,
+          "glift_B10_max_s": 0.0081,
+          "glift_budget_s": 1.0,
+          "gate_g2_pass": true
+        },
+        "silverado_2020": {
+          "n_nodes": 17178,
+          "n_edges": 25036,
+          "n_origins": 78,
+          "n_corridors": 8,
+          "s4_update_median_s": 0.0605,
+          "s4_update_max_s": 0.0614,
+          "s4_budget_s": 10.0,
+          "glift_B10_median_s": 0.0191,
+          "glift_B10_max_s": 0.0203,
+          "glift_budget_s": 1.0,
+          "gate_g2_pass": true
+        }
+      }
+    },
+    "G3_out_of_sample_safety_and_milp_dominance": {
+      "pass": true,
+      "zero_per_fire_retuning": true,
+      "s4_le_s3_lag_runs_passed": "18/18",
+      "milp_s4_ge_s3_fleet_runs_passed": "18/18",
+      "milp_ge_greedy_F4_passed": "24/24"
+    },
+    "G4_honest_empirical_hindcast_reporting": {
+      "pass": true,
+      "total_matched_ca_pems_stations_reported": 64,
+      "zero_cherry_picking": true,
+      "pooled_64station_S1_speed_rmse_median_kmh": 11.95,
+      "pooled_64station_S1_speed_rmse_iqr_kmh": [
+        6.12,
+        28.8
+      ]
+    }
+  },
+  "all_gates_pass": true,
+  "ca_fires_overview": {
+    "kincade_2019": {
+      "n_nodes": 7312,
+      "n_edges": 13684,
+      "matched_stations": 23,
+      "track1_S1_speed_rmse_med_kmh": 7.89,
+      "track1_S1_flow_spearman_med": -0.6869,
+      "track1_S1_dir_share_mae": 0.4883,
+      "track1_S2_speed_rmse_med_kmh": 7.89,
+      "track1_carr_cdf_speed_rmse_med_kmh": 7.89,
+      "track2_oracle_S1_S3_S4_ent": [
+        48.26,
+        48.26,
+        48.26
+      ],
+      "track2_oracle_MILP_F4_S3_S4": [
+        693,
+        696
+      ],
+      "wall_s": 351.54
+    },
+    "glass_2020": {
+      "n_nodes": 7110,
+      "n_edges": 13336,
+      "matched_stations": 23,
+      "track1_S1_speed_rmse_med_kmh": 11.06,
+      "track1_S1_flow_spearman_med": 0.4144,
+      "track1_S1_dir_share_mae": 0.4894,
+      "track1_S2_speed_rmse_med_kmh": 11.74,
+      "track1_carr_cdf_speed_rmse_med_kmh": 11.06,
+      "track2_oracle_S1_S3_S4_ent": [
+        1567.64,
+        1477.85,
+        1477.85
+      ],
+      "track2_oracle_MILP_F4_S3_S4": [
+        604,
+        604
+      ],
+      "wall_s": 477.08
+    },
+    "silverado_2020": {
+      "n_nodes": 17178,
+      "n_edges": 25036,
+      "matched_stations": 18,
+      "track1_S1_speed_rmse_med_kmh": 23.69,
+      "track1_S1_flow_spearman_med": -0.1055,
+      "track1_S1_dir_share_mae": 0.2552,
+      "track1_S2_speed_rmse_med_kmh": 24.04,
+      "track1_carr_cdf_speed_rmse_med_kmh": 23.69,
+      "track2_oracle_S1_S3_S4_ent": [
+        9197.73,
+        1787.69,
+        1787.69
+      ],
+      "track2_oracle_MILP_F4_S3_S4": [
+        692,
+        692
+      ],
+      "wall_s": 559.31
+    }
+  },
+  "carr_2018_key_metrics": {
+    "n_paired_delays": 326,
+    "pre_order_shadow_share": 0.1902,
+    "gps_non_adoption_share": 0.8727,
+    "highway_route_mean_pct": 46.46,
+    "mean_vehicles_per_hh": 1.795,
+    "empirical_residents_per_vehicle_mean": 1.713
+  },
+  "uiseong_2025_vds_overview": {
+    "observed_mar25_expressway_shares": {
+      "seosan_yeongdeok_route30": 0.1924,
+      "jungang_route55": 0.8076
+    },
+    "S1_expressway_shares": {
+      "seosan_yeongdeok_route30": 0.0,
+      "jungang_route55": 0.0
+    },
+    "S1_share_mae": 0.5,
+    "rd_early_count": 6
+  },
+  "lahaina_2023_timeline_overview": {
+    "n_anchors": 24,
+    "median_abs_block_timing_err_min": 6.5,
+    "S1_peak_queue_veh": 3049.14,
+    "S1_peak_queue_min_after_1500": 45.8
+  }
+}

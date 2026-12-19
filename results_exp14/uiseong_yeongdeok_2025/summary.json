@@ -1,0 +1,470 @@
+{
+  "schema_version": "exp14.uiseong_vds_validation.v1",
+  "generated_utc": "2026-12-19T10:21:17Z",
+  "fire_id": "uiseong_yeongdeok_2025",
+  "empirical_kec_vds_archive": {
+    "conzones_with_data": 70,
+    "blockage_runs_detected": 150,
+    "covered_official_sections_with_run": {
+      "n_conzone_directions": 24,
+      "with_a_run_22_27_Mar": 20
+    },
+    "unblocked_controls_with_run": {
+      "n_conzone_directions": 46,
+      "with_a_run_22_27_Mar": 3
+    },
+    "mar25_volume_ratio_vs_baseline": {
+      "seosan_yeongdeok_route30_median": 0.197,
+      "jungang_route55_median": 0.641,
+      "controls_G0_median": 0.925
+    },
+    "mar26_post_blockage_volume_ratio": {
+      "seosan_yeongdeok_route30_median": 0.029,
+      "jungang_route55_median": 0.122
+    },
+    "observed_mar25_expressway_flow_shares": {
+      "seosan_yeongdeok_route30": 0.1924,
+      "jungang_route55": 0.8076
+    },
+    "rd1_to_rd8_model_vs_vds_onset": {
+      "n_events": 8,
+      "n_model_warned_at_or_before_vds_onset": 6,
+      "median_model_minus_vds_onset_min": -45.0,
+      "rows": [
+        {
+          "row": "RD1",
+          "section": "서산영덕선 안동JC~청송IC",
+          "reference_time_kst": "03-25 15:30",
+          "model_closed_by_issue_kst": "03-25 14:00",
+          "conzone_directions": "6",
+          "with_onset_within_12h": "2",
+          "median_onset_kst": "03-25 14:30",
+          "onset_range": "03-25 13:45 .. 03-25 14:30",
+          "bound_issue_minus_median_onset_min": "-30"
+        },
+        {
+          "row": "RD2",
+          "section": "서산영덕선 서의성IC~영덕IC",
+          "reference_time_kst": "03-25 15:58",
+          "model_closed_by_issue_kst": "03-25 16:00",
+          "conzone_directions": "10",
+          "with_onset_within_12h": "2",
+          "median_onset_kst": "03-25 14:30",
+          "onset_range": "03-25 13:45 .. 03-25 14:30",
+          "bound_issue_minus_median_onset_min": "90"
+        },
+        {
+          "row": "RD3",
+          "section": "중앙선 의성IC~서안동IC",
+          "reference_time_kst": "03-25 18:00",
+          "model_closed_by_issue_kst": "03-25 16:00",
+          "conzone_directions": "6",
+          "with_onset_within_12h": "2",
+          "median_onset_kst": "03-25 18:00",
+          "onset_range": "03-25 18:00 .. 03-25 18:00",
+          "bound_issue_minus_median_onset_min": "-120"
+        },
+        {
+          "row": "RD4",
+          "section": "중앙선 의성IC~예천IC",
+          "reference_time_kst": "03-25 18:00",
+          "model_closed_by_issue_kst": "03-25 17:00",
+          "conzone_directions": "8",
+          "with_onset_within_12h": "2",
+          "median_onset_kst": "03-25 18:00",
+          "onset_range": "03-25 18:00 .. 03-25 18:00",
+          "bound_issue_minus_median_onset_min": "-60"
+        },
+        {
+          "row": "RD5",
+          "section": "서산영덕선 동상주IC~영덕IC",
+          "reference_time_kst": "03-25 18:00",
+          "model_closed_by_issue_kst": "03-25 17:00",
+          "conzone_directions": "12",
+          "with_onset_within_12h": "2",
+          "median_onset_kst": "03-25 14:30",
+          "onset_range": "03-25 13:45 .. 03-25 14:30",
+          "bound_issue_minus_median_onset_min": "150"
+        },
+        {
+          "row": "RD6",
+          "section": "서산영덕선 동상주IC~영덕IC",
+          "reference_time_kst": "03-25 22:00",
+          "model_closed_by_issue_kst": "03-25 21:00",
+          "conzone_directions": "12",
+          "with_onset_within_12h": "4",
+          "median_onset_kst": "03-26 07:15",
+          "onset_range": "03-25 13:45 .. 03-26 08:00",
+          "bound_issue_minus_median_onset_min": "-615"
+        },
+        {
+          "row": "RD7",
+          "section": "중앙선 의성IC~풍기IC",
+          "reference_time_kst": "03-25 21:26",
+          "model_closed_by_issue_kst": "03-25 21:00",
+          "conzone_directions": "12",
+          "with_onset_within_12h": "5",
+          "median_onset_kst": "03-25 21:15",
+          "onset_range": "03-25 20:30 .. 03-26 07:45",
+          "bound_issue_minus_median_onset_min": "-15"
+        },
+        {
+          "row": "RD8",
+          "section": "중앙선 의성IC~예천IC",
+          "reference_time_kst": "03-26 10:00",
+          "model_closed_by_issue_kst": "03-26 00:00",
+          "conzone_directions": "8",
+          "with_onset_within_12h": "6",
+          "median_onset_kst": "03-26 10:30",
+          "onset_range": "03-26 09:15 .. 03-26 14:15",
+          "bound_issue_minus_median_onset_min": "-630"
+        }
+      ]
+    },
+    "n_official_kec_events_audited": 17
+  },
+  "track1_ctm_expressway_hindcast": {
+    "n_monitored_route30_edges": 0,
+    "n_monitored_route55_edges": 61,
+    "by_strategy": {
+      "S1": {
+        "mean_vph_r30": 0.0,
+        "mean_vph_r55": 0.0,
+        "shares": {
+          "seosan_yeongdeok_route30": 0.0,
+          "jungang_route55": 0.0
+        },
+        "mae_vs_kec_mar25": 0.5
+      },
+      "S2": {
+        "mean_vph_r30": 0.0,
+        "mean_vph_r55": 5.5,
+        "shares": {
+          "seosan_yeongdeok_route30": 0.0,
+          "jungang_route55": 1.0
+        },
+        "mae_vs_kec_mar25": 0.1924
+      },
+      "S3": {
+        "mean_vph_r30": 0.0,
+        "mean_vph_r55": 0.0,
+        "shares": {
+          "seosan_yeongdeok_route30": 0.0,
+          "jungang_route55": 0.0
+        },
+        "mae_vs_kec_mar25": 0.5
+      },
+      "S4": {
+        "mean_vph_r30": 0.0,
+        "mean_vph_r55": 0.0,
+        "shares": {
+          "seosan_yeongdeok_route30": 0.0,
+          "jungang_route55": 0.0
+        },
+        "mae_vs_kec_mar25": 0.5
+      }
+    }
+  },
+  "track2_counterfactual_locked_protocol": {
+    "disclaimer": "All Track 2 routing, corridor redistribution, queue reduction, entrapment-exposure, leave-by, and MILP assisted-rescue metrics are strictly counterfactual model outputs in simulated scenarios; they are not claims of real-world lives saved.",
+    "strategies": {
+      "S1": {
+        "strategy": "S1",
+        "adapter_name": "historical_oracle",
+        "civilian_ctm": {
+          "total_demand_vehicles": 18239.58,
+          "total_injected_vehicles": 15876.92,
+          "total_arrived_vehicles": 14786.83,
+          "arrival_rate": 0.8107,
+          "total_remaining_vehicles": 1090.09,
+          "fire_stranded_in_cells_vehicles": 874.04,
+          "origin_buf_stranded_vehicles": 4.17,
+          "total_simulated_entrapped_vehicles": 878.2,
+          "uninjected_burned_demand_vehicles": 2362.65,
+          "hazard_exposure_veh_s": 15087504.5,
+          "high_risk_exposure_veh_s": 16882360.9,
+          "peak_network_queue_vehicles": 7369.17,
+          "peak_queue_time_s": 4080,
+          "mean_peak_multiplier_loaded": 6.3184,
+          "max_travel_time_multiplier": 11.3333,
+          "spillback_junction_steps": 86755,
+          "spillback_cells_count": 169
+        },
+        "dispersion_and_hysteresis": {
+          "corridor_entropy_bits": 1.3209,
+          "corridor_flow_shares": {
+            "일직점곡로 (C0)": 0.0987,
+            "중앙고속도로 (C1)": 0.5688,
+            "추목로 (C2)": 0.3326
+          },
+          "route_switches_total": 0,
+          "mean_switches_per_cohort": 0.0,
+          "last_exit_protection_activations": 0,
+          "false_last_exit_lockouts": 0,
+          "human_review_ticks": 0
+        },
+        "emergency_corridor_gate": {
+          "gate_pass_ticks": 0,
+          "gate_fail_ticks": 0,
+          "reservation_releases": 0,
+          "min_clearance_prob_when_reserved": null,
+          "fallback_contraflow_active_ticks": 0,
+          "fallback_thermal_emg_active_ticks": 0
+        },
+        "invariants_and_runtime": {
+          "max_mass_conservation_rel_err": 1.4206448248623655e-14,
+          "fifo_violations_civ": 0,
+          "fifo_violations_van": 0,
+          "monotonicity_violations": 0,
+          "false_last_exit_lockouts": 0,
+          "routing_update_median_s": 0.00079,
+          "routing_update_p95_s": 0.00087,
+          "routing_update_max_s": 0.00758,
+          "sim_wall_s": 2.267
+        },
+        "corridor_travel_times_civ": {},
+        "corridor_travel_times_van": {},
+        "assisted_rescue_milp_F4_C8_tau600": null
+      },
+      "S2": {
+        "strategy": "S2",
+        "adapter_name": "historical_oracle",
+        "civilian_ctm": {
+          "total_demand_vehicles": 18239.58,
+          "total_injected_vehicles": 15876.92,
+          "total_arrived_vehicles": 15106.18,
+          "arrival_rate": 0.8282,
+          "total_remaining_vehicles": 770.74,
+          "fire_stranded_in_cells_vehicles": 558.86,
+          "origin_buf_stranded_vehicles": 0.0,
+          "total_simulated_entrapped_vehicles": 558.86,
+          "uninjected_burned_demand_vehicles": 2362.65,
+          "hazard_exposure_veh_s": 9337762.0,
+          "high_risk_exposure_veh_s": 10434968.3,
+          "peak_network_queue_vehicles": 5743.34,
+          "peak_queue_time_s": 3585,
+          "mean_peak_multiplier_loaded": 5.8564,
+          "max_travel_time_multiplier": 11.3333,
+          "spillback_junction_steps": 62732,
+          "spillback_cells_count": 250
+        },
+        "dispersion_and_hysteresis": {
+          "corridor_entropy_bits": 1.0438,
+          "corridor_flow_shares": {
+            "일직점곡로 (C0)": 0.0377,
+            "중앙고속도로 (C1)": 0.7008,
+            "추목로 (C2)": 0.2616
+          },
+          "route_switches_total": 1142,
+          "mean_switches_per_cohort": 13.595,
+          "last_exit_protection_activations": 0,
+          "false_last_exit_lockouts": 0,
+          "human_review_ticks": 0
+        },
+        "emergency_corridor_gate": {
+          "gate_pass_ticks": 0,
+          "gate_fail_ticks": 0,
+          "reservation_releases": 0,
+          "min_clearance_prob_when_reserved": null,
+          "fallback_contraflow_active_ticks": 0,
+          "fallback_thermal_emg_active_ticks": 0
+        },
+        "invariants_and_runtime": {
+          "max_mass_conservation_rel_err": 2.1767944897084634e-15,
+          "fifo_violations_civ": 0,
+          "fifo_violations_van": 0,
+          "monotonicity_violations": 0,
+          "false_last_exit_lockouts": 0,
+          "routing_update_median_s": 0.0117,
+          "routing_update_p95_s": 0.0123,
+          "routing_update_max_s": 0.01828,
+          "sim_wall_s": 3.397
+        },
+        "corridor_travel_times_civ": {},
+        "corridor_travel_times_van": {},
+        "assisted_rescue_milp_F4_C8_tau600": null
+      },
+      "S3": {
+        "strategy": "S3",
+        "adapter_name": "historical_oracle",
+        "civilian_ctm": {
+          "total_demand_vehicles": 18239.58,
+          "total_injected_vehicles": 15876.92,
+          "total_arrived_vehicles": 15138.99,
+          "arrival_rate": 0.83,
+          "total_remaining_vehicles": 737.94,
+          "fire_stranded_in_cells_vehicles": 526.05,
+          "origin_buf_stranded_vehicles": 0.0,
+          "total_simulated_entrapped_vehicles": 526.05,
+          "uninjected_burned_demand_vehicles": 2362.65,
+          "hazard_exposure_veh_s": 8665770.8,
+          "high_risk_exposure_veh_s": 9671266.9,
+          "peak_network_queue_vehicles": 5484.81,
+          "peak_queue_time_s": 3840,
+          "mean_peak_multiplier_loaded": 5.8624,
+          "max_travel_time_multiplier": 11.3333,
+          "spillback_junction_steps": 56122,
+          "spillback_cells_count": 220
+        },
+        "dispersion_and_hysteresis": {
+          "corridor_entropy_bits": 1.0753,
+          "corridor_flow_shares": {
+            "일직점곡로 (C0)": 0.0456,
+            "중앙고속도로 (C1)": 0.6933,
+            "추목로 (C2)": 0.2611
+          },
+          "route_switches_total": 495,
+          "mean_switches_per_cohort": 2.162,
+          "last_exit_protection_activations": 0,
+          "false_last_exit_lockouts": 0,
+          "human_review_ticks": 63
+        },
+        "emergency_corridor_gate": {
+          "gate_pass_ticks": 0,
+          "gate_fail_ticks": 0,
+          "reservation_releases": 0,
+          "min_clearance_prob_when_reserved": null,
+          "fallback_contraflow_active_ticks": 0,
+          "fallback_thermal_emg_active_ticks": 0
+        },
+        "invariants_and_runtime": {
+          "max_mass_conservation_rel_err": 2.6350670138576136e-15,
+          "fifo_violations_civ": 0,
+          "fifo_violations_van": 0,
+          "monotonicity_violations": 0,
+          "false_last_exit_lockouts": 0,
+          "routing_update_median_s": 0.09116,
+          "routing_update_p95_s": 0.09384,
+          "routing_update_max_s": 0.09505,
+          "sim_wall_s": 11.13
+        },
+        "corridor_travel_times_civ": {},
+        "corridor_travel_times_van": {},
+        "assisted_rescue_milp_F4_C8_tau600": null
+      },
+      "S4": {
+        "strategy": "S4",
+        "adapter_name": "historical_oracle",
+        "civilian_ctm": {
+          "total_demand_vehicles": 18239.58,
+          "total_injected_vehicles": 15876.92,
+          "total_arrived_vehicles": 15138.99,
+          "arrival_rate": 0.83,
+          "total_remaining_vehicles": 737.94,
+          "fire_stranded_in_cells_vehicles": 526.05,
+          "origin_buf_stranded_vehicles": 0.0,
+          "total_simulated_entrapped_vehicles": 526.05,
+          "uninjected_burned_demand_vehicles": 2362.65,
+          "hazard_exposure_veh_s": 8665770.8,
+          "high_risk_exposure_veh_s": 9671266.9,
+          "peak_network_queue_vehicles": 5484.81,
+          "peak_queue_time_s": 3840,
+          "mean_peak_multiplier_loaded": 5.8624,
+          "max_travel_time_multiplier": 11.3333,
+          "spillback_junction_steps": 56122,
+          "spillback_cells_count": 220
+        },
+        "dispersion_and_hysteresis": {
+          "corridor_entropy_bits": 1.0753,
+          "corridor_flow_shares": {
+            "일직점곡로 (C0)": 0.0456,
+            "중앙고속도로 (C1)": 0.6933,
+            "추목로 (C2)": 0.2611
+          },
+          "route_switches_total": 495,
+          "mean_switches_per_cohort": 2.162,
+          "last_exit_protection_activations": 0,
+          "false_last_exit_lockouts": 0,
+          "human_review_ticks": 63
+        },
+        "emergency_corridor_gate": {
+          "gate_pass_ticks": 0,
+          "gate_fail_ticks": 96,
+          "reservation_releases": 0,
+          "min_clearance_prob_when_reserved": null,
+          "fallback_contraflow_active_ticks": 96,
+          "fallback_thermal_emg_active_ticks": 89
+        },
+        "invariants_and_runtime": {
+          "max_mass_conservation_rel_err": 2.6350670138576136e-15,
+          "fifo_violations_civ": 0,
+          "fifo_violations_van": 0,
+          "monotonicity_violations": 0,
+          "false_last_exit_lockouts": 0,
+          "routing_update_median_s": 0.09774,
+          "routing_update_p95_s": 0.10033,
+          "routing_update_max_s": 0.10102,
+          "sim_wall_s": 12.443
+        },
+        "corridor_travel_times_civ": {},
+        "corridor_travel_times_van": {},
+        "assisted_rescue_milp_F4_C8_tau600": null
+      }
+    },
+    "milp_F4_S3": {
+      "residents_transported": 384,
+      "total_demand_residents": 1224,
+      "trips_completed": 59,
+      "vulnerable_origins_served": 28,
+      "total_origins_with_demand": 84,
+      "elderly_65_plus_covered": 3136.6,
+      "disability_pop_covered": 0.0,
+      "zero_veh_hh_covered": 0.0,
+      "mean_rescue_margin_s": 13884.3,
+      "min_rescue_margin_s": 5.0,
+      "van_entrapments": 0,
+      "fleet_wall_s": 2.473,
+      "independent_edge_cert_ok": true,
+      "milp_meta": {
+        "milp_mode": "td_exact_grid_900s_lazy",
+        "milp_iters": 1,
+        "milp_cuts": 16,
+        "tail_trips_added": 2,
+        "milp_stage1_status": 0,
+        "milp_stage2_status": 1,
+        "n_feasible_villages": 47,
+        "n_milp_villages": 47,
+        "n_active_hubs": 5,
+        "recert_incumbent_valid": true,
+        "monotonicity_guard_used": false,
+        "verified_valid": true,
+        "milp_wall_s": 2.4403,
+        "independent_cert_ok": true,
+        "wrapper_wall_s": 2.473
+      }
+    },
+    "milp_F4_S4": {
+      "residents_transported": 396,
+      "total_demand_residents": 1224,
+      "trips_completed": 60,
+      "vulnerable_origins_served": 30,
+      "total_origins_with_demand": 84,
+      "elderly_65_plus_covered": 3347.6,
+      "disability_pop_covered": 0.0,
+      "zero_veh_hh_covered": 0.0,
+      "mean_rescue_margin_s": 14133.9,
+      "min_rescue_margin_s": 955.0,
+      "van_entrapments": 0,
+      "fleet_wall_s": 2.715,
+      "independent_edge_cert_ok": true,
+      "milp_meta": {
+        "milp_mode": "td_exact_grid_900s_lazy",
+        "milp_iters": 1,
+        "milp_cuts": 17,
+        "tail_trips_added": 3,
+        "milp_stage1_status": 0,
+        "milp_stage2_status": 1,
+        "n_feasible_villages": 47,
+        "n_milp_villages": 47,
+        "n_active_hubs": 5,
+        "recert_incumbent_valid": true,
+        "monotonicity_guard_used": false,
+        "verified_valid": true,
+        "milp_wall_s": 2.6831,
+        "independent_cert_ok": true,
+        "wrapper_wall_s": 2.715
+      }
+    }
+  },
+  "wall_s": 48.53
+}

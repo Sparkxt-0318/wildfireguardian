@@ -1,0 +1,51 @@
+{
+  "schema_version": "exp14.g2_1core_latency_audit.v1",
+  "generated_utc": "2026-12-19T10:21:20Z",
+  "thread_env": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "all_fires_pass": true,
+  "per_fire": {
+    "kincade_2019": {
+      "n_nodes": 7312,
+      "n_edges": 13684,
+      "n_origins": 203,
+      "n_corridors": 7,
+      "s4_update_median_s": 0.0786,
+      "s4_update_max_s": 0.0802,
+      "s4_budget_s": 10.0,
+      "glift_B10_median_s": 0.008,
+      "glift_B10_max_s": 0.0083,
+      "glift_budget_s": 1.0,
+      "gate_g2_pass": true
+    },
+    "glass_2020": {
+      "n_nodes": 7110,
+      "n_edges": 13336,
+      "n_origins": 138,
+      "n_corridors": 6,
+      "s4_update_median_s": 0.0746,
+      "s4_update_max_s": 0.0761,
+      "s4_budget_s": 10.0,
+      "glift_B10_median_s": 0.0075,
+      "glift_B10_max_s": 0.0081,
+      "glift_budget_s": 1.0,
+      "gate_g2_pass": true
+    },
+    "silverado_2020": {
+      "n_nodes": 17178,
+      "n_edges": 25036,
+      "n_origins": 78,
+      "n_corridors": 8,
+      "s4_update_median_s": 0.0605,
+      "s4_update_max_s": 0.0614,
+      "s4_budget_s": 10.0,
+      "glift_B10_median_s": 0.0191,
+      "glift_B10_max_s": 0.0203,
+      "glift_budget_s": 1.0,
+      "gate_g2_pass": true
+    }
+  }
+}
