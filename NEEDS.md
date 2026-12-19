@@ -155,3 +155,20 @@ Logged strictly without bypassing access controls or fabricating coordinates, ti
    - Open PeMS 5-minute detectors on US-101 and I-5 capture combined evacuation traffic plus background commuter/intercity flow, Caltrans ramp metering, and unmodeled roadway collisions (e.g., the 131-minute `00:41 PDT` collision near `N13-409668` River Rd documented in `RFWUI-NITY3report.pdf` Appendix 1 during Glass Fire). Explicit timestamped zone-by-zone evacuation order release logs (per census tract / police zone) and background O-D matrices are needed to separate background commuter flow from evacuee demand cleanly.
 6. **Raw Korean KEC Dataset 148 15-Minute CSV (`EX_API_KEY`):**
    - Continues from Section 6. Experiment 14 uses the verified read-only derived KEC Dataset 148 tables (`vds2_summary.json`, `vds2_closure_runs.csv`, `vds2_vs_official_events.csv`, `vds2_vs_model_RD.csv`, `kec_daily_sections.csv`) in `/Users/jp/wildfireguardian-forecast/research/kcf-validate/out/`.
+
+---
+
+## 9. Experiment 15 Missing Fine-Grained Evacuation Zone Polygon Feeds (2026-12-20)
+
+Experiment 15 (`exp15-wildfire-fd-and-staged-hindcast`) encodes staggered historical evacuation order waves (`data_exp15/<fire_id>/zone_mobilization.json`) strictly from documented public reports (NFPA FPRF `RFWUI-NITY2.pdf` Table 3 / Sonoma Operational Area 2020 After Action Report, `RFWUI-NITY3report.pdf` Tables 8 and 9, and `socoemergency.org` / Napa County public logs) without inventing timestamps or fitting to PeMS sensor peaks. The following fine-grained public agency GIS datasets remain absent from open Zenodo archives and are approximated via documented city/sector latitude-longitude bands:
+
+1. **Sonoma County & Napa County Sub-Zone GIS Shapefiles (`kincade_2019` Zones 1-10; `glass_2020` Zones 2Q1, 3G1, 3G2, Oakmont, Calistoga):**
+   - **What is needed:** Official archived ESRI/GeoJSON polygon boundaries paired with exact Nixle/SoCoAlert timestamp logs for each Sonoma (`1A..10`) and Napa evacuation sub-zone during October 26-27, 2019 and September 27-28, 2020.
+   - **Current handling:** Mapped transparently to documented coarse city/sector latitude-longitude bands in `data_exp15/{kincade_2019,glass_2020}/zone_mobilization.json` using exact published order times (`10:00 PDT` and `18:30 PDT` for Kincade; `00:00 PDT`, `04:34 PDT`, and `09:30 PDT` for Glass).
+2. **City of Irvine & City of Lake Forest Sub-Zone GIS Polygons (`silverado_2020` Tables 8 & 9):**
+   - **What is needed:** Official archived GIS polygon boundaries for Irvine zones (`1A-1D`, `4A-4B`, `5C-5D`, `6A-6I`, `8C-8F`, `9A-9D`, `40A-40C`, `51A-51J`) and Lake Forest zones (`1-9`) from October 26, 2020.
+   - **Current handling:** Mapped transparently to documented city/sector latitude-longitude bands in `data_exp15/silverado_2020/zone_mobilization.json` using exact published order times (`09:00 PDT`, `14:00 PDT`, `15:15 PDT`, and `16:30 PDT` from `RFWUI-NITY3report.pdf` Tables 8 and 9).
+3. **Regional Background O-D On-Ramp / Off-Ramp Matrices (US-101 & I-5):**
+   - **What is needed:** Caltrans District 4 / District 12 regional O-D ramp-to-ramp flow tables to model mid-corridor routine non-evacuee on-ramp entries and off-ramp exits beyond upstream boundary freeway injection.
+   - **Current handling:** Experiment 15 injects pre-fire day-of-week-matched routine through-traffic strictly at the upstream N/S freeway entry boundary stations (`L1N`/`L12S`, `N2-415667`/`S12-410545`, `L1N`/`L9S`) scaled per lane to CTM's modeled lanes (`3.0`), keeping zero evaluation-day leakage.
+

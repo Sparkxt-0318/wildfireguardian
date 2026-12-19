@@ -1,0 +1,117 @@
+{
+  "schema_version": "exp15.lofo_fundamental_diagram.v1",
+  "generated_utc": "2026-12-19T16:34:14Z",
+  "hcm_motorway_q_cap_vph_lane": 1980.0000000000002,
+  "formula_cap_scale_lofo": "mean_{g != f}(q_p99_evac[g] / 1980.0)",
+  "formula_speed_scale_lofo": "mean_{g != f}(v_ff_evac[g] / v_ff_routine[g])",
+  "formula_diagnostic_routine_anchored": "(q_p99_routine[f] / 1980.0) * mean_{g != f}(q_p99_evac[g] / q_p99_routine[g])",
+  "per_fire_measured_fd": {
+    "kincade_2019": {
+      "q_p99_evac_vph_lane": 1312.0,
+      "q_p99_routine_vph_lane": 1368.0,
+      "q_evac_over_hcm": 0.662626,
+      "q_routine_over_hcm": 0.690909,
+      "q_evac_over_routine": 0.959064,
+      "v_ff_evac_kmh": 106.7,
+      "v_ff_routine_kmh": 108.31,
+      "v_ff_evac_over_routine": 0.985135
+    },
+    "glass_2020": {
+      "q_p99_evac_vph_lane": 1484.0,
+      "q_p99_routine_vph_lane": 1532.0,
+      "q_evac_over_hcm": 0.749495,
+      "q_routine_over_hcm": 0.773737,
+      "q_evac_over_routine": 0.968668,
+      "v_ff_evac_kmh": 105.57,
+      "v_ff_routine_kmh": 106.06,
+      "v_ff_evac_over_routine": 0.99538
+    },
+    "silverado_2020": {
+      "q_p99_evac_vph_lane": 1699.2,
+      "q_p99_routine_vph_lane": 1804.8,
+      "q_evac_over_hcm": 0.858182,
+      "q_routine_over_hcm": 0.911515,
+      "q_evac_over_routine": 0.941489,
+      "v_ff_evac_kmh": 112.01,
+      "v_ff_routine_kmh": 113.14,
+      "v_ff_evac_over_routine": 0.990012
+    }
+  },
+  "lofo_by_target_fire": {
+    "kincade_2019": {
+      "target_fire": "kincade_2019",
+      "train_fires": [
+        "glass_2020",
+        "silverado_2020"
+      ],
+      "zero_target_evac_data_leakage": true,
+      "cap_scale_lofo": 0.803838,
+      "implied_q_cap_lofo_vph_lane": 1591.6,
+      "speed_scale_lofo": 0.992696,
+      "train_cap_ratios": {
+        "glass_2020": 0.749495,
+        "silverado_2020": 0.858182
+      },
+      "train_speed_ratios": {
+        "glass_2020": 0.99538,
+        "silverado_2020": 0.990012
+      },
+      "diagnostic_routine_anchored_lofo": {
+        "rel_wildfire_cap_drop_lofo": 0.955079,
+        "target_prefire_routine_q_p99_vph_lane": 1368.0,
+        "cap_scale_routine_anchored_lofo": 0.659873,
+        "implied_q_cap_vph_lane": 1306.55
+      }
+    },
+    "glass_2020": {
+      "target_fire": "glass_2020",
+      "train_fires": [
+        "kincade_2019",
+        "silverado_2020"
+      ],
+      "zero_target_evac_data_leakage": true,
+      "cap_scale_lofo": 0.760404,
+      "implied_q_cap_lofo_vph_lane": 1505.6,
+      "speed_scale_lofo": 0.987574,
+      "train_cap_ratios": {
+        "kincade_2019": 0.662626,
+        "silverado_2020": 0.858182
+      },
+      "train_speed_ratios": {
+        "kincade_2019": 0.985135,
+        "silverado_2020": 0.990012
+      },
+      "diagnostic_routine_anchored_lofo": {
+        "rel_wildfire_cap_drop_lofo": 0.950277,
+        "target_prefire_routine_q_p99_vph_lane": 1532.0,
+        "cap_scale_routine_anchored_lofo": 0.735265,
+        "implied_q_cap_vph_lane": 1455.82
+      }
+    },
+    "silverado_2020": {
+      "target_fire": "silverado_2020",
+      "train_fires": [
+        "kincade_2019",
+        "glass_2020"
+      ],
+      "zero_target_evac_data_leakage": true,
+      "cap_scale_lofo": 0.706061,
+      "implied_q_cap_lofo_vph_lane": 1398.0,
+      "speed_scale_lofo": 0.990258,
+      "train_cap_ratios": {
+        "kincade_2019": 0.662626,
+        "glass_2020": 0.749495
+      },
+      "train_speed_ratios": {
+        "kincade_2019": 0.985135,
+        "glass_2020": 0.99538
+      },
+      "diagnostic_routine_anchored_lofo": {
+        "rel_wildfire_cap_drop_lofo": 0.963866,
+        "target_prefire_routine_q_p99_vph_lane": 1804.8,
+        "cap_scale_routine_anchored_lofo": 0.878579,
+        "implied_q_cap_vph_lane": 1739.59
+      }
+    }
+  }
+}

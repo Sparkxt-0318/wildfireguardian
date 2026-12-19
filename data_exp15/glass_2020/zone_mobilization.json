@@ -1,0 +1,1298 @@
+{
+  "schema_version": "exp15.zone_mobilization.v1",
+  "generated_utc": "2026-12-19T16:34:20Z",
+  "fire_id": "glass_2020",
+  "sim_start_utc": "2020-09-28T07:00:00Z",
+  "eval_date_local": "2020-09-28",
+  "horizon_s": 43200,
+  "granularity_and_provenance_note": "Coarse city/sector latitude-longitude bands anchored strictly to RFWUI-NITY3report.pdf Section 5.1.1, socoemergency.org Sep 27-28 zone logs (Zone 3G1/3G2/Oakmont 00:00 PDT, Zone 2Q1 04:34 PDT), and Napa County Calistoga 09:30 PDT expansion; fine GIS polygon shapefiles are logged in NEEDS.md Section 9.",
+  "zero_pems_peak_fitting": true,
+  "n_origins_assigned": 138,
+  "total_pop_assigned": 134582.0,
+  "waves": [
+    {
+      "wave_id": "W0_Napa_DeerPark_StHelena",
+      "local_order_time": "2020-09-27 morning/evening (pre-sim-start)",
+      "t_order_s": 0,
+      "order_type": "mandatory",
+      "spatial_rule": "lon >= -122.520 and lat < 38.560 (Napa Deer Park / Angwin / St. Helena)",
+      "source": "RFWUI-NITY3report.pdf Sec. 5.1.1 & Napa County Sheriff Sep 27 logs",
+      "n_origins": 30,
+      "pop_total": 15045.64
+    },
+    {
+      "wave_id": "W1_EastSantaRosa_Oakmont_RinconValley",
+      "local_order_time": "2020-09-27 21:00-23:59 PDT (active at 00:00 PDT)",
+      "t_order_s": 0,
+      "order_type": "mandatory",
+      "spatial_rule": "-122.685 <= lon < -122.520 and lat < 38.520 (Zones 3G1/3G2/Oakmont/Rincon Valley)",
+      "source": "socoemergency.org Sep 27 20:27-23:59 PDT mandatory logs",
+      "n_origins": 26,
+      "pop_total": 43700.69
+    },
+    {
+      "wave_id": "W2_Sonoma_Zone2Q1_NorthAndWestSantaRosa",
+      "local_order_time": "2020-09-28 04:34 PDT",
+      "t_order_s": 16440,
+      "order_type": "mandatory_and_morning_expansion",
+      "spatial_rule": "(lon < -122.520 and lat >= 38.520 and not (lon >= -122.600 and lat >= 38.560)) or (lon < -122.685 and lat < 38.520)",
+      "source": "socoemergency.org Zone 2Q1 Sep 28 04:34 PDT mandatory order",
+      "n_origins": 56,
+      "pop_total": 66048.25
+    },
+    {
+      "wave_id": "W3_Calistoga_MorningOrder",
+      "local_order_time": "2020-09-28 09:30 PDT",
+      "t_order_s": 34200,
+      "order_type": "mandatory",
+      "spatial_rule": "lon >= -122.600 and lat >= 38.560 (Calistoga corridor)",
+      "source": "Napa County / ABC10 Sep 28 09:30 AM PDT Calistoga mandatory order",
+      "n_origins": 26,
+      "pop_total": 9787.42
+    }
+  ],
+  "per_origin_node": {
+    "319": {
+      "node_idx": 319,
+      "place_id": "glass_2020_orig_122",
+      "lon": -122.42782,
+      "lat": 38.411235,
+      "pop_total": 2283.0,
+      "wave_id": "W0_Napa_DeerPark_StHelena",
+      "t_order_s": 0
+    },
+    "321": {
+      "node_idx": 321,
+      "place_id": "glass_2020_orig_123",
+      "lon": -122.425659,
+      "lat": 38.417852,
+      "pop_total": 2283.0,
+      "wave_id": "W0_Napa_DeerPark_StHelena",
+      "t_order_s": 0
+    },
+    "325": {
+      "node_idx": 325,
+      "place_id": "glass_2020_orig_132",
+      "lon": -122.414829,
+      "lat": 38.421841,
+      "pop_total": 105.0,
+      "wave_id": "W0_Napa_DeerPark_StHelena",
+      "t_order_s": 0
+    },
+    "447": {
+      "node_idx": 447,
+      "place_id": "glass_2020_orig_071",
+      "lon": -122.588803,
+      "lat": 38.439566,
+      "pop_total": 844.0,
+      "wave_id": "W1_EastSantaRosa_Oakmont_RinconValley",
+      "t_order_s": 0
+    },
+    "699": {
+      "node_idx": 699,
+      "place_id": "glass_2020_orig_085",
+      "lon": -122.55181,
+      "lat": 38.419942,
+      "pop_total": 878.0,
+      "wave_id": "W1_EastSantaRosa_Oakmont_RinconValley",
+      "t_order_s": 0
+    },
+    "826": {
+      "node_idx": 826,
+      "place_id": "glass_2020_orig_084",
+      "lon": -122.543926,
+      "lat": 38.410756,
+      "pop_total": 878.0,
+      "wave_id": "W1_EastSantaRosa_Oakmont_RinconValley",
+      "t_order_s": 0
+    },
+    "880": {
+      "node_idx": 880,
+      "place_id": "glass_2020_orig_133",
+      "lon": -122.411323,
+      "lat": 38.446303,
+      "pop_total": 105.0,
+      "wave_id": "W0_Napa_DeerPark_StHelena",
+      "t_order_s": 0
+    },
+    "961": {
+      "node_idx": 961,
+      "place_id": "glass_2020_orig_079",
+      "lon": -122.568854,
+      "lat": 38.431523,
+      "pop_total": 844.0,
+      "wave_id": "W1_EastSantaRosa_Oakmont_RinconValley",
+      "t_order_s": 0
+    },
+    "1009": {
+      "node_idx": 1009,
+      "place_id": "glass_2020_orig_109",
+      "lon": -122.45099,
+      "lat": 38.410594,
+      "pop_total": 1838.0,
+      "wave_id": "W0_Napa_DeerPark_StHelena",
+      "t_order_s": 0
+    },
+    "2233": {
+      "node_idx": 2233,
+      "place_id": "glass_2020_orig_020",
+      "lon": -122.695885,
+      "lat": 38.438302,
+      "pop_total": 4781.0,
+      "wave_id": "W2_Sonoma_Zone2Q1_NorthAndWestSantaRosa",
+      "t_order_s": 16440
+    },
+    "2500": {
+      "node_idx": 2500,
+      "place_id": "glass_2020_orig_002",
+      "lon": -122.728312,
+      "lat": 38.436133,
+      "pop_total": 5551.0,
+      "wave_id": "W2_Sonoma_Zone2Q1_NorthAndWestSantaRosa",
+      "t_order_s": 16440
+    },
+    "2551": {
+      "node_idx": 2551,
+      "place_id": "glass_2020_orig_009",
+      "lon": -122.713537,
+      "lat": 38.419417,
+      "pop_total": 1754.5,
+      "wave_id": "W2_Sonoma_Zone2Q1_NorthAndWestSantaRosa",
+      "t_order_s": 16440
+    },
+    "2607": {
+      "node_idx": 2607,
+      "place_id": "glass_2020_orig_010",
+      "lon": -122.715729,
+      "lat": 38.438562,
+      "pop_total": 2441.0,
+      "wave_id": "W2_Sonoma_Zone2Q1_NorthAndWestSantaRosa",
+      "t_order_s": 16440
+    },
+    "2864": {
+      "node_idx": 2864,
+      "place_id": "glass_2020_orig_032",
+      "lon": -122.677246,
+      "lat": 38.437598,
+      "pop_total": 2063.0,
+      "wave_id": "W1_EastSantaRosa_Oakmont_RinconValley",
+      "t_order_s": 0
+    },
+    "2935": {
+      "node_idx": 2935,
+      "place_id": "glass_2020_orig_008",
+      "lon": -122.716425,
+      "lat": 38.411562,
+      "pop_total": 4457.0,
+      "wave_id": "W2_Sonoma_Zone2Q1_NorthAndWestSantaRosa",
+      "t_order_s": 16440
+    },
+    "3192": {
+      "node_idx": 3192,
+      "place_id": "glass_2020_orig_001",
+      "lon": -122.739887,
+      "lat": 38.416086,
+      "pop_total": 2556.0,
+      "wave_id": "W2_Sonoma_Zone2Q1_NorthAndWestSantaRosa",
+      "t_order_s": 16440
+    },
+    "3840": {
+      "node_idx": 3840,
+      "place_id": "glass_2020_orig_044",
+      "lon": -122.659432,
+      "lat": 38.435695,
+      "pop_total": 2063.0,
+      "wave_id": "W1_EastSantaRosa_Oakmont_RinconValley",
+      "t_order_s": 0
+    },
+    "3860": {
+      "node_idx": 3860,
+      "place_id": "glass_2020_orig_031",
+      "lon": -122.669274,
+      "lat": 38.425008,
+      "pop_total": 5767.0,
+      "wave_id": "W1_EastSantaRosa_Oakmont_RinconValley",
+      "t_order_s": 0
+    },
+    "3967": {
+      "node_idx": 3967,
+      "place_id": "glass_2020_orig_064",
+      "lon": -122.611708,
+      "lat": 38.448398,
+      "pop_total": 844.0,
+      "wave_id": "W1_EastSantaRosa_Oakmont_RinconValley",
+      "t_order_s": 0
+    },
+    "4088": {
+      "node_idx": 4088,
+      "place_id": "glass_2020_orig_043",
+      "lon": -122.66299,
+      "lat": 38.41811,
+      "pop_total": 1205.0,
+      "wave_id": "W1_EastSantaRosa_Oakmont_RinconValley",
+      "t_order_s": 0
+    },
+    "4255": {
+      "node_idx": 4255,
+      "place_id": "glass_2020_orig_000",
+      "lon": -122.739779,
+      "lat": 38.412222,
+      "pop_total": 2556.0,
+      "wave_id": "W2_Sonoma_Zone2Q1_NorthAndWestSantaRosa",
+      "t_order_s": 16440
+    },
+    "4262": {
+      "node_idx": 4262,
+      "place_id": "glass_2020_orig_019",
+      "lon": -122.704355,
+      "lat": 38.419023,
+      "pop_total": 1754.5,
+      "wave_id": "W2_Sonoma_Zone2Q1_NorthAndWestSantaRosa",
+      "t_order_s": 16440
+    },
+    "4549": {
+      "node_idx": 4549,
+      "place_id": "glass_2020_orig_042",
+      "lon": -122.648625,
+      "lat": 38.411806,
+      "pop_total": 3224.0,
+      "wave_id": "W1_EastSantaRosa_Oakmont_RinconValley",
+      "t_order_s": 0
+    },
+    "4622": {
+      "node_idx": 4622,
+      "place_id": "glass_2020_orig_061",
+      "lon": -122.626231,
+      "lat": 38.566096,
+      "pop_total": 75.92,
+      "wave_id": "W2_Sonoma_Zone2Q1_NorthAndWestSantaRosa",
+      "t_order_s": 16440
+    },
+    "4627": {
+      "node_idx": 4627,
+      "place_id": "glass_2020_orig_060",
+      "lon": -122.641509,
+      "lat": 38.554492,
+      "pop_total": 75.92,
+      "wave_id": "W2_Sonoma_Zone2Q1_NorthAndWestSantaRosa",
+      "t_order_s": 16440
+    },
+    "4633": {
+      "node_idx": 4633,
+      "place_id": "glass_2020_orig_038",
+      "lon": -122.677185,
+      "lat": 38.582206,
+      "pop_total": 75.92,
+      "wave_id": "W2_Sonoma_Zone2Q1_NorthAndWestSantaRosa",
+      "t_order_s": 16440
+    },
+    "4638": {
+      "node_idx": 4638,
+      "place_id": "glass_2020_orig_052",
+      "lon": -122.655261,
+      "lat": 38.583399,
+      "pop_total": 267.83,
+      "wave_id": "W2_Sonoma_Zone2Q1_NorthAndWestSantaRosa",
+      "t_order_s": 16440
+    },
+    "4642": {
+      "node_idx": 4642,
+      "place_id": "glass_2020_orig_062",
+      "lon": -122.636973,
+      "lat": 38.582822,
+      "pop_total": 267.83,
+      "wave_id": "W2_Sonoma_Zone2Q1_NorthAndWestSantaRosa",
+      "t_order_s": 16440
+    },
+    "4648": {
+      "node_idx": 4648,
+      "place_id": "glass_2020_orig_068",
+      "lon": -122.610605,
+      "lat": 38.581147,
+      "pop_total": 85.71,
+      "wave_id": "W2_Sonoma_Zone2Q1_NorthAndWestSantaRosa",
+      "t_order_s": 16440
+    },
+    "4672": {
+      "node_idx": 4672,
+      "place_id": "glass_2020_orig_069",
+      "lon": -122.614228,
+      "lat": 38.59427,
+      "pop_total": 85.71,
+      "wave_id": "W2_Sonoma_Zone2Q1_NorthAndWestSantaRosa",
+      "t_order_s": 16440
+    },
+    "4678": {
+      "node_idx": 4678,
+      "place_id": "glass_2020_orig_063",
+      "lon": -122.635322,
+      "lat": 38.600709,
+      "pop_total": 85.71,
+      "wave_id": "W2_Sonoma_Zone2Q1_NorthAndWestSantaRosa",
+      "t_order_s": 16440
+    },
+    "4782": {
+      "node_idx": 4782,
+      "place_id": "glass_2020_orig_035",
+      "lon": -122.672394,
+      "lat": 38.480694,
+      "pop_total": 2183.0,
+      "wave_id": "W1_EastSantaRosa_Oakmont_RinconValley",
+      "t_order_s": 0
+    },
+    "4887": {
+      "node_idx": 4887,
+      "place_id": "glass_2020_orig_041",
+      "lon": -122.674054,
+      "lat": 38.631905,
+      "pop_total": 267.83,
+      "wave_id": "W2_Sonoma_Zone2Q1_NorthAndWestSantaRosa",
+      "t_order_s": 16440
+    },
+    "4914": {
+      "node_idx": 4914,
+      "place_id": "glass_2020_orig_022",
+      "lon": -122.692686,
+      "lat": 38.472442,
+      "pop_total": 1505.67,
+      "wave_id": "W2_Sonoma_Zone2Q1_NorthAndWestSantaRosa",
+      "t_order_s": 16440
+    },
+    "4934": {
+      "node_idx": 4934,
+      "place_id": "glass_2020_orig_006",
+      "lon": -122.732989,
+      "lat": 38.505114,
+      "pop_total": 1260.75,
+      "wave_id": "W2_Sonoma_Zone2Q1_NorthAndWestSantaRosa",
+      "t_order_s": 16440
+    },
+    "4938": {
+      "node_idx": 4938,
+      "place_id": "glass_2020_orig_015",
+      "lon": -122.719582,
+      "lat": 38.515858,
+      "pop_total": 1260.75,
+      "wave_id": "W2_Sonoma_Zone2Q1_NorthAndWestSantaRosa",
+      "t_order_s": 16440
+    },
+    "4943": {
+      "node_idx": 4943,
+      "place_id": "glass_2020_orig_016",
+      "lon": -122.725229,
+      "lat": 38.533643,
+      "pop_total": 1260.75,
+      "wave_id": "W2_Sonoma_Zone2Q1_NorthAndWestSantaRosa",
+      "t_order_s": 16440
+    },
+    "5003": {
+      "node_idx": 5003,
+      "place_id": "glass_2020_orig_040",
+      "lon": -122.674737,
+      "lat": 38.620006,
+      "pop_total": 267.83,
+      "wave_id": "W2_Sonoma_Zone2Q1_NorthAndWestSantaRosa",
+      "t_order_s": 16440
+    },
+    "5008": {
+      "node_idx": 5008,
+      "place_id": "glass_2020_orig_053",
+      "lon": -122.650694,
+      "lat": 38.606205,
+      "pop_total": 267.83,
+      "wave_id": "W2_Sonoma_Zone2Q1_NorthAndWestSantaRosa",
+      "t_order_s": 16440
+    },
+    "5011": {
+      "node_idx": 5011,
+      "place_id": "glass_2020_orig_054",
+      "lon": -122.658531,
+      "lat": 38.61542,
+      "pop_total": 267.83,
+      "wave_id": "W2_Sonoma_Zone2Q1_NorthAndWestSantaRosa",
+      "t_order_s": 16440
+    },
+    "5013": {
+      "node_idx": 5013,
+      "place_id": "glass_2020_orig_055",
+      "lon": -122.66421,
+      "lat": 38.625632,
+      "pop_total": 267.83,
+      "wave_id": "W2_Sonoma_Zone2Q1_NorthAndWestSantaRosa",
+      "t_order_s": 16440
+    },
+    "5021": {
+      "node_idx": 5021,
+      "place_id": "glass_2020_orig_045",
+      "lon": -122.649101,
+      "lat": 38.458019,
+      "pop_total": 1958.0,
+      "wave_id": "W1_EastSantaRosa_Oakmont_RinconValley",
+      "t_order_s": 0
+    },
+    "5060": {
+      "node_idx": 5060,
+      "place_id": "glass_2020_orig_036",
+      "lon": -122.674997,
+      "lat": 38.554158,
+      "pop_total": 75.92,
+      "wave_id": "W2_Sonoma_Zone2Q1_NorthAndWestSantaRosa",
+      "t_order_s": 16440
+    },
+    "5084": {
+      "node_idx": 5084,
+      "place_id": "glass_2020_orig_014",
+      "lon": -122.722164,
+      "lat": 38.507177,
+      "pop_total": 1260.75,
+      "wave_id": "W2_Sonoma_Zone2Q1_NorthAndWestSantaRosa",
+      "t_order_s": 16440
+    },
+    "5130": {
+      "node_idx": 5130,
+      "place_id": "glass_2020_orig_073",
+      "lon": -122.594031,
+      "lat": 38.580061,
+      "pop_total": 1703.67,
+      "wave_id": "W3_Calistoga_MorningOrder",
+      "t_order_s": 34200
+    },
+    "5135": {
+      "node_idx": 5135,
+      "place_id": "glass_2020_orig_072",
+      "lon": -122.595107,
+      "lat": 38.519831,
+      "pop_total": 75.92,
+      "wave_id": "W1_EastSantaRosa_Oakmont_RinconValley",
+      "t_order_s": 0
+    },
+    "5140": {
+      "node_idx": 5140,
+      "place_id": "glass_2020_orig_067",
+      "lon": -122.616452,
+      "lat": 38.520459,
+      "pop_total": 75.92,
+      "wave_id": "W2_Sonoma_Zone2Q1_NorthAndWestSantaRosa",
+      "t_order_s": 16440
+    },
+    "5145": {
+      "node_idx": 5145,
+      "place_id": "glass_2020_orig_059",
+      "lon": -122.634761,
+      "lat": 38.518645,
+      "pop_total": 75.92,
+      "wave_id": "W1_EastSantaRosa_Oakmont_RinconValley",
+      "t_order_s": 0
+    },
+    "5149": {
+      "node_idx": 5149,
+      "place_id": "glass_2020_orig_058",
+      "lon": -122.641559,
+      "lat": 38.506795,
+      "pop_total": 1298.4,
+      "wave_id": "W1_EastSantaRosa_Oakmont_RinconValley",
+      "t_order_s": 0
+    },
+    "5184": {
+      "node_idx": 5184,
+      "place_id": "glass_2020_orig_066",
+      "lon": -122.608306,
+      "lat": 38.479783,
+      "pop_total": 1298.4,
+      "wave_id": "W1_EastSantaRosa_Oakmont_RinconValley",
+      "t_order_s": 0
+    },
+    "5188": {
+      "node_idx": 5188,
+      "place_id": "glass_2020_orig_065",
+      "lon": -122.619055,
+      "lat": 38.471693,
+      "pop_total": 1298.4,
+      "wave_id": "W1_EastSantaRosa_Oakmont_RinconValley",
+      "t_order_s": 0
+    },
+    "5192": {
+      "node_idx": 5192,
+      "place_id": "glass_2020_orig_057",
+      "lon": -122.629795,
+      "lat": 38.461578,
+      "pop_total": 1298.4,
+      "wave_id": "W1_EastSantaRosa_Oakmont_RinconValley",
+      "t_order_s": 0
+    },
+    "5219": {
+      "node_idx": 5219,
+      "place_id": "glass_2020_orig_005",
+      "lon": -122.734176,
+      "lat": 38.481716,
+      "pop_total": 1667.0,
+      "wave_id": "W2_Sonoma_Zone2Q1_NorthAndWestSantaRosa",
+      "t_order_s": 16440
+    },
+    "5385": {
+      "node_idx": 5385,
+      "place_id": "glass_2020_orig_056",
+      "lon": -122.634827,
+      "lat": 38.457831,
+      "pop_total": 1974.5,
+      "wave_id": "W1_EastSantaRosa_Oakmont_RinconValley",
+      "t_order_s": 0
+    },
+    "5408": {
+      "node_idx": 5408,
+      "place_id": "glass_2020_orig_023",
+      "lon": -122.70133,
+      "lat": 38.487028,
+      "pop_total": 1505.67,
+      "wave_id": "W2_Sonoma_Zone2Q1_NorthAndWestSantaRosa",
+      "t_order_s": 16440
+    },
+    "5418": {
+      "node_idx": 5418,
+      "place_id": "glass_2020_orig_075",
+      "lon": -122.597176,
+      "lat": 38.613311,
+      "pop_total": 85.71,
+      "wave_id": "W3_Calistoga_MorningOrder",
+      "t_order_s": 34200
+    },
+    "5423": {
+      "node_idx": 5423,
+      "place_id": "glass_2020_orig_076",
+      "lon": -122.602402,
+      "lat": 38.628754,
+      "pop_total": 85.71,
+      "wave_id": "W2_Sonoma_Zone2Q1_NorthAndWestSantaRosa",
+      "t_order_s": 16440
+    },
+    "5424": {
+      "node_idx": 5424,
+      "place_id": "glass_2020_orig_070",
+      "lon": -122.602702,
+      "lat": 38.631994,
+      "pop_total": 85.71,
+      "wave_id": "W2_Sonoma_Zone2Q1_NorthAndWestSantaRosa",
+      "t_order_s": 16440
+    },
+    "5432": {
+      "node_idx": 5432,
+      "place_id": "glass_2020_orig_077",
+      "lon": -122.5926,
+      "lat": 38.644788,
+      "pop_total": 85.71,
+      "wave_id": "W3_Calistoga_MorningOrder",
+      "t_order_s": 34200
+    },
+    "5445": {
+      "node_idx": 5445,
+      "place_id": "glass_2020_orig_039",
+      "lon": -122.683055,
+      "lat": 38.592246,
+      "pop_total": 971.75,
+      "wave_id": "W2_Sonoma_Zone2Q1_NorthAndWestSantaRosa",
+      "t_order_s": 16440
+    },
+    "5448": {
+      "node_idx": 5448,
+      "place_id": "glass_2020_orig_027",
+      "lon": -122.687957,
+      "lat": 38.602396,
+      "pop_total": 971.75,
+      "wave_id": "W2_Sonoma_Zone2Q1_NorthAndWestSantaRosa",
+      "t_order_s": 16440
+    },
+    "5451": {
+      "node_idx": 5451,
+      "place_id": "glass_2020_orig_028",
+      "lon": -122.69348,
+      "lat": 38.611248,
+      "pop_total": 267.83,
+      "wave_id": "W2_Sonoma_Zone2Q1_NorthAndWestSantaRosa",
+      "t_order_s": 16440
+    },
+    "5457": {
+      "node_idx": 5457,
+      "place_id": "glass_2020_orig_026",
+      "lon": -122.692126,
+      "lat": 38.562523,
+      "pop_total": 971.75,
+      "wave_id": "W2_Sonoma_Zone2Q1_NorthAndWestSantaRosa",
+      "t_order_s": 16440
+    },
+    "5461": {
+      "node_idx": 5461,
+      "place_id": "glass_2020_orig_037",
+      "lon": -122.681079,
+      "lat": 38.569949,
+      "pop_total": 971.75,
+      "wave_id": "W2_Sonoma_Zone2Q1_NorthAndWestSantaRosa",
+      "t_order_s": 16440
+    },
+    "5566": {
+      "node_idx": 5566,
+      "place_id": "glass_2020_orig_025",
+      "lon": -122.696764,
+      "lat": 38.554957,
+      "pop_total": 75.92,
+      "wave_id": "W2_Sonoma_Zone2Q1_NorthAndWestSantaRosa",
+      "t_order_s": 16440
+    },
+    "5619": {
+      "node_idx": 5619,
+      "place_id": "glass_2020_orig_004",
+      "lon": -122.731985,
+      "lat": 38.472132,
+      "pop_total": 4523.0,
+      "wave_id": "W2_Sonoma_Zone2Q1_NorthAndWestSantaRosa",
+      "t_order_s": 16440
+    },
+    "5656": {
+      "node_idx": 5656,
+      "place_id": "glass_2020_orig_046",
+      "lon": -122.653539,
+      "lat": 38.466344,
+      "pop_total": 1974.5,
+      "wave_id": "W1_EastSantaRosa_Oakmont_RinconValley",
+      "t_order_s": 0
+    },
+    "5667": {
+      "node_idx": 5667,
+      "place_id": "glass_2020_orig_021",
+      "lon": -122.692743,
+      "lat": 38.450211,
+      "pop_total": 4032.0,
+      "wave_id": "W2_Sonoma_Zone2Q1_NorthAndWestSantaRosa",
+      "t_order_s": 16440
+    },
+    "5709": {
+      "node_idx": 5709,
+      "place_id": "glass_2020_orig_034",
+      "lon": -122.676797,
+      "lat": 38.471251,
+      "pop_total": 4339.0,
+      "wave_id": "W1_EastSantaRosa_Oakmont_RinconValley",
+      "t_order_s": 0
+    },
+    "5861": {
+      "node_idx": 5861,
+      "place_id": "glass_2020_orig_078",
+      "lon": -122.598409,
+      "lat": 38.664551,
+      "pop_total": 85.71,
+      "wave_id": "W3_Calistoga_MorningOrder",
+      "t_order_s": 34200
+    },
+    "5864": {
+      "node_idx": 5864,
+      "place_id": "glass_2020_orig_013",
+      "lon": -122.712411,
+      "lat": 38.483699,
+      "pop_total": 1667.0,
+      "wave_id": "W2_Sonoma_Zone2Q1_NorthAndWestSantaRosa",
+      "t_order_s": 16440
+    },
+    "6029": {
+      "node_idx": 6029,
+      "place_id": "glass_2020_orig_048",
+      "lon": -122.650013,
+      "lat": 38.501501,
+      "pop_total": 1298.4,
+      "wave_id": "W1_EastSantaRosa_Oakmont_RinconValley",
+      "t_order_s": 0
+    },
+    "6032": {
+      "node_idx": 6032,
+      "place_id": "glass_2020_orig_049",
+      "lon": -122.654861,
+      "lat": 38.516171,
+      "pop_total": 75.92,
+      "wave_id": "W1_EastSantaRosa_Oakmont_RinconValley",
+      "t_order_s": 0
+    },
+    "6037": {
+      "node_idx": 6037,
+      "place_id": "glass_2020_orig_050",
+      "lon": -122.64957,
+      "lat": 38.533082,
+      "pop_total": 75.92,
+      "wave_id": "W2_Sonoma_Zone2Q1_NorthAndWestSantaRosa",
+      "t_order_s": 16440
+    },
+    "6043": {
+      "node_idx": 6043,
+      "place_id": "glass_2020_orig_051",
+      "lon": -122.651113,
+      "lat": 38.551183,
+      "pop_total": 75.92,
+      "wave_id": "W2_Sonoma_Zone2Q1_NorthAndWestSantaRosa",
+      "t_order_s": 16440
+    },
+    "6045": {
+      "node_idx": 6045,
+      "place_id": "glass_2020_orig_033",
+      "lon": -122.675149,
+      "lat": 38.452106,
+      "pop_total": 1958.0,
+      "wave_id": "W1_EastSantaRosa_Oakmont_RinconValley",
+      "t_order_s": 0
+    },
+    "6235": {
+      "node_idx": 6235,
+      "place_id": "glass_2020_orig_003",
+      "lon": -122.732561,
+      "lat": 38.455675,
+      "pop_total": 7253.0,
+      "wave_id": "W2_Sonoma_Zone2Q1_NorthAndWestSantaRosa",
+      "t_order_s": 16440
+    },
+    "6260": {
+      "node_idx": 6260,
+      "place_id": "glass_2020_orig_012",
+      "lon": -122.720197,
+      "lat": 38.466474,
+      "pop_total": 1450.5,
+      "wave_id": "W2_Sonoma_Zone2Q1_NorthAndWestSantaRosa",
+      "t_order_s": 16440
+    },
+    "6266": {
+      "node_idx": 6266,
+      "place_id": "glass_2020_orig_011",
+      "lon": -122.717494,
+      "lat": 38.451725,
+      "pop_total": 1450.5,
+      "wave_id": "W2_Sonoma_Zone2Q1_NorthAndWestSantaRosa",
+      "t_order_s": 16440
+    },
+    "6392": {
+      "node_idx": 6392,
+      "place_id": "glass_2020_orig_017",
+      "lon": -122.716788,
+      "lat": 38.549594,
+      "pop_total": 75.92,
+      "wave_id": "W2_Sonoma_Zone2Q1_NorthAndWestSantaRosa",
+      "t_order_s": 16440
+    },
+    "6435": {
+      "node_idx": 6435,
+      "place_id": "glass_2020_orig_030",
+      "lon": -122.698971,
+      "lat": 38.641497,
+      "pop_total": 267.83,
+      "wave_id": "W2_Sonoma_Zone2Q1_NorthAndWestSantaRosa",
+      "t_order_s": 16440
+    },
+    "6438": {
+      "node_idx": 6438,
+      "place_id": "glass_2020_orig_018",
+      "lon": -122.716032,
+      "lat": 38.647282,
+      "pop_total": 267.83,
+      "wave_id": "W2_Sonoma_Zone2Q1_NorthAndWestSantaRosa",
+      "t_order_s": 16440
+    },
+    "6442": {
+      "node_idx": 6442,
+      "place_id": "glass_2020_orig_007",
+      "lon": -122.73382,
+      "lat": 38.649524,
+      "pop_total": 267.83,
+      "wave_id": "W2_Sonoma_Zone2Q1_NorthAndWestSantaRosa",
+      "t_order_s": 16440
+    },
+    "6449": {
+      "node_idx": 6449,
+      "place_id": "glass_2020_orig_029",
+      "lon": -122.685329,
+      "lat": 38.638181,
+      "pop_total": 267.83,
+      "wave_id": "W2_Sonoma_Zone2Q1_NorthAndWestSantaRosa",
+      "t_order_s": 16440
+    },
+    "6487": {
+      "node_idx": 6487,
+      "place_id": "glass_2020_orig_074",
+      "lon": -122.589052,
+      "lat": 38.603397,
+      "pop_total": 85.71,
+      "wave_id": "W3_Calistoga_MorningOrder",
+      "t_order_s": 34200
+    },
+    "6499": {
+      "node_idx": 6499,
+      "place_id": "glass_2020_orig_047",
+      "lon": -122.659072,
+      "lat": 38.483626,
+      "pop_total": 3908.0,
+      "wave_id": "W1_EastSantaRosa_Oakmont_RinconValley",
+      "t_order_s": 0
+    },
+    "6502": {
+      "node_idx": 6502,
+      "place_id": "glass_2020_orig_024",
+      "lon": -122.698635,
+      "lat": 38.495528,
+      "pop_total": 1505.67,
+      "wave_id": "W2_Sonoma_Zone2Q1_NorthAndWestSantaRosa",
+      "t_order_s": 16440
+    },
+    "6514": {
+      "node_idx": 6514,
+      "place_id": "glass_2020_orig_131",
+      "lon": -122.427892,
+      "lat": 38.61489,
+      "pop_total": 206.36,
+      "wave_id": "W3_Calistoga_MorningOrder",
+      "t_order_s": 34200
+    },
+    "6521": {
+      "node_idx": 6521,
+      "place_id": "glass_2020_orig_103",
+      "lon": -122.47255,
+      "lat": 38.517011,
+      "pop_total": 1014.0,
+      "wave_id": "W0_Napa_DeerPark_StHelena",
+      "t_order_s": 0
+    },
+    "6557": {
+      "node_idx": 6557,
+      "place_id": "glass_2020_orig_097",
+      "lon": -122.519505,
+      "lat": 38.576686,
+      "pop_total": 206.36,
+      "wave_id": "W3_Calistoga_MorningOrder",
+      "t_order_s": 34200
+    },
+    "6559": {
+      "node_idx": 6559,
+      "place_id": "glass_2020_orig_111",
+      "lon": -122.450278,
+      "lat": 38.504467,
+      "pop_total": 1138.0,
+      "wave_id": "W0_Napa_DeerPark_StHelena",
+      "t_order_s": 0
+    },
+    "6581": {
+      "node_idx": 6581,
+      "place_id": "glass_2020_orig_129",
+      "lon": -122.43477,
+      "lat": 38.570856,
+      "pop_total": 206.36,
+      "wave_id": "W3_Calistoga_MorningOrder",
+      "t_order_s": 34200
+    },
+    "6590": {
+      "node_idx": 6590,
+      "place_id": "glass_2020_orig_118",
+      "lon": -122.438922,
+      "lat": 38.621284,
+      "pop_total": 206.36,
+      "wave_id": "W3_Calistoga_MorningOrder",
+      "t_order_s": 34200
+    },
+    "6593": {
+      "node_idx": 6593,
+      "place_id": "glass_2020_orig_119",
+      "lon": -122.448573,
+      "lat": 38.631237,
+      "pop_total": 206.36,
+      "wave_id": "W3_Calistoga_MorningOrder",
+      "t_order_s": 34200
+    },
+    "6596": {
+      "node_idx": 6596,
+      "place_id": "glass_2020_orig_120",
+      "lon": -122.455692,
+      "lat": 38.641826,
+      "pop_total": 1343.0,
+      "wave_id": "W3_Calistoga_MorningOrder",
+      "t_order_s": 34200
+    },
+    "6599": {
+      "node_idx": 6599,
+      "place_id": "glass_2020_orig_107",
+      "lon": -122.461891,
+      "lat": 38.650848,
+      "pop_total": 206.36,
+      "wave_id": "W3_Calistoga_MorningOrder",
+      "t_order_s": 34200
+    },
+    "6601": {
+      "node_idx": 6601,
+      "place_id": "glass_2020_orig_108",
+      "lon": -122.46494,
+      "lat": 38.655312,
+      "pop_total": 85.71,
+      "wave_id": "W3_Calistoga_MorningOrder",
+      "t_order_s": 34200
+    },
+    "6616": {
+      "node_idx": 6616,
+      "place_id": "glass_2020_orig_100",
+      "lon": -122.490199,
+      "lat": 38.531814,
+      "pop_total": 206.36,
+      "wave_id": "W0_Napa_DeerPark_StHelena",
+      "t_order_s": 0
+    },
+    "6622": {
+      "node_idx": 6622,
+      "place_id": "glass_2020_orig_104",
+      "lon": -122.474299,
+      "lat": 38.531818,
+      "pop_total": 206.36,
+      "wave_id": "W0_Napa_DeerPark_StHelena",
+      "t_order_s": 0
+    },
+    "6632": {
+      "node_idx": 6632,
+      "place_id": "glass_2020_orig_105",
+      "lon": -122.472159,
+      "lat": 38.551418,
+      "pop_total": 206.36,
+      "wave_id": "W0_Napa_DeerPark_StHelena",
+      "t_order_s": 0
+    },
+    "6635": {
+      "node_idx": 6635,
+      "place_id": "glass_2020_orig_099",
+      "lon": -122.484841,
+      "lat": 38.520574,
+      "pop_total": 105.0,
+      "wave_id": "W0_Napa_DeerPark_StHelena",
+      "t_order_s": 0
+    },
+    "6679": {
+      "node_idx": 6679,
+      "place_id": "glass_2020_orig_137",
+      "lon": -122.414507,
+      "lat": 38.613738,
+      "pop_total": 206.36,
+      "wave_id": "W3_Calistoga_MorningOrder",
+      "t_order_s": 34200
+    },
+    "6684": {
+      "node_idx": 6684,
+      "place_id": "glass_2020_orig_083",
+      "lon": -122.57963,
+      "lat": 38.592866,
+      "pop_total": 85.71,
+      "wave_id": "W3_Calistoga_MorningOrder",
+      "t_order_s": 34200
+    },
+    "6693": {
+      "node_idx": 6693,
+      "place_id": "glass_2020_orig_128",
+      "lon": -122.429213,
+      "lat": 38.519947,
+      "pop_total": 206.36,
+      "wave_id": "W0_Napa_DeerPark_StHelena",
+      "t_order_s": 0
+    },
+    "6697": {
+      "node_idx": 6697,
+      "place_id": "glass_2020_orig_136",
+      "lon": -122.413394,
+      "lat": 38.511727,
+      "pop_total": 206.36,
+      "wave_id": "W0_Napa_DeerPark_StHelena",
+      "t_order_s": 0
+    },
+    "6709": {
+      "node_idx": 6709,
+      "place_id": "glass_2020_orig_126",
+      "lon": -122.43785,
+      "lat": 38.486074,
+      "pop_total": 105.0,
+      "wave_id": "W0_Napa_DeerPark_StHelena",
+      "t_order_s": 0
+    },
+    "6726": {
+      "node_idx": 6726,
+      "place_id": "glass_2020_orig_106",
+      "lon": -122.460713,
+      "lat": 38.558683,
+      "pop_total": 206.36,
+      "wave_id": "W0_Napa_DeerPark_StHelena",
+      "t_order_s": 0
+    },
+    "6728": {
+      "node_idx": 6728,
+      "place_id": "glass_2020_orig_114",
+      "lon": -122.456684,
+      "lat": 38.55312,
+      "pop_total": 206.36,
+      "wave_id": "W0_Napa_DeerPark_StHelena",
+      "t_order_s": 0
+    },
+    "6742": {
+      "node_idx": 6742,
+      "place_id": "glass_2020_orig_121",
+      "lon": -122.449868,
+      "lat": 38.660567,
+      "pop_total": 85.71,
+      "wave_id": "W3_Calistoga_MorningOrder",
+      "t_order_s": 34200
+    },
+    "6772": {
+      "node_idx": 6772,
+      "place_id": "glass_2020_orig_130",
+      "lon": -122.435407,
+      "lat": 38.60237,
+      "pop_total": 206.36,
+      "wave_id": "W3_Calistoga_MorningOrder",
+      "t_order_s": 34200
+    },
+    "6785": {
+      "node_idx": 6785,
+      "place_id": "glass_2020_orig_082",
+      "lon": -122.578023,
+      "lat": 38.580482,
+      "pop_total": 1703.67,
+      "wave_id": "W3_Calistoga_MorningOrder",
+      "t_order_s": 34200
+    },
+    "6816": {
+      "node_idx": 6816,
+      "place_id": "glass_2020_orig_116",
+      "lon": -122.44868,
+      "lat": 38.578069,
+      "pop_total": 206.36,
+      "wave_id": "W3_Calistoga_MorningOrder",
+      "t_order_s": 34200
+    },
+    "6832": {
+      "node_idx": 6832,
+      "place_id": "glass_2020_orig_098",
+      "lon": -122.486572,
+      "lat": 38.506352,
+      "pop_total": 1014.0,
+      "wave_id": "W0_Napa_DeerPark_StHelena",
+      "t_order_s": 0
+    },
+    "6838": {
+      "node_idx": 6838,
+      "place_id": "glass_2020_orig_086",
+      "lon": -122.551439,
+      "lat": 38.524402,
+      "pop_total": 105.0,
+      "wave_id": "W2_Sonoma_Zone2Q1_NorthAndWestSantaRosa",
+      "t_order_s": 16440
+    },
+    "6843": {
+      "node_idx": 6843,
+      "place_id": "glass_2020_orig_080",
+      "lon": -122.571611,
+      "lat": 38.519102,
+      "pop_total": 75.92,
+      "wave_id": "W1_EastSantaRosa_Oakmont_RinconValley",
+      "t_order_s": 0
+    },
+    "6847": {
+      "node_idx": 6847,
+      "place_id": "glass_2020_orig_113",
+      "lon": -122.45831,
+      "lat": 38.525238,
+      "pop_total": 206.36,
+      "wave_id": "W0_Napa_DeerPark_StHelena",
+      "t_order_s": 0
+    },
+    "6861": {
+      "node_idx": 6861,
+      "place_id": "glass_2020_orig_081",
+      "lon": -122.570336,
+      "lat": 38.571806,
+      "pop_total": 1703.67,
+      "wave_id": "W3_Calistoga_MorningOrder",
+      "t_order_s": 34200
+    },
+    "6870": {
+      "node_idx": 6870,
+      "place_id": "glass_2020_orig_127",
+      "lon": -122.42444,
+      "lat": 38.497097,
+      "pop_total": 206.36,
+      "wave_id": "W0_Napa_DeerPark_StHelena",
+      "t_order_s": 0
+    },
+    "6897": {
+      "node_idx": 6897,
+      "place_id": "glass_2020_orig_092",
+      "lon": -122.531554,
+      "lat": 38.576497,
+      "pop_total": 85.71,
+      "wave_id": "W3_Calistoga_MorningOrder",
+      "t_order_s": 34200
+    },
+    "6902": {
+      "node_idx": 6902,
+      "place_id": "glass_2020_orig_088",
+      "lon": -122.552076,
+      "lat": 38.575249,
+      "pop_total": 85.71,
+      "wave_id": "W3_Calistoga_MorningOrder",
+      "t_order_s": 34200
+    },
+    "6931": {
+      "node_idx": 6931,
+      "place_id": "glass_2020_orig_112",
+      "lon": -122.449833,
+      "lat": 38.513222,
+      "pop_total": 1138.0,
+      "wave_id": "W0_Napa_DeerPark_StHelena",
+      "t_order_s": 0
+    },
+    "6936": {
+      "node_idx": 6936,
+      "place_id": "glass_2020_orig_095",
+      "lon": -122.514311,
+      "lat": 38.550204,
+      "pop_total": 105.0,
+      "wave_id": "W0_Napa_DeerPark_StHelena",
+      "t_order_s": 0
+    },
+    "6940": {
+      "node_idx": 6940,
+      "place_id": "glass_2020_orig_093",
+      "lon": -122.507661,
+      "lat": 38.515015,
+      "pop_total": 105.0,
+      "wave_id": "W0_Napa_DeerPark_StHelena",
+      "t_order_s": 0
+    },
+    "6946": {
+      "node_idx": 6946,
+      "place_id": "glass_2020_orig_089",
+      "lon": -122.528493,
+      "lat": 38.520633,
+      "pop_total": 105.0,
+      "wave_id": "W2_Sonoma_Zone2Q1_NorthAndWestSantaRosa",
+      "t_order_s": 16440
+    },
+    "6958": {
+      "node_idx": 6958,
+      "place_id": "glass_2020_orig_087",
+      "lon": -122.554939,
+      "lat": 38.564715,
+      "pop_total": 85.71,
+      "wave_id": "W3_Calistoga_MorningOrder",
+      "t_order_s": 34200
+    },
+    "6961": {
+      "node_idx": 6961,
+      "place_id": "glass_2020_orig_115",
+      "lon": -122.441983,
+      "lat": 38.567167,
+      "pop_total": 206.36,
+      "wave_id": "W3_Calistoga_MorningOrder",
+      "t_order_s": 34200
+    },
+    "6966": {
+      "node_idx": 6966,
+      "place_id": "glass_2020_orig_102",
+      "lon": -122.467203,
+      "lat": 38.503419,
+      "pop_total": 1014.0,
+      "wave_id": "W0_Napa_DeerPark_StHelena",
+      "t_order_s": 0
+    },
+    "6980": {
+      "node_idx": 6980,
+      "place_id": "glass_2020_orig_101",
+      "lon": -122.492012,
+      "lat": 38.548415,
+      "pop_total": 206.36,
+      "wave_id": "W0_Napa_DeerPark_StHelena",
+      "t_order_s": 0
+    },
+    "6986": {
+      "node_idx": 6986,
+      "place_id": "glass_2020_orig_096",
+      "lon": -122.514236,
+      "lat": 38.56575,
+      "pop_total": 206.36,
+      "wave_id": "W3_Calistoga_MorningOrder",
+      "t_order_s": 34200
+    },
+    "6998": {
+      "node_idx": 6998,
+      "place_id": "glass_2020_orig_134",
+      "lon": -122.412398,
+      "lat": 38.464514,
+      "pop_total": 105.0,
+      "wave_id": "W0_Napa_DeerPark_StHelena",
+      "t_order_s": 0
+    },
+    "7031": {
+      "node_idx": 7031,
+      "place_id": "glass_2020_orig_125",
+      "lon": -122.430205,
+      "lat": 38.468666,
+      "pop_total": 105.0,
+      "wave_id": "W0_Napa_DeerPark_StHelena",
+      "t_order_s": 0
+    },
+    "7037": {
+      "node_idx": 7037,
+      "place_id": "glass_2020_orig_124",
+      "lon": -122.421311,
+      "lat": 38.457158,
+      "pop_total": 105.0,
+      "wave_id": "W0_Napa_DeerPark_StHelena",
+      "t_order_s": 0
+    },
+    "7044": {
+      "node_idx": 7044,
+      "place_id": "glass_2020_orig_110",
+      "lon": -122.444165,
+      "lat": 38.483927,
+      "pop_total": 105.0,
+      "wave_id": "W0_Napa_DeerPark_StHelena",
+      "t_order_s": 0
+    },
+    "7057": {
+      "node_idx": 7057,
+      "place_id": "glass_2020_orig_090",
+      "lon": -122.525275,
+      "lat": 38.553382,
+      "pop_total": 85.71,
+      "wave_id": "W2_Sonoma_Zone2Q1_NorthAndWestSantaRosa",
+      "t_order_s": 16440
+    },
+    "7066": {
+      "node_idx": 7066,
+      "place_id": "glass_2020_orig_091",
+      "lon": -122.536036,
+      "lat": 38.559601,
+      "pop_total": 85.71,
+      "wave_id": "W2_Sonoma_Zone2Q1_NorthAndWestSantaRosa",
+      "t_order_s": 16440
+    },
+    "7076": {
+      "node_idx": 7076,
+      "place_id": "glass_2020_orig_094",
+      "lon": -122.50519,
+      "lat": 38.534716,
+      "pop_total": 105.0,
+      "wave_id": "W0_Napa_DeerPark_StHelena",
+      "t_order_s": 0
+    },
+    "7084": {
+      "node_idx": 7084,
+      "place_id": "glass_2020_orig_135",
+      "lon": -122.413985,
+      "lat": 38.491088,
+      "pop_total": 105.0,
+      "wave_id": "W0_Napa_DeerPark_StHelena",
+      "t_order_s": 0
+    },
+    "7104": {
+      "node_idx": 7104,
+      "place_id": "glass_2020_orig_117",
+      "lon": -122.441973,
+      "lat": 38.595321,
+      "pop_total": 206.36,
+      "wave_id": "W3_Calistoga_MorningOrder",
+      "t_order_s": 34200
+    }
+  }
+}

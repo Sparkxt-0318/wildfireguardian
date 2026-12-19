@@ -1,0 +1,758 @@
+{
+  "schema_version": "exp15.zone_mobilization.v1",
+  "generated_utc": "2026-12-19T16:34:22Z",
+  "fire_id": "silverado_2020",
+  "sim_start_utc": "2020-10-26T13:30:00Z",
+  "eval_date_local": "2020-10-26",
+  "horizon_s": 43200,
+  "granularity_and_provenance_note": "City/sector latitude-longitude bands anchored strictly to NFPA FPRF RFWUI-NITY3report.pdf Tables 8 & 9 (pp. 41-42: Irvine 09:00 PDT & before 14:00 PDT; Lake Forest 15:15 PDT & 16:30 PDT); fine official Irvine/Lake Forest GIS polygon shapefiles are logged in NEEDS.md Section 9.",
+  "zero_pems_peak_fitting": true,
+  "n_origins_assigned": 78,
+  "total_pop_assigned": 278875.0,
+  "waves": [
+    {
+      "wave_id": "W1_Irvine_OrchardHills_PortolaSprings",
+      "local_order_time": "2020-10-26 09:00 PDT",
+      "t_order_s": 9000,
+      "order_type": "mandatory",
+      "spatial_rule": "lon <= -117.705 and lat >= 33.702 (Orchard Hills, Portola Springs, Eastwood, Stonegate, Altair)",
+      "source": "RFWUI-NITY3report.pdf Table 8 p. 42 (26 Oct 9:00 AM PDT mandatory)",
+      "n_origins": 19,
+      "pop_total": 77797.63
+    },
+    {
+      "wave_id": "W2_Irvine_Woodbury_BeaconPark_Trabuco",
+      "local_order_time": "2020-10-26 14:00 PDT (before 2:00 pm)",
+      "t_order_s": 27000,
+      "order_type": "mandatory",
+      "spatial_rule": "lon <= -117.705 and 33.670 <= lat < 33.702 (Woodbury, Beacon Park, Cadence Park, Northwood 8C)",
+      "source": "RFWUI-NITY3report.pdf Table 8 p. 42 (26 Oct before 2:00 PM PDT mandatory)",
+      "n_origins": 12,
+      "pop_total": 60874.4
+    },
+    {
+      "wave_id": "W3_LakeForest_FoothillRanch_BakerRanch_Z1239",
+      "local_order_time": "2020-10-26 15:15 PDT (warning 11:10-11:30 PDT)",
+      "t_order_s": 31500,
+      "order_type": "mandatory",
+      "spatial_rule": "lon > -117.705 and lat >= 33.655 (Lake Forest Zones 1, 2, 3, 9: Baker Ranch & Foothill Ranch)",
+      "source": "RFWUI-NITY3report.pdf Table 9 p. 42-43 (26 Oct 3:15 PM PDT mandatory)",
+      "n_origins": 17,
+      "pop_total": 39163.77
+    },
+    {
+      "wave_id": "W4_LakeForest_Z456_and_Irvine_SouthWarn",
+      "local_order_time": "2020-10-26 16:30 PDT (mandatory Z4-6 / Irvine evening warning)",
+      "t_order_s": 36000,
+      "order_type": "mandatory_and_warning",
+      "spatial_rule": "(lon > -117.705 and lat < 33.655) or (lon <= -117.705 and lat < 33.670)",
+      "source": "RFWUI-NITY3report.pdf Table 8 & Table 9 p. 42-43 (26 Oct 4:30 PM PDT)",
+      "n_origins": 30,
+      "pop_total": 101039.2
+    }
+  ],
+  "per_origin_node": {
+    "269": {
+      "node_idx": 269,
+      "place_id": "silverado_2020_orig_018",
+      "lon": -117.760516,
+      "lat": 33.635531,
+      "pop_total": 3741.0,
+      "wave_id": "W4_LakeForest_Z456_and_Irvine_SouthWarn",
+      "t_order_s": 36000
+    },
+    "277": {
+      "node_idx": 277,
+      "place_id": "silverado_2020_orig_017",
+      "lon": -117.756627,
+      "lat": 33.620995,
+      "pop_total": 3534.0,
+      "wave_id": "W4_LakeForest_Z456_and_Irvine_SouthWarn",
+      "t_order_s": 36000
+    },
+    "362": {
+      "node_idx": 362,
+      "place_id": "silverado_2020_orig_019",
+      "lon": -117.766282,
+      "lat": 33.647404,
+      "pop_total": 3598.0,
+      "wave_id": "W4_LakeForest_Z456_and_Irvine_SouthWarn",
+      "t_order_s": 36000
+    },
+    "2434": {
+      "node_idx": 2434,
+      "place_id": "silverado_2020_orig_045",
+      "lon": -117.700646,
+      "lat": 33.620543,
+      "pop_total": 2563.0,
+      "wave_id": "W4_LakeForest_Z456_and_Irvine_SouthWarn",
+      "t_order_s": 36000
+    },
+    "2508": {
+      "node_idx": 2508,
+      "place_id": "silverado_2020_orig_061",
+      "lon": -117.664117,
+      "lat": 33.621323,
+      "pop_total": 2115.0,
+      "wave_id": "W4_LakeForest_Z456_and_Irvine_SouthWarn",
+      "t_order_s": 36000
+    },
+    "2702": {
+      "node_idx": 2702,
+      "place_id": "silverado_2020_orig_027",
+      "lon": -117.741027,
+      "lat": 33.622695,
+      "pop_total": 4657.0,
+      "wave_id": "W4_LakeForest_Z456_and_Irvine_SouthWarn",
+      "t_order_s": 36000
+    },
+    "3222": {
+      "node_idx": 3222,
+      "place_id": "silverado_2020_orig_070",
+      "lon": -117.64908,
+      "lat": 33.62708,
+      "pop_total": 2221.0,
+      "wave_id": "W4_LakeForest_Z456_and_Irvine_SouthWarn",
+      "t_order_s": 36000
+    },
+    "4998": {
+      "node_idx": 4998,
+      "place_id": "silverado_2020_orig_028",
+      "lon": -117.742622,
+      "lat": 33.636082,
+      "pop_total": 7882.0,
+      "wave_id": "W4_LakeForest_Z456_and_Irvine_SouthWarn",
+      "t_order_s": 36000
+    },
+    "5282": {
+      "node_idx": 5282,
+      "place_id": "silverado_2020_orig_055",
+      "lon": -117.686212,
+      "lat": 33.64765,
+      "pop_total": 1806.67,
+      "wave_id": "W4_LakeForest_Z456_and_Irvine_SouthWarn",
+      "t_order_s": 36000
+    },
+    "5304": {
+      "node_idx": 5304,
+      "place_id": "silverado_2020_orig_039",
+      "lon": -117.723547,
+      "lat": 33.648599,
+      "pop_total": 2737.4,
+      "wave_id": "W4_LakeForest_Z456_and_Irvine_SouthWarn",
+      "t_order_s": 36000
+    },
+    "5330": {
+      "node_idx": 5330,
+      "place_id": "silverado_2020_orig_037",
+      "lon": -117.725133,
+      "lat": 33.621079,
+      "pop_total": 4340.0,
+      "wave_id": "W4_LakeForest_Z456_and_Irvine_SouthWarn",
+      "t_order_s": 36000
+    },
+    "5387": {
+      "node_idx": 5387,
+      "place_id": "silverado_2020_orig_046",
+      "lon": -117.703766,
+      "lat": 33.629619,
+      "pop_total": 2563.0,
+      "wave_id": "W4_LakeForest_Z456_and_Irvine_SouthWarn",
+      "t_order_s": 36000
+    },
+    "5462": {
+      "node_idx": 5462,
+      "place_id": "silverado_2020_orig_054",
+      "lon": -117.685607,
+      "lat": 33.632572,
+      "pop_total": 4282.0,
+      "wave_id": "W4_LakeForest_Z456_and_Irvine_SouthWarn",
+      "t_order_s": 36000
+    },
+    "5466": {
+      "node_idx": 5466,
+      "place_id": "silverado_2020_orig_047",
+      "lon": -117.70476,
+      "lat": 33.648895,
+      "pop_total": 1806.67,
+      "wave_id": "W4_LakeForest_Z456_and_Irvine_SouthWarn",
+      "t_order_s": 36000
+    },
+    "5582": {
+      "node_idx": 5582,
+      "place_id": "silverado_2020_orig_053",
+      "lon": -117.682436,
+      "lat": 33.621583,
+      "pop_total": 2115.0,
+      "wave_id": "W4_LakeForest_Z456_and_Irvine_SouthWarn",
+      "t_order_s": 36000
+    },
+    "5675": {
+      "node_idx": 5675,
+      "place_id": "silverado_2020_orig_062",
+      "lon": -117.664841,
+      "lat": 33.629563,
+      "pop_total": 2732.0,
+      "wave_id": "W4_LakeForest_Z456_and_Irvine_SouthWarn",
+      "t_order_s": 36000
+    },
+    "6335": {
+      "node_idx": 6335,
+      "place_id": "silverado_2020_orig_063",
+      "lon": -117.663179,
+      "lat": 33.647116,
+      "pop_total": 2972.0,
+      "wave_id": "W4_LakeForest_Z456_and_Irvine_SouthWarn",
+      "t_order_s": 36000
+    },
+    "6409": {
+      "node_idx": 6409,
+      "place_id": "silverado_2020_orig_072",
+      "lon": -117.650405,
+      "lat": 33.663963,
+      "pop_total": 2972.0,
+      "wave_id": "W3_LakeForest_FoothillRanch_BakerRanch_Z1239",
+      "t_order_s": 31500
+    },
+    "6417": {
+      "node_idx": 6417,
+      "place_id": "silverado_2020_orig_048",
+      "lon": -117.706495,
+      "lat": 33.663498,
+      "pop_total": 1806.67,
+      "wave_id": "W4_LakeForest_Z456_and_Irvine_SouthWarn",
+      "t_order_s": 36000
+    },
+    "6589": {
+      "node_idx": 6589,
+      "place_id": "silverado_2020_orig_075",
+      "lon": -117.645339,
+      "lat": 33.713178,
+      "pop_total": 1707.8,
+      "wave_id": "W3_LakeForest_FoothillRanch_BakerRanch_Z1239",
+      "t_order_s": 31500
+    },
+    "6605": {
+      "node_idx": 6605,
+      "place_id": "silverado_2020_orig_060",
+      "lon": -117.694718,
+      "lat": 33.75444,
+      "pop_total": 1707.8,
+      "wave_id": "W3_LakeForest_FoothillRanch_BakerRanch_Z1239",
+      "t_order_s": 31500
+    },
+    "6608": {
+      "node_idx": 6608,
+      "place_id": "silverado_2020_orig_059",
+      "lon": -117.681262,
+      "lat": 33.751332,
+      "pop_total": 1707.8,
+      "wave_id": "W3_LakeForest_FoothillRanch_BakerRanch_Z1239",
+      "t_order_s": 31500
+    },
+    "6730": {
+      "node_idx": 6730,
+      "place_id": "silverado_2020_orig_050",
+      "lon": -117.707658,
+      "lat": 33.694359,
+      "pop_total": 1707.8,
+      "wave_id": "W2_Irvine_Woodbury_BeaconPark_Trabuco",
+      "t_order_s": 27000
+    },
+    "6733": {
+      "node_idx": 6733,
+      "place_id": "silverado_2020_orig_043",
+      "lon": -117.731902,
+      "lat": 33.706397,
+      "pop_total": 4513.5,
+      "wave_id": "W1_Irvine_OrchardHills_PortolaSprings",
+      "t_order_s": 9000
+    },
+    "6860": {
+      "node_idx": 6860,
+      "place_id": "silverado_2020_orig_042",
+      "lon": -117.724629,
+      "lat": 33.695483,
+      "pop_total": 1707.8,
+      "wave_id": "W2_Irvine_Woodbury_BeaconPark_Trabuco",
+      "t_order_s": 27000
+    },
+    "6928": {
+      "node_idx": 6928,
+      "place_id": "silverado_2020_orig_074",
+      "lon": -117.641175,
+      "lat": 33.70155,
+      "pop_total": 879.5,
+      "wave_id": "W3_LakeForest_FoothillRanch_BakerRanch_Z1239",
+      "t_order_s": 31500
+    },
+    "7067": {
+      "node_idx": 7067,
+      "place_id": "silverado_2020_orig_065",
+      "lon": -117.666456,
+      "lat": 33.678336,
+      "pop_total": 3073.75,
+      "wave_id": "W3_LakeForest_FoothillRanch_BakerRanch_Z1239",
+      "t_order_s": 31500
+    },
+    "7091": {
+      "node_idx": 7091,
+      "place_id": "silverado_2020_orig_052",
+      "lon": -117.700394,
+      "lat": 33.758371,
+      "pop_total": 1192.17,
+      "wave_id": "W3_LakeForest_FoothillRanch_BakerRanch_Z1239",
+      "t_order_s": 31500
+    },
+    "7198": {
+      "node_idx": 7198,
+      "place_id": "silverado_2020_orig_064",
+      "lon": -117.66584,
+      "lat": 33.66439,
+      "pop_total": 3073.75,
+      "wave_id": "W3_LakeForest_FoothillRanch_BakerRanch_Z1239",
+      "t_order_s": 31500
+    },
+    "7373": {
+      "node_idx": 7373,
+      "place_id": "silverado_2020_orig_058",
+      "lon": -117.693429,
+      "lat": 33.695131,
+      "pop_total": 4034.0,
+      "wave_id": "W3_LakeForest_FoothillRanch_BakerRanch_Z1239",
+      "t_order_s": 31500
+    },
+    "7497": {
+      "node_idx": 7497,
+      "place_id": "silverado_2020_orig_031",
+      "lon": -117.743879,
+      "lat": 33.680206,
+      "pop_total": 2737.4,
+      "wave_id": "W2_Irvine_Woodbury_BeaconPark_Trabuco",
+      "t_order_s": 27000
+    },
+    "7547": {
+      "node_idx": 7547,
+      "place_id": "silverado_2020_orig_076",
+      "lon": -117.650377,
+      "lat": 33.728859,
+      "pop_total": 1707.8,
+      "wave_id": "W3_LakeForest_FoothillRanch_BakerRanch_Z1239",
+      "t_order_s": 31500
+    },
+    "7591": {
+      "node_idx": 7591,
+      "place_id": "silverado_2020_orig_067",
+      "lon": -117.657645,
+      "lat": 33.736312,
+      "pop_total": 1707.8,
+      "wave_id": "W3_LakeForest_FoothillRanch_BakerRanch_Z1239",
+      "t_order_s": 31500
+    },
+    "7594": {
+      "node_idx": 7594,
+      "place_id": "silverado_2020_orig_068",
+      "lon": -117.668635,
+      "lat": 33.745363,
+      "pop_total": 1707.8,
+      "wave_id": "W3_LakeForest_FoothillRanch_BakerRanch_Z1239",
+      "t_order_s": 31500
+    },
+    "8072": {
+      "node_idx": 8072,
+      "place_id": "silverado_2020_orig_020",
+      "lon": -117.763616,
+      "lat": 33.663989,
+      "pop_total": 4121.0,
+      "wave_id": "W4_LakeForest_Z456_and_Irvine_SouthWarn",
+      "t_order_s": 36000
+    },
+    "8814": {
+      "node_idx": 8814,
+      "place_id": "silverado_2020_orig_024",
+      "lon": -117.7635,
+      "lat": 33.728757,
+      "pop_total": 5117.0,
+      "wave_id": "W1_Irvine_OrchardHills_PortolaSprings",
+      "t_order_s": 9000
+    },
+    "9067": {
+      "node_idx": 9067,
+      "place_id": "silverado_2020_orig_008",
+      "lon": -117.80408,
+      "lat": 33.756304,
+      "pop_total": 2935.0,
+      "wave_id": "W1_Irvine_OrchardHills_PortolaSprings",
+      "t_order_s": 9000
+    },
+    "9340": {
+      "node_idx": 9340,
+      "place_id": "silverado_2020_orig_005",
+      "lon": -117.801368,
+      "lat": 33.711872,
+      "pop_total": 7619.0,
+      "wave_id": "W1_Irvine_OrchardHills_PortolaSprings",
+      "t_order_s": 9000
+    },
+    "9656": {
+      "node_idx": 9656,
+      "place_id": "silverado_2020_orig_004",
+      "lon": -117.80089,
+      "lat": 33.695618,
+      "pop_total": 2984.0,
+      "wave_id": "W2_Irvine_Woodbury_BeaconPark_Trabuco",
+      "t_order_s": 27000
+    },
+    "11110": {
+      "node_idx": 11110,
+      "place_id": "silverado_2020_orig_015",
+      "lon": -117.782696,
+      "lat": 33.744343,
+      "pop_total": 6442.0,
+      "wave_id": "W1_Irvine_OrchardHills_PortolaSprings",
+      "t_order_s": 9000
+    },
+    "11151": {
+      "node_idx": 11151,
+      "place_id": "silverado_2020_orig_006",
+      "lon": -117.799117,
+      "lat": 33.72877,
+      "pop_total": 7434.0,
+      "wave_id": "W1_Irvine_OrchardHills_PortolaSprings",
+      "t_order_s": 9000
+    },
+    "11212": {
+      "node_idx": 11212,
+      "place_id": "silverado_2020_orig_007",
+      "lon": -117.802529,
+      "lat": 33.743479,
+      "pop_total": 4224.0,
+      "wave_id": "W1_Irvine_OrchardHills_PortolaSprings",
+      "t_order_s": 9000
+    },
+    "11907": {
+      "node_idx": 11907,
+      "place_id": "silverado_2020_orig_023",
+      "lon": -117.764329,
+      "lat": 33.71127,
+      "pop_total": 7170.0,
+      "wave_id": "W1_Irvine_OrchardHills_PortolaSprings",
+      "t_order_s": 9000
+    },
+    "11946": {
+      "node_idx": 11946,
+      "place_id": "silverado_2020_orig_022",
+      "lon": -117.76309,
+      "lat": 33.695426,
+      "pop_total": 16295.0,
+      "wave_id": "W2_Irvine_Woodbury_BeaconPark_Trabuco",
+      "t_order_s": 27000
+    },
+    "12097": {
+      "node_idx": 12097,
+      "place_id": "silverado_2020_orig_003",
+      "lon": -117.803138,
+      "lat": 33.681005,
+      "pop_total": 6264.0,
+      "wave_id": "W2_Irvine_Woodbury_BeaconPark_Trabuco",
+      "t_order_s": 27000
+    },
+    "12329": {
+      "node_idx": 12329,
+      "place_id": "silverado_2020_orig_011",
+      "lon": -117.784674,
+      "lat": 33.678654,
+      "pop_total": 5343.0,
+      "wave_id": "W2_Irvine_Woodbury_BeaconPark_Trabuco",
+      "t_order_s": 27000
+    },
+    "13418": {
+      "node_idx": 13418,
+      "place_id": "silverado_2020_orig_026",
+      "lon": -117.764409,
+      "lat": 33.757095,
+      "pop_total": 6663.0,
+      "wave_id": "W1_Irvine_OrchardHills_PortolaSprings",
+      "t_order_s": 9000
+    },
+    "13583": {
+      "node_idx": 13583,
+      "place_id": "silverado_2020_orig_012",
+      "lon": -117.779775,
+      "lat": 33.696762,
+      "pop_total": 3706.0,
+      "wave_id": "W2_Irvine_Woodbury_BeaconPark_Trabuco",
+      "t_order_s": 27000
+    },
+    "13860": {
+      "node_idx": 13860,
+      "place_id": "silverado_2020_orig_034",
+      "lon": -117.746589,
+      "lat": 33.728876,
+      "pop_total": 1192.17,
+      "wave_id": "W1_Irvine_OrchardHills_PortolaSprings",
+      "t_order_s": 9000
+    },
+    "14987": {
+      "node_idx": 14987,
+      "place_id": "silverado_2020_orig_038",
+      "lon": -117.724501,
+      "lat": 33.632986,
+      "pop_total": 5010.0,
+      "wave_id": "W4_LakeForest_Z456_and_Irvine_SouthWarn",
+      "t_order_s": 36000
+    },
+    "15018": {
+      "node_idx": 15018,
+      "place_id": "silverado_2020_orig_073",
+      "lon": -117.650575,
+      "lat": 33.677426,
+      "pop_total": 4957.0,
+      "wave_id": "W3_LakeForest_FoothillRanch_BakerRanch_Z1239",
+      "t_order_s": 31500
+    },
+    "15046": {
+      "node_idx": 15046,
+      "place_id": "silverado_2020_orig_066",
+      "lon": -117.661894,
+      "lat": 33.689425,
+      "pop_total": 1707.8,
+      "wave_id": "W3_LakeForest_FoothillRanch_BakerRanch_Z1239",
+      "t_order_s": 31500
+    },
+    "15097": {
+      "node_idx": 15097,
+      "place_id": "silverado_2020_orig_071",
+      "lon": -117.646399,
+      "lat": 33.650555,
+      "pop_total": 3265.0,
+      "wave_id": "W4_LakeForest_Z456_and_Irvine_SouthWarn",
+      "t_order_s": 36000
+    },
+    "15109": {
+      "node_idx": 15109,
+      "place_id": "silverado_2020_orig_069",
+      "lon": -117.641687,
+      "lat": 33.622109,
+      "pop_total": 5737.0,
+      "wave_id": "W4_LakeForest_Z456_and_Irvine_SouthWarn",
+      "t_order_s": 36000
+    },
+    "15156": {
+      "node_idx": 15156,
+      "place_id": "silverado_2020_orig_057",
+      "lon": -117.679684,
+      "lat": 33.675738,
+      "pop_total": 3073.75,
+      "wave_id": "W3_LakeForest_FoothillRanch_BakerRanch_Z1239",
+      "t_order_s": 31500
+    },
+    "15288": {
+      "node_idx": 15288,
+      "place_id": "silverado_2020_orig_041",
+      "lon": -117.722512,
+      "lat": 33.68224,
+      "pop_total": 2737.4,
+      "wave_id": "W2_Irvine_Woodbury_BeaconPark_Trabuco",
+      "t_order_s": 27000
+    },
+    "15290": {
+      "node_idx": 15290,
+      "place_id": "silverado_2020_orig_049",
+      "lon": -117.710454,
+      "lat": 33.678484,
+      "pop_total": 4034.0,
+      "wave_id": "W2_Irvine_Woodbury_BeaconPark_Trabuco",
+      "t_order_s": 27000
+    },
+    "15472": {
+      "node_idx": 15472,
+      "place_id": "silverado_2020_orig_040",
+      "lon": -117.725235,
+      "lat": 33.66403,
+      "pop_total": 2737.4,
+      "wave_id": "W4_LakeForest_Z456_and_Irvine_SouthWarn",
+      "t_order_s": 36000
+    },
+    "15527": {
+      "node_idx": 15527,
+      "place_id": "silverado_2020_orig_056",
+      "lon": -117.682038,
+      "lat": 33.666689,
+      "pop_total": 3073.75,
+      "wave_id": "W3_LakeForest_FoothillRanch_BakerRanch_Z1239",
+      "t_order_s": 31500
+    },
+    "15592": {
+      "node_idx": 15592,
+      "place_id": "silverado_2020_orig_010",
+      "lon": -117.782705,
+      "lat": 33.66594,
+      "pop_total": 4096.0,
+      "wave_id": "W4_LakeForest_Z456_and_Irvine_SouthWarn",
+      "t_order_s": 36000
+    },
+    "15681": {
+      "node_idx": 15681,
+      "place_id": "silverado_2020_orig_002",
+      "lon": -117.802792,
+      "lat": 33.663496,
+      "pop_total": 3269.0,
+      "wave_id": "W4_LakeForest_Z456_and_Irvine_SouthWarn",
+      "t_order_s": 36000
+    },
+    "15725": {
+      "node_idx": 15725,
+      "place_id": "silverado_2020_orig_000",
+      "lon": -117.803267,
+      "lat": 33.63391,
+      "pop_total": 1624.0,
+      "wave_id": "W4_LakeForest_Z456_and_Irvine_SouthWarn",
+      "t_order_s": 36000
+    },
+    "15814": {
+      "node_idx": 15814,
+      "place_id": "silverado_2020_orig_009",
+      "lon": -117.777093,
+      "lat": 33.650181,
+      "pop_total": 3598.0,
+      "wave_id": "W4_LakeForest_Z456_and_Irvine_SouthWarn",
+      "t_order_s": 36000
+    },
+    "15821": {
+      "node_idx": 15821,
+      "place_id": "silverado_2020_orig_001",
+      "lon": -117.802937,
+      "lat": 33.643137,
+      "pop_total": 3251.0,
+      "wave_id": "W4_LakeForest_Z456_and_Irvine_SouthWarn",
+      "t_order_s": 36000
+    },
+    "15854": {
+      "node_idx": 15854,
+      "place_id": "silverado_2020_orig_029",
+      "lon": -117.744471,
+      "lat": 33.648143,
+      "pop_total": 4121.0,
+      "wave_id": "W4_LakeForest_Z456_and_Irvine_SouthWarn",
+      "t_order_s": 36000
+    },
+    "15929": {
+      "node_idx": 15929,
+      "place_id": "silverado_2020_orig_030",
+      "lon": -117.743594,
+      "lat": 33.660709,
+      "pop_total": 2737.4,
+      "wave_id": "W4_LakeForest_Z456_and_Irvine_SouthWarn",
+      "t_order_s": 36000
+    },
+    "16200": {
+      "node_idx": 16200,
+      "place_id": "silverado_2020_orig_021",
+      "lon": -117.760846,
+      "lat": 33.678981,
+      "pop_total": 5904.0,
+      "wave_id": "W2_Irvine_Woodbury_BeaconPark_Trabuco",
+      "t_order_s": 27000
+    },
+    "16492": {
+      "node_idx": 16492,
+      "place_id": "silverado_2020_orig_032",
+      "lon": -117.743731,
+      "lat": 33.697074,
+      "pop_total": 7454.0,
+      "wave_id": "W2_Irvine_Woodbury_BeaconPark_Trabuco",
+      "t_order_s": 27000
+    },
+    "16544": {
+      "node_idx": 16544,
+      "place_id": "silverado_2020_orig_013",
+      "lon": -117.782028,
+      "lat": 33.712283,
+      "pop_total": 5093.0,
+      "wave_id": "W1_Irvine_OrchardHills_PortolaSprings",
+      "t_order_s": 9000
+    },
+    "16872": {
+      "node_idx": 16872,
+      "place_id": "silverado_2020_orig_036",
+      "lon": -117.751652,
+      "lat": 33.75596,
+      "pop_total": 1192.17,
+      "wave_id": "W1_Irvine_OrchardHills_PortolaSprings",
+      "t_order_s": 9000
+    },
+    "16913": {
+      "node_idx": 16913,
+      "place_id": "silverado_2020_orig_016",
+      "lon": -117.786122,
+      "lat": 33.757828,
+      "pop_total": 6200.0,
+      "wave_id": "W1_Irvine_OrchardHills_PortolaSprings",
+      "t_order_s": 9000
+    },
+    "16921": {
+      "node_idx": 16921,
+      "place_id": "silverado_2020_orig_035",
+      "lon": -117.741044,
+      "lat": 33.739774,
+      "pop_total": 1192.17,
+      "wave_id": "W1_Irvine_OrchardHills_PortolaSprings",
+      "t_order_s": 9000
+    },
+    "16991": {
+      "node_idx": 16991,
+      "place_id": "silverado_2020_orig_033",
+      "lon": -117.742718,
+      "lat": 33.710476,
+      "pop_total": 4513.5,
+      "wave_id": "W1_Irvine_OrchardHills_PortolaSprings",
+      "t_order_s": 9000
+    },
+    "17054": {
+      "node_idx": 17054,
+      "place_id": "silverado_2020_orig_025",
+      "lon": -117.764512,
+      "lat": 33.74447,
+      "pop_total": 1192.17,
+      "wave_id": "W1_Irvine_OrchardHills_PortolaSprings",
+      "t_order_s": 9000
+    },
+    "17068": {
+      "node_idx": 17068,
+      "place_id": "silverado_2020_orig_044",
+      "lon": -117.733559,
+      "lat": 33.724316,
+      "pop_total": 1192.17,
+      "wave_id": "W1_Irvine_OrchardHills_PortolaSprings",
+      "t_order_s": 9000
+    },
+    "17103": {
+      "node_idx": 17103,
+      "place_id": "silverado_2020_orig_014",
+      "lon": -117.784334,
+      "lat": 33.726996,
+      "pop_total": 2205.0,
+      "wave_id": "W1_Irvine_OrchardHills_PortolaSprings",
+      "t_order_s": 9000
+    },
+    "17118": {
+      "node_idx": 17118,
+      "place_id": "silverado_2020_orig_051",
+      "lon": -117.709425,
+      "lat": 33.719086,
+      "pop_total": 1707.8,
+      "wave_id": "W1_Irvine_OrchardHills_PortolaSprings",
+      "t_order_s": 9000
+    },
+    "17124": {
+      "node_idx": 17124,
+      "place_id": "silverado_2020_orig_077",
+      "lon": -117.645705,
+      "lat": 33.746142,
+      "pop_total": 879.5,
+      "wave_id": "W3_LakeForest_FoothillRanch_BakerRanch_Z1239",
+      "t_order_s": 31500
+    }
+  }
+}
