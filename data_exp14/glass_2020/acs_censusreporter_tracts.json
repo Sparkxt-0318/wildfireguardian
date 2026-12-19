@@ -1,0 +1,385 @@
+{
+  "source": "US Census Bureau ACS 2024 5-year (2020-2024) via Census Reporter public API",
+  "vintage": "acs2024_5yr",
+  "release": {
+    "id": "acs2024_5yr",
+    "name": "ACS 2024 5-year",
+    "years": "2020-2024"
+  },
+  "retrieved_utc": "2026-12-19T09:41:02Z",
+  "n_batches": 2,
+  "n_tracts_requested": 37,
+  "n_tracts_returned": 37,
+  "tracts": {
+    "06055201102": {
+      "geoid": "06055201102",
+      "name": "Census Tract 2011.02, Napa, CA",
+      "pop_total": 1838,
+      "elderly_65_plus": 674,
+      "disability_pop": 285,
+      "disability_universe": 1838,
+      "occupied_households": 689,
+      "zero_vehicle_households": 31
+    },
+    "06055201200": {
+      "geoid": "06055201200",
+      "name": "Census Tract 2012, Napa, CA",
+      "pop_total": 4566,
+      "elderly_65_plus": 1592,
+      "disability_pop": 834,
+      "disability_universe": 4566,
+      "occupied_households": 1956,
+      "zero_vehicle_households": 88
+    },
+    "06055201500": {
+      "geoid": "06055201500",
+      "name": "Census Tract 2015, Napa, CA",
+      "pop_total": 1470,
+      "elderly_65_plus": 558,
+      "disability_pop": 211,
+      "disability_universe": 1463,
+      "occupied_households": 673,
+      "zero_vehicle_households": 46
+    },
+    "06055201601": {
+      "geoid": "06055201601",
+      "name": "Census Tract 2016.01, Napa, CA",
+      "pop_total": 2276,
+      "elderly_65_plus": 579,
+      "disability_pop": 220,
+      "disability_universe": 2276,
+      "occupied_households": 888,
+      "zero_vehicle_households": 55
+    },
+    "06055201602": {
+      "geoid": "06055201602",
+      "name": "Census Tract 2016.02, Napa, CA",
+      "pop_total": 3042,
+      "elderly_65_plus": 1160,
+      "disability_pop": 327,
+      "disability_universe": 3042,
+      "occupied_households": 1453,
+      "zero_vehicle_households": 48
+    },
+    "06055201700": {
+      "geoid": "06055201700",
+      "name": "Census Tract 2017, Napa, CA",
+      "pop_total": 4540,
+      "elderly_65_plus": 915,
+      "disability_pop": 367,
+      "disability_universe": 4453,
+      "occupied_households": 1449,
+      "zero_vehicle_households": 13
+    },
+    "06055201800": {
+      "geoid": "06055201800",
+      "name": "Census Tract 2018, Napa, CA",
+      "pop_total": 1343,
+      "elderly_65_plus": 330,
+      "disability_pop": 208,
+      "disability_universe": 1343,
+      "occupied_households": 502,
+      "zero_vehicle_households": 11
+    },
+    "06055201900": {
+      "geoid": "06055201900",
+      "name": "Census Tract 2019, Napa, CA",
+      "pop_total": 1457,
+      "elderly_65_plus": 326,
+      "disability_pop": 202,
+      "disability_universe": 1457,
+      "occupied_households": 466,
+      "zero_vehicle_households": 6
+    },
+    "06055202000": {
+      "geoid": "06055202000",
+      "name": "Census Tract 2020, Napa, CA",
+      "pop_total": 5111,
+      "elderly_65_plus": 1287,
+      "disability_pop": 596,
+      "disability_universe": 5101,
+      "occupied_households": 2006,
+      "zero_vehicle_households": 114
+    },
+    "06097150502": {
+      "geoid": "06097150502",
+      "name": "Census Tract 1505.02, Sonoma, CA",
+      "pop_total": 1756,
+      "elderly_65_plus": 392,
+      "disability_pop": 280,
+      "disability_universe": 1703,
+      "occupied_households": 713,
+      "zero_vehicle_households": 17
+    },
+    "06097151406": {
+      "geoid": "06097151406",
+      "name": "Census Tract 1514.06, Sonoma, CA",
+      "pop_total": 3509,
+      "elderly_65_plus": 554,
+      "disability_pop": 446,
+      "disability_universe": 3473,
+      "occupied_households": 1376,
+      "zero_vehicle_households": 148
+    },
+    "06097151503": {
+      "geoid": "06097151503",
+      "name": "Census Tract 1515.03, Sonoma, CA",
+      "pop_total": 3224,
+      "elderly_65_plus": 1029,
+      "disability_pop": 400,
+      "disability_universe": 3224,
+      "occupied_households": 1249,
+      "zero_vehicle_households": 6
+    },
+    "06097151504": {
+      "geoid": "06097151504",
+      "name": "Census Tract 1515.04, Sonoma, CA",
+      "pop_total": 4126,
+      "elderly_65_plus": 936,
+      "disability_pop": 766,
+      "disability_universe": 4032,
+      "occupied_households": 1327,
+      "zero_vehicle_households": 31
+    },
+    "06097151505": {
+      "geoid": "06097151505",
+      "name": "Census Tract 1515.05, Sonoma, CA",
+      "pop_total": 1205,
+      "elderly_65_plus": 416,
+      "disability_pop": 144,
+      "disability_universe": 1205,
+      "occupied_households": 510,
+      "zero_vehicle_households": 24
+    },
+    "06097151506": {
+      "geoid": "06097151506",
+      "name": "Census Tract 1515.06, Sonoma, CA",
+      "pop_total": 5767,
+      "elderly_65_plus": 1178,
+      "disability_pop": 865,
+      "disability_universe": 5767,
+      "occupied_households": 2547,
+      "zero_vehicle_households": 219
+    },
+    "06097151601": {
+      "geoid": "06097151601",
+      "name": "Census Tract 1516.01, Sonoma, CA",
+      "pop_total": 2532,
+      "elderly_65_plus": 2039,
+      "disability_pop": 772,
+      "disability_universe": 2479,
+      "occupied_households": 1580,
+      "zero_vehicle_households": 133
+    },
+    "06097151702": {
+      "geoid": "06097151702",
+      "name": "Census Tract 1517.02, Sonoma, CA",
+      "pop_total": 3916,
+      "elderly_65_plus": 1427,
+      "disability_pop": 777,
+      "disability_universe": 3723,
+      "occupied_households": 1743,
+      "zero_vehicle_households": 145
+    },
+    "06097151800": {
+      "geoid": "06097151800",
+      "name": "Census Tract 1518, Sonoma, CA",
+      "pop_total": 4781,
+      "elderly_65_plus": 868,
+      "disability_pop": 386,
+      "disability_universe": 4709,
+      "occupied_households": 2028,
+      "zero_vehicle_households": 15
+    },
+    "06097152000": {
+      "geoid": "06097152000",
+      "name": "Census Tract 1520, Sonoma, CA",
+      "pop_total": 2441,
+      "elderly_65_plus": 238,
+      "disability_pop": 500,
+      "disability_universe": 2434,
+      "occupied_households": 1118,
+      "zero_vehicle_households": 236
+    },
+    "06097152100": {
+      "geoid": "06097152100",
+      "name": "Census Tract 1521, Sonoma, CA",
+      "pop_total": 2901,
+      "elderly_65_plus": 248,
+      "disability_pop": 280,
+      "disability_universe": 2211,
+      "occupied_households": 913,
+      "zero_vehicle_households": 61
+    },
+    "06097152204": {
+      "geoid": "06097152204",
+      "name": "Census Tract 1522.04, Sonoma, CA",
+      "pop_total": 4339,
+      "elderly_65_plus": 1108,
+      "disability_pop": 488,
+      "disability_universe": 4339,
+      "occupied_households": 1944,
+      "zero_vehicle_households": 223
+    },
+    "06097152205": {
+      "geoid": "06097152205",
+      "name": "Census Tract 1522.05, Sonoma, CA",
+      "pop_total": 2183,
+      "elderly_65_plus": 676,
+      "disability_pop": 348,
+      "disability_universe": 2163,
+      "occupied_households": 883,
+      "zero_vehicle_households": 40
+    },
+    "06097152300": {
+      "geoid": "06097152300",
+      "name": "Census Tract 1523, Sonoma, CA",
+      "pop_total": 4032,
+      "elderly_65_plus": 1337,
+      "disability_pop": 536,
+      "disability_universe": 4003,
+      "occupied_households": 1785,
+      "zero_vehicle_households": 133
+    },
+    "06097152401": {
+      "geoid": "06097152401",
+      "name": "Census Tract 1524.01, Sonoma, CA",
+      "pop_total": 4517,
+      "elderly_65_plus": 1388,
+      "disability_pop": 439,
+      "disability_universe": 4505,
+      "occupied_households": 2057,
+      "zero_vehicle_households": 0
+    },
+    "06097152402": {
+      "geoid": "06097152402",
+      "name": "Census Tract 1524.02, Sonoma, CA",
+      "pop_total": 3334,
+      "elderly_65_plus": 1248,
+      "disability_pop": 710,
+      "disability_universe": 3295,
+      "occupied_households": 1763,
+      "zero_vehicle_households": 270
+    },
+    "06097152501": {
+      "geoid": "06097152501",
+      "name": "Census Tract 1525.01, Sonoma, CA",
+      "pop_total": 3949,
+      "elderly_65_plus": 584,
+      "disability_pop": 385,
+      "disability_universe": 3944,
+      "occupied_households": 1446,
+      "zero_vehicle_households": 16
+    },
+    "06097152502": {
+      "geoid": "06097152502",
+      "name": "Census Tract 1525.02, Sonoma, CA",
+      "pop_total": 3908,
+      "elderly_65_plus": 898,
+      "disability_pop": 454,
+      "disability_universe": 3886,
+      "occupied_households": 1585,
+      "zero_vehicle_households": 22
+    },
+    "06097152601": {
+      "geoid": "06097152601",
+      "name": "Census Tract 1526.01, Sonoma, CA",
+      "pop_total": 6492,
+      "elderly_65_plus": 1399,
+      "disability_pop": 481,
+      "disability_universe": 6364,
+      "occupied_households": 2452,
+      "zero_vehicle_households": 69
+    },
+    "06097152602": {
+      "geoid": "06097152602",
+      "name": "Census Tract 1526.02, Sonoma, CA",
+      "pop_total": 987,
+      "elderly_65_plus": 321,
+      "disability_pop": 126,
+      "disability_universe": 987,
+      "occupied_households": 481,
+      "zero_vehicle_households": 0
+    },
+    "06097152701": {
+      "geoid": "06097152701",
+      "name": "Census Tract 1527.01, Sonoma, CA",
+      "pop_total": 5043,
+      "elderly_65_plus": 1333,
+      "disability_pop": 618,
+      "disability_universe": 5038,
+      "occupied_households": 1804,
+      "zero_vehicle_households": 35
+    },
+    "06097152801": {
+      "geoid": "06097152801",
+      "name": "Census Tract 1528.01, Sonoma, CA",
+      "pop_total": 4523,
+      "elderly_65_plus": 974,
+      "disability_pop": 508,
+      "disability_universe": 4523,
+      "occupied_households": 1832,
+      "zero_vehicle_households": 129
+    },
+    "06097153001": {
+      "geoid": "06097153001",
+      "name": "Census Tract 1530.01, Sonoma, CA",
+      "pop_total": 7253,
+      "elderly_65_plus": 1057,
+      "disability_pop": 691,
+      "disability_universe": 7248,
+      "occupied_households": 2795,
+      "zero_vehicle_households": 204
+    },
+    "06097153003": {
+      "geoid": "06097153003",
+      "name": "Census Tract 1530.03, Sonoma, CA",
+      "pop_total": 5551,
+      "elderly_65_plus": 585,
+      "disability_pop": 832,
+      "disability_universe": 5547,
+      "occupied_households": 2015,
+      "zero_vehicle_households": 153
+    },
+    "06097153103": {
+      "geoid": "06097153103",
+      "name": "Census Tract 1531.03, Sonoma, CA",
+      "pop_total": 5112,
+      "elderly_65_plus": 528,
+      "disability_pop": 626,
+      "disability_universe": 5112,
+      "occupied_households": 1561,
+      "zero_vehicle_households": 132
+    },
+    "06097153201": {
+      "geoid": "06097153201",
+      "name": "Census Tract 1532.01, Sonoma, CA",
+      "pop_total": 4457,
+      "elderly_65_plus": 439,
+      "disability_pop": 585,
+      "disability_universe": 4457,
+      "occupied_households": 1372,
+      "zero_vehicle_households": 16
+    },
+    "06097153807": {
+      "geoid": "06097153807",
+      "name": "Census Tract 1538.07, Sonoma, CA",
+      "pop_total": 3887,
+      "elderly_65_plus": 884,
+      "disability_pop": 248,
+      "disability_universe": 3887,
+      "occupied_households": 1548,
+      "zero_vehicle_households": 55
+    },
+    "06097154100": {
+      "geoid": "06097154100",
+      "name": "Census Tract 1541, Sonoma, CA",
+      "pop_total": 3214,
+      "elderly_65_plus": 988,
+      "disability_pop": 324,
+      "disability_universe": 3183,
+      "occupied_households": 1390,
+      "zero_vehicle_households": 43
+    }
+  }
+}
