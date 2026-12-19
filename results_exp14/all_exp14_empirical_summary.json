@@ -1,6 +1,6 @@
 {
   "schema_version": "exp14.all_empirical_summary.v1",
-  "generated_utc": "2026-12-19T10:21:20Z",
+  "generated_utc": "2026-12-19T11:33:18Z",
   "protocol_doc": "results_exp14/PROTOCOL_EXP14_EMPIRICAL_VALIDATION.md",
   "disclaimer": "All Track 2 routing, corridor redistribution, queue reduction, entrapment-exposure, leave-by, and MILP assisted-rescue metrics are strictly counterfactual model outputs in simulated scenarios; they are not claims of real-world lives saved.",
   "gates": {
@@ -147,6 +147,8 @@
     "empirical_residents_per_vehicle_mean": 1.713
   },
   "uiseong_2025_vds_overview": {
+    "n_monitored_route30_edges": 311,
+    "n_monitored_route55_edges": 614,
     "observed_mar25_expressway_shares": {
       "seosan_yeongdeok_route30": 0.1924,
       "jungang_route55": 0.8076
@@ -156,6 +158,20 @@
       "jungang_route55": 0.0
     },
     "S1_share_mae": 0.5,
+    "S2_expressway_shares": {
+      "seosan_yeongdeok_route30": 0.0,
+      "jungang_route55": 1.0
+    },
+    "S2_share_mae": 0.1924,
+    "exit_corridor_c1_jungang_shares": {
+      "S1": 0.5688,
+      "S2": 0.7002,
+      "S3": 0.6943,
+      "S4": 0.6943
+    },
+    "S1_jungang_corridor_abs_err": 0.2388,
+    "S2_jungang_corridor_abs_err": 0.1074,
+    "S3_S4_jungang_corridor_abs_err": 0.1133,
     "rd_early_count": 6
   },
   "lahaina_2023_timeline_overview": {

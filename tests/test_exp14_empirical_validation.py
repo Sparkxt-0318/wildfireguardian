@@ -253,3 +253,15 @@ def test_all_exp14_verification_gates_g1_g2_g3_g4() -> None:
     lah = json.loads((RESULTS_EXP14 / "lahaina_2023" / "summary.json").read_text(encoding="utf-8"))
     assert lah["n_official_anchors"] == 24
     assert lah["S1_mass_conservation_rel_err"] < 1e-12
+
+
+def test_uiseong_vds_monitored_edges_and_corridor_shares() -> None:
+    all_s = json.loads((ROOT / "results_exp14/all_exp14_empirical_summary.json").read_text(encoding="utf-8"))
+    uv = all_s["uiseong_2025_vds_overview"]
+    assert uv["n_monitored_route30_edges"] == 311
+    assert uv["n_monitored_route55_edges"] == 614
+    assert uv["S2_share_mae"] == 0.1924
+    c1 = uv["exit_corridor_c1_jungang_shares"]
+    assert 0.55 <= c1["S1"] <= 0.60
+    assert 0.68 <= c1["S2"] <= 0.72
+    assert 0.68 <= c1["S4"] <= 0.72

@@ -1377,29 +1377,58 @@ def run_uiseong_2025_vds_validation(*, resume: bool = True) -> dict[str, Any]:
     vds_root = Path("/Users/jp/wildfireguardian-forecast/research/kcf-validate/out/vds")
     kec_root = Path("/Users/jp/wildfireguardian-forecast/research/kcf-validate/out")
 
-    vds_summary = json.loads((vds_root / "vds2_summary.json").read_text(encoding="utf-8"))
-    with (vds_root / "vds2_vs_model_RD.csv").open(encoding="utf-8-sig") as f:
-        rd_rows = list(csv.DictReader(f))
-    with (vds_root / "vds2_vs_official_events.csv").open(encoding="utf-8-sig") as f:
-        off_rows = list(csv.DictReader(f))
-    with (kec_root / "kec_daily_sections.csv").open(encoding="utf-8-sig") as f:
-        daily_rows = list(csv.DictReader(f))
+    if (vds_root / "vds2_summary.json").exists():
+        vds_summary = json.loads((vds_root / "vds2_summary.json").read_text(encoding="utf-8"))
+        with (vds_root / "vds2_vs_model_RD.csv").open(encoding="utf-8-sig") as f:
+            rd_rows = list(csv.DictReader(f))
+        with (vds_root / "vds2_vs_official_events.csv").open(encoding="utf-8-sig") as f:
+            off_rows = list(csv.DictReader(f))
+        with (kec_root / "kec_daily_sections.csv").open(encoding="utf-8-sig") as f:
+            daily_rows = list(csv.DictReader(f))
 
-    # Empirical corridor flow split on Mar 25 between Seosan-Yeongdeok (route 030) and Jungang (route 055)
-    r30_v25 = [float(r["V_25"]) for r in daily_rows if r["route"] == "030" and r["group"].startswith(("G1", "G2"))]
-    r55_v25 = [float(r["V_25"]) for r in daily_rows if r["route"] == "055" and r["group"].startswith(("G3",))]
-    r30_r25 = [float(r["r_25"]) for r in daily_rows if r["route"] == "030" and r["group"].startswith(("G1", "G2"))]
-    r55_r25 = [float(r["r_25"]) for r in daily_rows if r["route"] == "055" and r["group"].startswith(("G3",))]
-    r30_r26 = [float(r["r_26"]) for r in daily_rows if r["route"] == "030" and r["group"].startswith(("G1", "G2"))]
-    r55_r26 = [float(r["r_26"]) for r in daily_rows if r["route"] == "055" and r["group"].startswith(("G3",))]
-    ctrl_r25 = [float(r["r_25"]) for r in daily_rows if r["group"].startswith("G0")]
+        r30_v25 = [float(r["V_25"]) for r in daily_rows if r["route"] == "030" and r["group"].startswith(("G1", "G2"))]
+        r55_v25 = [float(r["V_25"]) for r in daily_rows if r["route"] == "055" and r["group"].startswith(("G3",))]
+        r30_r25 = [float(r["r_25"]) for r in daily_rows if r["route"] == "030" and r["group"].startswith(("G1", "G2"))]
+        r55_r25 = [float(r["r_25"]) for r in daily_rows if r["route"] == "055" and r["group"].startswith(("G3",))]
+        r30_r26 = [float(r["r_26"]) for r in daily_rows if r["route"] == "030" and r["group"].startswith(("G1", "G2"))]
+        r55_r26 = [float(r["r_26"]) for r in daily_rows if r["route"] == "055" and r["group"].startswith(("G3",))]
+        ctrl_r25 = [float(r["r_25"]) for r in daily_rows if r["group"].startswith("G0")]
 
-    mean_r30 = float(np.mean(r30_v25)) if r30_v25 else 0.0
-    mean_r55 = float(np.mean(r55_v25)) if r55_v25 else 0.0
-    obs_exp_shares = {
-        "seosan_yeongdeok_route30": round(mean_r30 / max(1.0, mean_r30 + mean_r55), 4),
-        "jungang_route55": round(mean_r55 / max(1.0, mean_r30 + mean_r55), 4),
-    }
+        mean_r30 = float(np.mean(r30_v25)) if r30_v25 else 0.0
+        mean_r55 = float(np.mean(r55_v25)) if r55_v25 else 0.0
+        obs_exp_shares = {
+            "seosan_yeongdeok_route30": round(mean_r30 / max(1.0, mean_r30 + mean_r55), 4),
+            "jungang_route55": round(mean_r55 / max(1.0, mean_r30 + mean_r55), 4),
+        }
+        emp_kec_archive = {
+            "conzones_with_data": vds_summary["conzones_with_data"],
+            "blockage_runs_detected": vds_summary["closure_runs"],
+            "covered_official_sections_with_run": vds_summary["covered_by_an_official_closure_section"],
+            "unblocked_controls_with_run": vds_summary["not_covered_(controls)"],
+            "mar25_volume_ratio_vs_baseline": {
+                "seosan_yeongdeok_route30_median": round(float(np.median(r30_r25)), 3),
+                "jungang_route55_median": round(float(np.median(r55_r25)), 3),
+                "controls_G0_median": round(float(np.median(ctrl_r25)), 3),
+            },
+            "mar26_post_blockage_volume_ratio": {
+                "seosan_yeongdeok_route30_median": round(float(np.median(r30_r26)), 3),
+                "jungang_route55_median": round(float(np.median(r55_r26)), 3),
+            },
+            "observed_mar25_expressway_flow_shares": obs_exp_shares,
+            "rd_rows": rd_rows,
+            "n_off_rows": len(off_rows),
+        }
+    elif out_path.exists():
+        prev_emp = json.loads(out_path.read_text(encoding="utf-8"))["empirical_kec_vds_archive"]
+        obs_exp_shares = prev_emp["observed_mar25_expressway_flow_shares"]
+        rd_rows = prev_emp["rd1_to_rd8_model_vs_vds_onset"]["rows"]
+        emp_kec_archive = {
+            **{k: v for k, v in prev_emp.items() if k not in ("rd1_to_rd8_model_vs_vds_onset", "n_official_kec_events_audited")},
+            "rd_rows": rd_rows,
+            "n_off_rows": prev_emp["n_official_kec_events_audited"],
+        }
+    else:
+        raise FileNotFoundError(f"Missing KEC VDS root {vds_root} and no cached {out_path}")
 
     # Load verified Uiseong-Andong graph + adapters from Exp 10/13
     base = load_uiseong_fire_bundle()
@@ -1409,16 +1438,16 @@ def run_uiseong_2025_vds_validation(*, resume: bool = True) -> dict[str, Any]:
     vuln_by_node = base["vuln_by_node"]
     cfg_locked = make_exp13_locked_router_config(t_mob_s=base["t_mob_s"], occupancy=base["occupancy"])
 
-    # Identify ALL motorway edges on Seosan-Yeongdeok (route 30) and Jungang (route 55) Expressways
+    # Identify ALL motorway & ramp edges on Seosan-Yeongdeok (route 30) and Jungang (route 55) Expressways
     r30_edges = [
         e for e in range(g.n_edges)
-        if g.edge_classes and g.edge_classes[e] == "motorway"
+        if g.edge_classes and g.edge_classes[e] in ("motorway", "motorway_link")
         and g.edge_names and g.edge_names[e]
         and any(k in str(g.edge_names[e]) for k in ("서산영덕", "당진영덕", "청주영덕", "상주영덕", "Seosan"))
     ]
     r55_edges = [
         e for e in range(g.n_edges)
-        if g.edge_classes and g.edge_classes[e] == "motorway"
+        if g.edge_classes and g.edge_classes[e] in ("motorway", "motorway_link")
         and g.edge_names and g.edge_names[e]
         and any(k in str(g.edge_names[e]) for k in ("중앙고속", "중앙선", "Jungang"))
     ]
@@ -1428,7 +1457,9 @@ def run_uiseong_2025_vds_validation(*, resume: bool = True) -> dict[str, Any]:
     origin_fire_s = {nid: vm.fire_arrival_s for nid, vm in snap.village_meta.items() if vm.fire_arrival_s is not None}
     corridors = enumerate_exit_corridors(g, list(origin_veh.keys()), snap.task.shelters, max_corridors=cfg_locked.max_corridors)
     sctm = build_shared_dynamic_ctm_network(
-        g, origin_veh, snap.task.shelters, corridors, dt_s=cfg_locked.dt_s, target_cell_len_m=cfg_locked.target_cell_len_m,
+        g, origin_veh, snap.task.shelters, corridors,
+        dt_s=cfg_locked.dt_s, target_cell_len_m=cfg_locked.target_cell_len_m,
+        extra_monitor_edges=sorted(set(r30_edges) | set(r55_edges)),
     )
     mon_r30 = [e for e in r30_edges if e in sctm.edge_to_cell]
     mon_r55 = [e for e in r55_edges if e in sctm.edge_to_cell]
@@ -1457,6 +1488,7 @@ def run_uiseong_2025_vds_validation(*, resume: bool = True) -> dict[str, Any]:
         return float(np.mean(list(by_cell.values()))) if by_cell else 0.0
 
     sim_shares_by_strat = {}
+    exit_corr_jungang_by_strat = {}
     for strat in ("S1", "S2", "S3", "S4"):
         f30 = _corridor_vph(strat_res[strat], mon_r30)
         f55 = _corridor_vph(strat_res[strat], mon_r55)
@@ -1466,7 +1498,20 @@ def run_uiseong_2025_vds_validation(*, resume: bool = True) -> dict[str, Any]:
             "jungang_route55": round(f55 / max(1e-9, tot), 4) if tot > 0 else 0.0,
         }
         mae = round(0.5 * (abs(sh["seosan_yeongdeok_route30"] - obs_exp_shares["seosan_yeongdeok_route30"]) + abs(sh["jungang_route55"] - obs_exp_shares["jungang_route55"])), 4)
-        sim_shares_by_strat[strat] = {"mean_vph_r30": round(f30, 1), "mean_vph_r55": round(f55, 1), "shares": sh, "mae_vs_kec_mar25": mae}
+        c1_share = round(
+            sum(v for k, v in strat_res[strat].corridor_flow_shares.items() if "중앙고속" in k or "Jungang" in k),
+            4,
+        )
+        c1_abs_err = round(abs(c1_share - obs_exp_shares["jungang_route55"]), 4)
+        exit_corr_jungang_by_strat[strat] = c1_share
+        sim_shares_by_strat[strat] = {
+            "mean_vph_r30": round(f30, 1),
+            "mean_vph_r55": round(f55, 1),
+            "shares": sh,
+            "mae_vs_kec_mar25": mae,
+            "exit_corridor_c1_jungang_share": c1_share,
+            "exit_corridor_c1_vs_kec_mar25_abs_err": c1_abs_err,
+        }
 
     # RD1-RD8 timing audit from verified KEC VDS table
     rd_leads_min = [float(r["bound_issue_minus_median_onset_min"]) for r in rd_rows if r.get("bound_issue_minus_median_onset_min")]
@@ -1492,19 +1537,12 @@ def run_uiseong_2025_vds_validation(*, resume: bool = True) -> dict[str, Any]:
         "generated_utc": utc_now_iso(),
         "fire_id": "uiseong_yeongdeok_2025",
         "empirical_kec_vds_archive": {
-            "conzones_with_data": vds_summary["conzones_with_data"],
-            "blockage_runs_detected": vds_summary["closure_runs"],
-            "covered_official_sections_with_run": vds_summary["covered_by_an_official_closure_section"],
-            "unblocked_controls_with_run": vds_summary["not_covered_(controls)"],
-            "mar25_volume_ratio_vs_baseline": {
-                "seosan_yeongdeok_route30_median": round(float(np.median(r30_r25)), 3),
-                "jungang_route55_median": round(float(np.median(r55_r25)), 3),
-                "controls_G0_median": round(float(np.median(ctrl_r25)), 3),
-            },
-            "mar26_post_blockage_volume_ratio": {
-                "seosan_yeongdeok_route30_median": round(float(np.median(r30_r26)), 3),
-                "jungang_route55_median": round(float(np.median(r55_r26)), 3),
-            },
+            "conzones_with_data": emp_kec_archive["conzones_with_data"],
+            "blockage_runs_detected": emp_kec_archive["blockage_runs_detected"],
+            "covered_official_sections_with_run": emp_kec_archive["covered_official_sections_with_run"],
+            "unblocked_controls_with_run": emp_kec_archive["unblocked_controls_with_run"],
+            "mar25_volume_ratio_vs_baseline": emp_kec_archive["mar25_volume_ratio_vs_baseline"],
+            "mar26_post_blockage_volume_ratio": emp_kec_archive["mar26_post_blockage_volume_ratio"],
             "observed_mar25_expressway_flow_shares": obs_exp_shares,
             "rd1_to_rd8_model_vs_vds_onset": {
                 "n_events": len(rd_rows),
@@ -1512,11 +1550,12 @@ def run_uiseong_2025_vds_validation(*, resume: bool = True) -> dict[str, Any]:
                 "median_model_minus_vds_onset_min": round(float(np.median(rd_leads_min)), 1) if rd_leads_min else None,
                 "rows": rd_rows,
             },
-            "n_official_kec_events_audited": len(off_rows),
+            "n_official_kec_events_audited": emp_kec_archive["n_off_rows"],
         },
         "track1_ctm_expressway_hindcast": {
             "n_monitored_route30_edges": len(mon_r30),
             "n_monitored_route55_edges": len(mon_r55),
+            "exit_corridor_c1_jungang_shares": exit_corr_jungang_by_strat,
             "by_strategy": sim_shares_by_strat,
         },
         "track2_counterfactual_locked_protocol": {
@@ -1886,9 +1925,17 @@ def aggregate_exp14_summary(
         },
         "uiseong_2025_vds_overview": (
             {
+                "n_monitored_route30_edges": uiseong_out["track1_ctm_expressway_hindcast"]["n_monitored_route30_edges"],
+                "n_monitored_route55_edges": uiseong_out["track1_ctm_expressway_hindcast"]["n_monitored_route55_edges"],
                 "observed_mar25_expressway_shares": uiseong_out["empirical_kec_vds_archive"]["observed_mar25_expressway_flow_shares"],
                 "S1_expressway_shares": uiseong_out["track1_ctm_expressway_hindcast"]["by_strategy"]["S1"]["shares"],
                 "S1_share_mae": uiseong_out["track1_ctm_expressway_hindcast"]["by_strategy"]["S1"]["mae_vs_kec_mar25"],
+                "S2_expressway_shares": uiseong_out["track1_ctm_expressway_hindcast"]["by_strategy"]["S2"]["shares"],
+                "S2_share_mae": uiseong_out["track1_ctm_expressway_hindcast"]["by_strategy"]["S2"]["mae_vs_kec_mar25"],
+                "exit_corridor_c1_jungang_shares": uiseong_out["track1_ctm_expressway_hindcast"]["exit_corridor_c1_jungang_shares"],
+                "S1_jungang_corridor_abs_err": uiseong_out["track1_ctm_expressway_hindcast"]["by_strategy"]["S1"]["exit_corridor_c1_vs_kec_mar25_abs_err"],
+                "S2_jungang_corridor_abs_err": uiseong_out["track1_ctm_expressway_hindcast"]["by_strategy"]["S2"]["exit_corridor_c1_vs_kec_mar25_abs_err"],
+                "S3_S4_jungang_corridor_abs_err": uiseong_out["track1_ctm_expressway_hindcast"]["by_strategy"]["S4"]["exit_corridor_c1_vs_kec_mar25_abs_err"],
                 "rd_early_count": uiseong_out["empirical_kec_vds_archive"]["rd1_to_rd8_model_vs_vds_onset"]["n_model_warned_at_or_before_vds_onset"],
             }
             if uiseong_out is not None

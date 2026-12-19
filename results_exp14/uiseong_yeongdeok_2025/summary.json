@@ -1,6 +1,6 @@
 {
   "schema_version": "exp14.uiseong_vds_validation.v1",
-  "generated_utc": "2026-12-19T10:21:17Z",
+  "generated_utc": "2026-12-19T11:33:17Z",
   "fire_id": "uiseong_yeongdeok_2025",
   "empirical_kec_vds_archive": {
     "conzones_with_data": 70,
@@ -124,8 +124,14 @@
     "n_official_kec_events_audited": 17
   },
   "track1_ctm_expressway_hindcast": {
-    "n_monitored_route30_edges": 0,
-    "n_monitored_route55_edges": 61,
+    "n_monitored_route30_edges": 311,
+    "n_monitored_route55_edges": 614,
+    "exit_corridor_c1_jungang_shares": {
+      "S1": 0.5688,
+      "S2": 0.7002,
+      "S3": 0.6943,
+      "S4": 0.6943
+    },
     "by_strategy": {
       "S1": {
         "mean_vph_r30": 0.0,
@@ -134,7 +140,9 @@
           "seosan_yeongdeok_route30": 0.0,
           "jungang_route55": 0.0
         },
-        "mae_vs_kec_mar25": 0.5
+        "mae_vs_kec_mar25": 0.5,
+        "exit_corridor_c1_jungang_share": 0.5688,
+        "exit_corridor_c1_vs_kec_mar25_abs_err": 0.2388
       },
       "S2": {
         "mean_vph_r30": 0.0,
@@ -143,7 +151,9 @@
           "seosan_yeongdeok_route30": 0.0,
           "jungang_route55": 1.0
         },
-        "mae_vs_kec_mar25": 0.1924
+        "mae_vs_kec_mar25": 0.1924,
+        "exit_corridor_c1_jungang_share": 0.7002,
+        "exit_corridor_c1_vs_kec_mar25_abs_err": 0.1074
       },
       "S3": {
         "mean_vph_r30": 0.0,
@@ -152,7 +162,9 @@
           "seosan_yeongdeok_route30": 0.0,
           "jungang_route55": 0.0
         },
-        "mae_vs_kec_mar25": 0.5
+        "mae_vs_kec_mar25": 0.5,
+        "exit_corridor_c1_jungang_share": 0.6943,
+        "exit_corridor_c1_vs_kec_mar25_abs_err": 0.1133
       },
       "S4": {
         "mean_vph_r30": 0.0,
@@ -161,7 +173,9 @@
           "seosan_yeongdeok_route30": 0.0,
           "jungang_route55": 0.0
         },
-        "mae_vs_kec_mar25": 0.5
+        "mae_vs_kec_mar25": 0.5,
+        "exit_corridor_c1_jungang_share": 0.6943,
+        "exit_corridor_c1_vs_kec_mar25_abs_err": 0.1133
       }
     }
   },
@@ -183,12 +197,12 @@
           "uninjected_burned_demand_vehicles": 2362.65,
           "hazard_exposure_veh_s": 15087504.5,
           "high_risk_exposure_veh_s": 16882360.9,
-          "peak_network_queue_vehicles": 7369.17,
-          "peak_queue_time_s": 4080,
-          "mean_peak_multiplier_loaded": 6.3184,
+          "peak_network_queue_vehicles": 7368.18,
+          "peak_queue_time_s": 4050,
+          "mean_peak_multiplier_loaded": 6.2682,
           "max_travel_time_multiplier": 11.3333,
-          "spillback_junction_steps": 86755,
-          "spillback_cells_count": 169
+          "spillback_junction_steps": 87417,
+          "spillback_cells_count": 170
         },
         "dispersion_and_hysteresis": {
           "corridor_entropy_bits": 1.3209,
@@ -212,15 +226,15 @@
           "fallback_thermal_emg_active_ticks": 0
         },
         "invariants_and_runtime": {
-          "max_mass_conservation_rel_err": 1.4206448248623655e-14,
+          "max_mass_conservation_rel_err": 1.397731198654908e-14,
           "fifo_violations_civ": 0,
           "fifo_violations_van": 0,
           "monotonicity_violations": 0,
           "false_last_exit_lockouts": 0,
-          "routing_update_median_s": 0.00079,
-          "routing_update_p95_s": 0.00087,
-          "routing_update_max_s": 0.00758,
-          "sim_wall_s": 2.267
+          "routing_update_median_s": 0.0025,
+          "routing_update_p95_s": 0.00295,
+          "routing_update_max_s": 0.01359,
+          "sim_wall_s": 5.153
         },
         "corridor_travel_times_civ": {},
         "corridor_travel_times_van": {},
@@ -241,22 +255,22 @@
           "uninjected_burned_demand_vehicles": 2362.65,
           "hazard_exposure_veh_s": 9337762.0,
           "high_risk_exposure_veh_s": 10434968.3,
-          "peak_network_queue_vehicles": 5743.34,
+          "peak_network_queue_vehicles": 5708.24,
           "peak_queue_time_s": 3585,
-          "mean_peak_multiplier_loaded": 5.8564,
+          "mean_peak_multiplier_loaded": 5.8355,
           "max_travel_time_multiplier": 11.3333,
-          "spillback_junction_steps": 62732,
-          "spillback_cells_count": 250
+          "spillback_junction_steps": 63133,
+          "spillback_cells_count": 249
         },
         "dispersion_and_hysteresis": {
-          "corridor_entropy_bits": 1.0438,
+          "corridor_entropy_bits": 1.0447,
           "corridor_flow_shares": {
             "일직점곡로 (C0)": 0.0377,
-            "중앙고속도로 (C1)": 0.7008,
-            "추목로 (C2)": 0.2616
+            "중앙고속도로 (C1)": 0.7002,
+            "추목로 (C2)": 0.262
           },
-          "route_switches_total": 1142,
-          "mean_switches_per_cohort": 13.595,
+          "route_switches_total": 1148,
+          "mean_switches_per_cohort": 13.667,
           "last_exit_protection_activations": 0,
           "false_last_exit_lockouts": 0,
           "human_review_ticks": 0
@@ -270,15 +284,15 @@
           "fallback_thermal_emg_active_ticks": 0
         },
         "invariants_and_runtime": {
-          "max_mass_conservation_rel_err": 2.1767944897084634e-15,
+          "max_mass_conservation_rel_err": 2.520498882820326e-15,
           "fifo_violations_civ": 0,
           "fifo_violations_van": 0,
           "monotonicity_violations": 0,
           "false_last_exit_lockouts": 0,
-          "routing_update_median_s": 0.0117,
-          "routing_update_p95_s": 0.0123,
-          "routing_update_max_s": 0.01828,
-          "sim_wall_s": 3.397
+          "routing_update_median_s": 0.02184,
+          "routing_update_p95_s": 0.0233,
+          "routing_update_max_s": 0.03311,
+          "sim_wall_s": 7.228
         },
         "corridor_travel_times_civ": {},
         "corridor_travel_times_van": {},
@@ -299,22 +313,22 @@
           "uninjected_burned_demand_vehicles": 2362.65,
           "hazard_exposure_veh_s": 8665770.8,
           "high_risk_exposure_veh_s": 9671266.9,
-          "peak_network_queue_vehicles": 5484.81,
-          "peak_queue_time_s": 3840,
-          "mean_peak_multiplier_loaded": 5.8624,
+          "peak_network_queue_vehicles": 5486.08,
+          "peak_queue_time_s": 3795,
+          "mean_peak_multiplier_loaded": 5.795,
           "max_travel_time_multiplier": 11.3333,
-          "spillback_junction_steps": 56122,
-          "spillback_cells_count": 220
+          "spillback_junction_steps": 55686,
+          "spillback_cells_count": 219
         },
         "dispersion_and_hysteresis": {
-          "corridor_entropy_bits": 1.0753,
+          "corridor_entropy_bits": 1.0737,
           "corridor_flow_shares": {
-            "일직점곡로 (C0)": 0.0456,
-            "중앙고속도로 (C1)": 0.6933,
-            "추목로 (C2)": 0.2611
+            "일직점곡로 (C0)": 0.0455,
+            "중앙고속도로 (C1)": 0.6943,
+            "추목로 (C2)": 0.2603
           },
-          "route_switches_total": 495,
-          "mean_switches_per_cohort": 2.162,
+          "route_switches_total": 513,
+          "mean_switches_per_cohort": 2.24,
           "last_exit_protection_activations": 0,
           "false_last_exit_lockouts": 0,
           "human_review_ticks": 63
@@ -328,15 +342,15 @@
           "fallback_thermal_emg_active_ticks": 0
         },
         "invariants_and_runtime": {
-          "max_mass_conservation_rel_err": 2.6350670138576136e-15,
+          "max_mass_conservation_rel_err": 1.5129080998140254e-15,
           "fifo_violations_civ": 0,
           "fifo_violations_van": 0,
           "monotonicity_violations": 0,
           "false_last_exit_lockouts": 0,
-          "routing_update_median_s": 0.09116,
-          "routing_update_p95_s": 0.09384,
-          "routing_update_max_s": 0.09505,
-          "sim_wall_s": 11.13
+          "routing_update_median_s": 0.14985,
+          "routing_update_p95_s": 0.15786,
+          "routing_update_max_s": 0.16193,
+          "sim_wall_s": 20.094
         },
         "corridor_travel_times_civ": {},
         "corridor_travel_times_van": {},
@@ -357,22 +371,22 @@
           "uninjected_burned_demand_vehicles": 2362.65,
           "hazard_exposure_veh_s": 8665770.8,
           "high_risk_exposure_veh_s": 9671266.9,
-          "peak_network_queue_vehicles": 5484.81,
-          "peak_queue_time_s": 3840,
-          "mean_peak_multiplier_loaded": 5.8624,
+          "peak_network_queue_vehicles": 5486.08,
+          "peak_queue_time_s": 3795,
+          "mean_peak_multiplier_loaded": 5.795,
           "max_travel_time_multiplier": 11.3333,
-          "spillback_junction_steps": 56122,
-          "spillback_cells_count": 220
+          "spillback_junction_steps": 55686,
+          "spillback_cells_count": 219
         },
         "dispersion_and_hysteresis": {
-          "corridor_entropy_bits": 1.0753,
+          "corridor_entropy_bits": 1.0737,
           "corridor_flow_shares": {
-            "일직점곡로 (C0)": 0.0456,
-            "중앙고속도로 (C1)": 0.6933,
-            "추목로 (C2)": 0.2611
+            "일직점곡로 (C0)": 0.0455,
+            "중앙고속도로 (C1)": 0.6943,
+            "추목로 (C2)": 0.2603
           },
-          "route_switches_total": 495,
-          "mean_switches_per_cohort": 2.162,
+          "route_switches_total": 513,
+          "mean_switches_per_cohort": 2.24,
           "last_exit_protection_activations": 0,
           "false_last_exit_lockouts": 0,
           "human_review_ticks": 63
@@ -386,15 +400,15 @@
           "fallback_thermal_emg_active_ticks": 89
         },
         "invariants_and_runtime": {
-          "max_mass_conservation_rel_err": 2.6350670138576136e-15,
+          "max_mass_conservation_rel_err": 1.5129080998140254e-15,
           "fifo_violations_civ": 0,
           "fifo_violations_van": 0,
           "monotonicity_violations": 0,
           "false_last_exit_lockouts": 0,
-          "routing_update_median_s": 0.09774,
-          "routing_update_p95_s": 0.10033,
-          "routing_update_max_s": 0.10102,
-          "sim_wall_s": 12.443
+          "routing_update_median_s": 0.15798,
+          "routing_update_p95_s": 0.16448,
+          "routing_update_max_s": 0.23721,
+          "sim_wall_s": 21.946
         },
         "corridor_travel_times_civ": {},
         "corridor_travel_times_van": {},
@@ -410,15 +424,15 @@
       "elderly_65_plus_covered": 3136.6,
       "disability_pop_covered": 0.0,
       "zero_veh_hh_covered": 0.0,
-      "mean_rescue_margin_s": 13884.3,
-      "min_rescue_margin_s": 5.0,
+      "mean_rescue_margin_s": 13692.9,
+      "min_rescue_margin_s": 533.0,
       "van_entrapments": 0,
-      "fleet_wall_s": 2.473,
+      "fleet_wall_s": 12.557,
       "independent_edge_cert_ok": true,
       "milp_meta": {
         "milp_mode": "td_exact_grid_900s_lazy",
         "milp_iters": 1,
-        "milp_cuts": 16,
+        "milp_cuts": 24,
         "tail_trips_added": 2,
         "milp_stage1_status": 0,
         "milp_stage2_status": 1,
@@ -428,30 +442,30 @@
         "recert_incumbent_valid": true,
         "monotonicity_guard_used": false,
         "verified_valid": true,
-        "milp_wall_s": 2.4403,
+        "milp_wall_s": 12.4879,
         "independent_cert_ok": true,
-        "wrapper_wall_s": 2.473
+        "wrapper_wall_s": 12.557
       }
     },
     "milp_F4_S4": {
-      "residents_transported": 396,
+      "residents_transported": 408,
       "total_demand_residents": 1224,
-      "trips_completed": 60,
-      "vulnerable_origins_served": 30,
+      "trips_completed": 61,
+      "vulnerable_origins_served": 32,
       "total_origins_with_demand": 84,
-      "elderly_65_plus_covered": 3347.6,
+      "elderly_65_plus_covered": 3541.0,
       "disability_pop_covered": 0.0,
       "zero_veh_hh_covered": 0.0,
-      "mean_rescue_margin_s": 14133.9,
-      "min_rescue_margin_s": 955.0,
+      "mean_rescue_margin_s": 14440.9,
+      "min_rescue_margin_s": 236.0,
       "van_entrapments": 0,
-      "fleet_wall_s": 2.715,
+      "fleet_wall_s": 13.296,
       "independent_edge_cert_ok": true,
       "milp_meta": {
         "milp_mode": "td_exact_grid_900s_lazy",
         "milp_iters": 1,
-        "milp_cuts": 17,
-        "tail_trips_added": 3,
+        "milp_cuts": 22,
+        "tail_trips_added": 4,
         "milp_stage1_status": 0,
         "milp_stage2_status": 1,
         "n_feasible_villages": 47,
@@ -460,11 +474,11 @@
         "recert_incumbent_valid": true,
         "monotonicity_guard_used": false,
         "verified_valid": true,
-        "milp_wall_s": 2.6831,
+        "milp_wall_s": 13.2209,
         "independent_cert_ok": true,
-        "wrapper_wall_s": 2.715
+        "wrapper_wall_s": 13.296
       }
     }
   },
-  "wall_s": 48.53
+  "wall_s": 109.06
 }
