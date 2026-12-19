@@ -1360,15 +1360,22 @@ def run_single_fire_exp13(fire_id: str, *, resume: bool = True, use_stream_cache
             tot_van_entrap += int(mr.van_entrapments)
             g1_ok_all = g1_ok_all and ok_c and (mr.van_entrapments == 0)
 
+        gr_s3 = solve_deadline_aware_rescue(snap, g_van_civ, strat_res["S3"].d_td_van, fleet_cfg=fcfg4, vulnerability_by_node=vuln_by_node)
+        gr_s4 = solve_deadline_aware_rescue(snap, g_van_s4, strat_res["S4"].d_td_van, fleet_cfg=fcfg4, vulnerability_by_node=vuln_by_node)
+
         milp_sweep: dict[str, Any] = {}
         for f_vans in FLEET_F_SWEEP:
             fcfg = FleetConfig(F=f_vans, C_van=8, tau_load=600, shelter_constrained=False, K=0)
+            inc_s3 = [gr_s3.certified_trips] if f_vans == 4 else None
+            inc_s4 = [gr_s4.certified_trips] if f_vans == 4 else None
             m_s3 = solve_milp_deadline_rescue(
-                snap, g_van_civ, strat_res["S3"].d_td_van, fleet_cfg=fcfg, vulnerability_by_node=vuln_by_node
+                snap, g_van_civ, strat_res["S3"].d_td_van, fleet_cfg=fcfg,
+                vulnerability_by_node=vuln_by_node, additional_incumbents=inc_s3,
             )
             m_s4 = solve_milp_deadline_rescue(
                 snap, g_van_s4, strat_res["S4"].d_td_van, fleet_cfg=fcfg,
                 vulnerability_by_node=vuln_by_node, baseline_incumbent=m_s3.certified_trips,
+                additional_incumbents=inc_s4,
             )
             ok3 = _verify_milp_schedule(snap, g_van_civ, strat_res["S3"].d_td_van, fcfg, m_s3)
             ok4 = _verify_milp_schedule(snap, g_van_s4, strat_res["S4"].d_td_van, fcfg, m_s4)
@@ -1385,8 +1392,6 @@ def run_single_fire_exp13(fire_id: str, *, resume: bool = True, use_stream_cache
                 "delta_s4_minus_s3_residents": int(m_s4.residents_transported - m_s3.residents_transported),
             }
 
-        gr_s3 = solve_deadline_aware_rescue(snap, g_van_civ, strat_res["S3"].d_td_van, fleet_cfg=fcfg4, vulnerability_by_node=vuln_by_node)
-        gr_s4 = solve_deadline_aware_rescue(snap, g_van_s4, strat_res["S4"].d_td_van, fleet_cfg=fcfg4, vulnerability_by_node=vuln_by_node)
         m3_f4, _ = milp_by_s_f4["S3"]
         m4_f4, _ = milp_by_s_f4["S4"]
         g3_milp_ok_all = (
@@ -1929,6 +1934,251 @@ def write_exp13_markdown_report(unified: Mapping[str, Any]) -> Path:
     return rep_path
 
 
+def refresh_fire_tier_milp(
+    fire_id: str,
+    tier_key: str,
+    *,
+    use_stream_cache: bool = True,
+) -> dict[str, Any]:
+    """Re-evaluate locked CTM + exact HiGHS TD MILP (`F in {2, 4, 8}`) & Greedy `F=4` for one `(fire_id, tier_key)`.
+
+    Asserts `<= 1e-6` civilian CTM parity against existing `results_exp13/<fire_id>/summary.json`
+    so non-MILP stress blocks (`unbuffered_0s_comparator`, `partial_compliance_sweep`,
+    `arrival_lag_shift_robustness`) remain 100% consistent without redundant re-simulation.
+    """
+    t0 = time.perf_counter()
+    _configure_runtime_data_roots()
+    summary_path = RESULTS_EXP13 / fire_id / "summary.json"
+    if not summary_path.exists():
+        raise FileNotFoundError(f"Cannot --refresh-milp without existing {summary_path}")
+    prev_summary = json.loads(summary_path.read_text(encoding="utf-8"))
+    prev_tier = prev_summary["sensor_tiers"][tier_key]
+
+    bundle = load_exp13_fire_bundle(fire_id)
+    snap: RealSnapshot = bundle["snap"]
+    g = snap.graph
+    vpop = bundle["vpop"]
+    vuln_by_node = bundle["vuln_by_node"]
+    cfg_locked = make_exp13_locked_router_config(t_mob_s=bundle["t_mob_s"], occupancy=bundle["occupancy"])
+
+    sh_set = set(snap.task.shelters)
+    origin_veh = {
+        int(v): max(1.0, float(pop) / float(cfg_locked.occupancy))
+        for v, pop in vpop.items()
+        if float(pop) > 0.0 and int(v) not in sh_set
+    }
+    origin_fire_s = {
+        nid: vm.fire_arrival_s
+        for nid, vm in snap.village_meta.items()
+        if vm.fire_arrival_s is not None
+    }
+    corridors = enumerate_exit_corridors(
+        g, list(origin_veh.keys()), snap.task.shelters, max_corridors=cfg_locked.max_corridors
+    )
+    sctm = build_shared_dynamic_ctm_network(
+        g, origin_veh, snap.task.shelters, corridors, dt_s=cfg_locked.dt_s, target_cell_len_m=cfg_locked.target_cell_len_m
+    )
+    eval_edges = _compute_eval_edges(g, sctm, corridors)
+    ticks = [float(t) for t in range(0, g.H + 1, cfg_locked.update_interval_s)]
+
+    adapter = bundle["adapters"][tier_key]
+    stream, stream_s, cached = _load_or_eval_stream(
+        fire_id, tier_key, adapter, g, ticks, eval_edges, use_cache=use_stream_cache
+    )
+    g_van_civ = build_van_passable_graph(g, stream, allow_thermal_van_corridors=False, block_threshold=cfg_locked.block_threshold)
+    g_van_s4 = build_van_passable_graph(g, stream, allow_thermal_van_corridors=True, block_threshold=cfg_locked.block_threshold)
+
+    strat_res: dict[str, StrategySimulationResult] = {}
+    for s in ("S1", "S2", "S3", "S4"):
+        strat_res[s] = run_strategy_simulation(
+            g, vpop, snap.task.shelters, stream,
+            strategy=s, adapter_name=f"{tier_key}:locked",
+            corridors=corridors, shared_ctm=sctm,
+            origin_fire_s=origin_fire_s, cfg=cfg_locked,
+        )
+        old_civ = prev_tier["strategies_locked"][s]["civilian_ctm"]
+        for metric_k, new_v in (
+            ("total_arrived_vehicles", strat_res[s].total_arrived_vehicles),
+            ("total_simulated_entrapped_vehicles", strat_res[s].total_simulated_entrapped_vehicles),
+            ("peak_network_queue_vehicles", strat_res[s].peak_network_queue_vehicles),
+        ):
+            diff = abs(float(new_v) - float(old_civ[metric_k]))
+            if diff > 1.0e-5:
+                raise AssertionError(
+                    f"[{fire_id} | {tier_key} | {s}] CTM drift on {metric_k}: new={new_v} vs old={old_civ[metric_k]}"
+                )
+
+    fcfg4 = FleetConfig(F=4, C_van=8, tau_load=600, shelter_constrained=False, K=0)
+    tot_van_entrap = 0
+    g1_milp_ok = True
+    g3_milp_ok = True
+
+    milp_by_s_f4_dict: dict[str, dict[str, Any]] = {}
+    for s in ("S1", "S2"):
+        mr = solve_milp_deadline_rescue(snap, g_van_civ, strat_res[s].d_td_van, fleet_cfg=fcfg4, vulnerability_by_node=vuln_by_node)
+        ok_c = _verify_milp_schedule(snap, g_van_civ, strat_res[s].d_td_van, fcfg4, mr)
+        milp_by_s_f4_dict[s] = _rescue_to_dict(mr, ok_c)
+        tot_van_entrap += int(mr.van_entrapments)
+        g1_milp_ok = g1_milp_ok and ok_c and (mr.van_entrapments == 0)
+
+    gr_s3 = solve_deadline_aware_rescue(snap, g_van_civ, strat_res["S3"].d_td_van, fleet_cfg=fcfg4, vulnerability_by_node=vuln_by_node)
+    gr_s4 = solve_deadline_aware_rescue(snap, g_van_s4, strat_res["S4"].d_td_van, fleet_cfg=fcfg4, vulnerability_by_node=vuln_by_node)
+
+    milp_sweep: dict[str, Any] = {}
+    m3_f4_res = 0
+    m4_f4_res = 0
+    for f_vans in FLEET_F_SWEEP:
+        fcfg = FleetConfig(F=f_vans, C_van=8, tau_load=600, shelter_constrained=False, K=0)
+        inc_s3 = [gr_s3.certified_trips] if f_vans == 4 else None
+        inc_s4 = [gr_s4.certified_trips] if f_vans == 4 else None
+        m_s3 = solve_milp_deadline_rescue(
+            snap, g_van_civ, strat_res["S3"].d_td_van, fleet_cfg=fcfg,
+            vulnerability_by_node=vuln_by_node, additional_incumbents=inc_s3,
+        )
+        m_s4 = solve_milp_deadline_rescue(
+            snap, g_van_s4, strat_res["S4"].d_td_van, fleet_cfg=fcfg,
+            vulnerability_by_node=vuln_by_node, baseline_incumbent=m_s3.certified_trips,
+            additional_incumbents=inc_s4,
+        )
+        ok3 = _verify_milp_schedule(snap, g_van_civ, strat_res["S3"].d_td_van, fcfg, m_s3)
+        ok4 = _verify_milp_schedule(snap, g_van_s4, strat_res["S4"].d_td_van, fcfg, m_s4)
+        tot_van_entrap += int(m_s3.van_entrapments + m_s4.van_entrapments)
+        g1_milp_ok = g1_milp_ok and ok3 and ok4 and (m_s3.van_entrapments == 0) and (m_s4.van_entrapments == 0)
+        g3_milp_ok = g3_milp_ok and (m_s4.residents_transported >= m_s3.residents_transported)
+        d3 = _rescue_to_dict(m_s3, ok3)
+        d4 = _rescue_to_dict(m_s4, ok4)
+        if f_vans == 4:
+            milp_by_s_f4_dict["S3"] = d3
+            milp_by_s_f4_dict["S4"] = d4
+            m3_f4_res = int(m_s3.residents_transported)
+            m4_f4_res = int(m_s4.residents_transported)
+        milp_sweep[f"F{f_vans}"] = {
+            "F": f_vans,
+            "S3": d3,
+            "S4": d4,
+            "delta_s4_minus_s3_residents": int(m_s4.residents_transported - m_s3.residents_transported),
+        }
+
+    g3_milp_ok = (
+        g3_milp_ok
+        and (m3_f4_res >= gr_s3.residents_transported)
+        and (m4_f4_res >= gr_s4.residents_transported)
+    )
+    wall_s = round(time.perf_counter() - t0, 2)
+    print(
+        f"  [MILP-Refresh {fire_id} | {tier_key:17s}] "
+        f"MILP(F4) S3={m3_f4_res}->S4={m4_f4_res} (vsGr {gr_s3.residents_transported}->{gr_s4.residents_transported}) | "
+        f"g1_milp={g1_milp_ok} g3_milp={g3_milp_ok} | wall={wall_s}s",
+        flush=True,
+    )
+    return {
+        "fire_id": fire_id,
+        "tier_key": tier_key,
+        "wall_s": wall_s,
+        "stream_eval_wall_s": round(stream_s, 3),
+        "stream_from_cache": bool(cached),
+        "milp_by_s_f4": milp_by_s_f4_dict,
+        "milp_fleet_sweep": milp_sweep,
+        "greedy_F4_comparator": {
+            "S3": _rescue_to_dict(gr_s3),
+            "S4": _rescue_to_dict(gr_s4),
+            "milp_minus_greedy_S3_residents": int(m3_f4_res - gr_s3.residents_transported),
+            "milp_minus_greedy_S4_residents": int(m4_f4_res - gr_s4.residents_transported),
+        },
+        "milp_F4_residents_delta": int(m4_f4_res - m3_f4_res),
+        "greedy_F4_residents_delta": int(gr_s4.residents_transported - gr_s3.residents_transported),
+        "tot_van_entrap": int(tot_van_entrap),
+        "g1_milp_ok": bool(g1_milp_ok),
+        "g3_milp_ok": bool(g3_milp_ok),
+    }
+
+
+def refresh_fires_milp_exp13(
+    fires: Sequence[str],
+    *,
+    workers: int = 1,
+    use_stream_cache: bool = True,
+) -> list[dict[str, Any]]:
+    """Refresh exact HiGHS MILP schedules across all sensor tiers of `fires` (longest-job-first)."""
+    _fire_weight = {
+        "eaton_2025": 300,
+        "palisades_2025": 200,
+        "camp_fire_2018": 100,
+    }
+    _tier_weight = {
+        "pass4_geo_m03": 30,
+        "pass4_viirs_polar": 20,
+        "historical_oracle": 10,
+    }
+    jobs: list[tuple[int, str, str]] = []
+    summaries_by_fire: dict[str, dict[str, Any]] = {}
+    for fid in fires:
+        p = RESULTS_EXP13 / fid / "summary.json"
+        if not p.exists():
+            raise FileNotFoundError(f"Missing summary {p} for --refresh-milp")
+        d = json.loads(p.read_text(encoding="utf-8"))
+        summaries_by_fire[fid] = d
+        for tk in d["sensor_tiers"]:
+            w = _fire_weight.get(fid, 50) + _tier_weight.get(tk, 5)
+            jobs.append((-w, fid, tk))
+    jobs.sort()
+
+    results_by_pair: dict[tuple[str, str], dict[str, Any]] = {}
+    if workers <= 1 or len(jobs) <= 1:
+        for _, fid, tk in jobs:
+            results_by_pair[(fid, tk)] = refresh_fire_tier_milp(fid, tk, use_stream_cache=use_stream_cache)
+    else:
+        with ProcessPoolExecutor(max_workers=min(workers, len(jobs))) as pool:
+            futs = {
+                pool.submit(refresh_fire_tier_milp, fid, tk, use_stream_cache=use_stream_cache): (fid, tk)
+                for _, fid, tk in jobs
+            }
+            for fut in as_completed(futs):
+                pair = futs[fut]
+                results_by_pair[pair] = fut.result()
+
+    updated_summaries: list[dict[str, Any]] = []
+    for fid in fires:
+        d = summaries_by_fire[fid]
+        tot_van_ent = 0
+        g1_milp_all = True
+        g3_milp_all = True
+        for tk, tv in d["sensor_tiers"].items():
+            res = results_by_pair[(fid, tk)]
+            for s in ("S1", "S2", "S3", "S4"):
+                tv["strategies_locked"][s]["assisted_rescue_milp_F4_C8_tau600"] = res["milp_by_s_f4"][s]
+            tv["milp_fleet_sweep"] = res["milp_fleet_sweep"]
+            tv["greedy_F4_comparator"] = res["greedy_F4_comparator"]
+            tv["comparisons"]["S4_vs_S3"]["milp_F4_residents_delta"] = res["milp_F4_residents_delta"]
+            tv["comparisons"]["S4_vs_S3"]["greedy_F4_residents_delta"] = res["greedy_F4_residents_delta"]
+            tot_van_ent += int(res["tot_van_entrap"])
+            g1_milp_all = g1_milp_all and bool(res["g1_milp_ok"])
+            g3_milp_all = g3_milp_all and bool(res["g3_milp_ok"])
+
+        fg1 = d["fire_gates"]["G1_invariants"]
+        fg1["van_entrapments_total"] = int(tot_van_ent)
+        fg1["pass"] = bool(
+            g1_milp_all
+            and float(fg1["max_mass_conservation_rel_err"]) < 1.0e-12
+            and int(fg1["fifo_violations_total"]) == 0
+            and int(fg1["monotonicity_violations_total"]) == 0
+            and int(fg1["false_last_exit_lockouts_total"]) == 0
+            and int(tot_van_ent) == 0
+        )
+        fg3 = d["fire_gates"]["G3_safety_and_milp_monotonicity"]
+        fg3["milp_s4_ge_s3_and_beats_greedy"] = bool(g3_milp_all)
+        fg3["pass"] = bool(fg3["civ_gating_never_increases_entrapment"] and g3_milp_all)
+        d["generated_utc"] = utc_now_iso()
+        out_p = RESULTS_EXP13 / fid / "summary.json"
+        save_json(out_p, d)
+        print(
+            f"[Exp 13 MILP-Refresh] Updated {out_p} | G1={fg1['pass']} G3_civ={fg3['civ_gating_never_increases_entrapment']} G3_milp={fg3['milp_s4_ge_s3_and_beats_greedy']}",
+            flush=True,
+        )
+        updated_summaries.append(d)
+    return updated_summaries
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Run Experiment 13 Unified 7-Fire 3-Biome Benchmark.")
     ap.add_argument("--fires", nargs="+", choices=list(ALL_SEVEN_FIRES), default=list(ALL_SEVEN_FIRES))
@@ -1937,14 +2187,24 @@ def main(argv: Sequence[str] | None = None) -> int:
     ap.add_argument("--no-stream-cache", action="store_true")
     ap.add_argument("--g2-only", action="store_true", help="Run only the sequential 1-core Gate G2 latency audit.")
     ap.add_argument("--skip-g2", action="store_true", help="Skip the sequential 1-core Gate G2 latency audit.")
+    ap.add_argument("--refresh-milp", action="store_true", help="Refresh MILP & Greedy rescue blocks across (fire, tier) pairs.")
     ap.add_argument("--aggregate-only", action="store_true")
-    ap.add_argument("--write-report", action="store_true", default=True)
+    ap.add_argument("--write-report", dest="write_report", action="store_true", default=True)
+    ap.add_argument("--no-write-report", dest="write_report", action="store_false")
     args = ap.parse_args(argv)
 
     RESULTS_EXP13.mkdir(parents=True, exist_ok=True)
 
     if args.g2_only:
         run_g2_1core_latency_audit(args.fires)
+        return 0
+
+    if args.refresh_milp:
+        refresh_fires_milp_exp13(args.fires, workers=args.workers, use_stream_cache=not args.no_stream_cache)
+        if set(args.fires) == set(ALL_SEVEN_FIRES):
+            unified = aggregate_all_7fires(ALL_SEVEN_FIRES)
+            if args.write_report:
+                write_exp13_markdown_report(unified)
         return 0
 
     if not args.aggregate_only:

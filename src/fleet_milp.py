@@ -2229,6 +2229,7 @@ def solve_td_exact_fleet_milp(
     *,
     cfg_milp: MILPDispatcherConfig | None = None,
     baseline_incumbent: list[CertifiedTrip] | None = None,
+    additional_incumbents: list[list[CertifiedTrip]] | None = None,
     use_task_depot_only: bool = True,
     max_milp_villages: int = 80,
     max_milp_hubs: int = 8,
@@ -2242,10 +2243,12 @@ def solve_td_exact_fleet_milp(
       - Strictly FIFO arrival-time monotone lower-bound harvesting:
             lb_arr(u, v, t) = max(t + d_min(u, v), max_{tc <= t} arr_obs(u, v, tc))
         which remains 100% sound even when CTM rush-hour congestion later dissipates,
+      - Representative congested travel-time `D_cong` marginal-rate origin/shelter ranking when
+        `len(feasible_vs) > max_milp_villages` (keeping `D_min` strictly for lower bounds),
       - Exact HiGHS lexicographic objective (max certified pickups -> max unique origins ->
         max residents -> min arrival time), with optional continuous-time tail completion,
       - Independent edge-by-edge dynamic trip verification (`verify_td_trips_valid`, 0 entrapments)
-        and verified `(S3) -> (S4)` `baseline_incumbent` monotonicity preservation.
+        and verified `(S3) -> (S4)` `baseline_incumbent` + warm-start dominance preservation.
     """
     from .fleet import CertifiedTrip
 
@@ -2322,6 +2325,24 @@ def solve_td_exact_fleet_milp(
             "milp_wall_s": round(time.perf_counter() - t0, 4),
         }
 
+    is_large_pruned_pool = len(reach_candidates) > max_milp_villages
+    D_cong: list[int] | None = None
+    dcong_to_sh: list[int] = dmin_to_sh
+    nearest_sh_dcong: list[int] = nearest_sh_dmin
+    if is_large_pruned_pool:
+        # Representative congested edge travel times averaged over active evacuation epochs.
+        # Used EXCLUSIVELY for candidate origin/shelter ranking when `|V| > max_milp_villages`;
+        # all MILP lower bounds continue to use `D_min` + exact FIFO arrival observations.
+        D_cong = [int(d_td_van.D_base[e]) for e in range(E)]
+        span_cong = max(1, H - depot_ready_t)
+        sample_ts = [min(H, depot_ready_t + (span_cong * k) // 6) for k in (0, 1, 2, 3)]
+        for e in d_td_van.profiles:
+            tot_d = 0
+            for ts_c in sample_ts:
+                tot_d += max(1, int(d_td_van.arrival_time(e, ts_c) - ts_c))
+            D_cong[e] = max(D_min[e], (tot_d + 2) // 4)
+        dcong_to_sh, nearest_sh_dcong = _static_dmin_reverse_multi(g_van, D_cong, sh_set)
+
     fwd_cache: dict[tuple[int, int, str], tuple[dict[int, int], dict[int, int], dict[int, int], dict[int, int]]] = {}
 
     def get_fwd(hub: int, ts: int, target_set: set[int] | None = None, scope: str = "all"):
@@ -2389,54 +2410,98 @@ def solve_td_exact_fleet_milp(
     # Exact t = depot_ready_t reachability from staging depots
     depot_found0 = {d: get_fwd(d, depot_ready_t)[0] for d in uniq_depots}
 
-    # Re-certify baseline_incumbent (e.g., S3 trips passed into S4) edge-by-edge on (g_van, d_td_van)
-    recert_incumbent: list[CertifiedTrip] | None = None
-    inc_villages: set[int] = set()
-    inc_sh_by_v: dict[int, set[int]] = {}
-    if baseline_incumbent:
-        by_v_inc: dict[int, list[CertifiedTrip]] = {}
-        for tr in baseline_incumbent:
-            by_v_inc.setdefault(tr.van_id, []).append(tr)
-            inc_villages.add(int(tr.village))
-            inc_sh_by_v.setdefault(int(tr.village), set()).add(int(tr.shelter))
+    def _recertify_schedule(
+        sched: list[CertifiedTrip],
+        *,
+        prefer_direct_verify: bool = False,
+    ) -> list[CertifiedTrip] | None:
+        if not sched:
+            return None
+        if prefer_direct_verify:
+            ok_d, _ = verify_td_trips_valid(
+                g_van, d_td_van, sched,
+                tau_load=tau, C_van=C_van, depot_by_van=depot_by_van,
+                depot_ready_t=depot_ready_t, village_demands=demands_by_v, shelter_caps=sh_caps,
+            )
+            if ok_d:
+                return list(sched)
+
+        by_v_s: dict[int, list[CertifiedTrip]] = {}
+        for tr in sched:
+            by_v_s.setdefault(int(tr.van_id), []).append(tr)
         rec_seqs = []
-        inc_ok = True
+        full_ok = True
         for f in range(F):
             cur = depots_f[f]
             tc = depot_ready_t
             seq_f = []
-            for tr in sorted(by_v_inc.get(f, ()), key=lambda x: (x.trip_index, x.depart_t)):
+            for tr in sorted(by_v_s.get(f, ()), key=lambda x: (x.trip_index, x.depart_t)):
                 v = int(tr.village)
                 s = int(tr.shelter)
                 ta, out_e = get_fwd_single(cur, tc, v)
                 if ta >= INF_TIME:
-                    inc_ok = False
+                    full_ok = False
                     break
                 load_end = ta + tau
                 if load_end >= V_start[v] or load_end > H or load_end > v_lb_all.get(v, -1):
-                    inc_ok = False
+                    full_ok = False
                     break
                 sh_n, sh_arr, in_e = get_in(v, load_end, s)
                 if sh_n is None or sh_arr is None or sh_arr + DWELL_SHELTER_S > H:
-                    inc_ok = False
+                    full_ok = False
                     break
                 seq_f.append((cur, tc, v, ta, load_end, s, sh_arr, out_e, in_e))
                 cur = s
                 tc = sh_arr + DWELL_SHELTER_S
-            if not inc_ok:
-                break
             rec_seqs.append((f, depots_f[f], seq_f))
-        if inc_ok:
-            cand_inc, _, cand_inc_res = _build_td_certified_trips(
-                snap, rec_seqs, C_van=C_van, shelter_constrained=sh_con, demands_by_v=demands_by_v
-            )
-            ok_v, _ = verify_td_trips_valid(
-                g_van, d_td_van, cand_inc,
-                tau_load=tau, C_van=C_van, depot_by_van=depot_by_van,
-                depot_ready_t=depot_ready_t, village_demands=demands_by_v, shelter_caps=sh_caps,
-            )
-            if ok_v and len(cand_inc) == len(baseline_incumbent):
-                recert_incumbent = cand_inc
+        cand_inc, _, _ = _build_td_certified_trips(
+            snap, rec_seqs, C_van=C_van, shelter_constrained=sh_con, demands_by_v=demands_by_v
+        )
+        if not cand_inc:
+            return None
+        if (not is_large_pruned_pool) and (not full_ok or len(cand_inc) != len(sched)):
+            return None
+        ok_v, _ = verify_td_trips_valid(
+            g_van, d_td_van, cand_inc,
+            tau_load=tau, C_van=C_van, depot_by_van=depot_by_van,
+            depot_ready_t=depot_ready_t, village_demands=demands_by_v, shelter_caps=sh_caps,
+        )
+        return cand_inc if ok_v else None
+
+    # Re-certify baseline_incumbent (e.g., S3 trips passed into S4) and any additional_incumbents
+    recert_incumbent: list[CertifiedTrip] | None = None
+    inc_villages: set[int] = set()
+    inc_sh_by_v: dict[int, set[int]] = {}
+    inc_sh_trip_cnt: dict[int, int] = {}
+    inc_hv_pairs: set[tuple[int, int]] = set()
+    if baseline_incumbent:
+        for tr in baseline_incumbent:
+            v_i, s_i = int(tr.village), int(tr.shelter)
+            inc_villages.add(v_i)
+            inc_sh_by_v.setdefault(v_i, set()).add(s_i)
+            inc_sh_trip_cnt[s_i] = inc_sh_trip_cnt.get(s_i, 0) + 1
+            inc_hv_pairs.add((int(tr.start_node), v_i))
+        recert_incumbent = _recertify_schedule(baseline_incumbent, prefer_direct_verify=False)
+
+    if additional_incumbents:
+        for extra_sched in additional_incumbents:
+            if not extra_sched:
+                continue
+            cand_extra = _recertify_schedule(list(extra_sched), prefer_direct_verify=True)
+            if cand_extra is None:
+                continue
+            if is_large_pruned_pool:
+                for tr in cand_extra:
+                    v_i, s_i = int(tr.village), int(tr.shelter)
+                    inc_villages.add(v_i)
+                    inc_sh_by_v.setdefault(v_i, set()).add(s_i)
+                    inc_sh_trip_cnt[s_i] = inc_sh_trip_cnt.get(s_i, 0) + 1
+                    inc_hv_pairs.add((int(tr.start_node), v_i))
+            if recert_incumbent is None or (
+                _td_objective_key(cand_extra, residents_primary=enforce_residents_monotonicity)
+                > _td_objective_key(recert_incumbent, residents_primary=enforce_residents_monotonicity)
+            ):
+                recert_incumbent = cand_extra
 
     # Identify feasible active villages and candidate shelters
     use_ddd_pre = (
@@ -2457,7 +2522,9 @@ def solve_td_exact_fleet_milp(
         if min_ta0 + tau > v_lb_all[v] or min_ta0 + tau >= V_start[v] or min_ta0 + tau > H:
             continue
         cands_s: list[int] = []
-        if nearest_sh_dmin[v] in sh_set:
+        if is_large_pruned_pool and nearest_sh_dcong[v] in sh_set:
+            cands_s.append(nearest_sh_dcong[v])
+        if nearest_sh_dmin[v] in sh_set and nearest_sh_dmin[v] not in cands_s:
             cands_s.append(nearest_sh_dmin[v])
         if v_sh_lb[v] in sh_set and v_sh_lb[v] not in cands_s:
             cands_s.append(v_sh_lb[v])
@@ -2487,8 +2554,98 @@ def solve_td_exact_fleet_milp(
         v_cand_sh[v] = cands_s
         sh_hubs_cand.update(cands_s)
 
+    # If called directly on a large pruned network (`> max_milp_villages`) without external
+    # warm-start incumbents, generate an internal certified congested-rate TD warm-start rollout
+    # over ALL `feasible_vs` so direct `solve_td_exact_fleet_milp` callers also enjoy warm-start dominance.
+    if len(feasible_vs) > max_milp_villages and not additional_incumbents:
+        rem_r = dict(demands_by_v)
+        sh_rem_r = dict(sh_caps) if sh_caps is not None else None
+        v_heap_r = [(depot_ready_t, f, depots_f[f]) for f in range(F)]
+        heapq.heapify(v_heap_r)
+        seqs_r: list[list[tuple[int, int, int, int, int, int, int, list[tuple[int, int]], list[tuple[int, int]]]]] = [
+            [] for _ in range(F)
+        ]
+        while v_heap_r:
+            tc_r, fid_r, cur_r = heapq.heappop(v_heap_r)
+            if tc_r + tau + DWELL_SHELTER_S > H:
+                continue
+            fd_r, be_r, pe_r, ee_r = get_fwd(cur_r, tc_r)
+            pre_r = []
+            for v in feasible_vs:
+                rv = rem_r.get(v, 0)
+                if rv <= 0 or v not in fd_r:
+                    continue
+                ta_r = fd_r[v]
+                le_r = ta_r + tau
+                if le_r >= V_start[v] or le_r > H or le_r > v_lb_all.get(v, -1):
+                    continue
+                dci = dcong_to_sh[v]
+                if dmin_to_sh[v] >= INF_TIME or le_r + dmin_to_sh[v] + DWELL_SHELTER_S > H:
+                    continue
+                take_r = min(C_van, rv)
+                est_c = max(60.0, float(le_r - tc_r + min(dci, H) + DWELL_SHELTER_S))
+                pre_r.append((-(float(take_r) / est_c), v, ta_r, le_r))
+            if not pre_r:
+                continue
+            pre_r.sort()
+            best_tr = None
+            for _, v, ta_r, le_r in pre_r[:6]:
+                best_sr = None
+                best_ar = INF_TIME
+                best_ie: list[tuple[int, int]] = []
+                for s in v_cand_sh[v][:3]:
+                    if sh_rem_r is not None and sh_rem_r.get(s, 0) <= 0:
+                        continue
+                    sn_r, sa_r, ie_r = get_in(v, le_r, s)
+                    if sn_r is not None and sa_r is not None and sa_r + DWELL_SHELTER_S <= H and sa_r < best_ar:
+                        best_sr, best_ar, best_ie = sn_r, sa_r, ie_r
+                if best_sr is None:
+                    continue
+                cap_r = C_van if sh_rem_r is None else min(C_van, sh_rem_r.get(best_sr, 0))
+                tk_r = min(rem_r[v], cap_r)
+                if tk_r <= 0:
+                    continue
+                rate_r = float(tk_r) / max(60.0, float(best_ar + DWELL_SHELTER_S - tc_r))
+                if best_tr is None or rate_r > best_tr[0]:
+                    best_tr = (rate_r, v, ta_r, le_r, best_sr, best_ar, tk_r, best_ie)
+            if best_tr is None:
+                continue
+            _, v, ta_r, le_r, best_sr, best_ar, tk_r, best_ie = best_tr
+            oe_r = _extract_td_edge_seq(g_van, cur_r, v, be_r, pe_r, ee_r, is_shelter=False)
+            rem_r[v] -= tk_r
+            if sh_rem_r is not None:
+                sh_rem_r[best_sr] -= tk_r
+            seqs_r[fid_r].append((cur_r, tc_r, v, ta_r, le_r, best_sr, best_ar, oe_r, best_ie))
+            heapq.heappush(v_heap_r, (best_ar + DWELL_SHELTER_S, fid_r, best_sr))
+
+        roll_seqs = [(f, depots_f[f], seqs_r[f]) for f in range(F)]
+        cand_roll, _, _ = _build_td_certified_trips(
+            snap, roll_seqs, C_van=C_van, shelter_constrained=sh_con, demands_by_v=demands_by_v
+        )
+        if cand_roll:
+            ok_rl, _ = verify_td_trips_valid(
+                g_van, d_td_van, cand_roll,
+                tau_load=tau, C_van=C_van, depot_by_van=depot_by_van,
+                depot_ready_t=depot_ready_t, village_demands=demands_by_v, shelter_caps=sh_caps,
+            )
+            if ok_rl:
+                for tr in cand_roll:
+                    v_i, s_i = int(tr.village), int(tr.shelter)
+                    inc_villages.add(v_i)
+                    inc_sh_by_v.setdefault(v_i, set()).add(s_i)
+                    inc_sh_trip_cnt[s_i] = inc_sh_trip_cnt.get(s_i, 0) + 1
+                    inc_hv_pairs.add((int(tr.start_node), v_i))
+                    if s_i in sh_set and s_i not in v_cand_sh.get(v_i, ()):
+                        v_cand_sh.setdefault(v_i, []).append(s_i)
+                        sh_hubs_cand.add(s_i)
+                if recert_incumbent is None or (
+                    _td_objective_key(cand_roll, residents_primary=enforce_residents_monotonicity)
+                    > _td_objective_key(recert_incumbent, residents_primary=enforce_residents_monotonicity)
+                ):
+                    recert_incumbent = cand_roll
+
     # On large boundary-exit graphs (e.g., Camp Fire 2018 with 322 exit shelters), cap active
-    # MILP shelter hubs to `max_milp_hubs` (always retaining all incumbent shelters) so the
+    # MILP shelter hubs to `max_milp_hubs` (retaining top incumbent shelters up to 12) so the
     # space-time hub network stays compact (< 15k arcs, <= 1-3 s on 1 core).
     if (not use_ddd_pre) and (not sh_con) and len(sh_hubs_cand) > max_milp_hubs:
         sh_score: dict[int, tuple[int, int]] = {}
@@ -2503,17 +2660,27 @@ def solve_td_exact_fleet_milp(
             sh_hubs_cand,
             key=lambda s: (
                 0 if s in inc_sh_all else 1,
+                -inc_sh_trip_cnt.get(s, 0),
                 -sh_score.get(s, (0, 0))[0],
                 -sh_score.get(s, (0, 0))[1],
                 s,
             ),
         )
-        kept_sh = set(inc_sh_all & sh_hubs_cand)
+        hub_cap = (
+            max(max_milp_hubs, min(12, len(inc_sh_all & sh_hubs_cand)))
+            if is_large_pruned_pool
+            else max_milp_hubs
+        )
+        if not is_large_pruned_pool:
+            kept_sh = set(inc_sh_all & sh_hubs_cand)
+        else:
+            kept_sh = set()
         for s in ranked_sh:
-            if len(kept_sh) >= max_milp_hubs:
+            if len(kept_sh) >= hub_cap:
                 break
             kept_sh.add(s)
-        dmin_kept_sh, near_kept_sh = _static_dmin_reverse_multi(g_van, D_min, kept_sh)
+        rev_metric = D_cong if (is_large_pruned_pool and D_cong is not None) else D_min
+        _, near_kept_sh = _static_dmin_reverse_multi(g_van, rev_metric, kept_sh)
         for v in feasible_vs:
             filt = [s for s in v_cand_sh[v] if s in kept_sh]
             if not filt:
@@ -2545,52 +2712,59 @@ def solve_td_exact_fleet_milp(
             "milp_wall_s": round(time.perf_counter() - t0, 4),
         }
 
-    # Prune MILP village candidate pool cleanly on huge graphs (e.g., Eaton 1,177 origins / Palisades 634)
-    # ALWAYS filling up to `max_milp_villages` by prioritizing full-van (`dem >= C_van`) and highest
-    # residents-per-second throughput origins, plus incumbent and threatened origins!
+    # Prune MILP village candidate pool cleanly on large graphs (`len(feasible_vs) > max_milp_villages`):
+    # Rank origins by true time-dependent congested seconds-per-resident (`D_cong`, without an artificial
+    # `dem >= C_van` wall) and preserve 100% of certified incumbent origins in `must`.
+    dcong_from_hub_pre: dict[int, list[int]] | None = None
     if len(feasible_vs) > max_milp_villages:
         all_hubs_pre = sorted(sh_hubs_cand | set(uniq_depots))
         dmin_from_hub_pre = {h: _static_dmin_forward(g_van, D_min, h) for h in all_hubs_pre}
+        cong_metric = D_cong if D_cong is not None else D_min
+        dcong_from_hub_pre = {h: _static_dmin_forward(g_van, cong_metric, h) for h in all_hubs_pre}
 
         def _v_rank_key(v: int):
-            best_rt = min(dmin_from_hub_pre[h][v] for h in all_hubs_pre) + dmin_to_sh[v] + tau + DWELL_SHELTER_S
+            eff_load = float(min(C_van, demands_by_v[v]))
+            best_cong_rt = (
+                min(dcong_from_hub_pre[h][v] for h in all_hubs_pre)
+                + dcong_to_sh[v]
+                + tau
+                + DWELL_SHELTER_S
+            )
             return (
-                0 if demands_by_v[v] >= C_van else 1,
-                best_rt / float(min(C_van, demands_by_v[v])),
+                best_cong_rt / eff_load,
+                -eff_load,
                 -demands_by_v[v],
                 v_lb_all[v],
                 v,
             )
 
-        keep_set: set[int] = set(inc_villages & set(feasible_vs))
-        # Always include ALL full-van (dem >= C_van) villages up to max_milp_villages
-        full_feasible = sorted([v for v in feasible_vs if demands_by_v[v] >= C_van], key=_v_rank_key)
-        keep_set.update(full_feasible[:max_milp_villages])
-        # Per-hub fastest origins (by residents-per-second throughput)
-        per_hub_k = max(12, max_milp_villages // max(1, len(all_hubs_pre)) + 6)
+        must: set[int] = set(inc_villages & set(feasible_vs))
+        if len(must) > 140:
+            must = set(sorted(must, key=_v_rank_key)[:140])
+        eff_max_villages = max(max_milp_villages, min(140, len(must) + max_milp_villages // 2))
+
+        keep_set: set[int] = set(must)
+        # Per-hub highest congested residents-per-second throughput origins
+        per_hub_k = max(12, eff_max_villages // max(1, len(all_hubs_pre)) + 6)
         for h in all_hubs_pre:
-            dh = dmin_from_hub_pre[h]
+            dch = dcong_from_hub_pre[h]
             ranked = sorted(
                 feasible_vs,
                 key=lambda v: (
-                    (dh[v] + dmin_to_sh[v] + tau + DWELL_SHELTER_S) / float(min(C_van, demands_by_v[v])),
+                    (dch[v] + dcong_to_sh[v] + tau + DWELL_SHELTER_S) / float(min(C_van, demands_by_v[v])),
                     -min(C_van, demands_by_v[v]),
                     v,
                 ),
             )
             keep_set.update(ranked[:per_hub_k])
-        # Fill any remaining slots up to `max_milp_villages` globally by `_v_rank_key`
-        if len(keep_set) < max_milp_villages:
+        if len(keep_set) < eff_max_villages:
             for v in sorted(feasible_vs, key=_v_rank_key):
-                if len(keep_set) >= max_milp_villages:
+                if len(keep_set) >= eff_max_villages:
                     break
                 keep_set.add(v)
-        # Trim smoothly to `max_milp_villages` while preserving top incumbent + full-van villages
-        if len(keep_set) > max_milp_villages:
-            must_inc = sorted(inc_villages & keep_set, key=_v_rank_key)[: max_milp_villages // 2]
-            must = set(must_inc)
+        if len(keep_set) > eff_max_villages:
             rest = sorted(keep_set - must, key=_v_rank_key)
-            milp_vs_cand = sorted(must | set(rest[: max(1, max_milp_villages - len(must))]))
+            milp_vs_cand = sorted(must | set(rest[: max(0, eff_max_villages - len(must))]))
         else:
             milp_vs_cand = sorted(keep_set)
     else:
@@ -2809,19 +2983,29 @@ def solve_td_exact_fleet_milp(
     # Each shelter hub dispatches to its own local cluster villages + top-8 nearest external villages
     # (for cross-shelter repositioning) + any incumbent `(h, v)` transition, while `depot_ready_t`
     # dispatches to ALL `act_vs`. Keeps all <= 8 shelters active while capping arc count to ~4k-6k!
-    inc_hv_pairs: set[tuple[int, int]] = set()
-    if baseline_incumbent:
-        for tr in baseline_incumbent:
-            inc_hv_pairs.add((int(tr.start_node), int(tr.village)))
-
     hub_dispatch_vs: dict[int, list[int]] = {}
     if round_up and len(all_hubs) >= 4 and len(act_vs) > 55:
         for h in all_hubs:
             local_vs = [v for v in act_vs if v_opts[v][0][0] == h]
             local_set = set(local_vs)
             ext_vs = [v for v in act_vs if v not in local_set]
-            ext_vs.sort(key=lambda v: (dmin_out[h][v] + v_opt_dmin_in[(v, v_opts[v][0][0])], v))
-            keep_h = set(local_vs) | set(ext_vs[:8]) | {v for v in act_vs if (h, v) in inc_hv_pairs}
+            if dcong_from_hub_pre is not None:
+                dch_o = (
+                    dcong_from_hub_pre[h]
+                    if h in dcong_from_hub_pre
+                    else _static_dmin_forward(g_van, D_cong if D_cong is not None else D_min, h)
+                )
+                ext_vs.sort(
+                    key=lambda v: (
+                        (dch_o[v] + dcong_to_sh[v] + tau + DWELL_SHELTER_S) / float(min(C_van, demands_by_v[v])),
+                        v,
+                    )
+                )
+                ext_cap = 12
+            else:
+                ext_vs.sort(key=lambda v: (dmin_out[h][v] + v_opt_dmin_in[(v, v_opts[v][0][0])], v))
+                ext_cap = 8
+            keep_h = set(local_vs) | set(ext_vs[:ext_cap]) | {v for v in act_vs if (h, v) in inc_hv_pairs}
             hub_dispatch_vs[h] = sorted(keep_h)
     else:
         for h in all_hubs:
@@ -3313,11 +3497,11 @@ def solve_td_exact_fleet_milp(
             extra_tail = sorted(
                 [v for v in feasible_vs if v not in act_vs_set],
                 key=lambda v: (
+                    (dcong_to_sh[v] + tau + DWELL_SHELTER_S) / float(min(C_van, demands_by_v[v])),
                     -min(C_van, demands_by_v[v]),
-                    (dmin_to_sh[v] + tau) / float(min(C_van, demands_by_v[v])),
                     v,
                 ),
-            )[:120]
+            )[:240]
             tail_vs = list(act_vs) + extra_tail
         else:
             tail_vs = list(act_vs) + [v for v in feasible_vs if v not in act_vs_set]
