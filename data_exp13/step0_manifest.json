@@ -1,0 +1,104 @@
+{
+  "protocol": "results_exp13/PROTOCOL_EXP13_UNIFIED_BENCHMARK.md",
+  "upgrades": {
+    "lahaina_2023_demographics": {
+      "cached": true,
+      "path": "data_exp13/lahaina_2023/lahaina_2023_demographics_mapped.json",
+      "sha256": "4e3c66d6dbb0a472df304f884a0daa07a5953039faf154edf7172cbd997a23df",
+      "acs_vintage": "acs2024_5yr",
+      "totals": {
+        "pop_total": 14027.0,
+        "elderly_65_plus": 2857.9999999999977,
+        "disability_pop": 1574.9999999999993,
+        "zero_vehicle_households": 370.9999999999999,
+        "occupied_households": 4665.0,
+        "decennial_pop100": 16367,
+        "assisted_pickup_demand_residents": 378,
+        "tract_sum_pop_total": 14027.0,
+        "conservation_rel_err": 0.0
+      },
+      "wall_s": 0.0
+    },
+    "palisades_2025": {
+      "l2_era5_hourly": {
+        "cached": true,
+        "file_bytes": 6306,
+        "sha256": "6ee4cf61d761ea95e7e1afb5a317ad6a024359cf7198e92b7e705cee92b174ed",
+        "wall_s": 0.0
+      },
+      "l2_modis_ndii": {
+        "cached": true,
+        "file_bytes": 16832,
+        "sha256": "8b77170db9fa4bca324ea7291c21ae7542e552abd6356fd4f6d8e8b776f7a6ff",
+        "wall_s": 0.0
+      },
+      "l1_geostationary": {
+        "cached": true,
+        "n_scans_ok": 21,
+        "file_bytes": 36195,
+        "sha256": "ef17779ff0cff3bd156c414a368f93f8b9edc14182bcae34295867c42f98f65a",
+        "wall_s": 0.0
+      }
+    },
+    "uljin_samcheok_2022": {
+      "l2_era5_hourly": {
+        "cached": true,
+        "file_bytes": 8591,
+        "sha256": "502e4cb3eea733dfe113f2287df303cf55de25ea6e5be1225b0b2a5593253793",
+        "wall_s": 0.0
+      },
+      "l2_modis_ndii": {
+        "cached": true,
+        "file_bytes": 90940,
+        "sha256": "7696dc90180693c6d48daddf443a370f4f025f2c9202a811ce925c6c1b7a2c62",
+        "wall_s": 0.0
+      },
+      "base_copdem30": {
+        "cached": true,
+        "file_bytes": 982373,
+        "sha256": "1b7d62139fd022767d0cc5cdc3ef82d659b6d45b63627d8b6a15bb24ec06a8e4",
+        "wall_s": 0.0
+      },
+      "l1_geostationary": {
+        "status": "empty_on_archive",
+        "bucket": "noaa-gk2a-pds",
+        "hours_probed": 27,
+        "n_scans_ok": 0,
+        "wall_s": 73.2
+      }
+    },
+    "gangneung_2023": {
+      "l2_era5_hourly": {
+        "cached": true,
+        "file_bytes": 5425,
+        "sha256": "d8a844ad6a0098d71f009e6f1eaddaa10766871fff9e2c4fb55477c92358749f",
+        "wall_s": 0.0
+      },
+      "l2_modis_ndii": {
+        "cached": true,
+        "file_bytes": 6623,
+        "sha256": "e80e8c0cefffc7e45174fe2748cff95eab12a79a359c00632dc51cb12d6ad2a9",
+        "wall_s": 0.0
+      },
+      "base_copdem30": {
+        "cached": true,
+        "file_bytes": 484130,
+        "sha256": "27ca0f063e24bfef352d76d02a088f7d8754fb114a799cf31640f412f394ce9e",
+        "wall_s": 0.0
+      },
+      "l1_geostationary": {
+        "cached": true,
+        "n_scans_ok": 280,
+        "file_bytes": 454614,
+        "sha256": "3aad1692d5f3f309e3026efa7bfce3900b0865310b5c718450c6b57c6809f0aa",
+        "wall_s": 0.0
+      }
+    }
+  },
+  "cloud_stage": {
+    "staged_files_count": 66,
+    "total_mb": 98.78,
+    "missing_required": []
+  },
+  "updated_utc": "2026-12-19T00:45:19Z"
+}

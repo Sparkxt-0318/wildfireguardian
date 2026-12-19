@@ -10,3 +10,8 @@ Open_WFG_Dashboard.command
 Open_WFG_Literature_Brain.command
 WildfireGuardian Brain.app/
 data_exp9/raw/
+data_exp13/sat_cache/*/*.npz
+data_exp13/geo_tmp/
+data_exp13/cloud_stage/
+results_exp13/_stream_cache/
+

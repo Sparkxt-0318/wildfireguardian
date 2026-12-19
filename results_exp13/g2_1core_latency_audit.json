@@ -1,0 +1,172 @@
+{
+  "schema_version": "exp13.g2_1core.v1",
+  "generated_utc": "2026-12-19T01:08:15Z",
+  "single_core_env": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "pass": true,
+  "s4_router_threshold_s": 10.0,
+  "glift_threshold_s": 1.0,
+  "max_s4_router_full_graph_s": 5.8628,
+  "max_glift_reverse_full_graph_s": 0.12951,
+  "max_adapter_eval_full_graph_s": 10.9754,
+  "total_wall_s": 194.25,
+  "fires": {
+    "camp_fire_2018": {
+      "n_nodes": 14440,
+      "n_edges": 32722,
+      "tiers": {
+        "historical_oracle": {
+          "adapter_median_s": 0.2032,
+          "adapter_max_s": 0.2615,
+          "s4_router_median_s": 0.5363,
+          "s4_router_max_s": 0.7546,
+          "glift_reverse_median_s": 0.04666,
+          "glift_reverse_max_s": 0.04879
+        },
+        "pass4_geo_m03": {
+          "adapter_median_s": 8.6159,
+          "adapter_max_s": 8.7548,
+          "s4_router_median_s": 0.2864,
+          "s4_router_max_s": 0.2997,
+          "glift_reverse_median_s": 0.06329,
+          "glift_reverse_max_s": 0.06578
+        }
+      }
+    },
+    "palisades_2025": {
+      "n_nodes": 15052,
+      "n_edges": 34433,
+      "tiers": {
+        "historical_oracle": {
+          "adapter_median_s": 0.1769,
+          "adapter_max_s": 0.2894,
+          "s4_router_median_s": 1.3116,
+          "s4_router_max_s": 1.5461,
+          "glift_reverse_median_s": 0.04786,
+          "glift_reverse_max_s": 0.04796
+        },
+        "pass4_geo_m03": {
+          "adapter_median_s": 2.9926,
+          "adapter_max_s": 8.0349,
+          "s4_router_median_s": 0.5708,
+          "s4_router_max_s": 3.087,
+          "glift_reverse_median_s": 0.06305,
+          "glift_reverse_max_s": 0.10011
+        }
+      }
+    },
+    "eaton_2025": {
+      "n_nodes": 15378,
+      "n_edges": 35395,
+      "tiers": {
+        "historical_oracle": {
+          "adapter_median_s": 0.1863,
+          "adapter_max_s": 0.1954,
+          "s4_router_median_s": 5.2974,
+          "s4_router_max_s": 5.8628,
+          "glift_reverse_median_s": 0.08882,
+          "glift_reverse_max_s": 0.09164
+        },
+        "pass4_geo_m03": {
+          "adapter_median_s": 7.0134,
+          "adapter_max_s": 7.8848,
+          "s4_router_median_s": 1.0602,
+          "s4_router_max_s": 2.8734,
+          "glift_reverse_median_s": 0.08569,
+          "glift_reverse_max_s": 0.12951
+        }
+      }
+    },
+    "lahaina_2023": {
+      "n_nodes": 3156,
+      "n_edges": 7878,
+      "tiers": {
+        "historical_oracle": {
+          "adapter_median_s": 0.0446,
+          "adapter_max_s": 0.0466,
+          "s4_router_median_s": 0.0945,
+          "s4_router_max_s": 0.1139,
+          "glift_reverse_median_s": 0.00986,
+          "glift_reverse_max_s": 0.01158
+        },
+        "pass4_geo_m03": {
+          "adapter_median_s": 1.243,
+          "adapter_max_s": 1.3966,
+          "s4_router_median_s": 0.0644,
+          "s4_router_max_s": 0.0689,
+          "glift_reverse_median_s": 0.01227,
+          "glift_reverse_max_s": 0.01449
+        }
+      }
+    },
+    "uiseong_yeongdeok_2025": {
+      "n_nodes": 23158,
+      "n_edges": 43826,
+      "tiers": {
+        "historical_oracle": {
+          "adapter_median_s": 0.2274,
+          "adapter_max_s": 0.39,
+          "s4_router_median_s": 0.4889,
+          "s4_router_max_s": 0.5116,
+          "glift_reverse_median_s": 0.05111,
+          "glift_reverse_max_s": 0.05187
+        },
+        "pass4_geo_m03": {
+          "adapter_median_s": 9.8769,
+          "adapter_max_s": 10.9754,
+          "s4_router_median_s": 0.321,
+          "s4_router_max_s": 0.4,
+          "glift_reverse_median_s": 0.07313,
+          "glift_reverse_max_s": 0.09262
+        }
+      }
+    },
+    "uljin_samcheok_2022": {
+      "n_nodes": 2454,
+      "n_edges": 3655,
+      "tiers": {
+        "historical_oracle": {
+          "adapter_median_s": 0.0206,
+          "adapter_max_s": 0.0231,
+          "s4_router_median_s": 0.0514,
+          "s4_router_max_s": 0.0632,
+          "glift_reverse_median_s": 0.00567,
+          "glift_reverse_max_s": 0.00777
+        },
+        "pass4_geo_m03": {
+          "adapter_median_s": 1.0501,
+          "adapter_max_s": 3.0535,
+          "s4_router_median_s": 0.0645,
+          "s4_router_max_s": 0.0704,
+          "glift_reverse_median_s": 0.00729,
+          "glift_reverse_max_s": 0.00847
+        }
+      }
+    },
+    "gangneung_2023": {
+      "n_nodes": 1591,
+      "n_edges": 3033,
+      "tiers": {
+        "historical_oracle": {
+          "adapter_median_s": 0.0158,
+          "adapter_max_s": 0.0159,
+          "s4_router_median_s": 0.0389,
+          "s4_router_max_s": 0.0408,
+          "glift_reverse_median_s": 0.00499,
+          "glift_reverse_max_s": 0.00549
+        },
+        "pass4_geo_m03": {
+          "adapter_median_s": 1.4549,
+          "adapter_max_s": 1.4711,
+          "s4_router_median_s": 0.0363,
+          "s4_router_max_s": 0.0396,
+          "glift_reverse_median_s": 0.00657,
+          "glift_reverse_max_s": 0.00866
+        }
+      }
+    }
+  }
+}
