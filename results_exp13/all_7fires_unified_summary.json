@@ -1,0 +1,777 @@
+{
+  "schema_version": "exp13.all_7fires.v1",
+  "protocol_path": "results_exp13/PROTOCOL_EXP13_UNIFIED_BENCHMARK.md",
+  "generated_utc": "2026-12-19T03:51:21Z",
+  "zero_per_fire_router_tuning": true,
+  "model_output_disclaimer": "All traffic, routing, passability, queue, entrapment-exposure, and assisted-rescue metrics reported here are strictly model outputs on reconstructed fire timing in simulated scenarios. They are not claims about real-world outcomes for real people.",
+  "n_fires": 7,
+  "n_fire_tier_pairs": 21,
+  "fire_order": [
+    "camp_fire_2018",
+    "palisades_2025",
+    "eaton_2025",
+    "lahaina_2023",
+    "uiseong_yeongdeok_2025",
+    "uljin_samcheok_2022",
+    "gangneung_2023"
+  ],
+  "overall_gates": {
+    "G1_invariants": {
+      "pass": true,
+      "max_mass_conservation_rel_err": 5.6220132818883784e-14,
+      "fifo_violations_total": 0,
+      "monotonicity_violations_total": 0,
+      "false_last_exit_lockouts_total": 0,
+      "van_entrapments_total": 0
+    },
+    "G2_1core_latency": {
+      "pass": true,
+      "max_s4_router_full_graph_s": 5.8628,
+      "max_glift_reverse_full_graph_s": 0.12951,
+      "max_milp_F4_1core_wall_s": 14.632
+    },
+    "G3_universal_safety_and_monotonicity": {
+      "pass": false,
+      "civ_s4_le_s3_all_pairs_and_lags": true,
+      "milp_s4_ge_s3_and_beats_greedy_all_pairs": false,
+      "pooled_milp_F4_s3_residents": 9529,
+      "pooled_milp_F4_s4_residents": 9986,
+      "pooled_greedy_F4_s3_residents": 7127,
+      "pooled_greedy_F4_s4_residents": 7461
+    }
+  },
+  "fires": {
+    "camp_fire_2018": {
+      "display_name": "Camp Fire 2018 (Paradise / Magalia / Concow, CA)",
+      "region": "CA",
+      "biome": "Montane conifer / foothill chaparral",
+      "network_stats": {
+        "n_nodes": 14440,
+        "n_edges": 32722,
+        "n_origins": 147,
+        "n_shelters": 322,
+        "n_enumerated_corridors": 9,
+        "n_shared_ctm_cells": 1481,
+        "horizon_s": 28800
+      },
+      "demographics_overlay": {
+        "is_real_data": true,
+        "source": "US Census Bureau ACS 5-Year 2014-2018 Summary File (www2.census.gov, keyless official archive)",
+        "n_origins": 147,
+        "n_shelters": 322,
+        "pop_total": 67967.0,
+        "elderly_65_plus": 16162.0,
+        "disability_pop": 13268.0,
+        "zero_vehicle_households": 1704.0,
+        "assisted_pickup_demand_residents": 2187
+      },
+      "sensor_provenance": {
+        "viirs_count": 1142,
+        "m03": {
+          "sat_stack": "M03_0011",
+          "n_fdcc_std": 2447,
+          "n_fdcc_low": 6,
+          "n_viirs_375m": 1142,
+          "n_l1_goes16_cmi_5min": 1463,
+          "n_total_raw_detections": 5058,
+          "l1_loaded": true,
+          "l2_loaded": true,
+          "l2_has_modis_ndii": true,
+          "dem_path": "/home/jp/wfg_exp13_run/data_exp13/cloud_stage/wfg-software-max/cache/F1-Da/dem/camp_2018_dem.npz"
+        },
+        "geo_upgrade_available": true
+      },
+      "primary_sensor_tier": "pass4_geo_m03",
+      "fire_gates": {
+        "G1_invariants": {
+          "pass": true,
+          "max_mass_conservation_rel_err": 6.1841563758518386e-15,
+          "fifo_violations_total": 0,
+          "monotonicity_violations_total": 0,
+          "false_last_exit_lockouts_total": 0,
+          "van_entrapments_total": 0
+        },
+        "G3_safety_and_milp_monotonicity": {
+          "pass": true,
+          "civ_gating_never_increases_entrapment": true,
+          "milp_s4_ge_s3_and_beats_greedy": true
+        },
+        "max_glift_reverse_routing_s": 0.0443
+      },
+      "summary_path": "results_exp13/camp_fire_2018/summary.json",
+      "tiers_overview": {
+        "historical_oracle": {
+          "S1_peak_q": 19968.25,
+          "S3_peak_q": 13971.15,
+          "S4_peak_q": 13971.15,
+          "S1_entrapped": 9981.3,
+          "S2_entrapped": 8331.74,
+          "S3_entrapped": 7204.46,
+          "S4_entrapped": 7204.46,
+          "S4_gate_pass_ticks": 0,
+          "milp_F4_S3": 586,
+          "milp_F4_S4": 606,
+          "greedy_F4_S3": 401,
+          "greedy_F4_S4": 439,
+          "glift_reverse_ms": 42.12,
+          "cut_alerts": 16
+        },
+        "pass4_viirs_polar": {
+          "S1_peak_q": 25249.74,
+          "S3_peak_q": 25249.28,
+          "S4_peak_q": 25249.28,
+          "S1_entrapped": 11918.25,
+          "S2_entrapped": 11749.34,
+          "S3_entrapped": 11975.59,
+          "S4_entrapped": 11975.59,
+          "S4_gate_pass_ticks": 1,
+          "milp_F4_S3": 529,
+          "milp_F4_S4": 530,
+          "greedy_F4_S3": 383,
+          "greedy_F4_S4": 382,
+          "glift_reverse_ms": 30.95,
+          "cut_alerts": 147
+        },
+        "pass4_geo_m03": {
+          "S1_peak_q": 21147.23,
+          "S3_peak_q": 17232.88,
+          "S4_peak_q": 17232.88,
+          "S1_entrapped": 11044.12,
+          "S2_entrapped": 11088.23,
+          "S3_entrapped": 10957.88,
+          "S4_entrapped": 10957.88,
+          "S4_gate_pass_ticks": 0,
+          "milp_F4_S3": 454,
+          "milp_F4_S4": 519,
+          "greedy_F4_S3": 228,
+          "greedy_F4_S4": 219,
+          "glift_reverse_ms": 44.3,
+          "cut_alerts": 81
+        }
+      }
+    },
+    "palisades_2025": {
+      "display_name": "Palisades Fire 2025 (Pacific Palisades / Malibu / Santa Monica, CA)",
+      "region": "CA",
+      "biome": "Coastal chaparral / Santa Ana WUI",
+      "network_stats": {
+        "n_nodes": 15052,
+        "n_edges": 34433,
+        "n_origins": 634,
+        "n_shelters": 8,
+        "n_enumerated_corridors": 6,
+        "n_shared_ctm_cells": 3327,
+        "horizon_s": 43200
+      },
+      "demographics_overlay": {
+        "is_real_data": true,
+        "source": "US Census Bureau ACS 5-Year 2020-2024 + 2020 Decennial (Exp 9 cached overlay)",
+        "file": "data_exp9/palisades_2025/palisades_2025_demographics_mapped.json",
+        "n_origins": 634,
+        "n_shelters": 8,
+        "pop_total": 94757.0,
+        "elderly_65_plus": 22702.0,
+        "disability_pop": 7409.0,
+        "zero_vehicle_households": 1791.0,
+        "occupied_households": 39018.0,
+        "assisted_pickup_demand_residents": 2138
+      },
+      "sensor_provenance": {
+        "viirs_count": 115,
+        "geo_l1_detections": 682,
+        "l2_loaded": true,
+        "geo_upgrade_available": true,
+        "sat_dir": "/home/jp/wfg_exp13_run/data_exp13/sat_cache/palisades_2025"
+      },
+      "primary_sensor_tier": "pass4_geo_m03",
+      "fire_gates": {
+        "G1_invariants": {
+          "pass": true,
+          "max_mass_conservation_rel_err": 5.454572936512686e-14,
+          "fifo_violations_total": 0,
+          "monotonicity_violations_total": 0,
+          "false_last_exit_lockouts_total": 0,
+          "van_entrapments_total": 0
+        },
+        "G3_safety_and_milp_monotonicity": {
+          "pass": true,
+          "civ_gating_never_increases_entrapment": true,
+          "milp_s4_ge_s3_and_beats_greedy": true
+        },
+        "max_glift_reverse_routing_s": 0.04639
+      },
+      "summary_path": "results_exp13/palisades_2025/summary.json",
+      "tiers_overview": {
+        "historical_oracle": {
+          "S1_peak_q": 19173.78,
+          "S3_peak_q": 12246.08,
+          "S4_peak_q": 12246.08,
+          "S1_entrapped": 4408.37,
+          "S2_entrapped": 1770.82,
+          "S3_entrapped": 1615.78,
+          "S4_entrapped": 1615.78,
+          "S4_gate_pass_ticks": 0,
+          "milp_F4_S3": 852,
+          "milp_F4_S4": 855,
+          "greedy_F4_S3": 576,
+          "greedy_F4_S4": 587,
+          "glift_reverse_ms": 46.39,
+          "cut_alerts": 69
+        },
+        "pass4_viirs_polar": {
+          "S1_peak_q": 22375.25,
+          "S3_peak_q": 21303.96,
+          "S4_peak_q": 21303.96,
+          "S1_entrapped": 4684.36,
+          "S2_entrapped": 1836.86,
+          "S3_entrapped": 1871.91,
+          "S4_entrapped": 1871.91,
+          "S4_gate_pass_ticks": 49,
+          "milp_F4_S3": 835,
+          "milp_F4_S4": 847,
+          "greedy_F4_S3": 703,
+          "greedy_F4_S4": 690,
+          "glift_reverse_ms": 33.18,
+          "cut_alerts": 634
+        },
+        "pass4_geo_m03": {
+          "S1_peak_q": 22375.25,
+          "S3_peak_q": 21303.96,
+          "S4_peak_q": 21303.96,
+          "S1_entrapped": 4684.36,
+          "S2_entrapped": 1836.86,
+          "S3_entrapped": 1989.43,
+          "S4_entrapped": 1989.43,
+          "S4_gate_pass_ticks": 36,
+          "milp_F4_S3": 669,
+          "milp_F4_S4": 731,
+          "greedy_F4_S3": 659,
+          "greedy_F4_S4": 643,
+          "glift_reverse_ms": 31.07,
+          "cut_alerts": 634
+        }
+      }
+    },
+    "eaton_2025": {
+      "display_name": "Eaton Fire 2025 (Altadena / Pasadena, CA)",
+      "region": "CA",
+      "biome": "Foothill urban-wildland / Santa Ana WUI",
+      "network_stats": {
+        "n_nodes": 15378,
+        "n_edges": 35395,
+        "n_origins": 1177,
+        "n_shelters": 8,
+        "n_enumerated_corridors": 11,
+        "n_shared_ctm_cells": 5446,
+        "horizon_s": 43200
+      },
+      "demographics_overlay": {
+        "is_real_data": true,
+        "source": "US Census Bureau ACS 5-Year 2020-2024 + 2020 Decennial (Exp 9 cached overlay)",
+        "file": "data_exp9/eaton_2025/eaton_2025_demographics_mapped.json",
+        "n_origins": 1177,
+        "n_shelters": 8,
+        "pop_total": 163247.0,
+        "elderly_65_plus": 32783.0,
+        "disability_pop": 15382.0,
+        "zero_vehicle_households": 2928.0,
+        "occupied_households": 59484.0,
+        "assisted_pickup_demand_residents": 3591
+      },
+      "sensor_provenance": {
+        "viirs_count": 344,
+        "geo_l1_detections": 8751,
+        "l2_loaded": true,
+        "geo_upgrade_available": true,
+        "sat_dir": "/home/jp/wfg_exp13_run/data_exp13/cloud_stage/sat_cache/eaton_2025"
+      },
+      "primary_sensor_tier": "pass4_geo_m03",
+      "fire_gates": {
+        "G1_invariants": {
+          "pass": true,
+          "max_mass_conservation_rel_err": 5.6220132818883784e-14,
+          "fifo_violations_total": 0,
+          "monotonicity_violations_total": 0,
+          "false_last_exit_lockouts_total": 0,
+          "van_entrapments_total": 0
+        },
+        "G3_safety_and_milp_monotonicity": {
+          "pass": false,
+          "civ_gating_never_increases_entrapment": true,
+          "milp_s4_ge_s3_and_beats_greedy": false
+        },
+        "max_glift_reverse_routing_s": 0.10502
+      },
+      "summary_path": "results_exp13/eaton_2025/summary.json",
+      "tiers_overview": {
+        "historical_oracle": {
+          "S1_peak_q": 30176.9,
+          "S3_peak_q": 18939.88,
+          "S4_peak_q": 18939.88,
+          "S1_entrapped": 503.78,
+          "S2_entrapped": 211.19,
+          "S3_entrapped": 211.19,
+          "S4_entrapped": 211.19,
+          "S4_gate_pass_ticks": 0,
+          "milp_F4_S3": 850,
+          "milp_F4_S4": 859,
+          "greedy_F4_S3": 710,
+          "greedy_F4_S4": 716,
+          "glift_reverse_ms": 90.38,
+          "cut_alerts": 1177
+        },
+        "pass4_viirs_polar": {
+          "S1_peak_q": 32485.87,
+          "S3_peak_q": 23944.73,
+          "S4_peak_q": 23944.73,
+          "S1_entrapped": 503.78,
+          "S2_entrapped": 220.04,
+          "S3_entrapped": 174.1,
+          "S4_entrapped": 174.1,
+          "S4_gate_pass_ticks": 0,
+          "milp_F4_S3": 259,
+          "milp_F4_S4": 311,
+          "greedy_F4_S3": 393,
+          "greedy_F4_S4": 419,
+          "glift_reverse_ms": 17.59,
+          "cut_alerts": 1177
+        },
+        "pass4_geo_m03": {
+          "S1_peak_q": 31136.13,
+          "S3_peak_q": 21871.47,
+          "S4_peak_q": 21871.47,
+          "S1_entrapped": 503.78,
+          "S2_entrapped": 212.97,
+          "S3_entrapped": 197.45,
+          "S4_entrapped": 197.45,
+          "S4_gate_pass_ticks": 0,
+          "milp_F4_S3": 420,
+          "milp_F4_S4": 477,
+          "greedy_F4_S3": 386,
+          "greedy_F4_S4": 396,
+          "glift_reverse_ms": 105.02,
+          "cut_alerts": 496
+        }
+      }
+    },
+    "lahaina_2023": {
+      "display_name": "Lahaina Fire 2023 (West Maui, HI)",
+      "region": "HI",
+      "biome": "Tropical C4 non-native grass / downslope wind WUI",
+      "network_stats": {
+        "n_nodes": 3156,
+        "n_edges": 7878,
+        "n_origins": 45,
+        "n_shelters": 15,
+        "n_enumerated_corridors": 1,
+        "n_shared_ctm_cells": 325,
+        "horizon_s": 28800
+      },
+      "demographics_overlay": {
+        "is_real_data": true,
+        "source": "US Census Bureau ACS 2024 5-year (2020-2024) via Census Reporter public API",
+        "acs_vintage": "acs2024_5yr",
+        "n_origins": 45,
+        "n_shelters": 15,
+        "pop_total": 14027.0,
+        "elderly_65_plus": 2858.0,
+        "disability_pop": 1575.0,
+        "zero_vehicle_households": 371.0,
+        "assisted_pickup_demand_residents": 378
+      },
+      "sensor_provenance": {
+        "fsri_anchors": 24,
+        "goes18_l1_detections": 805,
+        "l2_loaded": true,
+        "copdem30_loaded": true,
+        "geo_upgrade_available": true
+      },
+      "primary_sensor_tier": "pass4_geo_m03",
+      "fire_gates": {
+        "G1_invariants": {
+          "pass": true,
+          "max_mass_conservation_rel_err": 1.1663601449239212e-14,
+          "fifo_violations_total": 0,
+          "monotonicity_violations_total": 0,
+          "false_last_exit_lockouts_total": 0,
+          "van_entrapments_total": 0
+        },
+        "G3_safety_and_milp_monotonicity": {
+          "pass": true,
+          "civ_gating_never_increases_entrapment": true,
+          "milp_s4_ge_s3_and_beats_greedy": true
+        },
+        "max_glift_reverse_routing_s": 0.0092
+      },
+      "summary_path": "results_exp13/lahaina_2023/summary.json",
+      "tiers_overview": {
+        "historical_oracle": {
+          "S1_peak_q": 3050.96,
+          "S3_peak_q": 1284.2,
+          "S4_peak_q": 1284.2,
+          "S1_entrapped": 1806.11,
+          "S2_entrapped": 501.83,
+          "S3_entrapped": 322.05,
+          "S4_entrapped": 322.05,
+          "S4_gate_pass_ticks": 0,
+          "milp_F4_S3": 162,
+          "milp_F4_S4": 174,
+          "greedy_F4_S3": 134,
+          "greedy_F4_S4": 160,
+          "glift_reverse_ms": 8.6,
+          "cut_alerts": 35
+        },
+        "pass4_viirs_polar": {
+          "S1_peak_q": 3059.06,
+          "S3_peak_q": 1667.55,
+          "S4_peak_q": 1667.55,
+          "S1_entrapped": 2187.18,
+          "S2_entrapped": 1294.66,
+          "S3_entrapped": 941.02,
+          "S4_entrapped": 941.02,
+          "S4_gate_pass_ticks": 0,
+          "milp_F4_S3": 108,
+          "milp_F4_S4": 110,
+          "greedy_F4_S3": 100,
+          "greedy_F4_S4": 100,
+          "glift_reverse_ms": 9.17,
+          "cut_alerts": 43
+        },
+        "pass4_geo_m03": {
+          "S1_peak_q": 3040.26,
+          "S3_peak_q": 1629.74,
+          "S4_peak_q": 1629.74,
+          "S1_entrapped": 2181.65,
+          "S2_entrapped": 1590.08,
+          "S3_entrapped": 1046.28,
+          "S4_entrapped": 1046.28,
+          "S4_gate_pass_ticks": 0,
+          "milp_F4_S3": 114,
+          "milp_F4_S4": 116,
+          "greedy_F4_S3": 108,
+          "greedy_F4_S4": 110,
+          "glift_reverse_ms": 9.2,
+          "cut_alerts": 45
+        }
+      }
+    },
+    "uiseong_yeongdeok_2025": {
+      "display_name": "Uiseong-Andong & Yeongdeok 2025 (North Gyeongsang, KR)",
+      "region": "KR",
+      "biome": "Temperate mountain Pinus densiflora",
+      "network_stats": {
+        "n_nodes": 23158,
+        "n_edges": 43826,
+        "n_origins": 84,
+        "n_shelters": 12,
+        "n_enumerated_corridors": 3,
+        "n_shared_ctm_cells": 1486,
+        "horizon_s": 28800
+      },
+      "demographics_overlay": {
+        "is_real_data": true,
+        "source": "HRSL Voronoi 2 km + MOIS 65+ elderly counts (wildfireguardian-forecast, read-only)",
+        "file": "wildfireguardian-forecast/research/kcf-defend/population.csv",
+        "n_origins": 84,
+        "n_shelters": 12,
+        "pop_total": 47422.9,
+        "elderly_65_plus": 10388.1,
+        "disability_pop": null,
+        "zero_vehicle_households": null,
+        "occupied_households": null,
+        "assisted_pickup_demand_residents": 1224
+      },
+      "sensor_provenance": {
+        "polar_viirs_sub500m_discs": 325,
+        "m03": {
+          "sat_stack_tier": "M03_0011 [L1*+L2*]",
+          "n_base_discs_viirs_ahi_modis": 1040,
+          "n_l1_gk2a_2min": 20844,
+          "n_total_raw_detections": 21884,
+          "l1_loaded": true,
+          "l2_loaded": true,
+          "vh_default_m": 15.0,
+          "wind_source": "KMA ASOS exact stations 136/276/277/278 (gusts)",
+          "dem_source": "KoreaTerrainDEM (read-only)"
+        },
+        "geo_upgrade_available": true
+      },
+      "primary_sensor_tier": "pass4_geo_m03",
+      "fire_gates": {
+        "G1_invariants": {
+          "pass": true,
+          "max_mass_conservation_rel_err": 2.050769545567447e-14,
+          "fifo_violations_total": 0,
+          "monotonicity_violations_total": 0,
+          "false_last_exit_lockouts_total": 0,
+          "van_entrapments_total": 0
+        },
+        "G3_safety_and_milp_monotonicity": {
+          "pass": true,
+          "civ_gating_never_increases_entrapment": true,
+          "milp_s4_ge_s3_and_beats_greedy": true
+        },
+        "max_glift_reverse_routing_s": 0.08177
+      },
+      "summary_path": "results_exp13/uiseong_yeongdeok_2025/summary.json",
+      "tiers_overview": {
+        "historical_oracle": {
+          "S1_peak_q": 7369.17,
+          "S3_peak_q": 5484.81,
+          "S4_peak_q": 5484.81,
+          "S1_entrapped": 878.2,
+          "S2_entrapped": 558.86,
+          "S3_entrapped": 526.05,
+          "S4_entrapped": 526.05,
+          "S4_gate_pass_ticks": 0,
+          "milp_F4_S3": 384,
+          "milp_F4_S4": 411,
+          "greedy_F4_S3": 311,
+          "greedy_F4_S4": 370,
+          "glift_reverse_ms": 47.92,
+          "cut_alerts": 39
+        },
+        "pass4_viirs_polar": {
+          "S1_peak_q": 7368.92,
+          "S3_peak_q": 5441.29,
+          "S4_peak_q": 5441.29,
+          "S1_entrapped": 900.65,
+          "S2_entrapped": 533.17,
+          "S3_entrapped": 640.15,
+          "S4_entrapped": 640.15,
+          "S4_gate_pass_ticks": 36,
+          "milp_F4_S3": 384,
+          "milp_F4_S4": 412,
+          "greedy_F4_S3": 370,
+          "greedy_F4_S4": 298,
+          "glift_reverse_ms": 81.77,
+          "cut_alerts": 42
+        },
+        "pass4_geo_m03": {
+          "S1_peak_q": 7317.78,
+          "S3_peak_q": 5397.69,
+          "S4_peak_q": 5397.69,
+          "S1_entrapped": 900.65,
+          "S2_entrapped": 836.21,
+          "S3_entrapped": 513.85,
+          "S4_entrapped": 513.85,
+          "S4_gate_pass_ticks": 0,
+          "milp_F4_S3": 242,
+          "milp_F4_S4": 259,
+          "greedy_F4_S3": 232,
+          "greedy_F4_S4": 229,
+          "glift_reverse_ms": 64.48,
+          "cut_alerts": 51
+        }
+      }
+    },
+    "uljin_samcheok_2022": {
+      "display_name": "Uljin-Samcheok 2022 (incl. Okgye-Donghae Corridor, KR)",
+      "region": "KR",
+      "biome": "Coastal mountain Pinus densiflora",
+      "network_stats": {
+        "n_nodes": 2454,
+        "n_edges": 3655,
+        "n_origins": 64,
+        "n_shelters": 5,
+        "n_enumerated_corridors": 2,
+        "n_shared_ctm_cells": 1103,
+        "horizon_s": 86400
+      },
+      "demographics_overlay": {
+        "is_real_data": false,
+        "status": "published_summary_pending_kosis_csv",
+        "source": "Published MOIS eup/myeon/dong summary totals (pending machine-readable KOSIS CSV; see NEEDS.md)",
+        "n_origins": 64,
+        "n_shelters": 5,
+        "pop_total": 45464.0,
+        "elderly_65_plus": null,
+        "disability_pop": null,
+        "zero_vehicle_households": null,
+        "occupied_households": null,
+        "assisted_pickup_demand_residents": 1104
+      },
+      "sensor_provenance": {
+        "viirs_375m_count": 2048,
+        "kfs_ignitions": 2,
+        "gk2a_l1_detections": 0,
+        "l2_loaded": true,
+        "copdem30_loaded": true,
+        "geo_upgrade_available": true,
+        "sat_dir": "/home/jp/wfg_exp13_run/data_exp13/sat_cache/uljin_samcheok_2022"
+      },
+      "primary_sensor_tier": "pass4_geo_m03",
+      "fire_gates": {
+        "G1_invariants": {
+          "pass": true,
+          "max_mass_conservation_rel_err": 8.028329693071215e-15,
+          "fifo_violations_total": 0,
+          "monotonicity_violations_total": 0,
+          "false_last_exit_lockouts_total": 0,
+          "van_entrapments_total": 0
+        },
+        "G3_safety_and_milp_monotonicity": {
+          "pass": true,
+          "civ_gating_never_increases_entrapment": true,
+          "milp_s4_ge_s3_and_beats_greedy": true
+        },
+        "max_glift_reverse_routing_s": 0.00602
+      },
+      "summary_path": "results_exp13/uljin_samcheok_2022/summary.json",
+      "tiers_overview": {
+        "historical_oracle": {
+          "S1_peak_q": 12656.65,
+          "S3_peak_q": 9855.99,
+          "S4_peak_q": 9855.99,
+          "S1_entrapped": 0.0,
+          "S2_entrapped": 585.5,
+          "S3_entrapped": 4.18,
+          "S4_entrapped": 4.18,
+          "S4_gate_pass_ticks": 0,
+          "milp_F4_S3": 765,
+          "milp_F4_S4": 785,
+          "greedy_F4_S3": 424,
+          "greedy_F4_S4": 424,
+          "glift_reverse_ms": 4.71,
+          "cut_alerts": 9
+        },
+        "pass4_viirs_polar": {
+          "S1_peak_q": 12783.59,
+          "S3_peak_q": 10151.12,
+          "S4_peak_q": 10151.12,
+          "S1_entrapped": 697.35,
+          "S2_entrapped": 602.01,
+          "S3_entrapped": 0.02,
+          "S4_entrapped": 0.02,
+          "S4_gate_pass_ticks": 129,
+          "milp_F4_S3": 650,
+          "milp_F4_S4": 693,
+          "greedy_F4_S3": 344,
+          "greedy_F4_S4": 344,
+          "glift_reverse_ms": 5.79,
+          "cut_alerts": 37
+        },
+        "pass4_geo_m03": {
+          "S1_peak_q": 12773.45,
+          "S3_peak_q": 10105.05,
+          "S4_peak_q": 10105.05,
+          "S1_entrapped": 1023.46,
+          "S2_entrapped": 607.14,
+          "S3_entrapped": 0.0,
+          "S4_entrapped": 0.0,
+          "S4_gate_pass_ticks": 129,
+          "milp_F4_S3": 672,
+          "milp_F4_S4": 672,
+          "greedy_F4_S3": 344,
+          "greedy_F4_S4": 344,
+          "glift_reverse_ms": 6.02,
+          "cut_alerts": 50
+        }
+      }
+    },
+    "gangneung_2023": {
+      "display_name": "Gangneung 2023 (Nangok-dong / Gyeongpo, KR)",
+      "region": "KR",
+      "biome": "Coastal pine / wind-driven urban interface",
+      "network_stats": {
+        "n_nodes": 1591,
+        "n_edges": 3033,
+        "n_origins": 71,
+        "n_shelters": 5,
+        "n_enumerated_corridors": 5,
+        "n_shared_ctm_cells": 325,
+        "horizon_s": 28800
+      },
+      "demographics_overlay": {
+        "is_real_data": false,
+        "status": "published_summary_pending_kosis_csv",
+        "source": "Published MOIS eup/myeon/dong summary totals (pending machine-readable KOSIS CSV; see NEEDS.md)",
+        "n_origins": 71,
+        "n_shelters": 5,
+        "pop_total": 15592.0,
+        "elderly_65_plus": null,
+        "disability_pop": null,
+        "zero_vehicle_households": null,
+        "occupied_households": null,
+        "assisted_pickup_demand_residents": 400
+      },
+      "sensor_provenance": {
+        "viirs_375m_count": 11,
+        "kfs_ignitions": 1,
+        "gk2a_l1_detections": 187,
+        "l2_loaded": true,
+        "copdem30_loaded": true,
+        "geo_upgrade_available": true,
+        "sat_dir": "/home/jp/wfg_exp13_run/data_exp13/sat_cache/gangneung_2023"
+      },
+      "primary_sensor_tier": "pass4_geo_m03",
+      "fire_gates": {
+        "G1_invariants": {
+          "pass": true,
+          "max_mass_conservation_rel_err": 2.4088243039451845e-14,
+          "fifo_violations_total": 0,
+          "monotonicity_violations_total": 0,
+          "false_last_exit_lockouts_total": 0,
+          "van_entrapments_total": 0
+        },
+        "G3_safety_and_milp_monotonicity": {
+          "pass": true,
+          "civ_gating_never_increases_entrapment": true,
+          "milp_s4_ge_s3_and_beats_greedy": true
+        },
+        "max_glift_reverse_routing_s": 0.005
+      },
+      "summary_path": "results_exp13/gangneung_2023/summary.json",
+      "tiers_overview": {
+        "historical_oracle": {
+          "S1_peak_q": 3487.87,
+          "S3_peak_q": 892.67,
+          "S4_peak_q": 892.67,
+          "S1_entrapped": 345.27,
+          "S2_entrapped": 0.0,
+          "S3_entrapped": 0.0,
+          "S4_entrapped": 0.0,
+          "S4_gate_pass_ticks": 83,
+          "milp_F4_S3": 330,
+          "milp_F4_S4": 330,
+          "greedy_F4_S3": 83,
+          "greedy_F4_S4": 330,
+          "glift_reverse_ms": 5.0,
+          "cut_alerts": 14
+        },
+        "pass4_viirs_polar": {
+          "S1_peak_q": 3653.03,
+          "S3_peak_q": 1771.65,
+          "S4_peak_q": 1771.65,
+          "S1_entrapped": 345.27,
+          "S2_entrapped": 140.07,
+          "S3_entrapped": 0.0,
+          "S4_entrapped": 0.0,
+          "S4_gate_pass_ticks": 65,
+          "milp_F4_S3": 91,
+          "milp_F4_S4": 91,
+          "greedy_F4_S3": 89,
+          "greedy_F4_S4": 87,
+          "glift_reverse_ms": 4.51,
+          "cut_alerts": 71
+        },
+        "pass4_geo_m03": {
+          "S1_peak_q": 3847.19,
+          "S3_peak_q": 2049.6,
+          "S4_peak_q": 2049.6,
+          "S1_entrapped": 520.36,
+          "S2_entrapped": 0.0,
+          "S3_entrapped": 0.0,
+          "S4_entrapped": 0.0,
+          "S4_gate_pass_ticks": 29,
+          "milp_F4_S3": 173,
+          "milp_F4_S4": 198,
+          "greedy_F4_S3": 149,
+          "greedy_F4_S4": 174,
+          "glift_reverse_ms": 4.41,
+          "cut_alerts": 71
+        }
+      }
+    }
+  }
+}

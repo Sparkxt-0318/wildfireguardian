@@ -1,0 +1,65 @@
+{
+  "source": "US Census Bureau ACS 2024 5-year (2020-2024) via Census Reporter public API",
+  "vintage": "acs2024_5yr",
+  "release": {
+    "id": "acs2024_5yr",
+    "name": "ACS 2024 5-year",
+    "years": "2020-2024"
+  },
+  "retrieved_utc": "2026-12-19T00:25:40Z",
+  "n_batches": 1,
+  "n_tracts_requested": 5,
+  "n_tracts_returned": 5,
+  "tracts": {
+    "15009031402": {
+      "geoid": "15009031402",
+      "name": "Census Tract 314.02, Maui, HI",
+      "pop_total": 2599,
+      "elderly_65_plus": 419,
+      "disability_pop": 232,
+      "disability_universe": 2599,
+      "occupied_households": 754,
+      "zero_vehicle_households": 4
+    },
+    "15009031404": {
+      "geoid": "15009031404",
+      "name": "Census Tract 314.04, Maui, HI",
+      "pop_total": 2178,
+      "elderly_65_plus": 509,
+      "disability_pop": 182,
+      "disability_universe": 2170,
+      "occupied_households": 907,
+      "zero_vehicle_households": 101
+    },
+    "15009031405": {
+      "geoid": "15009031405",
+      "name": "Census Tract 314.05, Maui, HI",
+      "pop_total": 5385,
+      "elderly_65_plus": 938,
+      "disability_pop": 671,
+      "disability_universe": 5385,
+      "occupied_households": 1299,
+      "zero_vehicle_households": 129
+    },
+    "15009031503": {
+      "geoid": "15009031503",
+      "name": "Census Tract 315.03, Maui, HI",
+      "pop_total": 2906,
+      "elderly_65_plus": 704,
+      "disability_pop": 388,
+      "disability_universe": 2857,
+      "occupied_households": 1279,
+      "zero_vehicle_households": 119
+    },
+    "15009032000": {
+      "geoid": "15009032000",
+      "name": "Census Tract 320, Maui, HI",
+      "pop_total": 959,
+      "elderly_65_plus": 288,
+      "disability_pop": 102,
+      "disability_universe": 955,
+      "occupied_households": 426,
+      "zero_vehicle_households": 18
+    }
+  }
+}

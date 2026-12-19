@@ -16,12 +16,15 @@ from __future__ import annotations
 
 import ast
 import subprocess
+import sys
 from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 from src.corridor_lift_router import CorridorLiftConfig
 from src.dynamic_router import RouterConfig
-
-ROOT = Path(__file__).resolve().parent.parent
 
 FORBIDDEN_LAYER12_MODULES = frozenset({
     "pass4",

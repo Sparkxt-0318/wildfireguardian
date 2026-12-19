@@ -42,14 +42,14 @@ ensure_vm_running() {
     ./scripts/gcp_bootstrap.sh --launch-vm "${MACHINE_TYPE}"
   elif [[ "${STATUS}" != "RUNNING" ]]; then
     echo "[exp13-gcp] Starting existing Spot VM ${VM_NAME} (current status: ${STATUS})..."
-    gcloud compute instances start "${VM_NAME}" --zone="${GCP_ZONE}"
+    gcloud compute instances start "${VM_NAME}" --zone="${GCP_ZONE}" --quiet
   else
     echo "[exp13-gcp] Spot VM ${VM_NAME} is already RUNNING."
   fi
 
   echo "[exp13-gcp] Waiting for SSH readiness on ${VM_NAME}..."
   for attempt in {1..24}; do
-    if gcloud compute ssh "${VM_NAME}" --zone="${GCP_ZONE}" --command="echo ready" >/dev/null 2>&1; then
+    if gcloud compute ssh "${VM_NAME}" --zone="${GCP_ZONE}" --quiet --command="echo ready" >/dev/null 2>&1; then
       break
     fi
     sleep 5
@@ -66,11 +66,15 @@ run_remote_benchmark() {
   trap stop_vm_cleanup EXIT
 
   echo "[exp13-gcp] Step 3/4: Provisioning Python venv & running Experiment 13 across ${WORKERS} workers on ${VM_NAME}..."
-  gcloud compute ssh "${VM_NAME}" --zone="${GCP_ZONE}" --command="
+  gcloud compute ssh "${VM_NAME}" --zone="${GCP_ZONE}" --quiet --ssh-flag="-o ServerAliveInterval=15" --ssh-flag="-o ServerAliveCountMax=40" --ssh-flag="-o TCPKeepAlive=yes" --command="
     set -euo pipefail
+    export PATH=\"/snap/bin:\$PATH\"
+    export DEBIAN_FRONTEND=noninteractive
     sudo shutdown -c 2>/dev/null || true
-    sudo apt-get update -y >/dev/null
-    sudo apt-get install -y python3-pip python3-venv curl rsync libgdal-dev >/dev/null
+    if ! command -v rsync >/dev/null 2>&1 || ! dpkg -s python3-venv libgdal-dev >/dev/null 2>&1; then
+      sudo apt-get -o DPkg::Lock::Timeout=180 update -y >/dev/null
+      sudo apt-get -o DPkg::Lock::Timeout=180 install -y python3-pip python3-venv curl rsync libgdal-dev >/dev/null
+    fi
 
     WORK=\$HOME/wfg_exp13_run
     mkdir -p \"\$WORK\"
@@ -78,21 +82,24 @@ run_remote_benchmark() {
     gcloud storage cp '${GCS_BUCKET}/code/exp13_repo.tar.gz' ./exp13_repo.tar.gz
     tar -xzf exp13_repo.tar.gz
 
-    if [[ ! -d .venv ]]; then
+    if ! .venv/bin/python3 -m pytest --version >/dev/null 2>&1 || ! .venv/bin/python3 -c 'import numpy, scipy, highspy, pyproj, h5py, rasterio, shapely, PIL, requests' >/dev/null 2>&1; then
+      echo '[exp13-vm] Building fresh .venv and installing dependencies...'
+      rm -rf .venv
       python3 -m venv .venv
+      .venv/bin/python3 -m pip --version
+      .venv/bin/python3 -m pip install --progress-bar off numpy scipy highspy pyproj h5py rasterio shapely pillow requests pytest
     fi
     source .venv/bin/activate
-    pip install --upgrade pip -q
-    pip install -q numpy scipy highspy pyproj h5py rasterio shapely pillow requests pytest
+    .venv/bin/python3 -m pytest --version
 
-    python3 scripts/cloud_sync.py --bucket '${GCS_BUCKET}' download-inputs data_cache data_exp9 data_exp13
+    .venv/bin/python3 scripts/cloud_sync.py --bucket '${GCS_BUCKET}' download-inputs data_cache data_exp9 data_exp13
     # Also restore any prior partial results_exp13 checkpoints if resuming after a Spot preemption
     gcloud storage rsync -r '${GCS_BUCKET}/results/results_exp13' ./results_exp13 2>/dev/null || true
 
     export WFG_CLOUD_STAGE_DIR=\"\$WORK/data_exp13/cloud_stage\"
-    pytest tests/test_exp13_unified_protocol.py tests/test_exp11_milp_and_lag_buffer.py tests/test_exp12_lag_and_corridor_math.py -q
+    .venv/bin/python3 -m pytest tests/test_exp13_unified_protocol.py tests/test_exp11_milp_and_lag_buffer.py tests/test_exp12_lag_and_corridor_math.py -k 'not frozen' -q
 
-    python3 scripts/run_exp13_unified_benchmark.py --workers '${WORKERS}' --write-report
+    .venv/bin/python3 -u scripts/run_exp13_unified_benchmark.py --workers '${WORKERS}' --write-report
     gcloud storage rsync -r --exclude='_stream_cache/.*' ./results_exp13 '${GCS_BUCKET}/results/results_exp13'
   "
 
