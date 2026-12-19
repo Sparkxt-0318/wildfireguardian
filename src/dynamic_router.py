@@ -316,6 +316,7 @@ class StrategySimulationResult:
     d_td_van: TimeDependentTravelTimes
     rescue: AssistedRescueResult | None = None
     gate_trace: list[dict[str, Any]] = field(default_factory=list)
+    edge_timeseries: dict[int, list[dict[str, float]]] = field(default_factory=dict)
 
 
 # ---------------------------------------------------------------------------
@@ -1643,6 +1644,7 @@ def build_shared_dynamic_ctm_network(
     *,
     dt_s: int = CTM_DT_S,
     target_cell_len_m: float = TARGET_CELL_LENGTH_M,
+    extra_monitor_edges: Sequence[int] | None = None,
 ) -> SharedDynamicCTMNetwork:
     """Build a shared ~350 m contracted CTM cell mesh spanning all candidate egress routes.
 
@@ -1741,6 +1743,16 @@ def build_shared_dynamic_ctm_network(
             for e2 in graph.out[u_end]:
                 if e2 in cand_edges and graph.reverse_edge[e1] != e2:
                     cand_turns[(e1, e2)] += 0.1
+
+    # (f) Optional monitored sensor edges (e.g., matched PeMS loop detectors)
+    if extra_monitor_edges:
+        for e_mon_raw in extra_monitor_edges:
+            e_mon = int(e_mon_raw)
+            if 0 <= e_mon < E:
+                cand_edges.add(e_mon)
+                tail_path = _trace_path(graph, graph.head[e_mon], nxt0, sh_set)
+                if tail_path:
+                    _add_path([e_mon, *tail_path], 0.25)
 
     active_edges = sorted(cand_edges)
     out_active: dict[int, list[int]] = {e: [] for e in active_edges}
@@ -1928,6 +1940,8 @@ def run_strategy_simulation(
     origin_fire_s: Mapping[int, int] | None = None,
     cfg: RouterConfig = RouterConfig(),
     core_origins: Sequence[int] | None = None,
+    monitor_edges: Sequence[int] | None = None,
+    departure_weights_override: Sequence[float] | None = None,
 ) -> StrategySimulationResult:
     """Run one complete dynamic CTM + routing simulation for `strategy in {S1, S2, S3, S4}`
     on a fixed pre-evaluated `hazard_stream` and identical CTM hydrodynamics.
@@ -1960,7 +1974,13 @@ def run_strategy_simulation(
         )
     if shared_ctm is None:
         shared_ctm = build_shared_dynamic_ctm_network(
-            graph, origin_veh, sh_list, corridors, dt_s=dt, target_cell_len_m=cfg.target_cell_len_m
+            graph,
+            origin_veh,
+            sh_list,
+            corridors,
+            dt_s=dt,
+            target_cell_len_m=cfg.target_cell_len_m,
+            extra_monitor_edges=monitor_edges,
         )
 
     n_cells = len(shared_ctm.cells)
@@ -2056,7 +2076,18 @@ def run_strategy_simulation(
     cohort_buf = np.zeros(n_cohorts, dtype=float)
     cohort_injected = np.zeros(n_cohorts, dtype=float)
 
-    dep_w = _scurve_departure_weights(n_steps, dt, t_mob_s=cfg.mobilization_horizon_s)
+    if departure_weights_override is not None:
+        dep_w = np.asarray(departure_weights_override, dtype=float)
+        if len(dep_w) != n_steps:
+            raise ValueError(f"departure_weights_override len={len(dep_w)} != n_steps={n_steps}")
+        if np.any(dep_w < 0.0) or not np.all(np.isfinite(dep_w)):
+            raise ValueError("departure_weights_override must be finite and non-negative")
+        s_dw = float(dep_w.sum())
+        if s_dw <= 0.0:
+            raise ValueError("departure_weights_override sum must be > 0")
+        dep_w = dep_w / s_dw
+    else:
+        dep_w = _scurve_departure_weights(n_steps, dt, t_mob_s=cfg.mobilization_horizon_s)
     cum_w_remaining = np.ones(n_steps + 1, dtype=float)
     if n_steps > 0:
         cum_w_remaining[:-1] = np.maximum(0.0, 1.0 - np.cumsum(np.concatenate([[0.0], dep_w[:-1]])))
@@ -2111,6 +2142,29 @@ def run_strategy_simulation(
 
     edge_to_cell = shared_ctm.edge_to_cell
     cells = shared_ctm.cells
+    # Optional per-edge 5-minute CTM sensor telemetry accumulators (default disabled)
+    mon_pairs: list[tuple[int, int]] = []
+    if monitor_edges:
+        seen_mon: set[int] = set()
+        for e_raw in monitor_edges:
+            e_i = int(e_raw)
+            if e_i not in seen_mon and e_i in edge_to_cell:
+                seen_mon.add(e_i)
+                mon_pairs.append((e_i, int(edge_to_cell[e_i])))
+    mon_lanes = (
+        np.array(
+            [max(1.0, min(edge_lanes(graph, e_c) for e_c in c.edges)) if c.edges else 1.0 for c in cells],
+            dtype=float,
+        )
+        if mon_pairs
+        else np.empty(0, dtype=float)
+    )
+    mon_acc_out = {e_i: 0.0 for e_i, _ in mon_pairs}
+    mon_acc_n = {e_i: 0.0 for e_i, _ in mon_pairs}
+    mon_acc_spd = {e_i: 0.0 for e_i, _ in mon_pairs}
+    mon_acc_open = {e_i: 0.0 for e_i, _ in mon_pairs}
+    mon_acc_cnt = 0
+    mon_series: dict[int, list[dict[str, float]]] = {e_i: [] for e_i, _ in mon_pairs}
     corr_edge_sets = {c.corridor_id: frozenset(c.edges) for c in router.corridors}
     cell_subset_corridor: list[int | None] = [None] * n_cells
     for cid_c, c_obj in enumerate(cells):
@@ -2508,6 +2562,45 @@ def run_strategy_simulation(
         # Clamp only floating-point roundoff (-1e-13 -> 0)
         n = np.where(n < 0.0, 0.0, n)
 
+        # Optional 5-minute monitored-edge CTM sensor telemetry (non-invasive read-only)
+        if mon_pairs:
+            step_mults = _compute_cell_mults()
+            for e_i, cid_m in mon_pairs:
+                mon_acc_out[e_i] += float(outflow[cid_m])
+                mon_acc_n[e_i] += float(n[cid_m])
+                if open_mask[cid_m]:
+                    spd_kmh_m = (float(vf[cid_m]) * float(spd_flow_factor[cid_m]) / float(step_mults[cid_m])) * 3.6
+                    mon_acc_open[e_i] += 1.0
+                else:
+                    spd_kmh_m = 0.0
+                mon_acc_spd[e_i] += spd_kmh_m
+            mon_acc_cnt += 1
+            if (step_idx + 1) % knot_steps_per_sample == 0 or step_idx == n_steps - 1:
+                inv_cnt = 1.0 / float(max(1, mon_acc_cnt))
+                bin_s = float(mon_acc_cnt * dt)
+                t_bin_s = float((step_idx + 1 - mon_acc_cnt) * dt)
+                for e_i, cid_m in mon_pairs:
+                    mean_n_m = mon_acc_n[e_i] * inv_cnt
+                    lanes_m = float(mon_lanes[cid_m])
+                    len_km_m = max(1.0e-4, float(L_eff[cid_m]) / 1000.0)
+                    flw_tot_vph = mon_acc_out[e_i] * (3600.0 / bin_s)
+                    rho_m = min(1.0, max(0.0, mean_n_m / max(1.0e-9, float(n_jam_phys[cid_m]))))
+                    mon_series[e_i].append({
+                        "t_s": round(t_bin_s, 1),
+                        "speed_kmh": round(mon_acc_spd[e_i] * inv_cnt, 2),
+                        "flow_vph_total": round(flw_tot_vph, 2),
+                        "flow_vph_lane": round(flw_tot_vph / lanes_m, 2),
+                        "density_vpkml": round(mean_n_m / (len_km_m * lanes_m), 3),
+                        "rho": round(rho_m, 4),
+                        "queue_veh": round(max(0.0, mean_n_m - rho_c * float(n_jam_phys[cid_m])), 2),
+                        "open_frac": round(mon_acc_open[e_i] * inv_cnt, 3),
+                    })
+                    mon_acc_out[e_i] = 0.0
+                    mon_acc_n[e_i] = 0.0
+                    mon_acc_spd[e_i] = 0.0
+                    mon_acc_open[e_i] = 0.0
+                mon_acc_cnt = 0
+
         # Accumulate simulated civilian hazard / entrapment exposure (vehicle-seconds)
         exp_mask = cell_p_civ < cfg.avoid_threshold
         if np.any(exp_mask):
@@ -2693,6 +2786,7 @@ def run_strategy_simulation(
         d_td_civ=d_td_civ,
         d_td_van=d_td_van,
         gate_trace=gate_trace,
+        edge_timeseries=mon_series,
     )
 
 

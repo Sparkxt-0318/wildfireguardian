@@ -1,0 +1,183 @@
+{
+  "schema_version": "exp14.carr_survey_validation.v1",
+  "generated_utc": "2026-12-19T10:20:29Z",
+  "source": "Zenodo 4408243 (Wong, Walker & Shaheen 2021, Wong_Carr_Wildfire_Dataset.csv)",
+  "n_total_respondents": 647,
+  "n_evacuees_mode_reported": 485,
+  "departure_delay_empirical": {
+    "n_paired_order_and_departure": 326,
+    "n_pre_order_shadow_evacuees": 62,
+    "pre_order_shadow_share": 0.1902,
+    "n_post_order_0_to_12h": 249,
+    "post_order_0_12h_p50_h": 0.0,
+    "post_order_0_12h_p75_h": 1.0,
+    "post_order_0_12h_p90_h": 6.2,
+    "post_order_0_12h_mean_h": 1.59,
+    "empirical_pdf_hourly_0_to_12h": [
+      0.5984,
+      0.1687,
+      0.0482,
+      0.0321,
+      0.0321,
+      0.008,
+      0.012,
+      0.012,
+      0.0161,
+      0.0161,
+      0.0161,
+      0.0402
+    ],
+    "empirical_cdf_by_hour": {
+      "<= 1h": 0.5984,
+      "<= 2h": 0.7671,
+      "<= 3h": 0.8153,
+      "<= 4h": 0.8474,
+      "<= 5h": 0.8795,
+      "<= 6h": 0.8876,
+      "<= 7h": 0.8996,
+      "<= 8h": 0.9116,
+      "<= 9h": 0.9277,
+      "<= 10h": 0.9438,
+      "<= 11h": 0.9598,
+      "<= 12h": 1.0
+    },
+    "scurve_mobilization_comparison": {
+      "t_mob_1800s": {
+        "t_mob_s": 1800,
+        "ks_max_abs_diff": 0.4016,
+        "cdf_rmse": 0.1653,
+        "scurve_cdf_1h_to_6h": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "t_mob_3600s": {
+        "t_mob_s": 3600,
+        "ks_max_abs_diff": 0.4016,
+        "cdf_rmse": 0.1653,
+        "scurve_cdf_1h_to_6h": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "t_mob_5400s": {
+        "t_mob_s": 5400,
+        "ks_max_abs_diff": 0.329,
+        "cdf_rmse": 0.1514,
+        "scurve_cdf_1h_to_6h": [
+          0.9274,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "t_mob_7200s": {
+        "t_mob_s": 7200,
+        "ks_max_abs_diff": 0.2329,
+        "cdf_rmse": 0.1266,
+        "scurve_cdf_1h_to_6h": [
+          0.7589,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "t_mob_10800s": {
+        "t_mob_s": 10800,
+        "ks_max_abs_diff": 0.1847,
+        "cdf_rmse": 0.117,
+        "scurve_cdf_1h_to_6h": [
+          0.4368,
+          0.9274,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "best_matching_scurve": {
+      "t_mob_s": 10800,
+      "ks_max_abs_diff": 0.1847,
+      "cdf_rmse": 0.117,
+      "scurve_cdf_1h_to_6h": [
+        0.4368,
+        0.9274,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "route_class_shares": {
+    "highways": {
+      "n": 441,
+      "mean_pct": 46.46,
+      "median_pct": 50.0
+    },
+    "major_local_roads": {
+      "n": 441,
+      "mean_pct": 29.15,
+      "median_pct": 20.0
+    },
+    "minor_local_roads": {
+      "n": 441,
+      "mean_pct": 16.78,
+      "median_pct": 10.0
+    },
+    "rural_roads": {
+      "n": 441,
+      "mean_pct": 7.61,
+      "median_pct": 0.0
+    }
+  },
+  "gps_navigation_compliance": {
+    "n": 440,
+    "did_not_use_count": 384,
+    "did_not_use_share": 0.8727,
+    "frequently_followed_count": 34,
+    "frequently_followed_share": 0.0773,
+    "rarely_followed_count": 22,
+    "rarely_followed_share": 0.05,
+    "behavioral_implication": "87.3% did not use smartphone/GPS routing; validates unguided S1 static familiar routing as the empirical baseline and motivates partial-compliance sweeps (p < 1.0)."
+  },
+  "vehicle_and_occupancy": {
+    "n": 485,
+    "personal_vehicle_share": 0.9361,
+    "one_vehicle_share": 0.3546,
+    "two_vehicle_share": 0.4186,
+    "gt_two_vehicle_share": 0.1629,
+    "non_personal_or_assisted_share": 0.0639,
+    "mean_vehicles_per_evac_hh": 1.795,
+    "empirical_residents_per_vehicle_mean": 1.713,
+    "empirical_residents_per_vehicle_median": 1.5
+  },
+  "vulnerability_and_shared_assistance": {
+    "hh_with_65_plus_share": 0.3293,
+    "hh_with_disability_share": 0.197,
+    "n_shared_transport_resp": 335,
+    "provided_non_hh_ride_during_evac_share": 0.1851,
+    "offered_or_provided_non_hh_ride_share": 0.4149
+  },
+  "self_reported_evacuation_duration_h": {
+    "n": 414,
+    "p25": 0.75,
+    "p50": 1.5,
+    "p75": 3.0,
+    "p90": 5.0,
+    "mean": 2.38
+  }
+}

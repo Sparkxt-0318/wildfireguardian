@@ -1,0 +1,485 @@
+{
+  "source": "US Census Bureau ACS 2024 5-year (2020-2024) via Census Reporter public API",
+  "vintage": "acs2024_5yr",
+  "release": {
+    "id": "acs2024_5yr",
+    "name": "ACS 2024 5-year",
+    "years": "2020-2024"
+  },
+  "retrieved_utc": "2026-12-19T09:41:53Z",
+  "n_batches": 2,
+  "n_tracts_requested": 47,
+  "n_tracts_returned": 47,
+  "tracts": {
+    "06059032011": {
+      "geoid": "06059032011",
+      "name": "Census Tract 320.11, Orange, CA",
+      "pop_total": 1759,
+      "elderly_65_plus": 284,
+      "disability_pop": 104,
+      "disability_universe": 1759,
+      "occupied_households": 654,
+      "zero_vehicle_households": 9
+    },
+    "06059032028": {
+      "geoid": "06059032028",
+      "name": "Census Tract 320.28, Orange, CA",
+      "pop_total": 4230,
+      "elderly_65_plus": 339,
+      "disability_pop": 184,
+      "disability_universe": 4230,
+      "occupied_households": 1481,
+      "zero_vehicle_households": 36
+    },
+    "06059032031": {
+      "geoid": "06059032031",
+      "name": "Census Tract 320.31, Orange, CA",
+      "pop_total": 3265,
+      "elderly_65_plus": 717,
+      "disability_pop": 295,
+      "disability_universe": 3265,
+      "occupied_households": 1155,
+      "zero_vehicle_households": 59
+    },
+    "06059032032": {
+      "geoid": "06059032032",
+      "name": "Census Tract 320.32, Orange, CA",
+      "pop_total": 2732,
+      "elderly_65_plus": 698,
+      "disability_pop": 271,
+      "disability_universe": 2716,
+      "occupied_households": 1001,
+      "zero_vehicle_households": 130
+    },
+    "06059032035": {
+      "geoid": "06059032035",
+      "name": "Census Tract 320.35, Orange, CA",
+      "pop_total": 2221,
+      "elderly_65_plus": 740,
+      "disability_pop": 311,
+      "disability_universe": 2209,
+      "occupied_households": 899,
+      "zero_vehicle_households": 21
+    },
+    "06059032037": {
+      "geoid": "06059032037",
+      "name": "Census Tract 320.37, Orange, CA",
+      "pop_total": 5737,
+      "elderly_65_plus": 2907,
+      "disability_pop": 1038,
+      "disability_universe": 5737,
+      "occupied_households": 2532,
+      "zero_vehicle_households": 11
+    },
+    "06059052408": {
+      "geoid": "06059052408",
+      "name": "Census Tract 524.08, Orange, CA",
+      "pop_total": 5420,
+      "elderly_65_plus": 1352,
+      "disability_pop": 454,
+      "disability_universe": 5420,
+      "occupied_households": 1872,
+      "zero_vehicle_households": 53
+    },
+    "06059052410": {
+      "geoid": "06059052410",
+      "name": "Census Tract 524.10, Orange, CA",
+      "pop_total": 5010,
+      "elderly_65_plus": 1147,
+      "disability_pop": 617,
+      "disability_universe": 5001,
+      "occupied_households": 1926,
+      "zero_vehicle_households": 115
+    },
+    "06059052411": {
+      "geoid": "06059052411",
+      "name": "Census Tract 524.11, Orange, CA",
+      "pop_total": 5126,
+      "elderly_65_plus": 823,
+      "disability_pop": 540,
+      "disability_universe": 5107,
+      "occupied_households": 1402,
+      "zero_vehicle_households": 12
+    },
+    "06059052416": {
+      "geoid": "06059052416",
+      "name": "Census Tract 524.16, Orange, CA",
+      "pop_total": 4282,
+      "elderly_65_plus": 516,
+      "disability_pop": 382,
+      "disability_universe": 4276,
+      "occupied_households": 1320,
+      "zero_vehicle_households": 0
+    },
+    "06059052422": {
+      "geoid": "06059052422",
+      "name": "Census Tract 524.22, Orange, CA",
+      "pop_total": 12295,
+      "elderly_65_plus": 1122,
+      "disability_pop": 674,
+      "disability_universe": 12274,
+      "occupied_households": 4059,
+      "zero_vehicle_households": 175
+    },
+    "06059052423": {
+      "geoid": "06059052423",
+      "name": "Census Tract 524.23, Orange, CA",
+      "pop_total": 5944,
+      "elderly_65_plus": 934,
+      "disability_pop": 422,
+      "disability_universe": 5944,
+      "occupied_households": 2119,
+      "zero_vehicle_households": 11
+    },
+    "06059052427": {
+      "geoid": "06059052427",
+      "name": "Census Tract 524.27, Orange, CA",
+      "pop_total": 4957,
+      "elderly_65_plus": 472,
+      "disability_pop": 254,
+      "disability_universe": 4941,
+      "occupied_households": 1694,
+      "zero_vehicle_households": 0
+    },
+    "06059052429": {
+      "geoid": "06059052429",
+      "name": "Census Tract 524.29, Orange, CA",
+      "pop_total": 9027,
+      "elderly_65_plus": 476,
+      "disability_pop": 348,
+      "disability_universe": 9027,
+      "occupied_households": 3192,
+      "zero_vehicle_households": 20
+    },
+    "06059052430": {
+      "geoid": "06059052430",
+      "name": "Census Tract 524.30, Orange, CA",
+      "pop_total": 17078,
+      "elderly_65_plus": 1458,
+      "disability_pop": 1024,
+      "disability_universe": 17078,
+      "occupied_households": 5594,
+      "zero_vehicle_households": 175
+    },
+    "06059052432": {
+      "geoid": "06059052432",
+      "name": "Census Tract 524.32, Orange, CA",
+      "pop_total": 7454,
+      "elderly_65_plus": 542,
+      "disability_pop": 347,
+      "disability_universe": 7454,
+      "occupied_households": 2853,
+      "zero_vehicle_households": 130
+    },
+    "06059052433": {
+      "geoid": "06059052433",
+      "name": "Census Tract 524.33, Orange, CA",
+      "pop_total": 16295,
+      "elderly_65_plus": 1089,
+      "disability_pop": 1119,
+      "disability_universe": 16295,
+      "occupied_households": 5341,
+      "zero_vehicle_households": 166
+    },
+    "06059052434": {
+      "geoid": "06059052434",
+      "name": "Census Tract 524.34, Orange, CA",
+      "pop_total": 6663,
+      "elderly_65_plus": 754,
+      "disability_pop": 366,
+      "disability_universe": 6663,
+      "occupied_households": 2215,
+      "zero_vehicle_households": 41
+    },
+    "06059052436": {
+      "geoid": "06059052436",
+      "name": "Census Tract 524.36, Orange, CA",
+      "pop_total": 5117,
+      "elderly_65_plus": 508,
+      "disability_pop": 221,
+      "disability_universe": 5111,
+      "occupied_households": 1693,
+      "zero_vehicle_households": 0
+    },
+    "06059052437": {
+      "geoid": "06059052437",
+      "name": "Census Tract 524.37, Orange, CA",
+      "pop_total": 7153,
+      "elderly_65_plus": 445,
+      "disability_pop": 164,
+      "disability_universe": 7153,
+      "occupied_households": 2321,
+      "zero_vehicle_households": 128
+    },
+    "06059052438": {
+      "geoid": "06059052438",
+      "name": "Census Tract 524.38, Orange, CA",
+      "pop_total": 8068,
+      "elderly_65_plus": 537,
+      "disability_pop": 402,
+      "disability_universe": 7870,
+      "occupied_households": 2812,
+      "zero_vehicle_households": 101
+    },
+    "06059052439": {
+      "geoid": "06059052439",
+      "name": "Census Tract 524.39, Orange, CA",
+      "pop_total": 13687,
+      "elderly_65_plus": 1007,
+      "disability_pop": 577,
+      "disability_universe": 13660,
+      "occupied_households": 4529,
+      "zero_vehicle_households": 125
+    },
+    "06059052511": {
+      "geoid": "06059052511",
+      "name": "Census Tract 525.11, Orange, CA",
+      "pop_total": 6264,
+      "elderly_65_plus": 1248,
+      "disability_pop": 636,
+      "disability_universe": 6264,
+      "occupied_households": 2475,
+      "zero_vehicle_households": 90
+    },
+    "06059052513": {
+      "geoid": "06059052513",
+      "name": "Census Tract 525.13, Orange, CA",
+      "pop_total": 5343,
+      "elderly_65_plus": 1354,
+      "disability_pop": 372,
+      "disability_universe": 5343,
+      "occupied_households": 2021,
+      "zero_vehicle_households": 144
+    },
+    "06059052518": {
+      "geoid": "06059052518",
+      "name": "Census Tract 525.18, Orange, CA",
+      "pop_total": 8242,
+      "elderly_65_plus": 547,
+      "disability_pop": 569,
+      "disability_universe": 8229,
+      "occupied_households": 4224,
+      "zero_vehicle_households": 475
+    },
+    "06059052524": {
+      "geoid": "06059052524",
+      "name": "Census Tract 525.24, Orange, CA",
+      "pop_total": 7434,
+      "elderly_65_plus": 598,
+      "disability_pop": 441,
+      "disability_universe": 7428,
+      "occupied_households": 2785,
+      "zero_vehicle_households": 100
+    },
+    "06059052526": {
+      "geoid": "06059052526",
+      "name": "Census Tract 525.26, Orange, CA",
+      "pop_total": 3706,
+      "elderly_65_plus": 785,
+      "disability_pop": 282,
+      "disability_universe": 3703,
+      "occupied_households": 1185,
+      "zero_vehicle_households": 44
+    },
+    "06059052527": {
+      "geoid": "06059052527",
+      "name": "Census Tract 525.27, Orange, CA",
+      "pop_total": 7619,
+      "elderly_65_plus": 1255,
+      "disability_pop": 717,
+      "disability_universe": 7619,
+      "occupied_households": 2546,
+      "zero_vehicle_households": 125
+    },
+    "06059052529": {
+      "geoid": "06059052529",
+      "name": "Census Tract 525.29, Orange, CA",
+      "pop_total": 2984,
+      "elderly_65_plus": 585,
+      "disability_pop": 171,
+      "disability_universe": 2984,
+      "occupied_households": 1016,
+      "zero_vehicle_households": 102
+    },
+    "06059052531": {
+      "geoid": "06059052531",
+      "name": "Census Tract 525.31, Orange, CA",
+      "pop_total": 4096,
+      "elderly_65_plus": 289,
+      "disability_pop": 130,
+      "disability_universe": 4096,
+      "occupied_households": 1411,
+      "zero_vehicle_households": 39
+    },
+    "06059052532": {
+      "geoid": "06059052532",
+      "name": "Census Tract 525.32, Orange, CA",
+      "pop_total": 5904,
+      "elderly_65_plus": 550,
+      "disability_pop": 280,
+      "disability_universe": 5904,
+      "occupied_households": 2545,
+      "zero_vehicle_households": 123
+    },
+    "06059052533": {
+      "geoid": "06059052533",
+      "name": "Census Tract 525.33, Orange, CA",
+      "pop_total": 7170,
+      "elderly_65_plus": 1373,
+      "disability_pop": 527,
+      "disability_universe": 7170,
+      "occupied_households": 2467,
+      "zero_vehicle_households": 43
+    },
+    "06059052534": {
+      "geoid": "06059052534",
+      "name": "Census Tract 525.34, Orange, CA",
+      "pop_total": 2205,
+      "elderly_65_plus": 130,
+      "disability_pop": 117,
+      "disability_universe": 2205,
+      "occupied_households": 1130,
+      "zero_vehicle_households": 50
+    },
+    "06059052535": {
+      "geoid": "06059052535",
+      "name": "Census Tract 525.35, Orange, CA",
+      "pop_total": 5093,
+      "elderly_65_plus": 298,
+      "disability_pop": 172,
+      "disability_universe": 5093,
+      "occupied_households": 2163,
+      "zero_vehicle_households": 65
+    },
+    "06059062622": {
+      "geoid": "06059062622",
+      "name": "Census Tract 626.22, Orange, CA",
+      "pop_total": 4340,
+      "elderly_65_plus": 3184,
+      "disability_pop": 1517,
+      "disability_universe": 4340,
+      "occupied_households": 2800,
+      "zero_vehicle_households": 328
+    },
+    "06059062628": {
+      "geoid": "06059062628",
+      "name": "Census Tract 626.28, Orange, CA",
+      "pop_total": 3251,
+      "elderly_65_plus": 408,
+      "disability_pop": 316,
+      "disability_universe": 3251,
+      "occupied_households": 903,
+      "zero_vehicle_households": 47
+    },
+    "06059062630": {
+      "geoid": "06059062630",
+      "name": "Census Tract 626.30, Orange, CA",
+      "pop_total": 1624,
+      "elderly_65_plus": 428,
+      "disability_pop": 109,
+      "disability_universe": 1620,
+      "occupied_households": 675,
+      "zero_vehicle_households": 13
+    },
+    "06059062651": {
+      "geoid": "06059062651",
+      "name": "Census Tract 626.51, Orange, CA",
+      "pop_total": 3269,
+      "elderly_65_plus": 572,
+      "disability_pop": 273,
+      "disability_universe": 3269,
+      "occupied_households": 1171,
+      "zero_vehicle_households": 18
+    },
+    "06059062652": {
+      "geoid": "06059062652",
+      "name": "Census Tract 626.52, Orange, CA",
+      "pop_total": 4657,
+      "elderly_65_plus": 1256,
+      "disability_pop": 654,
+      "disability_universe": 4648,
+      "occupied_households": 1917,
+      "zero_vehicle_households": 9
+    },
+    "06059062653": {
+      "geoid": "06059062653",
+      "name": "Census Tract 626.53, Orange, CA",
+      "pop_total": 7882,
+      "elderly_65_plus": 498,
+      "disability_pop": 280,
+      "disability_universe": 7882,
+      "occupied_households": 3924,
+      "zero_vehicle_households": 19
+    },
+    "06059062654": {
+      "geoid": "06059062654",
+      "name": "Census Tract 626.54, Orange, CA",
+      "pop_total": 7196,
+      "elderly_65_plus": 424,
+      "disability_pop": 427,
+      "disability_universe": 7196,
+      "occupied_households": 2809,
+      "zero_vehicle_households": 55
+    },
+    "06059062655": {
+      "geoid": "06059062655",
+      "name": "Census Tract 626.55, Orange, CA",
+      "pop_total": 3741,
+      "elderly_65_plus": 525,
+      "disability_pop": 233,
+      "disability_universe": 3741,
+      "occupied_households": 1620,
+      "zero_vehicle_households": 83
+    },
+    "06059062656": {
+      "geoid": "06059062656",
+      "name": "Census Tract 626.56, Orange, CA",
+      "pop_total": 3534,
+      "elderly_65_plus": 1417,
+      "disability_pop": 358,
+      "disability_universe": 3534,
+      "occupied_households": 1677,
+      "zero_vehicle_households": 33
+    },
+    "06059075603": {
+      "geoid": "06059075603",
+      "name": "Census Tract 756.03, Orange, CA",
+      "pop_total": 4224,
+      "elderly_65_plus": 724,
+      "disability_pop": 457,
+      "disability_universe": 4224,
+      "occupied_households": 1501,
+      "zero_vehicle_households": 46
+    },
+    "06059075606": {
+      "geoid": "06059075606",
+      "name": "Census Tract 756.06, Orange, CA",
+      "pop_total": 6200,
+      "elderly_65_plus": 1570,
+      "disability_pop": 585,
+      "disability_universe": 6200,
+      "occupied_households": 2205,
+      "zero_vehicle_households": 107
+    },
+    "06059075607": {
+      "geoid": "06059075607",
+      "name": "Census Tract 756.07, Orange, CA",
+      "pop_total": 6442,
+      "elderly_65_plus": 892,
+      "disability_pop": 420,
+      "disability_universe": 6442,
+      "occupied_households": 2969,
+      "zero_vehicle_households": 22
+    },
+    "06059075702": {
+      "geoid": "06059075702",
+      "name": "Census Tract 757.02, Orange, CA",
+      "pop_total": 2935,
+      "elderly_65_plus": 877,
+      "disability_pop": 337,
+      "disability_universe": 2914,
+      "occupied_households": 1101,
+      "zero_vehicle_households": 60
+    }
+  }
+}

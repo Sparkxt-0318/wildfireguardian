@@ -1,0 +1,428 @@
+{
+  "schema_version": "exp14.data_manifest.v1",
+  "generated_utc": "2026-12-19T09:44:02Z",
+  "fires": {
+    "kincade_2019": {
+      "display_name": "Kincade Fire 2019 (Sonoma County / Healdsburg / Windsor / Santa Rosa, CA)",
+      "biome": "Coastal oak woodland / chaparral / wine-country WUI",
+      "epsg": 32610,
+      "eval_date_local": "2019-10-26",
+      "sim_start_utc": "2019-10-26T16:00:00Z",
+      "horizon_s": 43200,
+      "calfire_perimeter_sha256": "85fe29299bdcddc56c8e8f93878ac2b85632db790bd9f910428bd4f17445b7ca",
+      "graph_stats": {
+        "path": "data_exp14/kincade_2019/graph.json",
+        "n_nodes": 7312,
+        "n_edges": 13684,
+        "sha256": "13d24c767640a210f3e4689aca60bcd97f18f4477f82bc479bf95fb938b52f2c"
+      },
+      "demographics": {
+        "path": "data_exp14/kincade_2019/demographics_mapped.json",
+        "acs_vintage": "acs2024_5yr",
+        "n_origins": 215,
+        "conservation_rel_err": 0.0,
+        "totals": {
+          "pop_total": 174250.0,
+          "elderly_65_plus": 37596.0,
+          "disability_pop": 20184.0,
+          "zero_vehicle_households": 2867.0,
+          "occupied_households": 67772.0,
+          "decennial_pop100": 173798,
+          "assisted_pickup_demand_residents": 2695,
+          "tract_sum_pop_total": 174250.0,
+          "conservation_rel_err": 0.0
+        },
+        "sha256": "af45dcaf62115c1156e34ecd37b47ccb9ecaa89c13ef49fa965f0e4b7fb4b74d"
+      },
+      "pems_empirical": {
+        "source_xlsx": "data_exp14/raw/kincade_2019/data_routine_evacuation.xlsx",
+        "source_sha256": "e4e92a9406f3374f2524e29925268e0f038a187ab0ccc676ed23bbaaeea2e770",
+        "parsed_sha256": "4795ef9b901ca1445747f783e54711d01b582d4d16a1119999e42263aa3ff985",
+        "n_stations_parsed": 24,
+        "snapped_summary": {
+          "n_matched": 23,
+          "n_rejected": 1,
+          "median_snap_distance_m": 2.11,
+          "max_snap_distance_m": 32.18,
+          "pems_vs_meta_lane_exact_matches": 23
+        }
+      },
+      "satellite_and_weather": {
+        "era5_center": {
+          "url": "https://archive-api.open-meteo.com/v1/archive?latitude=38.6200&longitude=-122.7700&start_date=2019-10-25&end_date=2019-10-28&hourly=temperature_2m%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_direction_10m%2Cwind_gusts_10m&wind_speed_unit=ms&timezone=UTC",
+          "final_url": "https://archive-api.open-meteo.com/v1/archive?latitude=38.6200&longitude=-122.7700&start_date=2019-10-25&end_date=2019-10-28&hourly=temperature_2m%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_direction_10m%2Cwind_gusts_10m&wind_speed_unit=ms&timezone=UTC",
+          "path": "data_exp14/kincade_2019/era5_hourly.json",
+          "cached": false,
+          "http_status": 200,
+          "bytes": 4335,
+          "sha256": "aee88d18c1d58ff5b3a13247b2a35127e67e57c1e90a440c8dbc6a183ba8127e",
+          "retrieved_utc": "2026-12-19T09:39:33Z"
+        },
+        "l2_era5_grid": {
+          "cached": false,
+          "grid_shape": [
+            3,
+            3,
+            96
+          ],
+          "rh_min_pct": 8.0,
+          "sm_median": 0.148,
+          "file_bytes": 8282,
+          "sha256": "d57d0481bee9854ec31b149889fb341f25cf8031f2fad8a2cfb9f4d179e7e573"
+        },
+        "l2_modis_ndii": {
+          "collection": "modis-09A1-061",
+          "item_ids": [
+            "MOD09A1.A2019289.h08v05.061.2020314234629"
+          ],
+          "shape": [
+            138,
+            82
+          ],
+          "ndii_median": 0.0172,
+          "file_bytes": 78971,
+          "sha256": "0557d6eb4ce225c37c71c7fa55dd78d340630b7088ab0e9a33e594015478384e"
+        },
+        "copdem30": {
+          "collection": "cop-dem-glo-30",
+          "shape": [
+            540,
+            420
+          ],
+          "file_bytes": 810867,
+          "sha256": "6e1a2477759186e3ede55c79277e494b05a623ffcbe7b235f0df99c1b5a72542"
+        },
+        "goes17_fdcc": {
+          "cached": false,
+          "n_scans_ok": 438,
+          "n_pixels": 1961,
+          "sha256": "eef25863dacf3b4a6a18b57200352972ba49b81959038dbabbecd037618de80e"
+        },
+        "goes17_l1_radc": {
+          "collection": "mpc:goes-cmi",
+          "sat": "G16",
+          "dt_range": "2019-10-26T14:00:00Z/2019-10-27T04:00:00Z",
+          "n_scans_listed": 31,
+          "n_scans_ok": 31,
+          "patch_shape": [
+            31,
+            41,
+            27
+          ],
+          "max_t_mir_k": 310.97,
+          "file_bytes": 55071,
+          "sha256": "b1d8431b7352998da66d94a92c9fb70515a7ad1a2e38ac760ec7cb287a537758"
+        }
+      }
+    },
+    "glass_2020": {
+      "display_name": "Glass Fire 2020 (Napa & Sonoma Counties / Calistoga / St. Helena / Santa Rosa, CA)",
+      "biome": "Coastal chaparral / conifer ridge / Napa-Sonoma WUI",
+      "epsg": 32610,
+      "eval_date_local": "2020-09-28",
+      "sim_start_utc": "2020-09-28T07:00:00Z",
+      "horizon_s": 43200,
+      "calfire_perimeter_sha256": "c17b04cab6276300daa5ac1ffee81bab8fd506ff995b7c65cae1cd8aab017090",
+      "graph_stats": {
+        "path": "data_exp14/glass_2020/graph.json",
+        "n_nodes": 7110,
+        "n_edges": 13336,
+        "sha256": "a48a06c030ea0c3f25a6425c38b22c47c8f1a964a1b777e693841e1d33c3dc2a"
+      },
+      "demographics": {
+        "path": "data_exp14/glass_2020/demographics_mapped.json",
+        "acs_vintage": "acs2024_5yr",
+        "n_origins": 138,
+        "conservation_rel_err": 0.0,
+        "totals": {
+          "pop_total": 134582.0,
+          "elderly_65_plus": 32493.0,
+          "disability_pop": 17265.0,
+          "zero_vehicle_households": 2987.0,
+          "occupied_households": 53899.0,
+          "decennial_pop100": 137236,
+          "assisted_pickup_demand_residents": 2490,
+          "tract_sum_pop_total": 134582.0,
+          "conservation_rel_err": 0.0
+        },
+        "sha256": "10399bf801f7da5d2e76e47403e16f6ca66edc82361f95fbc8c60244eafd130c"
+      },
+      "pems_empirical": {
+        "source_xlsx": "data_exp14/raw/glass_2020/data.xlsx",
+        "source_sha256": "fcafd4149246b1e6ea4ea6020245f670ded4901a9e26b01afd6b3f2ada5dabf5",
+        "parsed_sha256": "e3b18dad649d2514028a639a81c1dd92e55cf354b2ae74bbb4dba27e704eb601",
+        "n_stations_parsed": 25,
+        "snapped_summary": {
+          "n_matched": 23,
+          "n_rejected": 2,
+          "median_snap_distance_m": 1.63,
+          "max_snap_distance_m": 32.18,
+          "pems_vs_meta_lane_exact_matches": 23
+        }
+      },
+      "satellite_and_weather": {
+        "era5_center": {
+          "url": "https://archive-api.open-meteo.com/v1/archive?latitude=38.5300&longitude=-122.5600&start_date=2020-09-26&end_date=2020-10-01&hourly=temperature_2m%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_direction_10m%2Cwind_gusts_10m&wind_speed_unit=ms&timezone=UTC",
+          "final_url": "https://archive-api.open-meteo.com/v1/archive?latitude=38.5300&longitude=-122.5600&start_date=2020-09-26&end_date=2020-10-01&hourly=temperature_2m%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_direction_10m%2Cwind_gusts_10m&wind_speed_unit=ms&timezone=UTC",
+          "path": "data_exp14/glass_2020/era5_hourly.json",
+          "cached": false,
+          "http_status": 200,
+          "bytes": 6320,
+          "sha256": "d22269525d7264aff2b1da7c2c84b5d82e444733f128ef4ee9c9143f21435515",
+          "retrieved_utc": "2026-12-19T09:41:03Z"
+        },
+        "l2_era5_grid": {
+          "cached": false,
+          "grid_shape": [
+            3,
+            3,
+            144
+          ],
+          "rh_min_pct": 7.0,
+          "sm_median": 0.137,
+          "file_bytes": 10910,
+          "sha256": "9ca31aa1c04db52f7efc98823fc4a170868e9e56d3c11443b8c35e59db990ee7"
+        },
+        "l2_modis_ndii": {
+          "collection": "modis-09A1-061",
+          "item_ids": [
+            "MOD09A1.A2020257.h08v05.061.2020347014652"
+          ],
+          "shape": [
+            107,
+            113
+          ],
+          "ndii_median": -0.0287,
+          "file_bytes": 84409,
+          "sha256": "2613f2bcc6fd26648a83752a1f470e93505ee451d0aa4b9a72b63aac040b32aa"
+        },
+        "copdem30": {
+          "collection": "cop-dem-glo-30",
+          "shape": [
+            480,
+            480
+          ],
+          "file_bytes": 827748,
+          "sha256": "1678939c16466cd715d715cd20c0ea55563824a3daefa9b08e6cb8243ffca4f4"
+        },
+        "goes17_fdcc": {
+          "cached": false,
+          "n_scans_ok": 204,
+          "n_pixels": 3534,
+          "sha256": "fa97e4be3855a73e3fd963d72761905d4da9f2fd823964927ff4f629ed265f46"
+        },
+        "goes17_l1_radc": {
+          "collection": "mpc:goes-cmi",
+          "sat": "G16",
+          "dt_range": "2020-09-28T06:00:00Z/2020-09-28T19:00:00Z",
+          "n_scans_listed": 33,
+          "n_scans_ok": 33,
+          "patch_shape": [
+            33,
+            35,
+            30
+          ],
+          "max_t_mir_k": 356.7,
+          "file_bytes": 66095,
+          "sha256": "2ead99b3f74c724e917cc055f910e907972c320f60281372e3338c9316dee61c"
+        }
+      }
+    },
+    "silverado_2020": {
+      "display_name": "Silverado Fire 2020 (Irvine / Lake Forest, Orange County, CA)",
+      "biome": "Coastal sage scrub / Santa Ana urban-wildland interface",
+      "epsg": 32611,
+      "eval_date_local": "2020-10-26",
+      "sim_start_utc": "2020-10-26T13:30:00Z",
+      "horizon_s": 43200,
+      "calfire_perimeter_sha256": "3504a3e311de398da5186d78b4bfd9fc2c4344aa27b29b47fef3dea5b30aac10",
+      "graph_stats": {
+        "path": "data_exp14/silverado_2020/graph.json",
+        "n_nodes": 17178,
+        "n_edges": 25036,
+        "sha256": "e53fb828c53d1849378c45044952e968f1a96d9f4d4a42addfac2c193d5e4feb"
+      },
+      "demographics": {
+        "path": "data_exp14/silverado_2020/demographics_mapped.json",
+        "acs_vintage": "acs2024_5yr",
+        "n_origins": 78,
+        "conservation_rel_err": 0.0,
+        "totals": {
+          "pop_total": 278875.0,
+          "elderly_65_plus": 40654.0,
+          "disability_pop": 20494.0,
+          "zero_vehicle_households": 3758.0,
+          "occupied_households": 103904.0,
+          "decennial_pop100": 278736,
+          "assisted_pickup_demand_residents": 2514,
+          "tract_sum_pop_total": 278875.0,
+          "conservation_rel_err": 0.0
+        },
+        "sha256": "920b88cc19fd1d7f3d8df124781d74adb935f17b750761a02a0e1b8411ecd556"
+      },
+      "pems_empirical": {
+        "source_xlsx": "data_exp14/raw/silverado_2020/data.xlsx",
+        "source_sha256": "d7585e1bbf1182cbd77eaaf0350e3ccaf658debf6b266a05135c147fc6383025",
+        "parsed_sha256": "30c5c44898c6379d87a2dcddc17fe927c2e04446d115fc86ce04d073d1a422c8",
+        "n_stations_parsed": 18,
+        "snapped_summary": {
+          "n_matched": 18,
+          "n_rejected": 0,
+          "median_snap_distance_m": 3.73,
+          "max_snap_distance_m": 21.37,
+          "pems_vs_meta_lane_exact_matches": 18
+        }
+      },
+      "satellite_and_weather": {
+        "era5_center": {
+          "url": "https://archive-api.open-meteo.com/v1/archive?latitude=33.7100&longitude=-117.7100&start_date=2020-10-25&end_date=2020-10-28&hourly=temperature_2m%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_direction_10m%2Cwind_gusts_10m&wind_speed_unit=ms&timezone=UTC",
+          "final_url": "https://archive-api.open-meteo.com/v1/archive?latitude=33.7100&longitude=-117.7100&start_date=2020-10-25&end_date=2020-10-28&hourly=temperature_2m%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_direction_10m%2Cwind_gusts_10m&wind_speed_unit=ms&timezone=UTC",
+          "path": "data_exp14/silverado_2020/era5_hourly.json",
+          "cached": false,
+          "http_status": 200,
+          "bytes": 4327,
+          "sha256": "c039cc60c9745208c74ca7b21f238fa0b3b736883edf646b17aa7d75a71b2048",
+          "retrieved_utc": "2026-12-19T09:41:54Z"
+        },
+        "l2_era5_grid": {
+          "cached": false,
+          "grid_shape": [
+            3,
+            3,
+            96
+          ],
+          "rh_min_pct": 2.0,
+          "sm_median": 0.09,
+          "file_bytes": 8697,
+          "sha256": "fd7acd55de766a58846fc3872ae1d9496bd69b16c8c2aa2d21c601242ab945d0"
+        },
+        "l2_modis_ndii": {
+          "collection": "modis-09A1-061",
+          "item_ids": [
+            "MOD09A1.A2020289.h08v05.061.2020349214908"
+          ],
+          "shape": [
+            60,
+            60
+          ],
+          "ndii_median": 0.0136,
+          "file_bytes": 27480,
+          "sha256": "31897f752603b22688dde3def37a53f07f2aa26b392dbb64056e3151930822a7"
+        },
+        "copdem30": {
+          "collection": "cop-dem-glo-30",
+          "shape": [
+            360,
+            360
+          ],
+          "file_bytes": 434709,
+          "sha256": "b2b80f06024034fab63ae8929aaf9d9dc51228c31c27eabb70951363dc4b6aa4"
+        },
+        "goes17_fdcc": {
+          "cached": false,
+          "n_scans_ok": 156,
+          "n_pixels": 1157,
+          "sha256": "e91be9b7a87377aa474d3ae2beffc7dd84870575df18607544a4638fa06022cb"
+        },
+        "goes17_l1_radc": {
+          "collection": "mpc:goes-cmi",
+          "sat": "G16",
+          "dt_range": "2020-10-26T13:00:00Z/2020-10-27T02:00:00Z",
+          "n_scans_listed": 31,
+          "n_scans_ok": 31,
+          "patch_shape": [
+            31,
+            28,
+            25
+          ],
+          "max_t_mir_k": 379.37,
+          "file_bytes": 42556,
+          "sha256": "c02797981fee11060ff8939e64969238026579b63c263146e8d0588048f998ed"
+        }
+      }
+    }
+  },
+  "readonly_and_survey_archives": {
+    "uiseong_yeongdeok_2025_vds_readonly": {
+      "available": true,
+      "n_files": 7,
+      "files": {
+        "vds2_summary.json": {
+          "path": "/Users/jp/wildfireguardian-forecast/research/kcf-validate/out/vds/vds2_summary.json",
+          "bytes": 577,
+          "sha256": "f9c47588d121b958f4b817384233153e21c9e99a67db6fee6d4f66c6b30a05a2"
+        },
+        "vds2_closure_runs.csv": {
+          "path": "/Users/jp/wildfireguardian-forecast/research/kcf-validate/out/vds/vds2_closure_runs.csv",
+          "bytes": 15186,
+          "sha256": "fbdc8c555539819f60f3adb0b5421399bf977d92f0c162befebcacafaef39594"
+        },
+        "vds2_vs_official_events.csv": {
+          "path": "/Users/jp/wildfireguardian-forecast/research/kcf-validate/out/vds/vds2_vs_official_events.csv",
+          "bytes": 1863,
+          "sha256": "db3762af59817207fb6fa0d9df67aec0d89b2d1b41bf489de0246c6949251fb5"
+        },
+        "vds2_vs_model_RD.csv": {
+          "path": "/Users/jp/wildfireguardian-forecast/research/kcf-validate/out/vds/vds2_vs_model_RD.csv",
+          "bytes": 1040,
+          "sha256": "4d8c5701c6939d50ae7c83dc238923344fc1fee661aa5556004bfee6e4f0385f"
+        },
+        "vds2_surge_weekday_check.csv": {
+          "path": "/Users/jp/wildfireguardian-forecast/research/kcf-validate/out/vds/vds2_surge_weekday_check.csv",
+          "bytes": 381,
+          "sha256": "373067a03848e3641e61fcf60a7ea45efe0c949ada8b7646a4efaa94650698b6"
+        },
+        "kec_official_closure_events.csv": {
+          "path": "/Users/jp/wildfireguardian-forecast/research/kcf-validate/out/kec_official_closure_events.csv",
+          "bytes": 5125,
+          "sha256": "1320437e2ecda8213fbb40a57249502a91b24cf48d10e0617734594fbf8dbdc6"
+        },
+        "kec_daily_sections.csv": {
+          "path": "/Users/jp/wildfireguardian-forecast/research/kcf-validate/out/kec_daily_sections.csv",
+          "bytes": 5182,
+          "sha256": "cf4b0a33245eafb4786bcba7f97b460c3a7e9ec07567cd580fc1cf7ccbf274d4"
+        }
+      }
+    },
+    "lahaina_2023_timeline_readonly": {
+      "available": true,
+      "n_files": 4,
+      "files": {
+        "lahaina_meta.json": {
+          "path": "data_cache/lahaina/lahaina_meta.json",
+          "bytes": 30384,
+          "sha256": "5f438fcf5405eb54b2b33c30b9e56f085d3bcd9e6334c00790b5f9915c9a4ad3"
+        },
+        "lahaina_graph.json": {
+          "path": "data_cache/lahaina/lahaina_graph.json",
+          "bytes": 2906934,
+          "sha256": "809624f8dd638b76910271a52c39570d84e945c58a77b6a1e5a2cc7da7a97cd5"
+        },
+        "lahaina_arrival.npz": {
+          "path": "data_cache/lahaina/lahaina_arrival.npz",
+          "bytes": 6785,
+          "sha256": "ba1083d515f9d815ececced5d66ef790e75c56f487c4172465b713a25085ba9d"
+        },
+        "lahaina_2023_demographics_mapped.json": {
+          "path": "data_exp13/lahaina_2023/lahaina_2023_demographics_mapped.json",
+          "bytes": 22743,
+          "sha256": "4e3c66d6dbb0a472df304f884a0daa07a5953039faf154edf7172cbd997a23df"
+        }
+      }
+    },
+    "carr_2018_survey": {
+      "zenodo_record_id": 4408243,
+      "doi": "10.5281/zenodo.4408243",
+      "csv_available": true,
+      "csv_bytes": 2770323,
+      "csv_sha256": "5259798e5efe426542bbe5363745125888e5bcbff68c611c6c364721829d4d90",
+      "pdf_sha256": "2ed98a19e53ac686bca8035694a5a44a93c092aa32628431a0dd5d7a4c49df67"
+    },
+    "pems_ca_meta": {
+      "source": "LargeST NeurIPS 2023 (Kaggle liuxu77/largest/ca_meta.csv; Caltrans PeMS VDS metadata)",
+      "available": true,
+      "bytes": 570431,
+      "sha256": "57c5edb5e6f1d1802440426f2bd07f54d812859135989c740ab96b1448b087ee"
+    }
+  }
+}
