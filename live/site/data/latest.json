@@ -1037,7 +1037,7 @@
   "firms:MODIS_NRT": {
    "bytes": null,
    "error": "no FIRMS map key (secret FIRMS_MAP_KEY empty, no key file)",
-   "fetched_utc": "2026-12-20T13:07:57Z",
+   "fetched_utc": "2026-12-20T13:37:50Z",
    "file": null,
    "http_status": 0,
    "ok": false,
@@ -1048,7 +1048,7 @@
   "firms:VIIRS_NOAA20_NRT": {
    "bytes": null,
    "error": "no FIRMS map key (secret FIRMS_MAP_KEY empty, no key file)",
-   "fetched_utc": "2026-12-20T13:07:57Z",
+   "fetched_utc": "2026-12-20T13:37:50Z",
    "file": null,
    "http_status": 0,
    "ok": false,
@@ -1059,7 +1059,7 @@
   "firms:VIIRS_NOAA21_NRT": {
    "bytes": null,
    "error": "no FIRMS map key (secret FIRMS_MAP_KEY empty, no key file)",
-   "fetched_utc": "2026-12-20T13:07:57Z",
+   "fetched_utc": "2026-12-20T13:37:50Z",
    "file": null,
    "http_status": 0,
    "ok": false,
@@ -1070,7 +1070,7 @@
   "firms:VIIRS_SNPP_NRT": {
    "bytes": null,
    "error": "no FIRMS map key (secret FIRMS_MAP_KEY empty, no key file)",
-   "fetched_utc": "2026-12-20T13:07:57Z",
+   "fetched_utc": "2026-12-20T13:37:50Z",
    "file": null,
    "http_status": 0,
    "ok": false,
@@ -1093,20 +1093,20 @@
    "url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.20261220/06/atmos/gfs.t06z.pgrb2.0p25.f006…f018"
   },
   "kfs": {
-   "bytes": 673,
+   "bytes": 715,
    "error": null,
-   "fetched_utc": "2026-12-20T13:07:56Z",
+   "fetched_utc": "2026-12-20T13:37:49Z",
    "file": "kfs.json",
    "http_status": 200,
    "ok": true,
-   "sha256": "9b18d761b071400f5cff610920560b2058e5297a24d088b47f209b18dee911a9",
+   "sha256": "8ad95ec14db96977381f6ec10b1740bf6c0563e414179c6cf4966d94207715c0",
    "source": "kfs",
    "url": "https://fd.forest.go.kr/ffas/pubConn/selectPublicFireShowList.do"
   }
  },
  "issue_hour_utc": "2026-12-20T13:00:00Z",
- "issue_kst": "2026-12-20 22:07",
- "issue_utc": "2026-12-20T13:07:00Z",
+ "issue_kst": "2026-12-20 22:37",
+ "issue_utc": "2026-12-20T13:37:00Z",
  "kfs_ok": true,
  "listed": [
   {
@@ -1121,15 +1121,15 @@
     "status_word": null,
     "text": null
    },
-   "contained_pct": 90,
+   "contained_pct": 100,
    "id": "523764",
    "in_scope": false,
    "lat": 34.724281169876484,
    "lgdng_cd": "1275039030",
    "lon": 127.1301645190237,
    "report_utc": "2026-12-20T11:11:33Z",
-   "status": "진화중",
-   "status_code": "02",
+   "status": "진화완료",
+   "status_code": "03",
    "step": "초기 대응"
   }
  ],
@@ -1141,12 +1141,12 @@
  "regions": {},
  "run": {
   "commit": "d311d5f77e14fac91d5437302d9c1a19e965c4a4",
-  "compute_finished_utc": "2026-12-20T13:07:58Z",
+  "compute_finished_utc": "2026-12-20T13:37:51Z",
   "event": "workflow_dispatch",
-  "fetch_finished_utc": "2026-12-20T13:07:57Z",
+  "fetch_finished_utc": "2026-12-20T13:37:50Z",
   "replay": false,
   "trigger": "relay",
-  "workflow_run": "https://github.com/Sparkxt-0318/wildfireguardian/actions/runs/50629079853"
+  "workflow_run": "https://github.com/Sparkxt-0318/wildfireguardian/actions/runs/50632179696"
  },
  "schema": "wfg.live.record/1",
  "settings_sha256": "e7556c207f1f415fe51eee99cb1839c661b24c264c1f266a34e12b5f93161da1",
