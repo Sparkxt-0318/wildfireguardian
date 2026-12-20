@@ -317,6 +317,13 @@ class StrategySimulationResult:
     rescue: AssistedRescueResult | None = None
     gate_trace: list[dict[str, Any]] = field(default_factory=list)
     edge_timeseries: dict[int, list[dict[str, float]]] = field(default_factory=dict)
+    # Optional Exp 15 wildfire FD & background-flow telemetry (defaults preserve Exp 10-14 schema)
+    capacity_scale: float = 1.0
+    free_flow_speed_scale: float = 1.0
+    background_injected_vehicles: float = 0.0
+    background_arrived_vehicles: float = 0.0
+    background_stranded_vehicles: float = 0.0
+    background_mass_conservation_rel_err: float = 0.0
 
 
 # ---------------------------------------------------------------------------
@@ -784,6 +791,7 @@ def evaluate_emergency_corridor_gate(
     in_network_occupied_nodes: Sequence[int] = (),
     occupied_nodes_by_corridor: Mapping[int, Sequence[int]] | None = None,
     hold_horizon_s: float = 0.0,
+    capacity_scale: float = 1.0,
 ) -> EmergencyGateDecision:
     """Execute Stage A (corridor capacity & survival) + Stage B (probabilistic clearance
     gate + automatic release rule + contraflow inbound & thermal-tiering fallback).
@@ -865,7 +873,7 @@ def evaluate_emergency_corridor_gate(
             else:
                 t_blk_eff = t_blk - buf_s
                 open_dur = max(0.0, min(t_eval + rem_dur, t_blk_eff) - t_eval)
-            cap_veh = c.bottleneck_cap_vps * open_dur * mean_spd
+            cap_veh = c.bottleneck_cap_vps * float(capacity_scale) * open_dur * mean_spd
             p_surv = min_pc
             if surv_disc > 0.0 and (t_blk is not None or min_pc < 0.999):
                 p_surv = max(0.0, p_surv - surv_disc)
@@ -1150,9 +1158,17 @@ class DynamicEvacuationRouter:
         cfg: RouterConfig = RouterConfig(),
         allowed_edges: frozenset[int] | None = None,
         core_origins: Sequence[int] | None = None,
+        capacity_scale: float = 1.0,
+        free_flow_speed_scale: float = 1.0,
     ) -> None:
         if strategy not in VALID_STRATEGIES:
             raise ValueError(f"Unknown strategy={strategy!r}; expected {sorted(VALID_STRATEGIES)}")
+        if not math.isfinite(capacity_scale) or not (0.1 <= float(capacity_scale) <= 2.0):
+            raise ValueError(f"capacity_scale must be finite in [0.1, 2.0], got {capacity_scale}")
+        if not math.isfinite(free_flow_speed_scale) or not (0.25 <= float(free_flow_speed_scale) <= 2.0):
+            raise ValueError(f"free_flow_speed_scale must be finite in [0.25, 2.0], got {free_flow_speed_scale}")
+        self.capacity_scale = float(capacity_scale)
+        self.free_flow_speed_scale = float(free_flow_speed_scale)
         self.graph = graph
         self.strategy = strategy
         self.cfg = cfg
@@ -1190,9 +1206,13 @@ class DynamicEvacuationRouter:
         # Precompute static edge arrays for vectorized cost assembly
         E = graph.n_edges
         self.D_free = np.maximum(1.0, np.asarray(graph.D, dtype=float))
+        if self.free_flow_speed_scale != 1.0:
+            self.D_free = self.D_free / self.free_flow_speed_scale
         self.length_m = np.maximum(1.0, np.asarray(graph.length_m, dtype=float))
         self.norm_len = np.maximum(0.25, self.length_m / 350.0)
         self.cap_vps = np.array([edge_capacity_vps(graph, e) for e in range(E)], dtype=float)
+        if self.capacity_scale != 1.0:
+            self.cap_vps = self.cap_vps * self.capacity_scale
         self.cap_mob_veh = np.maximum(1.0, self.cap_vps * float(cfg.mobilization_horizon_s))
         self.base_disallowed = np.zeros(E, dtype=bool)
         if allowed_edges is not None:
@@ -1445,6 +1465,7 @@ class DynamicEvacuationRouter:
                 in_network_occupied_nodes=in_network_occupied_nodes,
                 occupied_nodes_by_corridor=occupied_nodes_by_corridor,
                 hold_horizon_s=cfg.gate_hold_horizon_s,
+                capacity_scale=self.capacity_scale,
             )
             self._prev_reserved_cid = gate_dec.reserved_corridor_id
             self._prev_viable_cids = frozenset(
@@ -1645,6 +1666,7 @@ def build_shared_dynamic_ctm_network(
     dt_s: int = CTM_DT_S,
     target_cell_len_m: float = TARGET_CELL_LENGTH_M,
     extra_monitor_edges: Sequence[int] | None = None,
+    background_corridor_paths: Mapping[int, Sequence[int]] | None = None,
 ) -> SharedDynamicCTMNetwork:
     """Build a shared ~350 m contracted CTM cell mesh spanning all candidate egress routes.
 
@@ -1753,6 +1775,14 @@ def build_shared_dynamic_ctm_network(
                 tail_path = _trace_path(graph, graph.head[e_mon], nxt0, sh_set)
                 if tail_path:
                     _add_path([e_mon, *tail_path], 0.25)
+
+    # (g) Optional regional background freeway corridor paths (Exp 15 opt-in; default None -> bit-exact)
+    if background_corridor_paths:
+        for e_entry_raw, bg_edges in background_corridor_paths.items():
+            clean_bg = [int(e_b) for e_b in bg_edges if 0 <= int(e_b) < E]
+            if clean_bg:
+                origin_entry_edges.add(int(e_entry_raw))
+                _add_path(clean_bg, 0.25)
 
     active_edges = sorted(cand_edges)
     out_active: dict[int, list[int]] = {e: [] for e in active_edges}
@@ -1942,6 +1972,11 @@ def run_strategy_simulation(
     core_origins: Sequence[int] | None = None,
     monitor_edges: Sequence[int] | None = None,
     departure_weights_override: Sequence[float] | None = None,
+    capacity_scale: float = 1.0,
+    free_flow_speed_scale: float = 1.0,
+    per_origin_departure_weights: Mapping[int, Sequence[float]] | None = None,
+    background_edge_inflow_vph: Mapping[int, Sequence[float]] | None = None,
+    background_corridor_paths: Mapping[int, Sequence[int]] | None = None,
 ) -> StrategySimulationResult:
     """Run one complete dynamic CTM + routing simulation for `strategy in {S1, S2, S3, S4}`
     on a fixed pre-evaluated `hazard_stream` and identical CTM hydrodynamics.
@@ -1952,6 +1987,12 @@ def run_strategy_simulation(
     t0_sim = time.perf_counter()
     if strategy not in VALID_STRATEGIES:
         raise ValueError(f"Unsupported strategy={strategy!r}")
+    cap_scale = float(capacity_scale)
+    spd_scale = float(free_flow_speed_scale)
+    if not math.isfinite(cap_scale) or not (0.1 <= cap_scale <= 2.0):
+        raise ValueError(f"capacity_scale must be finite in [0.1, 2.0], got {capacity_scale}")
+    if not math.isfinite(spd_scale) or not (0.25 <= spd_scale <= 2.0):
+        raise ValueError(f"free_flow_speed_scale must be finite in [0.25, 2.0], got {free_flow_speed_scale}")
 
     H = graph.H
     dt = cfg.dt_s
@@ -1981,6 +2022,7 @@ def run_strategy_simulation(
             dt_s=dt,
             target_cell_len_m=cfg.target_cell_len_m,
             extra_monitor_edges=monitor_edges,
+            background_corridor_paths=background_corridor_paths,
         )
 
     n_cells = len(shared_ctm.cells)
@@ -2016,6 +2058,8 @@ def run_strategy_simulation(
         cfg=cfg,
         allowed_edges=shared_ctm.allowed_edges,
         core_origins=core_origins,
+        capacity_scale=cap_scale,
+        free_flow_speed_scale=spd_scale,
     )
 
     # Sorted hazard stream timestamps for causal lookup (latest tick <= t_cur)
@@ -2037,6 +2081,11 @@ def run_strategy_simulation(
     vf = np.array([c.v_free_ms for c in shared_ctm.cells], dtype=float)
     wb = np.array([c.w_back_ms for c in shared_ctm.cells], dtype=float)
     q_base = np.array([c.q_cap_vps * dt for c in shared_ctm.cells], dtype=float)
+    if spd_scale != 1.0:
+        vf = vf * spd_scale
+        wb = wb * spd_scale
+    if cap_scale != 1.0:
+        q_base = q_base * cap_scale
     n_jam_phys = np.array([c.n_jam for c in shared_ctm.cells], dtype=float)
     alpha_send = np.minimum(1.0, vf * float(dt) / L_eff)
     wave_recv = np.minimum(1.0, wb * float(dt) / L_eff)
@@ -2093,8 +2142,123 @@ def run_strategy_simulation(
         cum_w_remaining[:-1] = np.maximum(0.0, 1.0 - np.cumsum(np.concatenate([[0.0], dep_w[:-1]])))
         cum_w_remaining[-1] = 0.0
 
+    # Optional per-origin staggered departure weights (default None -> bit-exact single dep_w)
+    use_per_origin_dep = per_origin_departure_weights is not None
+    cohort_dep_w: np.ndarray | None = None
+    cohort_cum_w_rem: np.ndarray | None = None
+    if use_per_origin_dep and n_cohorts > 0:
+        assert per_origin_departure_weights is not None
+        norm_by_orig: dict[int, np.ndarray] = {}
+        for o_raw, seq_w in per_origin_departure_weights.items():
+            o_int = int(o_raw)
+            arr_w = np.asarray(seq_w, dtype=float)
+            if len(arr_w) != n_steps:
+                raise ValueError(
+                    f"per_origin_departure_weights[{o_int}] len={len(arr_w)} != n_steps={n_steps}"
+                )
+            if np.any(arr_w < 0.0) or not np.all(np.isfinite(arr_w)):
+                raise ValueError(f"per_origin_departure_weights[{o_int}] must be finite and non-negative")
+            sw = float(arr_w.sum())
+            if sw <= 0.0:
+                raise ValueError(f"per_origin_departure_weights[{o_int}] sum must be > 0")
+            norm_by_orig[o_int] = arr_w / sw
+        cohort_dep_w = np.empty((n_cohorts, n_steps), dtype=float)
+        cohort_cum_w_rem = np.ones((n_cohorts, n_steps + 1), dtype=float)
+        for i_c in range(n_cohorts):
+            w_row = norm_by_orig.get(int(cohort_origin[i_c]), dep_w)
+            cohort_dep_w[i_c, :] = w_row
+            if n_steps > 0:
+                cohort_cum_w_rem[i_c, :-1] = np.maximum(
+                    0.0, 1.0 - np.cumsum(np.concatenate([[0.0], w_row[:-1]]))
+                )
+                cohort_cum_w_rem[i_c, -1] = 0.0
+
     # Dynamic state arrays
     n = np.zeros(n_cells, dtype=float)
+    has_bg = bool(background_edge_inflow_vph)
+    n_evac = np.zeros(n_cells, dtype=float) if has_bg else n
+    n_bg = np.zeros(n_cells, dtype=float) if has_bg else np.empty(0, dtype=float)
+    bg_entry_cells: list[int] = []
+    bg_inflow_veh_step: list[np.ndarray] = []
+    bg_buf = np.zeros(0, dtype=float)
+    bg_adj_out: list[list[tuple[int, float]]] = [[] for _ in range(n_cells)] if has_bg else []
+    bg_is_sink = np.zeros(n_cells, dtype=bool) if has_bg else np.empty(0, dtype=bool)
+    bg_sink_idx = np.zeros(0, dtype=np.int64)
+    cum_bg_injected = 0.0
+    cum_bg_arrived = 0.0
+    max_bg_mass_err = 0.0
+
+    if has_bg:
+        assert background_edge_inflow_vph is not None
+        bg_turns: list[dict[int, float]] = [{} for _ in range(n_cells)]
+        n_bins_5m = max(1, H // knot_step)
+        for e_bg_raw, vph_seq in sorted(background_edge_inflow_vph.items(), key=lambda kv: int(kv[0])):
+            e_bg = int(e_bg_raw)
+            cid_entry = shared_ctm.edge_to_cell.get(e_bg)
+            if cid_entry is None:
+                continue
+            vph_arr = np.asarray(vph_seq, dtype=float)
+            if np.any(vph_arr < 0.0) or not np.all(np.isfinite(vph_arr)):
+                raise ValueError(f"background_edge_inflow_vph[{e_bg}] must be finite and non-negative")
+            if len(vph_arr) == n_steps:
+                vph_steps = vph_arr
+            elif len(vph_arr) == n_bins_5m:
+                vph_steps = np.repeat(vph_arr, max(1, knot_step // dt))[:n_steps]
+                if len(vph_steps) < n_steps:
+                    vph_steps = np.pad(vph_steps, (0, n_steps - len(vph_steps)), mode="edge")
+            else:
+                raise ValueError(
+                    f"background_edge_inflow_vph[{e_bg}] len={len(vph_arr)} must equal n_steps={n_steps} "
+                    f"or n_5min_bins={n_bins_5m}"
+                )
+            bg_entry_cells.append(int(cid_entry))
+            bg_inflow_veh_step.append(vph_steps * (float(dt) / 3600.0))
+
+            # Build background cell-chain routing along supplied corridor path or fallback tree
+            bg_path_edges = (
+                background_corridor_paths.get(e_bg)
+                if background_corridor_paths is not None
+                else None
+            )
+            if bg_path_edges:
+                c_seq: list[int] = []
+                for ep in bg_path_edges:
+                    cc = shared_ctm.edge_to_cell.get(int(ep))
+                    if cc is not None and (not c_seq or c_seq[-1] != cc):
+                        c_seq.append(cc)
+                if c_seq:
+                    for j in range(len(c_seq) - 1):
+                        bg_turns[c_seq[j]][c_seq[j + 1]] = bg_turns[c_seq[j]].get(c_seq[j + 1], 0.0) + 1.0
+                    bg_is_sink[c_seq[-1]] = True
+            else:
+                # Fallback: follow shared_ctm.fallback_adj_out to natural sink(s)
+                vis_bg: set[int] = set()
+                q_bg = [int(cid_entry)]
+                while q_bg:
+                    c_u = q_bg.pop(0)
+                    if c_u in vis_bg:
+                        continue
+                    vis_bg.add(c_u)
+                    if is_sink[c_u] or not shared_ctm.fallback_adj_out[c_u]:
+                        bg_is_sink[c_u] = True
+                        continue
+                    for c_v, frac in shared_ctm.fallback_adj_out[c_u]:
+                        if frac > 0.0:
+                            bg_turns[c_u][c_v] = bg_turns[c_u].get(c_v, 0.0) + float(frac)
+                            if c_v not in vis_bg:
+                                q_bg.append(c_v)
+
+        for c_u in range(n_cells):
+            if bg_is_sink[c_u]:
+                bg_adj_out[c_u] = []
+            elif bg_turns[c_u]:
+                tot_bw = sum(bg_turns[c_u].values())
+                bg_adj_out[c_u] = [(c_v, w / tot_bw) for c_v, w in sorted(bg_turns[c_u].items())]
+        bg_buf = np.zeros(len(bg_entry_cells), dtype=float)
+        bg_sink_idx = np.where(bg_is_sink)[0]
+        if len(bg_entry_cells) == 0:
+            has_bg = False
+            n_evac = n
     cur_adj_out: list[list[tuple[int, float]]] = [list(x) for x in shared_ctm.fallback_adj_out]
     cell_speed_civ = np.ones(n_cells, dtype=float)
     cell_p_civ = np.ones(n_cells, dtype=float)
@@ -2179,49 +2343,109 @@ def run_strategy_simulation(
     diverge_list: list[int] = []
     merge_list: list[int] = []
     merge_in_pairs: dict[int, list[tuple[int, float]]] = {}
+    # Two-species junction tables (populated only when `has_bg` is True)
+    simple_2_u = np.zeros(0, dtype=np.int64)
+    simple_2_v = np.zeros(0, dtype=np.int64)
+    simple_2_fev = np.zeros(0, dtype=float)
+    simple_2_fbg = np.zeros(0, dtype=float)
+    diverge_2_list: list[int] = []
+    merge_2_list: list[int] = []
+    comb_out_2: list[list[tuple[int, float, float]]] = []
+    merge_2_in_triples: dict[int, list[tuple[int, float, float]]] = {}
 
     def _rebuild_junction_tables() -> None:
         nonlocal simple_u_arr, simple_v_arr, diverge_list, merge_list, merge_in_pairs
-        adj_in_c: list[list[int]] = [[] for _ in range(n_cells)]
+        nonlocal simple_2_u, simple_2_v, simple_2_fev, simple_2_fbg
+        nonlocal diverge_2_list, merge_2_list, comb_out_2, merge_2_in_triples
+        if not has_bg:
+            adj_in_c: list[list[int]] = [[] for _ in range(n_cells)]
+            for u in range(n_cells):
+                if is_sink[u]:
+                    continue
+                for v, frac in cur_adj_out[u]:
+                    if frac > 0.0:
+                        adj_in_c[v].append(u)
+            su_l: list[int] = []
+            sv_l: list[int] = []
+            comp_t: set[int] = set()
+            div_s: set[int] = set()
+            for u in range(n_cells):
+                if is_sink[u]:
+                    continue
+                outs = cur_adj_out[u]
+                if len(outs) == 1:
+                    v = outs[0][0]
+                    if len(adj_in_c[v]) == 1:
+                        su_l.append(u)
+                        sv_l.append(v)
+                    else:
+                        comp_t.add(v)
+                elif len(outs) > 1:
+                    div_s.add(u)
+                    for v, _ in outs:
+                        comp_t.add(v)
+            simple_u_arr = np.array(su_l, dtype=np.int64)
+            simple_v_arr = np.array(sv_l, dtype=np.int64)
+            diverge_list = sorted(div_s)
+            merge_list = sorted(comp_t)
+            m_pairs: dict[int, list[tuple[int, float]]] = {}
+            for v in merge_list:
+                pairs: list[tuple[int, float]] = []
+                for u in adj_in_c[v]:
+                    for nxt, frac in cur_adj_out[u]:
+                        if nxt == v:
+                            pairs.append((u, frac))
+                            break
+                m_pairs[v] = pairs
+            merge_in_pairs = m_pairs
+            return
+
+        # Two-species combined outgoing/incoming junction tables
+        c_out: list[list[tuple[int, float, float]]] = [[] for _ in range(n_cells)]
+        c_in: list[list[tuple[int, float, float]]] = [[] for _ in range(n_cells)]
         for u in range(n_cells):
-            if is_sink[u]:
+            ev_map = {} if is_sink[u] else {v: f for v, f in cur_adj_out[u] if f > 0.0}
+            bg_map = {} if bg_is_sink[u] else {v: f for v, f in bg_adj_out[u] if f > 0.0}
+            if not ev_map and not bg_map:
                 continue
-            for v, frac in cur_adj_out[u]:
-                if frac > 0.0:
-                    adj_in_c[v].append(u)
-        su_l: list[int] = []
-        sv_l: list[int] = []
-        comp_t: set[int] = set()
-        div_s: set[int] = set()
+            nbrs_u = sorted(set(ev_map.keys()) | set(bg_map.keys()))
+            row_u: list[tuple[int, float, float]] = []
+            for v in nbrs_u:
+                fe = float(ev_map.get(v, 0.0))
+                fb = float(bg_map.get(v, 0.0))
+                row_u.append((v, fe, fb))
+                c_in[v].append((u, fe, fb))
+            c_out[u] = row_u
+
+        su2: list[int] = []
+        sv2: list[int] = []
+        sfe2: list[float] = []
+        sfb2: list[float] = []
+        div2: set[int] = set()
+        mer2: set[int] = set()
         for u in range(n_cells):
-            if is_sink[u]:
-                continue
-            outs = cur_adj_out[u]
+            outs = c_out[u]
             if len(outs) == 1:
-                v = outs[0][0]
-                if len(adj_in_c[v]) == 1:
-                    su_l.append(u)
-                    sv_l.append(v)
+                v, fe, fb = outs[0]
+                if len(c_in[v]) == 1:
+                    su2.append(u)
+                    sv2.append(v)
+                    sfe2.append(fe)
+                    sfb2.append(fb)
                 else:
-                    comp_t.add(v)
+                    mer2.add(v)
             elif len(outs) > 1:
-                div_s.add(u)
-                for v, _ in outs:
-                    comp_t.add(v)
-        simple_u_arr = np.array(su_l, dtype=np.int64)
-        simple_v_arr = np.array(sv_l, dtype=np.int64)
-        diverge_list = sorted(div_s)
-        merge_list = sorted(comp_t)
-        m_pairs: dict[int, list[tuple[int, float]]] = {}
-        for v in merge_list:
-            pairs: list[tuple[int, float]] = []
-            for u in adj_in_c[v]:
-                for nxt, frac in cur_adj_out[u]:
-                    if nxt == v:
-                        pairs.append((u, frac))
-                        break
-            m_pairs[v] = pairs
-        merge_in_pairs = m_pairs
+                div2.add(u)
+                for v, _, _ in outs:
+                    mer2.add(v)
+        simple_2_u = np.array(su2, dtype=np.int64)
+        simple_2_v = np.array(sv2, dtype=np.int64)
+        simple_2_fev = np.array(sfe2, dtype=float)
+        simple_2_fbg = np.array(sfb2, dtype=float)
+        diverge_2_list = sorted(div2)
+        merge_2_list = sorted(mer2)
+        comb_out_2 = c_out
+        merge_2_in_triples = {v: c_in[v] for v in merge_2_list}
 
     def _compute_cell_mults() -> np.ndarray:
         rho = np.clip(n / np.maximum(n_jam_phys, 1.0e-9), 0.0, 1.0)
@@ -2230,6 +2454,16 @@ def run_strategy_simulation(
         if np.any(cong):
             denom = np.maximum(WAVE_RATIO_W_OVER_VF * (1.0 - rho[cong]), 1.0e-6)
             mult_arr[cong] = np.clip(rho[cong] / denom, 1.0, MAX_CTM_SLOWDOWN_MULT)
+        if cap_scale != 1.0:
+            # Trapezoidal Daganzo capacity plateau: when free-flow demand exceeds scaled q_base,
+            # kinematic speed drops as v = q_cap / k (mult_cap = (alpha_send * n) / q_base)
+            ff_send = alpha_send * n
+            cap_sat = ff_send > q_base
+            if np.any(cap_sat):
+                mult_cap = ff_send[cap_sat] / np.maximum(q_base[cap_sat], 1.0e-9)
+                mult_arr[cap_sat] = np.clip(
+                    np.maximum(mult_arr[cap_sat], mult_cap), 1.0, MAX_CTM_SLOWDOWN_MULT
+                )
         return mult_arr
 
     for step_idx in range(n_steps):
@@ -2261,9 +2495,10 @@ def run_strategy_simulation(
                 if t_cur < cohort_fire[i_c]:
                     ec_i = int(cohort_entry_cell[i_c])
                     buf_active = float(cohort_buf[i_c]) if (ec_i < 0 or open_now[ec_i]) else 0.0
-                    rem_orig_dem[o_n] += buf_active + float(cohort_total_dem[i_c]) * w_rem
-            # Add currently moving (non-stranded) in-network vehicles proportionally for Stage B
-            in_net_active_veh = float(n[open_now].sum())
+                    w_rem_c = float(cohort_cum_w_rem[i_c, step_idx]) if cohort_cum_w_rem is not None else w_rem
+                    rem_orig_dem[o_n] += buf_active + float(cohort_total_dem[i_c]) * w_rem_c
+            # Add currently moving (non-stranded) in-network evacuee vehicles proportionally for Stage B
+            in_net_active_veh = float(n_evac[open_now].sum()) if has_bg else float(n[open_now].sum())
             extra_in_net_dem = 0.0
             if in_net_active_veh > 0.0 and rem_orig_dem:
                 tot_o = sum(rem_orig_dem.values())
@@ -2361,7 +2596,8 @@ def run_strategy_simulation(
                 if not cell_seq:
                     continue
                 cohort_entry_cell[ci] = cell_seq[0]
-                wt = max(0.01, float(cohort_buf[ci]) + float(cohort_total_dem[ci]) * w_rem)
+                w_rem_ci = float(cohort_cum_w_rem[ci, step_idx]) if cohort_cum_w_rem is not None else w_rem
+                wt = max(0.01, float(cohort_buf[ci]) + float(cohort_total_dem[ci]) * w_rem_ci)
                 for j in range(len(cell_seq) - 1):
                     c_a = cell_seq[j]
                     c_b = cell_seq[j + 1]
@@ -2422,16 +2658,23 @@ def run_strategy_simulation(
                 }
 
         # 1. Inject civilian departure wave into cohort origin buffers (strictly conserved)
-        w_step = float(dep_w[step_idx])
-        if w_step > 0.0 and n_cohorts > 0:
+        if cohort_dep_w is not None:
+            w_vec = cohort_dep_w[:, step_idx]
+            has_dep_step = bool(np.any(w_vec > 0.0)) and n_cohorts > 0
+            step_dem_vec = cohort_total_dem * w_vec if has_dep_step else None
+        else:
+            w_step = float(dep_w[step_idx])
+            has_dep_step = (w_step > 0.0) and n_cohorts > 0
+            step_dem_vec = cohort_total_dem * w_step if has_dep_step else None
+
+        if has_dep_step and step_dem_vec is not None:
             valid_entry = cohort_entry_cell >= 0
             entry_safe = np.zeros(n_cohorts, dtype=bool)
             if np.any(valid_entry):
                 entry_safe[valid_entry] = open_mask[cohort_entry_cell[valid_entry]]
             can_mob = (t_cur < cohort_fire) & valid_entry
-            step_dem = cohort_total_dem * w_step
-            new_veh = np.where(can_mob, step_dem, 0.0)
-            uninj_step = np.where(~can_mob, step_dem, 0.0)
+            new_veh = np.where(can_mob, step_dem_vec, 0.0)
+            uninj_step = np.where(~can_mob, step_dem_vec, 0.0)
             cohort_buf += new_veh
             cohort_injected += new_veh
             cum_injected += float(new_veh.sum())
@@ -2461,106 +2704,248 @@ def run_strategy_simulation(
                 if tot_wait <= cap_in:
                     for i_c in idxs:
                         ent = float(cohort_buf[i_c])
+                        if has_bg:
+                            n_evac[ec] += ent
                         n[ec] += ent
                         cohort_buf[i_c] = 0.0
                 else:
                     scale = cap_in / tot_wait
                     for i_c in idxs:
                         ent = float(cohort_buf[i_c]) * scale
+                        if has_bg:
+                            n_evac[ec] += ent
                         n[ec] += ent
                         cohort_buf[i_c] -= ent
+
+        # 1b. Optional routine regional background boundary inflow (Exp 15 opt-in)
+        if has_bg:
+            for bi, c_bg in enumerate(bg_entry_cells):
+                if open_mask[c_bg]:
+                    inj_bg = float(bg_inflow_veh_step[bi][step_idx])
+                    if inj_bg > 0.0:
+                        bg_buf[bi] += inj_bg
+                        cum_bg_injected += inj_bg
+                    if bg_buf[bi] > 1.0e-12:
+                        avail_bg = max(0.0, float(n_jam_phys[c_bg] - n[c_bg]))
+                        cap_bg = min(avail_bg, float(q_t[c_bg]))
+                        if cap_bg > 1.0e-12:
+                            ent_bg = min(float(bg_buf[bi]), cap_bg)
+                            n_bg[c_bg] += ent_bg
+                            n[c_bg] += ent_bg
+                            bg_buf[bi] -= ent_bg
 
         # 2. Daganzo CTM Sending & Receiving Flows
         S = np.where(open_mask, np.minimum(alpha_t * n, q_t), 0.0)
         R = np.where(open_mask, np.minimum(q_t, wave_recv * np.maximum(0.0, n_jam_phys - n)), 0.0)
 
-        inflow = np.zeros(n_cells, dtype=float)
-        outflow = np.zeros(n_cells, dtype=float)
+        if not has_bg:
+            inflow = np.zeros(n_cells, dtype=float)
+            outflow = np.zeros(n_cells, dtype=float)
 
-        # 2a. Simple 1-to-1 links (vectorized)
-        if len(simple_u_arr) > 0:
-            su = S[simple_u_arr]
-            rv = R[simple_v_arr]
-            fl = np.minimum(su, rv)
-            outflow[simple_u_arr] += fl
-            inflow[simple_v_arr] += fl
-            sb_mask = (su > 1.0e-6) & (fl + 1.0e-6 < su)
-            if np.any(sb_mask):
-                spillback_junc_steps += int(sb_mask.sum())
-                cell_had_spillback[simple_u_arr[sb_mask]] = True
+            # 2a. Simple 1-to-1 links (vectorized)
+            if len(simple_u_arr) > 0:
+                su = S[simple_u_arr]
+                rv = R[simple_v_arr]
+                fl = np.minimum(su, rv)
+                outflow[simple_u_arr] += fl
+                inflow[simple_v_arr] += fl
+                sb_mask = (su > 1.0e-6) & (fl + 1.0e-6 < su)
+                if np.any(sb_mask):
+                    spillback_junc_steps += int(sb_mask.sum())
+                    cell_had_spillback[simple_u_arr[sb_mask]] = True
 
-        # 2b. Diverge FIFO demand scaling
-        div_allowed_S: dict[int, float] = {}
-        for u in diverge_list:
-            su = float(S[u])
-            if su <= 1.0e-12:
-                div_allowed_S[u] = 0.0
-                continue
-            lim = su
-            for v, frac in cur_adj_out[u]:
-                if frac > 0.0:
-                    lim = min(lim, float(R[v]) / frac)
-            div_allowed_S[u] = max(0.0, lim)
-            if lim + 1.0e-6 < su:
-                spillback_junc_steps += 1
-                cell_had_spillback[u] = True
+            # 2b. Diverge FIFO demand scaling
+            div_allowed_S: dict[int, float] = {}
+            for u in diverge_list:
+                su = float(S[u])
+                if su <= 1.0e-12:
+                    div_allowed_S[u] = 0.0
+                    continue
+                lim = su
+                for v, frac in cur_adj_out[u]:
+                    if frac > 0.0:
+                        lim = min(lim, float(R[v]) / frac)
+                div_allowed_S[u] = max(0.0, lim)
+                if lim + 1.0e-6 < su:
+                    spillback_junc_steps += 1
+                    cell_had_spillback[u] = True
 
-        # 2c. Merge priority-proportional water-filling
-        for v in merge_list:
-            rv = float(R[v])
-            pairs = merge_in_pairs[v]
-            demands = []
-            tot_d = 0.0
-            for u, frac in pairs:
-                su_eff = div_allowed_S[u] if u in div_allowed_S else float(S[u])
-                d_uv = su_eff * frac
-                demands.append((u, d_uv, float(q_t[u]) + 1.0e-9))
-                tot_d += d_uv
-            if tot_d <= 1.0e-12:
-                continue
-            if tot_d <= rv + 1.0e-12:
-                for u, d_uv, _ in demands:
-                    outflow[u] += d_uv
-                    inflow[v] += d_uv
-            else:
-                spillback_junc_steps += 1
-                rem_r = rv
-                active = list(demands)
-                alloc = {u: 0.0 for u, _, _ in demands}
-                while active and rem_r > 1.0e-12:
-                    tot_p = sum(p for _, _, p in active)
-                    next_act = []
-                    used = 0.0
-                    for u, d_rem, p in active:
-                        share = rem_r * (p / tot_p)
-                        if d_rem <= share + 1.0e-12:
-                            alloc[u] += d_rem
-                            used += d_rem
-                        else:
-                            alloc[u] += share
-                            used += share
-                            next_act.append((u, d_rem - share, p))
-                    rem_r = max(0.0, rem_r - used)
-                    if len(next_act) == len(active):
-                        break
-                    active = next_act
-                for u, d_uv, _ in demands:
-                    fl = alloc[u]
-                    outflow[u] += fl
-                    inflow[v] += fl
-                    if fl + 1.0e-6 < d_uv:
-                        cell_had_spillback[u] = True
+            # 2c. Merge priority-proportional water-filling
+            for v in merge_list:
+                rv = float(R[v])
+                pairs = merge_in_pairs[v]
+                demands = []
+                tot_d = 0.0
+                for u, frac in pairs:
+                    su_eff = div_allowed_S[u] if u in div_allowed_S else float(S[u])
+                    d_uv = su_eff * frac
+                    demands.append((u, d_uv, float(q_t[u]) + 1.0e-9))
+                    tot_d += d_uv
+                if tot_d <= 1.0e-12:
+                    continue
+                if tot_d <= rv + 1.0e-12:
+                    for u, d_uv, _ in demands:
+                        outflow[u] += d_uv
+                        inflow[v] += d_uv
+                else:
+                    spillback_junc_steps += 1
+                    rem_r = rv
+                    active = list(demands)
+                    alloc = {u: 0.0 for u, _, _ in demands}
+                    while active and rem_r > 1.0e-12:
+                        tot_p = sum(p for _, _, p in active)
+                        next_act = []
+                        used = 0.0
+                        for u, d_rem, p in active:
+                            share = rem_r * (p / tot_p)
+                            if d_rem <= share + 1.0e-12:
+                                alloc[u] += d_rem
+                                used += d_rem
+                            else:
+                                alloc[u] += share
+                                used += share
+                                next_act.append((u, d_rem - share, p))
+                        rem_r = max(0.0, rem_r - used)
+                        if len(next_act) == len(active):
+                            break
+                        active = next_act
+                    for u, d_uv, _ in demands:
+                        fl = alloc[u]
+                        outflow[u] += fl
+                        inflow[v] += fl
+                        if fl + 1.0e-6 < d_uv:
+                            cell_had_spillback[u] = True
 
-        # 2d. Shelter sinks drain strictly out of network
-        if len(sink_idx) > 0:
-            sink_fl = S[sink_idx]
-            outflow[sink_idx] += sink_fl
-            cum_arrived += float(sink_fl.sum())
+            # 2d. Shelter sinks drain strictly out of network
+            if len(sink_idx) > 0:
+                sink_fl = S[sink_idx]
+                outflow[sink_idx] += sink_fl
+                cum_arrived += float(sink_fl.sum())
 
-        # 3. Exact mass-conserving state update (no artificial loss)
-        n = n + inflow - outflow
-        # Clamp only floating-point roundoff (-1e-13 -> 0)
-        n = np.where(n < 0.0, 0.0, n)
+            # 3. Exact mass-conserving state update (no artificial loss)
+            n = n + inflow - outflow
+            # Clamp only floating-point roundoff (-1e-13 -> 0)
+            n = np.where(n < 0.0, 0.0, n)
+        else:
+            # Exact two-species (evacuee + regional background) Daganzo CTM sharing q_t and n_jam_phys
+            inv_n = np.where(n > 1.0e-15, 1.0 / np.maximum(n, 1.0e-15), 0.0)
+            S_ev = S * (n_evac * inv_n)
+            S_bg = S - S_ev
+            inflow_ev = np.zeros(n_cells, dtype=float)
+            outflow_ev = np.zeros(n_cells, dtype=float)
+            inflow_bg = np.zeros(n_cells, dtype=float)
+            outflow_bg = np.zeros(n_cells, dtype=float)
+
+            # 2a. Vectorized 1-to-1 links
+            if len(simple_2_u) > 0:
+                d_ev = S_ev[simple_2_u] * simple_2_fev
+                d_bg = S_bg[simple_2_u] * simple_2_fbg
+                d_tot = d_ev + d_bg
+                rv = R[simple_2_v]
+                fl_tot = np.minimum(d_tot, rv)
+                rat = np.where(d_tot > 1.0e-15, fl_tot / np.maximum(d_tot, 1.0e-15), 0.0)
+                fl_ev = d_ev * rat
+                fl_bg = fl_tot - fl_ev
+                outflow_ev[simple_2_u] += fl_ev
+                inflow_ev[simple_2_v] += fl_ev
+                outflow_bg[simple_2_u] += fl_bg
+                inflow_bg[simple_2_v] += fl_bg
+                sb_mask = (d_tot > 1.0e-6) & (fl_tot + 1.0e-6 < d_tot)
+                if np.any(sb_mask):
+                    spillback_junc_steps += int(sb_mask.sum())
+                    cell_had_spillback[simple_2_u[sb_mask]] = True
+
+            # 2b. Diverge FIFO species-coupled demand scaling
+            div_gamma: dict[int, float] = {}
+            for u in diverge_2_list:
+                sev_u = float(S_ev[u])
+                sbg_u = float(S_bg[u])
+                if sev_u + sbg_u <= 1.0e-12:
+                    div_gamma[u] = 0.0
+                    continue
+                g_u = 1.0
+                for v, fe, fb in comb_out_2[u]:
+                    d_uv = sev_u * fe + sbg_u * fb
+                    if d_uv > 1.0e-12:
+                        g_u = min(g_u, float(R[v]) / d_uv)
+                g_u = max(0.0, min(1.0, g_u))
+                div_gamma[u] = g_u
+                if g_u < 1.0 - 1.0e-6:
+                    spillback_junc_steps += 1
+                    cell_had_spillback[u] = True
+
+            # 2c. Merge priority-proportional water-filling (splitting allocated flow cleanly by species)
+            for v in merge_2_list:
+                rv = float(R[v])
+                triples = merge_2_in_triples[v]
+                demands_2: list[tuple[int, float, float, float, float]] = []
+                tot_d = 0.0
+                for u, fe, fb in triples:
+                    g_u = div_gamma.get(u, 1.0)
+                    de = g_u * float(S_ev[u]) * fe
+                    db = g_u * float(S_bg[u]) * fb
+                    dtot = de + db
+                    demands_2.append((u, de, db, dtot, float(q_t[u]) + 1.0e-9))
+                    tot_d += dtot
+                if tot_d <= 1.0e-12:
+                    continue
+                if tot_d <= rv + 1.0e-12:
+                    for u, de, db, _, _ in demands_2:
+                        outflow_ev[u] += de
+                        inflow_ev[v] += de
+                        outflow_bg[u] += db
+                        inflow_bg[v] += db
+                else:
+                    spillback_junc_steps += 1
+                    rem_r = rv
+                    active_2 = [(u, dtot, p) for u, _, _, dtot, p in demands_2 if dtot > 1.0e-15]
+                    alloc_2 = {u: 0.0 for u, _, _, _, _ in demands_2}
+                    while active_2 and rem_r > 1.0e-12:
+                        tot_p = sum(p for _, _, p in active_2)
+                        next_act_2 = []
+                        used = 0.0
+                        for u, d_rem, p in active_2:
+                            share = rem_r * (p / tot_p)
+                            if d_rem <= share + 1.0e-12:
+                                alloc_2[u] += d_rem
+                                used += d_rem
+                            else:
+                                alloc_2[u] += share
+                                used += share
+                                next_act_2.append((u, d_rem - share, p))
+                        rem_r = max(0.0, rem_r - used)
+                        if len(next_act_2) == len(active_2):
+                            break
+                        active_2 = next_act_2
+                    for u, de, db, dtot, _ in demands_2:
+                        fl = alloc_2[u]
+                        if dtot > 1.0e-15 and fl > 0.0:
+                            fl_ev = fl * (de / dtot)
+                            fl_bg = fl - fl_ev
+                            outflow_ev[u] += fl_ev
+                            inflow_ev[v] += fl_ev
+                            outflow_bg[u] += fl_bg
+                            inflow_bg[v] += fl_bg
+                        if fl + 1.0e-6 < dtot:
+                            cell_had_spillback[u] = True
+
+            # 2d. Separate evacuee shelter sinks and regional freeway background exit sinks
+            if len(sink_idx) > 0:
+                sfl_ev = S_ev[sink_idx]
+                outflow_ev[sink_idx] += sfl_ev
+                cum_arrived += float(sfl_ev.sum())
+            if len(bg_sink_idx) > 0:
+                sfl_bg = S_bg[bg_sink_idx]
+                outflow_bg[bg_sink_idx] += sfl_bg
+                cum_bg_arrived += float(sfl_bg.sum())
+
+            # 3. Exact paired species state updates
+            n_evac = n_evac + inflow_ev - outflow_ev
+            n_bg = n_bg + inflow_bg - outflow_bg
+            n_evac = np.where(n_evac < 0.0, 0.0, n_evac)
+            n_bg = np.where(n_bg < 0.0, 0.0, n_bg)
+            n = n_evac + n_bg
+            outflow = outflow_ev + outflow_bg
 
         # Optional 5-minute monitored-edge CTM sensor telemetry (non-invasive read-only)
         if mon_pairs:
@@ -2602,12 +2987,13 @@ def run_strategy_simulation(
                 mon_acc_cnt = 0
 
         # Accumulate simulated civilian hazard / entrapment exposure (vehicle-seconds)
+        n_exp = n_evac if has_bg else n
         exp_mask = cell_p_civ < cfg.avoid_threshold
         if np.any(exp_mask):
-            hazard_exposure_veh_s += float(np.sum(n[exp_mask] * (1.0 - cell_p_civ[exp_mask]))) * float(dt)
+            hazard_exposure_veh_s += float(np.sum(n_exp[exp_mask] * (1.0 - cell_p_civ[exp_mask]))) * float(dt)
         hi_mask = (cell_p_civ < cfg.block_threshold) | (~open_mask)
         if np.any(hi_mask):
-            high_risk_exposure_veh_s += float(np.sum(n[hi_mask])) * float(dt)
+            high_risk_exposure_veh_s += float(np.sum(n_exp[hi_mask])) * float(dt)
 
         # Track peak network queue (above critical density + waiting origin buffers)
         q_now = float(np.maximum(0.0, n - rho_c * n_jam_phys).sum() + cohort_buf.sum())
@@ -2617,10 +3003,24 @@ def run_strategy_simulation(
 
         # Mass conservation check every 60 steps and final step
         if step_idx % 60 == 0 or step_idx == n_steps - 1:
-            tot_present = float(n.sum() + cohort_buf.sum() + cum_arrived)
-            err = abs(tot_present - cum_injected) / max(1.0, cum_injected)
-            if err > max_mass_err:
-                max_mass_err = err
+            if not has_bg:
+                tot_present = float(n.sum() + cohort_buf.sum() + cum_arrived)
+                err = abs(tot_present - cum_injected) / max(1.0, cum_injected)
+                if err > max_mass_err:
+                    max_mass_err = err
+            else:
+                tot_ev_pres = float(n_evac.sum() + cohort_buf.sum() + cum_arrived)
+                err_ev = abs(tot_ev_pres - cum_injected) / max(1.0, cum_injected)
+                tot_bg_pres = float(n_bg.sum() + bg_buf.sum() + cum_bg_arrived)
+                err_bg = abs(tot_bg_pres - cum_bg_injected) / max(1.0, cum_bg_injected)
+                err_tot = abs((tot_ev_pres + tot_bg_pres) - (cum_injected + cum_bg_injected)) / max(
+                    1.0, cum_injected + cum_bg_injected
+                )
+                if err_bg > max_bg_mass_err:
+                    max_bg_mass_err = err_bg
+                err_all = max(err_ev, err_bg, err_tot)
+                if err_all > max_mass_err:
+                    max_mass_err = err_all
 
     # Final knot copy
     if n_knots > 1:
@@ -2631,8 +3031,9 @@ def run_strategy_simulation(
         knot_thermal_emg_edges[-1] = knot_thermal_emg_edges[-2]
         knot_spd_van_edges[-1] = knot_spd_van_edges[-2]
 
-    # Stranded / entrapped vehicles at horizon H
-    fire_stranded_cells = float(n[fire_block < H].sum())
+    # Stranded / entrapped vehicles at horizon H (strictly evacuees; background tracked separately)
+    n_final_ev = n_evac if has_bg else n
+    fire_stranded_cells = float(n_final_ev[fire_block < H].sum())
     orig_buf_stranded = 0.0
     for i_c in range(n_cohorts):
         if cohort_buf[i_c] > 0.0:
@@ -2640,7 +3041,13 @@ def run_strategy_simulation(
             if cohort_fire[i_c] < H or (ec >= 0 and fire_block[ec] < H):
                 orig_buf_stranded += float(cohort_buf[i_c])
     tot_entrapped = fire_stranded_cells + orig_buf_stranded
-    tot_rem = float(n.sum() + cohort_buf.sum())
+    tot_rem = float(n_final_ev.sum() + cohort_buf.sum())
+    bg_stranded = (
+        float(n_bg[fire_block < H].sum())
+        + float(sum(float(bg_buf[bi]) for bi, c_bg in enumerate(bg_entry_cells) if fire_block[c_bg] < H))
+        if has_bg
+        else 0.0
+    )
 
     # Build strictly FIFO TimeDependentTravelTimes for CIV and VAN
     profiles_civ: dict[int, list[int]] = {}
@@ -2682,6 +3089,8 @@ def run_strategy_simulation(
                 m_rev = float(knot_mult_civ[cid_rev, k])
                 if m_rev > 1.0:
                     m_c = max(m_c, 1.0 + opp_spill * (m_rev - 1.0))
+            if spd_scale < 1.0:
+                m_c = m_c / spd_scale
             m_c = min(MAX_CTM_SLOWDOWN_MULT * 1.5, m_c)
             vc = max(d0, int(round(d0 * m_c)))
             vals_civ[k] = vc
@@ -2787,6 +3196,12 @@ def run_strategy_simulation(
         d_td_van=d_td_van,
         gate_trace=gate_trace,
         edge_timeseries=mon_series,
+        capacity_scale=cap_scale,
+        free_flow_speed_scale=spd_scale,
+        background_injected_vehicles=round(cum_bg_injected, 2),
+        background_arrived_vehicles=round(cum_bg_arrived, 2),
+        background_stranded_vehicles=round(bg_stranded, 2),
+        background_mass_conservation_rel_err=float(max_bg_mass_err),
     )
 
 

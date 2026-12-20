@@ -1,0 +1,1883 @@
+{
+  "schema_version": "exp15.zone_mobilization.v1",
+  "generated_utc": "2026-12-19T16:34:16Z",
+  "fire_id": "kincade_2019",
+  "sim_start_utc": "2019-10-26T16:00:00Z",
+  "eval_date_local": "2019-10-26",
+  "horizon_s": 43200,
+  "granularity_and_provenance_note": "Coarse city/sector latitude-longitude bands anchored strictly to Sonoma Operational Area 2020 AAR Table 3 (RFWUI-NITY2.pdf p. 58) and socoemergency.org Oct 26 10:00 AM / 6:30 PM PDT zone releases; fine GIS zone polygon shapefiles are logged in NEEDS.md Section 9.",
+  "zero_pems_peak_fitting": true,
+  "n_origins_assigned": 203,
+  "total_pop_assigned": 174250.0,
+  "waves": [
+    {
+      "wave_id": "W0_Geyserville_Oct23",
+      "local_order_time": "2019-10-23 (pre-sim-start)",
+      "t_order_s": 0,
+      "order_type": "mandatory",
+      "spatial_rule": "lat >= 38.670 (Geyserville / Alexander Valley north)",
+      "source": "RFWUI-NITY2.pdf Table 3 (Sonoma Operational Area 2020 AAR)",
+      "n_origins": 51,
+      "pop_total": 2215.05
+    },
+    {
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "local_order_time": "2019-10-26 10:00 PDT",
+      "t_order_s": 3600,
+      "order_type": "mandatory",
+      "spatial_rule": "38.525 <= lat < 38.670 (Zones 1, 2, 3: Healdsburg & Windsor; AAR pop 44,131)",
+      "source": "RFWUI-NITY2.pdf Table 3 & socoemergency.org Matrix (Oct 26 10:00 AM PDT)",
+      "n_origins": 77,
+      "pop_total": 44639.34
+    },
+    {
+      "wave_id": "W2_Larkfield_Airport_WestSonoma_Zones457",
+      "local_order_time": "2019-10-26 18:30 PDT",
+      "t_order_s": 34200,
+      "order_type": "mandatory (warning 10:00 PDT)",
+      "spatial_rule": "38.480 <= lat < 38.525 or (lat < 38.525 and lon < -122.755) (Zones 4, 5, 7)",
+      "source": "RFWUI-NITY2.pdf Table 3 & socoemergency.org Matrix (Oct 26 6:30 PM PDT)",
+      "n_origins": 55,
+      "pop_total": 60639.6
+    },
+    {
+      "wave_id": "W3_SantaRosa_Zones6810",
+      "local_order_time": "2019-10-26 18:30 PDT (warning; mandatory Oct 27 AM)",
+      "t_order_s": 34200,
+      "order_type": "warning_expansion",
+      "spatial_rule": "lat < 38.480 and lon >= -122.755 (Zones 6, 8, 10: Santa Rosa)",
+      "source": "socoemergency.org Matrix (Oct 26 6:30 PM PDT warning) & RFWUI-NITY2.pdf Table 3",
+      "n_origins": 20,
+      "pop_total": 66756.0
+    }
+  ],
+  "per_origin_node": {
+    "46": {
+      "node_idx": 46,
+      "place_id": "kincade_2019_orig_016",
+      "lon": -122.88274,
+      "lat": 38.466781,
+      "pop_total": 287.86,
+      "wave_id": "W2_Larkfield_Airport_WestSonoma_Zones457",
+      "t_order_s": 34200
+    },
+    "68": {
+      "node_idx": 68,
+      "place_id": "kincade_2019_orig_054",
+      "lon": -122.840132,
+      "lat": 38.517367,
+      "pop_total": 559.86,
+      "wave_id": "W2_Larkfield_Airport_WestSonoma_Zones457",
+      "t_order_s": 34200
+    },
+    "99": {
+      "node_idx": 99,
+      "place_id": "kincade_2019_orig_055",
+      "lon": -122.848644,
+      "lat": 38.532601,
+      "pop_total": 559.86,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "183": {
+      "node_idx": 183,
+      "place_id": "kincade_2019_orig_072",
+      "lon": -122.825149,
+      "lat": 38.499925,
+      "pop_total": 538.0,
+      "wave_id": "W2_Larkfield_Airport_WestSonoma_Zones457",
+      "t_order_s": 34200
+    },
+    "282": {
+      "node_idx": 282,
+      "place_id": "kincade_2019_orig_014",
+      "lon": -122.877775,
+      "lat": 38.444145,
+      "pop_total": 287.86,
+      "wave_id": "W2_Larkfield_Airport_WestSonoma_Zones457",
+      "t_order_s": 34200
+    },
+    "287": {
+      "node_idx": 287,
+      "place_id": "kincade_2019_orig_000",
+      "lon": -122.9018,
+      "lat": 38.444413,
+      "pop_total": 3782.0,
+      "wave_id": "W2_Larkfield_Airport_WestSonoma_Zones457",
+      "t_order_s": 34200
+    },
+    "309": {
+      "node_idx": 309,
+      "place_id": "kincade_2019_orig_003",
+      "lon": -122.894918,
+      "lat": 38.48631,
+      "pop_total": 537.14,
+      "wave_id": "W2_Larkfield_Airport_WestSonoma_Zones457",
+      "t_order_s": 34200
+    },
+    "326": {
+      "node_idx": 326,
+      "place_id": "kincade_2019_orig_052",
+      "lon": -122.840886,
+      "lat": 38.484316,
+      "pop_total": 559.86,
+      "wave_id": "W2_Larkfield_Airport_WestSonoma_Zones457",
+      "t_order_s": 34200
+    },
+    "358": {
+      "node_idx": 358,
+      "place_id": "kincade_2019_orig_018",
+      "lon": -122.881333,
+      "lat": 38.502944,
+      "pop_total": 559.86,
+      "wave_id": "W2_Larkfield_Airport_WestSonoma_Zones457",
+      "t_order_s": 34200
+    },
+    "361": {
+      "node_idx": 361,
+      "place_id": "kincade_2019_orig_106",
+      "lon": -122.772597,
+      "lat": 38.46714,
+      "pop_total": 1379.6,
+      "wave_id": "W2_Larkfield_Airport_WestSonoma_Zones457",
+      "t_order_s": 34200
+    },
+    "366": {
+      "node_idx": 366,
+      "place_id": "kincade_2019_orig_090",
+      "lon": -122.802646,
+      "lat": 38.467132,
+      "pop_total": 1379.6,
+      "wave_id": "W2_Larkfield_Airport_WestSonoma_Zones457",
+      "t_order_s": 34200
+    },
+    "371": {
+      "node_idx": 371,
+      "place_id": "kincade_2019_orig_015",
+      "lon": -122.879806,
+      "lat": 38.455241,
+      "pop_total": 287.86,
+      "wave_id": "W2_Larkfield_Airport_WestSonoma_Zones457",
+      "t_order_s": 34200
+    },
+    "382": {
+      "node_idx": 382,
+      "place_id": "kincade_2019_orig_049",
+      "lon": -122.846125,
+      "lat": 38.442518,
+      "pop_total": 863.0,
+      "wave_id": "W2_Larkfield_Airport_WestSonoma_Zones457",
+      "t_order_s": 34200
+    },
+    "396": {
+      "node_idx": 396,
+      "place_id": "kincade_2019_orig_036",
+      "lon": -122.857312,
+      "lat": 38.499086,
+      "pop_total": 537.14,
+      "wave_id": "W2_Larkfield_Airport_WestSonoma_Zones457",
+      "t_order_s": 34200
+    },
+    "401": {
+      "node_idx": 401,
+      "place_id": "kincade_2019_orig_093",
+      "lon": -122.799231,
+      "lat": 38.518537,
+      "pop_total": 538.0,
+      "wave_id": "W2_Larkfield_Airport_WestSonoma_Zones457",
+      "t_order_s": 34200
+    },
+    "419": {
+      "node_idx": 419,
+      "place_id": "kincade_2019_orig_053",
+      "lon": -122.847079,
+      "lat": 38.508614,
+      "pop_total": 559.86,
+      "wave_id": "W2_Larkfield_Airport_WestSonoma_Zones457",
+      "t_order_s": 34200
+    },
+    "526": {
+      "node_idx": 526,
+      "place_id": "kincade_2019_orig_092",
+      "lon": -122.795925,
+      "lat": 38.504926,
+      "pop_total": 538.0,
+      "wave_id": "W2_Larkfield_Airport_WestSonoma_Zones457",
+      "t_order_s": 34200
+    },
+    "705": {
+      "node_idx": 705,
+      "place_id": "kincade_2019_orig_070",
+      "lon": -122.820708,
+      "lat": 38.466982,
+      "pop_total": 1379.6,
+      "wave_id": "W2_Larkfield_Airport_WestSonoma_Zones457",
+      "t_order_s": 34200
+    },
+    "710": {
+      "node_idx": 710,
+      "place_id": "kincade_2019_orig_107",
+      "lon": -122.770126,
+      "lat": 38.488343,
+      "pop_total": 1379.6,
+      "wave_id": "W2_Larkfield_Airport_WestSonoma_Zones457",
+      "t_order_s": 34200
+    },
+    "914": {
+      "node_idx": 914,
+      "place_id": "kincade_2019_orig_034",
+      "lon": -122.864504,
+      "lat": 38.469444,
+      "pop_total": 287.86,
+      "wave_id": "W2_Larkfield_Airport_WestSonoma_Zones457",
+      "t_order_s": 34200
+    },
+    "968": {
+      "node_idx": 968,
+      "place_id": "kincade_2019_orig_035",
+      "lon": -122.856369,
+      "lat": 38.487607,
+      "pop_total": 537.14,
+      "wave_id": "W2_Larkfield_Airport_WestSonoma_Zones457",
+      "t_order_s": 34200
+    },
+    "987": {
+      "node_idx": 987,
+      "place_id": "kincade_2019_orig_088",
+      "lon": -122.806742,
+      "lat": 38.441785,
+      "pop_total": 1192.4,
+      "wave_id": "W2_Larkfield_Airport_WestSonoma_Zones457",
+      "t_order_s": 34200
+    },
+    "999": {
+      "node_idx": 999,
+      "place_id": "kincade_2019_orig_017",
+      "lon": -122.883526,
+      "lat": 38.490661,
+      "pop_total": 537.14,
+      "wave_id": "W2_Larkfield_Airport_WestSonoma_Zones457",
+      "t_order_s": 34200
+    },
+    "1034": {
+      "node_idx": 1034,
+      "place_id": "kincade_2019_orig_089",
+      "lon": -122.804802,
+      "lat": 38.452531,
+      "pop_total": 1192.4,
+      "wave_id": "W2_Larkfield_Airport_WestSonoma_Zones457",
+      "t_order_s": 34200
+    },
+    "1067": {
+      "node_idx": 1067,
+      "place_id": "kincade_2019_orig_108",
+      "lon": -122.770019,
+      "lat": 38.501929,
+      "pop_total": 538.0,
+      "wave_id": "W2_Larkfield_Airport_WestSonoma_Zones457",
+      "t_order_s": 34200
+    },
+    "1097": {
+      "node_idx": 1097,
+      "place_id": "kincade_2019_orig_104",
+      "lon": -122.769681,
+      "lat": 38.441707,
+      "pop_total": 1192.4,
+      "wave_id": "W2_Larkfield_Airport_WestSonoma_Zones457",
+      "t_order_s": 34200
+    },
+    "1118": {
+      "node_idx": 1118,
+      "place_id": "kincade_2019_orig_033",
+      "lon": -122.863278,
+      "lat": 38.450412,
+      "pop_total": 287.86,
+      "wave_id": "W2_Larkfield_Airport_WestSonoma_Zones457",
+      "t_order_s": 34200
+    },
+    "1167": {
+      "node_idx": 1167,
+      "place_id": "kincade_2019_orig_091",
+      "lon": -122.798654,
+      "lat": 38.485769,
+      "pop_total": 1379.6,
+      "wave_id": "W2_Larkfield_Airport_WestSonoma_Zones457",
+      "t_order_s": 34200
+    },
+    "1181": {
+      "node_idx": 1181,
+      "place_id": "kincade_2019_orig_051",
+      "lon": -122.84896,
+      "lat": 38.469681,
+      "pop_total": 287.86,
+      "wave_id": "W2_Larkfield_Airport_WestSonoma_Zones457",
+      "t_order_s": 34200
+    },
+    "1240": {
+      "node_idx": 1240,
+      "place_id": "kincade_2019_orig_073",
+      "lon": -122.821457,
+      "lat": 38.5183,
+      "pop_total": 538.0,
+      "wave_id": "W2_Larkfield_Airport_WestSonoma_Zones457",
+      "t_order_s": 34200
+    },
+    "1268": {
+      "node_idx": 1268,
+      "place_id": "kincade_2019_orig_109",
+      "lon": -122.78124,
+      "lat": 38.51205,
+      "pop_total": 538.0,
+      "wave_id": "W2_Larkfield_Airport_WestSonoma_Zones457",
+      "t_order_s": 34200
+    },
+    "1299": {
+      "node_idx": 1299,
+      "place_id": "kincade_2019_orig_069",
+      "lon": -122.816743,
+      "lat": 38.452416,
+      "pop_total": 1192.4,
+      "wave_id": "W2_Larkfield_Airport_WestSonoma_Zones457",
+      "t_order_s": 34200
+    },
+    "1338": {
+      "node_idx": 1338,
+      "place_id": "kincade_2019_orig_002",
+      "lon": -122.901583,
+      "lat": 38.473577,
+      "pop_total": 1300.5,
+      "wave_id": "W2_Larkfield_Airport_WestSonoma_Zones457",
+      "t_order_s": 34200
+    },
+    "1358": {
+      "node_idx": 1358,
+      "place_id": "kincade_2019_orig_001",
+      "lon": -122.894245,
+      "lat": 38.455187,
+      "pop_total": 1300.5,
+      "wave_id": "W2_Larkfield_Airport_WestSonoma_Zones457",
+      "t_order_s": 34200
+    },
+    "1408": {
+      "node_idx": 1408,
+      "place_id": "kincade_2019_orig_032",
+      "lon": -122.863992,
+      "lat": 38.443028,
+      "pop_total": 863.0,
+      "wave_id": "W2_Larkfield_Airport_WestSonoma_Zones457",
+      "t_order_s": 34200
+    },
+    "1480": {
+      "node_idx": 1480,
+      "place_id": "kincade_2019_orig_071",
+      "lon": -122.820733,
+      "lat": 38.483864,
+      "pop_total": 538.0,
+      "wave_id": "W2_Larkfield_Airport_WestSonoma_Zones457",
+      "t_order_s": 34200
+    },
+    "1487": {
+      "node_idx": 1487,
+      "place_id": "kincade_2019_orig_105",
+      "lon": -122.771591,
+      "lat": 38.452546,
+      "pop_total": 1192.4,
+      "wave_id": "W2_Larkfield_Airport_WestSonoma_Zones457",
+      "t_order_s": 34200
+    },
+    "1499": {
+      "node_idx": 1499,
+      "place_id": "kincade_2019_orig_004",
+      "lon": -122.907302,
+      "lat": 38.502348,
+      "pop_total": 537.14,
+      "wave_id": "W2_Larkfield_Airport_WestSonoma_Zones457",
+      "t_order_s": 34200
+    },
+    "1535": {
+      "node_idx": 1535,
+      "place_id": "kincade_2019_orig_050",
+      "lon": -122.844486,
+      "lat": 38.451102,
+      "pop_total": 287.86,
+      "wave_id": "W2_Larkfield_Airport_WestSonoma_Zones457",
+      "t_order_s": 34200
+    },
+    "1570": {
+      "node_idx": 1570,
+      "place_id": "kincade_2019_orig_019",
+      "lon": -122.883971,
+      "lat": 38.52114,
+      "pop_total": 537.14,
+      "wave_id": "W2_Larkfield_Airport_WestSonoma_Zones457",
+      "t_order_s": 34200
+    },
+    "1574": {
+      "node_idx": 1574,
+      "place_id": "kincade_2019_orig_037",
+      "lon": -122.866566,
+      "lat": 38.519815,
+      "pop_total": 537.14,
+      "wave_id": "W2_Larkfield_Airport_WestSonoma_Zones457",
+      "t_order_s": 34200
+    },
+    "1780": {
+      "node_idx": 1780,
+      "place_id": "kincade_2019_orig_184",
+      "lon": -122.672394,
+      "lat": 38.480694,
+      "pop_total": 2183.0,
+      "wave_id": "W2_Larkfield_Airport_WestSonoma_Zones457",
+      "t_order_s": 34200
+    },
+    "2013": {
+      "node_idx": 2013,
+      "place_id": "kincade_2019_orig_169",
+      "lon": -122.692686,
+      "lat": 38.472442,
+      "pop_total": 1505.67,
+      "wave_id": "W3_SantaRosa_Zones6810",
+      "t_order_s": 34200
+    },
+    "2046": {
+      "node_idx": 2046,
+      "place_id": "kincade_2019_orig_160",
+      "lon": -122.719582,
+      "lat": 38.515858,
+      "pop_total": 1008.6,
+      "wave_id": "W2_Larkfield_Airport_WestSonoma_Zones457",
+      "t_order_s": 34200
+    },
+    "2051": {
+      "node_idx": 2051,
+      "place_id": "kincade_2019_orig_161",
+      "lon": -122.725229,
+      "lat": 38.533643,
+      "pop_total": 1008.6,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "2065": {
+      "node_idx": 2065,
+      "place_id": "kincade_2019_orig_130",
+      "lon": -122.755989,
+      "lat": 38.47793,
+      "pop_total": 1507.67,
+      "wave_id": "W2_Larkfield_Airport_WestSonoma_Zones457",
+      "t_order_s": 34200
+    },
+    "2151": {
+      "node_idx": 2151,
+      "place_id": "kincade_2019_orig_193",
+      "lon": -122.649101,
+      "lat": 38.458019,
+      "pop_total": 1305.33,
+      "wave_id": "W3_SantaRosa_Zones6810",
+      "t_order_s": 34200
+    },
+    "2247": {
+      "node_idx": 2247,
+      "place_id": "kincade_2019_orig_159",
+      "lon": -122.722164,
+      "lat": 38.507177,
+      "pop_total": 1008.6,
+      "wave_id": "W2_Larkfield_Airport_WestSonoma_Zones457",
+      "t_order_s": 34200
+    },
+    "2349": {
+      "node_idx": 2349,
+      "place_id": "kincade_2019_orig_209",
+      "lon": -122.641559,
+      "lat": 38.506795,
+      "pop_total": 2164.0,
+      "wave_id": "W2_Larkfield_Airport_WestSonoma_Zones457",
+      "t_order_s": 34200
+    },
+    "2355": {
+      "node_idx": 2355,
+      "place_id": "kincade_2019_orig_133",
+      "lon": -122.76523,
+      "lat": 38.531989,
+      "pop_total": 1008.6,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "2360": {
+      "node_idx": 2360,
+      "place_id": "kincade_2019_orig_132",
+      "lon": -122.760393,
+      "lat": 38.515116,
+      "pop_total": 1008.6,
+      "wave_id": "W2_Larkfield_Airport_WestSonoma_Zones457",
+      "t_order_s": 34200
+    },
+    "2936": {
+      "node_idx": 2936,
+      "place_id": "kincade_2019_orig_170",
+      "lon": -122.70133,
+      "lat": 38.487028,
+      "pop_total": 1505.67,
+      "wave_id": "W2_Larkfield_Airport_WestSonoma_Zones457",
+      "t_order_s": 34200
+    },
+    "3172": {
+      "node_idx": 3172,
+      "place_id": "kincade_2019_orig_155",
+      "lon": -122.714501,
+      "lat": 38.441112,
+      "pop_total": 2441.0,
+      "wave_id": "W3_SantaRosa_Zones6810",
+      "t_order_s": 34200
+    },
+    "3457": {
+      "node_idx": 3457,
+      "place_id": "kincade_2019_orig_148",
+      "lon": -122.732997,
+      "lat": 38.472035,
+      "pop_total": 1507.67,
+      "wave_id": "W3_SantaRosa_Zones6810",
+      "t_order_s": 34200
+    },
+    "3473": {
+      "node_idx": 3473,
+      "place_id": "kincade_2019_orig_147",
+      "lon": -122.737471,
+      "lat": 38.455688,
+      "pop_total": 7253.0,
+      "wave_id": "W3_SantaRosa_Zones6810",
+      "t_order_s": 34200
+    },
+    "3512": {
+      "node_idx": 3512,
+      "place_id": "kincade_2019_orig_194",
+      "lon": -122.653539,
+      "lat": 38.466344,
+      "pop_total": 3949.0,
+      "wave_id": "W3_SantaRosa_Zones6810",
+      "t_order_s": 34200
+    },
+    "3561": {
+      "node_idx": 3561,
+      "place_id": "kincade_2019_orig_168",
+      "lon": -122.692743,
+      "lat": 38.450211,
+      "pop_total": 4032.0,
+      "wave_id": "W3_SantaRosa_Zones6810",
+      "t_order_s": 34200
+    },
+    "3573": {
+      "node_idx": 3573,
+      "place_id": "kincade_2019_orig_192",
+      "lon": -122.662511,
+      "lat": 38.44264,
+      "pop_total": 4126.0,
+      "wave_id": "W3_SantaRosa_Zones6810",
+      "t_order_s": 34200
+    },
+    "3579": {
+      "node_idx": 3579,
+      "place_id": "kincade_2019_orig_181",
+      "lon": -122.672879,
+      "lat": 38.441191,
+      "pop_total": 3269.0,
+      "wave_id": "W3_SantaRosa_Zones6810",
+      "t_order_s": 34200
+    },
+    "3591": {
+      "node_idx": 3591,
+      "place_id": "kincade_2019_orig_183",
+      "lon": -122.676797,
+      "lat": 38.471251,
+      "pop_total": 4339.0,
+      "wave_id": "W3_SantaRosa_Zones6810",
+      "t_order_s": 34200
+    },
+    "3672": {
+      "node_idx": 3672,
+      "place_id": "kincade_2019_orig_208",
+      "lon": -122.64195,
+      "lat": 38.461964,
+      "pop_total": 2164.0,
+      "wave_id": "W3_SantaRosa_Zones6810",
+      "t_order_s": 34200
+    },
+    "3732": {
+      "node_idx": 3732,
+      "place_id": "kincade_2019_orig_128",
+      "lon": -122.752724,
+      "lat": 38.452646,
+      "pop_total": 5084.0,
+      "wave_id": "W3_SantaRosa_Zones6810",
+      "t_order_s": 34200
+    },
+    "3995": {
+      "node_idx": 3995,
+      "place_id": "kincade_2019_orig_158",
+      "lon": -122.712411,
+      "lat": 38.483699,
+      "pop_total": 3334.0,
+      "wave_id": "W2_Larkfield_Airport_WestSonoma_Zones457",
+      "t_order_s": 34200
+    },
+    "4250": {
+      "node_idx": 4250,
+      "place_id": "kincade_2019_orig_207",
+      "lon": -122.643025,
+      "lat": 38.457558,
+      "pop_total": 1305.33,
+      "wave_id": "W3_SantaRosa_Zones6810",
+      "t_order_s": 34200
+    },
+    "4319": {
+      "node_idx": 4319,
+      "place_id": "kincade_2019_orig_146",
+      "lon": -122.737754,
+      "lat": 38.441558,
+      "pop_total": 6847.0,
+      "wave_id": "W3_SantaRosa_Zones6810",
+      "t_order_s": 34200
+    },
+    "4471": {
+      "node_idx": 4471,
+      "place_id": "kincade_2019_orig_196",
+      "lon": -122.650013,
+      "lat": 38.501501,
+      "pop_total": 2164.0,
+      "wave_id": "W2_Larkfield_Airport_WestSonoma_Zones457",
+      "t_order_s": 34200
+    },
+    "4474": {
+      "node_idx": 4474,
+      "place_id": "kincade_2019_orig_197",
+      "lon": -122.654861,
+      "lat": 38.516171,
+      "pop_total": 123.38,
+      "wave_id": "W2_Larkfield_Airport_WestSonoma_Zones457",
+      "t_order_s": 34200
+    },
+    "4479": {
+      "node_idx": 4479,
+      "place_id": "kincade_2019_orig_198",
+      "lon": -122.64957,
+      "lat": 38.533082,
+      "pop_total": 123.38,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "4485": {
+      "node_idx": 4485,
+      "place_id": "kincade_2019_orig_199",
+      "lon": -122.651113,
+      "lat": 38.551183,
+      "pop_total": 123.38,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "4488": {
+      "node_idx": 4488,
+      "place_id": "kincade_2019_orig_182",
+      "lon": -122.675149,
+      "lat": 38.452106,
+      "pop_total": 1305.33,
+      "wave_id": "W3_SantaRosa_Zones6810",
+      "t_order_s": 34200
+    },
+    "4688": {
+      "node_idx": 4688,
+      "place_id": "kincade_2019_orig_131",
+      "lon": -122.7531,
+      "lat": 38.501733,
+      "pop_total": 538.0,
+      "wave_id": "W2_Larkfield_Airport_WestSonoma_Zones457",
+      "t_order_s": 34200
+    },
+    "4739": {
+      "node_idx": 4739,
+      "place_id": "kincade_2019_orig_127",
+      "lon": -122.750233,
+      "lat": 38.443071,
+      "pop_total": 7133.0,
+      "wave_id": "W3_SantaRosa_Zones6810",
+      "t_order_s": 34200
+    },
+    "4898": {
+      "node_idx": 4898,
+      "place_id": "kincade_2019_orig_157",
+      "lon": -122.720197,
+      "lat": 38.466474,
+      "pop_total": 1450.5,
+      "wave_id": "W3_SantaRosa_Zones6810",
+      "t_order_s": 34200
+    },
+    "4907": {
+      "node_idx": 4907,
+      "place_id": "kincade_2019_orig_156",
+      "lon": -122.717494,
+      "lat": 38.451725,
+      "pop_total": 1450.5,
+      "wave_id": "W3_SantaRosa_Zones6810",
+      "t_order_s": 34200
+    },
+    "4929": {
+      "node_idx": 4929,
+      "place_id": "kincade_2019_orig_167",
+      "lon": -122.699574,
+      "lat": 38.443374,
+      "pop_total": 4781.0,
+      "wave_id": "W3_SantaRosa_Zones6810",
+      "t_order_s": 34200
+    },
+    "4955": {
+      "node_idx": 4955,
+      "place_id": "kincade_2019_orig_150",
+      "lon": -122.745073,
+      "lat": 38.498382,
+      "pop_total": 538.0,
+      "wave_id": "W2_Larkfield_Airport_WestSonoma_Zones457",
+      "t_order_s": 34200
+    },
+    "5188": {
+      "node_idx": 5188,
+      "place_id": "kincade_2019_orig_129",
+      "lon": -122.755764,
+      "lat": 38.467132,
+      "pop_total": 5393.0,
+      "wave_id": "W2_Larkfield_Airport_WestSonoma_Zones457",
+      "t_order_s": 34200
+    },
+    "5387": {
+      "node_idx": 5387,
+      "place_id": "kincade_2019_orig_149",
+      "lon": -122.738651,
+      "lat": 38.479722,
+      "pop_total": 1507.67,
+      "wave_id": "W3_SantaRosa_Zones6810",
+      "t_order_s": 34200
+    },
+    "5496": {
+      "node_idx": 5496,
+      "place_id": "kincade_2019_orig_195",
+      "lon": -122.659072,
+      "lat": 38.483626,
+      "pop_total": 3908.0,
+      "wave_id": "W2_Larkfield_Airport_WestSonoma_Zones457",
+      "t_order_s": 34200
+    },
+    "5499": {
+      "node_idx": 5499,
+      "place_id": "kincade_2019_orig_171",
+      "lon": -122.698635,
+      "lat": 38.495528,
+      "pop_total": 1505.67,
+      "wave_id": "W2_Larkfield_Airport_WestSonoma_Zones457",
+      "t_order_s": 34200
+    },
+    "5591": {
+      "node_idx": 5591,
+      "place_id": "kincade_2019_orig_103",
+      "lon": -122.799887,
+      "lat": 38.815327,
+      "pop_total": 43.43,
+      "wave_id": "W0_Geyserville_Oct23",
+      "t_order_s": 0
+    },
+    "5594": {
+      "node_idx": 5594,
+      "place_id": "kincade_2019_orig_087",
+      "lon": -122.810372,
+      "lat": 38.816952,
+      "pop_total": 43.43,
+      "wave_id": "W0_Geyserville_Oct23",
+      "t_order_s": 0
+    },
+    "5620": {
+      "node_idx": 5620,
+      "place_id": "kincade_2019_orig_028",
+      "lon": -122.880149,
+      "lat": 38.679969,
+      "pop_total": 43.43,
+      "wave_id": "W0_Geyserville_Oct23",
+      "t_order_s": 0
+    },
+    "5634": {
+      "node_idx": 5634,
+      "place_id": "kincade_2019_orig_057",
+      "lon": -122.839322,
+      "lat": 38.569348,
+      "pop_total": 559.86,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "5646": {
+      "node_idx": 5646,
+      "place_id": "kincade_2019_orig_013",
+      "lon": -122.901532,
+      "lat": 38.724584,
+      "pop_total": 43.43,
+      "wave_id": "W0_Geyserville_Oct23",
+      "t_order_s": 0
+    },
+    "5656": {
+      "node_idx": 5656,
+      "place_id": "kincade_2019_orig_042",
+      "lon": -122.868279,
+      "lat": 38.610743,
+      "pop_total": 1377.33,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "5664": {
+      "node_idx": 5664,
+      "place_id": "kincade_2019_orig_025",
+      "lon": -122.8767,
+      "lat": 38.631516,
+      "pop_total": 461.78,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "5668": {
+      "node_idx": 5668,
+      "place_id": "kincade_2019_orig_043",
+      "lon": -122.858771,
+      "lat": 38.625891,
+      "pop_total": 3229.0,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "5674": {
+      "node_idx": 5674,
+      "place_id": "kincade_2019_orig_020",
+      "lon": -122.882481,
+      "lat": 38.535655,
+      "pop_total": 172.83,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "5678": {
+      "node_idx": 5678,
+      "place_id": "kincade_2019_orig_005",
+      "lon": -122.898746,
+      "lat": 38.537901,
+      "pop_total": 172.83,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "5684": {
+      "node_idx": 5684,
+      "place_id": "kincade_2019_orig_060",
+      "lon": -122.842233,
+      "lat": 38.61285,
+      "pop_total": 461.78,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "5693": {
+      "node_idx": 5693,
+      "place_id": "kincade_2019_orig_079",
+      "lon": -122.815342,
+      "lat": 38.681065,
+      "pop_total": 43.43,
+      "wave_id": "W0_Geyserville_Oct23",
+      "t_order_s": 0
+    },
+    "5700": {
+      "node_idx": 5700,
+      "place_id": "kincade_2019_orig_063",
+      "lon": -122.832158,
+      "lat": 38.693799,
+      "pop_total": 43.43,
+      "wave_id": "W0_Geyserville_Oct23",
+      "t_order_s": 0
+    },
+    "5701": {
+      "node_idx": 5701,
+      "place_id": "kincade_2019_orig_021",
+      "lon": -122.871518,
+      "lat": 38.567789,
+      "pop_total": 172.83,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "5709": {
+      "node_idx": 5709,
+      "place_id": "kincade_2019_orig_039",
+      "lon": -122.870831,
+      "lat": 38.551304,
+      "pop_total": 172.83,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "5713": {
+      "node_idx": 5713,
+      "place_id": "kincade_2019_orig_040",
+      "lon": -122.871108,
+      "lat": 38.565056,
+      "pop_total": 172.83,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "5718": {
+      "node_idx": 5718,
+      "place_id": "kincade_2019_orig_077",
+      "lon": -122.826363,
+      "lat": 38.581631,
+      "pop_total": 569.33,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "5735": {
+      "node_idx": 5735,
+      "place_id": "kincade_2019_orig_031",
+      "lon": -122.891314,
+      "lat": 38.723959,
+      "pop_total": 43.43,
+      "wave_id": "W0_Geyserville_Oct23",
+      "t_order_s": 0
+    },
+    "5741": {
+      "node_idx": 5741,
+      "place_id": "kincade_2019_orig_010",
+      "lon": -122.900383,
+      "lat": 38.656925,
+      "pop_total": 43.43,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "5774": {
+      "node_idx": 5774,
+      "place_id": "kincade_2019_orig_046",
+      "lon": -122.858043,
+      "lat": 38.701391,
+      "pop_total": 43.43,
+      "wave_id": "W0_Geyserville_Oct23",
+      "t_order_s": 0
+    },
+    "5803": {
+      "node_idx": 5803,
+      "place_id": "kincade_2019_orig_041",
+      "lon": -122.856159,
+      "lat": 38.60083,
+      "pop_total": 1377.33,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "5806": {
+      "node_idx": 5806,
+      "place_id": "kincade_2019_orig_044",
+      "lon": -122.869107,
+      "lat": 38.649967,
+      "pop_total": 461.78,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "5815": {
+      "node_idx": 5815,
+      "place_id": "kincade_2019_orig_012",
+      "lon": -122.896361,
+      "lat": 38.712177,
+      "pop_total": 43.43,
+      "wave_id": "W0_Geyserville_Oct23",
+      "t_order_s": 0
+    },
+    "5826": {
+      "node_idx": 5826,
+      "place_id": "kincade_2019_orig_059",
+      "lon": -122.84819,
+      "lat": 38.591338,
+      "pop_total": 569.33,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "5831": {
+      "node_idx": 5831,
+      "place_id": "kincade_2019_orig_007",
+      "lon": -122.892982,
+      "lat": 38.617131,
+      "pop_total": 172.83,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "5876": {
+      "node_idx": 5876,
+      "place_id": "kincade_2019_orig_099",
+      "lon": -122.802157,
+      "lat": 38.680784,
+      "pop_total": 43.43,
+      "wave_id": "W0_Geyserville_Oct23",
+      "t_order_s": 0
+    },
+    "5881": {
+      "node_idx": 5881,
+      "place_id": "kincade_2019_orig_100",
+      "lon": -122.790271,
+      "lat": 38.69323,
+      "pop_total": 43.43,
+      "wave_id": "W0_Geyserville_Oct23",
+      "t_order_s": 0
+    },
+    "5885": {
+      "node_idx": 5885,
+      "place_id": "kincade_2019_orig_118",
+      "lon": -122.782273,
+      "lat": 38.698294,
+      "pop_total": 43.43,
+      "wave_id": "W0_Geyserville_Oct23",
+      "t_order_s": 0
+    },
+    "5893": {
+      "node_idx": 5893,
+      "place_id": "kincade_2019_orig_141",
+      "lon": -122.765861,
+      "lat": 38.74539,
+      "pop_total": 43.43,
+      "wave_id": "W0_Geyserville_Oct23",
+      "t_order_s": 0
+    },
+    "5899": {
+      "node_idx": 5899,
+      "place_id": "kincade_2019_orig_138",
+      "lon": -122.766286,
+      "lat": 38.700326,
+      "pop_total": 43.43,
+      "wave_id": "W0_Geyserville_Oct23",
+      "t_order_s": 0
+    },
+    "5903": {
+      "node_idx": 5903,
+      "place_id": "kincade_2019_orig_122",
+      "lon": -122.770495,
+      "lat": 38.755027,
+      "pop_total": 43.43,
+      "wave_id": "W0_Geyserville_Oct23",
+      "t_order_s": 0
+    },
+    "5921": {
+      "node_idx": 5921,
+      "place_id": "kincade_2019_orig_061",
+      "lon": -122.838586,
+      "lat": 38.65927,
+      "pop_total": 461.78,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "5946": {
+      "node_idx": 5946,
+      "place_id": "kincade_2019_orig_126",
+      "lon": -122.770283,
+      "lat": 38.81956,
+      "pop_total": 43.43,
+      "wave_id": "W0_Geyserville_Oct23",
+      "t_order_s": 0
+    },
+    "5959": {
+      "node_idx": 5959,
+      "place_id": "kincade_2019_orig_029",
+      "lon": -122.887968,
+      "lat": 38.694811,
+      "pop_total": 43.43,
+      "wave_id": "W0_Geyserville_Oct23",
+      "t_order_s": 0
+    },
+    "5976": {
+      "node_idx": 5976,
+      "place_id": "kincade_2019_orig_045",
+      "lon": -122.860089,
+      "lat": 38.658699,
+      "pop_total": 461.78,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "5989": {
+      "node_idx": 5989,
+      "place_id": "kincade_2019_orig_085",
+      "lon": -122.817904,
+      "lat": 38.777398,
+      "pop_total": 43.43,
+      "wave_id": "W0_Geyserville_Oct23",
+      "t_order_s": 0
+    },
+    "5997": {
+      "node_idx": 5997,
+      "place_id": "kincade_2019_orig_086",
+      "lon": -122.823438,
+      "lat": 38.796318,
+      "pop_total": 43.43,
+      "wave_id": "W0_Geyserville_Oct23",
+      "t_order_s": 0
+    },
+    "6007": {
+      "node_idx": 6007,
+      "place_id": "kincade_2019_orig_064",
+      "lon": -122.839984,
+      "lat": 38.714829,
+      "pop_total": 43.43,
+      "wave_id": "W0_Geyserville_Oct23",
+      "t_order_s": 0
+    },
+    "6010": {
+      "node_idx": 6010,
+      "place_id": "kincade_2019_orig_081",
+      "lon": -122.829423,
+      "lat": 38.717975,
+      "pop_total": 43.43,
+      "wave_id": "W0_Geyserville_Oct23",
+      "t_order_s": 0
+    },
+    "6014": {
+      "node_idx": 6014,
+      "place_id": "kincade_2019_orig_082",
+      "lon": -122.823038,
+      "lat": 38.726571,
+      "pop_total": 43.43,
+      "wave_id": "W0_Geyserville_Oct23",
+      "t_order_s": 0
+    },
+    "6018": {
+      "node_idx": 6018,
+      "place_id": "kincade_2019_orig_065",
+      "lon": -122.830641,
+      "lat": 38.735711,
+      "pop_total": 43.43,
+      "wave_id": "W0_Geyserville_Oct23",
+      "t_order_s": 0
+    },
+    "6021": {
+      "node_idx": 6021,
+      "place_id": "kincade_2019_orig_066",
+      "lon": -122.833003,
+      "lat": 38.745348,
+      "pop_total": 43.43,
+      "wave_id": "W0_Geyserville_Oct23",
+      "t_order_s": 0
+    },
+    "6023": {
+      "node_idx": 6023,
+      "place_id": "kincade_2019_orig_083",
+      "lon": -122.828361,
+      "lat": 38.751495,
+      "pop_total": 43.43,
+      "wave_id": "W0_Geyserville_Oct23",
+      "t_order_s": 0
+    },
+    "6027": {
+      "node_idx": 6027,
+      "place_id": "kincade_2019_orig_084",
+      "lon": -122.821883,
+      "lat": 38.763032,
+      "pop_total": 43.43,
+      "wave_id": "W0_Geyserville_Oct23",
+      "t_order_s": 0
+    },
+    "6030": {
+      "node_idx": 6030,
+      "place_id": "kincade_2019_orig_067",
+      "lon": -122.830071,
+      "lat": 38.801424,
+      "pop_total": 43.43,
+      "wave_id": "W0_Geyserville_Oct23",
+      "t_order_s": 0
+    },
+    "6033": {
+      "node_idx": 6033,
+      "place_id": "kincade_2019_orig_068",
+      "lon": -122.840002,
+      "lat": 38.806389,
+      "pop_total": 43.43,
+      "wave_id": "W0_Geyserville_Oct23",
+      "t_order_s": 0
+    },
+    "6039": {
+      "node_idx": 6039,
+      "place_id": "kincade_2019_orig_047",
+      "lon": -122.858517,
+      "lat": 38.811513,
+      "pop_total": 43.43,
+      "wave_id": "W0_Geyserville_Oct23",
+      "t_order_s": 0
+    },
+    "6042": {
+      "node_idx": 6042,
+      "place_id": "kincade_2019_orig_048",
+      "lon": -122.867358,
+      "lat": 38.818215,
+      "pop_total": 43.43,
+      "wave_id": "W0_Geyserville_Oct23",
+      "t_order_s": 0
+    },
+    "6049": {
+      "node_idx": 6049,
+      "place_id": "kincade_2019_orig_114",
+      "lon": -122.776277,
+      "lat": 38.596631,
+      "pop_total": 461.78,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "6054": {
+      "node_idx": 6054,
+      "place_id": "kincade_2019_orig_135",
+      "lon": -122.764351,
+      "lat": 38.58221,
+      "pop_total": 461.78,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "6056": {
+      "node_idx": 6056,
+      "place_id": "kincade_2019_orig_113",
+      "lon": -122.770669,
+      "lat": 38.578499,
+      "pop_total": 461.78,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "6059": {
+      "node_idx": 6059,
+      "place_id": "kincade_2019_orig_112",
+      "lon": -122.773924,
+      "lat": 38.568814,
+      "pop_total": 485.88,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "6064": {
+      "node_idx": 6064,
+      "place_id": "kincade_2019_orig_111",
+      "lon": -122.771215,
+      "lat": 38.550775,
+      "pop_total": 485.88,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "6084": {
+      "node_idx": 6084,
+      "place_id": "kincade_2019_orig_076",
+      "lon": -122.822289,
+      "lat": 38.561796,
+      "pop_total": 3471.0,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "6228": {
+      "node_idx": 6228,
+      "place_id": "kincade_2019_orig_030",
+      "lon": -122.88026,
+      "lat": 38.71115,
+      "pop_total": 43.43,
+      "wave_id": "W0_Geyserville_Oct23",
+      "t_order_s": 0
+    },
+    "6239": {
+      "node_idx": 6239,
+      "place_id": "kincade_2019_orig_062",
+      "lon": -122.839511,
+      "lat": 38.681928,
+      "pop_total": 43.43,
+      "wave_id": "W0_Geyserville_Oct23",
+      "t_order_s": 0
+    },
+    "6262": {
+      "node_idx": 6262,
+      "place_id": "kincade_2019_orig_027",
+      "lon": -122.876175,
+      "lat": 38.660429,
+      "pop_total": 43.43,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "6291": {
+      "node_idx": 6291,
+      "place_id": "kincade_2019_orig_058",
+      "lon": -122.837271,
+      "lat": 38.583758,
+      "pop_total": 569.33,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "6303": {
+      "node_idx": 6303,
+      "place_id": "kincade_2019_orig_121",
+      "lon": -122.76772,
+      "lat": 38.749938,
+      "pop_total": 43.43,
+      "wave_id": "W0_Geyserville_Oct23",
+      "t_order_s": 0
+    },
+    "6305": {
+      "node_idx": 6305,
+      "place_id": "kincade_2019_orig_140",
+      "lon": -122.761075,
+      "lat": 38.727146,
+      "pop_total": 43.43,
+      "wave_id": "W0_Geyserville_Oct23",
+      "t_order_s": 0
+    },
+    "6309": {
+      "node_idx": 6309,
+      "place_id": "kincade_2019_orig_139",
+      "lon": -122.762871,
+      "lat": 38.711504,
+      "pop_total": 43.43,
+      "wave_id": "W0_Geyserville_Oct23",
+      "t_order_s": 0
+    },
+    "6313": {
+      "node_idx": 6313,
+      "place_id": "kincade_2019_orig_120",
+      "lon": -122.767646,
+      "lat": 38.723192,
+      "pop_total": 43.43,
+      "wave_id": "W0_Geyserville_Oct23",
+      "t_order_s": 0
+    },
+    "6329": {
+      "node_idx": 6329,
+      "place_id": "kincade_2019_orig_134",
+      "lon": -122.759504,
+      "lat": 38.551303,
+      "pop_total": 485.88,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "6341": {
+      "node_idx": 6341,
+      "place_id": "kincade_2019_orig_080",
+      "lon": -122.823434,
+      "lat": 38.692828,
+      "pop_total": 43.43,
+      "wave_id": "W0_Geyserville_Oct23",
+      "t_order_s": 0
+    },
+    "6344": {
+      "node_idx": 6344,
+      "place_id": "kincade_2019_orig_125",
+      "lon": -122.774749,
+      "lat": 38.813367,
+      "pop_total": 43.43,
+      "wave_id": "W0_Geyserville_Oct23",
+      "t_order_s": 0
+    },
+    "6347": {
+      "node_idx": 6347,
+      "place_id": "kincade_2019_orig_145",
+      "lon": -122.766778,
+      "lat": 38.805863,
+      "pop_total": 43.43,
+      "wave_id": "W0_Geyserville_Oct23",
+      "t_order_s": 0
+    },
+    "6352": {
+      "node_idx": 6352,
+      "place_id": "kincade_2019_orig_144",
+      "lon": -122.761338,
+      "lat": 38.794429,
+      "pop_total": 43.43,
+      "wave_id": "W0_Geyserville_Oct23",
+      "t_order_s": 0
+    },
+    "6372": {
+      "node_idx": 6372,
+      "place_id": "kincade_2019_orig_123",
+      "lon": -122.773309,
+      "lat": 38.783515,
+      "pop_total": 43.43,
+      "wave_id": "W0_Geyserville_Oct23",
+      "t_order_s": 0
+    },
+    "6379": {
+      "node_idx": 6379,
+      "place_id": "kincade_2019_orig_119",
+      "lon": -122.786364,
+      "lat": 38.712275,
+      "pop_total": 43.43,
+      "wave_id": "W0_Geyserville_Oct23",
+      "t_order_s": 0
+    },
+    "6456": {
+      "node_idx": 6456,
+      "place_id": "kincade_2019_orig_026",
+      "lon": -122.871925,
+      "lat": 38.643154,
+      "pop_total": 461.78,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "6486": {
+      "node_idx": 6486,
+      "place_id": "kincade_2019_orig_008",
+      "lon": -122.905396,
+      "lat": 38.63397,
+      "pop_total": 172.83,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "6491": {
+      "node_idx": 6491,
+      "place_id": "kincade_2019_orig_022",
+      "lon": -122.880473,
+      "lat": 38.582588,
+      "pop_total": 172.83,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "6497": {
+      "node_idx": 6497,
+      "place_id": "kincade_2019_orig_023",
+      "lon": -122.884137,
+      "lat": 38.599519,
+      "pop_total": 172.83,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "6515": {
+      "node_idx": 6515,
+      "place_id": "kincade_2019_orig_024",
+      "lon": -122.875716,
+      "lat": 38.617995,
+      "pop_total": 1377.33,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "6558": {
+      "node_idx": 6558,
+      "place_id": "kincade_2019_orig_110",
+      "lon": -122.784378,
+      "lat": 38.532133,
+      "pop_total": 2537.0,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "6589": {
+      "node_idx": 6589,
+      "place_id": "kincade_2019_orig_056",
+      "lon": -122.841635,
+      "lat": 38.547924,
+      "pop_total": 559.86,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "6617": {
+      "node_idx": 6617,
+      "place_id": "kincade_2019_orig_095",
+      "lon": -122.806244,
+      "lat": 38.547823,
+      "pop_total": 2829.0,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "6647": {
+      "node_idx": 6647,
+      "place_id": "kincade_2019_orig_094",
+      "lon": -122.796506,
+      "lat": 38.533335,
+      "pop_total": 2537.0,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "6663": {
+      "node_idx": 6663,
+      "place_id": "kincade_2019_orig_074",
+      "lon": -122.816717,
+      "lat": 38.534833,
+      "pop_total": 5011.0,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "6671": {
+      "node_idx": 6671,
+      "place_id": "kincade_2019_orig_009",
+      "lon": -122.907535,
+      "lat": 38.645983,
+      "pop_total": 172.83,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "6679": {
+      "node_idx": 6679,
+      "place_id": "kincade_2019_orig_101",
+      "lon": -122.808803,
+      "lat": 38.764172,
+      "pop_total": 43.43,
+      "wave_id": "W0_Geyserville_Oct23",
+      "t_order_s": 0
+    },
+    "6689": {
+      "node_idx": 6689,
+      "place_id": "kincade_2019_orig_124",
+      "lon": -122.7831,
+      "lat": 38.786402,
+      "pop_total": 43.43,
+      "wave_id": "W0_Geyserville_Oct23",
+      "t_order_s": 0
+    },
+    "6694": {
+      "node_idx": 6694,
+      "place_id": "kincade_2019_orig_102",
+      "lon": -122.800572,
+      "lat": 38.794597,
+      "pop_total": 43.43,
+      "wave_id": "W0_Geyserville_Oct23",
+      "t_order_s": 0
+    },
+    "6698": {
+      "node_idx": 6698,
+      "place_id": "kincade_2019_orig_078",
+      "lon": -122.817585,
+      "lat": 38.668211,
+      "pop_total": 43.43,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "6702": {
+      "node_idx": 6702,
+      "place_id": "kincade_2019_orig_115",
+      "lon": -122.770931,
+      "lat": 38.614641,
+      "pop_total": 43.43,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "6708": {
+      "node_idx": 6708,
+      "place_id": "kincade_2019_orig_116",
+      "lon": -122.769318,
+      "lat": 38.632456,
+      "pop_total": 43.43,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "6715": {
+      "node_idx": 6715,
+      "place_id": "kincade_2019_orig_137",
+      "lon": -122.755545,
+      "lat": 38.63984,
+      "pop_total": 43.43,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "6718": {
+      "node_idx": 6718,
+      "place_id": "kincade_2019_orig_136",
+      "lon": -122.766462,
+      "lat": 38.6394,
+      "pop_total": 43.43,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "6721": {
+      "node_idx": 6721,
+      "place_id": "kincade_2019_orig_117",
+      "lon": -122.778434,
+      "lat": 38.646836,
+      "pop_total": 43.43,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "6724": {
+      "node_idx": 6724,
+      "place_id": "kincade_2019_orig_097",
+      "lon": -122.78999,
+      "lat": 38.653844,
+      "pop_total": 43.43,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "6727": {
+      "node_idx": 6727,
+      "place_id": "kincade_2019_orig_098",
+      "lon": -122.80111,
+      "lat": 38.66237,
+      "pop_total": 43.43,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "6738": {
+      "node_idx": 6738,
+      "place_id": "kincade_2019_orig_038",
+      "lon": -122.869946,
+      "lat": 38.535809,
+      "pop_total": 172.83,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "6745": {
+      "node_idx": 6745,
+      "place_id": "kincade_2019_orig_006",
+      "lon": -122.897248,
+      "lat": 38.595782,
+      "pop_total": 172.83,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "6779": {
+      "node_idx": 6779,
+      "place_id": "kincade_2019_orig_075",
+      "lon": -122.816766,
+      "lat": 38.548829,
+      "pop_total": 3509.0,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "6807": {
+      "node_idx": 6807,
+      "place_id": "kincade_2019_orig_011",
+      "lon": -122.89604,
+      "lat": 38.701778,
+      "pop_total": 43.43,
+      "wave_id": "W0_Geyserville_Oct23",
+      "t_order_s": 0
+    },
+    "6810": {
+      "node_idx": 6810,
+      "place_id": "kincade_2019_orig_096",
+      "lon": -122.804193,
+      "lat": 38.562081,
+      "pop_total": 485.88,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "6829": {
+      "node_idx": 6829,
+      "place_id": "kincade_2019_orig_210",
+      "lon": -122.641509,
+      "lat": 38.554492,
+      "pop_total": 123.38,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "6832": {
+      "node_idx": 6832,
+      "place_id": "kincade_2019_orig_187",
+      "lon": -122.677185,
+      "lat": 38.582206,
+      "pop_total": 123.38,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "6837": {
+      "node_idx": 6837,
+      "place_id": "kincade_2019_orig_200",
+      "lon": -122.655261,
+      "lat": 38.583399,
+      "pop_total": 43.43,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "6840": {
+      "node_idx": 6840,
+      "place_id": "kincade_2019_orig_211",
+      "lon": -122.642493,
+      "lat": 38.58246,
+      "pop_total": 43.43,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "6871": {
+      "node_idx": 6871,
+      "place_id": "kincade_2019_orig_212",
+      "lon": -122.643913,
+      "lat": 38.602637,
+      "pop_total": 43.43,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "6880": {
+      "node_idx": 6880,
+      "place_id": "kincade_2019_orig_153",
+      "lon": -122.736278,
+      "lat": 38.776936,
+      "pop_total": 43.43,
+      "wave_id": "W0_Geyserville_Oct23",
+      "t_order_s": 0
+    },
+    "6885": {
+      "node_idx": 6885,
+      "place_id": "kincade_2019_orig_190",
+      "lon": -122.674054,
+      "lat": 38.631905,
+      "pop_total": 43.43,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "6889": {
+      "node_idx": 6889,
+      "place_id": "kincade_2019_orig_152",
+      "lon": -122.743685,
+      "lat": 38.767905,
+      "pop_total": 43.43,
+      "wave_id": "W0_Geyserville_Oct23",
+      "t_order_s": 0
+    },
+    "6895": {
+      "node_idx": 6895,
+      "place_id": "kincade_2019_orig_189",
+      "lon": -122.674737,
+      "lat": 38.620006,
+      "pop_total": 43.43,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "6900": {
+      "node_idx": 6900,
+      "place_id": "kincade_2019_orig_201",
+      "lon": -122.650694,
+      "lat": 38.606205,
+      "pop_total": 43.43,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "6903": {
+      "node_idx": 6903,
+      "place_id": "kincade_2019_orig_202",
+      "lon": -122.658531,
+      "lat": 38.61542,
+      "pop_total": 43.43,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "6905": {
+      "node_idx": 6905,
+      "place_id": "kincade_2019_orig_203",
+      "lon": -122.66421,
+      "lat": 38.625632,
+      "pop_total": 43.43,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "6915": {
+      "node_idx": 6915,
+      "place_id": "kincade_2019_orig_185",
+      "lon": -122.674997,
+      "lat": 38.554158,
+      "pop_total": 123.38,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "7087": {
+      "node_idx": 7087,
+      "place_id": "kincade_2019_orig_188",
+      "lon": -122.683055,
+      "lat": 38.592246,
+      "pop_total": 485.88,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "7090": {
+      "node_idx": 7090,
+      "place_id": "kincade_2019_orig_174",
+      "lon": -122.687957,
+      "lat": 38.602396,
+      "pop_total": 485.88,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "7093": {
+      "node_idx": 7093,
+      "place_id": "kincade_2019_orig_175",
+      "lon": -122.69348,
+      "lat": 38.611248,
+      "pop_total": 43.43,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "7099": {
+      "node_idx": 7099,
+      "place_id": "kincade_2019_orig_173",
+      "lon": -122.692126,
+      "lat": 38.562523,
+      "pop_total": 485.88,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "7103": {
+      "node_idx": 7103,
+      "place_id": "kincade_2019_orig_186",
+      "lon": -122.681079,
+      "lat": 38.569949,
+      "pop_total": 485.88,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "7145": {
+      "node_idx": 7145,
+      "place_id": "kincade_2019_orig_154",
+      "lon": -122.745321,
+      "lat": 38.788116,
+      "pop_total": 43.43,
+      "wave_id": "W0_Geyserville_Oct23",
+      "t_order_s": 0
+    },
+    "7190": {
+      "node_idx": 7190,
+      "place_id": "kincade_2019_orig_172",
+      "lon": -122.696764,
+      "lat": 38.554957,
+      "pop_total": 123.38,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "7200": {
+      "node_idx": 7200,
+      "place_id": "kincade_2019_orig_143",
+      "lon": -122.752574,
+      "lat": 38.779075,
+      "pop_total": 43.43,
+      "wave_id": "W0_Geyserville_Oct23",
+      "t_order_s": 0
+    },
+    "7275": {
+      "node_idx": 7275,
+      "place_id": "kincade_2019_orig_162",
+      "lon": -122.716788,
+      "lat": 38.549594,
+      "pop_total": 123.38,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "7285": {
+      "node_idx": 7285,
+      "place_id": "kincade_2019_orig_177",
+      "lon": -122.698971,
+      "lat": 38.641497,
+      "pop_total": 43.43,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "7288": {
+      "node_idx": 7288,
+      "place_id": "kincade_2019_orig_163",
+      "lon": -122.716032,
+      "lat": 38.647282,
+      "pop_total": 43.43,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "7294": {
+      "node_idx": 7294,
+      "place_id": "kincade_2019_orig_151",
+      "lon": -122.741644,
+      "lat": 38.647492,
+      "pop_total": 43.43,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "7299": {
+      "node_idx": 7299,
+      "place_id": "kincade_2019_orig_176",
+      "lon": -122.685329,
+      "lat": 38.638181,
+      "pop_total": 43.43,
+      "wave_id": "W1_Healdsburg_Windsor_Zones123",
+      "t_order_s": 3600
+    },
+    "7308": {
+      "node_idx": 7308,
+      "place_id": "kincade_2019_orig_142",
+      "lon": -122.75446,
+      "lat": 38.764903,
+      "pop_total": 43.43,
+      "wave_id": "W0_Geyserville_Oct23",
+      "t_order_s": 0
+    }
+  }
+}

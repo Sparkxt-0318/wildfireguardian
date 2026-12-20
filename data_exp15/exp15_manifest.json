@@ -1,0 +1,90 @@
+{
+  "schema_version": "exp15.data_manifest.v1",
+  "generated_utc": "2026-12-19T16:34:22Z",
+  "zero_target_fire_leakage_guarantees": {
+    "lofo_fundamental_diagram": "cap_scale_lofo[f] and speed_scale_lofo[f] computed strictly over g != f",
+    "routine_background_flow": "strictly pre-fire routine days matching evaluation day-of-week (zero eval-day rows)",
+    "zone_mobilization": "strictly documented historical public order timelines (WUI-NITY2 Table 3, WUI-NITY3 Tables 8-9, socoemergency.org); zero PeMS peak fitting",
+    "carr_departure_kernel": "strictly external 2018 Carr Fire survey (Zenodo 4408243)"
+  },
+  "exp15_artifacts": {
+    "data_exp15/lofo_fundamental_diagram.json": {
+      "bytes": 3757,
+      "sha256": "c699290b72fb252da4f34411ee9b3102a411015a421792bc700b471c4f784061"
+    },
+    "data_exp15/carr_2018_departure_kernel.json": {
+      "bytes": 767,
+      "sha256": "f0342cf3fb49a5ad8f5735fbb9851549a98d49d2b85c04ab309f162fe81a8c6a"
+    },
+    "data_exp15/kincade_2019/routine_background_flow.json": {
+      "bytes": 29714,
+      "sha256": "15b47864767b45f2d5a0a8e1fee4873d218d7e6abc4eed358dc67404db304951"
+    },
+    "data_exp15/kincade_2019/zone_mobilization.json": {
+      "bytes": 50692,
+      "sha256": "a426a73d84e96f530f68c3e99e3956a7d61dbc2f16d10dd2df5d02a274c7b85a"
+    },
+    "data_exp15/glass_2020/routine_background_flow.json": {
+      "bytes": 29501,
+      "sha256": "59daf87d15a64f266a2f62926b627ae801262560f072bec3114b6a85e31be390"
+    },
+    "data_exp15/glass_2020/zone_mobilization.json": {
+      "bytes": 35503,
+      "sha256": "4b038c504b37a6a2941b8c0b275e4cd8fdd1417605090198298fe635b7893be5"
+    },
+    "data_exp15/silverado_2020/routine_background_flow.json": {
+      "bytes": 30332,
+      "sha256": "d061b42f2c683512ba98b6dee248d6788905f983334afb5b8701157c1cedd711"
+    },
+    "data_exp15/silverado_2020/zone_mobilization.json": {
+      "bytes": 22249,
+      "sha256": "70a5bf5d617ed68ed6bf6d8b5f6e4027555242aaa84b9d015e5801435e953317"
+    }
+  },
+  "upstream_inputs": {
+    "results_exp14/carr_2018_survey_validation.json": {
+      "bytes": 4326,
+      "sha256": "3cf68c3c20bbb37c9e3ad4b165131c25cb56582a34df8ed6b925a63f4e309f28"
+    },
+    "data_exp14/raw/carr_2018/Wong_Carr_Wildfire_Dataset.csv": {
+      "bytes": 2770323,
+      "sha256": "5259798e5efe426542bbe5363745125888e5bcbff68c611c6c364721829d4d90"
+    },
+    "data_exp14/kincade_2019/pems_parsed.json": {
+      "bytes": 1683086,
+      "sha256": "4795ef9b901ca1445747f783e54711d01b582d4d16a1119999e42263aa3ff985"
+    },
+    "data_exp14/kincade_2019/detectors_snapped.json": {
+      "bytes": 16464,
+      "sha256": "7fb1248edf19193dac8b0e7c1445d61e4c6259393e207fe08cfb9d372c8620d7"
+    },
+    "data_exp14/raw/kincade_2019/data_routine_evacuation.xlsx": {
+      "bytes": 12888979,
+      "sha256": "e4e92a9406f3374f2524e29925268e0f038a187ab0ccc676ed23bbaaeea2e770"
+    },
+    "data_exp14/glass_2020/pems_parsed.json": {
+      "bytes": 1758082,
+      "sha256": "e3b18dad649d2514028a639a81c1dd92e55cf354b2ae74bbb4dba27e704eb601"
+    },
+    "data_exp14/glass_2020/detectors_snapped.json": {
+      "bytes": 16438,
+      "sha256": "aa8ed05679f7a6378ec89684bc2cf3051a12fb4da1430307395916e2d7b33c1f"
+    },
+    "data_exp14/raw/glass_2020/data.xlsx": {
+      "bytes": 16925975,
+      "sha256": "fcafd4149246b1e6ea4ea6020245f670ded4901a9e26b01afd6b3f2ada5dabf5"
+    },
+    "data_exp14/silverado_2020/pems_parsed.json": {
+      "bytes": 1271377,
+      "sha256": "30c5c44898c6379d87a2dcddc17fe927c2e04446d115fc86ce04d073d1a422c8"
+    },
+    "data_exp14/silverado_2020/detectors_snapped.json": {
+      "bytes": 12534,
+      "sha256": "ca0825de238440f62b346c922cad49d313fd3bc13f1ecaac07326ac7ad500fe7"
+    },
+    "data_exp14/raw/silverado_2020/data.xlsx": {
+      "bytes": 9348871,
+      "sha256": "d7585e1bbf1182cbd77eaaf0350e3ccaf658debf6b266a05135c147fc6383025"
+    }
+  }
+}

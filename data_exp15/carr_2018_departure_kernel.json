@@ -1,0 +1,38 @@
+{
+  "schema_version": "exp15.carr_departure_kernel.v1",
+  "generated_utc": "2026-12-19T16:34:14Z",
+  "source_csv": "data_exp14/raw/carr_2018/Wong_Carr_Wildfire_Dataset.csv",
+  "source_validation_json": "results_exp14/carr_2018_survey_validation.json",
+  "n_paired_respondents": 326,
+  "n_pre_order_shadow": 62,
+  "pre_order_shadow_share": 0.1902,
+  "post_order_share": 0.8098,
+  "pre_order_pdf_by_lead_hour_1_to_12": [
+    0.33871,
+    0.16129,
+    0.080645,
+    0.016129,
+    0.016129,
+    0.016129,
+    0.032258,
+    0.0,
+    0.016129,
+    0.032258,
+    0.032258,
+    0.258065
+  ],
+  "post_order_pdf_by_hour_0_to_12": [
+    0.5984,
+    0.1687,
+    0.0482,
+    0.0321,
+    0.0321,
+    0.008,
+    0.012,
+    0.012,
+    0.0161,
+    0.0161,
+    0.0161,
+    0.0402
+  ]
+}

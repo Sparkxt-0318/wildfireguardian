@@ -19,4 +19,5 @@ data_exp14/sat_cache/
 data_exp14/geo_tmp/
 data_exp14/*/overpass_raw.json
 results_exp14/_stream_cache/
+results_exp15/_stream_cache/
 

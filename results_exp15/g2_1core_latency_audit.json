@@ -1,0 +1,108 @@
+{
+  "schema_version": "exp15.g2_1core_latency_audit.v1",
+  "generated_utc": "2026-12-19T17:30:30Z",
+  "thread_pinning": "OMP/OPENBLAS/MKL/VECLIB/NUMEXPR_NUM_THREADS=1",
+  "budget_s4_max_s": 10.0,
+  "budget_glift_max_s": 1.0,
+  "all_g2_pass": true,
+  "max_s4_update_s": 0.56326,
+  "max_glift_reverse_s": 0.03986,
+  "audits": {
+    "kincade_2019__A1_lofo_wildfire_fd": {
+      "fire_id": "kincade_2019",
+      "regime": "A1_lofo_wildfire_fd",
+      "n_edges": 13684,
+      "s4_update_median_s": 0.08096,
+      "s4_update_p95_s": 0.08843,
+      "s4_update_max_s": 0.09318,
+      "glift_reverse_median_s": 0.00892,
+      "glift_reverse_max_s": 0.00918,
+      "g2_s4_pass": true,
+      "g2_glift_pass": true
+    },
+    "kincade_2019__A3_full_physical_hindcast": {
+      "fire_id": "kincade_2019",
+      "regime": "A3_full_physical_hindcast",
+      "n_edges": 13684,
+      "s4_update_median_s": 0.08772,
+      "s4_update_p95_s": 0.09469,
+      "s4_update_max_s": 0.10177,
+      "glift_reverse_median_s": 0.00994,
+      "glift_reverse_max_s": 0.01069,
+      "g2_s4_pass": true,
+      "g2_glift_pass": true
+    },
+    "glass_2020__A1_lofo_wildfire_fd": {
+      "fire_id": "glass_2020",
+      "regime": "A1_lofo_wildfire_fd",
+      "n_edges": 13336,
+      "s4_update_median_s": 0.08,
+      "s4_update_p95_s": 0.08612,
+      "s4_update_max_s": 0.11278,
+      "glift_reverse_median_s": 0.00838,
+      "glift_reverse_max_s": 0.00915,
+      "g2_s4_pass": true,
+      "g2_glift_pass": true
+    },
+    "glass_2020__A3_full_physical_hindcast": {
+      "fire_id": "glass_2020",
+      "regime": "A3_full_physical_hindcast",
+      "n_edges": 13336,
+      "s4_update_median_s": 0.08594,
+      "s4_update_p95_s": 0.09657,
+      "s4_update_max_s": 0.15181,
+      "glift_reverse_median_s": 0.00909,
+      "glift_reverse_max_s": 0.00948,
+      "g2_s4_pass": true,
+      "g2_glift_pass": true
+    },
+    "silverado_2020__A1_lofo_wildfire_fd": {
+      "fire_id": "silverado_2020",
+      "regime": "A1_lofo_wildfire_fd",
+      "n_edges": 25036,
+      "s4_update_median_s": 0.1116,
+      "s4_update_p95_s": 0.12481,
+      "s4_update_max_s": 0.16489,
+      "glift_reverse_median_s": 0.02692,
+      "glift_reverse_max_s": 0.03028,
+      "g2_s4_pass": true,
+      "g2_glift_pass": true
+    },
+    "silverado_2020__A3_full_physical_hindcast": {
+      "fire_id": "silverado_2020",
+      "regime": "A3_full_physical_hindcast",
+      "n_edges": 25036,
+      "s4_update_median_s": 0.11431,
+      "s4_update_p95_s": 0.12895,
+      "s4_update_max_s": 0.17398,
+      "glift_reverse_median_s": 0.03247,
+      "glift_reverse_max_s": 0.03986,
+      "g2_s4_pass": true,
+      "g2_glift_pass": true
+    },
+    "camp_fire_2018__cap_0.65": {
+      "fire_id": "camp_fire_2018",
+      "regime": "cap_0.65",
+      "n_edges": 32722,
+      "s4_update_median_s": 0.06369,
+      "s4_update_p95_s": 0.06762,
+      "s4_update_max_s": 0.07056,
+      "glift_reverse_median_s": 0.01309,
+      "glift_reverse_max_s": 0.0146,
+      "g2_s4_pass": true,
+      "g2_glift_pass": true
+    },
+    "palisades_2025__cap_0.65": {
+      "fire_id": "palisades_2025",
+      "regime": "cap_0.65",
+      "n_edges": 34433,
+      "s4_update_median_s": 0.22481,
+      "s4_update_p95_s": 0.33114,
+      "s4_update_max_s": 0.56326,
+      "glift_reverse_median_s": 0.01999,
+      "glift_reverse_max_s": 0.0219,
+      "g2_s4_pass": true,
+      "g2_glift_pass": true
+    }
+  }
+}

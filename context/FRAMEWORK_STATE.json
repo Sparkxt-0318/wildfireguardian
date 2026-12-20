@@ -1,7 +1,7 @@
 {
   "project_name": "WildfireGuardian",
   "subtitle": "Evacuation-Centered Multi-Agency Decision Framework Grounded in Environmental Mapping",
-  "last_updated": "2026-12-19 20:35 KST",
+  "last_updated": "2026-12-20 02:36 KST",
   "focus_statement": "Primary focus: mathematically certified assisted wildfire evacuation for elderly and non-driving residents, grounded in environmental mapping (geostationary satellite sensing, Korean forest stand/terrain fuel physics, and multi-biome hazard modeling).",
   "nodes": [
     {
@@ -376,6 +376,11 @@
           "label": "Exp 14 Multi-Fire Empirical Evacuation Validation Beyond Camp Fire (Exp. Branch)",
           "value": "4/4 Gates PASS | 64/64 CA PeMS (RMSE 11.95 km/h) | 18/18 Lag & MILP | G2 <=0.080 s",
           "detail": "On exp14-empirical-evacuation-validation (zero retuning, locked Exp 13 protocol): Track 1 grounded Kincade 2019 (13,684 E, 23 PeMS), Glass 2020 (13,336 E, 23 PeMS), Silverado 2020 (25,036 E, 18 PeMS) at <=32.18 m snap, plus Carr 2018 survey (n=647: 87.3% no GPS, 1.713 res/veh, 19.0% shadow evac), Uiseong 2025 KEC VDS (20/24 blocked vs 3/46 control, PASS-4 6/8 early med -45 min), and Lahaina UL FSRI (24 anchors, med 6.5 min error). Pooled 64-station S1 speed RMSE 11.95 km/h (IQR 6.12-28.80); Glass Carr-CDF flow Spearman +0.5948 (+10 min onset err). Track 2 counterfactual simulated scenarios: G1 PASS (mass err 3.16e-14, 0 FIFO/mono/lockout/VAN entrap, 100% MILP certs), G2 1-core PASS (S4 <=0.0802 s, G_lift <=0.0203 s), G3 PASS (18/18 lag S4<=S3, 18/18 MILP S4>=S3, 24/24 MILP>=Greedy at F=4), Silverado entrapment -80.6%/-40.8%, congested PeMS station-minutes -30.0% to -78.3%."
+        },
+        {
+          "label": "Exp 15 LOFO Wildfire FD, Routine Flow & Staged Hindcast + Capacity Stress (Exp. Branch)",
+          "value": "4/4 Gates PASS | DirMAE -74.5% | US-101 RMSE -20.5% | 84/84 Lag & 112/112 MILP | G2 <=0.563 s",
+          "detail": "On exp15-wildfire-fd-and-staged-hindcast (off ab8c840, protocol 566ac7f, opt-in two-species CTM in dynamic_router.py, frozen ctm_traffic.py & defaults untouched, zero per-fire retuning, 33/33 Exp 11-15 pytest): Track 1 strict out-of-sample A0->A3 across all 64 CA PeMS stations cut pooled S2 dirMAE -74.5% (0.2716->0.0693), flipped flow Spearman positive across 64/64 stations (S1 -0.2416->+0.3015, S2 -0.3671->+0.2995), shrank fixed-FF onset bias (S1 -135->-15 min, S2 -185->-47.5 min), and improved 29/46 3-lane US-101 stations (-20.5% Kincade / -20.4% Glass mean S2 RMSE). Track 2 counterfactual simulated scenarios: G1 PASS (mass err 6.74e-14, bg err 5.37e-14, 232/232 MILP certs), G2 1-core PASS (S4 <=0.5633 s, G_lift <=39.86 ms), G3 PASS (84/84 lag S4<=S3, 60/60 MILP S4>=S3, 112/112 MILP>=Greedy at F=4); under cap_scale 1.00->0.65, S1 entrapment rises +20.9% on Palisades Oracle while S3/S4 stay invariant at 1,615.8 (0.0% degradation; -69.7% vs S1) and MILP(F=4) beats Greedy +42.3% to +137.3%."
         }
       ],
       "metrics_failed_or_weak": [
@@ -408,11 +413,16 @@
           "label": "Exp 14 Empirical CTM Capacity Gap & Unmodeled Regional Freeway Factors",
           "value": "Frozen HCM 1,980 vs Measured 1,312-1,699 veh/h/ln (1.165x-1.509x)",
           "detail": "Measured 5-min PeMS data across Kincade, Glass, and Silverado show wildfire evacuation capacities 3.1-5.9% below routine and 1.165x-1.509x below frozen HCM CTM motorway capacity (with -0.4 to -11.8 km/h speed drops). Pure-evacuation single-wave CTM also omits non-evacuee US-101/I-5 through-traffic (Kincade S1 flow Spearman -0.6869, Silverado -0.1055), staggered 4-8 h sheriff zone orders (S2 onsets 170-390 min early), Caltrans ramp metering, police contraflow, and mid-evacuation collisions (Glass 00:41 PDT at N13-409668)."
+        },
+        {
+          "label": "Exp 15 Structural Gap 4: Fixed 3-Lane Motorway Proxy on 5-7 Lane Urban I-5",
+          "value": "Silverado A3 S2 RMSE 24.04 -> 59.49 km/h (17/18 stns worsened)",
+          "detail": "While A3 closed Gaps 1-3 cleanly on 3-lane US-101 (29/46 stns improved, -20.5%/-20.4% mean RMSE) and cut Silverado dirMAE to 0.0359 with 13/13 congested stations detected, frozen ROAD_CLASS_LANES['motorway']=3.0 under-models 5-7 lane urban I-5 when 154,931 Orange County evacuees merge onto 85-95%-loaded Monday routine flow (3,993-4,784 vph), collapsing speed to 13-14 km/h vs observed 43.9-65.8 km/h. Also Glass static S1 spills NB behind Santa Rosa (7/23 stns; S2 fixes 18/23) and Kincade SB omits mid-corridor on-ramp inflows."
         }
       ],
       "limitations_blockers": [
-        "Frozen CTM motorway capacity (1,980 veh/h/lane) exceeds measured wildfire evacuation capacities (1,312-1,699 veh/h/lane) by 1.165x-1.509x; pure-evacuation CTM omits background non-evacuee freeway traffic and multi-wave sheriff zone order schedules (see Exp 14 report).",
-        "Manuscript (manuscript/main.tex and .docx) is still frozen at Exp III and needs Exp IV-XIV integrated."
+        "Exp 15 closed Gaps 1-3 on 3-lane US-101 (46 stns, -20.5%/-20.4% mean S2 RMSE, pooled dirMAE -74.5%), but uncovered Structural Gap 4: frozen ROAD_CLASS_LANES['motorway']=3.0 causes >2x overflow on 5-7 lane urban I-5 (Silverado A3 S2 RMSE 24.04->59.49 km/h), requiring opt-in per-edge OSM/PeMS lane overrides and mid-corridor ramp O-D data (NEEDS.md Section 9).",
+        "Manuscript (manuscript/main.tex and .docx) is still frozen at Exp III and needs Exp IV-XV integrated."
       ],
       "linked_files": [
         {
@@ -563,6 +573,36 @@
         {
           "label": "Exp 14 SHA-256 Data Provenance Manifest",
           "path": "data_exp14/exp14_data_manifest.json",
+          "type": "report"
+        },
+        {
+          "label": "Exp 15 Pre-Registered LOFO & Capacity-Stress Protocol",
+          "path": "results_exp15/PROTOCOL_EXP15_LOFO_HINDCAST_AND_CAPACITY_STRESS.md",
+          "type": "report"
+        },
+        {
+          "label": "Exp 15 Wildfire FD, Staged Hindcast & Stress Report",
+          "path": "results_exp15/EXP15_WILDFIRE_FD_AND_STAGED_HINDCAST_REPORT.md",
+          "type": "report"
+        },
+        {
+          "label": "Exp 15 All-Summary JSON",
+          "path": "results_exp15/all_exp15_summary.json",
+          "type": "report"
+        },
+        {
+          "label": "Exp 15 Camp & Palisades Capacity-Sensitivity JSON",
+          "path": "results_exp15/capacity_sensitivity_camp_palisades.json",
+          "type": "report"
+        },
+        {
+          "label": "Exp 15 1-Core G2 Latency Audit JSON",
+          "path": "results_exp15/g2_1core_latency_audit.json",
+          "type": "report"
+        },
+        {
+          "label": "Exp 15 SHA-256 Data Provenance Manifest",
+          "path": "data_exp15/exp15_manifest.json",
           "type": "report"
         },
         {
