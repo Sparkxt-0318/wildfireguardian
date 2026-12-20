@@ -485,6 +485,17 @@
      "utc": "2026-12-12T11:08:00Z"
     }
    ]
+  },
+  "523764": {
+   "first_seen_utc": "2026-12-20T11:38:00Z",
+   "history": [
+    {
+     "ignition_points": null,
+     "status": "not_reported",
+     "text": null,
+     "utc": "2026-12-20T11:38:00Z"
+    }
+   ]
   }
  }
 }
