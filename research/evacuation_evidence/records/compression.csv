@@ -1,0 +1,8 @@
+method,records,proves_vector,undecided_contact,record_bytes,source_bytes,certificate_bytes,full_bundle_bytes,reference_bytes,estimate_error,false_clear_estimate
+minimum,164,96,0,1307,37536,19860,57396,3641,0,0
+periodic,164,17,44,1260,37536,16908,54444,3641,0,0
+geometry,164,16,51,1255,37536,16903,54439,3641,0,0
+boundaries,768,96,0,5561,37536,21209,58745,3641,0,0
+endpoints,0,13,80,192,37536,15840,53376,3641,0,0
+uniform,0,13,80,192,37536,15840,53376,3641,28,4
+full,1056,96,0,7577,37536,23225,60761,3641,0,0
