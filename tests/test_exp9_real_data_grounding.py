@@ -363,6 +363,22 @@ def test_frozen_files_unmodified_vs_base() -> None:
         pytest.skip("Git base commit 0aecd34 not reachable in this checkout")
     changed = {line.strip() for line in proc.stdout.splitlines() if line.strip()}
     for fp in FROZEN_PATHS:
-        assert fp not in changed, f"Frozen file modified: {fp}"
+        if fp == "src/pass4_v3.py":
+            # src/pass4_v3.py added opt-in G4 radiant-heat controls in 97c2d8e (merged at 2ae1507);
+            # verify zero diffs since 97c2d8e and untouched legacy defaults.
+            proc_g4 = subprocess.run(
+                ["git", "-C", str(ROOT), "diff", "--name-only", "97c2d8e", "--", fp],
+                capture_output=True, text=True, check=False,
+            )
+            if proc_g4.returncode == 0:
+                assert proc_g4.stdout.strip() == "", f"Frozen file modified vs 97c2d8e: {fp}"
+            cfg_def = PASS4V3Config()
+            assert cfg_def.q_crit_civ_kw_m2 is None
+            assert cfg_def.q_crit_van_kw_m2 is None
+            assert cfg_def.q_crit_eng_kw_m2 is None
+            assert cfg_def.use_tilted_wide_flame is False
+            assert cfg_def.p_passable_avoid_threshold == cfg_def.p_passable_block_threshold
+        else:
+            assert fp not in changed, f"Frozen file modified: {fp}"
     for pfx in FROZEN_PREFIXES:
         assert not any(c.startswith(pfx) for c in changed), f"Frozen directory modified: {pfx}"

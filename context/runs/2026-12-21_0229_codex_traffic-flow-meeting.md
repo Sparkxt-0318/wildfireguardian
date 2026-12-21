@@ -1,0 +1,36 @@
+# Run Record: Shared road capacity, recovery thresholds and traffic timing
+
+- **Date/Time (KST):** 2026-12-21 02:29
+- **Agent & Model:** `codex` (`GPT-6`)
+- **Commit(s):** `74542ce` on isolated local `research/traffic-borgwardt-20261221` based on `80b01cd`. Protocol commits 4bb5c99, b682169, ce9c806, daac946, 6b9d8f6, c03800d, 25d822e and bdaaaf3.
+- **Status:** exploratory
+
+## 1. Goal
+
+Prepare an independent discussion of individual departure sets and joint capacity on a time-expanded evacuation network. Separate mathematical checks under assumed road-entry limits from the retrospective empirical question of whether a speed model places congestion at the right time. Private preparation only. No outreach, external submission, push, default change or modification to the parallel certification work.
+
+## 2. What Was Tried & Audited Results
+
+- Recovered the 24 March 2025 Uiseong–Andong 18:00 KST forecast reconstruction, road graph and original field answers. Matched both archived mask implementations and all 1,518 sampled decisions. Compared all 911,053 origin–destination seconds on 253 profiles. Of 43,826 directed roads, 275 had blocked starts and 88 permitted later starts. None of 8,914 recovered starts could help a trip that needs 120 s at the destination. First recovered start t=3,485, last permitted arrival t=3,480.
+- Baseline 558 groups all met their constructive upper bounds. Across the one-unit six-release controls all 1,158 individually eligible assignments fit within their respective groups. In a separate pressure test at individual last starts, 48 of 252 assignments fit across 31 separately optimized destinations. In 27 groups the last starts conflict. Median minimum common advance 5 s, range 0–23 s. Selected largest case 7176 has 2, 26, 28 of 28 at b=0,22,23. Doubling the assumed entry rate drops that minimum to 12 s and the overall median to 2 s. Removing modeled fire blocks while retaining baseline issue times changes 48 to 94 with gains in nine groups. No pooled evacuation, measured throughput, or leave-by advice.
+- Independently implemented bit-vector time expansion and sparse generation matched every one of 219 original and 657 relaxed objectives. Checked conserved flows, witnesses and separating cuts. The 98 preliminary endpoints are a subset. Terminal-only matching with tight vertex covers agreed throughout. In 22/27 constrained groups lifting either final or upstream limits alone did not increase exact-deadline flow. In 23/27 neither single relaxation reduced the minimum scheduling flexibility. Distinct questions.
+- Four alternating Mac batch measurements across the same 219 problems. Expanded median 9.72 s, 93.36 MiB peak RSS. Sparse median 18.77 s, 203.02 MiB. Counts, timing scope and different outputs are in HEAD_TO_HEAD.md and HOST_TIMES.json. Startup and parsing excluded from time, imports included in RSS. Each sparse run includes path recovery and time expansion includes conservation checks. These are local comparisons, with no timing claim against external software.
+- Of 11,594 single-second onset perturbations, six decreased and three increased the optimum by one. Of 5,797 separate single-road sustained recovery comparisons, 5,794 were ruled out by the prior cut and three gained one, all on directed road 27617. Entry resuming at 18:24:19 allows four vehicles, at 18:24:20 only three. Sole predecessor 27616 has last entry at 18:24:03 and 16 s duration. The junction has no legal wait. Nine modified witnesses and bounds verified. This is a controlled intervention with hypothetical entry permissions.
+- Independent small tests included 800 generated networks, 20 rejected corruptions, 3,798 NetworkX comparisons over 611 tiny graphs at three rates, and 400 additional scalar comparisons in the explicit solver tests. The deterministic counts have no sampling interpretation or Wilson interval. The empirical timing audit reports descriptive Wilson intervals with dependence caveats.
+- Three California fires, 64 detector–incident pairs, 9,216 speeds. Seven of the original A3 model’s 20 apparent hits had no overlap and just one of 31 observed first onsets aligned in the previous 30 minutes through onset. A 15-minute retrospective trend got 90 of 169 transitions with 111 false flags. Adding a downstream cue got 96 with 181 false flags. No evidence of actual warning availability. Retain existing defaults.
+- Repeated fresh extraction produced byte-identical normalized inputs. Rebuilt the numerical results and the offline demo from a clean extracted copy. All saved optimums and the independent checks passed. All 24 demo settings and four views exercised in offline Chrome at four screen widths. No external dependencies for playback.
+
+## 3. What Failed / Was Rejected (Preserve Dead Ends!)
+
+- The original 88 recoveries have no decision effect on these horizons. Four simultaneous units per origin mainly test injection restrictions. The unrestricted DFS hit its cap on the twelfth case and object-per-node expansion ran into high memory use. Bit-packed residual arcs address the latter for this scope. Sparse retained counts alone mislead about runtime. Do not promote the downstream speed trigger.
+- Fixed an empty-origin edge case, disconnected distance sentinels and nondeterministic order of lookup keys. A development rebuild overlapped new table creation and correctly reported a missing table. The private rebuild starts from a static ZIP and requires the complete regenerated file list. Post hoc sensitivity work was chosen using known development results.
+
+## 4. Files Created / Modified
+
+- Local worktree `/Users/jp/Documents/Codex/wfg-isolated/traffic-borgwardt-20261221`, module `research/traffic_flow_meeting/`. Source, protocols and result tables committed separately from derived compressed data and proofs. Key scripts are `verify_package.py`, `matched.py`, `dualcheck/`, `expanded/`, `recovery.py`, `timing/` and `nowcast/`.
+- Owner-local delivery folder `/Users/jp/Documents/Codex/2026-09-24/fu/outputs/traffic_borgwardt_20261221`. Private `WildfireGuardian-Borgwardt-meeting.zip` SHA-256 `63dcdc2b30e45c45f1d5e423a0f946ef6f57f5b21ce4f8f63b8fbeafd492727c`. Private research-only `Traffic-research.zip` SHA-256 `f41109c4fa3c752cc2ff4f06112ed5fb24a6ec82db49a4b9f842d9f139f81131`. In the extracted research folder run `python3 -B verify_package.py --rebuild` with requirements.txt to regenerate. Keep personal preparation and raw derived materials out of public releases.
+- Shared run log, ideas ledger and automatic run index only. No change to core promoted metrics, active software or frozen repositories.
+
+## 5. Open Questions & Recommended Next Step
+
+Obtain a common instance specification for source storage, waiting, capacities and travel times before comparing with external code. For a forecast update, freeze already issued movements and resources in use and compare remaining demand against a fresh optimum. Independent upstream demand and ramp observations remain a prerequisite for credible calibration. The computational result assumes identical resources downstream of an equal road and second. Queue delay, vehicle-specific exposure and competing destinations can break that equivalence.

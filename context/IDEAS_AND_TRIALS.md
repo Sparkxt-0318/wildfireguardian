@@ -212,3 +212,26 @@ Reject joins by region and survey time alone. 40 keys map to multiple source IDs
   1. **Gap 4 on 5-7 lane urban I-5 (`silverado_2020`, `18` stations):** Although `A3` cut `S2 dirMAE` to `0.0359`, flipped flow Spearman positive (`+0.1977`), detected `13/13` congested stations, and cut `S1` onset error to `-10.0 min`, it **worsened speed RMSE from `24.04 -> 59.49 km/h` (`S2`) and `23.69 -> 63.86 km/h` (`S1`)** (and `63.75 / 65.62` in `A3b`). Proven root cause: frozen `ROAD_CLASS_LANES["motorway"] = 3.0` (`3` lanes) overflows by `> 2x` when `154,931` Orange County evacuees merge onto `85-95%`-loaded Monday routine flow (`3,993-4,784 vph`), collapsing simulated speed to the `13-14 km/h` crawl floor vs. observed `43.9-65.8 km/h` on 5-7 lane I-5 + HOV + ramp metering. Requires future opt-in per-edge OSM/PeMS lane overrides without modifying frozen `src/ctm_traffic.py`.
   2. **`glass_2020` static `S1` NB spillback (`7/23` `S1` stations worsened) & Kincade SB downstream under-congestion (`L2S..L7S`):** Unguided `S1` spills NB background flow behind jammed Santa Rosa (`N5..N11`, whereas `S2` reroutes and improves `18/23` stations), and Kincade SB downstream omits mid-corridor on-ramp background inflows (`NEEDS.md` Section 9).
   3. **Coarse `2 km` GOES `M03` trade-offs & implementation bugs caught:** Preserved honest `M03` entrapment trade-offs (`kincade A3` `85.7/90.1` vs. `S1 48.3`; `silverado A1` `6,300` vs. `S2 5,645`). Caught and fixed `n_evac = n` array aliasing bug (detached after step 0), `fallback_adj_out` shelter-exit trap for mainline background traffic (fixed via explicit `background_corridor_paths`), and 5-lane-into-3-lane boundary scaling. [Protocol](../results_exp15/PROTOCOL_EXP15_LOFO_HINDCAST_AND_CAPACITY_STRESS.md) · [Report](../results_exp15/EXP15_WILDFIRE_FD_AND_STAGED_HINDCAST_REPORT.md) · [Run](runs/2026-12-20_0236_antigravity_exp15-wildfire-fd-hindcast.md)
+
+### 21 December 2026 · Reproduction and traffic controls at f59c700
+
+- [Review](runs/2026-12-21_0028_codex_branch-traffic-dispatch-review.md). An ordinary same-clock pre-fire median beat Exp15 A3/S2 speed RMSE on 51/64 detector–fire pairs but detected only 3/31 congested pairs versus 20/31. This is a post hoc control. Test the hypothesis that direction-specific lane and ramp information preserves the detection advantage while improving speed on an unused corridor. Glass and Kincade share 22 sensors.
+- Retire the inference from schedule non-inferiority to global optimality. Incumbent reuse and a 140-origin cap require reporting strict gains, solver status, independent route replay and complete runtime separately. Experiment 9's historical integrity assertion still conflicts with the opt-in heat change. Preserve its baseline and test both modes explicitly.
+
+### 21 December 2026 · Proposed causal delay certificate
+
+[Design record](runs/2026-12-21_0047_codex_certification-design.md). Pair a common policy witness at delay D with an exhaustive losing witness at D+1 in a finite scenario model. Test observability, missing support, lawful waiting and accumulated dose. Proposed only.
+
+### 21 December 2026 · Fire contact inside a congested road
+
+[Exploratory record](runs/2026-12-21_0104_codex_fire-contact-proof.md). Fixed entry and exit can conceal opposite exposure outcomes when the physical location of queue time is missing. Test the minimum retained simulator timestamps required to prove all segment–fire labels. The first finite-window implementation counted a free endpoint. Preserve the regression and audit whether actual traffic semantics support the candidate uncertainty model. No historical outcome changed.
+
+
+### 2026-12-21 | Shared flow and modeled recovery, exploratory, 74542ce
+
+- Do individual last starts compose? The 31 separate Uiseong–Andong tests showed 27 conflicts. In 23 of those, relaxing only final road or only upstream capacity left the required flexibility unchanged. A cut identifies an upper bound, not necessarily the best road to change.
+- Test a change by keeping existing demand and using a separating cut to dismiss ineffective restorations. The original 88 recovered records were all too late for the stay rule. In 5,797 controlled changes only road 27617 produced gains. The latest useful resumption followed exactly from the sole feeder and no-wait junction.
+- Avoid unbounded object expansion, simultaneous four-unit injection as a realism test, or assuming fewer retained gates means faster flow. The local bit-vector implementation matched the reduced solver on 876 problems and ran the 219-case batch faster. No external timing claim. Reject the additional downstream traffic cue here (six extra matched transitions, 70 extra false flags). Preserve the timing and verified no-effect results. See [the branch handoff](runs/2026-12-21_0229_codex_traffic-flow-meeting.md).
+
+### 2026-12-21 | PR 246 | Traffic and clearance
+Keep the shared entry constraint and timestamp verifier opt-in. Do not infer clearance from transport credit or absent fire coverage. Reject geometry-only traffic and calibrated ember replacements pending independent demand, source geometry and wind evidence. See context/runs/2026-12-21_0947_codex_traffic-evidence-pr.md and PR 246 EXPERIMENTS.md.
