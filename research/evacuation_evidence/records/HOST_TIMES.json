@@ -1,0 +1,108 @@
+{
+  "os": "Darwin",
+  "version": "27.0.0",
+  "machine": "arm64",
+  "python": "3.11.15",
+  "observations": [
+    {
+      "pair": 1,
+      "mode": "sparse",
+      "wall_s": 18.913800417,
+      "cpu_s": 18.878102,
+      "peak_mib": 203.34375,
+      "table_sha256": "7ef251efc60429d05d47af88fbd5da0eb7eab30cf0c1826383461e0e6cbfc376"
+    },
+    {
+      "pair": 1,
+      "mode": "expanded",
+      "wall_s": 9.778218042,
+      "cpu_s": 9.758629,
+      "peak_mib": 95.75,
+      "table_sha256": "7c2be0f5e77c4bd1d5da34be25b2f33c77027e8a29030b8ff3a881f653d1b8df"
+    },
+    {
+      "pair": 2,
+      "mode": "expanded",
+      "wall_s": 9.620063667,
+      "cpu_s": 9.60324,
+      "peak_mib": 92.5,
+      "table_sha256": "7c2be0f5e77c4bd1d5da34be25b2f33c77027e8a29030b8ff3a881f653d1b8df"
+    },
+    {
+      "pair": 2,
+      "mode": "sparse",
+      "wall_s": 18.691987416,
+      "cpu_s": 18.65776,
+      "peak_mib": 202.6875,
+      "table_sha256": "7ef251efc60429d05d47af88fbd5da0eb7eab30cf0c1826383461e0e6cbfc376"
+    },
+    {
+      "pair": 3,
+      "mode": "sparse",
+      "wall_s": 18.818802875,
+      "cpu_s": 18.782788,
+      "peak_mib": 200.28125,
+      "table_sha256": "7ef251efc60429d05d47af88fbd5da0eb7eab30cf0c1826383461e0e6cbfc376"
+    },
+    {
+      "pair": 3,
+      "mode": "expanded",
+      "wall_s": 9.715617333,
+      "cpu_s": 9.696368,
+      "peak_mib": 92.9375,
+      "table_sha256": "7c2be0f5e77c4bd1d5da34be25b2f33c77027e8a29030b8ff3a881f653d1b8df"
+    },
+    {
+      "pair": 4,
+      "mode": "expanded",
+      "wall_s": 9.721914459,
+      "cpu_s": 9.703545,
+      "peak_mib": 93.78125,
+      "table_sha256": "7c2be0f5e77c4bd1d5da34be25b2f33c77027e8a29030b8ff3a881f653d1b8df"
+    },
+    {
+      "pair": 4,
+      "mode": "sparse",
+      "wall_s": 18.727711042,
+      "cpu_s": 18.691934,
+      "peak_mib": 204.203125,
+      "table_sha256": "7ef251efc60429d05d47af88fbd5da0eb7eab30cf0c1826383461e0e6cbfc376"
+    }
+  ],
+  "minimum_median_maximum": {
+    "sparse": {
+      "wall_s": [
+        18.691987416,
+        18.7732569585,
+        18.913800417
+      ],
+      "cpu_s": [
+        18.65776,
+        18.737361,
+        18.878102
+      ],
+      "peak_mib": [
+        200.28125,
+        203.015625,
+        204.203125
+      ]
+    },
+    "expanded": {
+      "wall_s": [
+        9.620063667,
+        9.718765896,
+        9.778218042
+      ],
+      "cpu_s": [
+        9.60324,
+        9.699956499999999,
+        9.758629
+      ],
+      "peak_mib": [
+        92.5,
+        93.359375,
+        95.75
+      ]
+    }
+  }
+}
