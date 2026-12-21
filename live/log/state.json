@@ -492,6 +492,17 @@
      "utc": "2026-12-20T11:38:00Z"
     }
    ]
+  },
+  "523904": {
+   "first_seen_utc": "2026-12-21T07:38:00Z",
+   "history": [
+    {
+     "ignition_points": null,
+     "status": "not_reported",
+     "text": null,
+     "utc": "2026-12-21T07:38:00Z"
+    }
+   ]
   }
  }
 }
