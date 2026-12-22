@@ -1037,7 +1037,7 @@
   "firms:MODIS_NRT": {
    "bytes": null,
    "error": "no FIRMS map key (secret FIRMS_MAP_KEY empty, no key file)",
-   "fetched_utc": "2026-12-22T12:11:11Z",
+   "fetched_utc": "2026-12-22T12:37:55Z",
    "file": null,
    "http_status": 0,
    "ok": false,
@@ -1048,7 +1048,7 @@
   "firms:VIIRS_NOAA20_NRT": {
    "bytes": null,
    "error": "no FIRMS map key (secret FIRMS_MAP_KEY empty, no key file)",
-   "fetched_utc": "2026-12-22T12:11:11Z",
+   "fetched_utc": "2026-12-22T12:37:55Z",
    "file": null,
    "http_status": 0,
    "ok": false,
@@ -1059,7 +1059,7 @@
   "firms:VIIRS_NOAA21_NRT": {
    "bytes": null,
    "error": "no FIRMS map key (secret FIRMS_MAP_KEY empty, no key file)",
-   "fetched_utc": "2026-12-22T12:11:11Z",
+   "fetched_utc": "2026-12-22T12:37:55Z",
    "file": null,
    "http_status": 0,
    "ok": false,
@@ -1070,7 +1070,7 @@
   "firms:VIIRS_SNPP_NRT": {
    "bytes": null,
    "error": "no FIRMS map key (secret FIRMS_MAP_KEY empty, no key file)",
-   "fetched_utc": "2026-12-22T12:11:11Z",
+   "fetched_utc": "2026-12-22T12:37:55Z",
    "file": null,
    "http_status": 0,
    "ok": false,
@@ -1093,22 +1093,46 @@
    "url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.20261222/06/atmos/gfs.t06z.pgrb2.0p25.f006…f018"
   },
   "kfs": {
-   "bytes": null,
-   "error": "URLError: <urlopen error timed out>",
-   "fetched_utc": "2026-12-22T12:07:50Z",
-   "file": null,
-   "http_status": 0,
-   "ok": false,
-   "sha256": null,
+   "bytes": 551,
+   "error": null,
+   "fetched_utc": "2026-12-22T12:37:54Z",
+   "file": "kfs.json",
+   "http_status": 200,
+   "ok": true,
+   "sha256": "d8e1c597dedab15c80a30ac535bb564ad7c7c7973d96054ed3e40537f0d257f1",
    "source": "kfs",
    "url": "https://fd.forest.go.kr/ffas/pubConn/selectPublicFireShowList.do"
   }
  },
  "issue_hour_utc": "2026-12-22T12:00:00Z",
- "issue_kst": "2026-12-22 21:07",
- "issue_utc": "2026-12-22T12:07:00Z",
- "kfs_ok": false,
- "listed": [],
+ "issue_kst": "2026-12-22 21:37",
+ "issue_utc": "2026-12-22T12:37:00Z",
+ "kfs_ok": true,
+ "listed": [
+  {
+   "address": null,
+   "cause": {
+    "changes": [],
+    "first_reported_utc": "2026-12-22T05:47:18Z",
+    "first_seen_utc": "2026-12-22T08:37:00Z",
+    "ignition_points": null,
+    "source_fields": [],
+    "status": "not_reported",
+    "status_word": null,
+    "text": null
+   },
+   "contained_pct": null,
+   "id": "524164",
+   "in_scope": false,
+   "lat": 36.54991910018484,
+   "lgdng_cd": null,
+   "lon": 127.23484039999936,
+   "report_utc": "2026-12-22T05:47:18Z",
+   "status": "진화완료",
+   "status_code": "03",
+   "step": "초기 대응"
+  }
+ ],
  "notice": {
   "en": "Model output, advisory, not an official order; follow instructions from authorities. No official use is claimed.",
   "ko": "모델 출력 · 참고용 · 공식 명령 아님. 당국의 안내에 따르십시오. 공식 사용을 주장하지 않습니다."
@@ -1117,12 +1141,12 @@
  "regions": {},
  "run": {
   "commit": "d311d5f77e14fac91d5437302d9c1a19e965c4a4",
-  "compute_finished_utc": "2026-12-22T12:11:12Z",
+  "compute_finished_utc": "2026-12-22T12:37:56Z",
   "event": "workflow_dispatch",
-  "fetch_finished_utc": "2026-12-22T12:11:11Z",
+  "fetch_finished_utc": "2026-12-22T12:37:55Z",
   "replay": false,
   "trigger": "relay",
-  "workflow_run": "https://github.com/Sparkxt-0318/wildfireguardian/actions/runs/51053277635"
+  "workflow_run": "https://github.com/Sparkxt-0318/wildfireguardian/actions/runs/51059187794"
  },
  "schema": "wfg.live.record/1",
  "settings_sha256": "e7556c207f1f415fe51eee99cb1839c661b24c264c1f266a34e12b5f93161da1",
