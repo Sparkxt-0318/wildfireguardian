@@ -1,7 +1,7 @@
 {
   "project_name": "WildfireGuardian",
   "subtitle": "Evacuation-Centered Multi-Agency Decision Framework Grounded in Environmental Mapping",
-  "last_updated": "2026-12-20 02:36 KST",
+  "last_updated": "2026-12-24 12:09 KST",
   "focus_statement": "Primary focus: mathematically certified assisted wildfire evacuation for elderly and non-driving residents, grounded in environmental mapping (geostationary satellite sensing, Korean forest stand/terrain fuel physics, and multi-biome hazard modeling).",
   "nodes": [
     {
@@ -381,6 +381,11 @@
           "label": "Exp 15 LOFO Wildfire FD, Routine Flow & Staged Hindcast + Capacity Stress (Exp. Branch)",
           "value": "4/4 Gates PASS | DirMAE -74.5% | US-101 RMSE -20.5% | 84/84 Lag & 112/112 MILP | G2 <=0.563 s",
           "detail": "On exp15-wildfire-fd-and-staged-hindcast (off ab8c840, protocol 566ac7f, opt-in two-species CTM in dynamic_router.py, frozen ctm_traffic.py & defaults untouched, zero per-fire retuning, 33/33 Exp 11-15 pytest): Track 1 strict out-of-sample A0->A3 across all 64 CA PeMS stations cut pooled S2 dirMAE -74.5% (0.2716->0.0693), flipped flow Spearman positive across 64/64 stations (S1 -0.2416->+0.3015, S2 -0.3671->+0.2995), shrank fixed-FF onset bias (S1 -135->-15 min, S2 -185->-47.5 min), and improved 29/46 3-lane US-101 stations (-20.5% Kincade / -20.4% Glass mean S2 RMSE). Track 2 counterfactual simulated scenarios: G1 PASS (mass err 6.74e-14, bg err 5.37e-14, 232/232 MILP certs), G2 1-core PASS (S4 <=0.5633 s, G_lift <=39.86 ms), G3 PASS (84/84 lag S4<=S3, 60/60 MILP S4>=S3, 112/112 MILP>=Greedy at F=4); under cap_scale 1.00->0.65, S1 entrapment rises +20.9% on Palisades Oracle while S3/S4 stay invariant at 1,615.8 (0.0% degradation; -69.7% vs S1) and MILP(F=4) beats Greedy +42.3% to +137.3%."
+        },
+        {
+          "label": "Exp 17 Dual-Map Multi-Resolution Gateway-Portal Architecture (Exp. Branch)",
+          "value": "3/3 Gates PASS | 1-Core Med 17.6 ms (Max 86.1 ms) | 0.0% Unsafe | Arm_C -96.8% Rat-Run",
+          "detail": "On exp17-dual-map-gateway-portal-ablation (off 11e4212, protocol 68abb67, AST-pure src/exp17_dual_map_coupling.py, zero frozen diffs, 81/81 pytest; model outputs on reconstructed timing in simulated scenarios): decoupled full G_detail from compact G_traffic via Gateway Portals across all 7 unified Exp 13 fires (Oracle+M03), 175 mid-corridor cuts, and 3 CA PeMS fires (64/64 stns A3). G1 PASS (0 FIFO/mono/van entrapments across 112 MILP solves, mass err <=6.28e-14, 0 unsafe leave-by overestimates across 10 fires + 175 cuts + 100 fuzz graphs); G2 PASS (28/28 arm-fires <100 ms 1-core, med 17.56 ms, max 86.13 ms vs Ref 984.76 ms on Eaton; Arm_A retains 3.65% med edges & 18.22x med max-flow speedup up to 39.27x). Arm_0 disqualified (0% Gangneung). Arm_C_Conditional_Hybrid is best general default (wins Urban Grids 76.9% S3, Palisades 90.0%, Rural operationally 89.9%; 89-91% cut recovery, -95.2% to -96.8% rat-running, top pooled S4 MILP 4,119 Or / 2,946 M03 / 3,155 dual-proj). Arm_B_Macro_Shortcuts wins congestion-saturated single-spine canyons (Camp 90.2% vs Arm_C 75.2%, +15.0 pp) and descriptive PeMS dirMAE (0.1073 vs Ref 0.1059)."
         }
       ],
       "metrics_failed_or_weak": [
@@ -418,6 +423,11 @@
           "label": "Exp 15 Structural Gap 4: Fixed 3-Lane Motorway Proxy on 5-7 Lane Urban I-5",
           "value": "Silverado A3 S2 RMSE 24.04 -> 59.49 km/h (17/18 stns worsened)",
           "detail": "While A3 closed Gaps 1-3 cleanly on 3-lane US-101 (29/46 stns improved, -20.5%/-20.4% mean RMSE) and cut Silverado dirMAE to 0.0359 with 13/13 congested stations detected, frozen ROAD_CLASS_LANES['motorway']=3.0 under-models 5-7 lane urban I-5 when 154,931 Orange County evacuees merge onto 85-95%-loaded Monday routine flow (3,993-4,784 vph), collapsing speed to 13-14 km/h vs observed 43.9-65.8 km/h. Also Glass static S1 spills NB behind Santa Rosa (7/23 stns; S2 fixes 18/23) and Kincade SB omits mid-corridor on-ramp inflows."
+        },
+        {
+          "label": "Exp 17 Fire-Only Gating Canyon Saturation, 2-Hop Cut Residual & 24h Secondary Tail",
+          "value": "Camp Arm_C -15.0 pp vs Arm_B | Uiseong 59 2-hop cuts | Uljin 10-orig 481.7m tail",
+          "detail": "Arm_C's strict fire-only gate leaves Paradise parallel residential connectors locked while arterials jam before burning (-15.0 pp S3 Oracle vs Arm_B 90.2%), 1-hop severance left 59 2-hop chained cut residuals on Uiseong (vs 0 for Arm_B), coarse 2 km M03 halos triggered premature Camp S2 unlocks (774.5 veh-h, dropping to 5.0 in S3), and Uljin's static free-flow trunk missed a post-14.6h parallel secondary detour (481.7 min p95 on 10 origins while 76-79% matched at 0.0 s)."
         }
       ],
       "limitations_blockers": [
@@ -604,6 +614,46 @@
           "label": "Exp 15 SHA-256 Data Provenance Manifest",
           "path": "data_exp15/exp15_manifest.json",
           "type": "report"
+        },
+        {
+          "label": "Exp 17 Dual-Map Coupling Engine",
+          "path": "src/exp17_dual_map_coupling.py",
+          "type": "code"
+        },
+        {
+          "label": "Exp 17 Pre-Registered Dual-Map Protocol",
+          "path": "results_exp17/PROTOCOL_EXP17_DUAL_MAP.md",
+          "type": "report"
+        },
+        {
+          "label": "Exp 17 Dual-Map Gateway-Portal Report",
+          "path": "results_exp17/EXP17_DUAL_MAP_REPORT.md",
+          "type": "report"
+        },
+        {
+          "label": "Exp 17 7-Fire Dual-Map Summary JSON",
+          "path": "results_exp17/dual_map_7fire_summary.json",
+          "type": "report"
+        },
+        {
+          "label": "Exp 17 175-Cut Resilience Audit JSON",
+          "path": "results_exp17/midtown_cut_resilience_audit.json",
+          "type": "report"
+        },
+        {
+          "label": "Exp 17 64-Station PeMS Dual-Map Hindcast JSON",
+          "path": "results_exp17/pems_3fire_dual_map_hindcast.json",
+          "type": "report"
+        },
+        {
+          "label": "Exp 17 Fig 1: Compression, Latency & Flow Speedup",
+          "path": "results_exp17/figures/fig1_compression_speed_and_flow.png",
+          "type": "figure"
+        },
+        {
+          "label": "Exp 17 Fig 3: Ref_Full Replay & Rat-Running Pareto",
+          "path": "results_exp17/figures/fig3_ref_full_replay_and_rat_running_pareto.png",
+          "type": "figure"
         },
         {
           "label": "Figure 1: P3 Scaling Laws",
