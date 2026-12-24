@@ -1,0 +1,1048 @@
+{
+  "experiment": "exp18_pillar3_diagnostic_bracket_3regime_cartography",
+  "generated_utc": "2026-12-24T12:47:02Z",
+  "disclaimer": "All outputs are model outputs on reconstructed fire timing in simulated scenarios.",
+  "hardware": {
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "python": "3.11.15"
+  },
+  "winner_arm": "C4_AMR_Graph",
+  "total_feasible_origins": 1712,
+  "total_unfeasible_t0_origins": 510,
+  "overall_regime_counts": {
+    "Regime_I": 112,
+    "Regime_II": 1599,
+    "Regime_III": 1
+  },
+  "overall_regime_shares_pct": {
+    "Regime_I": 6.54,
+    "Regime_II": 93.4,
+    "Regime_III": 0.06
+  },
+  "overall_regime_population": {
+    "Regime_I": 19669.3,
+    "Regime_II": 361655.5,
+    "Regime_III": 97.1
+  },
+  "overall_regime_vehicles": {
+    "Regime_I": 9235.6,
+    "Regime_II": 158109.7,
+    "Regime_III": 37.3
+  },
+  "gate_g1_all_passed": true,
+  "total_certificates_verified": 21,
+  "by_biome": {
+    "Chaparral/Timber Foothill Canyons (CA)": {
+      "fires": [
+        "camp_fire_2018",
+        "palisades_2025",
+        "eaton_2025"
+      ],
+      "n_feasible_origins": 1499,
+      "total_pop": 270966.4,
+      "total_veh": 115416.4,
+      "regime_counts": {
+        "Regime_I": 74,
+        "Regime_II": 1424,
+        "Regime_III": 1
+      },
+      "regime_shares_pct": {
+        "Regime_I": 4.94,
+        "Regime_II": 95.0,
+        "Regime_III": 0.07
+      },
+      "regime_population": {
+        "Regime_I": 10405.3,
+        "Regime_II": 260456.5,
+        "Regime_III": 97.1
+      },
+      "regime_vehicles": {
+        "Regime_I": 5025.3,
+        "Regime_II": 110352.9,
+        "Regime_III": 37.3
+      }
+    },
+    "Tropical Coastal Dry Grassland (Maui)": {
+      "fires": [
+        "lahaina_2023"
+      ],
+      "n_feasible_origins": 44,
+      "total_pop": 13129.6,
+      "total_veh": 5968.0,
+      "regime_counts": {
+        "Regime_I": 26,
+        "Regime_II": 18,
+        "Regime_III": 0
+      },
+      "regime_shares_pct": {
+        "Regime_I": 59.09,
+        "Regime_II": 40.91,
+        "Regime_III": 0.0
+      },
+      "regime_population": {
+        "Regime_I": 6221.4,
+        "Regime_II": 6908.1,
+        "Regime_III": 0.0
+      },
+      "regime_vehicles": {
+        "Regime_I": 2827.9,
+        "Regime_II": 3140.0,
+        "Regime_III": 0.0
+      }
+    },
+    "Temperate Mountain Pine (KR)": {
+      "fires": [
+        "uiseong_yeongdeok_2025",
+        "uljin_samcheok_2022",
+        "gangneung_2023"
+      ],
+      "n_feasible_origins": 169,
+      "total_pop": 97333.5,
+      "total_veh": 45999.0,
+      "regime_counts": {
+        "Regime_I": 12,
+        "Regime_II": 157,
+        "Regime_III": 0
+      },
+      "regime_shares_pct": {
+        "Regime_I": 7.1,
+        "Regime_II": 92.9,
+        "Regime_III": 0.0
+      },
+      "regime_population": {
+        "Regime_I": 3042.6,
+        "Regime_II": 94290.9,
+        "Regime_III": 0.0
+      },
+      "regime_vehicles": {
+        "Regime_I": 1382.4,
+        "Regime_II": 44616.8,
+        "Regime_III": 0.0
+      }
+    }
+  },
+  "fires": {
+    "camp_fire_2018": {
+      "fire_id": "camp_fire_2018",
+      "display_name": "Camp Fire 2018 (Paradise / Magalia / Concow, CA)",
+      "biome": "Chaparral/Timber Foothill Canyons (CA)",
+      "topology_class": "WUI_Canyon",
+      "issue_clock": "08:00 PST",
+      "winner_arm": "C4_AMR_Graph",
+      "n_active_origins_total": 147,
+      "n_feasible_origins": 140,
+      "n_unfeasible_t0_origins": 7,
+      "total_feasible_pop": 65523.3,
+      "total_feasible_veh": 36402.1,
+      "flow_dt60_certs_verified": 3,
+      "flow_dt60_all_certs_valid": true,
+      "flow_dt60_minimax_advance_min": 131.0,
+      "flow_dt60_clearance_frac_t0": 1.0,
+      "top_bottleneck_roads": [
+        {
+          "road_name": "Skyway",
+          "road_class": "secondary",
+          "cut_capacity_veh": 4716.0,
+          "cut_share": 0.719,
+          "n_cut_arcs": 131,
+          "n_distinct_edges": 1,
+          "t_min_s": 20760,
+          "t_max_s": 28560
+        },
+        {
+          "road_name": "Humburg Road",
+          "road_class": "residential",
+          "cut_capacity_veh": 1843.2,
+          "cut_share": 0.281,
+          "n_cut_arcs": 128,
+          "n_distinct_edges": 2,
+          "t_min_s": 20460,
+          "t_max_s": 28140
+        }
+      ],
+      "ctm_base_arrival_rate": 0.8617,
+      "ctm_sync_arrival_rate": 0.8795,
+      "gate_g1": {
+        "max_mass_err": 2.3938669842007113e-15,
+        "fifo_violations": 0,
+        "monotonicity_violations": 0,
+        "unsafe_overestimates_base": 0,
+        "unsafe_overestimates_sync": 0,
+        "all_passed": true
+      },
+      "regime_counts": {
+        "Regime_I": 25,
+        "Regime_II": 115,
+        "Regime_III": 0
+      },
+      "regime_shares_pct": {
+        "Regime_I": 17.86,
+        "Regime_II": 82.14,
+        "Regime_III": 0.0
+      },
+      "regime_population": {
+        "Regime_I": 5986.1,
+        "Regime_II": 59537.4,
+        "Regime_III": 0.0
+      },
+      "regime_vehicles": {
+        "Regime_I": 3325.6,
+        "Regime_II": 33076.4,
+        "Regime_III": 0.0
+      },
+      "margins_and_shifts_min": {
+        "L_free_min": {
+          "n": 140,
+          "median": 267.58,
+          "mean": 292.14,
+          "p90": 475.24,
+          "max": 477.6
+        },
+        "coupled_margin_min": {
+          "n": 140,
+          "median": 254.0,
+          "mean": 217.41,
+          "p90": 441.0,
+          "max": 464.0
+        },
+        "delta_throat_min": {
+          "n": 140,
+          "median": 88.21,
+          "mean": 74.74,
+          "p90": 137.43,
+          "max": 146.07
+        },
+        "delta_spill_min": {
+          "n": 140,
+          "median": 0.0,
+          "mean": 0.0,
+          "p90": 0.0,
+          "max": 0.0
+        },
+        "delta_total_min": {
+          "n": 140,
+          "median": 88.21,
+          "mean": 74.74,
+          "p90": 137.43,
+          "max": 146.07
+        }
+      },
+      "amr_snapshot_meta": {
+        "t_snapshot_s": 2580,
+        "n_total_detail_edges": 32722,
+        "n_zone1_detail_edges": 27808,
+        "n_zone2_active_cells": 2243,
+        "n_zone3_dormant_cells": 4556,
+        "n_total_ctm_cells": 6799,
+        "mean_zone2_active_cell_frac": 0.22,
+        "peak_zone2_active_cell_frac": 0.3414
+      },
+      "wall_s": 284.36
+    },
+    "palisades_2025": {
+      "fire_id": "palisades_2025",
+      "display_name": "Palisades Fire 2025 (Pacific Palisades / Malibu / Santa Monica, CA)",
+      "biome": "Chaparral/Timber Foothill Canyons (CA)",
+      "topology_class": "WUI_Canyon",
+      "issue_clock": "10:30 PST",
+      "winner_arm": "C4_AMR_Graph",
+      "n_active_origins_total": 634,
+      "n_feasible_origins": 565,
+      "n_unfeasible_t0_origins": 69,
+      "total_feasible_pop": 85347.8,
+      "total_feasible_veh": 32824.6,
+      "flow_dt60_certs_verified": 3,
+      "flow_dt60_all_certs_valid": true,
+      "flow_dt60_minimax_advance_min": 88.0,
+      "flow_dt60_clearance_frac_t0": 1.0,
+      "top_bottleneck_roads": [
+        {
+          "road_name": "Colorado Avenue",
+          "road_class": "secondary",
+          "cut_capacity_veh": 3168.0,
+          "cut_share": 0.1248,
+          "n_cut_arcs": 88,
+          "n_distinct_edges": 1,
+          "t_min_s": 37800,
+          "t_max_s": 43020
+        },
+        {
+          "road_name": "Veteran Avenue",
+          "road_class": "tertiary",
+          "cut_capacity_veh": 2672.4,
+          "cut_share": 0.1052,
+          "n_cut_arcs": 131,
+          "n_distinct_edges": 3,
+          "t_min_s": 38880,
+          "t_max_s": 43020
+        },
+        {
+          "road_name": "Moorpark Street",
+          "road_class": "residential",
+          "cut_capacity_veh": 2520.0,
+          "cut_share": 0.0992,
+          "n_cut_arcs": 175,
+          "n_distinct_edges": 2,
+          "t_min_s": 37800,
+          "t_max_s": 43020
+        },
+        {
+          "road_name": "Arizona Avenue",
+          "road_class": "residential",
+          "cut_capacity_veh": 2505.6,
+          "cut_share": 0.0987,
+          "n_cut_arcs": 174,
+          "n_distinct_edges": 2,
+          "t_min_s": 37800,
+          "t_max_s": 43020
+        },
+        {
+          "road_name": "Princeton Street",
+          "road_class": "residential",
+          "cut_capacity_veh": 2505.6,
+          "cut_share": 0.0987,
+          "n_cut_arcs": 174,
+          "n_distinct_edges": 2,
+          "t_min_s": 37800,
+          "t_max_s": 43020
+        },
+        {
+          "road_name": "Don Pio Drive",
+          "road_class": "residential",
+          "cut_capacity_veh": 2462.4,
+          "cut_share": 0.097,
+          "n_cut_arcs": 171,
+          "n_distinct_edges": 4,
+          "t_min_s": 37440,
+          "t_max_s": 43020
+        }
+      ],
+      "ctm_base_arrival_rate": 0.9,
+      "ctm_sync_arrival_rate": 0.859,
+      "gate_g1": {
+        "max_mass_err": 3.805516002218154e-15,
+        "fifo_violations": 0,
+        "monotonicity_violations": 0,
+        "unsafe_overestimates_base": 0,
+        "unsafe_overestimates_sync": 0,
+        "all_passed": true
+      },
+      "regime_counts": {
+        "Regime_I": 49,
+        "Regime_II": 515,
+        "Regime_III": 1
+      },
+      "regime_shares_pct": {
+        "Regime_I": 8.67,
+        "Regime_II": 91.15,
+        "Regime_III": 0.18
+      },
+      "regime_population": {
+        "Regime_I": 4419.2,
+        "Regime_II": 80833.1,
+        "Regime_III": 97.1
+      },
+      "regime_vehicles": {
+        "Regime_I": 1699.7,
+        "Regime_II": 31089.6,
+        "Regime_III": 37.3
+      },
+      "margins_and_shifts_min": {
+        "L_free_min": {
+          "n": 565,
+          "median": 706.13,
+          "mean": 585.62,
+          "p90": 714.56,
+          "max": 715.97
+        },
+        "coupled_margin_min": {
+          "n": 565,
+          "median": 601.0,
+          "mean": 513.59,
+          "p90": 618.0,
+          "max": 623.0
+        },
+        "delta_throat_min": {
+          "n": 565,
+          "median": 97.37,
+          "mean": 71.79,
+          "p90": 107.91,
+          "max": 114.9
+        },
+        "delta_spill_min": {
+          "n": 565,
+          "median": 0.0,
+          "mean": 0.24,
+          "p90": 0.0,
+          "max": 131.92
+        },
+        "delta_total_min": {
+          "n": 565,
+          "median": 97.37,
+          "mean": 72.03,
+          "p90": 107.91,
+          "max": 244.18
+        }
+      },
+      "amr_snapshot_meta": {
+        "t_snapshot_s": 3840,
+        "n_total_detail_edges": 34433,
+        "n_zone1_detail_edges": 6851,
+        "n_zone2_active_cells": 3213,
+        "n_zone3_dormant_cells": 8020,
+        "n_total_ctm_cells": 11233,
+        "mean_zone2_active_cell_frac": 0.1356,
+        "peak_zone2_active_cell_frac": 0.2885
+      },
+      "wall_s": 720.23
+    },
+    "eaton_2025": {
+      "fire_id": "eaton_2025",
+      "display_name": "Eaton Fire 2025 (Altadena / Pasadena, CA)",
+      "biome": "Chaparral/Timber Foothill Canyons (CA)",
+      "topology_class": "Urban_Grid",
+      "issue_clock": "18:15 PST",
+      "winner_arm": "C4_AMR_Graph",
+      "n_active_origins_total": 1177,
+      "n_feasible_origins": 794,
+      "n_unfeasible_t0_origins": 383,
+      "total_feasible_pop": 120095.3,
+      "total_feasible_veh": 46189.7,
+      "flow_dt60_certs_verified": 3,
+      "flow_dt60_all_certs_valid": true,
+      "flow_dt60_minimax_advance_min": 152.0,
+      "flow_dt60_clearance_frac_t0": 1.0,
+      "top_bottleneck_roads": [
+        {
+          "road_name": "Angeles Crest Highway",
+          "road_class": "primary",
+          "cut_capacity_veh": 7830.0,
+          "cut_share": 0.1703,
+          "n_cut_arcs": 145,
+          "n_distinct_edges": 1,
+          "t_min_s": 34380,
+          "t_max_s": 43020
+        },
+        {
+          "road_name": "North Garfield Avenue",
+          "road_class": "tertiary",
+          "cut_capacity_veh": 6140.4,
+          "cut_share": 0.1336,
+          "n_cut_arcs": 301,
+          "n_distinct_edges": 2,
+          "t_min_s": 33960,
+          "t_max_s": 43020
+        },
+        {
+          "road_name": "South Oak Knoll Avenue",
+          "road_class": "tertiary",
+          "cut_capacity_veh": 5712.0,
+          "cut_share": 0.1243,
+          "n_cut_arcs": 280,
+          "n_distinct_edges": 3,
+          "t_min_s": 34560,
+          "t_max_s": 43020
+        },
+        {
+          "road_name": "Town Center Drive",
+          "road_class": "unclassified",
+          "cut_capacity_veh": 4380.0,
+          "cut_share": 0.0953,
+          "n_cut_arcs": 292,
+          "n_distinct_edges": 2,
+          "t_min_s": 34260,
+          "t_max_s": 43020
+        },
+        {
+          "road_name": "North 5th Avenue",
+          "road_class": "residential",
+          "cut_capacity_veh": 4320.0,
+          "cut_share": 0.094,
+          "n_cut_arcs": 300,
+          "n_distinct_edges": 3,
+          "t_min_s": 33960,
+          "t_max_s": 43020
+        },
+        {
+          "road_name": "East Evergreen Avenue",
+          "road_class": "tertiary",
+          "cut_capacity_veh": 2835.6,
+          "cut_share": 0.0617,
+          "n_cut_arcs": 139,
+          "n_distinct_edges": 1,
+          "t_min_s": 34740,
+          "t_max_s": 43020
+        }
+      ],
+      "ctm_base_arrival_rate": 0.7335,
+      "ctm_sync_arrival_rate": 0.7262,
+      "gate_g1": {
+        "max_mass_err": 1.5347000045266328e-14,
+        "fifo_violations": 0,
+        "monotonicity_violations": 0,
+        "unsafe_overestimates_base": 0,
+        "unsafe_overestimates_sync": 0,
+        "all_passed": true
+      },
+      "regime_counts": {
+        "Regime_I": 0,
+        "Regime_II": 794,
+        "Regime_III": 0
+      },
+      "regime_shares_pct": {
+        "Regime_I": 0.0,
+        "Regime_II": 100.0,
+        "Regime_III": 0.0
+      },
+      "regime_population": {
+        "Regime_I": 0.0,
+        "Regime_II": 120086.0,
+        "Regime_III": 0.0
+      },
+      "regime_vehicles": {
+        "Regime_I": 0.0,
+        "Regime_II": 46186.9,
+        "Regime_III": 0.0
+      },
+      "margins_and_shifts_min": {
+        "L_free_min": {
+          "n": 794,
+          "median": 712.92,
+          "mean": 712.84,
+          "p90": 715.2,
+          "max": 717.15
+        },
+        "coupled_margin_min": {
+          "n": 794,
+          "median": 547.0,
+          "mean": 546.91,
+          "p90": 556.0,
+          "max": 693.0
+        },
+        "delta_throat_min": {
+          "n": 794,
+          "median": 165.81,
+          "mean": 165.93,
+          "p90": 172.86,
+          "max": 184.75
+        },
+        "delta_spill_min": {
+          "n": 794,
+          "median": 0.0,
+          "mean": 0.0,
+          "p90": 0.0,
+          "max": 0.0
+        },
+        "delta_total_min": {
+          "n": 794,
+          "median": 165.81,
+          "mean": 165.93,
+          "p90": 172.86,
+          "max": 184.75
+        }
+      },
+      "amr_snapshot_meta": {
+        "t_snapshot_s": 3585,
+        "n_total_detail_edges": 35395,
+        "n_zone1_detail_edges": 23819,
+        "n_zone2_active_cells": 4310,
+        "n_zone3_dormant_cells": 12090,
+        "n_total_ctm_cells": 16400,
+        "mean_zone2_active_cell_frac": 0.0844,
+        "peak_zone2_active_cell_frac": 0.2639
+      },
+      "wall_s": 565.11
+    },
+    "lahaina_2023": {
+      "fire_id": "lahaina_2023",
+      "display_name": "Lahaina Fire 2023 (West Maui, HI)",
+      "biome": "Tropical Coastal Dry Grassland (Maui)",
+      "topology_class": "Urban_Grid",
+      "issue_clock": "15:00 HST",
+      "winner_arm": "C4_AMR_Graph",
+      "n_active_origins_total": 45,
+      "n_feasible_origins": 44,
+      "n_unfeasible_t0_origins": 1,
+      "total_feasible_pop": 13129.6,
+      "total_feasible_veh": 5968.0,
+      "flow_dt60_certs_verified": 3,
+      "flow_dt60_all_certs_valid": true,
+      "flow_dt60_minimax_advance_min": 46.0,
+      "flow_dt60_clearance_frac_t0": 0.93284,
+      "top_bottleneck_roads": [
+        {
+          "road_name": "Kualapa Loop",
+          "road_class": "residential",
+          "cut_capacity_veh": 633.6,
+          "cut_share": 0.4279,
+          "n_cut_arcs": 44,
+          "n_distinct_edges": 1,
+          "t_min_s": 25020,
+          "t_max_s": 27600
+        },
+        {
+          "road_name": "Lahainaluna Road",
+          "road_class": "tertiary",
+          "cut_capacity_veh": 612.0,
+          "cut_share": 0.4133,
+          "n_cut_arcs": 30,
+          "n_distinct_edges": 2,
+          "t_min_s": 240,
+          "t_max_s": 1440
+        },
+        {
+          "road_name": "Komo Mai Street",
+          "road_class": "residential",
+          "cut_capacity_veh": 158.4,
+          "cut_share": 0.107,
+          "n_cut_arcs": 11,
+          "n_distinct_edges": 1,
+          "t_min_s": 300,
+          "t_max_s": 900
+        },
+        {
+          "road_name": "Kaakolu Street",
+          "road_class": "residential",
+          "cut_capacity_veh": 28.8,
+          "cut_share": 0.0194,
+          "n_cut_arcs": 2,
+          "n_distinct_edges": 1,
+          "t_min_s": 0,
+          "t_max_s": 60
+        },
+        {
+          "road_name": "Anapuni Loop",
+          "road_class": "living_street",
+          "cut_capacity_veh": 24.0,
+          "cut_share": 0.0162,
+          "n_cut_arcs": 2,
+          "n_distinct_edges": 1,
+          "t_min_s": 24720,
+          "t_max_s": 24780
+        },
+        {
+          "road_name": "Kale Street",
+          "road_class": "living_street",
+          "cut_capacity_veh": 12.0,
+          "cut_share": 0.0081,
+          "n_cut_arcs": 1,
+          "n_distinct_edges": 1,
+          "t_min_s": 0,
+          "t_max_s": 0
+        }
+      ],
+      "ctm_base_arrival_rate": 0.7513,
+      "ctm_sync_arrival_rate": 0.8264,
+      "gate_g1": {
+        "max_mass_err": 2.8710403567358053e-15,
+        "fifo_violations": 0,
+        "monotonicity_violations": 0,
+        "unsafe_overestimates_base": 0,
+        "unsafe_overestimates_sync": 0,
+        "all_passed": true
+      },
+      "regime_counts": {
+        "Regime_I": 26,
+        "Regime_II": 18,
+        "Regime_III": 0
+      },
+      "regime_shares_pct": {
+        "Regime_I": 59.09,
+        "Regime_II": 40.91,
+        "Regime_III": 0.0
+      },
+      "regime_population": {
+        "Regime_I": 6221.4,
+        "Regime_II": 6908.1,
+        "Regime_III": 0.0
+      },
+      "regime_vehicles": {
+        "Regime_I": 2827.9,
+        "Regime_II": 3140.0,
+        "Regime_III": 0.0
+      },
+      "margins_and_shifts_min": {
+        "L_free_min": {
+          "n": 44,
+          "median": 106.57,
+          "mean": 205.77,
+          "p90": 467.0,
+          "max": 473.42
+        },
+        "coupled_margin_min": {
+          "n": 44,
+          "median": 103.5,
+          "mean": 190.7,
+          "p90": 434.7,
+          "max": 439.0
+        },
+        "delta_throat_min": {
+          "n": 44,
+          "median": 8.96,
+          "mean": 15.06,
+          "p90": 40.44,
+          "max": 56.58
+        },
+        "delta_spill_min": {
+          "n": 44,
+          "median": 0.0,
+          "mean": 0.0,
+          "p90": 0.0,
+          "max": 0.0
+        },
+        "delta_total_min": {
+          "n": 44,
+          "median": 8.96,
+          "mean": 15.06,
+          "p90": 40.44,
+          "max": 56.58
+        }
+      },
+      "amr_snapshot_meta": {
+        "t_snapshot_s": 2580,
+        "n_total_detail_edges": 7878,
+        "n_zone1_detail_edges": 1086,
+        "n_zone2_active_cells": 337,
+        "n_zone3_dormant_cells": 1773,
+        "n_total_ctm_cells": 2110,
+        "mean_zone2_active_cell_frac": 0.1335,
+        "peak_zone2_active_cell_frac": 0.1597
+      },
+      "wall_s": 20.05
+    },
+    "uiseong_yeongdeok_2025": {
+      "fire_id": "uiseong_yeongdeok_2025",
+      "display_name": "Uiseong-Andong & Yeongdeok 2025 (North Gyeongsang, KR)",
+      "biome": "Temperate Mountain Pine (KR)",
+      "topology_class": "Rural_Mountain_Valley",
+      "issue_clock": "14:00 KST",
+      "winner_arm": "C4_AMR_Graph",
+      "n_active_origins_total": 84,
+      "n_feasible_origins": 49,
+      "n_unfeasible_t0_origins": 35,
+      "total_feasible_pop": 39680.4,
+      "total_feasible_veh": 15261.7,
+      "flow_dt60_certs_verified": 3,
+      "flow_dt60_all_certs_valid": true,
+      "flow_dt60_minimax_advance_min": 175.0,
+      "flow_dt60_clearance_frac_t0": 1.0,
+      "top_bottleneck_roads": [
+        {
+          "road_name": "마지1길",
+          "road_class": "residential",
+          "cut_capacity_veh": 2520.0,
+          "cut_share": 1.0,
+          "n_cut_arcs": 175,
+          "n_distinct_edges": 1,
+          "t_min_s": 17580,
+          "t_max_s": 28020
+        }
+      ],
+      "ctm_base_arrival_rate": 0.8252,
+      "ctm_sync_arrival_rate": 0.6806,
+      "gate_g1": {
+        "max_mass_err": 7.32713812494382e-15,
+        "fifo_violations": 0,
+        "monotonicity_violations": 0,
+        "unsafe_overestimates_base": 0,
+        "unsafe_overestimates_sync": 0,
+        "all_passed": true
+      },
+      "regime_counts": {
+        "Regime_I": 6,
+        "Regime_II": 43,
+        "Regime_III": 0
+      },
+      "regime_shares_pct": {
+        "Regime_I": 12.24,
+        "Regime_II": 87.76,
+        "Regime_III": 0.0
+      },
+      "regime_population": {
+        "Regime_I": 1181.4,
+        "Regime_II": 38499.0,
+        "Regime_III": 0.0
+      },
+      "regime_vehicles": {
+        "Regime_I": 454.4,
+        "Regime_II": 14807.3,
+        "Regime_III": 0.0
+      },
+      "margins_and_shifts_min": {
+        "L_free_min": {
+          "n": 49,
+          "median": 466.45,
+          "mean": 424.2,
+          "p90": 473.56,
+          "max": 477.13
+        },
+        "coupled_margin_min": {
+          "n": 49,
+          "median": 381.0,
+          "mean": 357.02,
+          "p90": 428.6,
+          "max": 440.0
+        },
+        "delta_throat_min": {
+          "n": 49,
+          "median": 80.83,
+          "mean": 67.18,
+          "p90": 93.1,
+          "max": 182.0
+        },
+        "delta_spill_min": {
+          "n": 49,
+          "median": 0.0,
+          "mean": 0.0,
+          "p90": 0.0,
+          "max": 0.0
+        },
+        "delta_total_min": {
+          "n": 49,
+          "median": 80.83,
+          "mean": 67.18,
+          "p90": 93.1,
+          "max": 182.0
+        }
+      },
+      "amr_snapshot_meta": {
+        "t_snapshot_s": 4785,
+        "n_total_detail_edges": 43826,
+        "n_zone1_detail_edges": 27331,
+        "n_zone2_active_cells": 5478,
+        "n_zone3_dormant_cells": 15598,
+        "n_total_ctm_cells": 21076,
+        "mean_zone2_active_cell_frac": 0.0824,
+        "peak_zone2_active_cell_frac": 0.2616
+      },
+      "wall_s": 95.24
+    },
+    "uljin_samcheok_2022": {
+      "fire_id": "uljin_samcheok_2022",
+      "display_name": "Uljin-Samcheok 2022 (incl. Okgye-Donghae Corridor, KR)",
+      "biome": "Temperate Mountain Pine (KR)",
+      "topology_class": "Rural_Mountain_Valley",
+      "issue_clock": "11:30 KST",
+      "winner_arm": "C4_AMR_Graph",
+      "n_active_origins_total": 64,
+      "n_feasible_origins": 63,
+      "n_unfeasible_t0_origins": 1,
+      "total_feasible_pop": 44861.1,
+      "total_feasible_veh": 24922.7,
+      "flow_dt60_certs_verified": 3,
+      "flow_dt60_all_certs_valid": true,
+      "flow_dt60_minimax_advance_min": 216.0,
+      "flow_dt60_clearance_frac_t0": 1.0,
+      "top_bottleneck_roads": [
+        {
+          "road_name": "울진북로 (917)",
+          "road_class": "secondary",
+          "cut_capacity_veh": 7776.0,
+          "cut_share": 1.0,
+          "n_cut_arcs": 216,
+          "n_distinct_edges": 1,
+          "t_min_s": 72720,
+          "t_max_s": 85620
+        }
+      ],
+      "ctm_base_arrival_rate": 0.9867,
+      "ctm_sync_arrival_rate": 0.9616,
+      "gate_g1": {
+        "max_mass_err": 2.339377012198539e-15,
+        "fifo_violations": 0,
+        "monotonicity_violations": 0,
+        "unsafe_overestimates_base": 0,
+        "unsafe_overestimates_sync": 0,
+        "all_passed": true
+      },
+      "regime_counts": {
+        "Regime_I": 1,
+        "Regime_II": 62,
+        "Regime_III": 0
+      },
+      "regime_shares_pct": {
+        "Regime_I": 1.59,
+        "Regime_II": 98.41,
+        "Regime_III": 0.0
+      },
+      "regime_population": {
+        "Regime_I": 811.2,
+        "Regime_II": 44049.9,
+        "Regime_III": 0.0
+      },
+      "regime_vehicles": {
+        "Regime_I": 450.7,
+        "Regime_II": 24472.2,
+        "Regime_III": 0.0
+      },
+      "margins_and_shifts_min": {
+        "L_free_min": {
+          "n": 63,
+          "median": 1418.23,
+          "mean": 1218.77,
+          "p90": 1430.93,
+          "max": 1436.32
+        },
+        "coupled_margin_min": {
+          "n": 63,
+          "median": 1208.0,
+          "mean": 1125.6,
+          "p90": 1393.0,
+          "max": 1398.0
+        },
+        "delta_throat_min": {
+          "n": 63,
+          "median": 55.7,
+          "mean": 93.17,
+          "p90": 221.3,
+          "max": 227.48
+        },
+        "delta_spill_min": {
+          "n": 63,
+          "median": 0.0,
+          "mean": 0.0,
+          "p90": 0.0,
+          "max": 0.0
+        },
+        "delta_total_min": {
+          "n": 63,
+          "median": 55.7,
+          "mean": 93.17,
+          "p90": 221.3,
+          "max": 227.48
+        }
+      },
+      "amr_snapshot_meta": {
+        "t_snapshot_s": 2880,
+        "n_total_detail_edges": 3655,
+        "n_zone1_detail_edges": 538,
+        "n_zone2_active_cells": 1280,
+        "n_zone3_dormant_cells": 1704,
+        "n_total_ctm_cells": 2984,
+        "mean_zone2_active_cell_frac": 0.1506,
+        "peak_zone2_active_cell_frac": 0.4655
+      },
+      "wall_s": 75.71
+    },
+    "gangneung_2023": {
+      "fire_id": "gangneung_2023",
+      "display_name": "Gangneung 2023 (Nangok-dong / Gyeongpo, KR)",
+      "biome": "Temperate Mountain Pine (KR)",
+      "topology_class": "Urban_Grid",
+      "issue_clock": "08:30 KST",
+      "winner_arm": "C4_AMR_Graph",
+      "n_active_origins_total": 71,
+      "n_feasible_origins": 57,
+      "n_unfeasible_t0_origins": 14,
+      "total_feasible_pop": 12792.0,
+      "total_feasible_veh": 5814.6,
+      "flow_dt60_certs_verified": 3,
+      "flow_dt60_all_certs_valid": true,
+      "flow_dt60_minimax_advance_min": 48.0,
+      "flow_dt60_clearance_frac_t0": 1.0,
+      "top_bottleneck_roads": [
+        {
+          "road_name": "Unnamed_unclassified_E1200",
+          "road_class": "unclassified",
+          "cut_capacity_veh": 480.0,
+          "cut_share": 0.5952,
+          "n_cut_arcs": 32,
+          "n_distinct_edges": 1,
+          "t_min_s": 26760,
+          "t_max_s": 28620
+        },
+        {
+          "road_name": "중앙동로",
+          "road_class": "tertiary",
+          "cut_capacity_veh": 326.4,
+          "cut_share": 0.4048,
+          "n_cut_arcs": 16,
+          "n_distinct_edges": 1,
+          "t_min_s": 25680,
+          "t_max_s": 26580
+        }
+      ],
+      "ctm_base_arrival_rate": 0.8204,
+      "ctm_sync_arrival_rate": 0.8204,
+      "gate_g1": {
+        "max_mass_err": 2.6590917640953375e-15,
+        "fifo_violations": 0,
+        "monotonicity_violations": 0,
+        "unsafe_overestimates_base": 0,
+        "unsafe_overestimates_sync": 0,
+        "all_passed": true
+      },
+      "regime_counts": {
+        "Regime_I": 5,
+        "Regime_II": 52,
+        "Regime_III": 0
+      },
+      "regime_shares_pct": {
+        "Regime_I": 8.77,
+        "Regime_II": 91.23,
+        "Regime_III": 0.0
+      },
+      "regime_population": {
+        "Regime_I": 1050.0,
+        "Regime_II": 11742.0,
+        "Regime_III": 0.0
+      },
+      "regime_vehicles": {
+        "Regime_I": 477.3,
+        "Regime_II": 5337.3,
+        "Regime_III": 0.0
+      },
+      "margins_and_shifts_min": {
+        "L_free_min": {
+          "n": 57,
+          "median": 473.57,
+          "mean": 456.51,
+          "p90": 475.89,
+          "max": 477.15
+        },
+        "coupled_margin_min": {
+          "n": 57,
+          "median": 421.0,
+          "mean": 408.47,
+          "p90": 434.4,
+          "max": 449.0
+        },
+        "delta_throat_min": {
+          "n": 57,
+          "median": 52.48,
+          "mean": 48.03,
+          "p90": 56.22,
+          "max": 58.77
+        },
+        "delta_spill_min": {
+          "n": 57,
+          "median": 0.0,
+          "mean": 0.0,
+          "p90": 0.0,
+          "max": 0.0
+        },
+        "delta_total_min": {
+          "n": 57,
+          "median": 52.48,
+          "mean": 48.03,
+          "p90": 56.22,
+          "max": 58.77
+        }
+      },
+      "amr_snapshot_meta": {
+        "t_snapshot_s": 3285,
+        "n_total_detail_edges": 3033,
+        "n_zone1_detail_edges": 1900,
+        "n_zone2_active_cells": 323,
+        "n_zone3_dormant_cells": 943,
+        "n_total_ctm_cells": 1266,
+        "mean_zone2_active_cell_frac": 0.1602,
+        "peak_zone2_active_cell_frac": 0.2757
+      },
+      "wall_s": 13.57
+    }
+  },
+  "csv_path": "results_exp18/vulnerability_regimes_1712_origins.csv",
+  "total_wall_s": 721.62
+}

@@ -1,7 +1,7 @@
 {
   "project_name": "WildfireGuardian",
   "subtitle": "Evacuation-Centered Multi-Agency Decision Framework Grounded in Environmental Mapping",
-  "last_updated": "2026-12-24 12:09 KST",
+  "last_updated": "2026-12-24 20:56 KST",
   "focus_statement": "Primary focus: mathematically certified assisted wildfire evacuation for elderly and non-driving residents, grounded in environmental mapping (geostationary satellite sensing, Korean forest stand/terrain fuel physics, and multi-biome hazard modeling).",
   "nodes": [
     {
@@ -386,6 +386,11 @@
           "label": "Exp 17 Dual-Map Multi-Resolution Gateway-Portal Architecture (Exp. Branch)",
           "value": "3/3 Gates PASS | 1-Core Med 17.6 ms (Max 86.1 ms) | 0.0% Unsafe | Arm_C -96.8% Rat-Run",
           "detail": "On exp17-dual-map-gateway-portal-ablation (off 11e4212, protocol 68abb67, AST-pure src/exp17_dual_map_coupling.py, zero frozen diffs, 81/81 pytest; model outputs on reconstructed timing in simulated scenarios): decoupled full G_detail from compact G_traffic via Gateway Portals across all 7 unified Exp 13 fires (Oracle+M03), 175 mid-corridor cuts, and 3 CA PeMS fires (64/64 stns A3). G1 PASS (0 FIFO/mono/van entrapments across 112 MILP solves, mass err <=6.28e-14, 0 unsafe leave-by overestimates across 10 fires + 175 cuts + 100 fuzz graphs); G2 PASS (28/28 arm-fires <100 ms 1-core, med 17.56 ms, max 86.13 ms vs Ref 984.76 ms on Eaton; Arm_A retains 3.65% med edges & 18.22x med max-flow speedup up to 39.27x). Arm_0 disqualified (0% Gangneung). Arm_C_Conditional_Hybrid is best general default (wins Urban Grids 76.9% S3, Palisades 90.0%, Rural operationally 89.9%; 89-91% cut recovery, -95.2% to -96.8% rat-running, top pooled S4 MILP 4,119 Or / 2,946 M03 / 3,155 dual-proj). Arm_B_Macro_Shortcuts wins congestion-saturated single-spine canyons (Camp 90.2% vs Arm_C 75.2%, +15.0 pp) and descriptive PeMS dirMAE (0.1073 vs Ref 0.1059)."
+        },
+        {
+          "label": "Exp 18 Capstone Adaptive Multi-Epoch Synthesis (C4_AMR_Graph) & 3-Regime Cartography",
+          "value": "Winner C4_AMR_Graph | 0/55,514 cuts | Camp 75.2->86.2% | 21.8ms 1c | 1.43x AMR (0.0 drift) | 259/259 pytest",
+          "detail": "All 4 additive factors (C1 multi-epoch backup trunk + off-trunk shelter connectors, C2 turn-legal multi-hop CC, C3 universal dual canyon gate + M03 persistence, C4 3-zone spatial AMR & exact sparse AMR-CTM) improved the Pareto frontier across 10 fires (7 unified + 3 CA PeMS 64-station) and 175 cuts (0 unsafe overestimates, max mass err 6.36e-14, 0.00e+00 AMR drift, 1.14x-2.20x CTM speedup, 21.8 ms median / 78.9 ms max 1-core). Pillar 3 classified 1,712 feasible origins across 3 biomes (21/21 stdlib min-cut certs): R-I 112 (6.54%, 59.1% Maui grassland), R-II 1,599 (93.40%, 92.9% KR pine & 95.0% CA canyons), R-III 1 (0.06%, with 1.3%-27.4% fleet spillback gap). Model outputs on reconstructed fire timing in simulated scenarios."
         }
       ],
       "metrics_failed_or_weak": [
@@ -668,6 +673,51 @@
         {
           "label": "Figure 3: Ensemble Survival",
           "path": "manuscript/figures/fig3_ensemble_survival.png",
+          "type": "figure"
+        },
+        {
+          "label": "Exp 18 Adaptive Multi-Epoch & AMR Engine",
+          "path": "src/exp18_adaptive_multiepoch_synthesis.py",
+          "type": "code"
+        },
+        {
+          "label": "Exp 18 Pre-Registered Capstone Protocol",
+          "path": "results_exp18/PROTOCOL_EXP18_CAPSTONE.md",
+          "type": "report"
+        },
+        {
+          "label": "Exp 18 Capstone Technical Report",
+          "path": "results_exp18/EXP18_CAPSTONE_REPORT.md",
+          "type": "report"
+        },
+        {
+          "label": "Exp 18 10-Fire Ablation Summary JSON",
+          "path": "results_exp18/ablation_10fire_summary.json",
+          "type": "report"
+        },
+        {
+          "label": "Exp 18 Pillar 3 1,712-Origin Vulnerability CSV",
+          "path": "results_exp18/vulnerability_regimes_1712_origins.csv",
+          "type": "report"
+        },
+        {
+          "label": "Exp 18 Fig 1: Escape-Margin Shrinkage Maps",
+          "path": "results_exp18/figures/fig1_escape_margin_shrinkage_maps.png",
+          "type": "figure"
+        },
+        {
+          "label": "Exp 18 Fig 2: Three-Biome Vulnerability Regimes",
+          "path": "results_exp18/figures/fig2_three_biome_vulnerability_regimes.png",
+          "type": "figure"
+        },
+        {
+          "label": "Exp 18 Fig 3: Factorial Ablation Pareto",
+          "path": "results_exp18/figures/fig3_exp18_ablation_pareto.png",
+          "type": "figure"
+        },
+        {
+          "label": "Exp 18 Fig 4: AMR Spatial Zones & 1-Core Latency",
+          "path": "results_exp18/figures/fig4_amr_spatial_zones_and_latency.png",
           "type": "figure"
         }
       ]
