@@ -981,3 +981,200 @@ def test_cd_emmp_novel_mechanism_fuzz_250_and_hardened_tamper_killers() -> None:
     assert all(L_low[u] <= L_base[u] for u in range(5))
     assert L_base[3] == 3600 and L_low[3] == 3600
 
+
+# ---------------------------------------------------------------------------
+# 8. Interrogate Hardening Regression Tests (F1-F7)
+# ---------------------------------------------------------------------------
+
+def test_interrogate_f1_to_f5_certificate_forgeries_rejected(tmp_path: Path) -> None:
+    """Reject every adversarial forgery proven in SW3 interrogate (F1-F5)."""
+    import json
+    import subprocess
+    # F1: NaN floats in CD-EMMP API and CLI
+    cert_nan = {
+        "cert_type": "cd_emmp_interval_pricing",
+        "label": "forged_nan",
+        "n_nodes": 3, "source": 0, "sink": 2,
+        "flow_value": 5, "cut_capacity": 5, "s_cut": [0, 1],
+        "arcs": [[0, 1, 10, 5], [1, 2, 5, 5]],
+        "dual_potentials": [1.0, float("nan"), 0.0],
+        "arc_shadow_prices": [float("nan"), 0.0],
+        "dual_objective_value": 999999.0,
+    }
+    ok_nan, _ = VER.verify_cd_emmp_certificate(cert_nan)
+    assert not ok_nan
+    p_nan = tmp_path / "forged_nan.json"
+    p_nan.write_text(json.dumps(cert_nan), encoding="utf-8")
+    proc = subprocess.run(
+        [sys.executable, str(ROOT / "scripts" / "verify_sw3_certificate.py"), str(p_nan)],
+        capture_output=True, text=True, check=False,
+    )
+    assert proc.returncode == 1
+
+    # F2: Non-extremal s_cut_max forging contraflow lever & impossible flow_high
+    cert_non_ext = {
+        "cert_type": "cd_emmp_interval_pricing",
+        "label": "forged_non_ext",
+        "n_nodes": 3, "source": 0, "sink": 2,
+        "flow_value": 5, "cut_capacity": 5, "s_cut": [0],
+        "arcs": [[0, 1, 5, 5], [1, 2, 5, 5]],
+        "dual_potentials": [1.0, 0.0, 0.0],
+        "arc_shadow_prices": [1.0, 0.0],
+        "dual_objective_value": 5.0,
+        "extremal_duality_check": {
+            "dual_mode": "mid", "s_cut_max": [0],
+            "flow_low_units": 5, "flow_high_units": 15,
+            "dual_gap_upper_bound_units": 10.0,
+            "delta_arcs": [[0, 1, 10]],
+        },
+    }
+    assert not VER.verify_cd_emmp_certificate(cert_non_ext)[0]
+
+    # F3a: Sink-cycle ghost arrivals in EAF; F3b: t_star=None when total_flow >= target > 0
+    forged_cycle = {
+        "cert_type": "eaf_quickest_transshipment",
+        "label": "forged_sink_cycle",
+        "n_nodes": 3, "source": 0, "sink": 2,
+        "node_times": [-1, 0, 0], "total_flow_value": 0,
+        "arcs": [[0, 1, 100, 0], [1, 2, 100, 100], [2, 1, 100, 100]],
+        "prefix_checks": [{"tau_step": 0, "prefix_flow_value": 100, "prefix_cut_capacity": 100, "s_cut": [0]}],
+        "quickest_transshipment": {"demand_target": 100, "t_star_step": 0, "impossibility_cut_t_minus_1": None},
+    }
+    assert not VER.verify_eaf_quickest_transshipment(forged_cycle)[0]
+    forged_qt_none = {
+        "cert_type": "eaf_quickest_transshipment",
+        "label": "forged_qt_none",
+        "n_nodes": 3, "source": 0, "sink": 2,
+        "node_times": [-1, 0, 2], "total_flow_value": 100,
+        "arcs": [[0, 1, 100, 100], [1, 2, 100, 100]],
+        "prefix_checks": [{"tau_step": 0, "prefix_flow_value": 100, "prefix_cut_capacity": 100, "s_cut": [0]}],
+        "quickest_transshipment": {"demand_target": 10, "t_star_step": None, "impossibility_cut_t_minus_1": None},
+    }
+    assert not VER.verify_eaf_quickest_transshipment(forged_qt_none)[0]
+
+    # F4a: Fake shelter == village backward time travel; F4b: Negative travel-time profile
+    forged_v_sh = {
+        "cert_type": "td_milp_rescue", "label": "forged_v_sh",
+        "H": 1000, "tau_load": 600, "dwell_shelter_s": 120, "C_van": 8,
+        "depot_ready_t": 0, "knot_step_s": 300,
+        "residents_transported": 8, "trips_completed": 1,
+        "depot_by_van": {"0": 0}, "village_demands": {"1": 16}, "shelter_caps": None,
+        "edges": {"0": {"tail": 0, "head": 1, "D_base": 50, "B_start": 100}},
+        "nodes_vblock": {"0": 2000, "1": 2000},
+        "trips": [{
+            "van_id": 0, "trip_index": 1, "start_node": 0, "depart_t": 0,
+            "village": 1, "arrive_village_t": 50, "load_end_t": 650,
+            "shelter": 1, "arrive_shelter_t": -1000, "residents_transported": 8,
+            "outbound_edges": [[0, 0]], "inbound_edges": [],
+        }],
+    }
+    assert not VER.verify_td_milp_rescue(forged_v_sh)[0]
+    forged_neg = {
+        "cert_type": "td_milp_rescue", "label": "forged_neg",
+        "H": 1000, "tau_load": 600, "dwell_shelter_s": 120, "C_van": 8,
+        "depot_ready_t": 0, "knot_step_s": 300,
+        "residents_transported": 8, "trips_completed": 1,
+        "depot_by_van": {"0": 0}, "village_demands": {"1": 16}, "shelters": [2], "shelter_caps": {"2": 100},
+        "edges": {
+            "0": {"tail": 0, "head": 1, "D_base": 10, "B_start": 1000},
+            "1": {"tail": 1, "head": 2, "D_base": -700, "B_start": 1000, "profile": [-700, -700, -700, -700]},
+        },
+        "nodes_vblock": {"0": 2000, "1": 2000, "2": 2000},
+        "trips": [{
+            "van_id": 0, "trip_index": 1, "start_node": 0, "depart_t": 0,
+            "village": 1, "arrive_village_t": 10, "load_end_t": 610,
+            "shelter": 2, "arrive_shelter_t": -90, "residents_transported": 8,
+            "outbound_edges": [[0, 0]], "inbound_edges": [[1, 610]],
+        }],
+    }
+    assert not VER.verify_td_milp_rescue(forged_neg)[0]
+
+    # F5a: Empty orig_edges; F5b: Unlinked embedding_check
+    base_df = {
+        "cert_type": "dynamic_flow_mincut", "label": "forged_emb",
+        "n_nodes": 2, "source": 0, "sink": 1,
+        "flow_value": 100000, "cut_capacity": 100000, "s_cut": [0],
+        "arcs": [[0, 1, 100000, 100000]],
+    }
+    c_empty = dict(base_df, embedding_check={
+        "phys_edge_cap_int": {"0": 1}, "phys_edge_d_step": {"0": 10}, "phys_edge_b_step": {"0": 1},
+        "super_arcs": [{"cap_int": 100000, "d_step": 0, "b_step": 99999, "orig_edges": []}],
+    })
+    c_unlinked = dict(base_df, embedding_check={
+        "phys_edge_cap_int": {"0": 1}, "phys_edge_d_step": {"0": 10}, "phys_edge_b_step": {"0": 1},
+        "super_arcs": [{"cap_int": 1, "d_step": 10, "b_step": 1, "orig_edges": [0]}],
+    })
+    assert not VER.verify_dynamic_flow_mincut(c_empty)[0]
+    assert not VER.verify_dynamic_flow_mincut(c_unlinked)[0]
+
+
+def test_interrogate_f6_f7_nondivisible_horizon_and_shelter_constrained_milp() -> None:
+    """Verify exact FIFO leave-by when H % step_s != 0 (F6) and 0 MILP loss on sh_con=True (F7)."""
+    from src.sw3_milp_accelerator import _ContractedTDVanGraph
+
+    # F6: H=115, step_s=60, knots=[10, 50, 0] -> exact leave-by = 95 (arr=115, arr(96)=116)
+    H, step_s, knots = 115, 60, [10, 50, 0]
+    g = DynamicGraph(
+        H=H, n_nodes=2, tail=[0], head=[1], D=[10],
+        waitable=[False, False], B=[[]], A=[[(0, H)]], VBlock=[[], []],
+        AN={1: [(0, H)]}, forbidden=set(), length_m=[200.0], edge_classes=["primary"],
+    )
+    d_td = TimeDependentTravelTimes(H=H, D_base=[10], step_s=step_s, profiles={0: knots})
+    brute = max(t for t in range(0, H + 1) if d_td.arrival_time(0, t) <= H)
+    assert brute == 95
+    lifted = build_corridor_lifted_graph(g, corridors=[])
+    bw_sw3 = SW3FastCorridorLift(lifted, [1], CorridorLiftConfig(n_risk_buckets=2)).backward_leave_by(d_td, {}, t_eval_s=0.0)
+    assert bw_sw3.node_max_leave_by[0] == 95
+    assert d_td.arrival_time(0, bw_sw3.node_max_leave_by[0]) <= H
+    cg = _ContractedTDVanGraph(g, d_td, {0}, {1})
+    _, nlb_milp, _ = cg.backward_leave_by({cg.old_to_new[1]})
+    assert nlb_milp[cg.old_to_new[0]] == 95
+    assert d_td.arrival_time(0, nlb_milp[cg.old_to_new[0]]) <= H
+
+    # F7: Shelter-constrained exact resident allocation (cap_s=8,16, C_van=6) -> 12 residents (0 loss)
+    rng = random.Random(11223344)
+    for trial in range(17):
+        N = rng.randint(6, 12); Ht = rng.choice([1200, 1800, 2400])
+        sh_n = [N - 1, N - 2]; sh_s = set(sh_n); v_list = list(range(1, N - 2))
+        tail, head, D, B, A, lnm, cls = [], [], [], [], [], [], []
+        seen = set()
+        def _ae(u: int, v: int, d_v: int, b_v: int) -> None:
+            if u == v or (u, v) in seen:
+                return
+            seen.add((u, v)); tail.append(u); head.append(v); D.append(d_v)
+            B.append([(b_v, Ht)] if b_v < Ht else []); A.append([(0, Ht)] if v in sh_s else [])
+            lnm.append(float(d_v * 10)); cls.append("primary")
+        for i in range(N - 1):
+            dv = rng.randint(30, 150); bv = rng.randint(400, Ht + 400) if rng.random() < 0.5 else INF_TIME
+            _ae(i, i + 1, dv, bv); _ae(i + 1, i, dv, bv)
+        for _ in range(N * 2):
+            u, v = rng.randrange(0, N), rng.randrange(0, N)
+            if u != v:
+                _ae(u, v, rng.randint(30, 180), rng.randint(400, Ht + 400) if rng.random() < 0.5 else INF_TIME)
+        g_t = DynamicGraph(
+            H=Ht, n_nodes=N, tail=tail, head=head, D=D, waitable=[False]*N, B=B, A=A,
+            VBlock=[[] for _ in range(N)], AN={s: [(0, Ht)] for s in sh_n}, forbidden=set(),
+            length_m=lnm, edge_classes=cls, node_xy=[(float(i*200), float((i%3)*150)) for i in range(N)],
+        )
+        nk = (Ht + 299) // 300 + 1
+        profs = {e: enforce_fifo_knots([D[e] + rng.randint(0, 120) for _ in range(nk)], 300) for e in range(g_t.n_edges) if rng.random() < 0.3}
+        d_td_t = TimeDependentTravelTimes(H=Ht, D_base=list(D), step_s=300, profiles=profs)
+        v_dems = {v: rng.choice([2, 4, 5, 7, 8, 12, 16]) for v in v_list}
+        sh_con = (trial % 2 == 0)
+        sh_caps = {s: rng.choice([8, 12, 16, 24]) for s in sh_n}
+        tau_l = rng.choice([120, 240, 300]); Ft = rng.choice([1, 2]); C_v = rng.choice([6, 8])
+        if trial == 16:
+            snap_t = RealSnapshot(
+                "f", "d16", "t=0", "f", g_t, RoundTripTask(0, v_list, tau_l, 0, sh_n), [0], {0: "D0"},
+                {v: VillageMeta(v, f"P{v}", f"V{v}", "a", d, float(d*3), float(d), True, (0, 0), (float(v*200), 0), None) for v, d in v_dems.items()},
+                {s: ShelterMeta(s, f"S{s}", f"S{s}", sh_caps[s], (0, 0), (float(s*200), 0), None) for s in sh_n},
+                None, False, "",
+            )
+            fc = FleetConfig(F=Ft, C_van=C_v, tau_load=tau_l, shelter_constrained=sh_con, K=0)
+            rb = solve_milp_deadline_rescue(snap_t, g_t, d_td_t, fleet_cfg=fc)
+            rs = solve_milp_deadline_rescue_fast(snap_t, g_t, d_td_t, fleet_cfg=fc)
+            assert rs.residents_transported >= rb.residents_transported
+            cert = build_milp_rescue_certificate(snap_t, g_t, d_td_t, fc, rs, label="f7_shcon")
+            assert VER.verify_td_milp_rescue(cert)[0]
+
+

@@ -1,4 +1,4 @@
-"""Sub-Swarm 3: Exact Dynamic Network Flows — Vectorized Time-Expanded Max-Flow/Min-Cut,
+"""Sub-Swarm 3: Exact Dynamic Network Flows (Vectorized Time-Expanded Max-Flow/Min-Cut,
 Gale Earliest-Arrival Flow (EAF), Quickest Transshipment, and User-Equilibrium vs.
 System-Optimal (UE vs. SO) Departure-Time + Route Staging Benchmark.
 

@@ -36,6 +36,25 @@ from pathlib import Path
 from typing import Any
 
 
+def _is_strict_int(val: Any) -> bool:
+    return isinstance(val, int) and not isinstance(val, bool)
+
+
+def _check_finite_float(val: Any, name: str, errors: list[str]) -> float | None:
+    if isinstance(val, bool) or not isinstance(val, (int, float)):
+        errors.append(f"{name} must be a finite number, got {val!r}")
+        return None
+    fv = float(val)
+    if not math.isfinite(fv):
+        errors.append(f"{name} is non-finite ({val!r})")
+        return None
+    return fv
+
+
+def _reject_non_finite_json(constant: str) -> Any:
+    raise ValueError(f"Non-finite JSON numeric constant rejected: {constant!r}")
+
+
 def _verify_flow_and_cut_core(
     n_nodes: int,
     source: int,
@@ -130,8 +149,16 @@ def _verify_flow_and_cut_core(
     return errors
 
 
-def _verify_embedding_safe_bound(emb: dict[str, Any], prefix: str = "embedding: ") -> list[str]:
-    """Verify physical path-embedding conservation guaranteeing MaxFlow(compact) <= MaxFlow(ref)."""
+def _verify_embedding_safe_bound(
+    emb: dict[str, Any],
+    *,
+    n_nodes: int | None = None,
+    source: int | None = None,
+    sink: int | None = None,
+    arcs: list[Any] | None = None,
+    prefix: str = "embedding: ",
+) -> list[str]:
+    """Verify physical path-embedding conservation and exact linkage to TE `arcs`."""
     errors: list[str] = []
     try:
         phys_caps_raw = emb["phys_edge_cap_int"]
@@ -144,15 +171,33 @@ def _verify_embedding_safe_bound(emb: dict[str, Any], prefix: str = "embedding: 
     phys_cap = {int(k): int(v) for k, v in phys_caps_raw.items()}
     phys_d = {int(k): int(v) for k, v in phys_d_raw.items()}
     phys_b = {int(k): int(v) for k, v in phys_b_raw.items()}
+    for pe, pc in phys_cap.items():
+        if pc < 0:
+            errors.append(f"{prefix}phys edge {pe} negative cap {pc}")
+            return errors
+    for pe, pd in phys_d.items():
+        if pd < 0:
+            errors.append(f"{prefix}phys edge {pe} negative duration {pd}")
+            return errors
+    for pe, pb in phys_b.items():
+        if pb < 0:
+            errors.append(f"{prefix}phys edge {pe} negative block step {pb}")
+            return errors
 
     used_cap: dict[int, int] = {}
+    parsed_sa: list[tuple[int | None, int | None, int, int, int]] = []
     for idx, sa in enumerate(super_arcs):
         sa_cap = int(sa["cap_int"])
         sa_d = int(sa["d_step"])
         sa_b = int(sa["b_step"])
         orig_es = [int(e) for e in sa["orig_edges"]]
-        if sa_cap < 0:
-            errors.append(f"{prefix}super_arc {idx} negative cap {sa_cap}")
+        sa_u = int(sa["u"]) if "u" in sa and sa["u"] is not None else None
+        sa_v = int(sa["v"]) if "v" in sa and sa["v"] is not None else None
+        if sa_cap < 0 or sa_d < 0 or sa_b < 0:
+            errors.append(f"{prefix}super_arc {idx} negative param cap={sa_cap}, d={sa_d}, b={sa_b}")
+            continue
+        if len(orig_es) == 0:
+            errors.append(f"{prefix}super_arc {idx} has empty orig_edges")
             continue
         sum_d = 0
         min_b_lim = None
@@ -169,6 +214,7 @@ def _verify_embedding_safe_bound(emb: dict[str, Any], prefix: str = "embedding: 
             errors.append(f"{prefix}super_arc {idx} duration {sa_d} < physical path sum {sum_d}")
         if min_b_lim is not None and sa_b > max(0, min_b_lim):
             errors.append(f"{prefix}super_arc {idx} block step {sa_b} > shifted physical limit {max(0, min_b_lim)}")
+        parsed_sa.append((sa_u, sa_v, sa_cap, sa_d, sa_b))
         if len(errors) >= 15:
             return errors
 
@@ -180,6 +226,106 @@ def _verify_embedding_safe_bound(emb: dict[str, Any], prefix: str = "embedding: 
                 errors.append(f"{prefix}phys edge {pe} over-allocated: sum_super_cap={tot_c} > phys_cap={phys_cap[pe]}")
     if cap_exceed > 0:
         errors.append(f"{prefix}total physical edges exceeding capacity: {cap_exceed}")
+    if errors:
+        return errors
+
+    # Verify exact linkage between embedded super_arcs and TE cert["arcs"] whenever arcs are present
+    if arcs is not None and len(arcs) > 0:
+        if n_nodes is None or source is None or sink is None:
+            return [f"{prefix}internal error: missing n_nodes/source/sink for arc linkage"]
+        required_link_keys = ("te_node_spatial", "te_node_time", "origin_hub_nodes", "full_horizon_shelters", "partial_horizon_shelters")
+        missing_keys = [k for k in required_link_keys if k not in emb]
+        if missing_keys:
+            errors.append(f"{prefix}unlinked embedding_check missing TE linkage keys {missing_keys}")
+            return errors
+        te_spatial = [int(x) for x in emb["te_node_spatial"]]
+        te_time = [int(x) for x in emb["te_node_time"]]
+        if len(te_spatial) != n_nodes or len(te_time) != n_nodes:
+            errors.append(f"{prefix}te_node_spatial/time length mismatch vs n_nodes={n_nodes}")
+            return errors
+        hub_nodes = set(int(x) for x in emb["origin_hub_nodes"])
+        hub_spatial_raw = emb.get("origin_hub_spatial")
+        hub_spatial = (
+            {int(k): int(v) for k, v in hub_spatial_raw.items()}
+            if isinstance(hub_spatial_raw, dict)
+            else None
+        )
+        full_sh = set(int(x) for x in emb["full_horizon_shelters"])
+        part_sh = set(int(x) for x in emb["partial_horizon_shelters"])
+
+        # Index super_arcs by (u, v, d_step) and (u -> full_horizon_shelter)
+        sa_by_uvd: dict[tuple[int, int, int], list[tuple[int, int]]] = {}
+        sa_to_full_sh: dict[int, list[tuple[int, int]]] = {}
+        for idx, (su, sv, cap_i, d_i, b_i) in enumerate(parsed_sa):
+            if su is None or sv is None:
+                errors.append(f"{prefix}super_arc {idx} missing spatial endpoints (u, v) for TE linkage")
+                return errors
+            sa_by_uvd.setdefault((su, sv, d_i), []).append((cap_i, b_i))
+            if sv in full_sh:
+                sa_to_full_sh.setdefault(su, []).append((cap_i, b_i))
+
+        link_viols = 0
+        for idx, arc in enumerate(arcs):
+            u_te, v_te, cap, _fl = int(arc[0]), int(arc[1]), int(arc[2]), int(arc[3])
+            if u_te == source:
+                if v_te not in hub_nodes:
+                    link_viols += 1
+                    if link_viols <= 5:
+                        errors.append(f"{prefix}arc {idx} from source targets non-hub node {v_te}")
+                continue
+            if u_te in hub_nodes:
+                if te_spatial[v_te] < 0 or te_time[v_te] < 0:
+                    link_viols += 1
+                    if link_viols <= 5:
+                        errors.append(f"{prefix}arc {idx} from origin hub {u_te} targets non-spatial node {v_te}")
+                elif hub_spatial is not None and u_te in hub_spatial and te_spatial[v_te] != hub_spatial[u_te]:
+                    link_viols += 1
+                    if link_viols <= 5:
+                        errors.append(f"{prefix}arc {idx} origin hub {u_te} spatial mismatch {te_spatial[v_te]} != {hub_spatial[u_te]}")
+                continue
+
+            su = te_spatial[u_te]
+            tu = te_time[u_te]
+            if su < 0 or tu < 0:
+                link_viols += 1
+                if link_viols <= 5:
+                    errors.append(f"{prefix}arc {idx} ({u_te}->{v_te}) originates at non-spatial non-hub node")
+                continue
+
+            if v_te == sink:
+                if su in part_sh:
+                    continue
+                cands = sa_to_full_sh.get(su, ())
+                elig_cap = sum(c_i for c_i, b_i in cands if tu < b_i)
+                if cap > elig_cap:
+                    link_viols += 1
+                    if link_viols <= 5:
+                        errors.append(
+                            f"{prefix}arc {idx} ({u_te}->{v_te}) sink-bound cap {cap} > embedded super_arcs cap {elig_cap}"
+                        )
+                continue
+
+            sv = te_spatial[v_te]
+            tv = te_time[v_te]
+            if sv < 0 or tv < 0:
+                link_viols += 1
+                if link_viols <= 5:
+                    errors.append(f"{prefix}arc {idx} ({u_te}->{v_te}) targets non-spatial non-sink node")
+                continue
+            if su == sv and tv == tu + 1:
+                # Holdover arc (v, t) -> (v, t + 1)
+                continue
+            dt_arc = tv - tu
+            cands = sa_by_uvd.get((su, sv, dt_arc), ())
+            elig_cap = sum(c_i for c_i, b_i in cands if tu < b_i)
+            if cap > elig_cap:
+                link_viols += 1
+                if link_viols <= 5:
+                    errors.append(
+                        f"{prefix}arc {idx} ({su}@{tu}->{sv}@{tv}) cap {cap} > embedded super_arcs cap {elig_cap}"
+                    )
+        if link_viols > 0:
+            errors.append(f"{prefix}total TE-to-embedding linkage violations: {link_viols}")
 
     return errors
 
@@ -198,7 +344,15 @@ def verify_dynamic_flow_mincut(cert: dict[str, Any]) -> tuple[bool, list[str]]:
 
     errors = _verify_flow_and_cut_core(n_nodes, source, sink, flow_val, cut_cap, s_cut, arcs)
     if "embedding_check" in cert and cert["embedding_check"] is not None:
-        errors.extend(_verify_embedding_safe_bound(cert["embedding_check"]))
+        errors.extend(
+            _verify_embedding_safe_bound(
+                cert["embedding_check"],
+                n_nodes=n_nodes,
+                source=source,
+                sink=sink,
+                arcs=arcs,
+            )
+        )
     return (len(errors) == 0), errors
 
 
@@ -232,6 +386,14 @@ def verify_eaf_quickest_transshipment(cert: dict[str, Any]) -> tuple[bool, list[
             errors.append(f"arc {idx} ({u}->{v}) invalid flow={fl}, cap={cap}")
             if len(errors) >= 10:
                 return False, errors
+        if u == sink:
+            errors.append(f"arc {idx} ({u}->{v}) leaves sink (forbidden in time-expanded EAF network)")
+            if len(errors) >= 10:
+                return False, errors
+        if v == source:
+            errors.append(f"arc {idx} ({u}->{v}) enters source (forbidden in time-expanded EAF network)")
+            if len(errors) >= 10:
+                return False, errors
         tu = node_times[u]
         tv = node_times[v]
         if u != source and v != sink and tv < tu:
@@ -241,6 +403,10 @@ def verify_eaf_quickest_transshipment(cert: dict[str, Any]) -> tuple[bool, list[
         if v == sink and fl > 0:
             sink_in_by_t[tu] = sink_in_by_t.get(tu, 0) + fl
 
+    if sum(sink_in_by_t.values()) != total_flow:
+        errors.append(
+            f"gross sink arrivals ({sum(sink_in_by_t.values())}) != total_flow_value ({total_flow})"
+        )
     if -balance[source] != total_flow or balance[sink] != total_flow:
         errors.append(f"total flow mismatch: src={-balance[source]}, snk={balance[sink]}, claimed={total_flow}")
     for w in range(n_nodes):
@@ -324,7 +490,14 @@ def verify_eaf_quickest_transshipment(cert: dict[str, Any]) -> tuple[bool, list[
     if qt is not None:
         target = int(qt["demand_target"])
         t_star = qt["t_star_step"]
-        if t_star is not None:
+        if target < 0:
+            errors.append(f"quickest_transshipment: negative demand_target={target}")
+        if t_star is None:
+            if target > 0 and total_flow >= target:
+                errors.append(
+                    f"quickest_transshipment: t_star_step is None despite total_flow={total_flow} >= demand_target={target}"
+                )
+        else:
             t_star_i = int(t_star)
             cum_at_star = sum(fl for t_arr, fl in sink_in_by_t.items() if t_arr <= t_star_i)
             if cum_at_star < target:
@@ -413,24 +586,59 @@ def verify_td_milp_rescue(cert: dict[str, Any]) -> tuple[bool, list[str]]:
         village_demands = {int(k): int(v) for k, v in cert["village_demands"].items()}
         shelter_caps_raw = cert.get("shelter_caps")
         shelter_caps = {int(k): int(v) for k, v in shelter_caps_raw.items()} if shelter_caps_raw is not None else None
+        shelters_raw = cert.get("shelters")
+        shelters_list = [int(s) for s in shelters_raw] if shelters_raw is not None else None
         edges_meta = {int(k): v for k, v in cert["edges"].items()}
         nodes_vblock = {int(k): int(v) for k, v in cert["nodes_vblock"].items()}
         trips = list(cert["trips"])
     except (KeyError, TypeError, ValueError) as exc:
         return False, [f"Malformed td_milp_rescue schema: {exc}"]
 
+    if H < 0 or tau_load < 0 or dwell_s < 0 or C_van < 1 or depot_ready_t < 0 or knot_step_s < 1:
+        return False, [
+            f"Invalid negative/non-positive parameters: H={H}, tau_load={tau_load}, dwell={dwell_s}, C_van={C_van}, depot_ready={depot_ready_t}, knot_step_s={knot_step_s}"
+        ]
+    if claimed_res < 0 or claimed_trips < 0:
+        return False, [f"Negative claimed_res={claimed_res} or claimed_trips={claimed_trips}"]
+
+    if shelter_caps is not None:
+        valid_shelters: set[int] = set(shelter_caps.keys())
+        if shelters_list is not None:
+            s_allow = set(shelters_list)
+            if not valid_shelters.issubset(s_allow):
+                errors.append("shelter_caps keys are not a subset of shelters allowlist")
+    elif shelters_list is not None:
+        valid_shelters = set(shelters_list)
+    else:
+        if len(trips) > 0:
+            return False, ["td_milp_rescue certificate missing `shelters` allowlist when `shelter_caps` is None"]
+        valid_shelters = set()
+
     if len(trips) != claimed_trips:
         errors.append(f"trips_completed mismatch: actual={len(trips)} != claimed={claimed_trips}")
 
-    # 1. Verify strict FIFO property on every embedded travel-time profile
+    # 1. Verify non-negative travel times & strict FIFO property on every embedded edge
     for eid, em in edges_meta.items():
+        d_base_e = int(em["D_base"])
+        if d_base_e < 0:
+            errors.append(f"negative D_base={d_base_e} on embedded edge {eid}")
+            if len(errors) >= 10:
+                return False, errors
         prof = em.get("profile")
-        if prof is not None and len(prof) >= 2:
-            for k in range(len(prof) - 1):
-                if k * knot_step_s + int(prof[k]) > (k + 1) * knot_step_s + int(prof[k + 1]):
-                    errors.append(f"FIFO violation on embedded edge {eid} knot {k}->{k+1}")
+        if prof is not None:
+            if len(prof) == 0:
+                errors.append(f"empty travel-time profile on embedded edge {eid}")
+            for k, pk in enumerate(prof):
+                if int(pk) < 0:
+                    errors.append(f"negative travel-time profile[{k}]={pk} on embedded edge {eid}")
                     if len(errors) >= 10:
                         return False, errors
+            if len(prof) >= 2:
+                for k in range(len(prof) - 1):
+                    if k * knot_step_s + int(prof[k]) > (k + 1) * knot_step_s + int(prof[k + 1]):
+                        errors.append(f"FIFO violation on embedded edge {eid} knot {k}->{k+1}")
+                        if len(errors) >= 10:
+                            return False, errors
 
     by_van: dict[int, list[dict[str, Any]]] = {}
     v_picked: dict[int, int] = {}
@@ -458,10 +666,14 @@ def verify_td_milp_rescue(cert: dict[str, Any]) -> tuple[bool, list[str]]:
 
         if picked <= 0 or picked > C_van:
             errors.append(f"trip {idx}: invalid residents_transported={picked} (C_van={C_van})")
+        if s not in valid_shelters:
+            errors.append(f"trip {idx}: shelter {s} is not in certified valid_shelters")
         if depart_t < depot_ready_t or depart_t > arr_v:
             errors.append(f"trip {idx}: depart_t={depart_t} vs depot_ready={depot_ready_t}, arr_v={arr_v}")
         if load_end != arr_v + tau_load:
             errors.append(f"trip {idx}: load_end={load_end} != arr_v + tau_load ({arr_v + tau_load})")
+        if arr_s < load_end:
+            errors.append(f"trip {idx}: arrive_shelter_t={arr_s} < load_end_t={load_end}")
         if arr_s + dwell_s > H:
             errors.append(f"trip {idx}: arr_s+dwell={arr_s + dwell_s} > H={H}")
 
@@ -607,11 +819,28 @@ def verify_cd_emmp_certificate(cert: dict[str, Any]) -> tuple[bool, list[str]]:
         cut_cap = int(cert["cut_capacity"])
         s_cut = list(cert["s_cut"])
         arcs = list(cert["arcs"])
-        dual_potentials = [float(p) for p in cert["dual_potentials"]]
-        arc_prices = [float(p) for p in cert["arc_shadow_prices"]]
-        claimed_dual_obj = float(cert["dual_objective_value"])
+        dual_potentials_raw = list(cert["dual_potentials"])
+        arc_prices_raw = list(cert["arc_shadow_prices"])
+        claimed_dual_obj_raw = cert["dual_objective_value"]
     except (KeyError, TypeError, ValueError) as exc:
         return False, [f"Malformed cd_emmp_interval_pricing schema: {exc}"]
+
+    # Validate strict finiteness of all floating-point dual values BEFORE any IEEE-754 comparison
+    dual_potentials: list[float] = []
+    for idx_p, raw_p in enumerate(dual_potentials_raw):
+        fp = _check_finite_float(raw_p, f"dual_potentials[{idx_p}]", errors)
+        if fp is None:
+            return False, errors
+        dual_potentials.append(fp)
+    arc_prices: list[float] = []
+    for idx_y, raw_y in enumerate(arc_prices_raw):
+        fy = _check_finite_float(raw_y, f"arc_shadow_prices[{idx_y}]", errors)
+        if fy is None:
+            return False, errors
+        arc_prices.append(fy)
+    claimed_dual_obj = _check_finite_float(claimed_dual_obj_raw, "dual_objective_value", errors)
+    if claimed_dual_obj is None:
+        return False, errors
 
     # 1. Exact primal-dual max-flow == min-cut verification
     errors.extend(_verify_flow_and_cut_core(n_nodes, source, sink, flow_val, cut_cap, s_cut, arcs, prefix="primal: "))
@@ -674,9 +903,17 @@ def verify_cd_emmp_certificate(cert: dict[str, Any]) -> tuple[bool, list[str]]:
                 errors.append(f"interval_bounds_check[{idx}]: t_low_s={t_lo} > t_high_s={t_hi}")
                 break
 
-    # 4. Verify optional physical path-embedding safe bound (`ratio <= 1.0`)
+    # 4. Verify optional physical path-embedding safe bound (`ratio <= 1.0`) linked to TE `arcs`
     if "embedding_check" in cert and cert["embedding_check"] is not None:
-        errors.extend(_verify_embedding_safe_bound(cert["embedding_check"]))
+        errors.extend(
+            _verify_embedding_safe_bound(
+                cert["embedding_check"],
+                n_nodes=n_nodes,
+                source=source,
+                sink=sink,
+                arcs=arcs,
+            )
+        )
 
     # 5. Verify optional spillback bound claim (`worst_case_spillback_ub >= 0` & demand conservation)
     sb = cert.get("spillback_bound")
@@ -695,11 +932,17 @@ def verify_cd_emmp_certificate(cert: dict[str, Any]) -> tuple[bool, list[str]]:
             s_cut_max = list(ext["s_cut_max"])
             f_lo = int(ext["flow_low_units"])
             f_hi = int(ext["flow_high_units"])
-            claimed_dub = float(ext["dual_gap_upper_bound_units"])
+            claimed_dub_raw = ext["dual_gap_upper_bound_units"]
             delta_arcs = list(ext["delta_arcs"])
             dual_mode = str(ext.get("dual_mode", "mid"))
         except (KeyError, TypeError, ValueError) as exc:
             errors.append(f"Malformed extremal_duality_check schema: {exc}")
+            return False, errors
+
+        claimed_dub = _check_finite_float(
+            claimed_dub_raw, "extremal_duality_check.dual_gap_upper_bound_units", errors
+        )
+        if claimed_dub is None:
             return False, errors
 
         if f_lo != flow_val:
@@ -725,6 +968,55 @@ def verify_cd_emmp_certificate(cert: dict[str, Any]) -> tuple[bool, list[str]]:
         for w in range(n_nodes):
             if in_s_min[w] and not in_s_max[w]:
                 errors.append(f"extremal_duality_check: S_min not subset of S_max at node {w}")
+                break
+
+        # Independently verify residual-graph extremality (Picard-Queyranne lattice):
+        #   S_min* = nodes reachable from source in residual graph G_f
+        #   T_min* = nodes that can reach sink in residual graph G_f
+        #   S_max* = V \ T_min*
+        res_fwd: list[list[int]] = [[] for _ in range(n_nodes)]
+        res_rev: list[list[int]] = [[] for _ in range(n_nodes)]
+        for arc in arcs:
+            u, v, cap, fl = int(arc[0]), int(arc[1]), int(arc[2]), int(arc[3])
+            if cap - fl > 0:
+                res_fwd[u].append(v)
+                res_rev[v].append(u)
+            if fl > 0:
+                res_fwd[v].append(u)
+                res_rev[u].append(v)
+
+        vis_s_min = [False] * n_nodes
+        vis_s_min[source] = True
+        dq_min: deque[int] = deque([source])
+        while dq_min:
+            cur = dq_min.popleft()
+            for nxt in res_fwd[cur]:
+                if not vis_s_min[nxt]:
+                    vis_s_min[nxt] = True
+                    dq_min.append(nxt)
+
+        vis_t_min = [False] * n_nodes
+        vis_t_min[sink] = True
+        dq_max: deque[int] = deque([sink])
+        while dq_max:
+            cur = dq_max.popleft()
+            for prev in res_rev[cur]:
+                if not vis_t_min[prev]:
+                    vis_t_min[prev] = True
+                    dq_max.append(prev)
+
+        for w in range(n_nodes):
+            if in_s_min[w] != vis_s_min[w]:
+                errors.append(
+                    f"extremal_duality_check: s_cut is not minimal min-cut S_min* (mismatch at node {w})"
+                )
+                break
+        for w in range(n_nodes):
+            exp_s_max = not vis_t_min[w]
+            if in_s_max[w] != exp_s_max:
+                errors.append(
+                    f"extremal_duality_check: s_cut_max is not maximal min-cut S_max* (mismatch at node {w})"
+                )
                 break
 
         # Independently verify S_max is also a minimum cut with capacity == flow_value
@@ -904,7 +1196,12 @@ def main() -> int:
 
     all_ok = True
     for p in args.paths:
-        data = json.loads(p.read_text(encoding="utf-8"))
+        try:
+            data = json.loads(p.read_text(encoding="utf-8"), parse_constant=_reject_non_finite_json)
+        except ValueError as exc:
+            all_ok = False
+            print(f"[INVALID] (json) {p.name}: [{exc}]")
+            continue
         certs = data if isinstance(data, list) else [data]
         for idx, cert in enumerate(certs):
             ok, errs = verify_sw3_certificate(cert)

@@ -87,7 +87,7 @@ from src.fleet_milp import verify_td_trips_valid  # noqa: E402
 from src.model import DynamicGraph  # noqa: E402
 
 DEFAULT_FIXTURE_DIR = Path(
-    "/Users/jp/.gemini/antigravity/brain/746ec8b8-ae4f-454f-bb4f-ff8f39a1e5ca/scratch/sw3_milp_fixtures"
+    os.environ.get("WFG_SW3_MILP_FIXTURE_DIR", str(ROOT / "data_cache" / "sw3_milp_fixtures"))
 )
 URBAN_TAIL_FIRES: tuple[str, ...] = ("eaton_2025", "palisades_2025")
 

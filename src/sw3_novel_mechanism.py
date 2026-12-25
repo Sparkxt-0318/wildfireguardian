@@ -1454,6 +1454,7 @@ def solve_cd_emmp(
             n_strict_cf=n_strict_cf,
             n_series_cut=n_series_cut,
             delta_arcs=delta_arcs_cert,
+            uni=uni,
         )
         if build_certificate
         else None
@@ -1538,6 +1539,7 @@ def _build_cd_emmp_certificate(
     n_strict_cf: int,
     n_series_cut: int,
     delta_arcs: list[list[int]] | None = None,
+    uni: _CanonicalTEUniverse | None = None,
 ) -> dict[str, Any]:
     """Emit standalone JSON certificate conforming 100% to `verify_cd_emmp_certificate`."""
     n_nodes = int(sol_low.n_te_nodes)
@@ -1571,6 +1573,20 @@ def _build_cd_emmp_certificate(
     else:
         arcs_list = []
 
+    cert_emb = net.embedding_check
+    if net.embedding_check is not None and uni is not None:
+        cert_emb = dict(net.embedding_check)
+        cert_emb["te_node_spatial"] = uni.te_node_phys.tolist()
+        cert_emb["te_node_time"] = uni.te_node_time.tolist()
+        cert_emb["origin_hub_nodes"] = list(range(uni.hub_base, uni.hub_base + len(uni.origs_list)))
+        cert_emb["origin_hub_spatial"] = {
+            str(uni.hub_base + i): int(o) for i, o in enumerate(uni.origs_list)
+        }
+        full_sh = sorted(int(s) for s in net.sh_set if uni.full_sh_mask[s])
+        part_sh = sorted(int(s) for s in net.sh_set if not uni.full_sh_mask[s])
+        cert_emb["full_horizon_shelters"] = full_sh
+        cert_emb["partial_horizon_shelters"] = part_sh
+
     return {
         "cert_type": "cd_emmp_interval_pricing",
         "label": str(label),
@@ -1585,7 +1601,7 @@ def _build_cd_emmp_certificate(
         "arc_shadow_prices": [float(x) for x in sol_low.arc_prices.tolist()],
         "dual_objective_value": float(sol_low.dual_obj_value),
         "interval_bounds_check": iv_check,
-        "embedding_check": net.embedding_check,
+        "embedding_check": cert_emb,
         "spillback_bound": {
             "total_demand_units": tot_dem_u,
             "worst_case_unserved_upper_bound": max(0, tot_dem_u - flow_low_u),
@@ -1936,6 +1952,8 @@ def contract_interval_subnetwork_safe(
         "phys_edge_b_step": {str(k): int(v) for k, v in ref_b_lo_map.items()},
         "super_arcs": [
             {
+                "u": int(s_tail[i]),
+                "v": int(s_head[i]),
                 "cap_int": int(s_cap[i]),
                 "d_step": int(s_d[i]),
                 "b_step": int(s_b_lo[i]),

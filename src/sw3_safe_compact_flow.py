@@ -353,6 +353,25 @@ def _build_vectorized_te_maxflow(
     cut_mask = in_s[u_arr] & (~in_s[v_arr])
     cut_cap = int(np.sum(k_arr[cut_mask], dtype=np.int64))
 
+    cert_emb = embedding_check
+    if embedding_check is not None:
+        te_node_spatial = np.full(n_te_nodes, -1, dtype=np.int32)
+        te_node_time = np.full(n_te_nodes, -1, dtype=np.int32)
+        tot_st = int(offsets[-1])
+        if tot_st > 0:
+            st_off = np.arange(tot_st, dtype=np.int32) - np.repeat(offsets[:-1], counts_v)
+            te_node_spatial[:tot_st] = np.repeat(active_vs.astype(np.int32), counts_v)
+            te_node_time[:tot_st] = np.repeat(ear_arr[active_vs], counts_v) + st_off
+        cert_emb = dict(embedding_check)
+        cert_emb["te_node_spatial"] = te_node_spatial.tolist()
+        cert_emb["te_node_time"] = te_node_time.tolist()
+        cert_emb["origin_hub_nodes"] = list(range(hub_base, hub_base + len(origs_list)))
+        cert_emb["origin_hub_spatial"] = {
+            str(hub_base + i): int(o) for i, o in enumerate(origs_list)
+        }
+        cert_emb["full_horizon_shelters"] = sorted(int(s) for s in full_horizon_sh)
+        cert_emb["partial_horizon_shelters"] = sorted(int(s) for s in sh_set if s not in full_horizon_sh)
+
     cert = {
         "cert_type": "dynamic_flow_mincut",
         "label": cert_label,
@@ -363,7 +382,7 @@ def _build_vectorized_te_maxflow(
         "cut_capacity": int(cut_cap),
         "s_cut": np.nonzero(in_s)[0].tolist(),
         "arcs": list(zip(u_arr.tolist(), v_arr.tolist(), k_arr.tolist(), f_pos.tolist())),
-        "embedding_check": embedding_check,
+        "embedding_check": cert_emb,
     }
     return flow_val, in_s, cert, n_te_nodes, n_te_arcs
 
@@ -680,6 +699,8 @@ def solve_certified_safe_compact_flow(
             "phys_edge_b_step": {str(k): int(v) for k, v in sub["ref_b"].items()},
             "super_arcs": [
                 {
+                    "u": int(sub["tail"][i]),
+                    "v": int(sub["head"][i]),
                     "cap_int": int(sub["cap_int"][i]),
                     "d_step": int(sub["d_step"][i]),
                     "b_step": int(sub["b_step"][i]),

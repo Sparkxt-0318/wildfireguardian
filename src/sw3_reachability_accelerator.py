@@ -9,7 +9,7 @@ Accelerates both:
    - Fast flat-list CSR reverse multi-source Dijkstra on `G_traffic` (eliminating NumPy
      scalar indexing inside inner `heapq` loops).
    - Reusable flat-array touched-reset downward Zone-1 leave-by propagation with bit-packed
-     integer heap keys `((H - dep) << 20) | edge_id` — proving `0.00e+00` drift vs.
+     integer heap keys `((H - dep) << 20) | edge_id`, proving `0.00e+00` drift vs.
      `solve_exp18_dual_map_leave_by` and `0` unsafe overestimates vs. `Ref_Full`.
 
 2. Full-graph `G_lift` (`B <= 10`) multi-bucket reverse routing & backward leave-by
@@ -1811,8 +1811,6 @@ class SW3FastCorridorLift:
             while lo_k < hi_k:
                 mid_k = (lo_k + hi_k + 1) >> 1
                 tk = mid_k * step_s
-                if tk > H_dtd:
-                    tk = H_dtd
                 if tk + pr[mid_k] <= max_arr_t:
                     lo_k = mid_k
                 else:
