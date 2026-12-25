@@ -121,6 +121,24 @@
      36.25,
      129.5
     ]
+   ],
+   "17": [
+    [
+     35.5,
+     129.5
+    ],
+    [
+     35.75,
+     129.5
+    ],
+    [
+     36.0,
+     129.5
+    ],
+    [
+     36.25,
+     129.5
+    ]
    ]
   },
   "single_exit_by_cell": {
@@ -590,6 +608,17 @@
      "status": "not_reported",
      "text": null,
      "utc": "2026-12-24T04:38:00Z"
+    }
+   ]
+  },
+  "524924": {
+   "first_seen_utc": "2026-12-25T08:08:00Z",
+   "history": [
+    {
+     "ignition_points": null,
+     "status": "not_reported",
+     "text": null,
+     "utc": "2026-12-25T08:08:00Z"
     }
    ]
   }
