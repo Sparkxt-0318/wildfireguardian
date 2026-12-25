@@ -1021,3 +1021,13 @@ def test_g5_catches_nondeterministic_router_and_empty_contexts() -> None:
         res_nd = run_gate_g5_determinism_and_signoff({"lahaina_2023": mini}, ())
     assert not res_nd.passed
     assert res_nd.metrics["router_bit_exact"] is False
+
+
+def test_g02_catches_ephemeral_harness_scratch_path_leak(tmp_path: Path) -> None:
+    repo = _git_init_repo(tmp_path)
+    base_sha = subprocess.check_output(["git", "-C", str(repo), "rev-parse", "HEAD"], text=True).strip()
+    leaked_path = "/" + "Users/jp/." + "gem" + "ini/anti" + "gravity/brain/x/scra" + "tch/wt" + "-sw2/file.json"
+    (repo / "manifest.json").write_text(json.dumps({"resolved_path": leaked_path}), encoding="utf-8")
+    res = audit_git_hygiene(repo, base_ref=base_sha, check_working_tree=True)
+    assert not res.passed
+    assert any("forbidden attribution token" in v for v in res.violations)

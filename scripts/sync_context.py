@@ -32,7 +32,8 @@ def summarize_run(path: Path) -> str:
         elif line.startswith("- **Status"):
             status = line.split(":**", 1)[-1].strip()
     rel = f"context/runs/{path.name}"
-    return f"- [`{path.name}`]({rel}) — **{title}** | {agent} | {status} | {commit}"
+    sep = " - " if path.name >= "2026-12-25" else " — "
+    return f"- [`{path.name}`]({rel}){sep}**{title}** | {agent} | {status} | {commit}"
 
 
 def main() -> None:

@@ -214,6 +214,8 @@ _TOK_CLAUDE_CODE = "Claude" + " Code"
 _TOK_LOCKED_PREFIX = "LOCKED_" + "california_" + "aircraft_" + "outlines_2026"
 _TOK_LOCKED_ZIP_RE = re.compile("locked_" + r"[a-z0-9_.*?-]+\.zip", re.IGNORECASE)
 _TOK_AIRCRAFT_OUTLINES_RE = re.compile("aircraft_" + "outlines_2026", re.IGNORECASE)
+_TOK_HARNESS_BRAIN = ".gem" + "ini/anti" + "gravity"
+_TOK_SCRATCH_WT = "/scratch/wt" + "-"
 
 FORBIDDEN_ATTRIBUTION_TOKENS: tuple[str, ...] = (
     _TOK_GEN_WITH,
@@ -222,6 +224,8 @@ FORBIDDEN_ATTRIBUTION_TOKENS: tuple[str, ...] = (
     _TOK_ANTHROPIC,
     _TOK_NOREPLY_ANTH,
     _TOK_CLAUDE_CODE,
+    _TOK_HARNESS_BRAIN,
+    _TOK_SCRATCH_WT,
 )
 
 FIRE_TIMEZONE_METADATA: dict[str, dict[str, Any]] = {
@@ -4689,12 +4693,15 @@ def run_full_campaign_audit(
                 g5 = GateCheckResult("G5", "Deterministic Repeatability & Pre-PR Release Sign-Off", False, err_s, (err_s,), {"bit_exact_repeatable": False, "release_ready": False})
             gates = [g0, g1, g2, g3, g4, g5]
 
+    rt_label = "." if (_RUNTIME_SRC_ROOT is not None and _RUNTIME_SRC_ROOT.resolve() == resolved_repo) else (
+        _RUNTIME_SRC_ROOT.name if _RUNTIME_SRC_ROOT is not None else None
+    )
     return {
         "schema_version": "wfg.campaign_audit.v1",
         "generated_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "disclaimer": MODEL_OUTPUT_DISCLAIMER,
-        "repo_root": str(resolved_repo),
-        "runtime_src_root": str(_RUNTIME_SRC_ROOT) if _RUNTIME_SRC_ROOT is not None else None,
+        "repo_root": ".",
+        "runtime_src_root": rt_label,
         "branch": branch,
         "head_sha": head_sha,
         "base_ref": base_ref,
