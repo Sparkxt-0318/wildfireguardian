@@ -794,6 +794,11 @@
           "label": "Campaign Pre-PR Gate & 7-Axis Stress Suite (SW5)",
           "value": "6/6 Gates PASS | 12 Mistake Classes | 289/289 pytest",
           "detail": "Hardened cross-worktree CLI (scripts/wfg_campaign_gate.py) encoding MC-01..MC-12, 7 stress axes (0 silent false-OPENs), alternating 1-core G2 (26.34 ms med / 46.36 ms max / 3.01 MB), and Firefighter IC audit."
+        },
+        {
+          "label": "SW4 Prospective 2027 US & South Korea Forecast Suite",
+          "value": "13 Basins (7 US, 6 KR) | 39/39 Min-Cut Certs | 390/390 PNR | SHA-256 Locked",
+          "detail": "Pre-registered 2027 conditional hazard-evacuation suite from 55 real inputs (ERA5 2016-2026, USDM 2026, 2018-2025 CAL FIRE FRAP + NIFC/WFIGS, KR VIIRS, CopDEM30, OSM, ACS): 2,788 feasible origins (R-I 79, R-II 2,709, R-III 0), 0 bottlenecks >500m from cert[1] cut arcs, 0 MILP entrapments, manifest_root_digest eb81199e..., and leak-free post-season scorer."
         }
       ],
       "metrics_failed_or_weak": [
@@ -862,6 +867,21 @@
         {
           "label": "SW5 Baseline 84a796e Audit Report",
           "path": "results_sw5_stress_audit/SW5_AUDIT_REPORT.md",
+          "type": "report"
+        },
+        {
+          "label": "SW4 Prospective 2027 Core Engine",
+          "path": "src/prospective_2027.py",
+          "type": "code"
+        },
+        {
+          "label": "SW4 Prospective 2027 Locked Manifest",
+          "path": "results_prospective_2027/PROSPECTIVE_2027_MANIFEST.json",
+          "type": "report"
+        },
+        {
+          "label": "SW4 Prospective 2027 Report",
+          "path": "results_prospective_2027/PROSPECTIVE_2027_REPORT.md",
           "type": "report"
         }
       ]
