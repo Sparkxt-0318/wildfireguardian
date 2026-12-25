@@ -782,7 +782,8 @@ class SW1PhysicsArrival:
         *,
         base_ros_mps: float = 0.16,
         close_time_s: float = 2400.0,
-        erode_ratio: float = 0.96,
+        erode_ratio: float = 1.00,
+        debloom_s: float = 650.0,
         sparsity_exp: float = 1.15,
         lead_shift_s: float = 0.0,
         q_early_sigma: float = 1.5,
@@ -802,6 +803,7 @@ class SW1PhysicsArrival:
         self.base_ros_mps = float(base_ros_mps)
         self.close_time_s = float(close_time_s)
         self.erode_ratio = float(erode_ratio)
+        self.debloom_s = float(debloom_s)
         self.sparsity_exp = float(sparsity_exp)
         self.lead_shift_s = float(lead_shift_s)
         self.q_early_sigma = float(q_early_sigma)
@@ -896,9 +898,13 @@ class SW1PhysicsArrival:
                     )
                     ix_all, iy_all = ix_all[keep_res], iy_all[keep_res]
 
-        # Rasterize earliest polar detection time
+        # Rasterize earliest polar detection time, multiplicity, and peak FRP per 250 m cell
         t_first = np.full((ny, nx), np.inf, dtype=np.float64)
         np.minimum.at(t_first, (iy_all, ix_all), ft)
+        cell_cnt = np.zeros((ny, nx), dtype=np.int32)
+        np.add.at(cell_cnt, (iy_all, ix_all), 1)
+        cell_max_frp = np.zeros((ny, nx), dtype=np.float32)
+        np.maximum.at(cell_max_frp, (iy_all, ix_all), ffrp)
         t_first[~not_water] = np.inf
         burned_seed = np.isfinite(t_first) & not_water
 
@@ -951,12 +957,18 @@ class SW1PhysicsArrival:
             by_i, bx_i = np.nonzero(ext_border)
             if by_i.size > 0:
                 border_cells = (by_i * nx + bx_i).astype(np.int32)
-                erode_lim = eff_close_s * self.erode_ratio
+                # VIIRS 375 m half-footprint de-blooming applies on dense perimeters, fading to 0 under sparse thinning
+                debloom_eff = self.debloom_s * float(np.clip(1.65 - 0.55 * sparsity_scale, 0.0, 1.0))
+                erode_lim = eff_close_s * self.erode_ratio + debloom_eff
                 d_from_ext = multi_source_geodesic_distance(g_rev, ny, nx, border_cells, limit_s=erode_lim * 1.05)
                 closed_mask = expanded_filled & (d_from_ext > erode_lim)
             else:
                 closed_mask = expanded_filled
-            final_burn_mask = (closed_mask | burned_seed) & not_water
+            # Separate outer perimeter blooming collar from genuinely detached spot-fire islands (>=250 m off main hull)
+            collar = binary_dilation(closed_mask, iterations=1) & (~closed_mask)
+            rim_keep = burned_seed & collar & ((cell_cnt >= 2) | (cell_max_frp >= 22.0) | (sparsity_scale >= 1.85))
+            detached_spots = burned_seed & (~closed_mask) & (~collar)
+            final_burn_mask = (closed_mask | rim_keep | detached_spots) & not_water
         else:
             d_expand = dist_eucl_m / max(self.base_ros_mps, 0.05)
             final_burn_mask = burned_seed.copy()
@@ -1110,21 +1122,22 @@ def predict_sw1_physics_lofo(
     key = (tuple(f.fire_id for f in train_fires), ab_key)
 
     if key not in _LOFO_SW1_CACHE:
-        best_cfg = (2400.0, 0.96, 0.0)
+        best_cfg = (2200.0, 650.0, 0.0)
         best_obj = -1e9
-        for ct_s in (2000.0, 2800.0):
-            for er in (0.94, 1.00):
+        for ct_s in (1800.0, 2400.0):
+            for db_s in (0.0, 550.0, 1050.0):
                 for lead_s in (0.0, 3600.0 * 3.0):
                     m = SW1PhysicsArrival(
                         close_time_s=ct_s,
-                        erode_ratio=er,
+                        erode_ratio=1.00,
+                        debloom_s=db_s,
                         lead_shift_s=lead_s,
                         enable_conformal_bounds=False,
                         **{k: v for k, v in ab.items() if k != "enable_conformal_bounds"},
                     )
                     scs, apes, mpes, maes = [], [], [], []
                     for cf in train_fires:
-                        ck = (cf.fire_id, ab_key, ct_s, er, lead_s)
+                        ck = (cf.fire_id, ab_key, ct_s, db_s, lead_s)
                         if ck not in _SW1_CAL_EVAL_CACHE:
                             ev = evaluate_arrival_against_ir(cf, m.predict(cf))
                             _SW1_CAL_EVAL_CACHE[ck] = (ev["SC"], ev["APE_pct"], ev["MPE_abs_pct"], ev["Interval_MAE_h"])
@@ -1135,19 +1148,20 @@ def predict_sw1_physics_lofo(
                         maes.append(mae_v)
                     obj = (
                         float(np.mean(scs))
-                        - 0.0025 * max(0.0, float(np.mean(apes)) - 8.0)
-                        - 0.0020 * max(0.0, float(np.mean(mpes)) - 3.5)
+                        - 0.0030 * max(0.0, float(np.mean(apes)) - 8.0)
+                        - 0.0025 * max(0.0, float(np.mean(mpes)) - 3.0)
                         - 0.0002 * float(np.mean(maes))
                     )
                     if obj > best_obj:
                         best_obj = obj
-                        best_cfg = (ct_s, er, lead_s)
+                        best_cfg = (ct_s, db_s, lead_s)
 
-        ct_s, er, lead_s = best_cfg
+        ct_s, db_s, lead_s = best_cfg
         # Calibrate fire-level finite-sample split-conformal quantiles (q_early, q_late) on train_fires ONLY
         base_m = SW1PhysicsArrival(
             close_time_s=ct_s,
-            erode_ratio=er,
+            erode_ratio=1.00,
+            debloom_s=db_s,
             lead_shift_s=lead_s,
             q_early_sigma=0.0,
             q_late_sigma=0.0,
@@ -1156,7 +1170,7 @@ def predict_sw1_physics_lofo(
         fire_q90_e: list[float] = []
         fire_q90_l: list[float] = []
         for cf in train_fires:
-            rk = (cf.fire_id, ab_key, ct_s, er, lead_s)
+            rk = (cf.fire_id, ab_key, ct_s, db_s, lead_s)
             if rk not in _SW1_CAL_RESID_CACHE:
                 pr = base_m.predict(cf)
                 t_hat = pr.t_arrival_s
@@ -1189,12 +1203,13 @@ def predict_sw1_physics_lofo(
 
         q_e = _conf_rank(fire_q90_e, alpha=0.15)
         q_l = _conf_rank(fire_q90_l, alpha=0.15)
-        _LOFO_SW1_CACHE[key] = (ct_s, er, lead_s, q_e, q_l)
+        _LOFO_SW1_CACHE[key] = (ct_s, db_s, lead_s, q_e, q_l)
 
-    ct_s, er, lead_s, q_e, q_l = _LOFO_SW1_CACHE[key]
+    ct_s, db_s, lead_s, q_e, q_l = _LOFO_SW1_CACHE[key]
     return SW1PhysicsArrival(
         close_time_s=ct_s,
-        erode_ratio=er,
+        erode_ratio=1.00,
+        debloom_s=db_s,
         lead_shift_s=lead_s,
         q_early_sigma=q_e,
         q_late_sigma=q_l,
