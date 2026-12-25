@@ -1,0 +1,142 @@
+{
+  "fire_id": "pomonal_2024",
+  "display_name": "Pomonal / Bellfield Bushfire 2024 (Grampians, Victoria, AU)",
+  "country": "AU",
+  "biome": "Dry Sclerophyll Eucalypt Woodland (AU)",
+  "constellation": "Himawari-9 (10-min AHI-L1b-FLDK)",
+  "epsg": 32754,
+  "sim_start_utc": "2024-02-13T02:00:00Z",
+  "horizon_s": 36000,
+  "n_verified_files": 9,
+  "verified_files": [
+    {
+      "fire_id": "pomonal_2024",
+      "category": "osm_road_network",
+      "path": "data_exp19/pomonal_2024/graph.json",
+      "source_url": "https://overpass-api.de/api/interpreter",
+      "retrieved_utc": "2026-12-25T02:56:18Z",
+      "bytes": 2798643,
+      "sha256": "822cd398828ce0b09824fa9965fd9485fcb5845500e628f8a95c4f10be01c0eb",
+      "is_synthetic": false,
+      "n_nodes": 4095,
+      "n_edges": 8704,
+      "cached": true
+    },
+    {
+      "fire_id": "pomonal_2024",
+      "category": "viirs_375m",
+      "path": "data_exp19/pomonal_2024/viirs_375m.json",
+      "source_url": "https://hotspots.dea.ga.gov.au/geoserver/public/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=public%3Ahotspots&cql_filter=start_dt+%3E%3D+%272024-02-12T18%3A00%3A00Z%27+AND+start_dt+%3C%3D+%272024-02-14T18%3A00%3A00Z%27+AND+sensor%3D%27VIIRS%27+AND+BBOX%28location%2C+142.4%2C+-37.3%2C+142.75%2C+-37.05%2C+%27EPSG%3A4326%27%29&outputFormat=application%2Fjson&count=2000",
+      "retrieved_utc": "2026-12-25T02:56:18Z",
+      "bytes": 15916,
+      "sha256": "e28c41a249676b393902da9c316693ba7ffabbf37adde75a62c6265eef9a4e74",
+      "is_synthetic": false,
+      "n_detections": 109
+    },
+    {
+      "fire_id": "pomonal_2024",
+      "category": "fire_perimeter",
+      "path": "data_exp19/pomonal_2024/perimeter.geojson",
+      "source_url": "https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=open-data-platform%3Afire_history&cql_filter=firekey%3D%27W202413021%27&srsName=EPSG%3A4326&outputFormat=application%2Fjson",
+      "retrieved_utc": "2026-12-25T02:56:18Z",
+      "bytes": 130336,
+      "sha256": "d33f200cd96e91846ac9a4897b95b6b3623601e19d7c656383186472affeb79b",
+      "is_synthetic": false,
+      "n_features": 2,
+      "area_ha": 2221.95
+    },
+    {
+      "fire_id": "pomonal_2024",
+      "category": "era5_hourly_center",
+      "path": "data_exp19/pomonal_2024/era5_hourly.json",
+      "source_url": "https://archive-api.open-meteo.com/v1/archive",
+      "retrieved_utc": "2026-12-25T02:56:18Z",
+      "bytes": 4393,
+      "sha256": "b3852b23d64d49a97168374c135e351c554588040778b07e4eddb22f08508ec3",
+      "is_synthetic": false
+    },
+    {
+      "fire_id": "pomonal_2024",
+      "category": "l2_era5_hourly_grid",
+      "path": "data_exp19/pomonal_2024/sat_cache/l2_era5_hourly.npz",
+      "source_url": "https://archive-api.open-meteo.com/v1/archive",
+      "retrieved_utc": "2026-12-25T02:56:18Z",
+      "bytes": 8791,
+      "sha256": "03dc39861b78d150915c5109276e7f2986af245007a6b315abf089bb1a822a35",
+      "is_synthetic": false,
+      "cached": true,
+      "file_bytes": 8791
+    },
+    {
+      "fire_id": "pomonal_2024",
+      "category": "copdem_30m",
+      "path": "data_exp19/pomonal_2024/sat_cache/base_copdem30.npz",
+      "source_url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/cop-dem-glo-30",
+      "retrieved_utc": "2026-12-25T02:56:18Z",
+      "bytes": 1141768,
+      "sha256": "1f61d58fc17f58c7e838261a3e6ddcffacd7677c48bd486b123509e49e1e78da",
+      "is_synthetic": false,
+      "cached": true,
+      "file_bytes": 1141768
+    },
+    {
+      "fire_id": "pomonal_2024",
+      "category": "l2_modis_ndii",
+      "path": "data_exp19/pomonal_2024/sat_cache/l2_modis_ndii.npz",
+      "source_url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/modis-09A1-061",
+      "retrieved_utc": "2026-12-25T02:56:18Z",
+      "bytes": 92910,
+      "sha256": "b18b5b2e2eb7da2ffd8e39431a6c3741437b2e06b65eba7298a1830da12425d0",
+      "is_synthetic": false,
+      "cached": true,
+      "file_bytes": 92910
+    },
+    {
+      "fire_id": "pomonal_2024",
+      "category": "geo_l1b_himawari9_10min",
+      "path": "data_exp19/pomonal_2024/sat_cache/l1_himawari9_fldk_10min.npz",
+      "source_url": "https://noaa-himawari9.s3.amazonaws.com/AHI-L1b-FLDK/2024/02/13/",
+      "retrieved_utc": "2026-12-25T03:05:24Z",
+      "bytes": 218134,
+      "sha256": "0091f6e8919dc4d080296406a9dd6899ed5efc3b06e029068293099bc927311a",
+      "is_synthetic": false,
+      "cached": false,
+      "bucket": "noaa-himawari9",
+      "prefix": "AHI-L1b-FLDK",
+      "segments": [
+        9
+      ],
+      "n_scans_listed": 66,
+      "n_scans_ok": 66,
+      "patch_shape": [
+        66,
+        28,
+        33
+      ],
+      "max_t_mir_k": 400.13,
+      "min_t_tir_k": 239.42,
+      "file_bytes": 218134,
+      "n_raw_segments_hashed": 132,
+      "raw_provenance_path": "/Users/jp/.gemini/antigravity/brain/52e9b455-b1ba-45c4-81ad-7de48672b08e/scratch/wt-exp19/data_exp19/geo_tmp/h09_pomonal_2024/raw_segment_provenance.json"
+    },
+    {
+      "fire_id": "pomonal_2024",
+      "category": "demographics",
+      "path": "data_exp19/pomonal_2024/demographics_mapped.json",
+      "source_url": "https://www.abs.gov.au/census/find-census-data/quickstats/2021/SAL22096",
+      "retrieved_utc": "2026-12-25T03:05:24Z",
+      "bytes": 36925,
+      "sha256": "fa8f20399a217a1750278a2edb967134e24385489a9de07a15e6a6dd6437d621",
+      "is_synthetic": false,
+      "totals": {
+        "pop_total": 2125.93,
+        "target_pop_total": 2126.0,
+        "conservation_rel_err": 3.293e-05,
+        "elderly_65_plus": 515.7,
+        "disability_pop": 170.11,
+        "zero_vehicle_households": 48.37,
+        "assisted_pickup_demand_residents": 115
+      }
+    }
+  ]
+}

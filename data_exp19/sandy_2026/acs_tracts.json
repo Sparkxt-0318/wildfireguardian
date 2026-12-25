@@ -1,0 +1,345 @@
+{
+  "source": "US Census Bureau ACS 2024 5-year (2020-2024) via Census Reporter public API",
+  "vintage": "acs2024_5yr",
+  "release": {
+    "id": "acs2024_5yr",
+    "name": "ACS 2024 5-year",
+    "years": "2020-2024"
+  },
+  "retrieved_utc": "2026-12-25T11:18:08Z",
+  "n_batches": 1,
+  "n_tracts_requested": 33,
+  "n_tracts_returned": 33,
+  "tracts": {
+    "06037113231": {
+      "geoid": "06037113231",
+      "name": "Census Tract 1132.31, Los Angeles, CA",
+      "pop_total": 2305,
+      "elderly_65_plus": 486,
+      "disability_pop": 89,
+      "disability_universe": 2300,
+      "occupied_households": 873,
+      "zero_vehicle_households": 41
+    },
+    "06111007505": {
+      "geoid": "06111007505",
+      "name": "Census Tract 75.05, Ventura, CA",
+      "pop_total": 3217,
+      "elderly_65_plus": 570,
+      "disability_pop": 440,
+      "disability_universe": 3217,
+      "occupied_households": 1040,
+      "zero_vehicle_households": 14
+    },
+    "06111007506": {
+      "geoid": "06111007506",
+      "name": "Census Tract 75.06, Ventura, CA",
+      "pop_total": 7070,
+      "elderly_65_plus": 1653,
+      "disability_pop": 1107,
+      "disability_universe": 7070,
+      "occupied_households": 2319,
+      "zero_vehicle_households": 48
+    },
+    "06111007507": {
+      "geoid": "06111007507",
+      "name": "Census Tract 75.07, Ventura, CA",
+      "pop_total": 7056,
+      "elderly_65_plus": 1087,
+      "disability_pop": 559,
+      "disability_universe": 7056,
+      "occupied_households": 2401,
+      "zero_vehicle_households": 14
+    },
+    "06111007509": {
+      "geoid": "06111007509",
+      "name": "Census Tract 75.09, Ventura, CA",
+      "pop_total": 4196,
+      "elderly_65_plus": 583,
+      "disability_pop": 222,
+      "disability_universe": 4182,
+      "occupied_households": 1520,
+      "zero_vehicle_households": 9
+    },
+    "06111007510": {
+      "geoid": "06111007510",
+      "name": "Census Tract 75.10, Ventura, CA",
+      "pop_total": 5424,
+      "elderly_65_plus": 1015,
+      "disability_pop": 346,
+      "disability_universe": 5424,
+      "occupied_households": 1954,
+      "zero_vehicle_households": 25
+    },
+    "06111007511": {
+      "geoid": "06111007511",
+      "name": "Census Tract 75.11, Ventura, CA",
+      "pop_total": 2861,
+      "elderly_65_plus": 645,
+      "disability_pop": 196,
+      "disability_universe": 2861,
+      "occupied_households": 897,
+      "zero_vehicle_households": 6
+    },
+    "06111007512": {
+      "geoid": "06111007512",
+      "name": "Census Tract 75.12, Ventura, CA",
+      "pop_total": 5879,
+      "elderly_65_plus": 805,
+      "disability_pop": 752,
+      "disability_universe": 5848,
+      "occupied_households": 2050,
+      "zero_vehicle_households": 7
+    },
+    "06111007513": {
+      "geoid": "06111007513",
+      "name": "Census Tract 75.13, Ventura, CA",
+      "pop_total": 1730,
+      "elderly_65_plus": 437,
+      "disability_pop": 348,
+      "disability_universe": 1730,
+      "occupied_households": 573,
+      "zero_vehicle_households": 0
+    },
+    "06111007515": {
+      "geoid": "06111007515",
+      "name": "Census Tract 75.15, Ventura, CA",
+      "pop_total": 3438,
+      "elderly_65_plus": 724,
+      "disability_pop": 394,
+      "disability_universe": 3438,
+      "occupied_households": 1362,
+      "zero_vehicle_households": 123
+    },
+    "06111007516": {
+      "geoid": "06111007516",
+      "name": "Census Tract 75.16, Ventura, CA",
+      "pop_total": 3703,
+      "elderly_65_plus": 984,
+      "disability_pop": 355,
+      "disability_universe": 3703,
+      "occupied_households": 1849,
+      "zero_vehicle_households": 37
+    },
+    "06111007614": {
+      "geoid": "06111007614",
+      "name": "Census Tract 76.14, Ventura, CA",
+      "pop_total": 7029,
+      "elderly_65_plus": 1174,
+      "disability_pop": 886,
+      "disability_universe": 7029,
+      "occupied_households": 2138,
+      "zero_vehicle_households": 7
+    },
+    "06111007700": {
+      "geoid": "06111007700",
+      "name": "Census Tract 77, Ventura, CA",
+      "pop_total": 6416,
+      "elderly_65_plus": 854,
+      "disability_pop": 858,
+      "disability_universe": 6412,
+      "occupied_households": 2448,
+      "zero_vehicle_households": 42
+    },
+    "06111007800": {
+      "geoid": "06111007800",
+      "name": "Census Tract 78, Ventura, CA",
+      "pop_total": 4783,
+      "elderly_65_plus": 599,
+      "disability_pop": 749,
+      "disability_universe": 4779,
+      "occupied_households": 1605,
+      "zero_vehicle_households": 140
+    },
+    "06111007901": {
+      "geoid": "06111007901",
+      "name": "Census Tract 79.01, Ventura, CA",
+      "pop_total": 4819,
+      "elderly_65_plus": 763,
+      "disability_pop": 445,
+      "disability_universe": 4819,
+      "occupied_households": 1872,
+      "zero_vehicle_households": 61
+    },
+    "06111007903": {
+      "geoid": "06111007903",
+      "name": "Census Tract 79.03, Ventura, CA",
+      "pop_total": 5002,
+      "elderly_65_plus": 832,
+      "disability_pop": 263,
+      "disability_universe": 4974,
+      "occupied_households": 1686,
+      "zero_vehicle_households": 31
+    },
+    "06111007904": {
+      "geoid": "06111007904",
+      "name": "Census Tract 79.04, Ventura, CA",
+      "pop_total": 5313,
+      "elderly_65_plus": 745,
+      "disability_pop": 538,
+      "disability_universe": 5298,
+      "occupied_households": 1596,
+      "zero_vehicle_households": 34
+    },
+    "06111008001": {
+      "geoid": "06111008001",
+      "name": "Census Tract 80.01, Ventura, CA",
+      "pop_total": 3257,
+      "elderly_65_plus": 454,
+      "disability_pop": 392,
+      "disability_universe": 3257,
+      "occupied_households": 967,
+      "zero_vehicle_households": 7
+    },
+    "06111008002": {
+      "geoid": "06111008002",
+      "name": "Census Tract 80.02, Ventura, CA",
+      "pop_total": 4697,
+      "elderly_65_plus": 839,
+      "disability_pop": 687,
+      "disability_universe": 4696,
+      "occupied_households": 1739,
+      "zero_vehicle_households": 78
+    },
+    "06111008004": {
+      "geoid": "06111008004",
+      "name": "Census Tract 80.04, Ventura, CA",
+      "pop_total": 5003,
+      "elderly_65_plus": 759,
+      "disability_pop": 498,
+      "disability_universe": 5001,
+      "occupied_households": 1544,
+      "zero_vehicle_households": 23
+    },
+    "06111008005": {
+      "geoid": "06111008005",
+      "name": "Census Tract 80.05, Ventura, CA",
+      "pop_total": 2817,
+      "elderly_65_plus": 314,
+      "disability_pop": 359,
+      "disability_universe": 2812,
+      "occupied_households": 771,
+      "zero_vehicle_households": 13
+    },
+    "06111008101": {
+      "geoid": "06111008101",
+      "name": "Census Tract 81.01, Ventura, CA",
+      "pop_total": 3186,
+      "elderly_65_plus": 650,
+      "disability_pop": 469,
+      "disability_universe": 3174,
+      "occupied_households": 1119,
+      "zero_vehicle_households": 0
+    },
+    "06111008201": {
+      "geoid": "06111008201",
+      "name": "Census Tract 82.01, Ventura, CA",
+      "pop_total": 5612,
+      "elderly_65_plus": 878,
+      "disability_pop": 699,
+      "disability_universe": 5597,
+      "occupied_households": 1683,
+      "zero_vehicle_households": 191
+    },
+    "06111008202": {
+      "geoid": "06111008202",
+      "name": "Census Tract 82.02, Ventura, CA",
+      "pop_total": 3855,
+      "elderly_65_plus": 586,
+      "disability_pop": 383,
+      "disability_universe": 3855,
+      "occupied_households": 1313,
+      "zero_vehicle_households": 34
+    },
+    "06111008302": {
+      "geoid": "06111008302",
+      "name": "Census Tract 83.02, Ventura, CA",
+      "pop_total": 5092,
+      "elderly_65_plus": 978,
+      "disability_pop": 701,
+      "disability_universe": 5087,
+      "occupied_households": 1966,
+      "zero_vehicle_households": 99
+    },
+    "06111008303": {
+      "geoid": "06111008303",
+      "name": "Census Tract 83.03, Ventura, CA",
+      "pop_total": 4393,
+      "elderly_65_plus": 891,
+      "disability_pop": 620,
+      "disability_universe": 4275,
+      "occupied_households": 1558,
+      "zero_vehicle_households": 86
+    },
+    "06111008304": {
+      "geoid": "06111008304",
+      "name": "Census Tract 83.04, Ventura, CA",
+      "pop_total": 4942,
+      "elderly_65_plus": 871,
+      "disability_pop": 574,
+      "disability_universe": 4942,
+      "occupied_households": 2001,
+      "zero_vehicle_households": 27
+    },
+    "06111008307": {
+      "geoid": "06111008307",
+      "name": "Census Tract 83.07, Ventura, CA",
+      "pop_total": 3284,
+      "elderly_65_plus": 483,
+      "disability_pop": 340,
+      "disability_universe": 3242,
+      "occupied_households": 1425,
+      "zero_vehicle_households": 9
+    },
+    "06111008308": {
+      "geoid": "06111008308",
+      "name": "Census Tract 83.08, Ventura, CA",
+      "pop_total": 4347,
+      "elderly_65_plus": 753,
+      "disability_pop": 316,
+      "disability_universe": 4347,
+      "occupied_households": 1479,
+      "zero_vehicle_households": 8
+    },
+    "06111008401": {
+      "geoid": "06111008401",
+      "name": "Census Tract 84.01, Ventura, CA",
+      "pop_total": 5639,
+      "elderly_65_plus": 1124,
+      "disability_pop": 800,
+      "disability_universe": 5629,
+      "occupied_households": 2026,
+      "zero_vehicle_households": 51
+    },
+    "06111008402": {
+      "geoid": "06111008402",
+      "name": "Census Tract 84.02, Ventura, CA",
+      "pop_total": 5211,
+      "elderly_65_plus": 881,
+      "disability_pop": 449,
+      "disability_universe": 5211,
+      "occupied_households": 1724,
+      "zero_vehicle_households": 47
+    },
+    "06111008501": {
+      "geoid": "06111008501",
+      "name": "Census Tract 85.01, Ventura, CA",
+      "pop_total": 5178,
+      "elderly_65_plus": 1266,
+      "disability_pop": 706,
+      "disability_universe": 5178,
+      "occupied_households": 1990,
+      "zero_vehicle_households": 0
+    },
+    "06111008502": {
+      "geoid": "06111008502",
+      "name": "Census Tract 85.02, Ventura, CA",
+      "pop_total": 3578,
+      "elderly_65_plus": 473,
+      "disability_pop": 360,
+      "disability_universe": 3578,
+      "occupied_households": 1375,
+      "zero_vehicle_households": 43
+    }
+  }
+}
