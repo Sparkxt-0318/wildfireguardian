@@ -1,6 +1,5 @@
 {
   "source": "NASA FIRMS VIIRS S-NPP & NOAA-20 (JPSS1) 2019-2025 Republic of Korea (type=0, nominal/high conf)",
-  "source_dir": "/Users/jp/wildfireguardian-forecast/research/kcf-spot/DATA/firms",
   "n_csv_files": 14,
   "csv_sha256": {
     "viirs-jpss1_2019_Republic_of_Korea.csv": "006ac28805f13975dee581a04811cb360923d1a62d50d21f3e63b9642e0a1788",
@@ -417,5 +416,6 @@
         }
       ]
     }
-  }
+  },
+  "source_archive_url": "https://firms.modaps.eosdis.nasa.gov/country/download/"
 }

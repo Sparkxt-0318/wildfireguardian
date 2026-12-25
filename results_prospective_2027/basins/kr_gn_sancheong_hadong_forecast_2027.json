@@ -1,7 +1,7 @@
 {
   "protocol_version": "SW4_PROSPECTIVE_2027_V1.0",
-  "generated_utc": "2026-12-25T12:48:37Z",
-  "disclaimer": "Pre-registered conditional hazard-evacuation model scenario grounded in real 2016-2026 ERA5 meteorology, 30 m Copernicus DEM, real OSM road topology, and real demographics (with KOSIS pending flags where noted). Does not predict exact 2027 ignition dates or claim lives saved.",
+  "generated_utc": "2026-12-25T13:36:49Z",
+  "disclaimer": "Pre-registered conditional hazard-evacuation model scenario grounded in real 2016-2026 ERA5 meteorology, 30 m Copernicus DEM, real OSM road topology, and real demographics (with KOSIS pending flags where noted). Does not predict exact 2027 ignition dates or claim real-world fatality reductions.",
   "basin_id": "kr_gn_sancheong_hadong",
   "country": "KR",
   "region": "Gyeongnam (Jirisan Foothills)",
@@ -26,7 +26,7 @@
     "risk_score_0_100": 64.65,
     "p_severe_evac_2027": 0.7456,
     "rank_within_country": 2,
-    "rank_overall": 3,
+    "rank_overall": 4,
     "pillar_scores": {
       "dryness": 0.3238,
       "wind": 0.7209,
@@ -231,7 +231,7 @@
     "c4_amr_s3_peak_queue_veh": 2124.25,
     "c4_amr_s4_peak_queue_veh": 2124.25,
     "glift_common_cause_stranding_alerts": 35,
-    "wall_s": 36.34
+    "wall_s": 32.8
   },
   "escape_margin_regimes": {
     "n_feasible_origins": 35,
@@ -258,15 +258,18 @@
       "road_name": "Unnamed_unclassified_E365",
       "road_class": "unclassified",
       "osm_way_ids": [
-        132304520
+        751427609
       ],
       "graph_edge_ids": [
+        1138
+      ],
+      "contracted_edge_ids": [
         365
       ],
-      "lat": 35.230114,
-      "lon": 127.914995,
-      "edge_capacity_vps": 0.34,
-      "edge_capacity_vph": 1224.0,
+      "lat": 35.234233,
+      "lon": 127.882662,
+      "edge_capacity_vps": 0.25,
+      "edge_capacity_vph": 900.0,
       "cut_capacity_veh": 1590.0,
       "cut_share": 0.3425,
       "n_cut_arcs": 106,
@@ -280,13 +283,33 @@
       "road_name": "Unnamed_residential_E1170",
       "road_class": "residential",
       "osm_way_ids": [
-        756226806
+        1219422755,
+        132304533,
+        1219422754,
+        1436173204,
+        1219418319,
+        1219418320,
+        1219418323
       ],
       "graph_edge_ids": [
+        459,
+        457,
+        455,
+        453,
+        2175,
+        2173,
+        2649,
+        2181,
+        2179,
+        2177,
+        2165,
+        2167
+      ],
+      "contracted_edge_ids": [
         1170
       ],
-      "lat": 35.308151,
-      "lon": 127.832246,
+      "lat": 35.300057,
+      "lon": 127.935072,
       "edge_capacity_vps": 0.24,
       "edge_capacity_vph": 864.0,
       "cut_capacity_veh": 1526.4,
@@ -302,13 +325,16 @@
       "road_name": "Unnamed_residential_E604",
       "road_class": "residential",
       "osm_way_ids": [
-        475301315
+        1181523010
       ],
       "graph_edge_ids": [
+        1996
+      ],
+      "contracted_edge_ids": [
         604
       ],
-      "lat": 35.277734,
-      "lon": 127.839098,
+      "lat": 35.259332,
+      "lon": 127.782868,
       "edge_capacity_vps": 0.24,
       "edge_capacity_vph": 864.0,
       "cut_capacity_veh": 1526.4,
@@ -368,7 +394,7 @@
         "min_rescue_margin_min": 2.63,
         "van_entrapments": 0,
         "independent_cert_ok": true,
-        "solve_wall_s": 2.311
+        "solve_wall_s": 2.188
       },
       "F_4": {
         "n_vans": 4,
@@ -382,7 +408,7 @@
         "min_rescue_margin_min": 3.9,
         "van_entrapments": 0,
         "independent_cert_ok": true,
-        "solve_wall_s": 5.139
+        "solve_wall_s": 4.898
       },
       "F_8": {
         "n_vans": 8,
@@ -396,7 +422,7 @@
         "min_rescue_margin_min": 3.97,
         "van_entrapments": 0,
         "independent_cert_ok": true,
-        "solve_wall_s": 4.579
+        "solve_wall_s": 4.262
       }
     },
     "pnr_abort_safety_F4": {

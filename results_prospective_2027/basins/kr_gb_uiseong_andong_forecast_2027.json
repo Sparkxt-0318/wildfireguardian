@@ -1,7 +1,7 @@
 {
   "protocol_version": "SW4_PROSPECTIVE_2027_V1.0",
-  "generated_utc": "2026-12-25T12:46:44Z",
-  "disclaimer": "Pre-registered conditional hazard-evacuation model scenario grounded in real 2016-2026 ERA5 meteorology, 30 m Copernicus DEM, real OSM road topology, and real demographics (with KOSIS pending flags where noted). Does not predict exact 2027 ignition dates or claim lives saved.",
+  "generated_utc": "2026-12-25T13:34:57Z",
+  "disclaimer": "Pre-registered conditional hazard-evacuation model scenario grounded in real 2016-2026 ERA5 meteorology, 30 m Copernicus DEM, real OSM road topology, and real demographics (with KOSIS pending flags where noted). Does not predict exact 2027 ignition dates or claim real-world fatality reductions.",
   "basin_id": "kr_gb_uiseong_andong",
   "country": "KR",
   "region": "Gyeongbuk (Inland Mountain)",
@@ -231,7 +231,7 @@
     "c4_amr_s3_peak_queue_veh": 4560.43,
     "c4_amr_s4_peak_queue_veh": 4560.43,
     "glift_common_cause_stranding_alerts": 84,
-    "wall_s": 91.66
+    "wall_s": 90.7
   },
   "escape_margin_regimes": {
     "n_feasible_origins": 84,
@@ -258,21 +258,19 @@
       "road_name": "마지1길",
       "road_class": "residential",
       "osm_way_ids": [
-        32003742,
-        664074671
+        664074671,
+        32003741
       ],
       "graph_edge_ids": [
-        4870,
-        4871,
-        4872,
-        4873,
-        4874,
-        4875,
-        4876,
-        4877
+        4811,
+        4809,
+        24531
       ],
-      "lat": 36.543767,
-      "lon": 128.711321,
+      "contracted_edge_ids": [
+        3220
+      ],
+      "lat": 36.548477,
+      "lon": 128.711371,
       "edge_capacity_vps": 0.24,
       "edge_capacity_vph": 864.0,
       "cut_capacity_veh": 2505.6,
@@ -324,7 +322,7 @@
         "min_rescue_margin_min": 5.9,
         "van_entrapments": 0,
         "independent_cert_ok": true,
-        "solve_wall_s": 3.501
+        "solve_wall_s": 3.397
       },
       "F_4": {
         "n_vans": 4,
@@ -338,7 +336,7 @@
         "min_rescue_margin_min": 5.07,
         "van_entrapments": 0,
         "independent_cert_ok": true,
-        "solve_wall_s": 5.174
+        "solve_wall_s": 4.937
       },
       "F_8": {
         "n_vans": 8,
@@ -352,7 +350,7 @@
         "min_rescue_margin_min": 1.1,
         "van_entrapments": 0,
         "independent_cert_ok": true,
-        "solve_wall_s": 11.156
+        "solve_wall_s": 10.694
       }
     },
     "pnr_abort_safety_F4": {

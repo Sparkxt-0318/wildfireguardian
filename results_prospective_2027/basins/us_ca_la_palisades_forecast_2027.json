@@ -1,7 +1,7 @@
 {
   "protocol_version": "SW4_PROSPECTIVE_2027_V1.0",
-  "generated_utc": "2026-12-25T12:41:58Z",
-  "disclaimer": "Pre-registered conditional hazard-evacuation model scenario grounded in real 2016-2026 ERA5 meteorology, 30 m Copernicus DEM, real OSM road topology, and real demographics (with KOSIS pending flags where noted). Does not predict exact 2027 ignition dates or claim lives saved.",
+  "generated_utc": "2026-12-25T13:30:17Z",
+  "disclaimer": "Pre-registered conditional hazard-evacuation model scenario grounded in real 2016-2026 ERA5 meteorology, 30 m Copernicus DEM, real OSM road topology, and real demographics (with KOSIS pending flags where noted). Does not predict exact 2027 ignition dates or claim real-world fatality reductions.",
   "basin_id": "us_ca_la_palisades",
   "country": "US",
   "region": "California (Santa Monica Mtns)",
@@ -23,14 +23,14 @@
     "country": "US",
     "region": "California (Santa Monica Mtns)",
     "display_name": "Los Angeles / Pacific Palisades-Malibu Santa Monica Mtns (CA)",
-    "risk_score_0_100": 54.3,
-    "p_severe_evac_2027": 0.5487,
+    "risk_score_0_100": 55.59,
+    "p_severe_evac_2027": 0.5757,
     "rank_within_country": 5,
     "rank_overall": 9,
     "pillar_scores": {
       "dryness": 0.2983,
       "wind": 0.5053,
-      "history": 0.8928,
+      "history": 0.9786,
       "terrain_fuel": 0.5282,
       "evac_exposure": 0.6449
     },
@@ -134,19 +134,19 @@
       }
     },
     "history": {
-      "source": "NIFC Operational Data Archives (2018, 2019, 2022-2025) ArcGIS REST",
+      "source": "CAL FIRE FRAP California_Historic_Fire_Perimeters (2018-2025) ArcGIS REST",
       "radius_km": 50.0,
-      "years_covered": "2018-2025 (NIFC REST)",
-      "n_incidents_or_clusters": 24,
-      "cumulative_area_ha_or_frp_mw": 82989.3,
+      "years_covered": "2018-2025 (CAL FIRE FRAP)",
+      "n_incidents_or_clusters": 64,
+      "cumulative_area_ha_or_frp_mw": 128587.8,
       "nearest_event_km": 0.0,
       "history_metric_type": "nifc_perimeters",
       "notable_events": [
-        "WOOLSEY (2018, 40074 ha)",
-        "PALISADES (2025, 9596 ha)",
-        "EATON (2025, 5674 ha)",
-        "MARIA (2019, 4849 ha)",
-        "HUGHES (2025, 4331 ha)"
+        "BOBCAT (2020, 46943 ha)",
+        "WOOLSEY (2018, 36240 ha)",
+        "PALISADES (2025, 9489 ha)",
+        "MOUNTAIN (2024, 8054 ha)",
+        "EATON (2025, 5688 ha)"
       ]
     },
     "terrain_fuel": {
@@ -231,7 +231,7 @@
     "c4_amr_s3_peak_queue_veh": 10260.62,
     "c4_amr_s4_peak_queue_veh": 10260.62,
     "glift_common_cause_stranding_alerts": 634,
-    "wall_s": 196.06
+    "wall_s": 181.67
   },
   "escape_margin_regimes": {
     "n_feasible_origins": 634,
@@ -258,22 +258,19 @@
       "road_name": "Malibu Road",
       "road_class": "residential",
       "osm_way_ids": [
-        13452810,
-        226951102,
-        691585024
+        13452810
       ],
       "graph_edge_ids": [
-        13504,
-        13505,
-        13506,
-        13507,
         13508,
-        13509,
         13510,
-        13511
+        13512,
+        13514
       ],
-      "lat": 34.032366,
-      "lon": -118.708285,
+      "contracted_edge_ids": [
+        12361
+      ],
+      "lat": 34.032128,
+      "lon": -118.698032,
       "edge_capacity_vps": 0.24,
       "edge_capacity_vph": 864.0,
       "cut_capacity_veh": 1728.0,
@@ -289,22 +286,16 @@
       "road_name": "Park Entrada",
       "road_class": "residential",
       "osm_way_ids": [
-        13375037,
-        961569521,
-        1040755779
+        13375037
       ],
       "graph_edge_ids": [
-        6873,
-        6874,
-        29948,
-        29949,
-        29950,
-        29951,
-        29952,
-        29953
+        6873
       ],
-      "lat": 34.143933,
-      "lon": -118.656695,
+      "contracted_edge_ids": [
+        2758
+      ],
+      "lat": 34.141482,
+      "lon": -118.653938,
       "edge_capacity_vps": 0.24,
       "edge_capacity_vph": 864.0,
       "cut_capacity_veh": 1324.8,
@@ -320,27 +311,21 @@
       "road_name": "Mulholland Highway",
       "road_class": "secondary",
       "osm_way_ids": [
-        13329768,
-        42792410,
-        42792411,
-        73333884,
-        73333890,
-        73372771,
-        170629240,
-        170629243
+        358726660,
+        1368963846,
+        1368963847
       ],
       "graph_edge_ids": [
-        3923,
-        3924,
-        3925,
-        3926,
-        3927,
-        3928,
-        3929,
-        3930
+        33385,
+        33387,
+        20906,
+        20908
       ],
-      "lat": 34.128011,
-      "lon": -118.656634,
+      "contracted_edge_ids": [
+        12469
+      ],
+      "lat": 34.103909,
+      "lon": -118.66051,
       "edge_capacity_vps": 0.6,
       "edge_capacity_vph": 2160.0,
       "cut_capacity_veh": 1008.0,
@@ -356,22 +341,17 @@
       "road_name": "Cerrillos Drive",
       "road_class": "residential",
       "osm_way_ids": [
-        13385678,
-        13385680,
-        136967336
+        13385680
       ],
       "graph_edge_ids": [
-        7964,
-        7965,
         7966,
-        7967,
-        7968,
-        7969,
-        7970,
-        7971
+        7968
       ],
-      "lat": 34.154423,
-      "lon": -118.612701,
+      "contracted_edge_ids": [
+        12649
+      ],
+      "lat": 34.152047,
+      "lon": -118.611995,
       "edge_capacity_vps": 0.24,
       "edge_capacity_vph": 864.0,
       "cut_capacity_veh": 57.6,
@@ -390,13 +370,13 @@
         176239134
       ],
       "graph_edge_ids": [
-        19460,
-        19461,
-        19462,
-        19463
+        19460
       ],
-      "lat": 34.149583,
-      "lon": -118.614043,
+      "contracted_edge_ids": [
+        8006
+      ],
+      "lat": 34.149339,
+      "lon": -118.61341,
       "edge_capacity_vps": 0.24,
       "edge_capacity_vph": 864.0,
       "cut_capacity_veh": 57.6,
@@ -440,7 +420,7 @@
         "min_rescue_margin_min": 10.12,
         "van_entrapments": 0,
         "independent_cert_ok": true,
-        "solve_wall_s": 4.079
+        "solve_wall_s": 3.816
       },
       "F_4": {
         "n_vans": 4,
@@ -454,7 +434,7 @@
         "min_rescue_margin_min": 0.28,
         "van_entrapments": 0,
         "independent_cert_ok": true,
-        "solve_wall_s": 6.78
+        "solve_wall_s": 6.574
       },
       "F_8": {
         "n_vans": 8,
@@ -468,7 +448,7 @@
         "min_rescue_margin_min": 2.57,
         "van_entrapments": 0,
         "independent_cert_ok": true,
-        "solve_wall_s": 10.93
+        "solve_wall_s": 10.708
       }
     },
     "pnr_abort_safety_F4": {

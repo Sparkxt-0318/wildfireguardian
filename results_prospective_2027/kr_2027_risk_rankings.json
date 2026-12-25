@@ -1,6 +1,6 @@
 {
   "protocol_version": "SW4_PROSPECTIVE_2027_V1.0",
-  "generated_utc": "2026-12-25T12:53:31Z",
+  "generated_utc": "2026-12-25T13:37:46Z",
   "country": "KR",
   "n_basins": 6,
   "rankings": [
@@ -170,7 +170,7 @@
       "risk_score_0_100": 64.65,
       "p_severe_evac_2027": 0.7456,
       "rank_within_country": 2,
-      "rank_overall": 3,
+      "rank_overall": 4,
       "pillar_scores": {
         "dryness": 0.3238,
         "wind": 0.7209,

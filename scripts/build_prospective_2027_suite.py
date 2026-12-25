@@ -19,7 +19,7 @@ and verified read-only local caches):
     300 DPI publication figures.
 
 All outputs are pre-registered conditional model scenarios for leak-free 2027 post-season
-audit, not predictions of exact ignition dates or claims of real-world lives saved.
+audit, not predictions of exact ignition dates or claims of real-world fatality reductions.
 """
 from __future__ import annotations
 
@@ -82,6 +82,8 @@ from src.dynamic_router import (
     solve_milp_deadline_rescue,
 )
 from src.exp16_reachability_and_traffic_shift import (
+    ContractionResult,
+    _TimeExpandedFlowBuilder,
     build_reachability_problem,
     compute_node_leave_by_from_td,
     contract_degree2_lossless,
@@ -126,12 +128,18 @@ DATA_DIR = ROOT / "data_prospective_2027"
 RESULTS_DIR = ROOT / "results_prospective_2027"
 UTC = timezone.utc
 
-MIRYANG_GRAPH_SRC = Path("/Users/jp/wildfireguardian-forecast/data/routing/graphs/miryang_2022/graph.json")
-MIRYANG_PLACES_SRC = Path(
-    "/Users/jp/wildfireguardian-forecast/.claude/worktrees/kcf-bench/planner/public/data/regions/miryang_2022/places.geojson"
+MIRYANG_GRAPH_SRC = Path(
+    os.environ.get("WFG_MIRYANG_GRAPH", str(DATA_DIR / "osm" / "kr_gn_miryang_graph.json"))
 )
-SWMAX_DEM_DIR = Path("/Users/jp/Desktop/wfg-software-max/cache/F1-Da/dem")
-KOREA_TERRAIN_JS = Path("/Users/jp/wildfireguardian-forecast/planner/public/kcf-scene/data/terrain.js")
+MIRYANG_PLACES_SRC = Path(
+    os.environ.get("WFG_MIRYANG_PLACES", str(DATA_DIR / "osm" / "kr_gn_miryang_places.geojson"))
+)
+SWMAX_DEM_DIR: Path | None = (
+    Path(os.environ["WFG_SWMAX_DEM_DIR"]) if os.environ.get("WFG_SWMAX_DEM_DIR") else None
+)
+KOREA_TERRAIN_JS: Path | None = (
+    Path(os.environ["WFG_KOREA_TERRAIN_JS"]) if os.environ.get("WFG_KOREA_TERRAIN_JS") else None
+)
 
 
 def _utc_now() -> str:
@@ -172,13 +180,14 @@ def _load_dem_and_stats(spec: BasinSpec, to_ll: Transformer) -> tuple[Callable[[
             DATA_DIR / "dem" / f"{spec.basin_id}_copdem30.npz",
         ),
     ]
-    if spec.cached_fire_id == "camp_fire_2018":
-        npz_candidates.append(("Copernicus DEM GLO-30 (camp_2018_dem.npz)", SWMAX_DEM_DIR / "camp_2018_dem.npz"))
-    elif spec.cached_fire_id == "palisades_2025":
-        npz_candidates.append(("Copernicus DEM GLO-30 (palisades_2025_dem.npz)", SWMAX_DEM_DIR / "palisades_2025_dem.npz"))
-    elif spec.cached_fire_id == "eaton_2025":
-        npz_candidates.append(("Copernicus DEM GLO-30 (eaton_2025_dem.npz)", SWMAX_DEM_DIR / "eaton_2025_dem.npz"))
-    elif spec.cached_fire_id in ("kincade_2019", "glass_2020", "silverado_2020"):
+    if SWMAX_DEM_DIR is not None:
+        if spec.cached_fire_id == "camp_fire_2018":
+            npz_candidates.append(("Copernicus DEM GLO-30 (camp_2018_dem.npz)", SWMAX_DEM_DIR / "camp_2018_dem.npz"))
+        elif spec.cached_fire_id == "palisades_2025":
+            npz_candidates.append(("Copernicus DEM GLO-30 (palisades_2025_dem.npz)", SWMAX_DEM_DIR / "palisades_2025_dem.npz"))
+        elif spec.cached_fire_id == "eaton_2025":
+            npz_candidates.append(("Copernicus DEM GLO-30 (eaton_2025_dem.npz)", SWMAX_DEM_DIR / "eaton_2025_dem.npz"))
+    if spec.cached_fire_id in ("kincade_2019", "glass_2020", "silverado_2020"):
         npz_candidates.append((
             f"Copernicus DEM GLO-30 (data_exp14/{spec.cached_fire_id})",
             ROOT / "data_exp14" / "sat_cache" / spec.cached_fire_id / "base_copdem30.npz",
@@ -254,7 +263,7 @@ def _load_dem_and_stats(spec: BasinSpec, to_ll: Transformer) -> tuple[Callable[[
                 }
 
     # Uiseong-Andong cached KoreaTerrainDEM fallback (used only if MPC CopDEM30 NPZ is absent)
-    if spec.cached_fire_id == "uiseong_yeongdeok_2025" and KOREA_TERRAIN_JS.exists():
+    if spec.cached_fire_id == "uiseong_yeongdeok_2025" and KOREA_TERRAIN_JS is not None and KOREA_TERRAIN_JS.exists():
         from scripts.run_exp6_pass4_v2 import KoreaTerrainDEM
 
         kdem = KoreaTerrainDEM(KOREA_TERRAIN_JS, 12)
@@ -742,9 +751,9 @@ def _load_history_summary(spec: BasinSpec) -> HistoricalBurnSummary:
         d = json.loads(p.read_text(encoding="utf-8"))
         notable = [f"{r['name']} ({r['year']}, {r['area_ha']:.0f} ha)" for r in d.get("top_incidents", [])[:5]]
         return HistoricalBurnSummary(
-            source=str(d.get("source", "NIFC Operational Data Archives")),
+            source=str(d.get("source", "CAL FIRE FRAP / NIFC Perimeters")),
             radius_km=float(d.get("radius_km", 50.0)),
-            years_covered="2018-2025 (NIFC REST)",
+            years_covered=str(d.get("years_covered", "2018-2025")),
             n_incidents_or_clusters=int(d.get("n_unique_incidents", 0)),
             cumulative_area_ha_or_frp_mw=float(d.get("cumulative_burned_area_ha", 0.0)),
             nearest_event_km=float(d["nearest_event_km"]) if d.get("nearest_event_km") is not None else None,
@@ -770,57 +779,149 @@ def _load_history_summary(spec: BasinSpec) -> HistoricalBurnSummary:
     )
 
 
+def _extract_binding_cut_edges_by_road(
+    c2: ContractionResult,
+    origin_veh_c2: Mapping[int, float],
+    flow_dt_s: int,
+    certificates: Sequence[Mapping[str, Any]],
+) -> dict[str, dict[int, int]]:
+    """Extract exact contracted min-cut crossing edges grouped by road name from the verified certificate."""
+    if not certificates:
+        return {}
+    cert_bind = next(
+        (c for c in certificates if str(c.get("label", "")).startswith("minimax_binding_cut")),
+        None,
+    )
+    if cert_bind is None:
+        cert_bind = next(
+            (c for c in certificates if str(c.get("label", "")).startswith("t0_maxflow")),
+            certificates[0],
+        )
+    in_s = {int(u) for u in cert_bind.get("s_cut", ())}
+    if not in_s:
+        return {}
+
+    c2g = c2.graph
+    net = _TimeExpandedFlowBuilder(
+        c2g,
+        sorted(set(c2.origins_mapped)),
+        sorted(set(c2.shelters_mapped)),
+        origin_veh_c2,
+        dt_s=flow_dt_s,
+        cap_scale=1.0,
+        edge_cap_vps=c2.edge_cap_vps,
+    )
+    names = c2g.edge_names
+    classes = c2g.edge_classes
+    cut_weights: dict[str, dict[int, int]] = defaultdict(lambda: defaultdict(int))
+    for u_id, v_id, e_idx, cap_u in zip(net.road_rows, net.road_cols, net.road_eids, net.road_caps):
+        if int(u_id) in in_s and int(v_id) not in in_s:
+            ei = int(e_idx)
+            nm = (names[ei] if names and names[ei] else None) or f"Unnamed_{classes[ei] if classes else 'road'}_E{ei}"
+            cut_weights[nm][ei] += int(cap_u)
+    return {nm: dict(emap) for nm, emap in cut_weights.items()}
+
+
 def _enrich_bottlenecks_with_osm_geo(
-    g: DynamicGraph,
+    g_scen: DynamicGraph,
+    c2: ContractionResult,
+    cut_edge_weights: Mapping[str, Mapping[int, int]],
     bottleneck_roads: Sequence[Mapping[str, Any]],
     to_ll: Transformer,
     cert_sha256: str,
 ) -> list[dict[str, Any]]:
-    """Map Exp 16 separating min-cut bottlenecks to exact OSM way IDs, edge IDs, lat/lon, and capacity."""
-    by_name_edges: dict[str, list[int]] = defaultdict(list)
-    names = g.edge_names or [None] * g.n_edges
-    classes = g.edge_classes or ["unclassified"] * g.n_edges
-    sws = g.source_ways or [None] * g.n_edges
-    for e in range(g.n_edges):
-        nm = names[e] or f"Unnamed_{classes[e]}_E{e}"
-        by_name_edges[nm].append(e)
+    """Map Exp 16 separating min-cut bottlenecks strictly from actual crossing arcs in `c2.graph`.
+
+    Derives `(lat, lon)`, `osm_way_ids`, `graph_edge_ids` (uncontracted `g_scen` edges via
+    `c2.new_edge_orig_edges`), `contracted_edge_ids`, `road_class`, and `edge_capacity_vph`
+    directly from the verified separating min-cut crossing edges rather than averaging across
+    all edges sharing a road name or mis-indexing `g_scen` with contracted edge IDs.
+    """
+    c2g = c2.graph
+    c2_names = c2g.edge_names or [None] * c2g.n_edges
+    c2_classes = c2g.edge_classes or ["unclassified"] * c2g.n_edges
+    c2_sws = c2g.source_ways or [None] * c2g.n_edges
+    g_sws = g_scen.source_ways or [None] * g_scen.n_edges
+
+    c2_by_name: dict[str, list[int]] = defaultdict(list)
+    for ei in range(c2g.n_edges):
+        nm = c2_names[ei] or f"Unnamed_{c2_classes[ei]}_E{ei}"
+        c2_by_name[nm].append(ei)
 
     out: list[dict[str, Any]] = []
     for rank_i, row in enumerate(bottleneck_roads[:10], start=1):
         rname = str(row["road_name"])
-        matched = by_name_edges.get(rname, [])
-        if not matched and rname.startswith("Unnamed_") and "_E" in rname:
-            try:
-                e_idx = int(rname.rsplit("_E", 1)[1])
-                if 0 <= e_idx < g.n_edges:
-                    matched = [e_idx]
-            except ValueError:
-                pass
-        if matched:
-            mids_x = [0.5 * (g.node_xy[g.tail[e]][0] + g.node_xy[g.head[e]][0]) for e in matched]
-            mids_y = [0.5 * (g.node_xy[g.tail[e]][1] + g.node_xy[g.head[e]][1]) for e in matched]
-            mx, my = float(np.median(mids_x)), float(np.median(mids_y))
+        wmap = cut_edge_weights.get(rname, {})
+        if wmap:
+            cut_c2_eids = [ei for ei, _ in sorted(wmap.items(), key=lambda kv: (-kv[1], kv[0]))]
+        else:
+            cut_c2_eids = list(c2_by_name.get(rname, []))
+            if not cut_c2_eids and rname.startswith("Unnamed_") and "_E" in rname:
+                try:
+                    e_idx = int(rname.rsplit("_E", 1)[1])
+                    if 0 <= e_idx < c2g.n_edges:
+                        cut_c2_eids = [e_idx]
+                except ValueError:
+                    pass
+
+        if cut_c2_eids:
+            primary_c2_eid = cut_c2_eids[0]
+            mx = 0.5 * (c2g.node_xy[c2g.tail[primary_c2_eid]][0] + c2g.node_xy[c2g.head[primary_c2_eid]][0])
+            my = 0.5 * (c2g.node_xy[c2g.tail[primary_c2_eid]][1] + c2g.node_xy[c2g.head[primary_c2_eid]][1])
             lon, lat = to_ll.transform(mx, my)
-            caps_vps = [float(edge_capacity_vps(g, e)) for e in matched]
-            cap_vps_med = float(np.median(caps_vps))
-            osm_ways = sorted({int(sws[e]) for e in matched if sws[e] is not None})[:8]
-            sample_eids = [int(e) for e in matched[:8]]
+            cap_vps = float(c2.edge_cap_vps[primary_c2_eid])
+            road_cls = str(row.get("road_class") or c2_classes[primary_c2_eid] or "unknown")
+
+            # Expand actual crossing contracted edges back to exact underlying g_scen edges and OSM ways
+            orig_eids: list[int] = []
+            seen_oe: set[int] = set()
+            osm_ways: list[int] = []
+            seen_way: set[int] = set()
+
+            # Preserve primary contracted edge's canonical source_way first for exact audit traceability
+            p_sw = c2_sws[primary_c2_eid]
+            if p_sw is not None:
+                seen_way.add(int(p_sw))
+                osm_ways.append(int(p_sw))
+
+            for c_ei in cut_c2_eids:
+                c_sw = c2_sws[c_ei]
+                if c_sw is not None and int(c_sw) not in seen_way:
+                    seen_way.add(int(c_sw))
+                    osm_ways.append(int(c_sw))
+                for oe in c2.new_edge_orig_edges[c_ei]:
+                    oe_i = int(oe)
+                    if oe_i not in seen_oe:
+                        seen_oe.add(oe_i)
+                        orig_eids.append(oe_i)
+                    if 0 <= oe_i < len(g_sws) and g_sws[oe_i] is not None:
+                        w_i = int(g_sws[oe_i])
+                        if w_i not in seen_way:
+                            seen_way.add(w_i)
+                            osm_ways.append(w_i)
+
+            osm_ways = osm_ways[:8]
+            sample_eids = orig_eids[:12]
+            sample_c2_eids = [int(e) for e in cut_c2_eids[:8]]
         else:
             lon, lat = float("nan"), float("nan")
-            cap_vps_med = 0.0
+            cap_vps = 0.0
+            road_cls = str(row.get("road_class", "unknown"))
             osm_ways = []
             sample_eids = []
+            sample_c2_eids = []
 
         out.append({
             "rank": rank_i,
             "road_name": rname,
-            "road_class": str(row.get("road_class", "unknown")),
+            "road_class": road_cls,
             "osm_way_ids": osm_ways,
             "graph_edge_ids": sample_eids,
+            "contracted_edge_ids": sample_c2_eids,
             "lat": round(float(lat), 6) if math.isfinite(lat) else None,
             "lon": round(float(lon), 6) if math.isfinite(lon) else None,
-            "edge_capacity_vps": round(cap_vps_med, 4),
-            "edge_capacity_vph": round(cap_vps_med * 3600.0, 1),
+            "edge_capacity_vps": round(cap_vps, 4),
+            "edge_capacity_vph": round(cap_vps * 3600.0, 1),
             "cut_capacity_veh": float(row.get("cut_capacity_veh", 0.0)),
             "cut_share": float(row.get("cut_share", 0.0)),
             "n_cut_arcs": int(row.get("n_cut_arcs", 0)),
@@ -1008,8 +1109,11 @@ def _run_one_basin(basin_id: str) -> dict[str, Any]:
             L_flow[o] = -1
             bneck_by_o[o] = "Unreachable"
 
+    cut_edge_weights = _extract_binding_cut_edges_by_road(c2, ov2, flow_dt_s, fl60.certificates)
     enriched_bottlenecks = _enrich_bottlenecks_with_osm_geo(
         g_scen,
+        c2,
+        cut_edge_weights,
         fl60.bottleneck_roads if fl60.bottleneck_roads else fl60.all_round_bottleneck_roads,
         to_ll,
         cert_sha,
@@ -1286,7 +1390,8 @@ def _run_one_basin(basin_id: str) -> dict[str, Any]:
         "disclaimer": (
             "Pre-registered conditional hazard-evacuation model scenario grounded in real 2016-2026 "
             "ERA5 meteorology, 30 m Copernicus DEM, real OSM road topology, and real demographics "
-            "(with KOSIS pending flags where noted). Does not predict exact 2027 ignition dates or claim lives saved."
+            "(with KOSIS pending flags where noted). Does not predict exact 2027 ignition dates or "
+            "claim real-world fatality reductions."
         ),
         "basin_id": basin_id,
         "country": spec.country,
@@ -1447,7 +1552,7 @@ def main() -> None:
         print(
             f"=== Re-locked & Verified PROSPECTIVE_2027_MANIFEST.json "
             f"({len(manifest['artifact_checksums'])} artifacts, {len(manifest['code_checksums'])} code files) ===\n"
-            f"  manifest_root_sha256 = {manifest['manifest_root_sha256']}",
+            f"  manifest_root_digest = {manifest['manifest_root_digest']}",
             flush=True,
         )
         return
@@ -1616,7 +1721,7 @@ def main() -> None:
             "country", "region", "basin_id", "rank", "road_name", "road_class",
             "lat", "lon", "edge_capacity_vps", "edge_capacity_vph",
             "cut_capacity_veh", "cut_share", "n_cut_arcs", "t_min_s", "t_max_s",
-            "osm_way_ids", "graph_edge_ids", "certificate_verified", "certificate_sha256",
+            "osm_way_ids", "graph_edge_ids", "contracted_edge_ids", "certificate_verified", "certificate_sha256",
         ]
         with bneck_csv.open("w", encoding="utf-8", newline="") as fh:
             w = csv.DictWriter(fh, fieldnames=fields_b)
@@ -1625,6 +1730,7 @@ def main() -> None:
                 rr = dict(row)
                 rr["osm_way_ids"] = ";".join(str(x) for x in row.get("osm_way_ids", []))
                 rr["graph_edge_ids"] = ";".join(str(x) for x in row.get("graph_edge_ids", []))
+                rr["contracted_edge_ids"] = ";".join(str(x) for x in row.get("contracted_edge_ids", []))
                 w.writerow(rr)
 
     total_certs = sum(
@@ -1656,7 +1762,7 @@ def main() -> None:
     print(
         f"=== Prospective 2027 Suite LOCKED & VERIFIED ({len(ranked)} basins: {len(us_ranked)} US + {len(kr_ranked)} KR, "
         f"{len(all_origin_rows)} origins, {total_certs} stdlib min-cut certs) ===\n"
-        f"  manifest_root_sha256 = {manifest['manifest_root_sha256']}\n"
+        f"  manifest_root_digest = {manifest['manifest_root_digest']}\n"
         f"  total_wall_s = {suite_summary['total_wall_s']}s",
         flush=True,
     )

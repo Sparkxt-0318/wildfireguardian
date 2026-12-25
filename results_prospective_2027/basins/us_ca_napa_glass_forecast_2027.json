@@ -1,7 +1,7 @@
 {
   "protocol_version": "SW4_PROSPECTIVE_2027_V1.0",
-  "generated_utc": "2026-12-25T12:44:43Z",
-  "disclaimer": "Pre-registered conditional hazard-evacuation model scenario grounded in real 2016-2026 ERA5 meteorology, 30 m Copernicus DEM, real OSM road topology, and real demographics (with KOSIS pending flags where noted). Does not predict exact 2027 ignition dates or claim lives saved.",
+  "generated_utc": "2026-12-25T13:32:57Z",
+  "disclaimer": "Pre-registered conditional hazard-evacuation model scenario grounded in real 2016-2026 ERA5 meteorology, 30 m Copernicus DEM, real OSM road topology, and real demographics (with KOSIS pending flags where noted). Does not predict exact 2027 ignition dates or claim real-world fatality reductions.",
   "basin_id": "us_ca_napa_glass",
   "country": "US",
   "region": "California (Napa-Sonoma)",
@@ -23,14 +23,14 @@
     "country": "US",
     "region": "California (Napa-Sonoma)",
     "display_name": "Napa-Sonoma / Calistoga-St. Helena-Santa Rosa (CA)",
-    "risk_score_0_100": 65.51,
-    "p_severe_evac_2027": 0.7592,
+    "risk_score_0_100": 65.91,
+    "p_severe_evac_2027": 0.7654,
     "rank_within_country": 1,
     "rank_overall": 2,
     "pillar_scores": {
       "dryness": 0.7248,
       "wind": 0.5264,
-      "history": 0.9732,
+      "history": 0.9998,
       "terrain_fuel": 0.4326,
       "evac_exposure": 0.6572
     },
@@ -134,19 +134,19 @@
       }
     },
     "history": {
-      "source": "NIFC Operational Data Archives (2018, 2019, 2022-2025) ArcGIS REST",
+      "source": "CAL FIRE FRAP California_Historic_Fire_Perimeters (2018-2025) ArcGIS REST",
       "radius_km": 50.0,
-      "years_covered": "2018-2025 (NIFC REST)",
-      "n_incidents_or_clusters": 36,
-      "cumulative_area_ha_or_frp_mw": 240971.9,
+      "years_covered": "2018-2025 (CAL FIRE FRAP)",
+      "n_incidents_or_clusters": 46,
+      "cumulative_area_ha_or_frp_mw": 248536.5,
       "nearest_event_km": 0.0,
       "history_metric_type": "nifc_perimeters",
       "notable_events": [
-        "MENDOCINO COMPLEX (2018, 103930 ha)",
-        "KEVIN WICHMAN @ 7/2/2018 (2018, 61187 ha)",
-        "COUNTY (2018, 36537 ha)",
-        "KINCADE (2019, 31465 ha)",
-        "PICKETT (2025, 2764 ha)"
+        "HENNESSEY (2020, 123572 ha)",
+        "COUNTY (2018, 36353 ha)",
+        "KINCADE (2019, 31469 ha)",
+        "GLASS (2020, 27310 ha)",
+        "WALBRIDGE (2020, 22342 ha)"
       ]
     },
     "terrain_fuel": {
@@ -231,7 +231,7 @@
     "c4_amr_s3_peak_queue_veh": 35030.56,
     "c4_amr_s4_peak_queue_veh": 35030.56,
     "glift_common_cause_stranding_alerts": 138,
-    "wall_s": 211.05
+    "wall_s": 204.27
   },
   "escape_margin_regimes": {
     "n_feasible_origins": 138,
@@ -259,25 +259,33 @@
       "road_class": "tertiary",
       "osm_way_ids": [
         29594976,
-        1451522514,
-        1451522515,
+        1451706037,
+        1451546903,
+        1451546902,
         1451522527,
         1451522528,
-        1452242480,
+        1451522514,
         1452242481
       ],
       "graph_edge_ids": [
-        9270,
-        9271,
-        9272,
-        9273,
-        9274,
-        9275,
-        9276,
-        9277
+        11810,
+        11812,
+        11814,
+        11816,
+        11792,
+        11754,
+        11756,
+        11758,
+        11760,
+        11762,
+        11764,
+        11766
       ],
-      "lat": 38.592326,
-      "lon": -122.773237,
+      "contracted_edge_ids": [
+        3128
+      ],
+      "lat": 38.594912,
+      "lon": -122.754174,
       "edge_capacity_vps": 0.34,
       "edge_capacity_vph": 1224.0,
       "cut_capacity_veh": 6079.2,
@@ -296,17 +304,14 @@
         29660477
       ],
       "graph_edge_ids": [
-        511,
-        512,
-        513,
         514,
-        515,
-        516,
-        517,
-        518
+        512
       ],
-      "lat": 38.421482,
-      "lon": -122.421353,
+      "contracted_edge_ids": [
+        1252
+      ],
+      "lat": 38.409223,
+      "lon": -122.430429,
       "edge_capacity_vps": 0.34,
       "edge_capacity_vph": 1224.0,
       "cut_capacity_veh": 6079.2,
@@ -322,27 +327,18 @@
       "road_name": "Calistoga Road",
       "road_class": "secondary",
       "osm_way_ids": [
-        27401686,
-        685284616,
-        727927300,
-        727927301,
-        732243224,
-        1078848308,
-        1095846769,
-        1532687539
+        1078848308
       ],
       "graph_edge_ids": [
-        9198,
-        9199,
-        9200,
-        9201,
-        9202,
-        9203,
-        10008,
-        10009
+        10753,
+        10783
       ],
-      "lat": 38.500055,
-      "lon": -122.653615,
+      "contracted_edge_ids": [
+        1050,
+        1052
+      ],
+      "lat": 38.503294,
+      "lon": -122.649952,
       "edge_capacity_vps": 0.6,
       "edge_capacity_vph": 2160.0,
       "cut_capacity_veh": 4320.0,
@@ -358,27 +354,32 @@
       "road_name": "Mark West Springs Road",
       "road_class": "secondary",
       "osm_way_ids": [
-        7715574,
         7715575,
-        7721519,
-        31781669,
-        430978067,
-        430978068,
         532812006,
-        535221811
+        430978068,
+        430978067,
+        1435819537
       ],
       "graph_edge_ids": [
-        8907,
-        8908,
-        8909,
-        8910,
-        8911,
-        8912,
-        8913,
-        8914
+        8922,
+        8920,
+        8918,
+        8916,
+        8914,
+        8923,
+        8925,
+        8927,
+        8929,
+        9881,
+        9883,
+        9836
       ],
-      "lat": 38.505182,
-      "lon": -122.732802,
+      "contracted_edge_ids": [
+        2361,
+        2481
+      ],
+      "lat": 38.52475,
+      "lon": -122.722405,
       "edge_capacity_vps": 0.6,
       "edge_capacity_vph": 2160.0,
       "cut_capacity_veh": 288.0,
@@ -397,17 +398,14 @@
         7699693
       ],
       "graph_edge_ids": [
-        8486,
-        8487,
-        8488,
-        8489,
-        8490,
-        8491,
-        8492,
-        8493
+        8516,
+        8518
       ],
-      "lat": 38.582719,
-      "lon": -122.639733,
+      "contracted_edge_ids": [
+        2312
+      ],
+      "lat": 38.579732,
+      "lon": -122.607933,
       "edge_capacity_vps": 0.25,
       "edge_capacity_vph": 900.0,
       "cut_capacity_veh": 60.0,
@@ -423,22 +421,19 @@
       "road_name": "Franz Valley Road",
       "road_class": "unclassified",
       "osm_way_ids": [
-        7713674,
-        314066406,
         314066407
       ],
       "graph_edge_ids": [
-        8826,
-        8827,
-        8828,
-        8829,
-        8830,
-        8831,
-        8832,
-        8833
+        9731,
+        9729,
+        9727,
+        9725
       ],
-      "lat": 38.592195,
-      "lon": -122.682339,
+      "contracted_edge_ids": [
+        2466
+      ],
+      "lat": 38.566236,
+      "lon": -122.686603,
       "edge_capacity_vps": 0.25,
       "edge_capacity_vph": 900.0,
       "cut_capacity_veh": 30.0,
@@ -474,7 +469,7 @@
         "min_rescue_margin_min": 3.37,
         "van_entrapments": 0,
         "independent_cert_ok": true,
-        "solve_wall_s": 2.643
+        "solve_wall_s": 2.574
       },
       "F_4": {
         "n_vans": 4,
@@ -488,7 +483,7 @@
         "min_rescue_margin_min": 8.38,
         "van_entrapments": 0,
         "independent_cert_ok": true,
-        "solve_wall_s": 4.352
+        "solve_wall_s": 4.418
       },
       "F_8": {
         "n_vans": 8,
@@ -502,7 +497,7 @@
         "min_rescue_margin_min": 0.98,
         "van_entrapments": 0,
         "independent_cert_ok": true,
-        "solve_wall_s": 6.964
+        "solve_wall_s": 7.097
       }
     },
     "pnr_abort_safety_F4": {

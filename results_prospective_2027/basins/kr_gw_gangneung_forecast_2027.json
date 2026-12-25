@@ -1,7 +1,7 @@
 {
   "protocol_version": "SW4_PROSPECTIVE_2027_V1.0",
-  "generated_utc": "2026-12-25T12:53:30Z",
-  "disclaimer": "Pre-registered conditional hazard-evacuation model scenario grounded in real 2016-2026 ERA5 meteorology, 30 m Copernicus DEM, real OSM road topology, and real demographics (with KOSIS pending flags where noted). Does not predict exact 2027 ignition dates or claim lives saved.",
+  "generated_utc": "2026-12-25T13:36:16Z",
+  "disclaimer": "Pre-registered conditional hazard-evacuation model scenario grounded in real 2016-2026 ERA5 meteorology, 30 m Copernicus DEM, real OSM road topology, and real demographics (with KOSIS pending flags where noted). Does not predict exact 2027 ignition dates or claim real-world fatality reductions.",
   "basin_id": "kr_gw_gangneung",
   "country": "KR",
   "region": "Gangwon (East Coast)",
@@ -231,7 +231,7 @@
     "c4_amr_s3_peak_queue_veh": 1346.47,
     "c4_amr_s4_peak_queue_veh": 1346.47,
     "glift_common_cause_stranding_alerts": 71,
-    "wall_s": 34.14
+    "wall_s": 35.05
   },
   "escape_margin_regimes": {
     "n_feasible_origins": 71,
@@ -258,15 +258,18 @@
       "road_name": "Unnamed_unclassified_E1200",
       "road_class": "unclassified",
       "osm_way_ids": [
-        582371181
+        1474207866
       ],
       "graph_edge_ids": [
+        2985
+      ],
+      "contracted_edge_ids": [
         1200
       ],
-      "lat": 37.783691,
-      "lon": 128.875747,
-      "edge_capacity_vps": 0.6,
-      "edge_capacity_vph": 2160.0,
+      "lat": 37.835015,
+      "lon": 128.859551,
+      "edge_capacity_vps": 0.25,
+      "edge_capacity_vph": 900.0,
       "cut_capacity_veh": 405.0,
       "cut_share": 1.0,
       "n_cut_arcs": 27,
@@ -316,7 +319,7 @@
         "min_rescue_margin_min": 2.73,
         "van_entrapments": 0,
         "independent_cert_ok": true,
-        "solve_wall_s": 1.738
+        "solve_wall_s": 1.827
       },
       "F_4": {
         "n_vans": 4,
@@ -330,7 +333,7 @@
         "min_rescue_margin_min": 2.77,
         "van_entrapments": 0,
         "independent_cert_ok": true,
-        "solve_wall_s": 2.908
+        "solve_wall_s": 3.017
       },
       "F_8": {
         "n_vans": 8,
@@ -344,7 +347,7 @@
         "min_rescue_margin_min": 3.13,
         "van_entrapments": 0,
         "independent_cert_ok": true,
-        "solve_wall_s": 2.776
+        "solve_wall_s": 2.645
       }
     },
     "pnr_abort_safety_F4": {

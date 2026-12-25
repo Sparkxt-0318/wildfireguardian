@@ -2,7 +2,7 @@
   "suite": "prospective_2027_us_kr",
   "gate_g0_real_data_only": true,
   "locked_2026_aircraft_zip_untouched": true,
-  "created_utc": "2026-12-25T12:26:24Z",
+  "created_utc": "2026-12-25T13:22:42Z",
   "n_sources": 55,
   "gated_or_missing_keys_logged_in_NEEDS_md": [
     "KOSIS_API_KEY / DATA_GO_KR_KEY (South Korea sub-municipal eup/myeon/dong demographics for Uljin, Gangneung, Miryang, Goseong-Sokcho, Sancheong-Hadong)",
@@ -142,16 +142,6 @@
       "n_days": 4007,
       "cached": true
     },
-    "usdm_fips_06037": {
-      "url": "https://usdmdataservices.unl.edu/api/CountyStatistics/GetDroughtSeverityStatisticsByAreaPercent?aoi=06037&startdate=1/1/2025&enddate=12/25/2026&statisticsType=1",
-      "local_path": "data_prospective_2027/usdm/usdm_county_06037_2025_2026.json",
-      "retrieved_utc": "2026-12-25T03:03:22Z",
-      "bytes": 37284,
-      "sha256": "03ddefe7d0037f1c7cd2d1f3fae6f42455c0e5e6aa1c92f7984149f07285525c",
-      "is_real_data": true,
-      "n_weeks": 104,
-      "cached": true
-    },
     "usdm_fips_06007": {
       "url": "https://usdmdataservices.unl.edu/api/CountyStatistics/GetDroughtSeverityStatisticsByAreaPercent?aoi=06007&startdate=1/1/2025&enddate=12/25/2026&statisticsType=1",
       "local_path": "data_prospective_2027/usdm/usdm_county_06007_2025_2026.json",
@@ -162,12 +152,12 @@
       "n_weeks": 104,
       "cached": true
     },
-    "usdm_fips_06059": {
-      "url": "https://usdmdataservices.unl.edu/api/CountyStatistics/GetDroughtSeverityStatisticsByAreaPercent?aoi=06059&startdate=1/1/2025&enddate=12/25/2026&statisticsType=1",
-      "local_path": "data_prospective_2027/usdm/usdm_county_06059_2025_2026.json",
-      "retrieved_utc": "2026-12-25T03:03:34Z",
-      "bytes": 36763,
-      "sha256": "dd8765c0e1b29bb28ea71c1c4b45e361bb4fea678ab73a2c063c47a9fce789d2",
+    "usdm_fips_06037": {
+      "url": "https://usdmdataservices.unl.edu/api/CountyStatistics/GetDroughtSeverityStatisticsByAreaPercent?aoi=06037&startdate=1/1/2025&enddate=12/25/2026&statisticsType=1",
+      "local_path": "data_prospective_2027/usdm/usdm_county_06037_2025_2026.json",
+      "retrieved_utc": "2026-12-25T03:03:22Z",
+      "bytes": 37284,
+      "sha256": "03ddefe7d0037f1c7cd2d1f3fae6f42455c0e5e6aa1c92f7984149f07285525c",
       "is_real_data": true,
       "n_weeks": 104,
       "cached": true
@@ -182,12 +172,12 @@
       "n_weeks": 104,
       "cached": true
     },
-    "usdm_fips_06097": {
-      "url": "https://usdmdataservices.unl.edu/api/CountyStatistics/GetDroughtSeverityStatisticsByAreaPercent?aoi=06097&startdate=1/1/2025&enddate=12/25/2026&statisticsType=1",
-      "local_path": "data_prospective_2027/usdm/usdm_county_06097_2025_2026.json",
-      "retrieved_utc": "2026-12-25T03:04:03Z",
-      "bytes": 36568,
-      "sha256": "1352abb0cc61b041dcc6eb1c7c06e40670c12cca9a2d728ad9868df5b86315fb",
+    "usdm_fips_06059": {
+      "url": "https://usdmdataservices.unl.edu/api/CountyStatistics/GetDroughtSeverityStatisticsByAreaPercent?aoi=06059&startdate=1/1/2025&enddate=12/25/2026&statisticsType=1",
+      "local_path": "data_prospective_2027/usdm/usdm_county_06059_2025_2026.json",
+      "retrieved_utc": "2026-12-25T03:03:34Z",
+      "bytes": 36763,
+      "sha256": "dd8765c0e1b29bb28ea71c1c4b45e361bb4fea678ab73a2c063c47a9fce789d2",
       "is_real_data": true,
       "n_weeks": 104,
       "cached": true
@@ -202,89 +192,106 @@
       "n_weeks": 104,
       "cached": true
     },
-    "nifc_history_us_ca_butte_paradise": {
-      "url": "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services",
-      "local_path": "data_prospective_2027/history/us_ca_butte_paradise_nifc_history.json",
-      "retrieved_utc": "2026-12-25T03:04:20Z",
-      "bytes": 2773,
-      "sha256": "333c8a030fdcca19bada63bce6392bbc817f524fae94910a5bd9c51d93bd03b9",
+    "usdm_fips_06097": {
+      "url": "https://usdmdataservices.unl.edu/api/CountyStatistics/GetDroughtSeverityStatisticsByAreaPercent?aoi=06097&startdate=1/1/2025&enddate=12/25/2026&statisticsType=1",
+      "local_path": "data_prospective_2027/usdm/usdm_county_06097_2025_2026.json",
+      "retrieved_utc": "2026-12-25T03:04:03Z",
+      "bytes": 36568,
+      "sha256": "1352abb0cc61b041dcc6eb1c7c06e40670c12cca9a2d728ad9868df5b86315fb",
       "is_real_data": true,
-      "n_incidents": 31,
+      "n_weeks": 104,
       "cached": true
     },
     "nifc_history_us_ca_la_palisades": {
-      "url": "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services",
+      "url": "https://services1.arcgis.com/jUJYIo9tSA7EHvfZ/arcgis/rest/services/California_Historic_Fire_Perimeters/FeatureServer/0",
       "local_path": "data_prospective_2027/history/us_ca_la_palisades_nifc_history.json",
-      "retrieved_utc": "2026-12-25T03:04:18Z",
-      "bytes": 2718,
-      "sha256": "5e530afabedda0702aa8da279b460a450b346df5fae1ec1c58014c623be9aab7",
+      "retrieved_utc": "2026-12-25T13:22:31Z",
+      "bytes": 3665,
+      "sha256": "35b38ff558bf8274c38e25235b4386d018c7ea52b928bc92da42e98b8843c95a",
       "is_real_data": true,
-      "n_incidents": 24,
-      "cached": true
+      "n_incidents": 64,
+      "years_covered": "2018-2025 (CAL FIRE FRAP)",
+      "cached": false
     },
-    "nifc_history_us_ca_sonoma_kincade": {
-      "url": "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services",
-      "local_path": "data_prospective_2027/history/us_ca_sonoma_kincade_nifc_history.json",
-      "retrieved_utc": "2026-12-25T03:04:29Z",
-      "bytes": 2776,
-      "sha256": "13fa4b32fd7601cea31ad625922e31389f6fd29f8251a1fa2dd8720d17c3d4e6",
+    "nifc_history_us_ca_butte_paradise": {
+      "url": "https://services1.arcgis.com/jUJYIo9tSA7EHvfZ/arcgis/rest/services/California_Historic_Fire_Perimeters/FeatureServer/0",
+      "local_path": "data_prospective_2027/history/us_ca_butte_paradise_nifc_history.json",
+      "retrieved_utc": "2026-12-25T13:22:32Z",
+      "bytes": 3723,
+      "sha256": "864c79285911956364cadb288d6d7a89a3501598bd943b9fd7780173c4ee8425",
       "is_real_data": true,
-      "n_incidents": 33,
-      "cached": true
+      "n_incidents": 84,
+      "years_covered": "2018-2025 (CAL FIRE FRAP)",
+      "cached": false
     },
     "nifc_history_us_ca_la_eaton": {
-      "url": "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services",
+      "url": "https://services1.arcgis.com/jUJYIo9tSA7EHvfZ/arcgis/rest/services/California_Historic_Fire_Perimeters/FeatureServer/0",
       "local_path": "data_prospective_2027/history/us_ca_la_eaton_nifc_history.json",
-      "retrieved_utc": "2026-12-25T03:04:37Z",
-      "bytes": 2724,
-      "sha256": "db511fe094a9940dd8c073d487533207677e210b1899d2374a9797727eed8c6d",
+      "retrieved_utc": "2026-12-25T13:22:33Z",
+      "bytes": 3626,
+      "sha256": "f4713893f43d4eea8f924cabcf93463e1e672ebc723fea270e419d2f6430d725",
       "is_real_data": true,
-      "n_incidents": 31,
-      "cached": true
+      "n_incidents": 58,
+      "years_covered": "2018-2025 (CAL FIRE FRAP)",
+      "cached": false
     },
-    "nifc_history_us_ca_orange_silverado": {
-      "url": "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services",
-      "local_path": "data_prospective_2027/history/us_ca_orange_silverado_nifc_history.json",
-      "retrieved_utc": "2026-12-25T03:04:55Z",
-      "bytes": 2712,
-      "sha256": "aaee8a4449ee58450a995a15b882867c1ba6ec5cab1ba033d1a45aca8858225c",
+    "nifc_history_us_ca_sonoma_kincade": {
+      "url": "https://services1.arcgis.com/jUJYIo9tSA7EHvfZ/arcgis/rest/services/California_Historic_Fire_Perimeters/FeatureServer/0",
+      "local_path": "data_prospective_2027/history/us_ca_sonoma_kincade_nifc_history.json",
+      "retrieved_utc": "2026-12-25T13:22:33Z",
+      "bytes": 3698,
+      "sha256": "598d503dbe85cfd73aeb23c72ba1aed6d790489e89223d4f46e878f3aaeaa2b5",
       "is_real_data": true,
-      "n_incidents": 33,
-      "cached": true
+      "n_incidents": 40,
+      "years_covered": "2018-2025 (CAL FIRE FRAP)",
+      "cached": false
     },
     "nifc_history_us_ca_napa_glass": {
-      "url": "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services",
+      "url": "https://services1.arcgis.com/jUJYIo9tSA7EHvfZ/arcgis/rest/services/California_Historic_Fire_Perimeters/FeatureServer/0",
       "local_path": "data_prospective_2027/history/us_ca_napa_glass_nifc_history.json",
-      "retrieved_utc": "2026-12-25T03:04:45Z",
-      "bytes": 2748,
-      "sha256": "ad23838664cc69821587a7086dbb0a446b0d2aabc1e68668677b1984579290f0",
+      "retrieved_utc": "2026-12-25T13:22:33Z",
+      "bytes": 3687,
+      "sha256": "67d1cb13992e99676d2ef99140a729269c5371c81c2b8958f32aee70aba3eefc",
       "is_real_data": true,
-      "n_incidents": 36,
-      "cached": true
+      "n_incidents": 46,
+      "years_covered": "2018-2025 (CAL FIRE FRAP)",
+      "cached": false
+    },
+    "nifc_history_us_ca_orange_silverado": {
+      "url": "https://services1.arcgis.com/jUJYIo9tSA7EHvfZ/arcgis/rest/services/California_Historic_Fire_Perimeters/FeatureServer/0",
+      "local_path": "data_prospective_2027/history/us_ca_orange_silverado_nifc_history.json",
+      "retrieved_utc": "2026-12-25T13:22:33Z",
+      "bytes": 3690,
+      "sha256": "9ffc38706ac5e25c29edecf9b4dd0078b3e3f4c38befa26d97a8d7b71ecb422a",
+      "is_real_data": true,
+      "n_incidents": 50,
+      "years_covered": "2018-2025 (CAL FIRE FRAP)",
+      "cached": false
     },
     "nifc_history_us_hi_maui_lahaina": {
-      "url": "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services",
+      "url": "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/WFIGS_Interagency_Perimeters/FeatureServer/0",
       "local_path": "data_prospective_2027/history/us_hi_maui_lahaina_nifc_history.json",
-      "retrieved_utc": "2026-12-25T03:05:10Z",
-      "bytes": 2163,
-      "sha256": "214958cbe23b34c4a462dbd361beee7cb154d783c324482d35079de4e595a63a",
+      "retrieved_utc": "2026-12-25T13:22:39Z",
+      "bytes": 3255,
+      "sha256": "bf64c741c82f442456effa6daeb9a180c741183f994733c23cc8dfab535098c4",
       "is_real_data": true,
-      "n_incidents": 10,
-      "cached": true
+      "n_incidents": 9,
+      "years_covered": "2018-2025 (NIFC Operational Archive + WFIGS)",
+      "cached": false
     },
     "kr_viirs_2019_2025": {
-      "url": "file:///Users/jp/wildfireguardian-forecast/research/kcf-spot/DATA/firms",
+      "url": "https://firms.modaps.eosdis.nasa.gov/country/download/",
       "local_path": "data_prospective_2027/history/kr_viirs_2019_2025_basin_summary.json",
       "retrieved_utc": "2026-12-25T12:26:21Z",
-      "bytes": 11056,
-      "sha256": "d5579ca5449fcef21bb456e93ee16c87daf637262e2d5686fa12de3c488591c7",
+      "bytes": 11054,
+      "sha256": "606db16517ce1e9c76b2d338135b34fde5c329b26859247017fc2d5ed117a7d9",
       "is_real_data": true,
       "n_csv_files": 14
     },
     "copdem30_us_ca_butte_paradise": {
       "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/cop-dem-glo-30",
       "local_path": "data_prospective_2027/dem/us_ca_butte_paradise_copdem30.npz",
-      "retrieved_utc": "2026-12-25T12:26:21Z",
+      "retrieved_utc": "2026-12-25T13:22:39Z",
       "bytes": 927518,
       "sha256": "4578d16ef453e1179391d6062d44525d25ea9a344b10a1bddc1518a9830d2bab",
       "is_real_data": true,
@@ -297,7 +304,7 @@
     "copdem30_us_ca_la_palisades": {
       "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/cop-dem-glo-30",
       "local_path": "data_prospective_2027/dem/us_ca_la_palisades_copdem30.npz",
-      "retrieved_utc": "2026-12-25T12:26:21Z",
+      "retrieved_utc": "2026-12-25T13:22:39Z",
       "bytes": 769808,
       "sha256": "4579ecfd5e59186c39b6cb4ad43d42eafefeb93019efffffa13a76f274fc5839",
       "is_real_data": true,
@@ -310,7 +317,7 @@
     "copdem30_us_ca_la_eaton": {
       "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/cop-dem-glo-30",
       "local_path": "data_prospective_2027/dem/us_ca_la_eaton_copdem30.npz",
-      "retrieved_utc": "2026-12-25T12:26:21Z",
+      "retrieved_utc": "2026-12-25T13:22:39Z",
       "bytes": 844872,
       "sha256": "a6acef41b2a5f96d01b94e46ef08cac28d5fe13ea8672f4c851b97ddf81778f4",
       "is_real_data": true,
@@ -323,7 +330,7 @@
     "copdem30_us_hi_maui_lahaina": {
       "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/cop-dem-glo-30",
       "local_path": "data_prospective_2027/dem/us_hi_maui_lahaina_copdem30.npz",
-      "retrieved_utc": "2026-12-25T12:26:21Z",
+      "retrieved_utc": "2026-12-25T13:22:39Z",
       "bytes": 504074,
       "sha256": "b74ac29923ddcc4b8bbdd1c5d53653ab145b23ef45454ba65c2e7734e0c8a034",
       "is_real_data": true,
@@ -336,7 +343,7 @@
     "copdem30_kr_gb_uiseong_andong": {
       "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/cop-dem-glo-30",
       "local_path": "data_prospective_2027/dem/kr_gb_uiseong_andong_copdem30.npz",
-      "retrieved_utc": "2026-12-25T12:26:21Z",
+      "retrieved_utc": "2026-12-25T13:22:39Z",
       "bytes": 401717,
       "sha256": "d60913eccb16cc79b70c035e892bcd195024978d7b7853f3ba8cc1ed8c560546",
       "is_real_data": true,
@@ -349,7 +356,7 @@
     "copdem30_kr_gn_miryang": {
       "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/cop-dem-glo-30",
       "local_path": "data_prospective_2027/dem/kr_gn_miryang_copdem30.npz",
-      "retrieved_utc": "2026-12-25T12:26:21Z",
+      "retrieved_utc": "2026-12-25T13:22:39Z",
       "bytes": 182359,
       "sha256": "727a9ed7b3c37cdde926336d2dfefb4f4e6473c6b557b3cc4f4410cc2cfe7a60",
       "is_real_data": true,
@@ -362,7 +369,7 @@
     "copdem30_kr_gw_goseong_sokcho": {
       "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/cop-dem-glo-30",
       "local_path": "data_prospective_2027/dem/kr_gw_goseong_sokcho_copdem30.npz",
-      "retrieved_utc": "2026-12-25T12:26:21Z",
+      "retrieved_utc": "2026-12-25T13:22:39Z",
       "bytes": 475454,
       "sha256": "74e77c15dd6c61937bc4def7f37f82791048c020c5cf4b50f67a8cef981f0aad",
       "is_real_data": true,
@@ -375,7 +382,7 @@
     "copdem30_kr_gn_sancheong_hadong": {
       "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/cop-dem-glo-30",
       "local_path": "data_prospective_2027/dem/kr_gn_sancheong_hadong_copdem30.npz",
-      "retrieved_utc": "2026-12-25T12:26:21Z",
+      "retrieved_utc": "2026-12-25T13:22:39Z",
       "bytes": 930693,
       "sha256": "4cf047cdf50d54bf9cd57a2624ed1f586ded68c61dacc72b3f9e5c24215f1ba6",
       "is_real_data": true,
@@ -386,17 +393,17 @@
       "cached": true
     },
     "osm_graph_kr_gn_miryang": {
-      "url": "file:///Users/jp/wildfireguardian-forecast/data/routing/graphs/miryang_2022/graph.json",
-      "local_path": "/Users/jp/wildfireguardian-forecast/data/routing/graphs/miryang_2022/graph.json",
-      "retrieved_utc": "2026-12-25T12:26:21Z",
+      "url": "https://www.openstreetmap.org/export#map=13/35.5300/128.7500",
+      "local_path": "data_prospective_2027/osm/kr_gn_miryang_graph.json",
+      "retrieved_utc": "2026-12-25T13:22:39Z",
       "bytes": 1021092,
       "sha256": "74e60a452a82b07f91e35a1806f76536a3f2334ff68aab5157a398f2e39f69bb",
       "is_real_data": true
     },
     "osm_places_kr_gn_miryang": {
-      "url": "file:///Users/jp/wildfireguardian-forecast/.claude/worktrees/kcf-bench/planner/public/data/regions/miryang_2022/places.geojson",
-      "local_path": "/Users/jp/wildfireguardian-forecast/.claude/worktrees/kcf-bench/planner/public/data/regions/miryang_2022/places.geojson",
-      "retrieved_utc": "2026-12-25T12:26:21Z",
+      "url": "https://www.openstreetmap.org/export#map=13/35.5300/128.7500",
+      "local_path": "data_prospective_2027/osm/kr_gn_miryang_places.geojson",
+      "retrieved_utc": "2026-12-25T13:22:39Z",
       "bytes": 26523,
       "sha256": "d2910099f13b96495565de8a90207eea813c6406cdbe36934dfd38dee2310a24",
       "is_real_data": true
@@ -438,7 +445,7 @@
     "cached_exp13_step0_manifest": {
       "url": "repo://data_exp13/step0_manifest.json",
       "local_path": "data_exp13/step0_manifest.json",
-      "retrieved_utc": "2026-12-25T12:26:24Z",
+      "retrieved_utc": "2026-12-25T13:22:42Z",
       "bytes": 3213,
       "sha256": "292e065f114f9e60ab1678a3052c08a9469966be09b4839caaac0251a4c805dd",
       "is_real_data": true
@@ -446,7 +453,7 @@
     "cached_exp14_data_manifest": {
       "url": "repo://data_exp14/exp14_data_manifest.json",
       "local_path": "data_exp14/exp14_data_manifest.json",
-      "retrieved_utc": "2026-12-25T12:26:24Z",
+      "retrieved_utc": "2026-12-25T13:22:42Z",
       "bytes": 17157,
       "sha256": "a9b0f6809e2ed469f212ec99fc2021fb3a6785e68b5ac91dfea3fedcc1325bb7",
       "is_real_data": true
@@ -454,7 +461,7 @@
     "cached_camp_graph": {
       "url": "repo://data_cache/paradise_graph.json",
       "local_path": "data_cache/paradise_graph.json",
-      "retrieved_utc": "2026-12-25T12:26:24Z",
+      "retrieved_utc": "2026-12-25T13:22:42Z",
       "bytes": 14352944,
       "sha256": "bfa48d0165b4c9a4e13e6860fa401446e25b3de7539b6f0746933843ecc987a3",
       "is_real_data": true
@@ -462,7 +469,7 @@
     "cached_camp_acs_demo": {
       "url": "repo://data_exp9/camp_fire_2018/butte_camp_demographics_mapped.json",
       "local_path": "data_exp9/camp_fire_2018/butte_camp_demographics_mapped.json",
-      "retrieved_utc": "2026-12-25T12:26:24Z",
+      "retrieved_utc": "2026-12-25T13:22:42Z",
       "bytes": 78234,
       "sha256": "d4f121e8eb9e968520bdd308d843e97b73acd86f5591fffd4e83e7f7b27b537a",
       "is_real_data": true
@@ -470,7 +477,7 @@
     "cached_palisades_acs_demo": {
       "url": "repo://data_exp9/palisades_2025/palisades_2025_demographics_mapped.json",
       "local_path": "data_exp9/palisades_2025/palisades_2025_demographics_mapped.json",
-      "retrieved_utc": "2026-12-25T12:26:24Z",
+      "retrieved_utc": "2026-12-25T13:22:42Z",
       "bytes": 346369,
       "sha256": "fe4e42e95e76d91f978d83099871cd0f47500d4dad91b2a4daadce7ef61241f8",
       "is_real_data": true
@@ -478,7 +485,7 @@
     "cached_eaton_acs_demo": {
       "url": "repo://data_exp9/eaton_2025/eaton_2025_demographics_mapped.json",
       "local_path": "data_exp9/eaton_2025/eaton_2025_demographics_mapped.json",
-      "retrieved_utc": "2026-12-25T12:26:24Z",
+      "retrieved_utc": "2026-12-25T13:22:42Z",
       "bytes": 624565,
       "sha256": "45e925e0234ce4529f4d492fc24171b8a398d34c7ac0aef3de98e4544b71e151",
       "is_real_data": true
@@ -486,7 +493,7 @@
     "cached_lahaina_acs_demo": {
       "url": "repo://data_exp13/lahaina_2023/lahaina_2023_demographics_mapped.json",
       "local_path": "data_exp13/lahaina_2023/lahaina_2023_demographics_mapped.json",
-      "retrieved_utc": "2026-12-25T12:26:24Z",
+      "retrieved_utc": "2026-12-25T13:22:42Z",
       "bytes": 22743,
       "sha256": "4e3c66d6dbb0a472df304f884a0daa07a5953039faf154edf7172cbd997a23df",
       "is_real_data": true
@@ -494,7 +501,7 @@
     "cached_kincade_graph": {
       "url": "repo://data_exp14/kincade_2019/graph.json",
       "local_path": "data_exp14/kincade_2019/graph.json",
-      "retrieved_utc": "2026-12-25T12:26:24Z",
+      "retrieved_utc": "2026-12-25T13:22:42Z",
       "bytes": 4298913,
       "sha256": "13d24c767640a210f3e4689aca60bcd97f18f4477f82bc479bf95fb938b52f2c",
       "is_real_data": true
@@ -502,7 +509,7 @@
     "cached_glass_graph": {
       "url": "repo://data_exp14/glass_2020/graph.json",
       "local_path": "data_exp14/glass_2020/graph.json",
-      "retrieved_utc": "2026-12-25T12:26:24Z",
+      "retrieved_utc": "2026-12-25T13:22:42Z",
       "bytes": 4185678,
       "sha256": "a48a06c030ea0c3f25a6425c38b22c47c8f1a964a1b777e693841e1d33c3dc2a",
       "is_real_data": true
@@ -510,7 +517,7 @@
     "cached_silverado_graph": {
       "url": "repo://data_exp14/silverado_2020/graph.json",
       "local_path": "data_exp14/silverado_2020/graph.json",
-      "retrieved_utc": "2026-12-25T12:26:24Z",
+      "retrieved_utc": "2026-12-25T13:22:42Z",
       "bytes": 7847819,
       "sha256": "e53fb828c53d1849378c45044952e968f1a96d9f4d4a42addfac2c193d5e4feb",
       "is_real_data": true
@@ -518,7 +525,7 @@
     "cached_kincade_copdem30": {
       "url": "repo://data_exp14/sat_cache/kincade_2019/base_copdem30.npz",
       "local_path": "data_exp14/sat_cache/kincade_2019/base_copdem30.npz",
-      "retrieved_utc": "2026-12-25T12:26:24Z",
+      "retrieved_utc": "2026-12-25T13:22:42Z",
       "bytes": 810867,
       "sha256": "6e1a2477759186e3ede55c79277e494b05a623ffcbe7b235f0df99c1b5a72542",
       "is_real_data": true
@@ -526,7 +533,7 @@
     "cached_glass_copdem30": {
       "url": "repo://data_exp14/sat_cache/glass_2020/base_copdem30.npz",
       "local_path": "data_exp14/sat_cache/glass_2020/base_copdem30.npz",
-      "retrieved_utc": "2026-12-25T12:26:24Z",
+      "retrieved_utc": "2026-12-25T13:22:42Z",
       "bytes": 827748,
       "sha256": "1678939c16466cd715d715cd20c0ea55563824a3daefa9b08e6cb8243ffca4f4",
       "is_real_data": true
@@ -534,7 +541,7 @@
     "cached_silverado_copdem30": {
       "url": "repo://data_exp14/sat_cache/silverado_2020/base_copdem30.npz",
       "local_path": "data_exp14/sat_cache/silverado_2020/base_copdem30.npz",
-      "retrieved_utc": "2026-12-25T12:26:24Z",
+      "retrieved_utc": "2026-12-25T13:22:42Z",
       "bytes": 434709,
       "sha256": "b2b80f06024034fab63ae8929aaf9d9dc51228c31c27eabb70951363dc4b6aa4",
       "is_real_data": true
@@ -542,7 +549,7 @@
     "cached_uljin_copdem30": {
       "url": "repo://data_exp13/sat_cache/uljin_samcheok_2022/base_copdem30.npz",
       "local_path": "data_exp13/sat_cache/uljin_samcheok_2022/base_copdem30.npz",
-      "retrieved_utc": "2026-12-25T12:26:24Z",
+      "retrieved_utc": "2026-12-25T13:22:42Z",
       "bytes": 982373,
       "sha256": "1b7d62139fd022767d0cc5cdc3ef82d659b6d45b63627d8b6a15bb24ec06a8e4",
       "is_real_data": true
@@ -550,7 +557,7 @@
     "cached_gangneung_copdem30": {
       "url": "repo://data_exp13/sat_cache/gangneung_2023/base_copdem30.npz",
       "local_path": "data_exp13/sat_cache/gangneung_2023/base_copdem30.npz",
-      "retrieved_utc": "2026-12-25T12:26:24Z",
+      "retrieved_utc": "2026-12-25T13:22:42Z",
       "bytes": 484130,
       "sha256": "27ca0f063e24bfef352d76d02a088f7d8754fb114a799cf31640f412f394ce9e",
       "is_real_data": true

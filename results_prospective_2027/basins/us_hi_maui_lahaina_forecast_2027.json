@@ -1,7 +1,7 @@
 {
   "protocol_version": "SW4_PROSPECTIVE_2027_V1.0",
-  "generated_utc": "2026-12-25T12:45:12Z",
-  "disclaimer": "Pre-registered conditional hazard-evacuation model scenario grounded in real 2016-2026 ERA5 meteorology, 30 m Copernicus DEM, real OSM road topology, and real demographics (with KOSIS pending flags where noted). Does not predict exact 2027 ignition dates or claim lives saved.",
+  "generated_utc": "2026-12-25T13:33:26Z",
+  "disclaimer": "Pre-registered conditional hazard-evacuation model scenario grounded in real 2016-2026 ERA5 meteorology, 30 m Copernicus DEM, real OSM road topology, and real demographics (with KOSIS pending flags where noted). Does not predict exact 2027 ignition dates or claim real-world fatality reductions.",
   "basin_id": "us_hi_maui_lahaina",
   "country": "US",
   "region": "Western US / Hawaii (West Maui)",
@@ -23,14 +23,14 @@
     "country": "US",
     "region": "Western US / Hawaii (West Maui)",
     "display_name": "West Maui / Lahaina-Kaanapali Downslope Corridor (HI)",
-    "risk_score_0_100": 46.9,
-    "p_severe_evac_2027": 0.3933,
+    "risk_score_0_100": 46.72,
+    "p_severe_evac_2027": 0.3896,
     "rank_within_country": 7,
     "rank_overall": 13,
     "pillar_scores": {
       "dryness": 0.2228,
       "wind": 0.6629,
-      "history": 0.7392,
+      "history": 0.727,
       "terrain_fuel": 0.1556,
       "evac_exposure": 0.567
     },
@@ -134,11 +134,11 @@
       }
     },
     "history": {
-      "source": "NIFC Operational Data Archives (2018, 2019, 2022-2025) ArcGIS REST",
+      "source": "NIFC Operational Data Archives & WFIGS Interagency Perimeters (2018-2025) ArcGIS REST",
       "radius_km": 50.0,
-      "years_covered": "2018-2025 (NIFC REST)",
-      "n_incidents_or_clusters": 10,
-      "cumulative_area_ha_or_frp_mw": 14049.4,
+      "years_covered": "2018-2025 (NIFC Operational Archive + WFIGS)",
+      "n_incidents_or_clusters": 9,
+      "cumulative_area_ha_or_frp_mw": 13611.1,
       "nearest_event_km": 0.0,
       "history_metric_type": "nifc_perimeters",
       "notable_events": [
@@ -231,7 +231,7 @@
     "c4_amr_s3_peak_queue_veh": 1927.93,
     "c4_amr_s4_peak_queue_veh": 1927.93,
     "glift_common_cause_stranding_alerts": 45,
-    "wall_s": 28.31
+    "wall_s": 29.26
   },
   "escape_margin_regimes": {
     "n_feasible_origins": 45,
@@ -259,21 +259,19 @@
       "road_class": "residential",
       "osm_way_ids": [
         99933290,
-        99933292,
-        1039820179
+        44726511
       ],
       "graph_edge_ids": [
+        327,
         782,
-        783,
         784,
-        785,
-        786,
-        787,
-        788,
-        789
+        786
       ],
-      "lat": 20.924959,
-      "lon": -156.684848,
+      "contracted_edge_ids": [
+        4083
+      ],
+      "lat": 20.922162,
+      "lon": -156.683422,
       "edge_capacity_vps": 0.24,
       "edge_capacity_vph": 864.0,
       "cut_capacity_veh": 604.8,
@@ -289,29 +287,24 @@
       "road_name": "Lahainaluna Road",
       "road_class": "living_street",
       "osm_way_ids": [
-        44728488,
-        44754520,
-        44759521,
-        302941604,
         302941605,
-        775599137,
-        776319031,
-        1410808953
+        1122185093,
+        1410808953,
+        1410808954
       ],
       "graph_edge_ids": [
-        450,
-        451,
-        452,
-        453,
-        658,
-        659,
-        750,
-        751
+        1701,
+        1897,
+        1107,
+        1899
       ],
-      "lat": 20.88081,
-      "lon": -156.671966,
-      "edge_capacity_vps": 0.34,
-      "edge_capacity_vph": 1224.0,
+      "contracted_edge_ids": [
+        3784
+      ],
+      "lat": 20.884457,
+      "lon": -156.665856,
+      "edge_capacity_vps": 0.2,
+      "edge_capacity_vph": 720.0,
       "cut_capacity_veh": 312.0,
       "cut_share": 0.3234,
       "n_cut_arcs": 13,
@@ -328,17 +321,14 @@
         205094941
       ],
       "graph_edge_ids": [
-        970,
-        971,
-        972,
-        973,
-        974,
-        975,
-        976,
-        977
+        978,
+        980
       ],
-      "lat": 20.917262,
-      "lon": -156.683366,
+      "contracted_edge_ids": [
+        3758
+      ],
+      "lat": 20.916444,
+      "lon": -156.682543,
       "edge_capacity_vps": 0.2,
       "edge_capacity_vph": 720.0,
       "cut_capacity_veh": 24.0,
@@ -358,12 +348,13 @@
       ],
       "graph_edge_ids": [
         642,
-        643,
-        644,
-        645
+        644
       ],
-      "lat": 20.932546,
-      "lon": -156.683697,
+      "contracted_edge_ids": [
+        3906
+      ],
+      "lat": 20.932787,
+      "lon": -156.683552,
       "edge_capacity_vps": 0.2,
       "edge_capacity_vph": 720.0,
       "cut_capacity_veh": 24.0,
@@ -399,7 +390,7 @@
         "min_rescue_margin_min": 0.45,
         "van_entrapments": 0,
         "independent_cert_ok": true,
-        "solve_wall_s": 0.447
+        "solve_wall_s": 0.454
       },
       "F_4": {
         "n_vans": 4,
@@ -413,7 +404,7 @@
         "min_rescue_margin_min": 3.35,
         "van_entrapments": 0,
         "independent_cert_ok": true,
-        "solve_wall_s": 1.867
+        "solve_wall_s": 1.962
       },
       "F_8": {
         "n_vans": 8,
@@ -427,7 +418,7 @@
         "min_rescue_margin_min": 1.3,
         "van_entrapments": 0,
         "independent_cert_ok": true,
-        "solve_wall_s": 1.362
+        "solve_wall_s": 1.37
       }
     },
     "pnr_abort_safety_F4": {

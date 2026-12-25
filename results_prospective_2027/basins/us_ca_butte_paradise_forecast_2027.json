@@ -1,7 +1,7 @@
 {
   "protocol_version": "SW4_PROSPECTIVE_2027_V1.0",
-  "generated_utc": "2026-12-25T12:41:12Z",
-  "disclaimer": "Pre-registered conditional hazard-evacuation model scenario grounded in real 2016-2026 ERA5 meteorology, 30 m Copernicus DEM, real OSM road topology, and real demographics (with KOSIS pending flags where noted). Does not predict exact 2027 ignition dates or claim lives saved.",
+  "generated_utc": "2026-12-25T13:29:32Z",
+  "disclaimer": "Pre-registered conditional hazard-evacuation model scenario grounded in real 2016-2026 ERA5 meteorology, 30 m Copernicus DEM, real OSM road topology, and real demographics (with KOSIS pending flags where noted). Does not predict exact 2027 ignition dates or claim real-world fatality reductions.",
   "basin_id": "us_ca_butte_paradise",
   "country": "US",
   "region": "California (Sierra Foothills)",
@@ -23,14 +23,14 @@
     "country": "US",
     "region": "California (Sierra Foothills)",
     "display_name": "Butte County / Paradise-Magalia Sierra Foothills (CA)",
-    "risk_score_0_100": 64.47,
-    "p_severe_evac_2027": 0.7427,
+    "risk_score_0_100": 65.11,
+    "p_severe_evac_2027": 0.7529,
     "rank_within_country": 2,
-    "rank_overall": 4,
+    "rank_overall": 3,
     "pillar_scores": {
       "dryness": 0.7546,
       "wind": 0.5064,
-      "history": 0.9573,
+      "history": 1.0,
       "terrain_fuel": 0.4947,
       "evac_exposure": 0.558
     },
@@ -134,19 +134,19 @@
       }
     },
     "history": {
-      "source": "NIFC Operational Data Archives (2018, 2019, 2022-2025) ArcGIS REST",
+      "source": "CAL FIRE FRAP California_Historic_Fire_Perimeters (2018-2025) ArcGIS REST",
       "radius_km": 50.0,
-      "years_covered": "2018-2025 (NIFC REST)",
-      "n_incidents_or_clusters": 31,
-      "cumulative_area_ha_or_frp_mw": 276666.0,
+      "years_covered": "2018-2025 (CAL FIRE FRAP)",
+      "n_incidents_or_clusters": 84,
+      "cumulative_area_ha_or_frp_mw": 761024.2,
       "nearest_event_km": 0.0,
       "history_metric_type": "nifc_perimeters",
       "notable_events": [
+        "DIXIE (2021, 389877 ha)",
         "PARK (2024, 173854 ha)",
-        "CAMP (2018, 59836 ha)",
-        "ERIC BEVIS @ ‎11‎/‎8‎/‎2018 (2018, 40445 ha)",
-        "THOMPSON (2024, 1534 ha)",
-        "RICES (2022, 414 ha)"
+        "NORTH COMPLEX (2020, 129013 ha)",
+        "CAMP (2018, 62053 ha)",
+        "THOMPSON (2024, 1531 ha)"
       ]
     },
     "terrain_fuel": {
@@ -231,7 +231,7 @@
     "c4_amr_s3_peak_queue_veh": 14196.64,
     "c4_amr_s4_peak_queue_veh": 14196.64,
     "glift_common_cause_stranding_alerts": 147,
-    "wall_s": 149.63
+    "wall_s": 136.65
   },
   "escape_margin_regimes": {
     "n_feasible_origins": 147,
@@ -258,27 +258,27 @@
       "road_name": "Pentz Road",
       "road_class": "tertiary",
       "osm_way_ids": [
-        65638183,
-        95299792,
-        146247325,
-        197004316,
-        236339094,
-        241944238,
-        292262676,
-        303249629
+        1005422811,
+        2835810832,
+        922389729,
+        1192604909,
+        3095804968
       ],
       "graph_edge_ids": [
-        28336,
-        28337,
-        28338,
-        28339,
-        28340,
-        28341,
-        28342,
-        28343
+        31877,
+        31873,
+        31893,
+        31891,
+        31889,
+        31787,
+        31766,
+        31768
       ],
-      "lat": 39.760369,
-      "lon": -121.574921,
+      "contracted_edge_ids": [
+        10402
+      ],
+      "lat": 39.674297,
+      "lon": -121.546144,
       "edge_capacity_vps": 0.34,
       "edge_capacity_vph": 1224.0,
       "cut_capacity_veh": 2203.2,
@@ -322,7 +322,7 @@
         "min_rescue_margin_min": 2.33,
         "van_entrapments": 0,
         "independent_cert_ok": true,
-        "solve_wall_s": 4.7
+        "solve_wall_s": 4.467
       },
       "F_4": {
         "n_vans": 4,
@@ -336,7 +336,7 @@
         "min_rescue_margin_min": 0.83,
         "van_entrapments": 0,
         "independent_cert_ok": true,
-        "solve_wall_s": 7.495
+        "solve_wall_s": 7.278
       },
       "F_8": {
         "n_vans": 8,
@@ -350,7 +350,7 @@
         "min_rescue_margin_min": 1.75,
         "van_entrapments": 0,
         "independent_cert_ok": true,
-        "solve_wall_s": 12.426
+        "solve_wall_s": 12.137
       }
     },
     "pnr_abort_safety_F4": {

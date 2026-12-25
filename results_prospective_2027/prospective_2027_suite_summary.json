@@ -1,7 +1,7 @@
 {
   "protocol_version": "SW4_PROSPECTIVE_2027_V1.0",
-  "generated_utc": "2026-12-25T12:53:31Z",
-  "total_wall_s": 35.06,
+  "generated_utc": "2026-12-25T13:37:46Z",
+  "total_wall_s": 631.36,
   "n_basins_total": 13,
   "n_basins_us": 7,
   "n_basins_kr": 6,
@@ -11,8 +11,8 @@
   "basins": [
     {
       "protocol_version": "SW4_PROSPECTIVE_2027_V1.0",
-      "generated_utc": "2026-12-25T12:49:48Z",
-      "disclaimer": "Pre-registered conditional hazard-evacuation model scenario grounded in real 2016-2026 ERA5 meteorology, 30 m Copernicus DEM, real OSM road topology, and real demographics (with KOSIS pending flags where noted). Does not predict exact 2027 ignition dates or claim lives saved.",
+      "generated_utc": "2026-12-25T13:37:45Z",
+      "disclaimer": "Pre-registered conditional hazard-evacuation model scenario grounded in real 2016-2026 ERA5 meteorology, 30 m Copernicus DEM, real OSM road topology, and real demographics (with KOSIS pending flags where noted). Does not predict exact 2027 ignition dates or claim real-world fatality reductions.",
       "basin_id": "kr_gw_goseong_sokcho",
       "country": "KR",
       "region": "Gangwon (Northern East Coast)",
@@ -242,7 +242,7 @@
         "c4_amr_s3_peak_queue_veh": 4899.23,
         "c4_amr_s4_peak_queue_veh": 4899.23,
         "glift_common_cause_stranding_alerts": 79,
-        "wall_s": 108.0
+        "wall_s": 94.26
       },
       "escape_margin_regimes": {
         "n_feasible_origins": 77,
@@ -272,17 +272,13 @@
             184766452
           ],
           "graph_edge_ids": [
-            911,
-            912,
-            913,
-            914,
-            915,
-            916,
-            917,
-            918
+            922
           ],
-          "lat": 38.17526,
-          "lon": 128.582578,
+          "contracted_edge_ids": [
+            617
+          ],
+          "lat": 38.183924,
+          "lon": 128.58228,
           "edge_capacity_vps": 0.34,
           "edge_capacity_vph": 1224.0,
           "cut_capacity_veh": 2652.0,
@@ -298,13 +294,16 @@
           "road_name": "Unnamed_residential_E1084",
           "road_class": "residential",
           "osm_way_ids": [
-            204947955
+            367369823
           ],
           "graph_edge_ids": [
+            1671
+          ],
+          "contracted_edge_ids": [
             1084
           ],
-          "lat": 38.18819,
-          "lon": 128.597442,
+          "lat": 38.281041,
+          "lon": 128.510864,
           "edge_capacity_vps": 0.24,
           "edge_capacity_vph": 864.0,
           "cut_capacity_veh": 2044.8,
@@ -320,15 +319,20 @@
           "road_name": "Unnamed_residential_E3105",
           "road_class": "residential",
           "osm_way_ids": [
-            583909712
+            168876665,
+            168876664
           ],
           "graph_edge_ids": [
+            500,
+            496
+          ],
+          "contracted_edge_ids": [
             3105
           ],
-          "lat": 38.195213,
-          "lon": 128.5379,
-          "edge_capacity_vps": 0.34,
-          "edge_capacity_vph": 1224.0,
+          "lat": 38.203298,
+          "lon": 128.593814,
+          "edge_capacity_vps": 0.24,
+          "edge_capacity_vph": 864.0,
           "cut_capacity_veh": 1814.4,
           "cut_share": 0.2663,
           "n_cut_arcs": 63,
@@ -342,27 +346,19 @@
           "road_name": "청대로",
           "road_class": "tertiary",
           "osm_way_ids": [
-            179283263,
-            184766482,
-            483122992,
-            483122996,
-            483122997,
-            483123000,
-            583906001,
-            727389471
+            1306400813,
+            1306400798
           ],
           "graph_edge_ids": [
-            592,
-            593,
-            989,
-            990,
-            2475,
-            2476,
-            2477,
-            2479
+            4715,
+            4684
           ],
-          "lat": 38.186316,
-          "lon": 128.576479,
+          "contracted_edge_ids": [
+            2696,
+            2670
+          ],
+          "lat": 38.189176,
+          "lon": 128.57364,
           "edge_capacity_vps": 0.34,
           "edge_capacity_vph": 1224.0,
           "cut_capacity_veh": 204.0,
@@ -378,15 +374,18 @@
           "road_name": "Unnamed_tertiary_E695",
           "road_class": "tertiary",
           "osm_way_ids": [
-            179539879
+            187606280
           ],
           "graph_edge_ids": [
+            1034
+          ],
+          "contracted_edge_ids": [
             695
           ],
-          "lat": 38.188132,
-          "lon": 128.588134,
-          "edge_capacity_vps": 0.24,
-          "edge_capacity_vph": 864.0,
+          "lat": 38.237731,
+          "lon": 128.571768,
+          "edge_capacity_vps": 0.34,
+          "edge_capacity_vph": 1224.0,
           "cut_capacity_veh": 40.8,
           "cut_share": 0.006,
           "n_cut_arcs": 1,
@@ -400,15 +399,20 @@
           "road_name": "Unnamed_residential_E3337",
           "road_class": "residential",
           "osm_way_ids": [
-            710679319
+            749027588,
+            749021972
           ],
           "graph_edge_ids": [
+            3664,
+            3733
+          ],
+          "contracted_edge_ids": [
             3337
           ],
-          "lat": 38.172104,
-          "lon": 128.499821,
-          "edge_capacity_vps": 0.34,
-          "edge_capacity_vph": 1224.0,
+          "lat": 38.256842,
+          "lon": 128.555989,
+          "edge_capacity_vps": 0.24,
+          "edge_capacity_vph": 864.0,
           "cut_capacity_veh": 28.8,
           "cut_share": 0.0042,
           "n_cut_arcs": 1,
@@ -422,16 +426,18 @@
           "road_name": "봉포해변길",
           "road_class": "residential",
           "osm_way_ids": [
-            547750329
+            547750329,
+            937553996
           ],
           "graph_edge_ids": [
-            2897,
             2898,
-            2899,
-            2900
+            3913
           ],
-          "lat": 38.248072,
-          "lon": 128.569444,
+          "contracted_edge_ids": [
+            3558
+          ],
+          "lat": 38.249685,
+          "lon": 128.567992,
           "edge_capacity_vps": 0.24,
           "edge_capacity_vph": 864.0,
           "cut_capacity_veh": 28.8,
@@ -483,7 +489,7 @@
             "min_rescue_margin_min": 2.45,
             "van_entrapments": 0,
             "independent_cert_ok": true,
-            "solve_wall_s": 2.009
+            "solve_wall_s": 1.896
           },
           "F_4": {
             "n_vans": 4,
@@ -497,7 +503,7 @@
             "min_rescue_margin_min": 2.48,
             "van_entrapments": 0,
             "independent_cert_ok": true,
-            "solve_wall_s": 4.647
+            "solve_wall_s": 4.409
           },
           "F_8": {
             "n_vans": 8,
@@ -511,7 +517,7 @@
             "min_rescue_margin_min": 0.32,
             "van_entrapments": 0,
             "independent_cert_ok": true,
-            "solve_wall_s": 7.27
+            "solve_wall_s": 6.616
           }
         },
         "pnr_abort_safety_F4": {
@@ -1065,8 +1071,8 @@
     },
     {
       "protocol_version": "SW4_PROSPECTIVE_2027_V1.0",
-      "generated_utc": "2026-12-25T12:44:43Z",
-      "disclaimer": "Pre-registered conditional hazard-evacuation model scenario grounded in real 2016-2026 ERA5 meteorology, 30 m Copernicus DEM, real OSM road topology, and real demographics (with KOSIS pending flags where noted). Does not predict exact 2027 ignition dates or claim lives saved.",
+      "generated_utc": "2026-12-25T13:32:57Z",
+      "disclaimer": "Pre-registered conditional hazard-evacuation model scenario grounded in real 2016-2026 ERA5 meteorology, 30 m Copernicus DEM, real OSM road topology, and real demographics (with KOSIS pending flags where noted). Does not predict exact 2027 ignition dates or claim real-world fatality reductions.",
       "basin_id": "us_ca_napa_glass",
       "country": "US",
       "region": "California (Napa-Sonoma)",
@@ -1088,14 +1094,14 @@
         "country": "US",
         "region": "California (Napa-Sonoma)",
         "display_name": "Napa-Sonoma / Calistoga-St. Helena-Santa Rosa (CA)",
-        "risk_score_0_100": 65.51,
-        "p_severe_evac_2027": 0.7592,
+        "risk_score_0_100": 65.91,
+        "p_severe_evac_2027": 0.7654,
         "rank_within_country": 1,
         "rank_overall": 2,
         "pillar_scores": {
           "dryness": 0.7248,
           "wind": 0.5264,
-          "history": 0.9732,
+          "history": 0.9998,
           "terrain_fuel": 0.4326,
           "evac_exposure": 0.6572
         },
@@ -1199,19 +1205,19 @@
           }
         },
         "history": {
-          "source": "NIFC Operational Data Archives (2018, 2019, 2022-2025) ArcGIS REST",
+          "source": "CAL FIRE FRAP California_Historic_Fire_Perimeters (2018-2025) ArcGIS REST",
           "radius_km": 50.0,
-          "years_covered": "2018-2025 (NIFC REST)",
-          "n_incidents_or_clusters": 36,
-          "cumulative_area_ha_or_frp_mw": 240971.9,
+          "years_covered": "2018-2025 (CAL FIRE FRAP)",
+          "n_incidents_or_clusters": 46,
+          "cumulative_area_ha_or_frp_mw": 248536.5,
           "nearest_event_km": 0.0,
           "history_metric_type": "nifc_perimeters",
           "notable_events": [
-            "MENDOCINO COMPLEX (2018, 103930 ha)",
-            "KEVIN WICHMAN @ 7/2/2018 (2018, 61187 ha)",
-            "COUNTY (2018, 36537 ha)",
-            "KINCADE (2019, 31465 ha)",
-            "PICKETT (2025, 2764 ha)"
+            "HENNESSEY (2020, 123572 ha)",
+            "COUNTY (2018, 36353 ha)",
+            "KINCADE (2019, 31469 ha)",
+            "GLASS (2020, 27310 ha)",
+            "WALBRIDGE (2020, 22342 ha)"
           ]
         },
         "terrain_fuel": {
@@ -1296,7 +1302,7 @@
         "c4_amr_s3_peak_queue_veh": 35030.56,
         "c4_amr_s4_peak_queue_veh": 35030.56,
         "glift_common_cause_stranding_alerts": 138,
-        "wall_s": 211.05
+        "wall_s": 204.27
       },
       "escape_margin_regimes": {
         "n_feasible_origins": 138,
@@ -1324,25 +1330,33 @@
           "road_class": "tertiary",
           "osm_way_ids": [
             29594976,
-            1451522514,
-            1451522515,
+            1451706037,
+            1451546903,
+            1451546902,
             1451522527,
             1451522528,
-            1452242480,
+            1451522514,
             1452242481
           ],
           "graph_edge_ids": [
-            9270,
-            9271,
-            9272,
-            9273,
-            9274,
-            9275,
-            9276,
-            9277
+            11810,
+            11812,
+            11814,
+            11816,
+            11792,
+            11754,
+            11756,
+            11758,
+            11760,
+            11762,
+            11764,
+            11766
           ],
-          "lat": 38.592326,
-          "lon": -122.773237,
+          "contracted_edge_ids": [
+            3128
+          ],
+          "lat": 38.594912,
+          "lon": -122.754174,
           "edge_capacity_vps": 0.34,
           "edge_capacity_vph": 1224.0,
           "cut_capacity_veh": 6079.2,
@@ -1361,17 +1375,14 @@
             29660477
           ],
           "graph_edge_ids": [
-            511,
-            512,
-            513,
             514,
-            515,
-            516,
-            517,
-            518
+            512
           ],
-          "lat": 38.421482,
-          "lon": -122.421353,
+          "contracted_edge_ids": [
+            1252
+          ],
+          "lat": 38.409223,
+          "lon": -122.430429,
           "edge_capacity_vps": 0.34,
           "edge_capacity_vph": 1224.0,
           "cut_capacity_veh": 6079.2,
@@ -1387,27 +1398,18 @@
           "road_name": "Calistoga Road",
           "road_class": "secondary",
           "osm_way_ids": [
-            27401686,
-            685284616,
-            727927300,
-            727927301,
-            732243224,
-            1078848308,
-            1095846769,
-            1532687539
+            1078848308
           ],
           "graph_edge_ids": [
-            9198,
-            9199,
-            9200,
-            9201,
-            9202,
-            9203,
-            10008,
-            10009
+            10753,
+            10783
           ],
-          "lat": 38.500055,
-          "lon": -122.653615,
+          "contracted_edge_ids": [
+            1050,
+            1052
+          ],
+          "lat": 38.503294,
+          "lon": -122.649952,
           "edge_capacity_vps": 0.6,
           "edge_capacity_vph": 2160.0,
           "cut_capacity_veh": 4320.0,
@@ -1423,27 +1425,32 @@
           "road_name": "Mark West Springs Road",
           "road_class": "secondary",
           "osm_way_ids": [
-            7715574,
             7715575,
-            7721519,
-            31781669,
-            430978067,
-            430978068,
             532812006,
-            535221811
+            430978068,
+            430978067,
+            1435819537
           ],
           "graph_edge_ids": [
-            8907,
-            8908,
-            8909,
-            8910,
-            8911,
-            8912,
-            8913,
-            8914
+            8922,
+            8920,
+            8918,
+            8916,
+            8914,
+            8923,
+            8925,
+            8927,
+            8929,
+            9881,
+            9883,
+            9836
           ],
-          "lat": 38.505182,
-          "lon": -122.732802,
+          "contracted_edge_ids": [
+            2361,
+            2481
+          ],
+          "lat": 38.52475,
+          "lon": -122.722405,
           "edge_capacity_vps": 0.6,
           "edge_capacity_vph": 2160.0,
           "cut_capacity_veh": 288.0,
@@ -1462,17 +1469,14 @@
             7699693
           ],
           "graph_edge_ids": [
-            8486,
-            8487,
-            8488,
-            8489,
-            8490,
-            8491,
-            8492,
-            8493
+            8516,
+            8518
           ],
-          "lat": 38.582719,
-          "lon": -122.639733,
+          "contracted_edge_ids": [
+            2312
+          ],
+          "lat": 38.579732,
+          "lon": -122.607933,
           "edge_capacity_vps": 0.25,
           "edge_capacity_vph": 900.0,
           "cut_capacity_veh": 60.0,
@@ -1488,22 +1492,19 @@
           "road_name": "Franz Valley Road",
           "road_class": "unclassified",
           "osm_way_ids": [
-            7713674,
-            314066406,
             314066407
           ],
           "graph_edge_ids": [
-            8826,
-            8827,
-            8828,
-            8829,
-            8830,
-            8831,
-            8832,
-            8833
+            9731,
+            9729,
+            9727,
+            9725
           ],
-          "lat": 38.592195,
-          "lon": -122.682339,
+          "contracted_edge_ids": [
+            2466
+          ],
+          "lat": 38.566236,
+          "lon": -122.686603,
           "edge_capacity_vps": 0.25,
           "edge_capacity_vph": 900.0,
           "cut_capacity_veh": 30.0,
@@ -1539,7 +1540,7 @@
             "min_rescue_margin_min": 3.37,
             "van_entrapments": 0,
             "independent_cert_ok": true,
-            "solve_wall_s": 2.643
+            "solve_wall_s": 2.574
           },
           "F_4": {
             "n_vans": 4,
@@ -1553,7 +1554,7 @@
             "min_rescue_margin_min": 8.38,
             "van_entrapments": 0,
             "independent_cert_ok": true,
-            "solve_wall_s": 4.352
+            "solve_wall_s": 4.418
           },
           "F_8": {
             "n_vans": 8,
@@ -1567,7 +1568,7 @@
             "min_rescue_margin_min": 0.98,
             "van_entrapments": 0,
             "independent_cert_ok": true,
-            "solve_wall_s": 6.964
+            "solve_wall_s": 7.097
           }
         },
         "pnr_abort_safety_F4": {
@@ -2121,958 +2122,8 @@
     },
     {
       "protocol_version": "SW4_PROSPECTIVE_2027_V1.0",
-      "generated_utc": "2026-12-25T12:48:37Z",
-      "disclaimer": "Pre-registered conditional hazard-evacuation model scenario grounded in real 2016-2026 ERA5 meteorology, 30 m Copernicus DEM, real OSM road topology, and real demographics (with KOSIS pending flags where noted). Does not predict exact 2027 ignition dates or claim lives saved.",
-      "basin_id": "kr_gn_sancheong_hadong",
-      "country": "KR",
-      "region": "Gyeongnam (Jirisan Foothills)",
-      "display_name": "Gyeongnam / Sancheong-Hadong Jirisan Foothill Basin (KR)",
-      "centroid_ll": [
-        35.3,
-        127.86
-      ],
-      "graph_stats": {
-        "n_nodes": 1432,
-        "n_edges": 3117,
-        "n_origins_total": 35,
-        "n_origins_feasible": 35,
-        "n_open_shelters": 4,
-        "n_exit_corridors": 3
-      },
-      "risk_breakdown": {
-        "basin_id": "kr_gn_sancheong_hadong",
-        "country": "KR",
-        "region": "Gyeongnam (Jirisan Foothills)",
-        "display_name": "Gyeongnam / Sancheong-Hadong Jirisan Foothill Basin (KR)",
-        "risk_score_0_100": 64.65,
-        "p_severe_evac_2027": 0.7456,
-        "rank_within_country": 2,
-        "rank_overall": 3,
-        "pillar_scores": {
-          "dryness": 0.3238,
-          "wind": 0.7209,
-          "history": 0.7991,
-          "terrain_fuel": 0.7699,
-          "evac_exposure": 0.7499
-        },
-        "pillar_weights": {
-          "dryness": 0.25,
-          "wind": 0.25,
-          "history": 0.15,
-          "terrain_fuel": 0.15,
-          "evac_exposure": 0.2
-        },
-        "usdm_dsci_latest": null,
-        "usdm_dsci_2026_mean": null,
-        "era5": {
-          "basin_id": "kr_gn_sancheong_hadong",
-          "n_days_total": 4007,
-          "start_date": "2016-01-01",
-          "end_date": "2026-12-20",
-          "precip_2026_mm": 1671.6,
-          "precip_baseline_mean_mm": 1601.7,
-          "precip_baseline_std_mm": 391.1,
-          "precip_deficit_z": -0.179,
-          "soil_moisture_late2026_m3m3": 0.3086,
-          "soil_moisture_baseline_mean_m3m3": 0.3283,
-          "soil_moisture_baseline_std_m3m3": 0.0287,
-          "soil_deficit_z": 0.686,
-          "vpd_fire_season_p95_kpa": 1.81,
-          "vpd_2026_p95_kpa": 1.816,
-          "rh_min_p10_pct": 24.0,
-          "low_rh_days_2026": 67,
-          "wind_p95_ms": 6.15,
-          "wind_p99_ms": 7.29,
-          "gust_p50_ms": 10.3,
-          "gust_p90_ms": 16.9,
-          "gust_p95_ms": 18.79,
-          "gust_p99_ms": 22.22,
-          "primary_wind_sector": "NW",
-          "primary_wind_from_deg": 315.0,
-          "primary_spread_toward_deg": 135.0,
-          "primary_sector_freq": 0.5126,
-          "secondary_wind_sector": "S",
-          "secondary_wind_from_deg": 180.0,
-          "secondary_spread_toward_deg": 0.0,
-          "secondary_sector_freq": 0.1508,
-          "wind_rose_8sector": {
-            "N": {
-              "count": 5,
-              "freq": 0.0251,
-              "gust_p95_ms": 14.8,
-              "gust_p99_ms": 14.96,
-              "vpd_mean_kpa": 1.206
-            },
-            "NE": {
-              "count": 2,
-              "freq": 0.0101,
-              "gust_p95_ms": 14.62,
-              "gust_p99_ms": 14.68,
-              "vpd_mean_kpa": 1.35
-            },
-            "E": {
-              "count": 3,
-              "freq": 0.0151,
-              "gust_p95_ms": 18.13,
-              "gust_p99_ms": 18.43,
-              "vpd_mean_kpa": 1.487
-            },
-            "SE": {
-              "count": 3,
-              "freq": 0.0151,
-              "gust_p95_ms": 13.08,
-              "gust_p99_ms": 13.1,
-              "vpd_mean_kpa": 1.603
-            },
-            "S": {
-              "count": 30,
-              "freq": 0.1508,
-              "gust_p95_ms": 27.26,
-              "gust_p99_ms": 28.01,
-              "vpd_mean_kpa": 1.606
-            },
-            "SW": {
-              "count": 22,
-              "freq": 0.1106,
-              "gust_p95_ms": 23.85,
-              "gust_p99_ms": 24.73,
-              "vpd_mean_kpa": 1.543
-            },
-            "W": {
-              "count": 32,
-              "freq": 0.1608,
-              "gust_p95_ms": 24.4,
-              "gust_p99_ms": 25.92,
-              "vpd_mean_kpa": 1.432
-            },
-            "NW": {
-              "count": 102,
-              "freq": 0.5126,
-              "gust_p95_ms": 20.99,
-              "gust_p99_ms": 22.29,
-              "vpd_mean_kpa": 1.126
-            }
-          }
-        },
-        "history": {
-          "source": "NASA FIRMS VIIRS S-NPP & NOAA-20 (JPSS1) 2019-2025 Republic of Korea (type=0, nominal/high conf)",
-          "radius_km": 50.0,
-          "years_covered": "2019-2025 (VIIRS SNPP+JPSS1)",
-          "n_incidents_or_clusters": 24,
-          "cumulative_area_ha_or_frp_mw": 5866.2,
-          "nearest_event_km": 3.45,
-          "history_metric_type": "viirs_fire_clusters",
-          "notable_events": [
-            "2025-03-21 (203 VIIRS det, 2078 MW FRP)",
-            "2023-03-08 (33 VIIRS det, 533 MW FRP)",
-            "2025-04-05 (15 VIIRS det, 526 MW FRP)",
-            "2025-03-24 (127 VIIRS det, 498 MW FRP)",
-            "2020-04-08 (14 VIIRS det, 191 MW FRP)"
-          ]
-        },
-        "terrain_fuel": {
-          "dem_source": "Copernicus DEM GLO-30 MPC (kr_gn_sancheong_hadong)",
-          "mean_elev_m": 355.3,
-          "p90_elev_m": 691.3,
-          "mean_slope_deg": 21.42,
-          "p90_slope_deg": 34.15,
-          "frac_slope_gt_20deg": 0.5817,
-          "fuel_class": "korean_pinus_densiflora",
-          "crown_fraction_burned_p95": 1.0,
-          "safe_separation_m_p95": 343.99,
-          "crown_standoff_severity": 1.0
-        },
-        "demographic_exposure": {
-          "is_real_data": false,
-          "demographics_source": "Published Sancheong-gun Sicheon-myeon/Danseong-myeon summary; KOSIS_API_KEY pending (is_real_data=False)",
-          "total_population": 11200.0,
-          "total_vehicles": 6538.2,
-          "elderly_65_plus_count": 4704.0,
-          "elderly_65_plus_share": 0.42,
-          "zero_veh_or_assisted_share": 0.18,
-          "assisted_pickup_demand_residents": 840,
-          "n_origins": 35,
-          "n_exit_corridors": 4,
-          "total_exit_corridor_cap_vph": 3816.0,
-          "throat_clearing_hours_ratio": 1.713
-        }
-      },
-      "conditional_scenario_meta": {
-        "framing": "Pre-registered conditional ERA5 p95 directional wind-rose hazard scenario (not an ignition date prediction)",
-        "horizon_s": 21600,
-        "wind_from_deg": 315.0,
-        "spread_toward_deg": 135.0,
-        "wind_sector": "NW",
-        "gust_design_p95_ms": 18.79,
-        "gust_stress_p99_ms": 22.22,
-        "gust_median_p50_ms": 10.3,
-        "wind_sustained_design_ms": 8.24,
-        "spread_physics_note": "Alexander (1985) elliptical spread driven by sustained ERA5 10 m wind (0.5 * (wind_p95 + 0.55 * gust_p95)) with signed DEM ray-elevation upslope factor and backing-fire attenuation",
-        "fuel_class": "korean_pinus_densiflora",
-        "cfb_p95": 1.0,
-        "standoff_m": 150.0,
-        "ignition_anchors_xy": [
-          [
-            1028506.3,
-            1705556.8
-          ],
-          [
-            1027976.0,
-            1705026.4
-          ],
-          [
-            1027445.6,
-            1704496.1
-          ],
-          [
-            1026915.3,
-            1703965.8
-          ],
-          [
-            1026385.0,
-            1703435.4
-          ]
-        ],
-        "n_edges_blocked_within_H": 808,
-        "n_nodes_blocked_within_H": 338,
-        "frac_edges_blocked_within_H": 0.2592
-      },
-      "coupled_pipeline_verification": {
-        "gate_g1_all_passed": true,
-        "max_mass_conservation_rel_err": 2.2256634630528922e-15,
-        "fifo_violations": 0,
-        "monotonicity_violations": 0,
-        "unsafe_dual_map_overestimates": 0,
-        "exp16_flow_dt_s": 60,
-        "exp16_mincut_certs_verified_stdlib": 3,
-        "exp16_mincut_certs_path": "certificates/kr_gn_sancheong_hadong_mincut_certs.json.xz",
-        "exp16_mincut_certs_sha256": "f22e8989067e3de118e5e3a994c4fd89b2cefccc337fa1d9c0d6d6b9317d092c",
-        "c4_amr_s3_arrival_rate": 1.0,
-        "c4_amr_s4_arrival_rate": 1.0,
-        "c4_amr_s3_peak_queue_veh": 2124.25,
-        "c4_amr_s4_peak_queue_veh": 2124.25,
-        "glift_common_cause_stranding_alerts": 35,
-        "wall_s": 36.34
-      },
-      "escape_margin_regimes": {
-        "n_feasible_origins": 35,
-        "regime_counts": {
-          "Regime_I": 5,
-          "Regime_II": 30,
-          "Regime_III": 0
-        },
-        "regime_shares_pct": {
-          "Regime_I": 14.29,
-          "Regime_II": 85.71,
-          "Regime_III": 0.0
-        },
-        "median_L_free_min": 344.2,
-        "median_L_flow_min": 226.0,
-        "median_L_CTM_min": 341.0,
-        "median_t_latest_buffered_min": 196.0,
-        "n_origins_requiring_human_review": 35,
-        "frac_origins_requiring_human_review": 1.0
-      },
-      "dynamic_mincut_bottlenecks": [
-        {
-          "rank": 1,
-          "road_name": "Unnamed_unclassified_E365",
-          "road_class": "unclassified",
-          "osm_way_ids": [
-            132304520
-          ],
-          "graph_edge_ids": [
-            365
-          ],
-          "lat": 35.230114,
-          "lon": 127.914995,
-          "edge_capacity_vps": 0.34,
-          "edge_capacity_vph": 1224.0,
-          "cut_capacity_veh": 1590.0,
-          "cut_share": 0.3425,
-          "n_cut_arcs": 106,
-          "t_min_s": 14940,
-          "t_max_s": 21240,
-          "certificate_verified": true,
-          "certificate_sha256": "f22e8989067e3de118e5e3a994c4fd89b2cefccc337fa1d9c0d6d6b9317d092c"
-        },
-        {
-          "rank": 2,
-          "road_name": "Unnamed_residential_E1170",
-          "road_class": "residential",
-          "osm_way_ids": [
-            756226806
-          ],
-          "graph_edge_ids": [
-            1170
-          ],
-          "lat": 35.308151,
-          "lon": 127.832246,
-          "edge_capacity_vps": 0.24,
-          "edge_capacity_vph": 864.0,
-          "cut_capacity_veh": 1526.4,
-          "cut_share": 0.3288,
-          "n_cut_arcs": 106,
-          "t_min_s": 14640,
-          "t_max_s": 20940,
-          "certificate_verified": true,
-          "certificate_sha256": "f22e8989067e3de118e5e3a994c4fd89b2cefccc337fa1d9c0d6d6b9317d092c"
-        },
-        {
-          "rank": 3,
-          "road_name": "Unnamed_residential_E604",
-          "road_class": "residential",
-          "osm_way_ids": [
-            475301315
-          ],
-          "graph_edge_ids": [
-            604
-          ],
-          "lat": 35.277734,
-          "lon": 127.839098,
-          "edge_capacity_vps": 0.24,
-          "edge_capacity_vph": 864.0,
-          "cut_capacity_veh": 1526.4,
-          "cut_share": 0.3288,
-          "n_cut_arcs": 106,
-          "t_min_s": 14940,
-          "t_max_s": 21240,
-          "certificate_verified": true,
-          "certificate_sha256": "f22e8989067e3de118e5e3a994c4fd89b2cefccc337fa1d9c0d6d6b9317d092c"
-        }
-      ],
-      "assisted_rescue_staging_plan": {
-        "staging_depot_hubs": [
-          {
-            "hub_node": 634,
-            "hub_name": "Okjong-myeon Hadong South",
-            "lat": 35.234048,
-            "lon": 127.880275,
-            "allocated_vans_F4": 1,
-            "escape_leave_by_2_0x_min": 355.0
-          },
-          {
-            "hub_node": 921,
-            "hub_name": "Sancheong-eup North",
-            "lat": 35.37463,
-            "lon": 127.85283,
-            "allocated_vans_F4": 1,
-            "escape_leave_by_2_0x_min": 355.0
-          },
-          {
-            "hub_node": 994,
-            "hub_name": "Sicheon Deoksan West",
-            "lat": 35.259331,
-            "lon": 127.783966,
-            "allocated_vans_F4": 1,
-            "escape_leave_by_2_0x_min": 355.0
-          },
-          {
-            "hub_node": 1071,
-            "hub_name": "Danseong IC / Tongyeong-Daejeon Expwy East",
-            "lat": 35.307009,
-            "lon": 127.942972,
-            "allocated_vans_F4": 1,
-            "escape_leave_by_2_0x_min": 355.0
-          }
-        ],
-        "fleet_sensitivity": {
-          "F_2": {
-            "n_vans": 2,
-            "van_capacity": 8,
-            "residents_transported": 232,
-            "total_demand_residents": 840,
-            "demand_coverage_pct": 27.62,
-            "trips_completed": 29,
-            "vulnerable_origins_served": 16,
-            "mean_rescue_margin_min": 127.59,
-            "min_rescue_margin_min": 2.63,
-            "van_entrapments": 0,
-            "independent_cert_ok": true,
-            "solve_wall_s": 2.311
-          },
-          "F_4": {
-            "n_vans": 4,
-            "van_capacity": 8,
-            "residents_transported": 408,
-            "total_demand_residents": 840,
-            "demand_coverage_pct": 48.57,
-            "trips_completed": 51,
-            "vulnerable_origins_served": 23,
-            "mean_rescue_margin_min": 156.41,
-            "min_rescue_margin_min": 3.9,
-            "van_entrapments": 0,
-            "independent_cert_ok": true,
-            "solve_wall_s": 5.139
-          },
-          "F_8": {
-            "n_vans": 8,
-            "van_capacity": 8,
-            "residents_transported": 648,
-            "total_demand_residents": 840,
-            "demand_coverage_pct": 77.14,
-            "trips_completed": 81,
-            "vulnerable_origins_served": 30,
-            "mean_rescue_margin_min": 142.89,
-            "min_rescue_margin_min": 3.97,
-            "van_entrapments": 0,
-            "independent_cert_ok": true,
-            "solve_wall_s": 4.579
-          }
-        },
-        "pnr_abort_safety_F4": {
-          "n_trips_audited": 30,
-          "n_green_auto_prep_zero_exposure": 30,
-          "green_auto_prep_pct": 100.0,
-          "trips": [
-            {
-              "van_id": 0,
-              "trip_index": 1,
-              "village_node": 986,
-              "village_name": "두양리",
-              "shelter_node": 634,
-              "shelter_name": "Okjong-myeon Hadong South",
-              "depart_t_s": 0,
-              "load_end_t_s": 782,
-              "arrive_shelter_t_s": 964,
-              "residents_transported": 8,
-              "pnr_abort_hold_s": 782,
-              "pnr_accel_1_5x_s": 782,
-              "pnr_accel_2_0x_s": 782,
-              "abort_phase": null,
-              "entrapment_exposure_s": 0,
-              "green_auto_prep_safe": true
-            },
-            {
-              "van_id": 1,
-              "trip_index": 1,
-              "village_node": 609,
-              "village_name": "평촌리",
-              "shelter_node": 921,
-              "shelter_name": "Sancheong-eup North",
-              "depart_t_s": 0,
-              "load_end_t_s": 1096,
-              "arrive_shelter_t_s": 1665,
-              "residents_transported": 8,
-              "pnr_abort_hold_s": 1096,
-              "pnr_accel_1_5x_s": 1096,
-              "pnr_accel_2_0x_s": 1096,
-              "abort_phase": null,
-              "entrapment_exposure_s": 0,
-              "green_auto_prep_safe": true
-            },
-            {
-              "van_id": 2,
-              "trip_index": 1,
-              "village_node": 445,
-              "village_name": "신천리",
-              "shelter_node": 994,
-              "shelter_name": "Sicheon Deoksan West",
-              "depart_t_s": 0,
-              "load_end_t_s": 694,
-              "arrive_shelter_t_s": 790,
-              "residents_transported": 8,
-              "pnr_abort_hold_s": 694,
-              "pnr_accel_1_5x_s": 694,
-              "pnr_accel_2_0x_s": 694,
-              "abort_phase": null,
-              "entrapment_exposure_s": 0,
-              "green_auto_prep_safe": true
-            },
-            {
-              "van_id": 3,
-              "trip_index": 1,
-              "village_node": 269,
-              "village_name": "입석리",
-              "shelter_node": 1071,
-              "shelter_name": "Danseong IC / Tongyeong-Daejeon Expwy East",
-              "depart_t_s": 0,
-              "load_end_t_s": 905,
-              "arrive_shelter_t_s": 1210,
-              "residents_transported": 8,
-              "pnr_abort_hold_s": 905,
-              "pnr_accel_1_5x_s": 905,
-              "pnr_accel_2_0x_s": 905,
-              "abort_phase": null,
-              "entrapment_exposure_s": 0,
-              "green_auto_prep_safe": true
-            },
-            {
-              "van_id": 2,
-              "trip_index": 2,
-              "village_node": 445,
-              "village_name": "신천리",
-              "shelter_node": 994,
-              "shelter_name": "Sicheon Deoksan West",
-              "depart_t_s": 910,
-              "load_end_t_s": 1605,
-              "arrive_shelter_t_s": 2027,
-              "residents_transported": 8,
-              "pnr_abort_hold_s": 1605,
-              "pnr_accel_1_5x_s": 1605,
-              "pnr_accel_2_0x_s": 1605,
-              "abort_phase": null,
-              "entrapment_exposure_s": 0,
-              "green_auto_prep_safe": true
-            },
-            {
-              "van_id": 0,
-              "trip_index": 2,
-              "village_node": 680,
-              "village_name": "당산리",
-              "shelter_node": 634,
-              "shelter_name": "Okjong-myeon Hadong South",
-              "depart_t_s": 1084,
-              "load_end_t_s": 1919,
-              "arrive_shelter_t_s": 3103,
-              "residents_transported": 8,
-              "pnr_abort_hold_s": 1919,
-              "pnr_accel_1_5x_s": 1919,
-              "pnr_accel_2_0x_s": 1919,
-              "abort_phase": null,
-              "entrapment_exposure_s": 0,
-              "green_auto_prep_safe": true
-            },
-            {
-              "van_id": 3,
-              "trip_index": 2,
-              "village_node": 269,
-              "village_name": "입석리",
-              "shelter_node": 1071,
-              "shelter_name": "Danseong IC / Tongyeong-Daejeon Expwy East",
-              "depart_t_s": 1330,
-              "load_end_t_s": 2235,
-              "arrive_shelter_t_s": 2540,
-              "residents_transported": 8,
-              "pnr_abort_hold_s": 2235,
-              "pnr_accel_1_5x_s": 2235,
-              "pnr_accel_2_0x_s": 2235,
-              "abort_phase": null,
-              "entrapment_exposure_s": 0,
-              "green_auto_prep_safe": true
-            },
-            {
-              "van_id": 1,
-              "trip_index": 2,
-              "village_node": 1257,
-              "village_name": "홍계리",
-              "shelter_node": 921,
-              "shelter_name": "Sancheong-eup North",
-              "depart_t_s": 1785,
-              "load_end_t_s": 2644,
-              "arrive_shelter_t_s": 3410,
-              "residents_transported": 8,
-              "pnr_abort_hold_s": 2644,
-              "pnr_accel_1_5x_s": 2644,
-              "pnr_accel_2_0x_s": 2644,
-              "abort_phase": null,
-              "entrapment_exposure_s": 0,
-              "green_auto_prep_safe": true
-            },
-            {
-              "van_id": 2,
-              "trip_index": 3,
-              "village_node": 729,
-              "village_name": "대하리",
-              "shelter_node": 921,
-              "shelter_name": "Sancheong-eup North",
-              "depart_t_s": 2147,
-              "load_end_t_s": 3518,
-              "arrive_shelter_t_s": 5039,
-              "residents_transported": 8,
-              "pnr_abort_hold_s": 3518,
-              "pnr_accel_1_5x_s": 3518,
-              "pnr_accel_2_0x_s": 3518,
-              "abort_phase": null,
-              "entrapment_exposure_s": 0,
-              "green_auto_prep_safe": true
-            },
-            {
-              "van_id": 3,
-              "trip_index": 3,
-              "village_node": 1411,
-              "village_name": "단성면",
-              "shelter_node": 1071,
-              "shelter_name": "Danseong IC / Tongyeong-Daejeon Expwy East",
-              "depart_t_s": 2660,
-              "load_end_t_s": 3727,
-              "arrive_shelter_t_s": 4194,
-              "residents_transported": 8,
-              "pnr_abort_hold_s": 3727,
-              "pnr_accel_1_5x_s": 3727,
-              "pnr_accel_2_0x_s": 3727,
-              "abort_phase": null,
-              "entrapment_exposure_s": 0,
-              "green_auto_prep_safe": true
-            },
-            {
-              "van_id": 0,
-              "trip_index": 3,
-              "village_node": 986,
-              "village_name": "두양리",
-              "shelter_node": 634,
-              "shelter_name": "Okjong-myeon Hadong South",
-              "depart_t_s": 3223,
-              "load_end_t_s": 4005,
-              "arrive_shelter_t_s": 4187,
-              "residents_transported": 8,
-              "pnr_abort_hold_s": 4005,
-              "pnr_accel_1_5x_s": 4005,
-              "pnr_accel_2_0x_s": 4005,
-              "abort_phase": null,
-              "entrapment_exposure_s": 0,
-              "green_auto_prep_safe": true
-            },
-            {
-              "van_id": 1,
-              "trip_index": 3,
-              "village_node": 607,
-              "village_name": "석남리",
-              "shelter_node": 921,
-              "shelter_name": "Sancheong-eup North",
-              "depart_t_s": 3530,
-              "load_end_t_s": 4592,
-              "arrive_shelter_t_s": 5324,
-              "residents_transported": 8,
-              "pnr_abort_hold_s": 4592,
-              "pnr_accel_1_5x_s": 3953,
-              "pnr_accel_2_0x_s": 3871,
-              "abort_phase": null,
-              "entrapment_exposure_s": 0,
-              "green_auto_prep_safe": true
-            },
-            {
-              "van_id": 0,
-              "trip_index": 4,
-              "village_node": 986,
-              "village_name": "두양리",
-              "shelter_node": 634,
-              "shelter_name": "Okjong-myeon Hadong South",
-              "depart_t_s": 4307,
-              "load_end_t_s": 5089,
-              "arrive_shelter_t_s": 5271,
-              "residents_transported": 8,
-              "pnr_abort_hold_s": 5089,
-              "pnr_accel_1_5x_s": 5089,
-              "pnr_accel_2_0x_s": 5089,
-              "abort_phase": null,
-              "entrapment_exposure_s": 0,
-              "green_auto_prep_safe": true
-            },
-            {
-              "van_id": 3,
-              "trip_index": 4,
-              "village_node": 269,
-              "village_name": "입석리",
-              "shelter_node": 1071,
-              "shelter_name": "Danseong IC / Tongyeong-Daejeon Expwy East",
-              "depart_t_s": 4314,
-              "load_end_t_s": 5219,
-              "arrive_shelter_t_s": 5524,
-              "residents_transported": 8,
-              "pnr_abort_hold_s": 5219,
-              "pnr_accel_1_5x_s": 5219,
-              "pnr_accel_2_0x_s": 5219,
-              "abort_phase": null,
-              "entrapment_exposure_s": 0,
-              "green_auto_prep_safe": true
-            },
-            {
-              "van_id": 2,
-              "trip_index": 4,
-              "village_node": 752,
-              "village_name": "덕교리",
-              "shelter_node": 921,
-              "shelter_name": "Sancheong-eup North",
-              "depart_t_s": 5159,
-              "load_end_t_s": 6286,
-              "arrive_shelter_t_s": 6809,
-              "residents_transported": 8,
-              "pnr_abort_hold_s": 6286,
-              "pnr_accel_1_5x_s": 6286,
-              "pnr_accel_2_0x_s": 5459,
-              "abort_phase": null,
-              "entrapment_exposure_s": 0,
-              "green_auto_prep_safe": true
-            },
-            {
-              "van_id": 0,
-              "trip_index": 5,
-              "village_node": 685,
-              "village_name": "호리",
-              "shelter_node": 634,
-              "shelter_name": "Okjong-myeon Hadong South",
-              "depart_t_s": 5391,
-              "load_end_t_s": 6293,
-              "arrive_shelter_t_s": 6842,
-              "residents_transported": 8,
-              "pnr_abort_hold_s": 6293,
-              "pnr_accel_1_5x_s": 6293,
-              "pnr_accel_2_0x_s": 6293,
-              "abort_phase": null,
-              "entrapment_exposure_s": 0,
-              "green_auto_prep_safe": true
-            },
-            {
-              "van_id": 1,
-              "trip_index": 4,
-              "village_node": 360,
-              "village_name": "삼장면",
-              "shelter_node": 921,
-              "shelter_name": "Sancheong-eup North",
-              "depart_t_s": 5444,
-              "load_end_t_s": 6503,
-              "arrive_shelter_t_s": 6979,
-              "residents_transported": 8,
-              "pnr_abort_hold_s": 6503,
-              "pnr_accel_1_5x_s": 5773,
-              "pnr_accel_2_0x_s": 5737,
-              "abort_phase": null,
-              "entrapment_exposure_s": 0,
-              "green_auto_prep_safe": true
-            },
-            {
-              "van_id": 3,
-              "trip_index": 5,
-              "village_node": 1411,
-              "village_name": "단성면",
-              "shelter_node": 1071,
-              "shelter_name": "Danseong IC / Tongyeong-Daejeon Expwy East",
-              "depart_t_s": 5644,
-              "load_end_t_s": 6711,
-              "arrive_shelter_t_s": 7178,
-              "residents_transported": 8,
-              "pnr_abort_hold_s": 6711,
-              "pnr_accel_1_5x_s": 6711,
-              "pnr_accel_2_0x_s": 6711,
-              "abort_phase": null,
-              "entrapment_exposure_s": 0,
-              "green_auto_prep_safe": true
-            },
-            {
-              "van_id": 2,
-              "trip_index": 5,
-              "village_node": 199,
-              "village_name": "시천면",
-              "shelter_node": 994,
-              "shelter_name": "Sicheon Deoksan West",
-              "depart_t_s": 6929,
-              "load_end_t_s": 8543,
-              "arrive_shelter_t_s": 9310,
-              "residents_transported": 8,
-              "pnr_abort_hold_s": 8543,
-              "pnr_accel_1_5x_s": 7223,
-              "pnr_accel_2_0x_s": 7193,
-              "abort_phase": null,
-              "entrapment_exposure_s": 0,
-              "green_auto_prep_safe": true
-            },
-            {
-              "van_id": 0,
-              "trip_index": 6,
-              "village_node": 680,
-              "village_name": "당산리",
-              "shelter_node": 634,
-              "shelter_name": "Okjong-myeon Hadong South",
-              "depart_t_s": 6962,
-              "load_end_t_s": 7787,
-              "arrive_shelter_t_s": 8012,
-              "residents_transported": 8,
-              "pnr_abort_hold_s": 7787,
-              "pnr_accel_1_5x_s": 7787,
-              "pnr_accel_2_0x_s": 7787,
-              "abort_phase": null,
-              "entrapment_exposure_s": 0,
-              "green_auto_prep_safe": true
-            },
-            {
-              "van_id": 1,
-              "trip_index": 5,
-              "village_node": 198,
-              "village_name": "원리",
-              "shelter_node": 994,
-              "shelter_name": "Sicheon Deoksan West",
-              "depart_t_s": 7099,
-              "load_end_t_s": 8683,
-              "arrive_shelter_t_s": 9413,
-              "residents_transported": 8,
-              "pnr_abort_hold_s": 8683,
-              "pnr_accel_1_5x_s": 7393,
-              "pnr_accel_2_0x_s": 7363,
-              "abort_phase": null,
-              "entrapment_exposure_s": 0,
-              "green_auto_prep_safe": true
-            },
-            {
-              "van_id": 3,
-              "trip_index": 6,
-              "village_node": 1411,
-              "village_name": "단성면",
-              "shelter_node": 1071,
-              "shelter_name": "Danseong IC / Tongyeong-Daejeon Expwy East",
-              "depart_t_s": 7298,
-              "load_end_t_s": 8365,
-              "arrive_shelter_t_s": 8832,
-              "residents_transported": 8,
-              "pnr_abort_hold_s": 8365,
-              "pnr_accel_1_5x_s": 8365,
-              "pnr_accel_2_0x_s": 8365,
-              "abort_phase": null,
-              "entrapment_exposure_s": 0,
-              "green_auto_prep_safe": true
-            },
-            {
-              "van_id": 0,
-              "trip_index": 7,
-              "village_node": 685,
-              "village_name": "호리",
-              "shelter_node": 634,
-              "shelter_name": "Okjong-myeon Hadong South",
-              "depart_t_s": 8132,
-              "load_end_t_s": 9014,
-              "arrive_shelter_t_s": 9296,
-              "residents_transported": 8,
-              "pnr_abort_hold_s": 9014,
-              "pnr_accel_1_5x_s": 9014,
-              "pnr_accel_2_0x_s": 9014,
-              "abort_phase": null,
-              "entrapment_exposure_s": 0,
-              "green_auto_prep_safe": true
-            },
-            {
-              "van_id": 3,
-              "trip_index": 7,
-              "village_node": 170,
-              "village_name": "백운리",
-              "shelter_node": 634,
-              "shelter_name": "Okjong-myeon Hadong South",
-              "depart_t_s": 8952,
-              "load_end_t_s": 10513,
-              "arrive_shelter_t_s": 11150,
-              "residents_transported": 8,
-              "pnr_abort_hold_s": 10513,
-              "pnr_accel_1_5x_s": 10513,
-              "pnr_accel_2_0x_s": 10513,
-              "abort_phase": null,
-              "entrapment_exposure_s": 0,
-              "green_auto_prep_safe": true
-            },
-            {
-              "van_id": 0,
-              "trip_index": 8,
-              "village_node": 1013,
-              "village_name": "길리",
-              "shelter_node": 634,
-              "shelter_name": "Okjong-myeon Hadong South",
-              "depart_t_s": 9416,
-              "load_end_t_s": 10543,
-              "arrive_shelter_t_s": 11070,
-              "residents_transported": 8,
-              "pnr_abort_hold_s": 10543,
-              "pnr_accel_1_5x_s": 10543,
-              "pnr_accel_2_0x_s": 10543,
-              "abort_phase": null,
-              "entrapment_exposure_s": 0,
-              "green_auto_prep_safe": true
-            },
-            {
-              "van_id": 2,
-              "trip_index": 6,
-              "village_node": 102,
-              "village_name": "국동마을",
-              "shelter_node": 994,
-              "shelter_name": "Sicheon Deoksan West",
-              "depart_t_s": 9430,
-              "load_end_t_s": 10486,
-              "arrive_shelter_t_s": 10940,
-              "residents_transported": 8,
-              "pnr_abort_hold_s": 10486,
-              "pnr_accel_1_5x_s": 10486,
-              "pnr_accel_2_0x_s": 10486,
-              "abort_phase": null,
-              "entrapment_exposure_s": 0,
-              "green_auto_prep_safe": true
-            },
-            {
-              "van_id": 1,
-              "trip_index": 6,
-              "village_node": 573,
-              "village_name": "내공리",
-              "shelter_node": 994,
-              "shelter_name": "Sicheon Deoksan West",
-              "depart_t_s": 9533,
-              "load_end_t_s": 10488,
-              "arrive_shelter_t_s": 10843,
-              "residents_transported": 8,
-              "pnr_abort_hold_s": 10488,
-              "pnr_accel_1_5x_s": 10488,
-              "pnr_accel_2_0x_s": 10488,
-              "abort_phase": null,
-              "entrapment_exposure_s": 0,
-              "green_auto_prep_safe": true
-            },
-            {
-              "van_id": 1,
-              "trip_index": 7,
-              "village_node": 102,
-              "village_name": "국동마을",
-              "shelter_node": 994,
-              "shelter_name": "Sicheon Deoksan West",
-              "depart_t_s": 10963,
-              "load_end_t_s": 12019,
-              "arrive_shelter_t_s": 12473,
-              "residents_transported": 8,
-              "pnr_abort_hold_s": 12019,
-              "pnr_accel_1_5x_s": 12019,
-              "pnr_accel_2_0x_s": 12019,
-              "abort_phase": null,
-              "entrapment_exposure_s": 0,
-              "green_auto_prep_safe": true
-            },
-            {
-              "van_id": 2,
-              "trip_index": 7,
-              "village_node": 102,
-              "village_name": "국동마을",
-              "shelter_node": 994,
-              "shelter_name": "Sicheon Deoksan West",
-              "depart_t_s": 11060,
-              "load_end_t_s": 12116,
-              "arrive_shelter_t_s": 12570,
-              "residents_transported": 8,
-              "pnr_abort_hold_s": 12116,
-              "pnr_accel_1_5x_s": 12116,
-              "pnr_accel_2_0x_s": 12116,
-              "abort_phase": null,
-              "entrapment_exposure_s": 0,
-              "green_auto_prep_safe": true
-            },
-            {
-              "van_id": 0,
-              "trip_index": 9,
-              "village_node": 1013,
-              "village_name": "길리",
-              "shelter_node": 634,
-              "shelter_name": "Okjong-myeon Hadong South",
-              "depart_t_s": 11190,
-              "load_end_t_s": 12317,
-              "arrive_shelter_t_s": 12844,
-              "residents_transported": 8,
-              "pnr_abort_hold_s": 12317,
-              "pnr_accel_1_5x_s": 12317,
-              "pnr_accel_2_0x_s": 12317,
-              "abort_phase": null,
-              "entrapment_exposure_s": 0,
-              "green_auto_prep_safe": true
-            }
-          ]
-        }
-      }
-    },
-    {
-      "protocol_version": "SW4_PROSPECTIVE_2027_V1.0",
-      "generated_utc": "2026-12-25T12:41:12Z",
-      "disclaimer": "Pre-registered conditional hazard-evacuation model scenario grounded in real 2016-2026 ERA5 meteorology, 30 m Copernicus DEM, real OSM road topology, and real demographics (with KOSIS pending flags where noted). Does not predict exact 2027 ignition dates or claim lives saved.",
+      "generated_utc": "2026-12-25T13:29:32Z",
+      "disclaimer": "Pre-registered conditional hazard-evacuation model scenario grounded in real 2016-2026 ERA5 meteorology, 30 m Copernicus DEM, real OSM road topology, and real demographics (with KOSIS pending flags where noted). Does not predict exact 2027 ignition dates or claim real-world fatality reductions.",
       "basin_id": "us_ca_butte_paradise",
       "country": "US",
       "region": "California (Sierra Foothills)",
@@ -3094,14 +2145,14 @@
         "country": "US",
         "region": "California (Sierra Foothills)",
         "display_name": "Butte County / Paradise-Magalia Sierra Foothills (CA)",
-        "risk_score_0_100": 64.47,
-        "p_severe_evac_2027": 0.7427,
+        "risk_score_0_100": 65.11,
+        "p_severe_evac_2027": 0.7529,
         "rank_within_country": 2,
-        "rank_overall": 4,
+        "rank_overall": 3,
         "pillar_scores": {
           "dryness": 0.7546,
           "wind": 0.5064,
-          "history": 0.9573,
+          "history": 1.0,
           "terrain_fuel": 0.4947,
           "evac_exposure": 0.558
         },
@@ -3205,19 +2256,19 @@
           }
         },
         "history": {
-          "source": "NIFC Operational Data Archives (2018, 2019, 2022-2025) ArcGIS REST",
+          "source": "CAL FIRE FRAP California_Historic_Fire_Perimeters (2018-2025) ArcGIS REST",
           "radius_km": 50.0,
-          "years_covered": "2018-2025 (NIFC REST)",
-          "n_incidents_or_clusters": 31,
-          "cumulative_area_ha_or_frp_mw": 276666.0,
+          "years_covered": "2018-2025 (CAL FIRE FRAP)",
+          "n_incidents_or_clusters": 84,
+          "cumulative_area_ha_or_frp_mw": 761024.2,
           "nearest_event_km": 0.0,
           "history_metric_type": "nifc_perimeters",
           "notable_events": [
+            "DIXIE (2021, 389877 ha)",
             "PARK (2024, 173854 ha)",
-            "CAMP (2018, 59836 ha)",
-            "ERIC BEVIS @ ‎11‎/‎8‎/‎2018 (2018, 40445 ha)",
-            "THOMPSON (2024, 1534 ha)",
-            "RICES (2022, 414 ha)"
+            "NORTH COMPLEX (2020, 129013 ha)",
+            "CAMP (2018, 62053 ha)",
+            "THOMPSON (2024, 1531 ha)"
           ]
         },
         "terrain_fuel": {
@@ -3302,7 +2353,7 @@
         "c4_amr_s3_peak_queue_veh": 14196.64,
         "c4_amr_s4_peak_queue_veh": 14196.64,
         "glift_common_cause_stranding_alerts": 147,
-        "wall_s": 149.63
+        "wall_s": 136.65
       },
       "escape_margin_regimes": {
         "n_feasible_origins": 147,
@@ -3329,27 +2380,27 @@
           "road_name": "Pentz Road",
           "road_class": "tertiary",
           "osm_way_ids": [
-            65638183,
-            95299792,
-            146247325,
-            197004316,
-            236339094,
-            241944238,
-            292262676,
-            303249629
+            1005422811,
+            2835810832,
+            922389729,
+            1192604909,
+            3095804968
           ],
           "graph_edge_ids": [
-            28336,
-            28337,
-            28338,
-            28339,
-            28340,
-            28341,
-            28342,
-            28343
+            31877,
+            31873,
+            31893,
+            31891,
+            31889,
+            31787,
+            31766,
+            31768
           ],
-          "lat": 39.760369,
-          "lon": -121.574921,
+          "contracted_edge_ids": [
+            10402
+          ],
+          "lat": 39.674297,
+          "lon": -121.546144,
           "edge_capacity_vps": 0.34,
           "edge_capacity_vph": 1224.0,
           "cut_capacity_veh": 2203.2,
@@ -3393,7 +2444,7 @@
             "min_rescue_margin_min": 2.33,
             "van_entrapments": 0,
             "independent_cert_ok": true,
-            "solve_wall_s": 4.7
+            "solve_wall_s": 4.467
           },
           "F_4": {
             "n_vans": 4,
@@ -3407,7 +2458,7 @@
             "min_rescue_margin_min": 0.83,
             "van_entrapments": 0,
             "independent_cert_ok": true,
-            "solve_wall_s": 7.495
+            "solve_wall_s": 7.278
           },
           "F_8": {
             "n_vans": 8,
@@ -3421,7 +2472,7 @@
             "min_rescue_margin_min": 1.75,
             "van_entrapments": 0,
             "independent_cert_ok": true,
-            "solve_wall_s": 12.426
+            "solve_wall_s": 12.137
           }
         },
         "pnr_abort_safety_F4": {
@@ -3975,8 +3026,984 @@
     },
     {
       "protocol_version": "SW4_PROSPECTIVE_2027_V1.0",
-      "generated_utc": "2026-12-25T12:49:09Z",
-      "disclaimer": "Pre-registered conditional hazard-evacuation model scenario grounded in real 2016-2026 ERA5 meteorology, 30 m Copernicus DEM, real OSM road topology, and real demographics (with KOSIS pending flags where noted). Does not predict exact 2027 ignition dates or claim lives saved.",
+      "generated_utc": "2026-12-25T13:36:49Z",
+      "disclaimer": "Pre-registered conditional hazard-evacuation model scenario grounded in real 2016-2026 ERA5 meteorology, 30 m Copernicus DEM, real OSM road topology, and real demographics (with KOSIS pending flags where noted). Does not predict exact 2027 ignition dates or claim real-world fatality reductions.",
+      "basin_id": "kr_gn_sancheong_hadong",
+      "country": "KR",
+      "region": "Gyeongnam (Jirisan Foothills)",
+      "display_name": "Gyeongnam / Sancheong-Hadong Jirisan Foothill Basin (KR)",
+      "centroid_ll": [
+        35.3,
+        127.86
+      ],
+      "graph_stats": {
+        "n_nodes": 1432,
+        "n_edges": 3117,
+        "n_origins_total": 35,
+        "n_origins_feasible": 35,
+        "n_open_shelters": 4,
+        "n_exit_corridors": 3
+      },
+      "risk_breakdown": {
+        "basin_id": "kr_gn_sancheong_hadong",
+        "country": "KR",
+        "region": "Gyeongnam (Jirisan Foothills)",
+        "display_name": "Gyeongnam / Sancheong-Hadong Jirisan Foothill Basin (KR)",
+        "risk_score_0_100": 64.65,
+        "p_severe_evac_2027": 0.7456,
+        "rank_within_country": 2,
+        "rank_overall": 4,
+        "pillar_scores": {
+          "dryness": 0.3238,
+          "wind": 0.7209,
+          "history": 0.7991,
+          "terrain_fuel": 0.7699,
+          "evac_exposure": 0.7499
+        },
+        "pillar_weights": {
+          "dryness": 0.25,
+          "wind": 0.25,
+          "history": 0.15,
+          "terrain_fuel": 0.15,
+          "evac_exposure": 0.2
+        },
+        "usdm_dsci_latest": null,
+        "usdm_dsci_2026_mean": null,
+        "era5": {
+          "basin_id": "kr_gn_sancheong_hadong",
+          "n_days_total": 4007,
+          "start_date": "2016-01-01",
+          "end_date": "2026-12-20",
+          "precip_2026_mm": 1671.6,
+          "precip_baseline_mean_mm": 1601.7,
+          "precip_baseline_std_mm": 391.1,
+          "precip_deficit_z": -0.179,
+          "soil_moisture_late2026_m3m3": 0.3086,
+          "soil_moisture_baseline_mean_m3m3": 0.3283,
+          "soil_moisture_baseline_std_m3m3": 0.0287,
+          "soil_deficit_z": 0.686,
+          "vpd_fire_season_p95_kpa": 1.81,
+          "vpd_2026_p95_kpa": 1.816,
+          "rh_min_p10_pct": 24.0,
+          "low_rh_days_2026": 67,
+          "wind_p95_ms": 6.15,
+          "wind_p99_ms": 7.29,
+          "gust_p50_ms": 10.3,
+          "gust_p90_ms": 16.9,
+          "gust_p95_ms": 18.79,
+          "gust_p99_ms": 22.22,
+          "primary_wind_sector": "NW",
+          "primary_wind_from_deg": 315.0,
+          "primary_spread_toward_deg": 135.0,
+          "primary_sector_freq": 0.5126,
+          "secondary_wind_sector": "S",
+          "secondary_wind_from_deg": 180.0,
+          "secondary_spread_toward_deg": 0.0,
+          "secondary_sector_freq": 0.1508,
+          "wind_rose_8sector": {
+            "N": {
+              "count": 5,
+              "freq": 0.0251,
+              "gust_p95_ms": 14.8,
+              "gust_p99_ms": 14.96,
+              "vpd_mean_kpa": 1.206
+            },
+            "NE": {
+              "count": 2,
+              "freq": 0.0101,
+              "gust_p95_ms": 14.62,
+              "gust_p99_ms": 14.68,
+              "vpd_mean_kpa": 1.35
+            },
+            "E": {
+              "count": 3,
+              "freq": 0.0151,
+              "gust_p95_ms": 18.13,
+              "gust_p99_ms": 18.43,
+              "vpd_mean_kpa": 1.487
+            },
+            "SE": {
+              "count": 3,
+              "freq": 0.0151,
+              "gust_p95_ms": 13.08,
+              "gust_p99_ms": 13.1,
+              "vpd_mean_kpa": 1.603
+            },
+            "S": {
+              "count": 30,
+              "freq": 0.1508,
+              "gust_p95_ms": 27.26,
+              "gust_p99_ms": 28.01,
+              "vpd_mean_kpa": 1.606
+            },
+            "SW": {
+              "count": 22,
+              "freq": 0.1106,
+              "gust_p95_ms": 23.85,
+              "gust_p99_ms": 24.73,
+              "vpd_mean_kpa": 1.543
+            },
+            "W": {
+              "count": 32,
+              "freq": 0.1608,
+              "gust_p95_ms": 24.4,
+              "gust_p99_ms": 25.92,
+              "vpd_mean_kpa": 1.432
+            },
+            "NW": {
+              "count": 102,
+              "freq": 0.5126,
+              "gust_p95_ms": 20.99,
+              "gust_p99_ms": 22.29,
+              "vpd_mean_kpa": 1.126
+            }
+          }
+        },
+        "history": {
+          "source": "NASA FIRMS VIIRS S-NPP & NOAA-20 (JPSS1) 2019-2025 Republic of Korea (type=0, nominal/high conf)",
+          "radius_km": 50.0,
+          "years_covered": "2019-2025 (VIIRS SNPP+JPSS1)",
+          "n_incidents_or_clusters": 24,
+          "cumulative_area_ha_or_frp_mw": 5866.2,
+          "nearest_event_km": 3.45,
+          "history_metric_type": "viirs_fire_clusters",
+          "notable_events": [
+            "2025-03-21 (203 VIIRS det, 2078 MW FRP)",
+            "2023-03-08 (33 VIIRS det, 533 MW FRP)",
+            "2025-04-05 (15 VIIRS det, 526 MW FRP)",
+            "2025-03-24 (127 VIIRS det, 498 MW FRP)",
+            "2020-04-08 (14 VIIRS det, 191 MW FRP)"
+          ]
+        },
+        "terrain_fuel": {
+          "dem_source": "Copernicus DEM GLO-30 MPC (kr_gn_sancheong_hadong)",
+          "mean_elev_m": 355.3,
+          "p90_elev_m": 691.3,
+          "mean_slope_deg": 21.42,
+          "p90_slope_deg": 34.15,
+          "frac_slope_gt_20deg": 0.5817,
+          "fuel_class": "korean_pinus_densiflora",
+          "crown_fraction_burned_p95": 1.0,
+          "safe_separation_m_p95": 343.99,
+          "crown_standoff_severity": 1.0
+        },
+        "demographic_exposure": {
+          "is_real_data": false,
+          "demographics_source": "Published Sancheong-gun Sicheon-myeon/Danseong-myeon summary; KOSIS_API_KEY pending (is_real_data=False)",
+          "total_population": 11200.0,
+          "total_vehicles": 6538.2,
+          "elderly_65_plus_count": 4704.0,
+          "elderly_65_plus_share": 0.42,
+          "zero_veh_or_assisted_share": 0.18,
+          "assisted_pickup_demand_residents": 840,
+          "n_origins": 35,
+          "n_exit_corridors": 4,
+          "total_exit_corridor_cap_vph": 3816.0,
+          "throat_clearing_hours_ratio": 1.713
+        }
+      },
+      "conditional_scenario_meta": {
+        "framing": "Pre-registered conditional ERA5 p95 directional wind-rose hazard scenario (not an ignition date prediction)",
+        "horizon_s": 21600,
+        "wind_from_deg": 315.0,
+        "spread_toward_deg": 135.0,
+        "wind_sector": "NW",
+        "gust_design_p95_ms": 18.79,
+        "gust_stress_p99_ms": 22.22,
+        "gust_median_p50_ms": 10.3,
+        "wind_sustained_design_ms": 8.24,
+        "spread_physics_note": "Alexander (1985) elliptical spread driven by sustained ERA5 10 m wind (0.5 * (wind_p95 + 0.55 * gust_p95)) with signed DEM ray-elevation upslope factor and backing-fire attenuation",
+        "fuel_class": "korean_pinus_densiflora",
+        "cfb_p95": 1.0,
+        "standoff_m": 150.0,
+        "ignition_anchors_xy": [
+          [
+            1028506.3,
+            1705556.8
+          ],
+          [
+            1027976.0,
+            1705026.4
+          ],
+          [
+            1027445.6,
+            1704496.1
+          ],
+          [
+            1026915.3,
+            1703965.8
+          ],
+          [
+            1026385.0,
+            1703435.4
+          ]
+        ],
+        "n_edges_blocked_within_H": 808,
+        "n_nodes_blocked_within_H": 338,
+        "frac_edges_blocked_within_H": 0.2592
+      },
+      "coupled_pipeline_verification": {
+        "gate_g1_all_passed": true,
+        "max_mass_conservation_rel_err": 2.2256634630528922e-15,
+        "fifo_violations": 0,
+        "monotonicity_violations": 0,
+        "unsafe_dual_map_overestimates": 0,
+        "exp16_flow_dt_s": 60,
+        "exp16_mincut_certs_verified_stdlib": 3,
+        "exp16_mincut_certs_path": "certificates/kr_gn_sancheong_hadong_mincut_certs.json.xz",
+        "exp16_mincut_certs_sha256": "f22e8989067e3de118e5e3a994c4fd89b2cefccc337fa1d9c0d6d6b9317d092c",
+        "c4_amr_s3_arrival_rate": 1.0,
+        "c4_amr_s4_arrival_rate": 1.0,
+        "c4_amr_s3_peak_queue_veh": 2124.25,
+        "c4_amr_s4_peak_queue_veh": 2124.25,
+        "glift_common_cause_stranding_alerts": 35,
+        "wall_s": 32.8
+      },
+      "escape_margin_regimes": {
+        "n_feasible_origins": 35,
+        "regime_counts": {
+          "Regime_I": 5,
+          "Regime_II": 30,
+          "Regime_III": 0
+        },
+        "regime_shares_pct": {
+          "Regime_I": 14.29,
+          "Regime_II": 85.71,
+          "Regime_III": 0.0
+        },
+        "median_L_free_min": 344.2,
+        "median_L_flow_min": 226.0,
+        "median_L_CTM_min": 341.0,
+        "median_t_latest_buffered_min": 196.0,
+        "n_origins_requiring_human_review": 35,
+        "frac_origins_requiring_human_review": 1.0
+      },
+      "dynamic_mincut_bottlenecks": [
+        {
+          "rank": 1,
+          "road_name": "Unnamed_unclassified_E365",
+          "road_class": "unclassified",
+          "osm_way_ids": [
+            751427609
+          ],
+          "graph_edge_ids": [
+            1138
+          ],
+          "contracted_edge_ids": [
+            365
+          ],
+          "lat": 35.234233,
+          "lon": 127.882662,
+          "edge_capacity_vps": 0.25,
+          "edge_capacity_vph": 900.0,
+          "cut_capacity_veh": 1590.0,
+          "cut_share": 0.3425,
+          "n_cut_arcs": 106,
+          "t_min_s": 14940,
+          "t_max_s": 21240,
+          "certificate_verified": true,
+          "certificate_sha256": "f22e8989067e3de118e5e3a994c4fd89b2cefccc337fa1d9c0d6d6b9317d092c"
+        },
+        {
+          "rank": 2,
+          "road_name": "Unnamed_residential_E1170",
+          "road_class": "residential",
+          "osm_way_ids": [
+            1219422755,
+            132304533,
+            1219422754,
+            1436173204,
+            1219418319,
+            1219418320,
+            1219418323
+          ],
+          "graph_edge_ids": [
+            459,
+            457,
+            455,
+            453,
+            2175,
+            2173,
+            2649,
+            2181,
+            2179,
+            2177,
+            2165,
+            2167
+          ],
+          "contracted_edge_ids": [
+            1170
+          ],
+          "lat": 35.300057,
+          "lon": 127.935072,
+          "edge_capacity_vps": 0.24,
+          "edge_capacity_vph": 864.0,
+          "cut_capacity_veh": 1526.4,
+          "cut_share": 0.3288,
+          "n_cut_arcs": 106,
+          "t_min_s": 14640,
+          "t_max_s": 20940,
+          "certificate_verified": true,
+          "certificate_sha256": "f22e8989067e3de118e5e3a994c4fd89b2cefccc337fa1d9c0d6d6b9317d092c"
+        },
+        {
+          "rank": 3,
+          "road_name": "Unnamed_residential_E604",
+          "road_class": "residential",
+          "osm_way_ids": [
+            1181523010
+          ],
+          "graph_edge_ids": [
+            1996
+          ],
+          "contracted_edge_ids": [
+            604
+          ],
+          "lat": 35.259332,
+          "lon": 127.782868,
+          "edge_capacity_vps": 0.24,
+          "edge_capacity_vph": 864.0,
+          "cut_capacity_veh": 1526.4,
+          "cut_share": 0.3288,
+          "n_cut_arcs": 106,
+          "t_min_s": 14940,
+          "t_max_s": 21240,
+          "certificate_verified": true,
+          "certificate_sha256": "f22e8989067e3de118e5e3a994c4fd89b2cefccc337fa1d9c0d6d6b9317d092c"
+        }
+      ],
+      "assisted_rescue_staging_plan": {
+        "staging_depot_hubs": [
+          {
+            "hub_node": 634,
+            "hub_name": "Okjong-myeon Hadong South",
+            "lat": 35.234048,
+            "lon": 127.880275,
+            "allocated_vans_F4": 1,
+            "escape_leave_by_2_0x_min": 355.0
+          },
+          {
+            "hub_node": 921,
+            "hub_name": "Sancheong-eup North",
+            "lat": 35.37463,
+            "lon": 127.85283,
+            "allocated_vans_F4": 1,
+            "escape_leave_by_2_0x_min": 355.0
+          },
+          {
+            "hub_node": 994,
+            "hub_name": "Sicheon Deoksan West",
+            "lat": 35.259331,
+            "lon": 127.783966,
+            "allocated_vans_F4": 1,
+            "escape_leave_by_2_0x_min": 355.0
+          },
+          {
+            "hub_node": 1071,
+            "hub_name": "Danseong IC / Tongyeong-Daejeon Expwy East",
+            "lat": 35.307009,
+            "lon": 127.942972,
+            "allocated_vans_F4": 1,
+            "escape_leave_by_2_0x_min": 355.0
+          }
+        ],
+        "fleet_sensitivity": {
+          "F_2": {
+            "n_vans": 2,
+            "van_capacity": 8,
+            "residents_transported": 232,
+            "total_demand_residents": 840,
+            "demand_coverage_pct": 27.62,
+            "trips_completed": 29,
+            "vulnerable_origins_served": 16,
+            "mean_rescue_margin_min": 127.59,
+            "min_rescue_margin_min": 2.63,
+            "van_entrapments": 0,
+            "independent_cert_ok": true,
+            "solve_wall_s": 2.188
+          },
+          "F_4": {
+            "n_vans": 4,
+            "van_capacity": 8,
+            "residents_transported": 408,
+            "total_demand_residents": 840,
+            "demand_coverage_pct": 48.57,
+            "trips_completed": 51,
+            "vulnerable_origins_served": 23,
+            "mean_rescue_margin_min": 156.41,
+            "min_rescue_margin_min": 3.9,
+            "van_entrapments": 0,
+            "independent_cert_ok": true,
+            "solve_wall_s": 4.898
+          },
+          "F_8": {
+            "n_vans": 8,
+            "van_capacity": 8,
+            "residents_transported": 648,
+            "total_demand_residents": 840,
+            "demand_coverage_pct": 77.14,
+            "trips_completed": 81,
+            "vulnerable_origins_served": 30,
+            "mean_rescue_margin_min": 142.89,
+            "min_rescue_margin_min": 3.97,
+            "van_entrapments": 0,
+            "independent_cert_ok": true,
+            "solve_wall_s": 4.262
+          }
+        },
+        "pnr_abort_safety_F4": {
+          "n_trips_audited": 30,
+          "n_green_auto_prep_zero_exposure": 30,
+          "green_auto_prep_pct": 100.0,
+          "trips": [
+            {
+              "van_id": 0,
+              "trip_index": 1,
+              "village_node": 986,
+              "village_name": "두양리",
+              "shelter_node": 634,
+              "shelter_name": "Okjong-myeon Hadong South",
+              "depart_t_s": 0,
+              "load_end_t_s": 782,
+              "arrive_shelter_t_s": 964,
+              "residents_transported": 8,
+              "pnr_abort_hold_s": 782,
+              "pnr_accel_1_5x_s": 782,
+              "pnr_accel_2_0x_s": 782,
+              "abort_phase": null,
+              "entrapment_exposure_s": 0,
+              "green_auto_prep_safe": true
+            },
+            {
+              "van_id": 1,
+              "trip_index": 1,
+              "village_node": 609,
+              "village_name": "평촌리",
+              "shelter_node": 921,
+              "shelter_name": "Sancheong-eup North",
+              "depart_t_s": 0,
+              "load_end_t_s": 1096,
+              "arrive_shelter_t_s": 1665,
+              "residents_transported": 8,
+              "pnr_abort_hold_s": 1096,
+              "pnr_accel_1_5x_s": 1096,
+              "pnr_accel_2_0x_s": 1096,
+              "abort_phase": null,
+              "entrapment_exposure_s": 0,
+              "green_auto_prep_safe": true
+            },
+            {
+              "van_id": 2,
+              "trip_index": 1,
+              "village_node": 445,
+              "village_name": "신천리",
+              "shelter_node": 994,
+              "shelter_name": "Sicheon Deoksan West",
+              "depart_t_s": 0,
+              "load_end_t_s": 694,
+              "arrive_shelter_t_s": 790,
+              "residents_transported": 8,
+              "pnr_abort_hold_s": 694,
+              "pnr_accel_1_5x_s": 694,
+              "pnr_accel_2_0x_s": 694,
+              "abort_phase": null,
+              "entrapment_exposure_s": 0,
+              "green_auto_prep_safe": true
+            },
+            {
+              "van_id": 3,
+              "trip_index": 1,
+              "village_node": 269,
+              "village_name": "입석리",
+              "shelter_node": 1071,
+              "shelter_name": "Danseong IC / Tongyeong-Daejeon Expwy East",
+              "depart_t_s": 0,
+              "load_end_t_s": 905,
+              "arrive_shelter_t_s": 1210,
+              "residents_transported": 8,
+              "pnr_abort_hold_s": 905,
+              "pnr_accel_1_5x_s": 905,
+              "pnr_accel_2_0x_s": 905,
+              "abort_phase": null,
+              "entrapment_exposure_s": 0,
+              "green_auto_prep_safe": true
+            },
+            {
+              "van_id": 2,
+              "trip_index": 2,
+              "village_node": 445,
+              "village_name": "신천리",
+              "shelter_node": 994,
+              "shelter_name": "Sicheon Deoksan West",
+              "depart_t_s": 910,
+              "load_end_t_s": 1605,
+              "arrive_shelter_t_s": 2027,
+              "residents_transported": 8,
+              "pnr_abort_hold_s": 1605,
+              "pnr_accel_1_5x_s": 1605,
+              "pnr_accel_2_0x_s": 1605,
+              "abort_phase": null,
+              "entrapment_exposure_s": 0,
+              "green_auto_prep_safe": true
+            },
+            {
+              "van_id": 0,
+              "trip_index": 2,
+              "village_node": 680,
+              "village_name": "당산리",
+              "shelter_node": 634,
+              "shelter_name": "Okjong-myeon Hadong South",
+              "depart_t_s": 1084,
+              "load_end_t_s": 1919,
+              "arrive_shelter_t_s": 3103,
+              "residents_transported": 8,
+              "pnr_abort_hold_s": 1919,
+              "pnr_accel_1_5x_s": 1919,
+              "pnr_accel_2_0x_s": 1919,
+              "abort_phase": null,
+              "entrapment_exposure_s": 0,
+              "green_auto_prep_safe": true
+            },
+            {
+              "van_id": 3,
+              "trip_index": 2,
+              "village_node": 269,
+              "village_name": "입석리",
+              "shelter_node": 1071,
+              "shelter_name": "Danseong IC / Tongyeong-Daejeon Expwy East",
+              "depart_t_s": 1330,
+              "load_end_t_s": 2235,
+              "arrive_shelter_t_s": 2540,
+              "residents_transported": 8,
+              "pnr_abort_hold_s": 2235,
+              "pnr_accel_1_5x_s": 2235,
+              "pnr_accel_2_0x_s": 2235,
+              "abort_phase": null,
+              "entrapment_exposure_s": 0,
+              "green_auto_prep_safe": true
+            },
+            {
+              "van_id": 1,
+              "trip_index": 2,
+              "village_node": 1257,
+              "village_name": "홍계리",
+              "shelter_node": 921,
+              "shelter_name": "Sancheong-eup North",
+              "depart_t_s": 1785,
+              "load_end_t_s": 2644,
+              "arrive_shelter_t_s": 3410,
+              "residents_transported": 8,
+              "pnr_abort_hold_s": 2644,
+              "pnr_accel_1_5x_s": 2644,
+              "pnr_accel_2_0x_s": 2644,
+              "abort_phase": null,
+              "entrapment_exposure_s": 0,
+              "green_auto_prep_safe": true
+            },
+            {
+              "van_id": 2,
+              "trip_index": 3,
+              "village_node": 729,
+              "village_name": "대하리",
+              "shelter_node": 921,
+              "shelter_name": "Sancheong-eup North",
+              "depart_t_s": 2147,
+              "load_end_t_s": 3518,
+              "arrive_shelter_t_s": 5039,
+              "residents_transported": 8,
+              "pnr_abort_hold_s": 3518,
+              "pnr_accel_1_5x_s": 3518,
+              "pnr_accel_2_0x_s": 3518,
+              "abort_phase": null,
+              "entrapment_exposure_s": 0,
+              "green_auto_prep_safe": true
+            },
+            {
+              "van_id": 3,
+              "trip_index": 3,
+              "village_node": 1411,
+              "village_name": "단성면",
+              "shelter_node": 1071,
+              "shelter_name": "Danseong IC / Tongyeong-Daejeon Expwy East",
+              "depart_t_s": 2660,
+              "load_end_t_s": 3727,
+              "arrive_shelter_t_s": 4194,
+              "residents_transported": 8,
+              "pnr_abort_hold_s": 3727,
+              "pnr_accel_1_5x_s": 3727,
+              "pnr_accel_2_0x_s": 3727,
+              "abort_phase": null,
+              "entrapment_exposure_s": 0,
+              "green_auto_prep_safe": true
+            },
+            {
+              "van_id": 0,
+              "trip_index": 3,
+              "village_node": 986,
+              "village_name": "두양리",
+              "shelter_node": 634,
+              "shelter_name": "Okjong-myeon Hadong South",
+              "depart_t_s": 3223,
+              "load_end_t_s": 4005,
+              "arrive_shelter_t_s": 4187,
+              "residents_transported": 8,
+              "pnr_abort_hold_s": 4005,
+              "pnr_accel_1_5x_s": 4005,
+              "pnr_accel_2_0x_s": 4005,
+              "abort_phase": null,
+              "entrapment_exposure_s": 0,
+              "green_auto_prep_safe": true
+            },
+            {
+              "van_id": 1,
+              "trip_index": 3,
+              "village_node": 607,
+              "village_name": "석남리",
+              "shelter_node": 921,
+              "shelter_name": "Sancheong-eup North",
+              "depart_t_s": 3530,
+              "load_end_t_s": 4592,
+              "arrive_shelter_t_s": 5324,
+              "residents_transported": 8,
+              "pnr_abort_hold_s": 4592,
+              "pnr_accel_1_5x_s": 3953,
+              "pnr_accel_2_0x_s": 3871,
+              "abort_phase": null,
+              "entrapment_exposure_s": 0,
+              "green_auto_prep_safe": true
+            },
+            {
+              "van_id": 0,
+              "trip_index": 4,
+              "village_node": 986,
+              "village_name": "두양리",
+              "shelter_node": 634,
+              "shelter_name": "Okjong-myeon Hadong South",
+              "depart_t_s": 4307,
+              "load_end_t_s": 5089,
+              "arrive_shelter_t_s": 5271,
+              "residents_transported": 8,
+              "pnr_abort_hold_s": 5089,
+              "pnr_accel_1_5x_s": 5089,
+              "pnr_accel_2_0x_s": 5089,
+              "abort_phase": null,
+              "entrapment_exposure_s": 0,
+              "green_auto_prep_safe": true
+            },
+            {
+              "van_id": 3,
+              "trip_index": 4,
+              "village_node": 269,
+              "village_name": "입석리",
+              "shelter_node": 1071,
+              "shelter_name": "Danseong IC / Tongyeong-Daejeon Expwy East",
+              "depart_t_s": 4314,
+              "load_end_t_s": 5219,
+              "arrive_shelter_t_s": 5524,
+              "residents_transported": 8,
+              "pnr_abort_hold_s": 5219,
+              "pnr_accel_1_5x_s": 5219,
+              "pnr_accel_2_0x_s": 5219,
+              "abort_phase": null,
+              "entrapment_exposure_s": 0,
+              "green_auto_prep_safe": true
+            },
+            {
+              "van_id": 2,
+              "trip_index": 4,
+              "village_node": 752,
+              "village_name": "덕교리",
+              "shelter_node": 921,
+              "shelter_name": "Sancheong-eup North",
+              "depart_t_s": 5159,
+              "load_end_t_s": 6286,
+              "arrive_shelter_t_s": 6809,
+              "residents_transported": 8,
+              "pnr_abort_hold_s": 6286,
+              "pnr_accel_1_5x_s": 6286,
+              "pnr_accel_2_0x_s": 5459,
+              "abort_phase": null,
+              "entrapment_exposure_s": 0,
+              "green_auto_prep_safe": true
+            },
+            {
+              "van_id": 0,
+              "trip_index": 5,
+              "village_node": 685,
+              "village_name": "호리",
+              "shelter_node": 634,
+              "shelter_name": "Okjong-myeon Hadong South",
+              "depart_t_s": 5391,
+              "load_end_t_s": 6293,
+              "arrive_shelter_t_s": 6842,
+              "residents_transported": 8,
+              "pnr_abort_hold_s": 6293,
+              "pnr_accel_1_5x_s": 6293,
+              "pnr_accel_2_0x_s": 6293,
+              "abort_phase": null,
+              "entrapment_exposure_s": 0,
+              "green_auto_prep_safe": true
+            },
+            {
+              "van_id": 1,
+              "trip_index": 4,
+              "village_node": 360,
+              "village_name": "삼장면",
+              "shelter_node": 921,
+              "shelter_name": "Sancheong-eup North",
+              "depart_t_s": 5444,
+              "load_end_t_s": 6503,
+              "arrive_shelter_t_s": 6979,
+              "residents_transported": 8,
+              "pnr_abort_hold_s": 6503,
+              "pnr_accel_1_5x_s": 5773,
+              "pnr_accel_2_0x_s": 5737,
+              "abort_phase": null,
+              "entrapment_exposure_s": 0,
+              "green_auto_prep_safe": true
+            },
+            {
+              "van_id": 3,
+              "trip_index": 5,
+              "village_node": 1411,
+              "village_name": "단성면",
+              "shelter_node": 1071,
+              "shelter_name": "Danseong IC / Tongyeong-Daejeon Expwy East",
+              "depart_t_s": 5644,
+              "load_end_t_s": 6711,
+              "arrive_shelter_t_s": 7178,
+              "residents_transported": 8,
+              "pnr_abort_hold_s": 6711,
+              "pnr_accel_1_5x_s": 6711,
+              "pnr_accel_2_0x_s": 6711,
+              "abort_phase": null,
+              "entrapment_exposure_s": 0,
+              "green_auto_prep_safe": true
+            },
+            {
+              "van_id": 2,
+              "trip_index": 5,
+              "village_node": 199,
+              "village_name": "시천면",
+              "shelter_node": 994,
+              "shelter_name": "Sicheon Deoksan West",
+              "depart_t_s": 6929,
+              "load_end_t_s": 8543,
+              "arrive_shelter_t_s": 9310,
+              "residents_transported": 8,
+              "pnr_abort_hold_s": 8543,
+              "pnr_accel_1_5x_s": 7223,
+              "pnr_accel_2_0x_s": 7193,
+              "abort_phase": null,
+              "entrapment_exposure_s": 0,
+              "green_auto_prep_safe": true
+            },
+            {
+              "van_id": 0,
+              "trip_index": 6,
+              "village_node": 680,
+              "village_name": "당산리",
+              "shelter_node": 634,
+              "shelter_name": "Okjong-myeon Hadong South",
+              "depart_t_s": 6962,
+              "load_end_t_s": 7787,
+              "arrive_shelter_t_s": 8012,
+              "residents_transported": 8,
+              "pnr_abort_hold_s": 7787,
+              "pnr_accel_1_5x_s": 7787,
+              "pnr_accel_2_0x_s": 7787,
+              "abort_phase": null,
+              "entrapment_exposure_s": 0,
+              "green_auto_prep_safe": true
+            },
+            {
+              "van_id": 1,
+              "trip_index": 5,
+              "village_node": 198,
+              "village_name": "원리",
+              "shelter_node": 994,
+              "shelter_name": "Sicheon Deoksan West",
+              "depart_t_s": 7099,
+              "load_end_t_s": 8683,
+              "arrive_shelter_t_s": 9413,
+              "residents_transported": 8,
+              "pnr_abort_hold_s": 8683,
+              "pnr_accel_1_5x_s": 7393,
+              "pnr_accel_2_0x_s": 7363,
+              "abort_phase": null,
+              "entrapment_exposure_s": 0,
+              "green_auto_prep_safe": true
+            },
+            {
+              "van_id": 3,
+              "trip_index": 6,
+              "village_node": 1411,
+              "village_name": "단성면",
+              "shelter_node": 1071,
+              "shelter_name": "Danseong IC / Tongyeong-Daejeon Expwy East",
+              "depart_t_s": 7298,
+              "load_end_t_s": 8365,
+              "arrive_shelter_t_s": 8832,
+              "residents_transported": 8,
+              "pnr_abort_hold_s": 8365,
+              "pnr_accel_1_5x_s": 8365,
+              "pnr_accel_2_0x_s": 8365,
+              "abort_phase": null,
+              "entrapment_exposure_s": 0,
+              "green_auto_prep_safe": true
+            },
+            {
+              "van_id": 0,
+              "trip_index": 7,
+              "village_node": 685,
+              "village_name": "호리",
+              "shelter_node": 634,
+              "shelter_name": "Okjong-myeon Hadong South",
+              "depart_t_s": 8132,
+              "load_end_t_s": 9014,
+              "arrive_shelter_t_s": 9296,
+              "residents_transported": 8,
+              "pnr_abort_hold_s": 9014,
+              "pnr_accel_1_5x_s": 9014,
+              "pnr_accel_2_0x_s": 9014,
+              "abort_phase": null,
+              "entrapment_exposure_s": 0,
+              "green_auto_prep_safe": true
+            },
+            {
+              "van_id": 3,
+              "trip_index": 7,
+              "village_node": 170,
+              "village_name": "백운리",
+              "shelter_node": 634,
+              "shelter_name": "Okjong-myeon Hadong South",
+              "depart_t_s": 8952,
+              "load_end_t_s": 10513,
+              "arrive_shelter_t_s": 11150,
+              "residents_transported": 8,
+              "pnr_abort_hold_s": 10513,
+              "pnr_accel_1_5x_s": 10513,
+              "pnr_accel_2_0x_s": 10513,
+              "abort_phase": null,
+              "entrapment_exposure_s": 0,
+              "green_auto_prep_safe": true
+            },
+            {
+              "van_id": 0,
+              "trip_index": 8,
+              "village_node": 1013,
+              "village_name": "길리",
+              "shelter_node": 634,
+              "shelter_name": "Okjong-myeon Hadong South",
+              "depart_t_s": 9416,
+              "load_end_t_s": 10543,
+              "arrive_shelter_t_s": 11070,
+              "residents_transported": 8,
+              "pnr_abort_hold_s": 10543,
+              "pnr_accel_1_5x_s": 10543,
+              "pnr_accel_2_0x_s": 10543,
+              "abort_phase": null,
+              "entrapment_exposure_s": 0,
+              "green_auto_prep_safe": true
+            },
+            {
+              "van_id": 2,
+              "trip_index": 6,
+              "village_node": 102,
+              "village_name": "국동마을",
+              "shelter_node": 994,
+              "shelter_name": "Sicheon Deoksan West",
+              "depart_t_s": 9430,
+              "load_end_t_s": 10486,
+              "arrive_shelter_t_s": 10940,
+              "residents_transported": 8,
+              "pnr_abort_hold_s": 10486,
+              "pnr_accel_1_5x_s": 10486,
+              "pnr_accel_2_0x_s": 10486,
+              "abort_phase": null,
+              "entrapment_exposure_s": 0,
+              "green_auto_prep_safe": true
+            },
+            {
+              "van_id": 1,
+              "trip_index": 6,
+              "village_node": 573,
+              "village_name": "내공리",
+              "shelter_node": 994,
+              "shelter_name": "Sicheon Deoksan West",
+              "depart_t_s": 9533,
+              "load_end_t_s": 10488,
+              "arrive_shelter_t_s": 10843,
+              "residents_transported": 8,
+              "pnr_abort_hold_s": 10488,
+              "pnr_accel_1_5x_s": 10488,
+              "pnr_accel_2_0x_s": 10488,
+              "abort_phase": null,
+              "entrapment_exposure_s": 0,
+              "green_auto_prep_safe": true
+            },
+            {
+              "van_id": 1,
+              "trip_index": 7,
+              "village_node": 102,
+              "village_name": "국동마을",
+              "shelter_node": 994,
+              "shelter_name": "Sicheon Deoksan West",
+              "depart_t_s": 10963,
+              "load_end_t_s": 12019,
+              "arrive_shelter_t_s": 12473,
+              "residents_transported": 8,
+              "pnr_abort_hold_s": 12019,
+              "pnr_accel_1_5x_s": 12019,
+              "pnr_accel_2_0x_s": 12019,
+              "abort_phase": null,
+              "entrapment_exposure_s": 0,
+              "green_auto_prep_safe": true
+            },
+            {
+              "van_id": 2,
+              "trip_index": 7,
+              "village_node": 102,
+              "village_name": "국동마을",
+              "shelter_node": 994,
+              "shelter_name": "Sicheon Deoksan West",
+              "depart_t_s": 11060,
+              "load_end_t_s": 12116,
+              "arrive_shelter_t_s": 12570,
+              "residents_transported": 8,
+              "pnr_abort_hold_s": 12116,
+              "pnr_accel_1_5x_s": 12116,
+              "pnr_accel_2_0x_s": 12116,
+              "abort_phase": null,
+              "entrapment_exposure_s": 0,
+              "green_auto_prep_safe": true
+            },
+            {
+              "van_id": 0,
+              "trip_index": 9,
+              "village_node": 1013,
+              "village_name": "길리",
+              "shelter_node": 634,
+              "shelter_name": "Okjong-myeon Hadong South",
+              "depart_t_s": 11190,
+              "load_end_t_s": 12317,
+              "arrive_shelter_t_s": 12844,
+              "residents_transported": 8,
+              "pnr_abort_hold_s": 12317,
+              "pnr_accel_1_5x_s": 12317,
+              "pnr_accel_2_0x_s": 12317,
+              "abort_phase": null,
+              "entrapment_exposure_s": 0,
+              "green_auto_prep_safe": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocol_version": "SW4_PROSPECTIVE_2027_V1.0",
+      "generated_utc": "2026-12-25T13:37:16Z",
+      "disclaimer": "Pre-registered conditional hazard-evacuation model scenario grounded in real 2016-2026 ERA5 meteorology, 30 m Copernicus DEM, real OSM road topology, and real demographics (with KOSIS pending flags where noted). Does not predict exact 2027 ignition dates or claim real-world fatality reductions.",
       "basin_id": "us_ca_sonoma_kincade",
       "country": "US",
       "region": "California (Sonoma Mayacamas)",
@@ -3998,14 +4025,14 @@
         "country": "US",
         "region": "California (Sonoma Mayacamas)",
         "display_name": "Sonoma County / Geyserville-Healdsburg Mayacamas (CA)",
-        "risk_score_0_100": 59.56,
-        "p_severe_evac_2027": 0.6553,
+        "risk_score_0_100": 59.89,
+        "p_severe_evac_2027": 0.6616,
         "rank_within_country": 3,
         "rank_overall": 5,
         "pillar_scores": {
           "dryness": 0.69,
           "wind": 0.3838,
-          "history": 0.9645,
+          "history": 0.9865,
           "terrain_fuel": 0.4138,
           "evac_exposure": 0.602
         },
@@ -4109,19 +4136,19 @@
           }
         },
         "history": {
-          "source": "NIFC Operational Data Archives (2018, 2019, 2022-2025) ArcGIS REST",
+          "source": "CAL FIRE FRAP California_Historic_Fire_Perimeters (2018-2025) ArcGIS REST",
           "radius_km": 50.0,
-          "years_covered": "2018-2025 (NIFC REST)",
-          "n_incidents_or_clusters": 33,
-          "cumulative_area_ha_or_frp_mw": 410888.8,
+          "years_covered": "2018-2025 (CAL FIRE FRAP)",
+          "n_incidents_or_clusters": 40,
+          "cumulative_area_ha_or_frp_mw": 439223.5,
           "nearest_event_km": 0.0,
           "history_metric_type": "nifc_perimeters",
           "notable_events": [
-            "MENDOCINO COMPLEX (2018, 166003 ha)",
-            "PAUL LACKOVIC @ 8/8/2018 (2018, 101510 ha)",
-            "KEVIN WICHMAN @ 7/2/2018 (2018, 61187 ha)",
-            "COUNTY (2018, 36537 ha)",
-            "KINCADE (2019, 31465 ha)"
+            "RANCH (2018, 166003 ha)",
+            "HENNESSEY (2020, 123572 ha)",
+            "COUNTY (2018, 36353 ha)",
+            "KINCADE (2019, 31469 ha)",
+            "GLASS (2020, 27310 ha)"
           ]
         },
         "terrain_fuel": {
@@ -4206,7 +4233,7 @@
         "c4_amr_s3_peak_queue_veh": 50035.74,
         "c4_amr_s4_peak_queue_veh": 50035.74,
         "glift_common_cause_stranding_alerts": 203,
-        "wall_s": 626.58
+        "wall_s": 601.3
       },
       "escape_margin_regimes": {
         "n_feasible_origins": 203,
@@ -4233,27 +4260,35 @@
           "road_name": "Redwood Highway (US 101)",
           "road_class": "motorway",
           "osm_way_ids": [
-            7707838,
-            7707846,
-            7707859,
-            30678074,
-            31123954,
-            31125308,
-            31125309,
-            31125310
+            31781384,
+            949647707,
+            950012278,
+            48046720,
+            949590523,
+            620247520,
+            1390285880,
+            1390285881
           ],
           "graph_edge_ids": [
-            1337,
-            1338,
-            1339,
-            1340,
-            1341,
-            1342,
-            1343,
-            1344
+            4357,
+            6548,
+            6558,
+            6537,
+            4476,
+            8470,
+            5454,
+            8471,
+            5466,
+            6507
           ],
-          "lat": 38.474346,
-          "lon": -122.730886,
+          "contracted_edge_ids": [
+            2218,
+            1854,
+            2018,
+            2020
+          ],
+          "lat": 38.424264,
+          "lon": -122.715325,
           "edge_capacity_vps": 1.65,
           "edge_capacity_vph": 5940.0,
           "cut_capacity_veh": 19008.0,
@@ -4269,27 +4304,35 @@
           "road_name": "Gravenstein Highway North (CA 116)",
           "road_class": "primary",
           "osm_way_ids": [
-            7707071,
-            783779359,
+            1371068238,
+            1518563643,
+            1518563647,
+            1518563646,
+            1518563645,
             1155937177,
-            1224897784,
-            1226632466,
-            1370849480,
-            1370849481,
-            1371068238
+            1518563644,
+            1445309700
           ],
           "graph_edge_ids": [
-            67,
-            68,
-            69,
-            70,
-            71,
-            72,
-            73,
-            74
+            3140,
+            3148,
+            2531,
+            2533,
+            2535,
+            2537,
+            3146,
+            3144,
+            2263,
+            3142,
+            2986,
+            2990
           ],
-          "lat": 38.431559,
-          "lon": -122.85504,
+          "contracted_edge_ids": [
+            3313,
+            1680
+          ],
+          "lat": 38.415599,
+          "lon": -122.84247,
           "edge_capacity_vps": 0.9,
           "edge_capacity_vph": 3240.0,
           "cut_capacity_veh": 11556.0,
@@ -4305,27 +4348,22 @@
           "road_name": "Sebastopol Road (CA 12)",
           "road_class": "primary",
           "osm_way_ids": [
-            7721048,
-            27401026,
             118835916,
-            118835959,
-            118836364,
-            719060403,
-            1077956657,
-            1279207271
+            1390880200,
+            1390880201,
+            118836364
           ],
           "graph_edge_ids": [
-            793,
-            1234,
-            1235,
             1352,
-            1353,
-            1354,
-            1962,
-            1963
+            2606,
+            2607,
+            1354
           ],
-          "lat": 38.4148,
-          "lon": -122.789636,
+          "contracted_edge_ids": [
+            1612
+          ],
+          "lat": 38.425388,
+          "lon": -122.77226,
           "edge_capacity_vps": 0.9,
           "edge_capacity_vph": 3240.0,
           "cut_capacity_veh": 9828.0,
@@ -4341,27 +4379,18 @@
           "road_name": "Santa Rosa Avenue",
           "road_class": "secondary",
           "osm_way_ids": [
-            7707762,
-            473205084,
-            473205089,
-            473205097,
-            473205132,
-            473205140,
-            473205142,
-            473205144
+            620247491,
+            1381124936
           ],
           "graph_edge_ids": [
-            3307,
-            3308,
-            5108,
-            5109,
-            5110,
-            5111,
-            5112,
-            5113
+            5430,
+            8257
           ],
-          "lat": 38.418661,
-          "lon": -122.713429,
+          "contracted_edge_ids": [
+            2013
+          ],
+          "lat": 38.430988,
+          "lon": -122.711179,
           "edge_capacity_vps": 0.6,
           "edge_capacity_vph": 2160.0,
           "cut_capacity_veh": 6912.0,
@@ -4377,27 +4406,40 @@
           "road_name": "Stony Point Road",
           "road_class": "secondary",
           "osm_way_ids": [
-            7719855,
-            7719859,
-            35086274,
-            35086275,
-            184364583,
-            238690126,
-            238690127,
-            534842592
+            1094895881,
+            781375983,
+            1390879406,
+            1423806575,
+            1418322822,
+            1418322821,
+            781638516,
+            1424775255
           ],
           "graph_edge_ids": [
-            3956,
-            3957,
-            3958,
-            3959,
-            3960,
-            3961,
-            3962,
-            4406
+            7499,
+            7500,
+            6176,
+            8507,
+            8816,
+            8814,
+            6184,
+            8964,
+            8962,
+            8947,
+            8945,
+            8943
           ],
-          "lat": 38.380579,
-          "lon": -122.741257,
+          "contracted_edge_ids": [
+            2386,
+            2139,
+            2640,
+            639,
+            2434,
+            2363,
+            2684
+          ],
+          "lat": 38.41403,
+          "lon": -122.740693,
           "edge_capacity_vps": 0.6,
           "edge_capacity_vph": 2160.0,
           "cut_capacity_veh": 6768.0,
@@ -4413,27 +4455,36 @@
           "road_name": "Dutton Avenue",
           "road_class": "secondary",
           "osm_way_ids": [
-            7722206,
-            1019636714,
-            1019636715,
-            1072306933,
-            1088091202,
             1088091204,
+            1088091202,
             1088091205,
-            1088095310
+            1408770449,
+            1019636714,
+            1426820699,
+            1426820700,
+            1019636715
           ],
           "graph_edge_ids": [
-            4043,
-            4044,
+            7397,
+            7403,
+            8664,
+            7401,
             6882,
-            6883,
+            9087,
+            9089,
             6884,
-            6885,
             6886,
-            6887
+            7409,
+            4043,
+            8489
           ],
-          "lat": 38.429095,
-          "lon": -122.725115,
+          "contracted_edge_ids": [
+            2662,
+            256,
+            2306
+          ],
+          "lat": 38.422467,
+          "lon": -122.724363,
           "edge_capacity_vps": 0.6,
           "edge_capacity_vph": 2160.0,
           "cut_capacity_veh": 5976.0,
@@ -4449,18 +4500,30 @@
           "road_name": "Lake Street",
           "road_class": "tertiary",
           "osm_way_ids": [
-            7698884
+            7698884,
+            1492919378,
+            288605155,
+            7701340
           ],
           "graph_edge_ids": [
-            12682,
-            12683,
-            12684,
+            13669,
+            13667,
+            13135,
+            12793,
+            12791,
+            12789,
+            12787,
+            12785,
+            12783,
+            12687,
             12685,
-            12686,
-            12687
+            12683
           ],
-          "lat": 38.586201,
-          "lon": -122.579633,
+          "contracted_edge_ids": [
+            3391
+          ],
+          "lat": 38.593216,
+          "lon": -122.589541,
           "edge_capacity_vps": 0.34,
           "edge_capacity_vph": 1224.0,
           "cut_capacity_veh": 5100.0,
@@ -4476,27 +4539,30 @@
           "road_name": "Geysers Road",
           "road_class": "tertiary",
           "osm_way_ids": [
-            7710601,
-            29245106,
-            29245128,
-            29245139,
             29245154,
-            313035710,
+            1386016862,
             743558141,
-            1386016862
+            313035710
           ],
           "graph_edge_ids": [
-            10452,
-            10453,
-            10454,
-            10455,
-            10456,
-            10457,
-            10961,
-            10962
+            11069,
+            11071,
+            11073,
+            11075,
+            11077,
+            12161,
+            11757,
+            11759,
+            11761,
+            11763,
+            11765,
+            11767
           ],
-          "lat": 38.782767,
-          "lon": -122.832567,
+          "contracted_edge_ids": [
+            3059
+          ],
+          "lat": 38.814834,
+          "lon": -122.898329,
           "edge_capacity_vps": 0.34,
           "edge_capacity_vph": 1224.0,
           "cut_capacity_veh": 4936.8,
@@ -4515,17 +4581,14 @@
             7716684
           ],
           "graph_edge_ids": [
-            3830,
-            3831,
-            3832,
             3833,
-            3834,
-            3835,
-            3836,
-            3837
+            3831
           ],
-          "lat": 38.425868,
-          "lon": -122.701645,
+          "contracted_edge_ids": [
+            1773
+          ],
+          "lat": 38.424856,
+          "lon": -122.705342,
           "edge_capacity_vps": 0.34,
           "edge_capacity_vph": 1224.0,
           "cut_capacity_veh": 3835.2,
@@ -4541,27 +4604,31 @@
           "road_name": "Bennett Valley Road",
           "road_class": "tertiary",
           "osm_way_ids": [
-            27401290,
-            27401293,
-            184364534,
-            324146476,
-            620247517,
-            620247557,
-            996550568,
-            996550914
+            1487723456,
+            1562142133,
+            1385870343,
+            1385870342,
+            1207573624
           ],
           "graph_edge_ids": [
-            4070,
-            4071,
-            4605,
-            4896,
-            4897,
-            4898,
-            4899,
-            4900
+            10199,
+            8379,
+            8375,
+            8377,
+            7844,
+            9899,
+            9901,
+            9903,
+            9905,
+            9907,
+            9909,
+            9911
           ],
-          "lat": 38.412797,
-          "lon": -122.650582,
+          "contracted_edge_ids": [
+            2801
+          ],
+          "lat": 38.408662,
+          "lon": -122.650425,
           "edge_capacity_vps": 0.34,
           "edge_capacity_vph": 1224.0,
           "cut_capacity_veh": 3835.2,
@@ -4597,7 +4664,7 @@
             "min_rescue_margin_min": 0.35,
             "van_entrapments": 0,
             "independent_cert_ok": true,
-            "solve_wall_s": 5.898
+            "solve_wall_s": 5.317
           },
           "F_4": {
             "n_vans": 4,
@@ -4611,7 +4678,7 @@
             "min_rescue_margin_min": 6.52,
             "van_entrapments": 0,
             "independent_cert_ok": true,
-            "solve_wall_s": 3.211
+            "solve_wall_s": 2.79
           },
           "F_8": {
             "n_vans": 8,
@@ -4625,7 +4692,7 @@
             "min_rescue_margin_min": 1.72,
             "van_entrapments": 0,
             "independent_cert_ok": true,
-            "solve_wall_s": 7.503
+            "solve_wall_s": 6.671
           }
         },
         "pnr_abort_safety_F4": {
@@ -5179,8 +5246,8 @@
     },
     {
       "protocol_version": "SW4_PROSPECTIVE_2027_V1.0",
-      "generated_utc": "2026-12-25T12:47:29Z",
-      "disclaimer": "Pre-registered conditional hazard-evacuation model scenario grounded in real 2016-2026 ERA5 meteorology, 30 m Copernicus DEM, real OSM road topology, and real demographics (with KOSIS pending flags where noted). Does not predict exact 2027 ignition dates or claim lives saved.",
+      "generated_utc": "2026-12-25T13:35:41Z",
+      "disclaimer": "Pre-registered conditional hazard-evacuation model scenario grounded in real 2016-2026 ERA5 meteorology, 30 m Copernicus DEM, real OSM road topology, and real demographics (with KOSIS pending flags where noted). Does not predict exact 2027 ignition dates or claim real-world fatality reductions.",
       "basin_id": "kr_gb_gw_uljin_samcheok",
       "country": "KR",
       "region": "Gyeongbuk / Gangwon (East Coast)",
@@ -5410,7 +5477,7 @@
         "c4_amr_s3_peak_queue_veh": 11319.45,
         "c4_amr_s4_peak_queue_veh": 11319.45,
         "glift_common_cause_stranding_alerts": 64,
-        "wall_s": 45.37
+        "wall_s": 43.99
       },
       "escape_margin_regimes": {
         "n_feasible_origins": 63,
@@ -5437,27 +5504,29 @@
           "road_name": "울진북로 (917)",
           "road_class": "secondary",
           "osm_way_ids": [
-            56052444,
-            60196740,
-            60196764,
             481787416,
-            1444460090,
+            60196740,
+            1463418303,
+            1459279657,
             1456474159,
-            1456476174,
-            1456476178
+            1444460090,
+            60196767
           ],
           "graph_edge_ids": [
-            1602,
-            1603,
-            1604,
-            1605,
-            1606,
-            1607,
-            1608,
-            1609
+            1609,
+            2197,
+            2186,
+            2175,
+            2131,
+            1621,
+            1676,
+            1674
           ],
-          "lat": 36.982174,
-          "lon": 129.396108,
+          "contracted_edge_ids": [
+            508
+          ],
+          "lat": 36.982113,
+          "lon": 129.39711,
           "edge_capacity_vps": 0.6,
           "edge_capacity_vph": 2160.0,
           "cut_capacity_veh": 9576.0,
@@ -5501,7 +5570,7 @@
             "min_rescue_margin_min": 18.03,
             "van_entrapments": 0,
             "independent_cert_ok": true,
-            "solve_wall_s": 0.329
+            "solve_wall_s": 0.324
           },
           "F_4": {
             "n_vans": 4,
@@ -5515,7 +5584,7 @@
             "min_rescue_margin_min": 2.75,
             "van_entrapments": 0,
             "independent_cert_ok": true,
-            "solve_wall_s": 3.883
+            "solve_wall_s": 3.879
           },
           "F_8": {
             "n_vans": 8,
@@ -5529,7 +5598,7 @@
             "min_rescue_margin_min": 0.63,
             "van_entrapments": 0,
             "independent_cert_ok": true,
-            "solve_wall_s": 3.211
+            "solve_wall_s": 3.097
           }
         },
         "pnr_abort_safety_F4": {
@@ -6083,8 +6152,8 @@
     },
     {
       "protocol_version": "SW4_PROSPECTIVE_2027_V1.0",
-      "generated_utc": "2026-12-25T12:48:01Z",
-      "disclaimer": "Pre-registered conditional hazard-evacuation model scenario grounded in real 2016-2026 ERA5 meteorology, 30 m Copernicus DEM, real OSM road topology, and real demographics (with KOSIS pending flags where noted). Does not predict exact 2027 ignition dates or claim lives saved.",
+      "generated_utc": "2026-12-25T13:36:11Z",
+      "disclaimer": "Pre-registered conditional hazard-evacuation model scenario grounded in real 2016-2026 ERA5 meteorology, 30 m Copernicus DEM, real OSM road topology, and real demographics (with KOSIS pending flags where noted). Does not predict exact 2027 ignition dates or claim real-world fatality reductions.",
       "basin_id": "kr_gn_miryang",
       "country": "KR",
       "region": "Gyeongnam (Inland Mountain)",
@@ -6314,7 +6383,7 @@
         "c4_amr_s3_peak_queue_veh": 3410.8,
         "c4_amr_s4_peak_queue_veh": 3410.8,
         "glift_common_cause_stranding_alerts": 39,
-        "wall_s": 19.01
+        "wall_s": 17.81
       },
       "escape_margin_regimes": {
         "n_feasible_origins": 36,
@@ -6342,20 +6411,18 @@
           "road_class": "unclassified",
           "osm_way_ids": [
             493692716,
-            493692723
+            493692715
           ],
           "graph_edge_ids": [
-            1272,
-            1273,
-            1274,
             1275,
-            1276,
-            1277,
-            1278,
-            1279
+            1273,
+            1271
           ],
-          "lat": 35.556817,
-          "lon": 128.757863,
+          "contracted_edge_ids": [
+            480
+          ],
+          "lat": 35.553181,
+          "lon": 128.759914,
           "edge_capacity_vps": 0.25,
           "edge_capacity_vph": 900.0,
           "cut_capacity_veh": 885.0,
@@ -6371,25 +6438,22 @@
           "road_name": "밀양대로 (24;25)",
           "road_class": "primary",
           "osm_way_ids": [
-            165809933,
-            457025301,
-            457025307,
-            542269116,
-            542269117,
-            986147757
+            986147757,
+            165809933
           ],
           "graph_edge_ids": [
-            0,
-            1,
-            2,
-            3,
-            4,
-            5,
-            6,
-            7
+            2708,
+            45,
+            49,
+            47
           ],
-          "lat": 35.509087,
-          "lon": 128.7571,
+          "contracted_edge_ids": [
+            280,
+            13,
+            605
+          ],
+          "lat": 35.503232,
+          "lon": 128.750771,
           "edge_capacity_vps": 0.9,
           "edge_capacity_vph": 3240.0,
           "cut_capacity_veh": 702.0,
@@ -6405,21 +6469,24 @@
           "road_name": "교동로",
           "road_class": "tertiary",
           "osm_way_ids": [
-            206189777,
-            878879687
+            206189777
           ],
           "graph_edge_ids": [
-            302,
-            303,
-            304,
-            305,
-            306,
-            307,
-            308,
-            309
+            485,
+            483,
+            481,
+            479,
+            477,
+            475,
+            473,
+            471,
+            469
           ],
-          "lat": 35.509206,
-          "lon": 128.753567,
+          "contracted_edge_ids": [
+            375
+          ],
+          "lat": 35.507897,
+          "lon": 128.751691,
           "edge_capacity_vps": 0.34,
           "edge_capacity_vph": 1224.0,
           "cut_capacity_veh": 489.6,
@@ -6439,16 +6506,17 @@
           ],
           "graph_edge_ids": [
             598,
-            599,
             600,
-            601,
             602,
-            603,
             604,
-            605
+            606,
+            608
           ],
-          "lat": 35.507598,
-          "lon": 128.748837,
+          "contracted_edge_ids": [
+            393
+          ],
+          "lat": 35.507558,
+          "lon": 128.748728,
           "edge_capacity_vps": 0.34,
           "edge_capacity_vph": 1224.0,
           "cut_capacity_veh": 306.0,
@@ -6464,21 +6532,28 @@
           "road_name": "춘화로",
           "road_class": "tertiary",
           "osm_way_ids": [
-            206121663,
-            446636936
+            206121663
           ],
           "graph_edge_ids": [
-            146,
-            147,
-            148,
-            149,
-            150,
-            151,
-            152,
-            153
+            160,
+            162,
+            164,
+            166,
+            168,
+            170,
+            172,
+            174,
+            176,
+            178,
+            180,
+            182
           ],
-          "lat": 35.512106,
-          "lon": 128.740337,
+          "contracted_edge_ids": [
+            397,
+            395
+          ],
+          "lat": 35.510967,
+          "lon": 128.741523,
           "edge_capacity_vps": 0.34,
           "edge_capacity_vph": 1224.0,
           "cut_capacity_veh": 142.8,
@@ -6494,13 +6569,16 @@
           "road_name": "Unnamed_residential_E227",
           "road_class": "residential",
           "osm_way_ids": [
-            206121667
+            891100641
           ],
           "graph_edge_ids": [
+            2367
+          ],
+          "contracted_edge_ids": [
             227
           ],
-          "lat": 35.504328,
-          "lon": 128.74369,
+          "lat": 35.504093,
+          "lon": 128.749975,
           "edge_capacity_vps": 0.24,
           "edge_capacity_vph": 864.0,
           "cut_capacity_veh": 86.4,
@@ -6516,15 +6594,30 @@
           "road_name": "Unnamed_residential_E684",
           "road_class": "residential",
           "osm_way_ids": [
-            456596176
+            991094681,
+            991094680
           ],
           "graph_edge_ids": [
+            2774,
+            2772,
+            2770,
+            2768,
+            2766,
+            2764,
+            2762,
+            2756,
+            2754,
+            2752,
+            2750,
+            2748
+          ],
+          "contracted_edge_ids": [
             684
           ],
-          "lat": 35.540123,
-          "lon": 128.762282,
-          "edge_capacity_vps": 0.6,
-          "edge_capacity_vph": 2160.0,
+          "lat": 35.505382,
+          "lon": 128.756176,
+          "edge_capacity_vps": 0.24,
+          "edge_capacity_vph": 864.0,
           "cut_capacity_veh": 57.6,
           "cut_share": 0.0202,
           "n_cut_arcs": 4,
@@ -6541,17 +6634,13 @@
             891100630
           ],
           "graph_edge_ids": [
-            2309,
-            2310,
-            2311,
-            2312,
-            2313,
-            2314,
-            2315,
-            2316
+            2315
           ],
-          "lat": 35.503955,
-          "lon": 128.734242,
+          "contracted_edge_ids": [
+            219
+          ],
+          "lat": 35.504204,
+          "lon": 128.73454,
           "edge_capacity_vps": 0.24,
           "edge_capacity_vph": 864.0,
           "cut_capacity_veh": 57.6,
@@ -6567,15 +6656,19 @@
           "road_name": "Unnamed_unclassified_E533",
           "road_class": "unclassified",
           "osm_way_ids": [
-            404120436
+            882182190
           ],
           "graph_edge_ids": [
+            2220,
+            2218
+          ],
+          "contracted_edge_ids": [
             533
           ],
-          "lat": 35.50707,
-          "lon": 128.733787,
-          "edge_capacity_vps": 0.9,
-          "edge_capacity_vph": 3240.0,
+          "lat": 35.507872,
+          "lon": 128.743496,
+          "edge_capacity_vps": 0.25,
+          "edge_capacity_vph": 900.0,
           "cut_capacity_veh": 45.0,
           "cut_share": 0.0157,
           "n_cut_arcs": 3,
@@ -6589,13 +6682,16 @@
           "road_name": "Unnamed_residential_E225",
           "road_class": "residential",
           "osm_way_ids": [
-            206121667
+            891100641
           ],
           "graph_edge_ids": [
+            2365
+          ],
+          "contracted_edge_ids": [
             225
           ],
-          "lat": 35.50399,
-          "lon": 128.744248,
+          "lat": 35.503835,
+          "lon": 128.748562,
           "edge_capacity_vps": 0.24,
           "edge_capacity_vph": 864.0,
           "cut_capacity_veh": 43.2,
@@ -6639,7 +6735,7 @@
             "min_rescue_margin_min": 9.87,
             "van_entrapments": 0,
             "independent_cert_ok": true,
-            "solve_wall_s": 0.534
+            "solve_wall_s": 0.474
           },
           "F_4": {
             "n_vans": 4,
@@ -6653,7 +6749,7 @@
             "min_rescue_margin_min": 2.1,
             "van_entrapments": 0,
             "independent_cert_ok": true,
-            "solve_wall_s": 1.972
+            "solve_wall_s": 1.899
           },
           "F_8": {
             "n_vans": 8,
@@ -6667,7 +6763,7 @@
             "min_rescue_margin_min": 5.6,
             "van_entrapments": 0,
             "independent_cert_ok": true,
-            "solve_wall_s": 1.538
+            "solve_wall_s": 1.403
           }
         },
         "pnr_abort_safety_F4": {
@@ -7221,8 +7317,8 @@
     },
     {
       "protocol_version": "SW4_PROSPECTIVE_2027_V1.0",
-      "generated_utc": "2026-12-25T12:48:43Z",
-      "disclaimer": "Pre-registered conditional hazard-evacuation model scenario grounded in real 2016-2026 ERA5 meteorology, 30 m Copernicus DEM, real OSM road topology, and real demographics (with KOSIS pending flags where noted). Does not predict exact 2027 ignition dates or claim lives saved.",
+      "generated_utc": "2026-12-25T13:36:46Z",
+      "disclaimer": "Pre-registered conditional hazard-evacuation model scenario grounded in real 2016-2026 ERA5 meteorology, 30 m Copernicus DEM, real OSM road topology, and real demographics (with KOSIS pending flags where noted). Does not predict exact 2027 ignition dates or claim real-world fatality reductions.",
       "basin_id": "us_ca_la_eaton",
       "country": "US",
       "region": "California (San Gabriel Foothills)",
@@ -7244,14 +7340,14 @@
         "country": "US",
         "region": "California (San Gabriel Foothills)",
         "display_name": "Los Angeles / Altadena-Pasadena San Gabriel Foothills (CA)",
-        "risk_score_0_100": 55.22,
-        "p_severe_evac_2027": 0.568,
+        "risk_score_0_100": 56.62,
+        "p_severe_evac_2027": 0.5969,
         "rank_within_country": 4,
         "rank_overall": 8,
         "pillar_scores": {
           "dryness": 0.4564,
           "wind": 0.3751,
-          "history": 0.888,
+          "history": 0.9812,
           "terrain_fuel": 0.6847,
           "evac_exposure": 0.5422
         },
@@ -7355,19 +7451,19 @@
           }
         },
         "history": {
-          "source": "NIFC Operational Data Archives (2018, 2019, 2022-2025) ArcGIS REST",
+          "source": "CAL FIRE FRAP California_Historic_Fire_Perimeters (2018-2025) ArcGIS REST",
           "radius_km": 50.0,
-          "years_covered": "2018-2025 (NIFC REST)",
-          "n_incidents_or_clusters": 31,
-          "cumulative_area_ha_or_frp_mw": 29006.3,
+          "years_covered": "2018-2025 (CAL FIRE FRAP)",
+          "n_incidents_or_clusters": 58,
+          "cumulative_area_ha_or_frp_mw": 139429.7,
           "nearest_event_km": 0.0,
           "history_metric_type": "nifc_perimeters",
           "notable_events": [
-            "PALISADES (2025, 9596 ha)",
-            "EATON (2025, 5674 ha)",
-            "HUGHES (2025, 4331 ha)",
-            "SADDLE RIDGE (2019, 3561 ha)",
-            "CANYON (2025, 2173 ha)"
+            "BOBCAT (2020, 46943 ha)",
+            "WOOLSEY (2018, 36240 ha)",
+            "BRIDGE (2024, 22551 ha)",
+            "PALISADES (2025, 9489 ha)",
+            "EATON (2025, 5688 ha)"
           ]
         },
         "terrain_fuel": {
@@ -7452,7 +7548,7 @@
         "c4_amr_s3_peak_queue_veh": 15783.8,
         "c4_amr_s4_peak_queue_veh": 15783.8,
         "glift_common_cause_stranding_alerts": 1177,
-        "wall_s": 600.62
+        "wall_s": 571.16
       },
       "escape_margin_regimes": {
         "n_feasible_origins": 1177,
@@ -7479,27 +7575,16 @@
           "road_name": "Angeles Crest Highway",
           "road_class": "primary",
           "osm_way_ids": [
-            3217551,
-            25863465,
-            31772339,
-            31786790,
-            31786888,
-            123461827,
-            172244780,
-            173372682
+            700029922
           ],
           "graph_edge_ids": [
-            9,
-            10,
-            11,
-            12,
-            13,
-            14,
-            15,
-            16
+            29404
           ],
-          "lat": 34.258555,
-          "lon": -118.184018,
+          "contracted_edge_ids": [
+            12968
+          ],
+          "lat": 34.204821,
+          "lon": -118.200166,
           "edge_capacity_vps": 0.9,
           "edge_capacity_vph": 3240.0,
           "cut_capacity_veh": 8640.0,
@@ -7515,27 +7600,22 @@
           "road_name": "South Oak Knoll Avenue",
           "road_class": "tertiary",
           "osm_way_ids": [
-            13287495,
-            13287501,
-            17506137,
-            53353523,
-            405356915,
-            405356916,
-            405356917,
-            405536989
+            405537006,
+            405536990,
+            405537001
           ],
           "graph_edge_ids": [
-            809,
-            810,
-            811,
-            812,
-            813,
-            814,
-            815,
-            816
+            26274,
+            26302,
+            26293,
+            26305
           ],
-          "lat": 34.123861,
-          "lon": -118.134773,
+          "contracted_edge_ids": [
+            17295,
+            17345
+          ],
+          "lat": 34.121081,
+          "lon": -118.132346,
           "edge_capacity_vps": 0.34,
           "edge_capacity_vph": 1224.0,
           "cut_capacity_veh": 6528.0,
@@ -7552,22 +7632,24 @@
           "road_class": "unclassified",
           "osm_way_ids": [
             173445052,
-            667787410,
+            173445050,
             1264201066,
-            1264201067
+            1264201067,
+            667787410
           ],
           "graph_edge_ids": [
-            20282,
+            20280,
             20283,
-            20284,
-            20285,
-            29256,
-            29257,
-            32211,
-            32212
+            32212,
+            32214,
+            29256
           ],
-          "lat": 34.205133,
-          "lon": -118.199602,
+          "contracted_edge_ids": [
+            20151,
+            12921
+          ],
+          "lat": 34.204415,
+          "lon": -118.199282,
           "edge_capacity_vps": 0.25,
           "edge_capacity_vph": 900.0,
           "cut_capacity_veh": 4980.0,
@@ -7583,24 +7665,20 @@
           "road_name": "North 5th Avenue",
           "road_class": "residential",
           "osm_way_ids": [
-            13448795,
-            13448799,
-            755844269,
-            1500961057,
-            1550810093
+            13448799
           ],
           "graph_edge_ids": [
-            13189,
-            13190,
-            13191,
-            13192,
             13193,
-            13194,
-            13195,
-            13196
+            13196,
+            13198
           ],
-          "lat": 34.143284,
-          "lon": -118.020567,
+          "contracted_edge_ids": [
+            6926,
+            6929,
+            6931
+          ],
+          "lat": 34.145078,
+          "lon": -118.020607,
           "edge_capacity_vps": 0.24,
           "edge_capacity_vph": 864.0,
           "cut_capacity_veh": 4838.4,
@@ -7616,27 +7694,16 @@
           "road_name": "Arroyo Boulevard",
           "road_class": "unclassified",
           "osm_way_ids": [
-            13457163,
-            25656683,
-            28948050,
-            45095435,
-            48461713,
-            121649954,
-            121649955,
-            167075986
+            742860034
           ],
           "graph_edge_ids": [
-            13825,
-            13826,
-            15530,
-            15691,
-            15692,
-            15693,
-            15694,
-            15695
+            29824
           ],
-          "lat": 34.149165,
-          "lon": -118.166262,
+          "contracted_edge_ids": [
+            13051
+          ],
+          "lat": 34.158996,
+          "lon": -118.167674,
           "edge_capacity_vps": 0.25,
           "edge_capacity_vph": 900.0,
           "cut_capacity_veh": 3180.0,
@@ -7652,27 +7719,19 @@
           "road_name": "East Evergreen Avenue",
           "road_class": "tertiary",
           "osm_way_ids": [
-            13419640,
-            182793324,
-            406467582,
-            723780685,
-            1028903463,
             1028903464,
-            1028903465,
-            1028903466
+            1028903463
           ],
           "graph_edge_ids": [
-            10910,
-            20625,
-            27752,
-            29671,
-            30849,
-            30850,
-            30851,
-            30852
+            30852,
+            30849
+          ],
+          "contracted_edge_ids": [
+            13401,
+            13400
           ],
           "lat": 34.135049,
-          "lon": -117.994884,
+          "lon": -117.995064,
           "edge_capacity_vps": 0.34,
           "edge_capacity_vph": 1224.0,
           "cut_capacity_veh": 2448.0,
@@ -7691,8 +7750,10 @@
             167673860
           ],
           "graph_edge_ids": [
-            19336,
             19337
+          ],
+          "contracted_edge_ids": [
+            9704
           ],
           "lat": 34.160314,
           "lon": -118.218077,
@@ -7711,27 +7772,16 @@
           "road_name": "South California Avenue",
           "road_class": "tertiary",
           "osm_way_ids": [
-            13311433,
-            38850965,
-            38850966,
-            43081811,
-            406260934,
-            406262243,
-            406262244,
-            406262246
+            406262250
           ],
           "graph_edge_ids": [
-            2443,
-            2444,
-            2445,
-            2446,
-            2447,
-            2448,
-            2449,
-            2450
+            27466
           ],
-          "lat": 34.135301,
-          "lon": -117.995037,
+          "contracted_edge_ids": [
+            12144
+          ],
+          "lat": 34.134647,
+          "lon": -117.995002,
           "edge_capacity_vps": 0.34,
           "edge_capacity_vph": 1224.0,
           "cut_capacity_veh": 2366.4,
@@ -7747,24 +7797,18 @@
           "road_name": "West Olive Avenue",
           "road_class": "residential",
           "osm_way_ids": [
-            13331615,
-            13331619,
-            43078594,
-            43078599,
-            637393045
+            13331619
           ],
           "graph_edge_ids": [
-            3855,
-            3856,
-            3857,
-            3858,
-            3859,
-            3860,
             3861,
-            3862
+            3863,
+            3865
           ],
-          "lat": 34.144701,
-          "lon": -118.011407,
+          "contracted_edge_ids": [
+            20735
+          ],
+          "lat": 34.144498,
+          "lon": -118.017463,
           "edge_capacity_vps": 0.24,
           "edge_capacity_vph": 864.0,
           "cut_capacity_veh": 2246.4,
@@ -7780,13 +7824,18 @@
           "road_name": "Unnamed_motorway_link_E19655",
           "road_class": "motorway_link",
           "osm_way_ids": [
-            172887972
+            585990424,
+            980437310
           ],
           "graph_edge_ids": [
+            28655,
+            30586
+          ],
+          "contracted_edge_ids": [
             19655
           ],
-          "lat": 34.143828,
-          "lon": -118.179286,
+          "lat": 34.135222,
+          "lon": -118.003071,
           "edge_capacity_vps": 0.24,
           "edge_capacity_vph": 864.0,
           "cut_capacity_veh": 518.4,
@@ -7846,7 +7895,7 @@
             "min_rescue_margin_min": 2.82,
             "van_entrapments": 0,
             "independent_cert_ok": true,
-            "solve_wall_s": 6.965
+            "solve_wall_s": 5.797
           },
           "F_4": {
             "n_vans": 4,
@@ -7860,7 +7909,7 @@
             "min_rescue_margin_min": 1.43,
             "van_entrapments": 0,
             "independent_cert_ok": true,
-            "solve_wall_s": 18.802
+            "solve_wall_s": 16.901
           },
           "F_8": {
             "n_vans": 8,
@@ -7874,7 +7923,7 @@
             "min_rescue_margin_min": 1.38,
             "van_entrapments": 0,
             "independent_cert_ok": true,
-            "solve_wall_s": 22.041
+            "solve_wall_s": 19.439
           }
         },
         "pnr_abort_safety_F4": {
@@ -8428,8 +8477,8 @@
     },
     {
       "protocol_version": "SW4_PROSPECTIVE_2027_V1.0",
-      "generated_utc": "2026-12-25T12:41:58Z",
-      "disclaimer": "Pre-registered conditional hazard-evacuation model scenario grounded in real 2016-2026 ERA5 meteorology, 30 m Copernicus DEM, real OSM road topology, and real demographics (with KOSIS pending flags where noted). Does not predict exact 2027 ignition dates or claim lives saved.",
+      "generated_utc": "2026-12-25T13:30:17Z",
+      "disclaimer": "Pre-registered conditional hazard-evacuation model scenario grounded in real 2016-2026 ERA5 meteorology, 30 m Copernicus DEM, real OSM road topology, and real demographics (with KOSIS pending flags where noted). Does not predict exact 2027 ignition dates or claim real-world fatality reductions.",
       "basin_id": "us_ca_la_palisades",
       "country": "US",
       "region": "California (Santa Monica Mtns)",
@@ -8451,14 +8500,14 @@
         "country": "US",
         "region": "California (Santa Monica Mtns)",
         "display_name": "Los Angeles / Pacific Palisades-Malibu Santa Monica Mtns (CA)",
-        "risk_score_0_100": 54.3,
-        "p_severe_evac_2027": 0.5487,
+        "risk_score_0_100": 55.59,
+        "p_severe_evac_2027": 0.5757,
         "rank_within_country": 5,
         "rank_overall": 9,
         "pillar_scores": {
           "dryness": 0.2983,
           "wind": 0.5053,
-          "history": 0.8928,
+          "history": 0.9786,
           "terrain_fuel": 0.5282,
           "evac_exposure": 0.6449
         },
@@ -8562,19 +8611,19 @@
           }
         },
         "history": {
-          "source": "NIFC Operational Data Archives (2018, 2019, 2022-2025) ArcGIS REST",
+          "source": "CAL FIRE FRAP California_Historic_Fire_Perimeters (2018-2025) ArcGIS REST",
           "radius_km": 50.0,
-          "years_covered": "2018-2025 (NIFC REST)",
-          "n_incidents_or_clusters": 24,
-          "cumulative_area_ha_or_frp_mw": 82989.3,
+          "years_covered": "2018-2025 (CAL FIRE FRAP)",
+          "n_incidents_or_clusters": 64,
+          "cumulative_area_ha_or_frp_mw": 128587.8,
           "nearest_event_km": 0.0,
           "history_metric_type": "nifc_perimeters",
           "notable_events": [
-            "WOOLSEY (2018, 40074 ha)",
-            "PALISADES (2025, 9596 ha)",
-            "EATON (2025, 5674 ha)",
-            "MARIA (2019, 4849 ha)",
-            "HUGHES (2025, 4331 ha)"
+            "BOBCAT (2020, 46943 ha)",
+            "WOOLSEY (2018, 36240 ha)",
+            "PALISADES (2025, 9489 ha)",
+            "MOUNTAIN (2024, 8054 ha)",
+            "EATON (2025, 5688 ha)"
           ]
         },
         "terrain_fuel": {
@@ -8659,7 +8708,7 @@
         "c4_amr_s3_peak_queue_veh": 10260.62,
         "c4_amr_s4_peak_queue_veh": 10260.62,
         "glift_common_cause_stranding_alerts": 634,
-        "wall_s": 196.06
+        "wall_s": 181.67
       },
       "escape_margin_regimes": {
         "n_feasible_origins": 634,
@@ -8686,22 +8735,19 @@
           "road_name": "Malibu Road",
           "road_class": "residential",
           "osm_way_ids": [
-            13452810,
-            226951102,
-            691585024
+            13452810
           ],
           "graph_edge_ids": [
-            13504,
-            13505,
-            13506,
-            13507,
             13508,
-            13509,
             13510,
-            13511
+            13512,
+            13514
           ],
-          "lat": 34.032366,
-          "lon": -118.708285,
+          "contracted_edge_ids": [
+            12361
+          ],
+          "lat": 34.032128,
+          "lon": -118.698032,
           "edge_capacity_vps": 0.24,
           "edge_capacity_vph": 864.0,
           "cut_capacity_veh": 1728.0,
@@ -8717,22 +8763,16 @@
           "road_name": "Park Entrada",
           "road_class": "residential",
           "osm_way_ids": [
-            13375037,
-            961569521,
-            1040755779
+            13375037
           ],
           "graph_edge_ids": [
-            6873,
-            6874,
-            29948,
-            29949,
-            29950,
-            29951,
-            29952,
-            29953
+            6873
           ],
-          "lat": 34.143933,
-          "lon": -118.656695,
+          "contracted_edge_ids": [
+            2758
+          ],
+          "lat": 34.141482,
+          "lon": -118.653938,
           "edge_capacity_vps": 0.24,
           "edge_capacity_vph": 864.0,
           "cut_capacity_veh": 1324.8,
@@ -8748,27 +8788,21 @@
           "road_name": "Mulholland Highway",
           "road_class": "secondary",
           "osm_way_ids": [
-            13329768,
-            42792410,
-            42792411,
-            73333884,
-            73333890,
-            73372771,
-            170629240,
-            170629243
+            358726660,
+            1368963846,
+            1368963847
           ],
           "graph_edge_ids": [
-            3923,
-            3924,
-            3925,
-            3926,
-            3927,
-            3928,
-            3929,
-            3930
+            33385,
+            33387,
+            20906,
+            20908
           ],
-          "lat": 34.128011,
-          "lon": -118.656634,
+          "contracted_edge_ids": [
+            12469
+          ],
+          "lat": 34.103909,
+          "lon": -118.66051,
           "edge_capacity_vps": 0.6,
           "edge_capacity_vph": 2160.0,
           "cut_capacity_veh": 1008.0,
@@ -8784,22 +8818,17 @@
           "road_name": "Cerrillos Drive",
           "road_class": "residential",
           "osm_way_ids": [
-            13385678,
-            13385680,
-            136967336
+            13385680
           ],
           "graph_edge_ids": [
-            7964,
-            7965,
             7966,
-            7967,
-            7968,
-            7969,
-            7970,
-            7971
+            7968
           ],
-          "lat": 34.154423,
-          "lon": -118.612701,
+          "contracted_edge_ids": [
+            12649
+          ],
+          "lat": 34.152047,
+          "lon": -118.611995,
           "edge_capacity_vps": 0.24,
           "edge_capacity_vph": 864.0,
           "cut_capacity_veh": 57.6,
@@ -8818,13 +8847,13 @@
             176239134
           ],
           "graph_edge_ids": [
-            19460,
-            19461,
-            19462,
-            19463
+            19460
           ],
-          "lat": 34.149583,
-          "lon": -118.614043,
+          "contracted_edge_ids": [
+            8006
+          ],
+          "lat": 34.149339,
+          "lon": -118.61341,
           "edge_capacity_vps": 0.24,
           "edge_capacity_vph": 864.0,
           "cut_capacity_veh": 57.6,
@@ -8868,7 +8897,7 @@
             "min_rescue_margin_min": 10.12,
             "van_entrapments": 0,
             "independent_cert_ok": true,
-            "solve_wall_s": 4.079
+            "solve_wall_s": 3.816
           },
           "F_4": {
             "n_vans": 4,
@@ -8882,7 +8911,7 @@
             "min_rescue_margin_min": 0.28,
             "van_entrapments": 0,
             "independent_cert_ok": true,
-            "solve_wall_s": 6.78
+            "solve_wall_s": 6.574
           },
           "F_8": {
             "n_vans": 8,
@@ -8896,7 +8925,7 @@
             "min_rescue_margin_min": 2.57,
             "van_entrapments": 0,
             "independent_cert_ok": true,
-            "solve_wall_s": 10.93
+            "solve_wall_s": 10.708
           }
         },
         "pnr_abort_safety_F4": {
@@ -9450,8 +9479,8 @@
     },
     {
       "protocol_version": "SW4_PROSPECTIVE_2027_V1.0",
-      "generated_utc": "2026-12-25T12:46:44Z",
-      "disclaimer": "Pre-registered conditional hazard-evacuation model scenario grounded in real 2016-2026 ERA5 meteorology, 30 m Copernicus DEM, real OSM road topology, and real demographics (with KOSIS pending flags where noted). Does not predict exact 2027 ignition dates or claim lives saved.",
+      "generated_utc": "2026-12-25T13:34:57Z",
+      "disclaimer": "Pre-registered conditional hazard-evacuation model scenario grounded in real 2016-2026 ERA5 meteorology, 30 m Copernicus DEM, real OSM road topology, and real demographics (with KOSIS pending flags where noted). Does not predict exact 2027 ignition dates or claim real-world fatality reductions.",
       "basin_id": "kr_gb_uiseong_andong",
       "country": "KR",
       "region": "Gyeongbuk (Inland Mountain)",
@@ -9681,7 +9710,7 @@
         "c4_amr_s3_peak_queue_veh": 4560.43,
         "c4_amr_s4_peak_queue_veh": 4560.43,
         "glift_common_cause_stranding_alerts": 84,
-        "wall_s": 91.66
+        "wall_s": 90.7
       },
       "escape_margin_regimes": {
         "n_feasible_origins": 84,
@@ -9708,21 +9737,19 @@
           "road_name": "마지1길",
           "road_class": "residential",
           "osm_way_ids": [
-            32003742,
-            664074671
+            664074671,
+            32003741
           ],
           "graph_edge_ids": [
-            4870,
-            4871,
-            4872,
-            4873,
-            4874,
-            4875,
-            4876,
-            4877
+            4811,
+            4809,
+            24531
           ],
-          "lat": 36.543767,
-          "lon": 128.711321,
+          "contracted_edge_ids": [
+            3220
+          ],
+          "lat": 36.548477,
+          "lon": 128.711371,
           "edge_capacity_vps": 0.24,
           "edge_capacity_vph": 864.0,
           "cut_capacity_veh": 2505.6,
@@ -9774,7 +9801,7 @@
             "min_rescue_margin_min": 5.9,
             "van_entrapments": 0,
             "independent_cert_ok": true,
-            "solve_wall_s": 3.501
+            "solve_wall_s": 3.397
           },
           "F_4": {
             "n_vans": 4,
@@ -9788,7 +9815,7 @@
             "min_rescue_margin_min": 5.07,
             "van_entrapments": 0,
             "independent_cert_ok": true,
-            "solve_wall_s": 5.174
+            "solve_wall_s": 4.937
           },
           "F_8": {
             "n_vans": 8,
@@ -9802,7 +9829,7 @@
             "min_rescue_margin_min": 1.1,
             "van_entrapments": 0,
             "independent_cert_ok": true,
-            "solve_wall_s": 11.156
+            "solve_wall_s": 10.694
           }
         },
         "pnr_abort_safety_F4": {
@@ -10356,8 +10383,8 @@
     },
     {
       "protocol_version": "SW4_PROSPECTIVE_2027_V1.0",
-      "generated_utc": "2026-12-25T12:53:30Z",
-      "disclaimer": "Pre-registered conditional hazard-evacuation model scenario grounded in real 2016-2026 ERA5 meteorology, 30 m Copernicus DEM, real OSM road topology, and real demographics (with KOSIS pending flags where noted). Does not predict exact 2027 ignition dates or claim lives saved.",
+      "generated_utc": "2026-12-25T13:36:16Z",
+      "disclaimer": "Pre-registered conditional hazard-evacuation model scenario grounded in real 2016-2026 ERA5 meteorology, 30 m Copernicus DEM, real OSM road topology, and real demographics (with KOSIS pending flags where noted). Does not predict exact 2027 ignition dates or claim real-world fatality reductions.",
       "basin_id": "kr_gw_gangneung",
       "country": "KR",
       "region": "Gangwon (East Coast)",
@@ -10587,7 +10614,7 @@
         "c4_amr_s3_peak_queue_veh": 1346.47,
         "c4_amr_s4_peak_queue_veh": 1346.47,
         "glift_common_cause_stranding_alerts": 71,
-        "wall_s": 34.14
+        "wall_s": 35.05
       },
       "escape_margin_regimes": {
         "n_feasible_origins": 71,
@@ -10614,15 +10641,18 @@
           "road_name": "Unnamed_unclassified_E1200",
           "road_class": "unclassified",
           "osm_way_ids": [
-            582371181
+            1474207866
           ],
           "graph_edge_ids": [
+            2985
+          ],
+          "contracted_edge_ids": [
             1200
           ],
-          "lat": 37.783691,
-          "lon": 128.875747,
-          "edge_capacity_vps": 0.6,
-          "edge_capacity_vph": 2160.0,
+          "lat": 37.835015,
+          "lon": 128.859551,
+          "edge_capacity_vps": 0.25,
+          "edge_capacity_vph": 900.0,
           "cut_capacity_veh": 405.0,
           "cut_share": 1.0,
           "n_cut_arcs": 27,
@@ -10672,7 +10702,7 @@
             "min_rescue_margin_min": 2.73,
             "van_entrapments": 0,
             "independent_cert_ok": true,
-            "solve_wall_s": 1.738
+            "solve_wall_s": 1.827
           },
           "F_4": {
             "n_vans": 4,
@@ -10686,7 +10716,7 @@
             "min_rescue_margin_min": 2.77,
             "van_entrapments": 0,
             "independent_cert_ok": true,
-            "solve_wall_s": 2.908
+            "solve_wall_s": 3.017
           },
           "F_8": {
             "n_vans": 8,
@@ -10700,7 +10730,7 @@
             "min_rescue_margin_min": 3.13,
             "van_entrapments": 0,
             "independent_cert_ok": true,
-            "solve_wall_s": 2.776
+            "solve_wall_s": 2.645
           }
         },
         "pnr_abort_safety_F4": {
@@ -11254,8 +11284,8 @@
     },
     {
       "protocol_version": "SW4_PROSPECTIVE_2027_V1.0",
-      "generated_utc": "2026-12-25T12:47:42Z",
-      "disclaimer": "Pre-registered conditional hazard-evacuation model scenario grounded in real 2016-2026 ERA5 meteorology, 30 m Copernicus DEM, real OSM road topology, and real demographics (with KOSIS pending flags where noted). Does not predict exact 2027 ignition dates or claim lives saved.",
+      "generated_utc": "2026-12-25T13:35:53Z",
+      "disclaimer": "Pre-registered conditional hazard-evacuation model scenario grounded in real 2016-2026 ERA5 meteorology, 30 m Copernicus DEM, real OSM road topology, and real demographics (with KOSIS pending flags where noted). Does not predict exact 2027 ignition dates or claim real-world fatality reductions.",
       "basin_id": "us_ca_orange_silverado",
       "country": "US",
       "region": "California (Orange County Foothills)",
@@ -11277,14 +11307,14 @@
         "country": "US",
         "region": "California (Orange County Foothills)",
         "display_name": "Orange County / Irvine-Lake Forest Santa Ana Foothills (CA)",
-        "risk_score_0_100": 49.59,
-        "p_severe_evac_2027": 0.449,
+        "risk_score_0_100": 50.85,
+        "p_severe_evac_2027": 0.4756,
         "rank_within_country": 6,
         "rank_overall": 12,
         "pillar_scores": {
           "dryness": 0.4264,
           "wind": 0.4297,
-          "history": 0.855,
+          "history": 0.9391,
           "terrain_fuel": 0.3733,
           "evac_exposure": 0.4882
         },
@@ -11388,19 +11418,19 @@
           }
         },
         "history": {
-          "source": "NIFC Operational Data Archives (2018, 2019, 2022-2025) ArcGIS REST",
+          "source": "CAL FIRE FRAP California_Historic_Fire_Perimeters (2018-2025) ArcGIS REST",
           "radius_km": 50.0,
-          "years_covered": "2018-2025 (NIFC REST)",
-          "n_incidents_or_clusters": 33,
-          "cumulative_area_ha_or_frp_mw": 8320.6,
+          "years_covered": "2018-2025 (CAL FIRE FRAP)",
+          "n_incidents_or_clusters": 50,
+          "cumulative_area_ha_or_frp_mw": 37653.6,
           "nearest_event_km": 0.0,
           "history_metric_type": "nifc_perimeters",
           "notable_events": [
-            "EATON (2025, 5674 ha)",
-            "MARK CAMPBELL @ 5/7/2018 (2018, 1200 ha)",
-            "JUNIPER (2025, 276 ha)",
-            "JIM (2022, 224 ha)",
-            "PYRITE (2025, 223 ha)"
+            "AIRPORT (2024, 9521 ha)",
+            "HOLY (2018, 9318 ha)",
+            "BLUE RIDGE (2020, 5542 ha)",
+            "SILVERADO (2020, 5046 ha)",
+            "BOND (2020, 2704 ha)"
           ]
         },
         "terrain_fuel": {
@@ -11485,7 +11515,7 @@
         "c4_amr_s3_peak_queue_veh": 85565.69,
         "c4_amr_s4_peak_queue_veh": 85565.69,
         "glift_common_cause_stranding_alerts": 78,
-        "wall_s": 342.87
+        "wall_s": 335.18
       },
       "escape_margin_regimes": {
         "n_feasible_origins": 78,
@@ -11512,27 +11542,27 @@
           "road_name": "San Joaquin Hills Transportation Corridor (CA 73 Toll)",
           "road_class": "motorway",
           "osm_way_ids": [
-            29411708,
-            29482481,
-            31482876,
-            31482886,
-            31482901,
-            31482903,
+            971646987,
             31483014,
-            31483016
+            32263574,
+            29411708
           ],
           "graph_edge_ids": [
-            98,
-            130,
-            131,
-            132,
-            133,
-            134,
-            136,
-            137
+            2151,
+            137,
+            138,
+            139,
+            140,
+            141,
+            165,
+            98
           ],
-          "lat": 33.592519,
-          "lon": -117.759737,
+          "contracted_edge_ids": [
+            266,
+            3901
+          ],
+          "lat": 33.628403,
+          "lon": -117.8347,
           "edge_capacity_vps": 1.65,
           "edge_capacity_vph": 5940.0,
           "cut_capacity_veh": 19404.0,
@@ -11548,27 +11578,35 @@
           "road_name": "South Tustin Street",
           "road_class": "primary",
           "osm_way_ids": [
-            34580286,
-            54150479,
-            54150480,
-            54150488,
             61960835,
-            61960857,
-            406319793,
-            406319794
+            763527986,
+            406319803,
+            406320411,
+            406319800,
+            406319795,
+            406319794,
+            406319798
           ],
           "graph_edge_ids": [
-            10809,
-            10886,
-            10887,
-            10888,
-            10896,
-            11021,
+            18412,
+            16144,
+            16148,
+            16140,
+            16131,
+            16129,
+            16137,
+            19499,
             11022,
-            11024
+            16142,
+            16138,
+            19923
           ],
-          "lat": 33.780386,
-          "lon": -117.835748,
+          "contracted_edge_ids": [
+            6523,
+            6522
+          ],
+          "lat": 33.784717,
+          "lon": -117.83574,
           "edge_capacity_vps": 0.9,
           "edge_capacity_vph": 3240.0,
           "cut_capacity_veh": 18360.0,
@@ -11584,27 +11622,16 @@
           "road_name": "Costa Mesa Freeway (CA 55)",
           "road_class": "motorway",
           "osm_way_ids": [
-            4922651,
-            4987263,
-            4987265,
-            30028079,
-            30028082,
-            30028182,
-            30028184,
-            30028186
+            932394687
           ],
           "graph_edge_ids": [
-            10383,
-            10386,
-            10387,
-            10632,
-            10633,
-            10637,
-            10638,
-            10639
+            18984
           ],
-          "lat": 33.724612,
-          "lon": -117.836101,
+          "contracted_edge_ids": [
+            2598
+          ],
+          "lat": 33.693341,
+          "lon": -117.866824,
           "edge_capacity_vps": 1.65,
           "edge_capacity_vph": 5940.0,
           "cut_capacity_veh": 18216.0,
@@ -11620,15 +11647,24 @@
           "road_name": "Unnamed_motorway_E3951",
           "road_class": "motorway",
           "osm_way_ids": [
-            400274629
+            172357443,
+            401488821,
+            172466266,
+            172357444
           ],
           "graph_edge_ids": [
+            1505,
+            382,
+            309,
+            308
+          ],
+          "contracted_edge_ids": [
             3951
           ],
-          "lat": 33.523391,
-          "lon": -117.666332,
-          "edge_capacity_vps": 0.6,
-          "edge_capacity_vph": 2160.0,
+          "lat": 33.632326,
+          "lon": -117.843557,
+          "edge_capacity_vps": 1.65,
+          "edge_capacity_vph": 5940.0,
           "cut_capacity_veh": 18216.0,
           "cut_share": 0.1346,
           "n_cut_arcs": 46,
@@ -11642,27 +11678,33 @@
           "road_name": "Santa Ana Freeway (I 5)",
           "road_class": "motorway",
           "osm_way_ids": [
-            23713195,
-            29198043,
-            30086003,
-            30086014,
-            30086015,
-            30086035,
-            30086036,
-            30086037
+            759939614,
+            1359842901,
+            32144340,
+            1359280571,
+            32150696,
+            32150697,
+            838986364,
+            1343729040
           ],
           "graph_edge_ids": [
-            2790,
-            2791,
-            3088,
-            3089,
-            3090,
-            8085,
-            8086,
-            8094
+            18097,
+            19880,
+            10715,
+            19872,
+            10737,
+            10738,
+            18741,
+            19783
           ],
-          "lat": 33.731756,
-          "lon": -117.812982,
+          "contracted_edge_ids": [
+            2442,
+            5546,
+            5552,
+            6993
+          ],
+          "lat": 33.757409,
+          "lon": -117.858081,
           "edge_capacity_vps": 1.65,
           "edge_capacity_vph": 5940.0,
           "cut_capacity_veh": 17424.0,
@@ -11678,29 +11720,35 @@
           "road_name": "La Paz Road",
           "road_class": "secondary",
           "osm_way_ids": [
-            13337947,
-            60923749,
-            62623867,
-            65288855,
-            70330999,
-            102368486,
-            172348287,
-            172348288
+            758691607,
+            290450470,
+            746069654,
+            746069658,
+            1356170921,
+            761155362,
+            400289937,
+            400289939
           ],
           "graph_edge_ids": [
-            2475,
-            2476,
-            2869,
-            2920,
-            3015,
-            3016,
-            3030,
-            3049
+            3398,
+            7792,
+            7794,
+            8470,
+            7859,
+            7860,
+            7968,
+            4050,
+            4052,
+            4047
           ],
-          "lat": 33.591179,
-          "lon": -117.685357,
-          "edge_capacity_vps": 0.9,
-          "edge_capacity_vph": 3240.0,
+          "contracted_edge_ids": [
+            5050,
+            4436
+          ],
+          "lat": 33.552985,
+          "lon": -117.707838,
+          "edge_capacity_vps": 0.6,
+          "edge_capacity_vph": 2160.0,
           "cut_capacity_veh": 11376.0,
           "cut_share": 0.084,
           "n_cut_arcs": 79,
@@ -11714,29 +11762,22 @@
           "road_name": "Marguerite Parkway",
           "road_class": "secondary",
           "osm_way_ids": [
-            60237547,
-            70331006,
-            102369342,
-            102369344,
-            102369345,
-            220687251,
-            220807836,
-            221299355
+            290057808,
+            989831258,
+            400867920
           ],
           "graph_edge_ids": [
-            2800,
-            2801,
-            3031,
-            3032,
-            3051,
-            3052,
-            3053,
-            3054
+            3345,
+            8186,
+            4727
           ],
-          "lat": 33.599915,
-          "lon": -117.656989,
-          "edge_capacity_vps": 0.9,
-          "edge_capacity_vph": 3240.0,
+          "contracted_edge_ids": [
+            4531
+          ],
+          "lat": 33.546398,
+          "lon": -117.671398,
+          "edge_capacity_vps": 0.6,
+          "edge_capacity_vph": 2160.0,
           "cut_capacity_veh": 7200.0,
           "cut_share": 0.0532,
           "n_cut_arcs": 50,
@@ -11750,23 +11791,16 @@
           "road_name": "Junipero Serra Road",
           "road_class": "secondary",
           "osm_way_ids": [
-            70107371,
-            400274502,
-            400274504,
             405179760
           ],
           "graph_edge_ids": [
-            3026,
-            3027,
-            3920,
-            3921,
-            3922,
-            3923,
-            6687,
-            6688
+            6687
           ],
-          "lat": 33.52032,
-          "lon": -117.666449,
+          "contracted_edge_ids": [
+            864
+          ],
+          "lat": 33.5205,
+          "lon": -117.66586,
           "edge_capacity_vps": 0.6,
           "edge_capacity_vph": 2160.0,
           "cut_capacity_veh": 6624.0,
@@ -11782,27 +11816,16 @@
           "road_name": "Landmark",
           "road_class": "tertiary",
           "osm_way_ids": [
-            98843638,
-            98843639,
-            405548171,
-            405548172,
-            405548173,
-            405548174,
-            405548175,
-            405548177
+            98843639
           ],
           "graph_edge_ids": [
-            23566,
-            23567,
-            23872,
-            23873,
-            23874,
-            23875,
-            23876,
-            23877
+            23567
+          ],
+          "contracted_edge_ids": [
+            3542
           ],
           "lat": 33.697367,
-          "lon": -117.743842,
+          "lon": -117.743762,
           "edge_capacity_vps": 0.34,
           "edge_capacity_vph": 1224.0,
           "cut_capacity_veh": 3100.8,
@@ -11818,27 +11841,22 @@
           "road_name": "Jeffrey Road",
           "road_class": "primary",
           "osm_way_ids": [
-            60418169,
-            60418435,
-            60419117,
-            99272234,
-            108067905,
-            108188169,
-            108188171,
-            110839243
+            760437021,
+            405540385,
+            405540393,
+            405540354
           ],
           "graph_edge_ids": [
-            8850,
-            8852,
-            8914,
-            9200,
-            9201,
-            9202,
-            9203,
-            9204
+            14747,
+            14750,
+            18180,
+            14728
           ],
-          "lat": 33.688282,
-          "lon": -117.769967,
+          "contracted_edge_ids": [
+            6263
+          ],
+          "lat": 33.694539,
+          "lon": -117.763958,
           "edge_capacity_vps": 0.9,
           "edge_capacity_vph": 3240.0,
           "cut_capacity_veh": 2376.0,
@@ -11874,7 +11892,7 @@
             "min_rescue_margin_min": 1.75,
             "van_entrapments": 0,
             "independent_cert_ok": true,
-            "solve_wall_s": 3.835
+            "solve_wall_s": 3.63
           },
           "F_4": {
             "n_vans": 4,
@@ -11888,7 +11906,7 @@
             "min_rescue_margin_min": 4.22,
             "van_entrapments": 0,
             "independent_cert_ok": true,
-            "solve_wall_s": 4.9
+            "solve_wall_s": 4.71
           },
           "F_8": {
             "n_vans": 8,
@@ -11902,7 +11920,7 @@
             "min_rescue_margin_min": 1.42,
             "van_entrapments": 0,
             "independent_cert_ok": true,
-            "solve_wall_s": 7.28
+            "solve_wall_s": 7.017
           }
         },
         "pnr_abort_safety_F4": {
@@ -12456,8 +12474,8 @@
     },
     {
       "protocol_version": "SW4_PROSPECTIVE_2027_V1.0",
-      "generated_utc": "2026-12-25T12:45:12Z",
-      "disclaimer": "Pre-registered conditional hazard-evacuation model scenario grounded in real 2016-2026 ERA5 meteorology, 30 m Copernicus DEM, real OSM road topology, and real demographics (with KOSIS pending flags where noted). Does not predict exact 2027 ignition dates or claim lives saved.",
+      "generated_utc": "2026-12-25T13:33:26Z",
+      "disclaimer": "Pre-registered conditional hazard-evacuation model scenario grounded in real 2016-2026 ERA5 meteorology, 30 m Copernicus DEM, real OSM road topology, and real demographics (with KOSIS pending flags where noted). Does not predict exact 2027 ignition dates or claim real-world fatality reductions.",
       "basin_id": "us_hi_maui_lahaina",
       "country": "US",
       "region": "Western US / Hawaii (West Maui)",
@@ -12479,14 +12497,14 @@
         "country": "US",
         "region": "Western US / Hawaii (West Maui)",
         "display_name": "West Maui / Lahaina-Kaanapali Downslope Corridor (HI)",
-        "risk_score_0_100": 46.9,
-        "p_severe_evac_2027": 0.3933,
+        "risk_score_0_100": 46.72,
+        "p_severe_evac_2027": 0.3896,
         "rank_within_country": 7,
         "rank_overall": 13,
         "pillar_scores": {
           "dryness": 0.2228,
           "wind": 0.6629,
-          "history": 0.7392,
+          "history": 0.727,
           "terrain_fuel": 0.1556,
           "evac_exposure": 0.567
         },
@@ -12590,11 +12608,11 @@
           }
         },
         "history": {
-          "source": "NIFC Operational Data Archives (2018, 2019, 2022-2025) ArcGIS REST",
+          "source": "NIFC Operational Data Archives & WFIGS Interagency Perimeters (2018-2025) ArcGIS REST",
           "radius_km": 50.0,
-          "years_covered": "2018-2025 (NIFC REST)",
-          "n_incidents_or_clusters": 10,
-          "cumulative_area_ha_or_frp_mw": 14049.4,
+          "years_covered": "2018-2025 (NIFC Operational Archive + WFIGS)",
+          "n_incidents_or_clusters": 9,
+          "cumulative_area_ha_or_frp_mw": 13611.1,
           "nearest_event_km": 0.0,
           "history_metric_type": "nifc_perimeters",
           "notable_events": [
@@ -12687,7 +12705,7 @@
         "c4_amr_s3_peak_queue_veh": 1927.93,
         "c4_amr_s4_peak_queue_veh": 1927.93,
         "glift_common_cause_stranding_alerts": 45,
-        "wall_s": 28.31
+        "wall_s": 29.26
       },
       "escape_margin_regimes": {
         "n_feasible_origins": 45,
@@ -12715,21 +12733,19 @@
           "road_class": "residential",
           "osm_way_ids": [
             99933290,
-            99933292,
-            1039820179
+            44726511
           ],
           "graph_edge_ids": [
+            327,
             782,
-            783,
             784,
-            785,
-            786,
-            787,
-            788,
-            789
+            786
           ],
-          "lat": 20.924959,
-          "lon": -156.684848,
+          "contracted_edge_ids": [
+            4083
+          ],
+          "lat": 20.922162,
+          "lon": -156.683422,
           "edge_capacity_vps": 0.24,
           "edge_capacity_vph": 864.0,
           "cut_capacity_veh": 604.8,
@@ -12745,29 +12761,24 @@
           "road_name": "Lahainaluna Road",
           "road_class": "living_street",
           "osm_way_ids": [
-            44728488,
-            44754520,
-            44759521,
-            302941604,
             302941605,
-            775599137,
-            776319031,
-            1410808953
+            1122185093,
+            1410808953,
+            1410808954
           ],
           "graph_edge_ids": [
-            450,
-            451,
-            452,
-            453,
-            658,
-            659,
-            750,
-            751
+            1701,
+            1897,
+            1107,
+            1899
           ],
-          "lat": 20.88081,
-          "lon": -156.671966,
-          "edge_capacity_vps": 0.34,
-          "edge_capacity_vph": 1224.0,
+          "contracted_edge_ids": [
+            3784
+          ],
+          "lat": 20.884457,
+          "lon": -156.665856,
+          "edge_capacity_vps": 0.2,
+          "edge_capacity_vph": 720.0,
           "cut_capacity_veh": 312.0,
           "cut_share": 0.3234,
           "n_cut_arcs": 13,
@@ -12784,17 +12795,14 @@
             205094941
           ],
           "graph_edge_ids": [
-            970,
-            971,
-            972,
-            973,
-            974,
-            975,
-            976,
-            977
+            978,
+            980
           ],
-          "lat": 20.917262,
-          "lon": -156.683366,
+          "contracted_edge_ids": [
+            3758
+          ],
+          "lat": 20.916444,
+          "lon": -156.682543,
           "edge_capacity_vps": 0.2,
           "edge_capacity_vph": 720.0,
           "cut_capacity_veh": 24.0,
@@ -12814,12 +12822,13 @@
           ],
           "graph_edge_ids": [
             642,
-            643,
-            644,
-            645
+            644
           ],
-          "lat": 20.932546,
-          "lon": -156.683697,
+          "contracted_edge_ids": [
+            3906
+          ],
+          "lat": 20.932787,
+          "lon": -156.683552,
           "edge_capacity_vps": 0.2,
           "edge_capacity_vph": 720.0,
           "cut_capacity_veh": 24.0,
@@ -12855,7 +12864,7 @@
             "min_rescue_margin_min": 0.45,
             "van_entrapments": 0,
             "independent_cert_ok": true,
-            "solve_wall_s": 0.447
+            "solve_wall_s": 0.454
           },
           "F_4": {
             "n_vans": 4,
@@ -12869,7 +12878,7 @@
             "min_rescue_margin_min": 3.35,
             "van_entrapments": 0,
             "independent_cert_ok": true,
-            "solve_wall_s": 1.867
+            "solve_wall_s": 1.962
           },
           "F_8": {
             "n_vans": 8,
@@ -12883,7 +12892,7 @@
             "min_rescue_margin_min": 1.3,
             "van_entrapments": 0,
             "independent_cert_ok": true,
-            "solve_wall_s": 1.362
+            "solve_wall_s": 1.37
           }
         },
         "pnr_abort_safety_F4": {

@@ -1,7 +1,7 @@
 {
   "protocol_version": "SW4_PROSPECTIVE_2027_V1.0",
-  "generated_utc": "2026-12-25T12:47:29Z",
-  "disclaimer": "Pre-registered conditional hazard-evacuation model scenario grounded in real 2016-2026 ERA5 meteorology, 30 m Copernicus DEM, real OSM road topology, and real demographics (with KOSIS pending flags where noted). Does not predict exact 2027 ignition dates or claim lives saved.",
+  "generated_utc": "2026-12-25T13:35:41Z",
+  "disclaimer": "Pre-registered conditional hazard-evacuation model scenario grounded in real 2016-2026 ERA5 meteorology, 30 m Copernicus DEM, real OSM road topology, and real demographics (with KOSIS pending flags where noted). Does not predict exact 2027 ignition dates or claim real-world fatality reductions.",
   "basin_id": "kr_gb_gw_uljin_samcheok",
   "country": "KR",
   "region": "Gyeongbuk / Gangwon (East Coast)",
@@ -231,7 +231,7 @@
     "c4_amr_s3_peak_queue_veh": 11319.45,
     "c4_amr_s4_peak_queue_veh": 11319.45,
     "glift_common_cause_stranding_alerts": 64,
-    "wall_s": 45.37
+    "wall_s": 43.99
   },
   "escape_margin_regimes": {
     "n_feasible_origins": 63,
@@ -258,27 +258,29 @@
       "road_name": "울진북로 (917)",
       "road_class": "secondary",
       "osm_way_ids": [
-        56052444,
-        60196740,
-        60196764,
         481787416,
-        1444460090,
+        60196740,
+        1463418303,
+        1459279657,
         1456474159,
-        1456476174,
-        1456476178
+        1444460090,
+        60196767
       ],
       "graph_edge_ids": [
-        1602,
-        1603,
-        1604,
-        1605,
-        1606,
-        1607,
-        1608,
-        1609
+        1609,
+        2197,
+        2186,
+        2175,
+        2131,
+        1621,
+        1676,
+        1674
       ],
-      "lat": 36.982174,
-      "lon": 129.396108,
+      "contracted_edge_ids": [
+        508
+      ],
+      "lat": 36.982113,
+      "lon": 129.39711,
       "edge_capacity_vps": 0.6,
       "edge_capacity_vph": 2160.0,
       "cut_capacity_veh": 9576.0,
@@ -322,7 +324,7 @@
         "min_rescue_margin_min": 18.03,
         "van_entrapments": 0,
         "independent_cert_ok": true,
-        "solve_wall_s": 0.329
+        "solve_wall_s": 0.324
       },
       "F_4": {
         "n_vans": 4,
@@ -336,7 +338,7 @@
         "min_rescue_margin_min": 2.75,
         "van_entrapments": 0,
         "independent_cert_ok": true,
-        "solve_wall_s": 3.883
+        "solve_wall_s": 3.879
       },
       "F_8": {
         "n_vans": 8,
@@ -350,7 +352,7 @@
         "min_rescue_margin_min": 0.63,
         "van_entrapments": 0,
         "independent_cert_ok": true,
-        "solve_wall_s": 3.211
+        "solve_wall_s": 3.097
       }
     },
     "pnr_abort_safety_F4": {

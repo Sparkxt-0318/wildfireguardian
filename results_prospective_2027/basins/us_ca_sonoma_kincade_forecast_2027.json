@@ -1,7 +1,7 @@
 {
   "protocol_version": "SW4_PROSPECTIVE_2027_V1.0",
-  "generated_utc": "2026-12-25T12:49:09Z",
-  "disclaimer": "Pre-registered conditional hazard-evacuation model scenario grounded in real 2016-2026 ERA5 meteorology, 30 m Copernicus DEM, real OSM road topology, and real demographics (with KOSIS pending flags where noted). Does not predict exact 2027 ignition dates or claim lives saved.",
+  "generated_utc": "2026-12-25T13:37:16Z",
+  "disclaimer": "Pre-registered conditional hazard-evacuation model scenario grounded in real 2016-2026 ERA5 meteorology, 30 m Copernicus DEM, real OSM road topology, and real demographics (with KOSIS pending flags where noted). Does not predict exact 2027 ignition dates or claim real-world fatality reductions.",
   "basin_id": "us_ca_sonoma_kincade",
   "country": "US",
   "region": "California (Sonoma Mayacamas)",
@@ -23,14 +23,14 @@
     "country": "US",
     "region": "California (Sonoma Mayacamas)",
     "display_name": "Sonoma County / Geyserville-Healdsburg Mayacamas (CA)",
-    "risk_score_0_100": 59.56,
-    "p_severe_evac_2027": 0.6553,
+    "risk_score_0_100": 59.89,
+    "p_severe_evac_2027": 0.6616,
     "rank_within_country": 3,
     "rank_overall": 5,
     "pillar_scores": {
       "dryness": 0.69,
       "wind": 0.3838,
-      "history": 0.9645,
+      "history": 0.9865,
       "terrain_fuel": 0.4138,
       "evac_exposure": 0.602
     },
@@ -134,19 +134,19 @@
       }
     },
     "history": {
-      "source": "NIFC Operational Data Archives (2018, 2019, 2022-2025) ArcGIS REST",
+      "source": "CAL FIRE FRAP California_Historic_Fire_Perimeters (2018-2025) ArcGIS REST",
       "radius_km": 50.0,
-      "years_covered": "2018-2025 (NIFC REST)",
-      "n_incidents_or_clusters": 33,
-      "cumulative_area_ha_or_frp_mw": 410888.8,
+      "years_covered": "2018-2025 (CAL FIRE FRAP)",
+      "n_incidents_or_clusters": 40,
+      "cumulative_area_ha_or_frp_mw": 439223.5,
       "nearest_event_km": 0.0,
       "history_metric_type": "nifc_perimeters",
       "notable_events": [
-        "MENDOCINO COMPLEX (2018, 166003 ha)",
-        "PAUL LACKOVIC @ 8/8/2018 (2018, 101510 ha)",
-        "KEVIN WICHMAN @ 7/2/2018 (2018, 61187 ha)",
-        "COUNTY (2018, 36537 ha)",
-        "KINCADE (2019, 31465 ha)"
+        "RANCH (2018, 166003 ha)",
+        "HENNESSEY (2020, 123572 ha)",
+        "COUNTY (2018, 36353 ha)",
+        "KINCADE (2019, 31469 ha)",
+        "GLASS (2020, 27310 ha)"
       ]
     },
     "terrain_fuel": {
@@ -231,7 +231,7 @@
     "c4_amr_s3_peak_queue_veh": 50035.74,
     "c4_amr_s4_peak_queue_veh": 50035.74,
     "glift_common_cause_stranding_alerts": 203,
-    "wall_s": 626.58
+    "wall_s": 601.3
   },
   "escape_margin_regimes": {
     "n_feasible_origins": 203,
@@ -258,27 +258,35 @@
       "road_name": "Redwood Highway (US 101)",
       "road_class": "motorway",
       "osm_way_ids": [
-        7707838,
-        7707846,
-        7707859,
-        30678074,
-        31123954,
-        31125308,
-        31125309,
-        31125310
+        31781384,
+        949647707,
+        950012278,
+        48046720,
+        949590523,
+        620247520,
+        1390285880,
+        1390285881
       ],
       "graph_edge_ids": [
-        1337,
-        1338,
-        1339,
-        1340,
-        1341,
-        1342,
-        1343,
-        1344
+        4357,
+        6548,
+        6558,
+        6537,
+        4476,
+        8470,
+        5454,
+        8471,
+        5466,
+        6507
       ],
-      "lat": 38.474346,
-      "lon": -122.730886,
+      "contracted_edge_ids": [
+        2218,
+        1854,
+        2018,
+        2020
+      ],
+      "lat": 38.424264,
+      "lon": -122.715325,
       "edge_capacity_vps": 1.65,
       "edge_capacity_vph": 5940.0,
       "cut_capacity_veh": 19008.0,
@@ -294,27 +302,35 @@
       "road_name": "Gravenstein Highway North (CA 116)",
       "road_class": "primary",
       "osm_way_ids": [
-        7707071,
-        783779359,
+        1371068238,
+        1518563643,
+        1518563647,
+        1518563646,
+        1518563645,
         1155937177,
-        1224897784,
-        1226632466,
-        1370849480,
-        1370849481,
-        1371068238
+        1518563644,
+        1445309700
       ],
       "graph_edge_ids": [
-        67,
-        68,
-        69,
-        70,
-        71,
-        72,
-        73,
-        74
+        3140,
+        3148,
+        2531,
+        2533,
+        2535,
+        2537,
+        3146,
+        3144,
+        2263,
+        3142,
+        2986,
+        2990
       ],
-      "lat": 38.431559,
-      "lon": -122.85504,
+      "contracted_edge_ids": [
+        3313,
+        1680
+      ],
+      "lat": 38.415599,
+      "lon": -122.84247,
       "edge_capacity_vps": 0.9,
       "edge_capacity_vph": 3240.0,
       "cut_capacity_veh": 11556.0,
@@ -330,27 +346,22 @@
       "road_name": "Sebastopol Road (CA 12)",
       "road_class": "primary",
       "osm_way_ids": [
-        7721048,
-        27401026,
         118835916,
-        118835959,
-        118836364,
-        719060403,
-        1077956657,
-        1279207271
+        1390880200,
+        1390880201,
+        118836364
       ],
       "graph_edge_ids": [
-        793,
-        1234,
-        1235,
         1352,
-        1353,
-        1354,
-        1962,
-        1963
+        2606,
+        2607,
+        1354
       ],
-      "lat": 38.4148,
-      "lon": -122.789636,
+      "contracted_edge_ids": [
+        1612
+      ],
+      "lat": 38.425388,
+      "lon": -122.77226,
       "edge_capacity_vps": 0.9,
       "edge_capacity_vph": 3240.0,
       "cut_capacity_veh": 9828.0,
@@ -366,27 +377,18 @@
       "road_name": "Santa Rosa Avenue",
       "road_class": "secondary",
       "osm_way_ids": [
-        7707762,
-        473205084,
-        473205089,
-        473205097,
-        473205132,
-        473205140,
-        473205142,
-        473205144
+        620247491,
+        1381124936
       ],
       "graph_edge_ids": [
-        3307,
-        3308,
-        5108,
-        5109,
-        5110,
-        5111,
-        5112,
-        5113
+        5430,
+        8257
       ],
-      "lat": 38.418661,
-      "lon": -122.713429,
+      "contracted_edge_ids": [
+        2013
+      ],
+      "lat": 38.430988,
+      "lon": -122.711179,
       "edge_capacity_vps": 0.6,
       "edge_capacity_vph": 2160.0,
       "cut_capacity_veh": 6912.0,
@@ -402,27 +404,40 @@
       "road_name": "Stony Point Road",
       "road_class": "secondary",
       "osm_way_ids": [
-        7719855,
-        7719859,
-        35086274,
-        35086275,
-        184364583,
-        238690126,
-        238690127,
-        534842592
+        1094895881,
+        781375983,
+        1390879406,
+        1423806575,
+        1418322822,
+        1418322821,
+        781638516,
+        1424775255
       ],
       "graph_edge_ids": [
-        3956,
-        3957,
-        3958,
-        3959,
-        3960,
-        3961,
-        3962,
-        4406
+        7499,
+        7500,
+        6176,
+        8507,
+        8816,
+        8814,
+        6184,
+        8964,
+        8962,
+        8947,
+        8945,
+        8943
       ],
-      "lat": 38.380579,
-      "lon": -122.741257,
+      "contracted_edge_ids": [
+        2386,
+        2139,
+        2640,
+        639,
+        2434,
+        2363,
+        2684
+      ],
+      "lat": 38.41403,
+      "lon": -122.740693,
       "edge_capacity_vps": 0.6,
       "edge_capacity_vph": 2160.0,
       "cut_capacity_veh": 6768.0,
@@ -438,27 +453,36 @@
       "road_name": "Dutton Avenue",
       "road_class": "secondary",
       "osm_way_ids": [
-        7722206,
-        1019636714,
-        1019636715,
-        1072306933,
-        1088091202,
         1088091204,
+        1088091202,
         1088091205,
-        1088095310
+        1408770449,
+        1019636714,
+        1426820699,
+        1426820700,
+        1019636715
       ],
       "graph_edge_ids": [
-        4043,
-        4044,
+        7397,
+        7403,
+        8664,
+        7401,
         6882,
-        6883,
+        9087,
+        9089,
         6884,
-        6885,
         6886,
-        6887
+        7409,
+        4043,
+        8489
       ],
-      "lat": 38.429095,
-      "lon": -122.725115,
+      "contracted_edge_ids": [
+        2662,
+        256,
+        2306
+      ],
+      "lat": 38.422467,
+      "lon": -122.724363,
       "edge_capacity_vps": 0.6,
       "edge_capacity_vph": 2160.0,
       "cut_capacity_veh": 5976.0,
@@ -474,18 +498,30 @@
       "road_name": "Lake Street",
       "road_class": "tertiary",
       "osm_way_ids": [
-        7698884
+        7698884,
+        1492919378,
+        288605155,
+        7701340
       ],
       "graph_edge_ids": [
-        12682,
-        12683,
-        12684,
+        13669,
+        13667,
+        13135,
+        12793,
+        12791,
+        12789,
+        12787,
+        12785,
+        12783,
+        12687,
         12685,
-        12686,
-        12687
+        12683
       ],
-      "lat": 38.586201,
-      "lon": -122.579633,
+      "contracted_edge_ids": [
+        3391
+      ],
+      "lat": 38.593216,
+      "lon": -122.589541,
       "edge_capacity_vps": 0.34,
       "edge_capacity_vph": 1224.0,
       "cut_capacity_veh": 5100.0,
@@ -501,27 +537,30 @@
       "road_name": "Geysers Road",
       "road_class": "tertiary",
       "osm_way_ids": [
-        7710601,
-        29245106,
-        29245128,
-        29245139,
         29245154,
-        313035710,
+        1386016862,
         743558141,
-        1386016862
+        313035710
       ],
       "graph_edge_ids": [
-        10452,
-        10453,
-        10454,
-        10455,
-        10456,
-        10457,
-        10961,
-        10962
+        11069,
+        11071,
+        11073,
+        11075,
+        11077,
+        12161,
+        11757,
+        11759,
+        11761,
+        11763,
+        11765,
+        11767
       ],
-      "lat": 38.782767,
-      "lon": -122.832567,
+      "contracted_edge_ids": [
+        3059
+      ],
+      "lat": 38.814834,
+      "lon": -122.898329,
       "edge_capacity_vps": 0.34,
       "edge_capacity_vph": 1224.0,
       "cut_capacity_veh": 4936.8,
@@ -540,17 +579,14 @@
         7716684
       ],
       "graph_edge_ids": [
-        3830,
-        3831,
-        3832,
         3833,
-        3834,
-        3835,
-        3836,
-        3837
+        3831
       ],
-      "lat": 38.425868,
-      "lon": -122.701645,
+      "contracted_edge_ids": [
+        1773
+      ],
+      "lat": 38.424856,
+      "lon": -122.705342,
       "edge_capacity_vps": 0.34,
       "edge_capacity_vph": 1224.0,
       "cut_capacity_veh": 3835.2,
@@ -566,27 +602,31 @@
       "road_name": "Bennett Valley Road",
       "road_class": "tertiary",
       "osm_way_ids": [
-        27401290,
-        27401293,
-        184364534,
-        324146476,
-        620247517,
-        620247557,
-        996550568,
-        996550914
+        1487723456,
+        1562142133,
+        1385870343,
+        1385870342,
+        1207573624
       ],
       "graph_edge_ids": [
-        4070,
-        4071,
-        4605,
-        4896,
-        4897,
-        4898,
-        4899,
-        4900
+        10199,
+        8379,
+        8375,
+        8377,
+        7844,
+        9899,
+        9901,
+        9903,
+        9905,
+        9907,
+        9909,
+        9911
       ],
-      "lat": 38.412797,
-      "lon": -122.650582,
+      "contracted_edge_ids": [
+        2801
+      ],
+      "lat": 38.408662,
+      "lon": -122.650425,
       "edge_capacity_vps": 0.34,
       "edge_capacity_vph": 1224.0,
       "cut_capacity_veh": 3835.2,
@@ -622,7 +662,7 @@
         "min_rescue_margin_min": 0.35,
         "van_entrapments": 0,
         "independent_cert_ok": true,
-        "solve_wall_s": 5.898
+        "solve_wall_s": 5.317
       },
       "F_4": {
         "n_vans": 4,
@@ -636,7 +676,7 @@
         "min_rescue_margin_min": 6.52,
         "van_entrapments": 0,
         "independent_cert_ok": true,
-        "solve_wall_s": 3.211
+        "solve_wall_s": 2.79
       },
       "F_8": {
         "n_vans": 8,
@@ -650,7 +690,7 @@
         "min_rescue_margin_min": 1.72,
         "van_entrapments": 0,
         "independent_cert_ok": true,
-        "solve_wall_s": 7.503
+        "solve_wall_s": 6.671
       }
     },
     "pnr_abort_safety_F4": {

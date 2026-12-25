@@ -1,7 +1,7 @@
 {
   "protocol_version": "SW4_PROSPECTIVE_2027_V1.0",
-  "generated_utc": "2026-12-25T12:48:43Z",
-  "disclaimer": "Pre-registered conditional hazard-evacuation model scenario grounded in real 2016-2026 ERA5 meteorology, 30 m Copernicus DEM, real OSM road topology, and real demographics (with KOSIS pending flags where noted). Does not predict exact 2027 ignition dates or claim lives saved.",
+  "generated_utc": "2026-12-25T13:36:46Z",
+  "disclaimer": "Pre-registered conditional hazard-evacuation model scenario grounded in real 2016-2026 ERA5 meteorology, 30 m Copernicus DEM, real OSM road topology, and real demographics (with KOSIS pending flags where noted). Does not predict exact 2027 ignition dates or claim real-world fatality reductions.",
   "basin_id": "us_ca_la_eaton",
   "country": "US",
   "region": "California (San Gabriel Foothills)",
@@ -23,14 +23,14 @@
     "country": "US",
     "region": "California (San Gabriel Foothills)",
     "display_name": "Los Angeles / Altadena-Pasadena San Gabriel Foothills (CA)",
-    "risk_score_0_100": 55.22,
-    "p_severe_evac_2027": 0.568,
+    "risk_score_0_100": 56.62,
+    "p_severe_evac_2027": 0.5969,
     "rank_within_country": 4,
     "rank_overall": 8,
     "pillar_scores": {
       "dryness": 0.4564,
       "wind": 0.3751,
-      "history": 0.888,
+      "history": 0.9812,
       "terrain_fuel": 0.6847,
       "evac_exposure": 0.5422
     },
@@ -134,19 +134,19 @@
       }
     },
     "history": {
-      "source": "NIFC Operational Data Archives (2018, 2019, 2022-2025) ArcGIS REST",
+      "source": "CAL FIRE FRAP California_Historic_Fire_Perimeters (2018-2025) ArcGIS REST",
       "radius_km": 50.0,
-      "years_covered": "2018-2025 (NIFC REST)",
-      "n_incidents_or_clusters": 31,
-      "cumulative_area_ha_or_frp_mw": 29006.3,
+      "years_covered": "2018-2025 (CAL FIRE FRAP)",
+      "n_incidents_or_clusters": 58,
+      "cumulative_area_ha_or_frp_mw": 139429.7,
       "nearest_event_km": 0.0,
       "history_metric_type": "nifc_perimeters",
       "notable_events": [
-        "PALISADES (2025, 9596 ha)",
-        "EATON (2025, 5674 ha)",
-        "HUGHES (2025, 4331 ha)",
-        "SADDLE RIDGE (2019, 3561 ha)",
-        "CANYON (2025, 2173 ha)"
+        "BOBCAT (2020, 46943 ha)",
+        "WOOLSEY (2018, 36240 ha)",
+        "BRIDGE (2024, 22551 ha)",
+        "PALISADES (2025, 9489 ha)",
+        "EATON (2025, 5688 ha)"
       ]
     },
     "terrain_fuel": {
@@ -231,7 +231,7 @@
     "c4_amr_s3_peak_queue_veh": 15783.8,
     "c4_amr_s4_peak_queue_veh": 15783.8,
     "glift_common_cause_stranding_alerts": 1177,
-    "wall_s": 600.62
+    "wall_s": 571.16
   },
   "escape_margin_regimes": {
     "n_feasible_origins": 1177,
@@ -258,27 +258,16 @@
       "road_name": "Angeles Crest Highway",
       "road_class": "primary",
       "osm_way_ids": [
-        3217551,
-        25863465,
-        31772339,
-        31786790,
-        31786888,
-        123461827,
-        172244780,
-        173372682
+        700029922
       ],
       "graph_edge_ids": [
-        9,
-        10,
-        11,
-        12,
-        13,
-        14,
-        15,
-        16
+        29404
       ],
-      "lat": 34.258555,
-      "lon": -118.184018,
+      "contracted_edge_ids": [
+        12968
+      ],
+      "lat": 34.204821,
+      "lon": -118.200166,
       "edge_capacity_vps": 0.9,
       "edge_capacity_vph": 3240.0,
       "cut_capacity_veh": 8640.0,
@@ -294,27 +283,22 @@
       "road_name": "South Oak Knoll Avenue",
       "road_class": "tertiary",
       "osm_way_ids": [
-        13287495,
-        13287501,
-        17506137,
-        53353523,
-        405356915,
-        405356916,
-        405356917,
-        405536989
+        405537006,
+        405536990,
+        405537001
       ],
       "graph_edge_ids": [
-        809,
-        810,
-        811,
-        812,
-        813,
-        814,
-        815,
-        816
+        26274,
+        26302,
+        26293,
+        26305
       ],
-      "lat": 34.123861,
-      "lon": -118.134773,
+      "contracted_edge_ids": [
+        17295,
+        17345
+      ],
+      "lat": 34.121081,
+      "lon": -118.132346,
       "edge_capacity_vps": 0.34,
       "edge_capacity_vph": 1224.0,
       "cut_capacity_veh": 6528.0,
@@ -331,22 +315,24 @@
       "road_class": "unclassified",
       "osm_way_ids": [
         173445052,
-        667787410,
+        173445050,
         1264201066,
-        1264201067
+        1264201067,
+        667787410
       ],
       "graph_edge_ids": [
-        20282,
+        20280,
         20283,
-        20284,
-        20285,
-        29256,
-        29257,
-        32211,
-        32212
+        32212,
+        32214,
+        29256
       ],
-      "lat": 34.205133,
-      "lon": -118.199602,
+      "contracted_edge_ids": [
+        20151,
+        12921
+      ],
+      "lat": 34.204415,
+      "lon": -118.199282,
       "edge_capacity_vps": 0.25,
       "edge_capacity_vph": 900.0,
       "cut_capacity_veh": 4980.0,
@@ -362,24 +348,20 @@
       "road_name": "North 5th Avenue",
       "road_class": "residential",
       "osm_way_ids": [
-        13448795,
-        13448799,
-        755844269,
-        1500961057,
-        1550810093
+        13448799
       ],
       "graph_edge_ids": [
-        13189,
-        13190,
-        13191,
-        13192,
         13193,
-        13194,
-        13195,
-        13196
+        13196,
+        13198
       ],
-      "lat": 34.143284,
-      "lon": -118.020567,
+      "contracted_edge_ids": [
+        6926,
+        6929,
+        6931
+      ],
+      "lat": 34.145078,
+      "lon": -118.020607,
       "edge_capacity_vps": 0.24,
       "edge_capacity_vph": 864.0,
       "cut_capacity_veh": 4838.4,
@@ -395,27 +377,16 @@
       "road_name": "Arroyo Boulevard",
       "road_class": "unclassified",
       "osm_way_ids": [
-        13457163,
-        25656683,
-        28948050,
-        45095435,
-        48461713,
-        121649954,
-        121649955,
-        167075986
+        742860034
       ],
       "graph_edge_ids": [
-        13825,
-        13826,
-        15530,
-        15691,
-        15692,
-        15693,
-        15694,
-        15695
+        29824
       ],
-      "lat": 34.149165,
-      "lon": -118.166262,
+      "contracted_edge_ids": [
+        13051
+      ],
+      "lat": 34.158996,
+      "lon": -118.167674,
       "edge_capacity_vps": 0.25,
       "edge_capacity_vph": 900.0,
       "cut_capacity_veh": 3180.0,
@@ -431,27 +402,19 @@
       "road_name": "East Evergreen Avenue",
       "road_class": "tertiary",
       "osm_way_ids": [
-        13419640,
-        182793324,
-        406467582,
-        723780685,
-        1028903463,
         1028903464,
-        1028903465,
-        1028903466
+        1028903463
       ],
       "graph_edge_ids": [
-        10910,
-        20625,
-        27752,
-        29671,
-        30849,
-        30850,
-        30851,
-        30852
+        30852,
+        30849
+      ],
+      "contracted_edge_ids": [
+        13401,
+        13400
       ],
       "lat": 34.135049,
-      "lon": -117.994884,
+      "lon": -117.995064,
       "edge_capacity_vps": 0.34,
       "edge_capacity_vph": 1224.0,
       "cut_capacity_veh": 2448.0,
@@ -470,8 +433,10 @@
         167673860
       ],
       "graph_edge_ids": [
-        19336,
         19337
+      ],
+      "contracted_edge_ids": [
+        9704
       ],
       "lat": 34.160314,
       "lon": -118.218077,
@@ -490,27 +455,16 @@
       "road_name": "South California Avenue",
       "road_class": "tertiary",
       "osm_way_ids": [
-        13311433,
-        38850965,
-        38850966,
-        43081811,
-        406260934,
-        406262243,
-        406262244,
-        406262246
+        406262250
       ],
       "graph_edge_ids": [
-        2443,
-        2444,
-        2445,
-        2446,
-        2447,
-        2448,
-        2449,
-        2450
+        27466
       ],
-      "lat": 34.135301,
-      "lon": -117.995037,
+      "contracted_edge_ids": [
+        12144
+      ],
+      "lat": 34.134647,
+      "lon": -117.995002,
       "edge_capacity_vps": 0.34,
       "edge_capacity_vph": 1224.0,
       "cut_capacity_veh": 2366.4,
@@ -526,24 +480,18 @@
       "road_name": "West Olive Avenue",
       "road_class": "residential",
       "osm_way_ids": [
-        13331615,
-        13331619,
-        43078594,
-        43078599,
-        637393045
+        13331619
       ],
       "graph_edge_ids": [
-        3855,
-        3856,
-        3857,
-        3858,
-        3859,
-        3860,
         3861,
-        3862
+        3863,
+        3865
       ],
-      "lat": 34.144701,
-      "lon": -118.011407,
+      "contracted_edge_ids": [
+        20735
+      ],
+      "lat": 34.144498,
+      "lon": -118.017463,
       "edge_capacity_vps": 0.24,
       "edge_capacity_vph": 864.0,
       "cut_capacity_veh": 2246.4,
@@ -559,13 +507,18 @@
       "road_name": "Unnamed_motorway_link_E19655",
       "road_class": "motorway_link",
       "osm_way_ids": [
-        172887972
+        585990424,
+        980437310
       ],
       "graph_edge_ids": [
+        28655,
+        30586
+      ],
+      "contracted_edge_ids": [
         19655
       ],
-      "lat": 34.143828,
-      "lon": -118.179286,
+      "lat": 34.135222,
+      "lon": -118.003071,
       "edge_capacity_vps": 0.24,
       "edge_capacity_vph": 864.0,
       "cut_capacity_veh": 518.4,
@@ -625,7 +578,7 @@
         "min_rescue_margin_min": 2.82,
         "van_entrapments": 0,
         "independent_cert_ok": true,
-        "solve_wall_s": 6.965
+        "solve_wall_s": 5.797
       },
       "F_4": {
         "n_vans": 4,
@@ -639,7 +592,7 @@
         "min_rescue_margin_min": 1.43,
         "van_entrapments": 0,
         "independent_cert_ok": true,
-        "solve_wall_s": 18.802
+        "solve_wall_s": 16.901
       },
       "F_8": {
         "n_vans": 8,
@@ -653,7 +606,7 @@
         "min_rescue_margin_min": 1.38,
         "van_entrapments": 0,
         "independent_cert_ok": true,
-        "solve_wall_s": 22.041
+        "solve_wall_s": 19.439
       }
     },
     "pnr_abort_safety_F4": {

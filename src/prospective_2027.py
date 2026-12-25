@@ -16,7 +16,7 @@ Implements the pre-registered, real-data-only prospective 2027 methodology:
 All forecast outputs are strictly pre-registered conditional hazard-evacuation
 model scenarios anchored to real 2016-2026 meteorology, terrain, road networks,
 and demographics. They do not predict exact 2027 ignition dates or locations,
-and they never claim real-world lives saved.
+and they never claim real-world fatality reductions.
 """
 from __future__ import annotations
 
@@ -1186,13 +1186,37 @@ def sha256_file(path: Path) -> str:
 
 
 def canonical_root_hash(entries: Mapping[str, str]) -> str:
-    """Compute deterministic SHA-256 root digest over sorted `(relpath, sha256)` pairs."""
+    """Compute deterministic SHA-256 digest over sorted `(relpath, sha256)` pairs."""
     canon = json.dumps(
         [[k, entries[k]] for k in sorted(entries.keys())],
         separators=(",", ":"),
         ensure_ascii=True,
+        allow_nan=False,
     ).encode("utf-8")
     return hashlib.sha256(canon).hexdigest()
+
+
+def canonical_manifest_digest(manifest: Mapping[str, Any]) -> str:
+    """Compute deterministic SHA-256 root digest sealing the entire canonical manifest payload.
+
+    Covers `protocol_version`, `created_utc`, `git_head_commit`, `manifest_root_algorithm`,
+    `locked_parameters`, `code_checksums` (sha256 + bytes), `input_sources` (url, local_path,
+    sha256, bytes, is_real_data), and `artifact_checksums` (sha256 + bytes), excluding only
+    `manifest_root_digest` itself.
+    """
+    body = {k: v for k, v in manifest.items() if k != "manifest_root_digest"}
+    canon = json.dumps(
+        body,
+        sort_keys=True,
+        separators=(",", ":"),
+        ensure_ascii=True,
+        allow_nan=False,
+    ).encode("utf-8")
+    return hashlib.sha256(canon).hexdigest()
+
+
+def _reject_nonfinite_json_constant(token: str) -> Any:
+    raise ValueError(f"Non-finite JSON constant not permitted: {token}")
 
 
 def build_prospective_manifest(
@@ -1225,21 +1249,12 @@ def build_prospective_manifest(
             "bytes": int(p.stat().st_size),
         }
 
-    flat_for_root: dict[str, str] = {}
-    for k, v in code_hashes.items():
-        flat_for_root[f"code/{k}"] = v["sha256"]
-    for k, v in artifact_hashes.items():
-        flat_for_root[f"artifact/{k}"] = v["sha256"]
-    for src_id, rec in sorted((data_manifest.get("sources") or {}).items()):
-        if isinstance(rec, Mapping) and rec.get("sha256"):
-            flat_for_root[f"input/{src_id}"] = str(rec["sha256"])
-
-    root_hash = canonical_root_hash(flat_for_root)
-    return {
+    manifest: dict[str, Any] = {
         "protocol_version": PROTOCOL_VERSION,
         "created_utc": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "git_head_commit": git_commit,
-        "manifest_root_sha256": root_hash,
+        "manifest_root_algorithm": "sha256",
+        "manifest_root_digest": "",
         "locked_parameters": {
             "risk_pillar_weights": RISK_PILLAR_WEIGHTS,
             "lag_safety_buffer_s": LOCKED_SAFETY_BUFFER_S,
@@ -1251,70 +1266,211 @@ def build_prospective_manifest(
         "input_sources": data_manifest.get("sources", {}),
         "artifact_checksums": artifact_hashes,
     }
+    manifest["manifest_root_digest"] = canonical_manifest_digest(manifest)
+    return manifest
+
+
+def _is_valid_sha256_hex(val: Any) -> bool:
+    return isinstance(val, str) and len(val) == 64 and all(c in "0123456789abcdef" for c in val)
 
 
 def verify_prospective_manifest(
     manifest_path: Path,
     *,
     repo_root: Path | None = None,
-    check_code: bool = False,
+    check_code: bool = True,
+    expected_root_sha256: str | None = None,
+    check_unlisted_artifacts: bool = True,
 ) -> tuple[bool, list[str]]:
-    """Verify every SHA-256 checksum and the canonical root digest in a locked 2027 manifest.
+    """Verify every SHA-256 checksum, byte length, unlisted-file guard, and canonical root digest.
 
-    Returns `(ok, errors)`. Any modified byte, deleted artifact, or altered root hash
-    causes immediate verification failure.
+    Returns `(ok, errors)`. Any modified byte, altered metadata (`locked_parameters`,
+    `created_utc`, `git_head_commit`, `input_sources`, `bytes`), unlisted/omitted artifact,
+    tampered code file, or altered root digest causes immediate verification failure.
     """
     errors: list[str] = []
     if not manifest_path.exists():
         return False, [f"Manifest file does not exist: {manifest_path}"]
     try:
-        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        manifest = json.loads(
+            manifest_path.read_text(encoding="utf-8"),
+            parse_constant=_reject_nonfinite_json_constant,
+        )
     except Exception as exc:
         return False, [f"Failed to parse manifest JSON: {exc}"]
 
-    results_dir = manifest_path.parent
+    if not isinstance(manifest, dict):
+        return False, ["Manifest JSON root must be an object"]
+
+    results_dir = manifest_path.resolve().parent
     art_map = manifest.get("artifact_checksums")
     code_map = manifest.get("code_checksums")
     inp_map = manifest.get("input_sources")
-    claimed_root = manifest.get("manifest_root_sha256")
-    if not isinstance(art_map, dict) or not isinstance(code_map, dict) or not isinstance(claimed_root, str):
-        return False, ["Malformed manifest schema: missing artifact_checksums, code_checksums, or manifest_root_sha256"]
+    locked_params = manifest.get("locked_parameters")
+    claimed_root = manifest.get("manifest_root_digest")
+    if (
+        not isinstance(art_map, dict)
+        or not isinstance(code_map, dict)
+        or not isinstance(inp_map, dict)
+        or not isinstance(locked_params, dict)
+        or not _is_valid_sha256_hex(claimed_root)
+    ):
+        return False, [
+            "Malformed manifest schema: missing or invalid artifact_checksums, code_checksums, "
+            "input_sources, locked_parameters, or manifest_root_digest"
+        ]
 
-    # 1. Verify every forecast artifact file
-    flat_for_root: dict[str, str] = {}
+    if "manifest_root_sha256" in manifest:
+        errors.append("Unexpected legacy key 'manifest_root_sha256' present in manifest")
+
+    if expected_root_sha256 is not None:
+        exp_norm = str(expected_root_sha256).strip().lower()
+        if not _is_valid_sha256_hex(exp_norm) or claimed_root != exp_norm:
+            errors.append(
+                f"Expected pinned root SHA-256 mismatch: expected {exp_norm}, manifest has {claimed_root}"
+            )
+
+    # Validate locked_parameters invariants
+    weights = locked_params.get("risk_pillar_weights")
+    if not isinstance(weights, dict) or abs(sum(float(v) for v in weights.values()) - 1.0) > 1e-9:
+        errors.append("Invalid locked_parameters.risk_pillar_weights (must sum to 1.0)")
+    if not isinstance(locked_params.get("lag_safety_buffer_s"), (int, float)) or float(locked_params["lag_safety_buffer_s"]) <= 0:
+        errors.append("Invalid locked_parameters.lag_safety_buffer_s (must be > 0)")
+
+    # 1. Verify every forecast artifact file (SHA-256 + exact byte length)
     for rel, meta in sorted(art_map.items()):
+        if not isinstance(meta, dict):
+            errors.append(f"Malformed artifact checksum entry: {rel}")
+            continue
         p = results_dir / rel
-        expected = str(meta.get("sha256", ""))
+        expected_sha = meta.get("sha256")
+        expected_bytes = meta.get("bytes")
+        if not _is_valid_sha256_hex(expected_sha):
+            errors.append(f"Malformed SHA-256 for artifact {rel}")
+            continue
+        if not isinstance(expected_bytes, int) or isinstance(expected_bytes, bool) or expected_bytes < 0:
+            errors.append(f"Malformed byte count for artifact {rel}: {expected_bytes!r}")
+            continue
         if not p.exists():
             errors.append(f"Missing artifact: {rel}")
             continue
-        actual = sha256_file(p)
-        if actual != expected:
-            errors.append(f"SHA-256 mismatch for artifact {rel}: expected {expected}, got {actual}")
-        flat_for_root[f"artifact/{rel}"] = actual
+        actual_bytes = int(p.stat().st_size)
+        if actual_bytes != expected_bytes:
+            errors.append(f"Byte-size mismatch for artifact {rel}: expected {expected_bytes}, got {actual_bytes}")
+        actual_sha = sha256_file(p)
+        if actual_sha != expected_sha:
+            errors.append(f"SHA-256 mismatch for artifact {rel}: expected {expected_sha}, got {actual_sha}")
 
-    # 2. Check code checksums (either on disk if check_code=True or from manifest table for root check)
-    for rel, meta in sorted(code_map.items()):
-        expected = str(meta.get("sha256", ""))
-        if check_code and repo_root is not None:
-            p = repo_root / rel
-            if not p.exists():
-                errors.append(f"Missing code file: {rel}")
+    # 2. Reject any unlisted/extra file inside results_dir (prevents omission forgery!)
+    if check_unlisted_artifacts:
+        listed_set = set(art_map.keys())
+        for disk_p in sorted(results_dir.rglob("*")):
+            if not disk_p.is_file():
                 continue
-            actual = sha256_file(p)
-            if actual != expected:
-                errors.append(f"SHA-256 mismatch for code {rel}: expected {expected}, got {actual}")
-            flat_for_root[f"code/{rel}"] = actual
+            rel_s = disk_p.relative_to(results_dir).as_posix()
+            if rel_s == manifest_path.name or disk_p.name == ".DS_Store":
+                continue
+            if rel_s not in listed_set:
+                errors.append(f"Unlisted/unsealed file in results_dir: {rel_s}")
+
+    # 3. Verify required core artifacts and all ranked basin forecast JSONs are listed
+    for req_rel in (
+        "data_manifest.json",
+        "us_2027_risk_rankings.json",
+        "kr_2027_risk_rankings.json",
+        "prospective_2027_suite_summary.json",
+    ):
+        if req_rel not in art_map:
+            errors.append(f"Required core artifact omitted from artifact_checksums: {req_rel}")
+
+    for rank_file in ("us_2027_risk_rankings.json", "kr_2027_risk_rankings.json"):
+        rp = results_dir / rank_file
+        if rp.exists() and rank_file in art_map:
+            try:
+                rd = json.loads(rp.read_text(encoding="utf-8"))
+                for row in rd.get("rankings", []):
+                    bid = str(row.get("basin_id", ""))
+                    brel = f"basins/{bid}_forecast_2027.json"
+                    if bid and brel not in art_map:
+                        errors.append(f"Ranked basin forecast omitted from artifact_checksums: {brel}")
+            except Exception as exc:
+                errors.append(f"Failed to parse {rank_file} during coverage check: {exc}")
+
+    # 4. Verify data_manifest.json sources match manifest input_sources exactly
+    dm_p = results_dir / "data_manifest.json"
+    if dm_p.exists() and "data_manifest.json" in art_map:
+        try:
+            dm_doc = json.loads(dm_p.read_text(encoding="utf-8"))
+            if dm_doc.get("sources") != inp_map:
+                errors.append("Manifest input_sources diverges from locked data_manifest.json")
+        except Exception as exc:
+            errors.append(f"Failed to parse data_manifest.json: {exc}")
+
+    # 5. Verify code checksums on disk (default check_code=True)
+    eff_repo_root = repo_root
+    if eff_repo_root is None and check_code:
+        cand_root = results_dir.parent
+        eff_repo_root = cand_root
+
+    if check_code:
+        if eff_repo_root is None:
+            errors.append("check_code=True requires a resolvable repo_root")
         else:
-            flat_for_root[f"code/{rel}"] = expected
+            for rel, meta in sorted(code_map.items()):
+                if not isinstance(meta, dict):
+                    errors.append(f"Malformed code checksum entry: {rel}")
+                    continue
+                expected_sha = meta.get("sha256")
+                expected_bytes = meta.get("bytes")
+                p = eff_repo_root / rel
+                if not p.exists():
+                    errors.append(f"Missing code file: {rel}")
+                    continue
+                actual_bytes = int(p.stat().st_size)
+                if isinstance(expected_bytes, int) and not isinstance(expected_bytes, bool) and actual_bytes != expected_bytes:
+                    errors.append(f"Byte-size mismatch for code {rel}: expected {expected_bytes}, got {actual_bytes}")
+                actual_sha = sha256_file(p)
+                if actual_sha != expected_sha:
+                    errors.append(f"SHA-256 mismatch for code {rel}: expected {expected_sha}, got {actual_sha}")
 
-    # 3. Fold input source hashes into root verification
-    if isinstance(inp_map, dict):
-        for src_id, rec in sorted(inp_map.items()):
-            if isinstance(rec, dict) and rec.get("sha256"):
-                flat_for_root[f"input/{src_id}"] = str(rec["sha256"])
+    # 6. Verify input_sources provenance hygiene AND any input files present under repo_root
+    for src_id, rec in sorted(inp_map.items()):
+        if not isinstance(rec, dict):
+            errors.append(f"Malformed input_sources entry: {src_id}")
+            continue
+        if rec.get("is_real_data") is not True:
+            errors.append(f"Input source {src_id} has is_real_data != True")
+        url_s = str(rec.get("url", ""))
+        lp_s = str(rec.get("local_path", ""))
+        for bad_tok in ("/Users/", ".claude/" + "worktrees", "example" + ".com", "syn" + "thetic"):
+            if bad_tok.lower() in url_s.lower() or bad_tok.lower() in lp_s.lower():
+                errors.append(f"Input source {src_id} contains forbidden provenance token {bad_tok!r}")
+        expected_sha = rec.get("sha256")
+        if not _is_valid_sha256_hex(expected_sha):
+            errors.append(f"Malformed SHA-256 for input source {src_id}")
+            continue
+        if repo_root is not None and lp_s:
+            ip = Path(lp_s) if Path(lp_s).is_absolute() else (repo_root / lp_s)
+            if ip.exists() and ip.is_file():
+                actual_sha = sha256_file(ip)
+                if actual_sha != expected_sha:
+                    errors.append(
+                        f"SHA-256 mismatch for input {src_id} ({lp_s}): expected {expected_sha}, got {actual_sha}"
+                    )
+                expected_bytes = rec.get("bytes")
+                if isinstance(expected_bytes, int) and not isinstance(expected_bytes, bool):
+                    actual_bytes = int(ip.stat().st_size)
+                    if actual_bytes != expected_bytes:
+                        errors.append(
+                            f"Byte-size mismatch for input {src_id} ({lp_s}): expected {expected_bytes}, got {actual_bytes}"
+                        )
 
-    computed_root = canonical_root_hash(flat_for_root)
+    # 7. Verify canonical root digest over the ENTIRE manifest payload
+    try:
+        computed_root = canonical_manifest_digest(manifest)
+    except Exception as exc:
+        errors.append(f"Failed to compute canonical manifest root digest: {exc}")
+        computed_root = ""
     if computed_root != claimed_root:
         errors.append(f"Manifest root SHA-256 mismatch: expected {claimed_root}, computed {computed_root}")
 

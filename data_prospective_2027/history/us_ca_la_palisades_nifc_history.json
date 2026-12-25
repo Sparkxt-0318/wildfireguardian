@@ -1,110 +1,148 @@
 {
+  "schema_version": 2,
   "basin_id": "us_ca_la_palisades",
-  "source": "NIFC Operational Data Archives (2018, 2019, 2022-2025) ArcGIS REST",
+  "source": "CAL FIRE FRAP California_Historic_Fire_Perimeters (2018-2025) ArcGIS REST",
+  "primary_url": "https://services1.arcgis.com/jUJYIo9tSA7EHvfZ/arcgis/rest/services/California_Historic_Fire_Perimeters/FeatureServer/0",
+  "years_covered": "2018-2025 (CAL FIRE FRAP)",
+  "years_with_incidents": [
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
   "queried_services": [
-    "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/National_Incident_Feature_Service_2018/FeatureServer/2",
-    "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/2019_NIFS_OpenData/FeatureServer/2",
-    "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/Operational_Data_Archive_2022/FeatureServer/7",
-    "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/Operational_Data_Archive_2023/FeatureServer/7",
-    "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/Operational_Data_Archive_2024/FeatureServer/6",
-    "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/Operational_Data_Archive_2025/FeatureServer/6"
+    "https://services1.arcgis.com/jUJYIo9tSA7EHvfZ/arcgis/rest/services/California_Historic_Fire_Perimeters/FeatureServer/0"
   ],
   "radius_km": 50.0,
-  "n_unique_incidents": 24,
-  "cumulative_burned_area_ha": 82989.3,
+  "n_unique_incidents": 64,
+  "cumulative_burned_area_ha": 128587.8,
   "nearest_event_km": 0.0,
   "top_incidents": [
     {
+      "year": 2020,
+      "name": "BOBCAT",
+      "irwin_id": "56c3e0ae-98ef-4433-863d-23a5dff3d0c2",
+      "gis_acres": 115998.0,
+      "area_ha": 46942.8,
+      "distance_km": 46.36
+    },
+    {
       "year": 2018,
       "name": "WOOLSEY",
-      "gis_acres": 99024.7,
-      "area_ha": 40073.9
+      "irwin_id": "b13d8c7f-2b0b-4ba5-960c-cc4767139b06",
+      "gis_acres": 89551.4,
+      "area_ha": 36240.2,
+      "distance_km": 13.58
     },
     {
       "year": 2025,
       "name": "PALISADES",
-      "gis_acres": 23713.0,
-      "area_ha": 9596.3
+      "irwin_id": "a7ea5d21-f882-44b8-bf64-44ab11059dc1",
+      "gis_acres": 23448.9,
+      "area_ha": 9489.4,
+      "distance_km": 0.0
+    },
+    {
+      "year": 2024,
+      "name": "MOUNTAIN",
+      "irwin_id": "70e13d7c-9894-401c-8bb4-f0a3c2f4df4c",
+      "gis_acres": 19902.1,
+      "area_ha": 8054.1,
+      "distance_km": 47.16
     },
     {
       "year": 2025,
       "name": "EATON",
-      "gis_acres": 14021.1,
-      "area_ha": 5674.1
-    },
-    {
-      "year": 2019,
-      "name": "MARIA",
-      "gis_acres": 11982.3,
-      "area_ha": 4849.1
+      "irwin_id": "72660adc-b5ef-4d96-a33f-b4ea3740a4e3",
+      "gis_acres": 14056.3,
+      "area_ha": 5688.4,
+      "distance_km": 38.34
     },
     {
       "year": 2025,
       "name": "HUGHES",
-      "gis_acres": 10703.0,
-      "area_ha": 4331.3
-    },
-    {
-      "year": 2024,
-      "name": "RANCHO",
-      "gis_acres": 9950.0,
-      "area_ha": 4026.6
+      "irwin_id": "994072d2-e154-434a-bb95-6f6c94c40829",
+      "gis_acres": 10396.8,
+      "area_ha": 4207.4,
+      "distance_km": 46.97
     },
     {
       "year": 2019,
       "name": "SADDLE RIDGE",
+      "irwin_id": null,
       "gis_acres": 8799.3,
-      "area_ha": 3561.0
-    },
-    {
-      "year": 2018,
-      "name": "HILL",
-      "gis_acres": 8000.0,
-      "area_ha": 3237.5
+      "area_ha": 3561.0,
+      "distance_km": 24.68
     },
     {
       "year": 2025,
       "name": "CANYON",
-      "gis_acres": 5370.0,
-      "area_ha": 2173.2
-    },
-    {
-      "year": 2019,
-      "name": "LAC-326166",
-      "gis_acres": 4586.2,
-      "area_ha": 1856.0
+      "irwin_id": "66be6702-3f5f-463c-b0e8-6d8bea38eec4",
+      "gis_acres": 5367.7,
+      "area_ha": 2172.2,
+      "distance_km": 45.63
     },
     {
       "year": 2019,
       "name": "TICK",
+      "irwin_id": null,
       "gis_acres": 4581.7,
-      "area_ha": 1854.2
+      "area_ha": 1854.2,
+      "distance_km": 43.1
     },
     {
-      "year": 2025,
-      "name": "KENNETH",
-      "gis_acres": 1000.0,
-      "area_ha": 404.7
+      "year": 2018,
+      "name": "HILL",
+      "irwin_id": "cc9b4ad2-bb8d-4a88-97e8-f3329acf80ee",
+      "gis_acres": 4310.1,
+      "area_ha": 1744.2,
+      "distance_km": 39.03
     },
     {
-      "year": 2025,
-      "name": "HURST",
-      "gis_acres": 850.0,
-      "area_ha": 344.0
+      "year": 2024,
+      "name": "FRANKLIN",
+      "irwin_id": "e3ecf651-9999-4283-b6c5-21846d041273",
+      "gis_acres": 4123.7,
+      "area_ha": 1668.8,
+      "distance_km": 10.82
     },
     {
-      "year": 2025,
-      "name": "HURST (2025-CALFD-003294)",
-      "gis_acres": 771.0,
-      "area_ha": 312.0
+      "year": 2018,
+      "name": "CHARLIE",
+      "irwin_id": "1edbe08a-0f18-4ab3-be59-d00efe8f9dd8",
+      "gis_acres": 3350.5,
+      "area_ha": 1355.9,
+      "distance_km": 48.46
+    },
+    {
+      "year": 2020,
+      "name": "HOLSER",
+      "irwin_id": "6072a4cb-f525-4d19-87cc-6bda2e4fcb1d",
+      "gis_acres": 2188.6,
+      "area_ha": 885.7,
+      "distance_km": 46.16
     },
     {
       "year": 2019,
-      "name": "GETTY",
-      "gis_acres": 745.2,
-      "area_ha": 301.6
+      "name": "EASY",
+      "irwin_id": "fc96a780-3096-487f-97eb-69d6cb7dc33e",
+      "gis_acres": 1806.2,
+      "area_ha": 731.0,
+      "distance_km": 33.49
+    },
+    {
+      "year": 2020,
+      "name": "SOLEDAD",
+      "irwin_id": "44797d81-7f12-447f-9d0e-b9ab3ebe8d6c",
+      "gis_acres": 1525.5,
+      "area_ha": 617.4,
+      "distance_km": 46.44
     }
   ],
   "query_errors": [],
-  "_retrieved_utc": "2026-12-25T03:04:18Z"
+  "_retrieved_utc": "2026-12-25T13:22:31Z"
 }

@@ -1,7 +1,7 @@
 {
   "protocol_version": "SW4_PROSPECTIVE_2027_V1.0",
-  "generated_utc": "2026-12-25T12:47:42Z",
-  "disclaimer": "Pre-registered conditional hazard-evacuation model scenario grounded in real 2016-2026 ERA5 meteorology, 30 m Copernicus DEM, real OSM road topology, and real demographics (with KOSIS pending flags where noted). Does not predict exact 2027 ignition dates or claim lives saved.",
+  "generated_utc": "2026-12-25T13:35:53Z",
+  "disclaimer": "Pre-registered conditional hazard-evacuation model scenario grounded in real 2016-2026 ERA5 meteorology, 30 m Copernicus DEM, real OSM road topology, and real demographics (with KOSIS pending flags where noted). Does not predict exact 2027 ignition dates or claim real-world fatality reductions.",
   "basin_id": "us_ca_orange_silverado",
   "country": "US",
   "region": "California (Orange County Foothills)",
@@ -23,14 +23,14 @@
     "country": "US",
     "region": "California (Orange County Foothills)",
     "display_name": "Orange County / Irvine-Lake Forest Santa Ana Foothills (CA)",
-    "risk_score_0_100": 49.59,
-    "p_severe_evac_2027": 0.449,
+    "risk_score_0_100": 50.85,
+    "p_severe_evac_2027": 0.4756,
     "rank_within_country": 6,
     "rank_overall": 12,
     "pillar_scores": {
       "dryness": 0.4264,
       "wind": 0.4297,
-      "history": 0.855,
+      "history": 0.9391,
       "terrain_fuel": 0.3733,
       "evac_exposure": 0.4882
     },
@@ -134,19 +134,19 @@
       }
     },
     "history": {
-      "source": "NIFC Operational Data Archives (2018, 2019, 2022-2025) ArcGIS REST",
+      "source": "CAL FIRE FRAP California_Historic_Fire_Perimeters (2018-2025) ArcGIS REST",
       "radius_km": 50.0,
-      "years_covered": "2018-2025 (NIFC REST)",
-      "n_incidents_or_clusters": 33,
-      "cumulative_area_ha_or_frp_mw": 8320.6,
+      "years_covered": "2018-2025 (CAL FIRE FRAP)",
+      "n_incidents_or_clusters": 50,
+      "cumulative_area_ha_or_frp_mw": 37653.6,
       "nearest_event_km": 0.0,
       "history_metric_type": "nifc_perimeters",
       "notable_events": [
-        "EATON (2025, 5674 ha)",
-        "MARK CAMPBELL @ 5/7/2018 (2018, 1200 ha)",
-        "JUNIPER (2025, 276 ha)",
-        "JIM (2022, 224 ha)",
-        "PYRITE (2025, 223 ha)"
+        "AIRPORT (2024, 9521 ha)",
+        "HOLY (2018, 9318 ha)",
+        "BLUE RIDGE (2020, 5542 ha)",
+        "SILVERADO (2020, 5046 ha)",
+        "BOND (2020, 2704 ha)"
       ]
     },
     "terrain_fuel": {
@@ -231,7 +231,7 @@
     "c4_amr_s3_peak_queue_veh": 85565.69,
     "c4_amr_s4_peak_queue_veh": 85565.69,
     "glift_common_cause_stranding_alerts": 78,
-    "wall_s": 342.87
+    "wall_s": 335.18
   },
   "escape_margin_regimes": {
     "n_feasible_origins": 78,
@@ -258,27 +258,27 @@
       "road_name": "San Joaquin Hills Transportation Corridor (CA 73 Toll)",
       "road_class": "motorway",
       "osm_way_ids": [
-        29411708,
-        29482481,
-        31482876,
-        31482886,
-        31482901,
-        31482903,
+        971646987,
         31483014,
-        31483016
+        32263574,
+        29411708
       ],
       "graph_edge_ids": [
-        98,
-        130,
-        131,
-        132,
-        133,
-        134,
-        136,
-        137
+        2151,
+        137,
+        138,
+        139,
+        140,
+        141,
+        165,
+        98
       ],
-      "lat": 33.592519,
-      "lon": -117.759737,
+      "contracted_edge_ids": [
+        266,
+        3901
+      ],
+      "lat": 33.628403,
+      "lon": -117.8347,
       "edge_capacity_vps": 1.65,
       "edge_capacity_vph": 5940.0,
       "cut_capacity_veh": 19404.0,
@@ -294,27 +294,35 @@
       "road_name": "South Tustin Street",
       "road_class": "primary",
       "osm_way_ids": [
-        34580286,
-        54150479,
-        54150480,
-        54150488,
         61960835,
-        61960857,
-        406319793,
-        406319794
+        763527986,
+        406319803,
+        406320411,
+        406319800,
+        406319795,
+        406319794,
+        406319798
       ],
       "graph_edge_ids": [
-        10809,
-        10886,
-        10887,
-        10888,
-        10896,
-        11021,
+        18412,
+        16144,
+        16148,
+        16140,
+        16131,
+        16129,
+        16137,
+        19499,
         11022,
-        11024
+        16142,
+        16138,
+        19923
       ],
-      "lat": 33.780386,
-      "lon": -117.835748,
+      "contracted_edge_ids": [
+        6523,
+        6522
+      ],
+      "lat": 33.784717,
+      "lon": -117.83574,
       "edge_capacity_vps": 0.9,
       "edge_capacity_vph": 3240.0,
       "cut_capacity_veh": 18360.0,
@@ -330,27 +338,16 @@
       "road_name": "Costa Mesa Freeway (CA 55)",
       "road_class": "motorway",
       "osm_way_ids": [
-        4922651,
-        4987263,
-        4987265,
-        30028079,
-        30028082,
-        30028182,
-        30028184,
-        30028186
+        932394687
       ],
       "graph_edge_ids": [
-        10383,
-        10386,
-        10387,
-        10632,
-        10633,
-        10637,
-        10638,
-        10639
+        18984
       ],
-      "lat": 33.724612,
-      "lon": -117.836101,
+      "contracted_edge_ids": [
+        2598
+      ],
+      "lat": 33.693341,
+      "lon": -117.866824,
       "edge_capacity_vps": 1.65,
       "edge_capacity_vph": 5940.0,
       "cut_capacity_veh": 18216.0,
@@ -366,15 +363,24 @@
       "road_name": "Unnamed_motorway_E3951",
       "road_class": "motorway",
       "osm_way_ids": [
-        400274629
+        172357443,
+        401488821,
+        172466266,
+        172357444
       ],
       "graph_edge_ids": [
+        1505,
+        382,
+        309,
+        308
+      ],
+      "contracted_edge_ids": [
         3951
       ],
-      "lat": 33.523391,
-      "lon": -117.666332,
-      "edge_capacity_vps": 0.6,
-      "edge_capacity_vph": 2160.0,
+      "lat": 33.632326,
+      "lon": -117.843557,
+      "edge_capacity_vps": 1.65,
+      "edge_capacity_vph": 5940.0,
       "cut_capacity_veh": 18216.0,
       "cut_share": 0.1346,
       "n_cut_arcs": 46,
@@ -388,27 +394,33 @@
       "road_name": "Santa Ana Freeway (I 5)",
       "road_class": "motorway",
       "osm_way_ids": [
-        23713195,
-        29198043,
-        30086003,
-        30086014,
-        30086015,
-        30086035,
-        30086036,
-        30086037
+        759939614,
+        1359842901,
+        32144340,
+        1359280571,
+        32150696,
+        32150697,
+        838986364,
+        1343729040
       ],
       "graph_edge_ids": [
-        2790,
-        2791,
-        3088,
-        3089,
-        3090,
-        8085,
-        8086,
-        8094
+        18097,
+        19880,
+        10715,
+        19872,
+        10737,
+        10738,
+        18741,
+        19783
       ],
-      "lat": 33.731756,
-      "lon": -117.812982,
+      "contracted_edge_ids": [
+        2442,
+        5546,
+        5552,
+        6993
+      ],
+      "lat": 33.757409,
+      "lon": -117.858081,
       "edge_capacity_vps": 1.65,
       "edge_capacity_vph": 5940.0,
       "cut_capacity_veh": 17424.0,
@@ -424,29 +436,35 @@
       "road_name": "La Paz Road",
       "road_class": "secondary",
       "osm_way_ids": [
-        13337947,
-        60923749,
-        62623867,
-        65288855,
-        70330999,
-        102368486,
-        172348287,
-        172348288
+        758691607,
+        290450470,
+        746069654,
+        746069658,
+        1356170921,
+        761155362,
+        400289937,
+        400289939
       ],
       "graph_edge_ids": [
-        2475,
-        2476,
-        2869,
-        2920,
-        3015,
-        3016,
-        3030,
-        3049
+        3398,
+        7792,
+        7794,
+        8470,
+        7859,
+        7860,
+        7968,
+        4050,
+        4052,
+        4047
       ],
-      "lat": 33.591179,
-      "lon": -117.685357,
-      "edge_capacity_vps": 0.9,
-      "edge_capacity_vph": 3240.0,
+      "contracted_edge_ids": [
+        5050,
+        4436
+      ],
+      "lat": 33.552985,
+      "lon": -117.707838,
+      "edge_capacity_vps": 0.6,
+      "edge_capacity_vph": 2160.0,
       "cut_capacity_veh": 11376.0,
       "cut_share": 0.084,
       "n_cut_arcs": 79,
@@ -460,29 +478,22 @@
       "road_name": "Marguerite Parkway",
       "road_class": "secondary",
       "osm_way_ids": [
-        60237547,
-        70331006,
-        102369342,
-        102369344,
-        102369345,
-        220687251,
-        220807836,
-        221299355
+        290057808,
+        989831258,
+        400867920
       ],
       "graph_edge_ids": [
-        2800,
-        2801,
-        3031,
-        3032,
-        3051,
-        3052,
-        3053,
-        3054
+        3345,
+        8186,
+        4727
       ],
-      "lat": 33.599915,
-      "lon": -117.656989,
-      "edge_capacity_vps": 0.9,
-      "edge_capacity_vph": 3240.0,
+      "contracted_edge_ids": [
+        4531
+      ],
+      "lat": 33.546398,
+      "lon": -117.671398,
+      "edge_capacity_vps": 0.6,
+      "edge_capacity_vph": 2160.0,
       "cut_capacity_veh": 7200.0,
       "cut_share": 0.0532,
       "n_cut_arcs": 50,
@@ -496,23 +507,16 @@
       "road_name": "Junipero Serra Road",
       "road_class": "secondary",
       "osm_way_ids": [
-        70107371,
-        400274502,
-        400274504,
         405179760
       ],
       "graph_edge_ids": [
-        3026,
-        3027,
-        3920,
-        3921,
-        3922,
-        3923,
-        6687,
-        6688
+        6687
       ],
-      "lat": 33.52032,
-      "lon": -117.666449,
+      "contracted_edge_ids": [
+        864
+      ],
+      "lat": 33.5205,
+      "lon": -117.66586,
       "edge_capacity_vps": 0.6,
       "edge_capacity_vph": 2160.0,
       "cut_capacity_veh": 6624.0,
@@ -528,27 +532,16 @@
       "road_name": "Landmark",
       "road_class": "tertiary",
       "osm_way_ids": [
-        98843638,
-        98843639,
-        405548171,
-        405548172,
-        405548173,
-        405548174,
-        405548175,
-        405548177
+        98843639
       ],
       "graph_edge_ids": [
-        23566,
-        23567,
-        23872,
-        23873,
-        23874,
-        23875,
-        23876,
-        23877
+        23567
+      ],
+      "contracted_edge_ids": [
+        3542
       ],
       "lat": 33.697367,
-      "lon": -117.743842,
+      "lon": -117.743762,
       "edge_capacity_vps": 0.34,
       "edge_capacity_vph": 1224.0,
       "cut_capacity_veh": 3100.8,
@@ -564,27 +557,22 @@
       "road_name": "Jeffrey Road",
       "road_class": "primary",
       "osm_way_ids": [
-        60418169,
-        60418435,
-        60419117,
-        99272234,
-        108067905,
-        108188169,
-        108188171,
-        110839243
+        760437021,
+        405540385,
+        405540393,
+        405540354
       ],
       "graph_edge_ids": [
-        8850,
-        8852,
-        8914,
-        9200,
-        9201,
-        9202,
-        9203,
-        9204
+        14747,
+        14750,
+        18180,
+        14728
       ],
-      "lat": 33.688282,
-      "lon": -117.769967,
+      "contracted_edge_ids": [
+        6263
+      ],
+      "lat": 33.694539,
+      "lon": -117.763958,
       "edge_capacity_vps": 0.9,
       "edge_capacity_vph": 3240.0,
       "cut_capacity_veh": 2376.0,
@@ -620,7 +608,7 @@
         "min_rescue_margin_min": 1.75,
         "van_entrapments": 0,
         "independent_cert_ok": true,
-        "solve_wall_s": 3.835
+        "solve_wall_s": 3.63
       },
       "F_4": {
         "n_vans": 4,
@@ -634,7 +622,7 @@
         "min_rescue_margin_min": 4.22,
         "van_entrapments": 0,
         "independent_cert_ok": true,
-        "solve_wall_s": 4.9
+        "solve_wall_s": 4.71
       },
       "F_8": {
         "n_vans": 8,
@@ -648,7 +636,7 @@
         "min_rescue_margin_min": 1.42,
         "van_entrapments": 0,
         "independent_cert_ok": true,
-        "solve_wall_s": 7.28
+        "solve_wall_s": 7.017
       }
     },
     "pnr_abort_safety_F4": {

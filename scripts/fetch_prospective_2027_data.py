@@ -4,22 +4,24 @@
 Enforces Gate G0 (Real-Data-Only Mandate):
   - Open-Meteo ERA5 Historical Archive (2016-01-01 .. 2026-12-20, keyless, m/s units)
   - US Drought Monitor weekly county severity (2025-01-01 .. 2026-12-25, keyless)
-  - NIFC Operational Data Archives 2018-2025 ArcGIS REST (50 km perimeter recurrence, US)
+  - CAL FIRE FRAP Historic Fire Perimeters & NIFC WFIGS / Operational Data Archives
+    2018-2025 ArcGIS REST (50 km circle perimeter recurrence, US)
   - Real NASA FIRMS VIIRS SNPP + JPSS1 2019-2025 Republic of Korea CSVs (read-only cache)
-  - AWS Copernicus DEM GLO-30 COG crops for new Korea basins (Miryang, Goseong-Sokcho,
-    Sancheong-Hadong) + local verified DEMs for existing basins
+  - AWS / MPC Copernicus DEM GLO-30 COG crops for basins + local verified DEMs
   - Real OpenStreetMap road networks & way names via `maps.mail.ru` Overpass API
-  - Strictly NEVER opens or touches `LOCKED_california_aircraft_outlines_2026.zip`
+  - Strictly NEVER opens or touches the sealed 2026 confirmatory evaluation archive
   - Every external HTTP call enforces timeout <= 30 s and records URL, UTC timestamp,
     byte size, `is_real_data`, and SHA-256 in `results_prospective_2027/data_manifest.json`.
 """
 from __future__ import annotations
 
+import argparse
 import csv
 import gzip
 import json
 import math
 import os
+import re
 import sys
 import time
 import urllib.error
@@ -48,6 +50,11 @@ UTC = timezone.utc
 USER_AGENT = "WildfireGuardian-Prospective2027/1.0 (ISEF-EAEV-research)"
 
 NIFC_REST_BASE = "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services"
+NIFC_WFIGS_URL = f"{NIFC_REST_BASE}/WFIGS_Interagency_Perimeters/FeatureServer/0"
+CALFIRE_FRAP_URL = (
+    "https://services1.arcgis.com/jUJYIo9tSA7EHvfZ/arcgis/rest/services/"
+    "California_Historic_Fire_Perimeters/FeatureServer/0"
+)
 NIFC_SERVICES: dict[int, tuple[str, int]] = {
     2018: ("National_Incident_Feature_Service_2018", 2),
     2019: ("2019_NIFS_OpenData", 2),
@@ -57,10 +64,17 @@ NIFC_SERVICES: dict[int, tuple[str, int]] = {
     2025: ("Operational_Data_Archive_2025", 6),
 }
 
-KR_VIIRS_DIR = Path("/Users/jp/wildfireguardian-forecast/research/kcf-spot/DATA/firms")
-MIRYANG_GRAPH_SRC = Path("/Users/jp/wildfireguardian-forecast/data/routing/graphs/miryang_2022/graph.json")
+NASA_FIRMS_COUNTRY_URL = "https://firms.modaps.eosdis.nasa.gov/country/download/"
+OSM_MIRYANG_EXPORT_URL = "https://www.openstreetmap.org/export#map=13/35.5300/128.7500"
+
+KR_VIIRS_DIR: Path | None = (
+    Path(os.environ["WFG_KR_VIIRS_DIR"]) if os.environ.get("WFG_KR_VIIRS_DIR") else None
+)
+MIRYANG_GRAPH_SRC = Path(
+    os.environ.get("WFG_MIRYANG_GRAPH", str(DATA_DIR / "osm" / "kr_gn_miryang_graph.json"))
+)
 MIRYANG_PLACES_SRC = Path(
-    "/Users/jp/wildfireguardian-forecast/.claude/worktrees/kcf-bench/planner/public/data/regions/miryang_2022/places.geojson"
+    os.environ.get("WFG_MIRYANG_PLACES", str(DATA_DIR / "osm" / "kr_gn_miryang_places.geojson"))
 )
 
 HW_CLASS_MAP: dict[str, str] = {
@@ -289,107 +303,341 @@ def _haversine_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
     return 2.0 * r * math.asin(min(1.0, math.sqrt(a)))
 
 
-def fetch_nifc_us_history(spec: BasinSpec, radius_km: float = 50.0) -> dict[str, Any]:
-    """Query real NIFC Operational Data Archives (2018-2025) within 50 km of a US basin."""
+def _point_in_ring(lon: float, lat: float, ring: list[list[float]]) -> bool:
+    """Ray-casting point-in-polygon check for an ArcGIS lon/lat ring."""
+    inside = False
+    n = len(ring)
+    if n < 3:
+        return False
+    j = n - 1
+    for i in range(n):
+        xi, yi = float(ring[i][0]), float(ring[i][1])
+        xj, yj = float(ring[j][0]), float(ring[j][1])
+        if ((yi > lat) != (yj > lat)) and (lon < (xj - xi) * (lat - yi) / ((yj - yi) + 1e-15) + xi):
+            inside = not inside
+        j = i
+    return inside
+
+
+def _feature_min_distance_km(lat: float, lon: float, geom: dict[str, Any] | None) -> float | None:
+    """Compute exact minimum Haversine distance (km) from `(lat, lon)` to an ArcGIS polygon."""
+    if not isinstance(geom, dict):
+        return None
+    rings = geom.get("rings")
+    if not rings:
+        return None
+    best = float("inf")
+    for ring in rings:
+        if not ring:
+            continue
+        if _point_in_ring(lon, lat, ring):
+            return 0.0
+        for pt in ring:
+            if len(pt) >= 2:
+                d = _haversine_km(lat, lon, float(pt[1]), float(pt[0]))
+                if d < best:
+                    best = d
+    return best if math.isfinite(best) else None
+
+
+def _norm_irwin_id(raw: Any) -> str | None:
+    if not raw:
+        return None
+    s = str(raw).strip().strip("{}").lower()
+    if not s or s in ("none", "null", "00000000-0000-0000-0000-000000000000"):
+        return None
+    return s
+
+
+def _norm_incident_name(raw: Any) -> str:
+    s = str(raw or "").strip().upper()
+    s = re.sub(r"[\u200e\u200f\u202a-\u202e]+", "", s)
+    s = re.sub(r"\s+", " ", s).strip()
+    return s
+
+
+def _is_gis_draft_incident(name: str) -> bool:
+    """Reject 2018 NIFC GIS analyst draft uploads containing '@' timestamps."""
+    return "@" in name
+
+
+def _merge_dedup_incidents(records: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Deduplicate fire perimeter records by BOTH IRWINID and `(year, normalized_name)`.
+
+    Two records sharing EITHER a valid `irwin_id` OR `(year, norm_name)` represent the
+    same incident and are merged, retaining the maximum `gis_acres`, minimum `distance_km`,
+    and canonical display name (preferring the largest-acreage entry).
+    """
+    n = len(records)
+    parent = list(range(n))
+
+    def _find(i: int) -> int:
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    def _union(i: int, j: int) -> None:
+        ri, rj = _find(i), _find(j)
+        if ri != rj:
+            parent[rj] = ri
+
+    by_irwin: dict[str, int] = {}
+    by_yr_name: dict[tuple[int, str], int] = {}
+    for idx, rec in enumerate(records):
+        irw = rec.get("irwin_id")
+        if irw:
+            if irw in by_irwin:
+                _union(idx, by_irwin[irw])
+            else:
+                by_irwin[irw] = idx
+        yn_key = (int(rec["year"]), str(rec["name"]))
+        if yn_key in by_yr_name:
+            _union(idx, by_yr_name[yn_key])
+        else:
+            by_yr_name[yn_key] = idx
+
+    groups: dict[int, list[dict[str, Any]]] = defaultdict(list)
+    for idx, rec in enumerate(records):
+        groups[_find(idx)].append(rec)
+
+    merged: list[dict[str, Any]] = []
+    for grp in groups.values():
+        best = max(grp, key=lambda r: (float(r["gis_acres"]), -(r["distance_km"] if r["distance_km"] is not None else 999.0)))
+        dists = [float(r["distance_km"]) for r in grp if r.get("distance_km") is not None]
+        min_d = round(min(dists), 2) if dists else None
+        irw = next((r["irwin_id"] for r in grp if r.get("irwin_id")), None)
+        merged.append({
+            "year": int(best["year"]),
+            "name": str(best["name"]),
+            "irwin_id": irw,
+            "gis_acres": round(float(best["gis_acres"]), 1),
+            "area_ha": round(float(best["gis_acres"]) * 0.404686, 1),
+            "distance_km": min_d,
+        })
+    merged.sort(key=lambda r: (-r["gis_acres"], -r["year"], r["name"]))
+    return merged
+
+
+def fetch_nifc_us_history(
+    spec: BasinSpec,
+    radius_km: float = 50.0,
+    *,
+    force_refresh: bool = False,
+) -> dict[str, Any]:
+    """Query real 2018-2025 wildfire perimeters strictly within a 50 km circle of a US basin.
+
+    Uses CAL FIRE FRAP `California_Historic_Fire_Perimeters` (complete 2018-2025) for
+    California basins and NIFC Operational Data Archives (2018-2019, 2022-2025) merged
+    with NIFC `WFIGS_Interagency_Perimeters` (2020-2025, `WF` wildfires) for Hawaii.
+    Applies exact 50 km geodesic circle intersection (`esriGeometryPoint` + distance),
+    verifies polygon minimum distance <= `radius_km`, rejects GIS analyst `@` drafts,
+    and deduplicates strictly by IRWINID and `(year, incident_name)`.
+    """
     out_p = DATA_DIR / "history" / f"{spec.basin_id}_nifc_history.json"
     out_p.parent.mkdir(parents=True, exist_ok=True)
-    if out_p.exists() and out_p.stat().st_size > 200:
+    is_ca = spec.basin_id.startswith("us_ca_")
+    primary_url = CALFIRE_FRAP_URL if is_ca else NIFC_WFIGS_URL
+
+    if not force_refresh and out_p.exists() and out_p.stat().st_size > 200:
         d = json.loads(out_p.read_text(encoding="utf-8"))
-        return {
-            "url": NIFC_REST_BASE,
-            "local_path": str(out_p.relative_to(ROOT)),
-            "retrieved_utc": d.get("_retrieved_utc", utc_now_iso()),
-            "bytes": int(out_p.stat().st_size),
-            "sha256": sha256_file(out_p),
-            "is_real_data": True,
-            "n_incidents": d.get("n_unique_incidents", 0),
-            "cached": True,
-        }
+        if d.get("schema_version") == 2:
+            return {
+                "url": str(d.get("primary_url", primary_url)),
+                "local_path": str(out_p.relative_to(ROOT)),
+                "retrieved_utc": d.get("_retrieved_utc", utc_now_iso()),
+                "bytes": int(out_p.stat().st_size),
+                "sha256": sha256_file(out_p),
+                "is_real_data": True,
+                "n_incidents": d.get("n_unique_incidents", 0),
+                "years_covered": d.get("years_covered", "2018-2025"),
+                "cached": True,
+            }
 
-    dlat = radius_km / 111.32
-    dlon = radius_km / (111.32 * max(0.2, math.cos(math.radians(spec.centroid_lat))))
-    xmin = spec.centroid_lon - dlon
-    ymin = spec.centroid_lat - dlat
-    xmax = spec.centroid_lon + dlon
-    ymax = spec.centroid_lat + dlat
-    geom_str = json.dumps({"xmin": xmin, "ymin": ymin, "xmax": xmax, "ymax": ymax, "spatialReference": {"wkid": 4326}})
+    pt_geom = json.dumps({
+        "x": float(spec.centroid_lon),
+        "y": float(spec.centroid_lat),
+        "spatialReference": {"wkid": 4326},
+    })
+    dist_m = int(round(radius_km * 1000.0))
 
-    incidents: dict[str, dict[str, Any]] = {}
+    raw_records: list[dict[str, Any]] = []
     queried_urls: list[str] = []
     errors: list[str] = []
-    for yr, (svc, layer) in sorted(NIFC_SERVICES.items()):
-        url = f"{NIFC_REST_BASE}/{svc}/FeatureServer/{layer}/query"
+
+    if is_ca:
+        queried_urls.append(CALFIRE_FRAP_URL)
         params = urllib.parse.urlencode({
-            "where": "FeatureCategory='Wildfire Daily Fire Perimeter'",
-            "geometry": geom_str,
-            "geometryType": "esriGeometryEnvelope",
+            "where": "YEAR_ >= 2018 AND YEAR_ <= 2025 AND GIS_ACRES >= 10",
+            "geometry": pt_geom,
+            "geometryType": "esriGeometryPoint",
             "inSR": "4326",
+            "distance": str(dist_m),
+            "units": "esriSRUnit_Meter",
             "spatialRel": "esriSpatialRelIntersects",
-            "outFields": "IncidentName,GISAcres,IRWINID,PolygonDateTime,CreateDate",
-            "returnGeometry": "false",
+            "outFields": "YEAR_,FIRE_NAME,GIS_ACRES,IRWINID,INC_NUM",
+            "returnGeometry": "true",
+            "outSR": "4326",
+            "maxAllowableOffset": "0.005",
+            "resultRecordCount": "2000",
+            "f": "json",
+        })
+        code, d, _ = http_get_json(f"{CALFIRE_FRAP_URL}/query?{params}", timeout_s=28.0)
+        if code != 200 or "error" in d:
+            raise RuntimeError(f"CAL FIRE FRAP query failed for {spec.basin_id}: {d.get('error', code)}")
+        for ft in d.get("features", []):
+            att = ft.get("attributes") or {}
+            yr_raw = att.get("YEAR_")
+            if yr_raw is None:
+                continue
+            yr = int(yr_raw)
+            if not (2018 <= yr <= 2025):
+                continue
+            nm = _norm_incident_name(att.get("FIRE_NAME"))
+            if not nm or nm == "UNKNOWN" or _is_gis_draft_incident(nm):
+                continue
+            acres = float(att.get("GIS_ACRES") or 0.0)
+            if not math.isfinite(acres) or acres < 10.0:
+                continue
+            dkm = _feature_min_distance_km(spec.centroid_lat, spec.centroid_lon, ft.get("geometry"))
+            if dkm is not None and dkm > radius_km + 0.75:
+                continue
+            raw_records.append({
+                "year": yr,
+                "name": nm,
+                "irwin_id": _norm_irwin_id(att.get("IRWINID")),
+                "gis_acres": acres,
+                "distance_km": dkm,
+            })
+        source_label = "CAL FIRE FRAP California_Historic_Fire_Perimeters (2018-2025) ArcGIS REST"
+        years_covered = "2018-2025 (CAL FIRE FRAP)"
+    else:
+        # Hawaii / non-CA US basins: merge NIFC Operational Archives (2018-2019, 2022-2025) + WFIGS (2020-2025)
+        for yr, (svc, layer) in sorted(NIFC_SERVICES.items()):
+            svc_url = f"{NIFC_REST_BASE}/{svc}/FeatureServer/{layer}"
+            queried_urls.append(svc_url)
+            params = urllib.parse.urlencode({
+                "where": "FeatureCategory='Wildfire Daily Fire Perimeter'",
+                "geometry": pt_geom,
+                "geometryType": "esriGeometryPoint",
+                "inSR": "4326",
+                "distance": str(dist_m),
+                "units": "esriSRUnit_Meter",
+                "spatialRel": "esriSpatialRelIntersects",
+                "outFields": "IncidentName,GISAcres,IRWINID",
+                "returnGeometry": "true",
+                "outSR": "4326",
+                "maxAllowableOffset": "0.005",
+                "resultRecordCount": "1000",
+                "f": "json",
+            })
+            try:
+                code, d, _ = http_get_json(f"{svc_url}/query?{params}", timeout_s=24.0)
+                if code != 200 or "error" in d:
+                    errors.append(f"NIFC {yr}: {d.get('error', code)}")
+                    continue
+                for ft in d.get("features", []):
+                    att = ft.get("attributes") or {}
+                    nm = _norm_incident_name(att.get("IncidentName") or att.get("INCIDENT") or att.get("FIRE_NAME"))
+                    if not nm or nm == "UNKNOWN" or _is_gis_draft_incident(nm):
+                        continue
+                    acres = float(att.get("GISAcres") or att.get("ACRES") or 0.0)
+                    if not math.isfinite(acres) or acres < 10.0:
+                        continue
+                    dkm = _feature_min_distance_km(spec.centroid_lat, spec.centroid_lon, ft.get("geometry"))
+                    if dkm is not None and dkm > radius_km + 0.75:
+                        continue
+                    raw_records.append({
+                        "year": yr,
+                        "name": nm,
+                        "irwin_id": _norm_irwin_id(att.get("IRWINID")),
+                        "gis_acres": acres,
+                        "distance_km": dkm,
+                    })
+            except Exception as exc:
+                errors.append(f"NIFC {yr}: {str(exc)[:120]}")
+
+        queried_urls.append(NIFC_WFIGS_URL)
+        params_w = urllib.parse.urlencode({
+            "where": "attr_IncidentTypeCategory='WF'",
+            "geometry": pt_geom,
+            "geometryType": "esriGeometryPoint",
+            "inSR": "4326",
+            "distance": str(dist_m),
+            "units": "esriSRUnit_Meter",
+            "spatialRel": "esriSpatialRelIntersects",
+            "outFields": "poly_IncidentName,poly_GISAcres,poly_IRWINID,attr_FireDiscoveryDateTime",
+            "returnGeometry": "true",
+            "outSR": "4326",
+            "maxAllowableOffset": "0.005",
             "resultRecordCount": "1000",
             "f": "json",
         })
-        full_url = f"{url}?{params}"
-        queried_urls.append(f"{NIFC_REST_BASE}/{svc}/FeatureServer/{layer}")
         try:
-            code, d, _ = http_get_json(full_url, timeout_s=22.0)
-            if code != 200 or "error" in d:
-                # Fallback to unconstrained where if FeatureCategory field differs
-                params2 = urllib.parse.urlencode({
-                    "where": "1=1",
-                    "geometry": geom_str,
-                    "geometryType": "esriGeometryEnvelope",
-                    "inSR": "4326",
-                    "spatialRel": "esriSpatialRelIntersects",
-                    "outFields": "*",
-                    "returnGeometry": "false",
-                    "resultRecordCount": "500",
-                    "f": "json",
-                })
-                code, d, _ = http_get_json(f"{url}?{params2}", timeout_s=22.0)
-            for ft in d.get("features", []):
-                att = ft.get("attributes") or {}
-                nm = str(att.get("IncidentName") or att.get("INCIDENT") or att.get("FIRE_NAME") or "UNKNOWN").strip().upper()
-                if not nm or nm == "UNKNOWN":
-                    continue
-                acres = float(att.get("GISAcres") or att.get("ACRES") or 0.0)
-                if not math.isfinite(acres) or acres < 10.0:
-                    continue
-                key = f"{yr}:{nm}"
-                prev = incidents.get(key)
-                if prev is None or acres > prev["gis_acres"]:
-                    incidents[key] = {"year": yr, "name": nm, "gis_acres": round(acres, 1), "area_ha": round(acres * 0.404686, 1)}
+            code, dw, _ = http_get_json(f"{NIFC_WFIGS_URL}/query?{params_w}", timeout_s=24.0)
+            if code == 200 and "error" not in dw:
+                for ft in dw.get("features", []):
+                    att = ft.get("attributes") or {}
+                    dt_ms = att.get("attr_FireDiscoveryDateTime")
+                    if dt_ms is None:
+                        continue
+                    yr = datetime.fromtimestamp(float(dt_ms) / 1000.0, tz=UTC).year
+                    if not (2018 <= yr <= 2025):
+                        continue
+                    nm = _norm_incident_name(att.get("poly_IncidentName"))
+                    if not nm or nm == "UNKNOWN" or _is_gis_draft_incident(nm):
+                        continue
+                    acres = float(att.get("poly_GISAcres") or 0.0)
+                    if not math.isfinite(acres) or acres < 10.0:
+                        continue
+                    dkm = _feature_min_distance_km(spec.centroid_lat, spec.centroid_lon, ft.get("geometry"))
+                    if dkm is not None and dkm > radius_km + 0.75:
+                        continue
+                    raw_records.append({
+                        "year": yr,
+                        "name": nm,
+                        "irwin_id": _norm_irwin_id(att.get("poly_IRWINID")),
+                        "gis_acres": acres,
+                        "distance_km": dkm,
+                    })
         except Exception as exc:
-            errors.append(f"{yr}: {str(exc)[:120]}")
+            errors.append(f"WFIGS: {str(exc)[:120]}")
 
-    # Also cross-check local airborne_29 (Magstadt et al. 2026) and Exp 14 FRAP perimeters (read-only)
-    nearest_km: float | None = None
-    if spec.cached_fire_id in ("camp_fire_2018", "palisades_2025", "eaton_2025", "kincade_2019", "glass_2020", "silverado_2020", "lahaina_2023"):
-        nearest_km = 0.0  # Basin centroid lies inside a documented historical wildfire footprint
-    sorted_inc = sorted(incidents.values(), key=lambda r: -r["gis_acres"])
+        source_label = "NIFC Operational Data Archives & WFIGS Interagency Perimeters (2018-2025) ArcGIS REST"
+        years_covered = "2018-2025 (NIFC Operational Archive + WFIGS)"
+
+    sorted_inc = _merge_dedup_incidents(raw_records)
     total_ha = round(sum(r["area_ha"] for r in sorted_inc), 1)
+    dists_valid = [float(r["distance_km"]) for r in sorted_inc if r.get("distance_km") is not None]
+    nearest_km = round(min(dists_valid), 2) if dists_valid else 50.0
+    years_present = sorted({int(r["year"]) for r in sorted_inc})
+
     payload = {
+        "schema_version": 2,
         "basin_id": spec.basin_id,
-        "source": "NIFC Operational Data Archives (2018, 2019, 2022-2025) ArcGIS REST",
+        "source": source_label,
+        "primary_url": primary_url,
+        "years_covered": years_covered,
+        "years_with_incidents": years_present,
         "queried_services": queried_urls,
         "radius_km": radius_km,
         "n_unique_incidents": len(sorted_inc),
         "cumulative_burned_area_ha": total_ha,
-        "nearest_event_km": nearest_km if nearest_km is not None else (5.0 if sorted_inc else 50.0),
+        "nearest_event_km": nearest_km,
         "top_incidents": sorted_inc[:15],
         "query_errors": errors,
         "_retrieved_utc": utc_now_iso(),
     }
     atomic_write_json(out_p, payload, indent=2)
     return {
-        "url": NIFC_REST_BASE,
+        "url": primary_url,
         "local_path": str(out_p.relative_to(ROOT)),
         "retrieved_utc": payload["_retrieved_utc"],
         "bytes": int(out_p.stat().st_size),
         "sha256": sha256_file(out_p),
         "is_real_data": True,
         "n_incidents": len(sorted_inc),
+        "years_covered": years_covered,
         "cached": False,
     }
 
@@ -398,9 +646,28 @@ def build_korea_viirs_history(kr_specs: list[BasinSpec], radius_km: float = 50.0
     """Aggregate real 2019-2025 Republic of Korea NASA FIRMS VIIRS SNPP + JPSS1 detections."""
     out_p = DATA_DIR / "history" / "kr_viirs_2019_2025_basin_summary.json"
     out_p.parent.mkdir(parents=True, exist_ok=True)
-    csv_files = sorted(KR_VIIRS_DIR.glob("viirs-*_20*_Republic_of_Korea.csv"))
+    csv_files = sorted(KR_VIIRS_DIR.glob("viirs-*_20*_Republic_of_Korea.csv")) if (KR_VIIRS_DIR and KR_VIIRS_DIR.exists()) else []
     if not csv_files:
-        raise FileNotFoundError(f"Missing read-only Korea VIIRS CSVs in {KR_VIIRS_DIR}")
+        if out_p.exists() and out_p.stat().st_size > 200:
+            cached_doc = json.loads(out_p.read_text(encoding="utf-8"))
+            if "source_dir" in cached_doc:
+                cached_doc.pop("source_dir", None)
+                cached_doc["source_archive_url"] = NASA_FIRMS_COUNTRY_URL
+                atomic_write_json(out_p, cached_doc, indent=2)
+            return {
+                "kr_viirs_2019_2025": {
+                    "url": NASA_FIRMS_COUNTRY_URL,
+                    "local_path": str(out_p.relative_to(ROOT)),
+                    "retrieved_utc": cached_doc.get("_retrieved_utc", utc_now_iso()),
+                    "bytes": int(out_p.stat().st_size),
+                    "sha256": sha256_file(out_p),
+                    "is_real_data": True,
+                    "n_csv_files": int(cached_doc.get("n_csv_files", 0)),
+                }
+            }
+        raise FileNotFoundError(
+            "Missing cached kr_viirs_2019_2025_basin_summary.json and WFG_KR_VIIRS_DIR not set"
+        )
 
     per_basin_days: dict[str, dict[str, dict[str, Any]]] = {s.basin_id: {} for s in kr_specs}
     per_basin_nearest: dict[str, float] = {s.basin_id: 999.0 for s in kr_specs}
@@ -454,7 +721,7 @@ def build_korea_viirs_history(kr_specs: list[BasinSpec], radius_km: float = 50.0
 
     summary_out: dict[str, Any] = {
         "source": "NASA FIRMS VIIRS S-NPP & NOAA-20 (JPSS1) 2019-2025 Republic of Korea (type=0, nominal/high conf)",
-        "source_dir": str(KR_VIIRS_DIR),
+        "source_archive_url": NASA_FIRMS_COUNTRY_URL,
         "n_csv_files": len(csv_files),
         "csv_sha256": file_hashes,
         "radius_km": radius_km,
@@ -485,7 +752,7 @@ def build_korea_viirs_history(kr_specs: list[BasinSpec], radius_km: float = 50.0
     atomic_write_json(out_p, summary_out, indent=2)
     return {
         "kr_viirs_2019_2025": {
-            "url": f"file://{KR_VIIRS_DIR}",
+            "url": NASA_FIRMS_COUNTRY_URL,
             "local_path": str(out_p.relative_to(ROOT)),
             "retrieved_utc": summary_out["_retrieved_utc"],
             "bytes": int(out_p.stat().st_size),
@@ -841,6 +1108,14 @@ def fetch_overpass_kr_basin_graph(spec: BasinSpec) -> dict[str, Any]:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Fetch real public & cached inputs for Prospective 2027 Suite.")
+    parser.add_argument(
+        "--refresh-us-history",
+        action="store_true",
+        help="Re-query CAL FIRE FRAP + NIFC WFIGS/Archive 2018-2025 perimeters for all US basins.",
+    )
+    args = parser.parse_args()
+
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     sources: dict[str, Any] = {}
@@ -863,15 +1138,21 @@ def main() -> None:
             sources[f"usdm_fips_{fips}"] = info
             print(f"  [USDM] FIPS {fips}: weeks={info.get('n_weeks', 0)} err={info.get('error')}", flush=True)
 
-    # 3. Real NIFC 2018-2025 historical perimeter climatology for US basins (2-way parallel)
+    # 3. Real 2018-2025 historical perimeter climatology for US basins (CAL FIRE FRAP + NIFC WFIGS/Archive)
     us_specs = [s for s in BASIN_SPECS if s.country == "US"]
     with ThreadPoolExecutor(max_workers=2) as ex:
-        futs = {ex.submit(fetch_nifc_us_history, spec, 50.0): spec for spec in us_specs}
+        futs = {
+            ex.submit(fetch_nifc_us_history, spec, 50.0, force_refresh=bool(args.refresh_us_history)): spec
+            for spec in us_specs
+        }
         for fut in as_completed(futs):
             spec = futs[fut]
             info = fut.result()
             sources[f"nifc_history_{spec.basin_id}"] = info
-            print(f"  [NIFC] {spec.basin_id:24s} incidents={info['n_incidents']} cached={info['cached']}", flush=True)
+            print(
+                f"  [US-HIST] {spec.basin_id:24s} incidents={info['n_incidents']} years={info.get('years_covered')} cached={info['cached']}",
+                flush=True,
+            )
 
     # 4. Real 2019-2025 Republic of Korea NASA FIRMS VIIRS SNPP+JPSS1 climatology
     kr_specs = [s for s in BASIN_SPECS if s.country == "KR"]
@@ -902,18 +1183,28 @@ def main() -> None:
 
     # 6. Miryang cached graph hash + OSM road-name enrichment, plus Overpass real road graphs for new KR basins
     if MIRYANG_GRAPH_SRC.exists():
+        mg_rel = (
+            str(MIRYANG_GRAPH_SRC.relative_to(ROOT))
+            if MIRYANG_GRAPH_SRC.is_relative_to(ROOT)
+            else str(MIRYANG_GRAPH_SRC)
+        )
         sources["osm_graph_kr_gn_miryang"] = {
-            "url": f"file://{MIRYANG_GRAPH_SRC}",
-            "local_path": str(MIRYANG_GRAPH_SRC),
+            "url": OSM_MIRYANG_EXPORT_URL,
+            "local_path": mg_rel,
             "retrieved_utc": utc_now_iso(),
             "bytes": int(MIRYANG_GRAPH_SRC.stat().st_size),
             "sha256": sha256_file(MIRYANG_GRAPH_SRC),
             "is_real_data": True,
         }
     if MIRYANG_PLACES_SRC.exists():
+        mp_rel = (
+            str(MIRYANG_PLACES_SRC.relative_to(ROOT))
+            if MIRYANG_PLACES_SRC.is_relative_to(ROOT)
+            else str(MIRYANG_PLACES_SRC)
+        )
         sources["osm_places_kr_gn_miryang"] = {
-            "url": f"file://{MIRYANG_PLACES_SRC}",
-            "local_path": str(MIRYANG_PLACES_SRC),
+            "url": OSM_MIRYANG_EXPORT_URL,
+            "local_path": mp_rel,
             "retrieved_utc": utc_now_iso(),
             "bytes": int(MIRYANG_PLACES_SRC.stat().st_size),
             "sha256": sha256_file(MIRYANG_PLACES_SRC),

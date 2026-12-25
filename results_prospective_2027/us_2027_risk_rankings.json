@@ -1,6 +1,6 @@
 {
   "protocol_version": "SW4_PROSPECTIVE_2027_V1.0",
-  "generated_utc": "2026-12-25T12:53:31Z",
+  "generated_utc": "2026-12-25T13:37:46Z",
   "country": "US",
   "n_basins": 7,
   "rankings": [
@@ -9,14 +9,14 @@
       "country": "US",
       "region": "California (Napa-Sonoma)",
       "display_name": "Napa-Sonoma / Calistoga-St. Helena-Santa Rosa (CA)",
-      "risk_score_0_100": 65.51,
-      "p_severe_evac_2027": 0.7592,
+      "risk_score_0_100": 65.91,
+      "p_severe_evac_2027": 0.7654,
       "rank_within_country": 1,
       "rank_overall": 2,
       "pillar_scores": {
         "dryness": 0.7248,
         "wind": 0.5264,
-        "history": 0.9732,
+        "history": 0.9998,
         "terrain_fuel": 0.4326,
         "evac_exposure": 0.6572
       },
@@ -120,19 +120,19 @@
         }
       },
       "history": {
-        "source": "NIFC Operational Data Archives (2018, 2019, 2022-2025) ArcGIS REST",
+        "source": "CAL FIRE FRAP California_Historic_Fire_Perimeters (2018-2025) ArcGIS REST",
         "radius_km": 50.0,
-        "years_covered": "2018-2025 (NIFC REST)",
-        "n_incidents_or_clusters": 36,
-        "cumulative_area_ha_or_frp_mw": 240971.9,
+        "years_covered": "2018-2025 (CAL FIRE FRAP)",
+        "n_incidents_or_clusters": 46,
+        "cumulative_area_ha_or_frp_mw": 248536.5,
         "nearest_event_km": 0.0,
         "history_metric_type": "nifc_perimeters",
         "notable_events": [
-          "MENDOCINO COMPLEX (2018, 103930 ha)",
-          "KEVIN WICHMAN @ 7/2/2018 (2018, 61187 ha)",
-          "COUNTY (2018, 36537 ha)",
-          "KINCADE (2019, 31465 ha)",
-          "PICKETT (2025, 2764 ha)"
+          "HENNESSEY (2020, 123572 ha)",
+          "COUNTY (2018, 36353 ha)",
+          "KINCADE (2019, 31469 ha)",
+          "GLASS (2020, 27310 ha)",
+          "WALBRIDGE (2020, 22342 ha)"
         ]
       },
       "terrain_fuel": {
@@ -167,14 +167,14 @@
       "country": "US",
       "region": "California (Sierra Foothills)",
       "display_name": "Butte County / Paradise-Magalia Sierra Foothills (CA)",
-      "risk_score_0_100": 64.47,
-      "p_severe_evac_2027": 0.7427,
+      "risk_score_0_100": 65.11,
+      "p_severe_evac_2027": 0.7529,
       "rank_within_country": 2,
-      "rank_overall": 4,
+      "rank_overall": 3,
       "pillar_scores": {
         "dryness": 0.7546,
         "wind": 0.5064,
-        "history": 0.9573,
+        "history": 1.0,
         "terrain_fuel": 0.4947,
         "evac_exposure": 0.558
       },
@@ -278,19 +278,19 @@
         }
       },
       "history": {
-        "source": "NIFC Operational Data Archives (2018, 2019, 2022-2025) ArcGIS REST",
+        "source": "CAL FIRE FRAP California_Historic_Fire_Perimeters (2018-2025) ArcGIS REST",
         "radius_km": 50.0,
-        "years_covered": "2018-2025 (NIFC REST)",
-        "n_incidents_or_clusters": 31,
-        "cumulative_area_ha_or_frp_mw": 276666.0,
+        "years_covered": "2018-2025 (CAL FIRE FRAP)",
+        "n_incidents_or_clusters": 84,
+        "cumulative_area_ha_or_frp_mw": 761024.2,
         "nearest_event_km": 0.0,
         "history_metric_type": "nifc_perimeters",
         "notable_events": [
+          "DIXIE (2021, 389877 ha)",
           "PARK (2024, 173854 ha)",
-          "CAMP (2018, 59836 ha)",
-          "ERIC BEVIS @ ‎11‎/‎8‎/‎2018 (2018, 40445 ha)",
-          "THOMPSON (2024, 1534 ha)",
-          "RICES (2022, 414 ha)"
+          "NORTH COMPLEX (2020, 129013 ha)",
+          "CAMP (2018, 62053 ha)",
+          "THOMPSON (2024, 1531 ha)"
         ]
       },
       "terrain_fuel": {
@@ -325,14 +325,14 @@
       "country": "US",
       "region": "California (Sonoma Mayacamas)",
       "display_name": "Sonoma County / Geyserville-Healdsburg Mayacamas (CA)",
-      "risk_score_0_100": 59.56,
-      "p_severe_evac_2027": 0.6553,
+      "risk_score_0_100": 59.89,
+      "p_severe_evac_2027": 0.6616,
       "rank_within_country": 3,
       "rank_overall": 5,
       "pillar_scores": {
         "dryness": 0.69,
         "wind": 0.3838,
-        "history": 0.9645,
+        "history": 0.9865,
         "terrain_fuel": 0.4138,
         "evac_exposure": 0.602
       },
@@ -436,19 +436,19 @@
         }
       },
       "history": {
-        "source": "NIFC Operational Data Archives (2018, 2019, 2022-2025) ArcGIS REST",
+        "source": "CAL FIRE FRAP California_Historic_Fire_Perimeters (2018-2025) ArcGIS REST",
         "radius_km": 50.0,
-        "years_covered": "2018-2025 (NIFC REST)",
-        "n_incidents_or_clusters": 33,
-        "cumulative_area_ha_or_frp_mw": 410888.8,
+        "years_covered": "2018-2025 (CAL FIRE FRAP)",
+        "n_incidents_or_clusters": 40,
+        "cumulative_area_ha_or_frp_mw": 439223.5,
         "nearest_event_km": 0.0,
         "history_metric_type": "nifc_perimeters",
         "notable_events": [
-          "MENDOCINO COMPLEX (2018, 166003 ha)",
-          "PAUL LACKOVIC @ 8/8/2018 (2018, 101510 ha)",
-          "KEVIN WICHMAN @ 7/2/2018 (2018, 61187 ha)",
-          "COUNTY (2018, 36537 ha)",
-          "KINCADE (2019, 31465 ha)"
+          "RANCH (2018, 166003 ha)",
+          "HENNESSEY (2020, 123572 ha)",
+          "COUNTY (2018, 36353 ha)",
+          "KINCADE (2019, 31469 ha)",
+          "GLASS (2020, 27310 ha)"
         ]
       },
       "terrain_fuel": {
@@ -483,14 +483,14 @@
       "country": "US",
       "region": "California (San Gabriel Foothills)",
       "display_name": "Los Angeles / Altadena-Pasadena San Gabriel Foothills (CA)",
-      "risk_score_0_100": 55.22,
-      "p_severe_evac_2027": 0.568,
+      "risk_score_0_100": 56.62,
+      "p_severe_evac_2027": 0.5969,
       "rank_within_country": 4,
       "rank_overall": 8,
       "pillar_scores": {
         "dryness": 0.4564,
         "wind": 0.3751,
-        "history": 0.888,
+        "history": 0.9812,
         "terrain_fuel": 0.6847,
         "evac_exposure": 0.5422
       },
@@ -594,19 +594,19 @@
         }
       },
       "history": {
-        "source": "NIFC Operational Data Archives (2018, 2019, 2022-2025) ArcGIS REST",
+        "source": "CAL FIRE FRAP California_Historic_Fire_Perimeters (2018-2025) ArcGIS REST",
         "radius_km": 50.0,
-        "years_covered": "2018-2025 (NIFC REST)",
-        "n_incidents_or_clusters": 31,
-        "cumulative_area_ha_or_frp_mw": 29006.3,
+        "years_covered": "2018-2025 (CAL FIRE FRAP)",
+        "n_incidents_or_clusters": 58,
+        "cumulative_area_ha_or_frp_mw": 139429.7,
         "nearest_event_km": 0.0,
         "history_metric_type": "nifc_perimeters",
         "notable_events": [
-          "PALISADES (2025, 9596 ha)",
-          "EATON (2025, 5674 ha)",
-          "HUGHES (2025, 4331 ha)",
-          "SADDLE RIDGE (2019, 3561 ha)",
-          "CANYON (2025, 2173 ha)"
+          "BOBCAT (2020, 46943 ha)",
+          "WOOLSEY (2018, 36240 ha)",
+          "BRIDGE (2024, 22551 ha)",
+          "PALISADES (2025, 9489 ha)",
+          "EATON (2025, 5688 ha)"
         ]
       },
       "terrain_fuel": {
@@ -641,14 +641,14 @@
       "country": "US",
       "region": "California (Santa Monica Mtns)",
       "display_name": "Los Angeles / Pacific Palisades-Malibu Santa Monica Mtns (CA)",
-      "risk_score_0_100": 54.3,
-      "p_severe_evac_2027": 0.5487,
+      "risk_score_0_100": 55.59,
+      "p_severe_evac_2027": 0.5757,
       "rank_within_country": 5,
       "rank_overall": 9,
       "pillar_scores": {
         "dryness": 0.2983,
         "wind": 0.5053,
-        "history": 0.8928,
+        "history": 0.9786,
         "terrain_fuel": 0.5282,
         "evac_exposure": 0.6449
       },
@@ -752,19 +752,19 @@
         }
       },
       "history": {
-        "source": "NIFC Operational Data Archives (2018, 2019, 2022-2025) ArcGIS REST",
+        "source": "CAL FIRE FRAP California_Historic_Fire_Perimeters (2018-2025) ArcGIS REST",
         "radius_km": 50.0,
-        "years_covered": "2018-2025 (NIFC REST)",
-        "n_incidents_or_clusters": 24,
-        "cumulative_area_ha_or_frp_mw": 82989.3,
+        "years_covered": "2018-2025 (CAL FIRE FRAP)",
+        "n_incidents_or_clusters": 64,
+        "cumulative_area_ha_or_frp_mw": 128587.8,
         "nearest_event_km": 0.0,
         "history_metric_type": "nifc_perimeters",
         "notable_events": [
-          "WOOLSEY (2018, 40074 ha)",
-          "PALISADES (2025, 9596 ha)",
-          "EATON (2025, 5674 ha)",
-          "MARIA (2019, 4849 ha)",
-          "HUGHES (2025, 4331 ha)"
+          "BOBCAT (2020, 46943 ha)",
+          "WOOLSEY (2018, 36240 ha)",
+          "PALISADES (2025, 9489 ha)",
+          "MOUNTAIN (2024, 8054 ha)",
+          "EATON (2025, 5688 ha)"
         ]
       },
       "terrain_fuel": {
@@ -799,14 +799,14 @@
       "country": "US",
       "region": "California (Orange County Foothills)",
       "display_name": "Orange County / Irvine-Lake Forest Santa Ana Foothills (CA)",
-      "risk_score_0_100": 49.59,
-      "p_severe_evac_2027": 0.449,
+      "risk_score_0_100": 50.85,
+      "p_severe_evac_2027": 0.4756,
       "rank_within_country": 6,
       "rank_overall": 12,
       "pillar_scores": {
         "dryness": 0.4264,
         "wind": 0.4297,
-        "history": 0.855,
+        "history": 0.9391,
         "terrain_fuel": 0.3733,
         "evac_exposure": 0.4882
       },
@@ -910,19 +910,19 @@
         }
       },
       "history": {
-        "source": "NIFC Operational Data Archives (2018, 2019, 2022-2025) ArcGIS REST",
+        "source": "CAL FIRE FRAP California_Historic_Fire_Perimeters (2018-2025) ArcGIS REST",
         "radius_km": 50.0,
-        "years_covered": "2018-2025 (NIFC REST)",
-        "n_incidents_or_clusters": 33,
-        "cumulative_area_ha_or_frp_mw": 8320.6,
+        "years_covered": "2018-2025 (CAL FIRE FRAP)",
+        "n_incidents_or_clusters": 50,
+        "cumulative_area_ha_or_frp_mw": 37653.6,
         "nearest_event_km": 0.0,
         "history_metric_type": "nifc_perimeters",
         "notable_events": [
-          "EATON (2025, 5674 ha)",
-          "MARK CAMPBELL @ 5/7/2018 (2018, 1200 ha)",
-          "JUNIPER (2025, 276 ha)",
-          "JIM (2022, 224 ha)",
-          "PYRITE (2025, 223 ha)"
+          "AIRPORT (2024, 9521 ha)",
+          "HOLY (2018, 9318 ha)",
+          "BLUE RIDGE (2020, 5542 ha)",
+          "SILVERADO (2020, 5046 ha)",
+          "BOND (2020, 2704 ha)"
         ]
       },
       "terrain_fuel": {
@@ -957,14 +957,14 @@
       "country": "US",
       "region": "Western US / Hawaii (West Maui)",
       "display_name": "West Maui / Lahaina-Kaanapali Downslope Corridor (HI)",
-      "risk_score_0_100": 46.9,
-      "p_severe_evac_2027": 0.3933,
+      "risk_score_0_100": 46.72,
+      "p_severe_evac_2027": 0.3896,
       "rank_within_country": 7,
       "rank_overall": 13,
       "pillar_scores": {
         "dryness": 0.2228,
         "wind": 0.6629,
-        "history": 0.7392,
+        "history": 0.727,
         "terrain_fuel": 0.1556,
         "evac_exposure": 0.567
       },
@@ -1068,11 +1068,11 @@
         }
       },
       "history": {
-        "source": "NIFC Operational Data Archives (2018, 2019, 2022-2025) ArcGIS REST",
+        "source": "NIFC Operational Data Archives & WFIGS Interagency Perimeters (2018-2025) ArcGIS REST",
         "radius_km": 50.0,
-        "years_covered": "2018-2025 (NIFC REST)",
-        "n_incidents_or_clusters": 10,
-        "cumulative_area_ha_or_frp_mw": 14049.4,
+        "years_covered": "2018-2025 (NIFC Operational Archive + WFIGS)",
+        "n_incidents_or_clusters": 9,
+        "cumulative_area_ha_or_frp_mw": 13611.1,
         "nearest_event_km": 0.0,
         "history_metric_type": "nifc_perimeters",
         "notable_events": [
