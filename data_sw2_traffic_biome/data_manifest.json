@@ -196,8 +196,8 @@
     },
     {
       "id": "kec_vds2_summary",
-      "path": "external_readonly:wildfireguardian-forecast/research/kcf-validate/out/vds/vds2_summary.json",
-      "resolved_path": "external_readonly:wildfireguardian-forecast/research/kcf-validate/out/vds/vds2_summary.json",
+      "path": "data_sw2_traffic_biome/kec_vds/vds2_summary.json",
+      "resolved_path": "data_sw2_traffic_biome/kec_vds/vds2_summary.json",
       "bytes": 577,
       "sha256": "f9c47588d121b958f4b817384233153e21c9e99a67db6fee6d4f66c6b30a05a2",
       "provenance": "Verified read-only KEC Dataset 148 VDS blockage-run summary (Uiseong-Andong 2025)",
@@ -205,8 +205,8 @@
     },
     {
       "id": "kec_vds2_vs_model_rd",
-      "path": "external_readonly:wildfireguardian-forecast/research/kcf-validate/out/vds/vds2_vs_model_RD.csv",
-      "resolved_path": "external_readonly:wildfireguardian-forecast/research/kcf-validate/out/vds/vds2_vs_model_RD.csv",
+      "path": "data_sw2_traffic_biome/kec_vds/vds2_vs_model_RD.csv",
+      "resolved_path": "data_sw2_traffic_biome/kec_vds/vds2_vs_model_RD.csv",
       "bytes": 1040,
       "sha256": "4d8c5701c6939d50ae7c83dc238923344fc1fee661aa5556004bfee6e4f0385f",
       "provenance": "Verified read-only KEC Dataset 148 VDS vs RD1-RD8 evacuation timing table",
@@ -214,8 +214,8 @@
     },
     {
       "id": "kec_daily_sections",
-      "path": "external_readonly:wildfireguardian-forecast/research/kcf-validate/out/kec_daily_sections.csv",
-      "resolved_path": "external_readonly:wildfireguardian-forecast/research/kcf-validate/out/kec_daily_sections.csv",
+      "path": "data_sw2_traffic_biome/kec_vds/kec_daily_sections.csv",
+      "resolved_path": "data_sw2_traffic_biome/kec_vds/kec_daily_sections.csv",
       "bytes": 5182,
       "sha256": "cf4b0a33245eafb4786bcba7f97b460c3a7e9ec07567cd580fc1cf7ccbf274d4",
       "provenance": "Verified read-only KEC Dataset 148 Route 30 / Route 55 daily section volumes",
