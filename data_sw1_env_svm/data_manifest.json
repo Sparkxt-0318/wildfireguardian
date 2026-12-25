@@ -9,7 +9,6 @@
       "cohort": "farguell_2020_ca",
       "farguell_abbr": "CK",
       "year": 2020,
-      "airborne_geojson": "/Users/jp/.gemini/antigravity/brain/746ec8b8-ae4f-454f-bb4f-ff8f39a1e5ca/scratch/airborne_29fires/extracted/airborne_29/CA-SNF-001391_Creek/CA-SNF-001391_Creek.geojson",
       "airborne_sha256": "3dafe8a057ca92799f625c297263ba9ef87dc83381df71402df0e7667ce50af7",
       "grid": {
         "epsg": 32611,
@@ -36,15 +35,15 @@
       "copdem_sha256": "81dedaf6ad90421648a61b951498a9cdd69729fecb98ff82a5fa9372f8421c0a",
       "mod14a1_n_urls": 18,
       "mod14a1_sha256": "234b80789ae29fefcedeafcd7e9c10ab4564d6c95532807dc688fe7538d8c34d",
-      "bundle_npz": "/Users/jp/.gemini/antigravity/brain/746ec8b8-ae4f-454f-bb4f-ff8f39a1e5ca/scratch/wt-sw1-env-svm/data_sw1_env_svm/fires/creek_2020.npz",
-      "bundle_sha256": "a54715ba30785e76970ce736873433e258c96db0871d4345561e7fb697e5448e"
+      "bundle_npz": "data_sw1_env_svm/fires/creek_2020.npz",
+      "bundle_sha256": "a54715ba30785e76970ce736873433e258c96db0871d4345561e7fb697e5448e",
+      "airborne_archive_member": "airborne_29/CA-SNF-001391_Creek/CA-SNF-001391_Creek.geojson"
     },
     "august_2020": {
       "airborne_id": "CA-MNF-000753_AugustComplex",
       "cohort": "farguell_2020_ca",
       "farguell_abbr": "AC",
       "year": 2020,
-      "airborne_geojson": "/Users/jp/.gemini/antigravity/brain/746ec8b8-ae4f-454f-bb4f-ff8f39a1e5ca/scratch/airborne_29fires/extracted/airborne_29/CA-MNF-000753_AugustComplex/CA-MNF-000753_AugustComplex.geojson",
       "airborne_sha256": "e7546477745ce7ab8a12ae16a66b29a2af475a5431b7d3b7159b29ef5a18e54a",
       "grid": {
         "epsg": 32610,
@@ -71,15 +70,15 @@
       "copdem_sha256": "35249bd716918a82016e6affafa4068d27b275d2d418ec1fec28ebacf4dda6b3",
       "mod14a1_n_urls": 36,
       "mod14a1_sha256": "25e288fda444517190aceb8187ab5541e2dd689130ae78998a1e86ebbb2f06f5",
-      "bundle_npz": "/Users/jp/.gemini/antigravity/brain/746ec8b8-ae4f-454f-bb4f-ff8f39a1e5ca/scratch/wt-sw1-env-svm/data_sw1_env_svm/fires/august_2020.npz",
-      "bundle_sha256": "115cc40d638012e32ee648de25d342c148bbb4c157e23dbac91d50445e1ddaaf"
+      "bundle_npz": "data_sw1_env_svm/fires/august_2020.npz",
+      "bundle_sha256": "115cc40d638012e32ee648de25d342c148bbb4c157e23dbac91d50445e1ddaaf",
+      "airborne_archive_member": "airborne_29/CA-MNF-000753_AugustComplex/CA-MNF-000753_AugustComplex.geojson"
     },
     "north_2020": {
       "airborne_id": "CA-PNF-001308_PNFNorthComplex",
       "cohort": "farguell_2020_ca",
       "farguell_abbr": "NC",
       "year": 2020,
-      "airborne_geojson": "/Users/jp/.gemini/antigravity/brain/746ec8b8-ae4f-454f-bb4f-ff8f39a1e5ca/scratch/airborne_29fires/extracted/airborne_29/CA-PNF-001308_PNFNorthComplex/CA-PNF-001308_PNFNorthComplex.geojson",
       "airborne_sha256": "421aabefcd4df71a4fb7e5fef01a88803027b000688dbb28cd4457c92589f11b",
       "grid": {
         "epsg": 32610,
@@ -104,15 +103,15 @@
       "copdem_sha256": "898d74cc502e22787e8f813aadaf671a8d900b95d689dddfaa0097b44674eaa3",
       "mod14a1_n_urls": 32,
       "mod14a1_sha256": "a457fec8c17d4059948ca9c17d22bad2cffcbef1ce0d6f17682077a1da6d7feb",
-      "bundle_npz": "/Users/jp/.gemini/antigravity/brain/746ec8b8-ae4f-454f-bb4f-ff8f39a1e5ca/scratch/wt-sw1-env-svm/data_sw1_env_svm/fires/north_2020.npz",
-      "bundle_sha256": "bf70422677c2000337b8743183c3e014c922ae273f895b40ace0060664be57b3"
+      "bundle_npz": "data_sw1_env_svm/fires/north_2020.npz",
+      "bundle_sha256": "bf70422677c2000337b8743183c3e014c922ae273f895b40ace0060664be57b3",
+      "airborne_archive_member": "airborne_29/CA-PNF-001308_PNFNorthComplex/CA-PNF-001308_PNFNorthComplex.geojson"
     },
     "sqf_2020": {
       "airborne_id": "CA-SQF-002622_SQFComplex",
       "cohort": "farguell_2020_ca",
       "farguell_abbr": "SQF",
       "year": 2020,
-      "airborne_geojson": "/Users/jp/.gemini/antigravity/brain/746ec8b8-ae4f-454f-bb4f-ff8f39a1e5ca/scratch/airborne_29fires/extracted/airborne_29/CA-SQF-002622_SQFComplex/CA-SQF-002622_SQFComplex.geojson",
       "airborne_sha256": "e70529a6962e2322edd1927bc989a57f0a60ec95c44cff4c231e24c01b45c278",
       "grid": {
         "epsg": 32611,
@@ -136,15 +135,15 @@
       "copdem_sha256": "8df59b1af669738cecb776a1dc93127c6a5345a19b2b07ddbaf597c2bd1c86d3",
       "mod14a1_n_urls": 22,
       "mod14a1_sha256": "48eef2d5de5c67e763e1778e50cdb6c8fc77da68b89bf6a78050e008301adafa",
-      "bundle_npz": "/Users/jp/.gemini/antigravity/brain/746ec8b8-ae4f-454f-bb4f-ff8f39a1e5ca/scratch/wt-sw1-env-svm/data_sw1_env_svm/fires/sqf_2020.npz",
-      "bundle_sha256": "812419d8776a9196db672654dad721685f568a34c190d8165c1778a5b6bcef0b"
+      "bundle_npz": "data_sw1_env_svm/fires/sqf_2020.npz",
+      "bundle_sha256": "812419d8776a9196db672654dad721685f568a34c190d8165c1778a5b6bcef0b",
+      "airborne_archive_member": "airborne_29/CA-SQF-002622_SQFComplex/CA-SQF-002622_SQFComplex.geojson"
     },
     "redsalmon_2020": {
       "airborne_id": "CA-SRF-000656_RedSalmonComplex",
       "cohort": "farguell_2020_ca",
       "farguell_abbr": "RSC",
       "year": 2020,
-      "airborne_geojson": "/Users/jp/.gemini/antigravity/brain/746ec8b8-ae4f-454f-bb4f-ff8f39a1e5ca/scratch/airborne_29fires/extracted/airborne_29/CA-SRF-000656_RedSalmonComplex/CA-SRF-000656_RedSalmonComplex.geojson",
       "airborne_sha256": "1dd65b1b067e3481c0c91491510e69227b01e67aa7475bb4f5f2fd7fddb14401",
       "grid": {
         "epsg": 32610,
@@ -169,15 +168,15 @@
       "copdem_sha256": "c7e015682a73ebe9ba64446c15d87b8c3a0c9925282d3b84b76e31f926a3e1d6",
       "mod14a1_n_urls": 26,
       "mod14a1_sha256": "8efc538827288908a30c18e5cf5236dbebb588f5b9b8750a67940d3ad5c49c55",
-      "bundle_npz": "/Users/jp/.gemini/antigravity/brain/746ec8b8-ae4f-454f-bb4f-ff8f39a1e5ca/scratch/wt-sw1-env-svm/data_sw1_env_svm/fires/redsalmon_2020.npz",
-      "bundle_sha256": "fa4caef015399f12d44d5bf3706f70aaeddb25fbb7fa88e2454538cf2db8ff48"
+      "bundle_npz": "data_sw1_env_svm/fires/redsalmon_2020.npz",
+      "bundle_sha256": "fa4caef015399f12d44d5bf3706f70aaeddb25fbb7fa88e2454538cf2db8ff48",
+      "airborne_archive_member": "airborne_29/CA-SRF-000656_RedSalmonComplex/CA-SRF-000656_RedSalmonComplex.geojson"
     },
     "cameron_2020": {
       "airborne_id": "CO-ARF-000636_CameronPeak",
       "cohort": "heldout_oos",
       "farguell_abbr": null,
       "year": 2020,
-      "airborne_geojson": "/Users/jp/.gemini/antigravity/brain/746ec8b8-ae4f-454f-bb4f-ff8f39a1e5ca/scratch/airborne_29fires/extracted/airborne_29/CO-ARF-000636_CameronPeak/CO-ARF-000636_CameronPeak.geojson",
       "airborne_sha256": "7a5f22a77cc8fe2931b11033a5840c4464adfe3b8b6c0839f6f3ef8729369a1c",
       "grid": {
         "epsg": 32613,
@@ -201,15 +200,15 @@
       "copdem_sha256": "3bbf3a7875ddc68eaeaca6ba355499106d2915df5eecd0d93d6de41c18b0ddeb",
       "mod14a1_n_urls": 44,
       "mod14a1_sha256": "3efa956a93dfc4af2b260810110e9ae8e87508dce54e0fe0348868252c647664",
-      "bundle_npz": "/Users/jp/.gemini/antigravity/brain/746ec8b8-ae4f-454f-bb4f-ff8f39a1e5ca/scratch/wt-sw1-env-svm/data_sw1_env_svm/fires/cameron_2020.npz",
-      "bundle_sha256": "cae51ea6c423e494101e68975082dc1a26005f2b07e73ebdb7523b677f559e68"
+      "bundle_npz": "data_sw1_env_svm/fires/cameron_2020.npz",
+      "bundle_sha256": "cae51ea6c423e494101e68975082dc1a26005f2b07e73ebdb7523b677f559e68",
+      "airborne_archive_member": "airborne_29/CO-ARF-000636_CameronPeak/CO-ARF-000636_CameronPeak.geojson"
     },
     "dixie_2021": {
       "airborne_id": "CA-BTU-009205_Dixie",
       "cohort": "heldout_oos",
       "farguell_abbr": null,
       "year": 2021,
-      "airborne_geojson": "/Users/jp/.gemini/antigravity/brain/746ec8b8-ae4f-454f-bb4f-ff8f39a1e5ca/scratch/airborne_29fires/extracted/airborne_29/CA-BTU-009205_Dixie/CA-BTU-009205_Dixie.geojson",
       "airborne_sha256": "2a81c83cfdb7dbf497f1d48d74824d56553b3a82315cecd04efcf35f7975be50",
       "grid": {
         "epsg": 32610,
@@ -236,15 +235,15 @@
       "copdem_sha256": "1617558eace04e3904cb1df63fcb549a527b9513ddf06cec4d514360128b7abe",
       "mod14a1_n_urls": 60,
       "mod14a1_sha256": "bddbeb60b29cc6c323b45fa4834100703f91ae0823f90e82e72f203a1f4fc146",
-      "bundle_npz": "/Users/jp/.gemini/antigravity/brain/746ec8b8-ae4f-454f-bb4f-ff8f39a1e5ca/scratch/wt-sw1-env-svm/data_sw1_env_svm/fires/dixie_2021.npz",
-      "bundle_sha256": "90ccaf1174352a8589768a92f5bb6d2dbdfe32956c57bb6602e39d4ede213858"
+      "bundle_npz": "data_sw1_env_svm/fires/dixie_2021.npz",
+      "bundle_sha256": "90ccaf1174352a8589768a92f5bb6d2dbdfe32956c57bb6602e39d4ede213858",
+      "airborne_archive_member": "airborne_29/CA-BTU-009205_Dixie/CA-BTU-009205_Dixie.geojson"
     },
     "cedarcreek_2022": {
       "airborne_id": "OR-WIF-220180_CedarCreek",
       "cohort": "heldout_oos",
       "farguell_abbr": null,
       "year": 2022,
-      "airborne_geojson": "/Users/jp/.gemini/antigravity/brain/746ec8b8-ae4f-454f-bb4f-ff8f39a1e5ca/scratch/airborne_29fires/extracted/airborne_29/OR-WIF-220180_CedarCreek/OR-WIF-220180_CedarCreek.geojson",
       "airborne_sha256": "6323595f15db9a4e7ef6baaeb6b32f2658c4f1e0aba99a104aaafd5744df3eee",
       "grid": {
         "epsg": 32610,
@@ -269,15 +268,15 @@
       "copdem_sha256": "efc0abc32284914acd177bd1ac0f79070ef082f1afcf1687c7cf9bc0bdd87055",
       "mod14a1_n_urls": 25,
       "mod14a1_sha256": "e965d9a7b5a879983fb04c3dc0bb4456d28486380a29f3adea9aeb7a6fdaceca",
-      "bundle_npz": "/Users/jp/.gemini/antigravity/brain/746ec8b8-ae4f-454f-bb4f-ff8f39a1e5ca/scratch/wt-sw1-env-svm/data_sw1_env_svm/fires/cedarcreek_2022.npz",
-      "bundle_sha256": "49f091aa8de41d917aa1a5ed5bea3a6aa8f0ffa4fb20d8e2bbe40387e6d7c8d3"
+      "bundle_npz": "data_sw1_env_svm/fires/cedarcreek_2022.npz",
+      "bundle_sha256": "49f091aa8de41d917aa1a5ed5bea3a6aa8f0ffa4fb20d8e2bbe40387e6d7c8d3",
+      "airborne_archive_member": "airborne_29/OR-WIF-220180_CedarCreek/OR-WIF-220180_CedarCreek.geojson"
     },
     "hermitspeak_2022": {
       "airborne_id": "NM-SNF-000027_HermitsPeak",
       "cohort": "heldout_oos",
       "farguell_abbr": null,
       "year": 2022,
-      "airborne_geojson": "/Users/jp/.gemini/antigravity/brain/746ec8b8-ae4f-454f-bb4f-ff8f39a1e5ca/scratch/airborne_29fires/extracted/airborne_29/NM-SNF-000027_HermitsPeak/NM-SNF-000027_HermitsPeak.geojson",
       "airborne_sha256": "6365c019ffcf662871d9f57cd69a91df639705cc76170e26453ae3fce5f21604",
       "grid": {
         "epsg": 32613,
@@ -302,15 +301,15 @@
       "copdem_sha256": "1bd31c08349dcbd4a951d2ac6d7748f357e4b27be48de25c0e2b4e624afe89cb",
       "mod14a1_n_urls": 24,
       "mod14a1_sha256": "159c9533500cb11cb7ea8c173ab5f79217e322de4174ab713076dd45de665031",
-      "bundle_npz": "/Users/jp/.gemini/antigravity/brain/746ec8b8-ae4f-454f-bb4f-ff8f39a1e5ca/scratch/wt-sw1-env-svm/data_sw1_env_svm/fires/hermitspeak_2022.npz",
-      "bundle_sha256": "c7ebfe6f9c243d12e327697fbe091dec948f30b16da610d3eb7aa5b38f8a3f91"
+      "bundle_npz": "data_sw1_env_svm/fires/hermitspeak_2022.npz",
+      "bundle_sha256": "c7ebfe6f9c243d12e327697fbe091dec948f30b16da610d3eb7aa5b38f8a3f91",
+      "airborne_archive_member": "airborne_29/NM-SNF-000027_HermitsPeak/NM-SNF-000027_HermitsPeak.geojson"
     },
     "wapiti_2024": {
       "airborne_id": "ID-BOF-000683_Wapiti_Wapiti",
       "cohort": "heldout_oos",
       "farguell_abbr": null,
       "year": 2024,
-      "airborne_geojson": "/Users/jp/.gemini/antigravity/brain/746ec8b8-ae4f-454f-bb4f-ff8f39a1e5ca/scratch/airborne_29fires/extracted/airborne_29/ID-BOF-000683_Wapiti_Wapiti/ID-BOF-000683_Wapiti_Wapiti.geojson",
       "airborne_sha256": "9c4d6b8b172e9430210661df71dbe5a3251b0cc7eb751f353adddd50695cecee",
       "grid": {
         "epsg": 32611,
@@ -335,8 +334,9 @@
       "copdem_sha256": "4bee3bdb1588cb2195c6139b2a83463cb998bae186292ad459d064e44837a134",
       "mod14a1_n_urls": 25,
       "mod14a1_sha256": "af2f14121d31fa2d2e312646deb4f6d7cfffb58d8388986d395524bc0deb2164",
-      "bundle_npz": "/Users/jp/.gemini/antigravity/brain/746ec8b8-ae4f-454f-bb4f-ff8f39a1e5ca/scratch/wt-sw1-env-svm/data_sw1_env_svm/fires/wapiti_2024.npz",
-      "bundle_sha256": "1fe175be68d921c7be69a5a47b8a81ad852046edd19119074a5a87d87538baa9"
+      "bundle_npz": "data_sw1_env_svm/fires/wapiti_2024.npz",
+      "bundle_sha256": "1fe175be68d921c7be69a5a47b8a81ad852046edd19119074a5a87d87538baa9",
+      "airborne_archive_member": "airborne_29/ID-BOF-000683_Wapiti_Wapiti/ID-BOF-000683_Wapiti_Wapiti.geojson"
     }
   },
   "shared_sources": {
@@ -345,19 +345,22 @@
     "firms_2020_cached": [
       {
         "label": "S_FIRMS_SNPP_2020",
-        "path": "/Users/jp/Desktop/wfg-road-lost-first/raw/creek_2020/firms/viirs-snpp_2020_United_States.csv",
+        "source_url": "https://firms.modaps.eosdis.nasa.gov/country/archive/2020/viirs-snpp_2020_United_States.csv",
+        "archive_filename": "viirs-snpp_2020_United_States.csv",
         "sha256": "309c1c97f0d81013a4ed28768c3078aafcf1cd49bc453b4591d66a5227dc8128",
         "size_bytes": 53815954
       },
       {
         "label": "S_FIRMS_NOAA20_2020",
-        "path": "/Users/jp/Desktop/wfg-road-lost-first/raw/creek_2020/firms/viirs-jpss1_2020_United_States.csv",
+        "source_url": "https://firms.modaps.eosdis.nasa.gov/country/archive/2020/viirs-jpss1_2020_United_States.csv",
+        "archive_filename": "viirs-jpss1_2020_United_States.csv",
         "sha256": "665dccf07cc84acb3e23e128886394c2b7ece6f165f66569040685e98d0fd7a1",
         "size_bytes": 54537603
       }
     ],
     "creek_goes17_fdcc_cached": {
-      "path": "/Users/jp/Desktop/wfg-creek-tign/fires/creek_2020/inputs/comparison.csv",
+      "source_url": "https://registry.opendata.aws/noaa-goes/ (NOAA GOES-17 ABI-L2-FDCC Creek Fire 2020 extract)",
+      "archive_filename": "creek_2020_goes17_comparison.csv",
       "sha256": "5747bcc7c728f4379ae5e861ca78ea47097b178031adde04ea7e0c0da6832961"
     },
     "noaa_hms_days_downloaded": 405,
@@ -371,30 +374,27 @@
     ]
   },
   "creek_wrfsfire_ref": {
-    "source_path": "/Users/jp/Downloads/creek_tign_g.nc",
     "source_sha256": "c96260cf85d1a07db5c4f03856331caf7c143850440a9cedd7a867ee6f8cbe32",
-    "output_npz": "/Users/jp/.gemini/antigravity/brain/746ec8b8-ae4f-454f-bb4f-ff8f39a1e5ca/scratch/wt-sw1-env-svm/data_sw1_env_svm/creek_wrfsfire_ref.npz",
+    "output_npz": "data_sw1_env_svm/creek_wrfsfire_ref.npz",
     "output_sha256": "dda117119428b50b54ddeff851d561a58f736240d376c61c0ed4062020100a7a",
     "burned_cells_250m": 23654,
-    "start_utc": "2020-09-05T00:00:00+00:00"
+    "start_utc": "2020-09-05T00:00:00+00:00",
+    "source_url": "https://github.com/openwfm/JPSSdata (Farguell et al. 2021 Creek Fire WRF-SFIRE creek_tign_g.nc)"
   },
   "nifc_2018_spot_fires": {
-    "output_json": "/Users/jp/.gemini/antigravity/brain/746ec8b8-ae4f-454f-bb4f-ff8f39a1e5ca/scratch/wt-sw1-env-svm/data_sw1_env_svm/nifc_2018_spot_fires.json",
-    "output_sha256": "f81782054a61cae7ae73d776e4700932533ab9d8c7e76f8d5dfbd80cea56d1fb",
+    "output_json": "data_sw1_env_svm/nifc_2018_spot_fires.json",
+    "output_sha256": "10074aa2012727a97ebc213243ff4f32cd0b0b0c294201018b409621ff5ed4a2",
     "n_incidents": 4,
-    "total_spots_in_incidents": 134
+    "total_spots_in_incidents": 134,
+    "source_url": "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/National_Incident_Feature_Service_2018/FeatureServer"
   },
   "korea_cross_biome": {
-    "output_npz": "/Users/jp/.gemini/antigravity/brain/746ec8b8-ae4f-454f-bb4f-ff8f39a1e5ca/scratch/wt-sw1-env-svm/data_sw1_env_svm/korea_cross_biome.npz",
+    "output_npz": "data_sw1_env_svm/korea_cross_biome.npz",
     "output_sha256": "00a8cbe5116a7a12c96b2a2f6721fc20d9b2092083fdb1b236ec8e4d11724f16",
     "uiseong_sources": {
-      "detections_csv": "/Users/jp/Desktop/wfg-road-lost-first/fires/uiseong_andong_2025/inputs/detections.csv",
       "detections_sha256": "82997d12b6cbd81836fa9d26e8efe266e37f079c4f5d257cd035c67fe07d42db",
-      "comparison_csv": "/Users/jp/Desktop/wfg-road-lost-first/fires/uiseong_andong_2025/inputs/comparison.csv",
       "comparison_sha256": "81ea390ff487a5e6eff0e0850c253f85f8a5123438bf19c3e1dcc82cd17474b1",
-      "final_perimeter_geojson": "/Users/jp/Desktop/wfg-road-lost-first/fires/uiseong_andong_2025/inputs/final_perimeter.geojson",
       "final_perimeter_sha256": "7e5b1a13a3d80e2fddf356b9a25a744cfd67dd4a111a15d4e94a90935287639e",
-      "events_csv": "/Users/jp/Desktop/wfg-road-lost-first/fires/uiseong_andong_2025/inputs/events.csv",
       "events_sha256": "262d8b25f232a914911add96954c4982e56ccc58579b1bd0e59426003cf9db82",
       "era5_url": "https://archive-api.open-meteo.com/v1/archive?latitude=36.4200&longitude=128.9500&start_date=2025-03-21&end_date=2025-03-28&hourly=wind_speed_10m%2Cwind_direction_10m%2Crelative_humidity_2m%2Ctemperature_2m&wind_speed_unit=ms&timezone=UTC",
       "era5_sha256": "f8ec0ded8b67300784b08d85af04e57d6f81ea385219bfab8d1df58f153516bc",
@@ -402,12 +402,16 @@
         "https://planetarycomputer.microsoft.com/api/data/v1/item/crop/128.99986,36.22000,129.52000,36.70000/186x145.tif?collection=cop-dem-glo-30&item=Copernicus_DSM_COG_10_N36_00_E129_00_DEM&assets=data",
         "https://planetarycomputer.microsoft.com/api/data/v1/item/crop/128.45000,36.22000,128.99986,36.70000/197x145.tif?collection=cop-dem-glo-30&item=Copernicus_DSM_COG_10_N36_00_E128_00_DEM&assets=data"
       ],
-      "dem_sha256": "891e5afcb1c2f771042edf1afdfec4d68d06a7e314bef806faeb2d0c9494a55d"
+      "dem_sha256": "891e5afcb1c2f771042edf1afdfec4d68d06a7e314bef806faeb2d0c9494a55d",
+      "detections_source_url": "https://firms.modaps.eosdis.nasa.gov/ (NASA FIRMS VIIRS 2025 Uiseong-Andong)",
+      "comparison_source_url": "https://www.data.go.kr/ (KMA GK-2A / Himawari GEO 2025 Uiseong-Andong)",
+      "final_perimeter_source_url": "https://gwis.jrc.ec.europa.eu/ (GWIS 2025 Uiseong-Andong burned area perimeter)",
+      "events_source_url": "https://www.forest.go.kr/ (KFS / official 2025 Uiseong-Yeongdeok incident reports)"
     },
     "gangneung_sources": {
-      "viirs_csv": "/Users/jp/Desktop/wfg-exp-coupled-defense/data_exp9/gangneung_2023/firms_viirs_20230411_12.csv",
+      "viirs_csv": "data_exp9/gangneung_2023/firms_viirs_20230411_12.csv",
       "viirs_sha256": "921f5c362ded5835f1974415ebc016c852f3677ffa8e82385c24224d11fbdf18",
-      "gk2a_npz": "/Users/jp/Desktop/wfg-exp-coupled-defense/data_exp13/sat_cache/gangneung_2023/l1_gk2a_la_2min.npz",
+      "gk2a_npz": "data_exp13/sat_cache/gangneung_2023/l1_gk2a_la_2min.npz",
       "gk2a_sha256": "3aad1692d5f3f309e3026efa7bfce3900b0865310b5c718450c6b57c6809f0aa",
       "gk2a_keys": [
         "t_end_utc_s",
@@ -416,14 +420,14 @@
         "lon",
         "lat"
       ],
-      "era5_json": "/Users/jp/Desktop/wfg-exp-coupled-defense/data_exp9/gangneung_2023/era5_hourly.json",
+      "era5_json": "data_exp9/gangneung_2023/era5_hourly.json",
       "era5_sha256": "2ad7cb4678fba0c7199f57aeb6cec6cedc1f624b0b7e36543ab347c3eb8c8cf2"
     }
   },
   "optional_gated_datasets_note": [
     {
       "dataset": "NASA Earthdata LAADS VNP14IMG / MOD14 L2 Swath Granules (2020-2023)",
-      "auth_required": "EARTHDATA_TOKEN (currently empty in /Users/jp/wildfireguardian-keys/keys.env)",
+      "auth_required": "EARTHDATA_TOKEN (environment variable, unset in keyless run)",
       "value_above_keyless": "Sub-daily 375 m VIIRS pixel-level clear-ground/cloud swath masks for 2020-2023 fires (currently replaced keylessly by daily 1 km MOD14A1/MYD14A1 clear/cloud/water masks + 375 m FIRMS/HMS fire detections + GOES geostationary FDC)."
     },
     {
@@ -431,5 +435,12 @@
       "auth_required": "FIRMS_MAP_KEY / EARTHDATA_TOKEN",
       "value_above_keyless": "Direct live fine-fuel moisture (FM100/LFM) and NRT streaming latency; historical evaluations here use keyless ERA5 RH/T VPD + FIRMS country archives + NOAA HMS."
     }
-  ]
+  ],
+  "airborne_ir_source_url": "https://doi.org/10.5281/zenodo.14908016 (Magstadt et al. 2026 CC BY 4.0 NIROPS 29-fire archive)",
+  "creek_ground_events": {
+    "source_url": "https://inciweb.wildfire.gov/ (InciWeb 55082 / USFS Report of Investigation 20-05-MAMP0J1, Creek Fire 2020)",
+    "output_csv": "data_sw1_env_svm/creek_ground_events.csv",
+    "output_sha256": "441020830313fdeb10d562ad1943a6249aa81d875bc6306f5f4f2d43672f71ee",
+    "n_timed_events": 3
+  }
 }

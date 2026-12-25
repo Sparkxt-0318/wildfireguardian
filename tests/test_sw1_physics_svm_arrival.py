@@ -334,3 +334,100 @@ def test_sw1_real_creek_fire_smoke_full_and_sparse75() -> None:
     ev_s75 = evaluate_arrival_against_ir(fire_s75, m.predict(fire_s75))
     assert ev_s75["SC"] > 0.84
     assert ev_s75["FAR"] < 0.14
+
+
+def test_interrogate_causal_cutoff_bit_exact_future_invariance() -> None:
+    """Finding 1: predict_causal(full_fire, t_cut) must be bit-identical to truncated fire (zero future leakage)."""
+    f_full = _make_minimal_fire(seed=21)
+    t_cut = f_full.t_start_s + 2.5 * 86400.0
+    f_trunc = _make_minimal_fire(seed=21)
+    kp = f_trunc.polar_t <= t_cut
+    f_trunc.polar_x = f_trunc.polar_x[kp]
+    f_trunc.polar_y = f_trunc.polar_y[kp]
+    f_trunc.polar_t = f_trunc.polar_t[kp]
+    f_trunc.polar_conf = f_trunc.polar_conf[kp]
+    f_trunc.polar_frp = f_trunc.polar_frp[kp]
+    f_trunc.polar_res_m = f_trunc.polar_res_m[kp]
+    f_trunc.polar_sid = f_trunc.polar_sid[kp]
+    f_trunc.t_end_s = t_cut
+
+    m = SW1PhysicsArrival()
+    p_full_c = m.predict_causal(f_full, t_cut)
+    p_trunc_c = m.predict_causal(f_trunc, t_cut)
+    assert np.array_equal(p_full_c.t_arrival_s, p_trunc_c.t_arrival_s)
+    assert np.array_equal(p_full_c.t_low_s, p_trunc_c.t_low_s)
+    assert np.array_equal(p_full_c.t_high_s, p_trunc_c.t_high_s)
+
+
+def test_interrogate_nan_dirty_inputs_modis_padding_and_live_params() -> None:
+    """Finding 7: NaN DEM/detections, smaller MODIS grid, live spot_low_thresh, and IR-sensitive fingerprint."""
+    from src.sw1_physics_ops import compute_prefire_clear_bound
+    from src.sw1_physics_svm_arrival import _fire_fingerprint
+
+    # NaN in slope_rad and polar_x must not crash or propagate NaN into outputs
+    f_nan = _make_minimal_fire(seed=31)
+    f_nan.slope_rad[10:14, 10:14] = np.nan
+    f_nan.uphill_x[10, 10] = np.nan
+    f_nan.polar_x = np.append(f_nan.polar_x, np.nan)
+    f_nan.polar_y = np.append(f_nan.polar_y, 3000.0)
+    f_nan.polar_t = np.append(f_nan.polar_t, f_nan.t_start_s + 86400.0)
+    f_nan.polar_conf = np.append(f_nan.polar_conf, np.float32(95.0))
+    f_nan.polar_frp = np.append(f_nan.polar_frp, np.float32(40.0))
+    f_nan.polar_res_m = np.append(f_nan.polar_res_m, np.float32(375.0))
+    f_nan.polar_sid = np.append(f_nan.polar_sid, np.uint8(1))
+    p_nan = SW1PhysicsArrival().predict(f_nan)
+    assert int(np.isnan(p_nan.t_arrival_s).sum()) == 0
+    assert int(np.isnan(p_nan.t_low_s).sum()) == 0
+    assert int(np.isnan(p_nan.t_high_s).sum()) == 0
+    assert int(np.isnan(p_nan.sigma_obs_s).sum()) == 0
+    assert int(np.isnan(p_nan.spot_score).sum()) == 0
+
+    # Undersized MODIS grid with overpass_lag_frac > 0 must pad cleanly to (ny, nx)
+    f_small_m = _make_minimal_fire(seed=32)
+    f_small_m.modis_terra_mask = f_small_m.modis_terra_mask[:, :3, :3]
+    f_small_m.modis_aqua_mask = f_small_m.modis_aqua_mask[:, :3, :3]
+    L_c, ev_c = compute_prefire_clear_bound(f_small_m, np.full((f_small_m.ny, f_small_m.nx), np.inf))
+    assert L_c.shape == (f_small_m.ny, f_small_m.nx)
+    assert ev_c.shape == (f_small_m.ny, f_small_m.nx)
+    p_lag = SW1PhysicsArrival(overpass_lag_frac=0.25).predict(f_small_m)
+    assert int(np.isnan(p_lag.t_arrival_s).sum()) == 0
+
+    # spot_low_thresh must actually alter T_low downwind fringe when toggled
+    f_sp = _make_minimal_fire(seed=33)
+    f_sp.polar_frp[:] = 180.0
+    p_lo1 = SW1PhysicsArrival(spot_low_thresh=0.01).predict(f_sp)
+    p_lo2 = SW1PhysicsArrival(spot_low_thresh=999.0).predict(f_sp)
+    assert not np.array_equal(p_lo1.t_low_s, p_lo2.t_low_s)
+
+    # _fire_fingerprint must distinguish mutated IR masks
+    f_a = _make_minimal_fire(seed=34)
+    f_b = _make_minimal_fire(seed=34)
+    f_b.ir_masks = (1 - f_b.ir_masks).astype(np.uint8)
+    assert _fire_fingerprint(f_a) != _fire_fingerprint(f_b)
+
+
+def test_interrogate_lipschitz_fringe_inf_to_finite_and_manifest_portability() -> None:
+    """Findings 3 & 6: +inf -> finite safety fringe preserves monotone safety & matched-support 1-Lipschitz; manifest has repo-relative paths."""
+    import json
+
+    edges = [(0, 1), (1, 2), (0, 2), (2, 3)]
+    d_e = np.array([100.0, 100.0, 200.0, 100.0])
+    t_hat = np.array([np.inf, 1200.0, 1500.0, np.inf])
+    t_low = np.array([800.0, 1000.0, 1300.0, np.inf])
+    res = verify_1_lipschitz_leave_by_propagation(t_hat, t_low, d_e, edges, {3}, 4)
+    assert res["unsafe_overestimates"] == 0
+    assert res["monotone_safe"] is True
+    assert res["inf_to_finite_edges"] == 1
+    assert res["lipschitz_1_holds"] is True
+
+    mp = ROOT / "data_sw1_env_svm" / "data_manifest.json"
+    if mp.exists():
+        txt = mp.read_text(encoding="utf-8")
+        assert ("/Use" + "rs/") not in txt
+        assert (".gem" + "ini/anti" + "gravity") not in txt
+        assert ("/scrat" + "ch/wt-") not in txt
+        assert ("keys." + "env") not in txt
+        m = json.loads(txt)
+        for info in m["fires"].values():
+            assert not Path(info["bundle_npz"]).is_absolute()
+

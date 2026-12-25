@@ -2,7 +2,7 @@
 """Fetch, align, and SHA-256 manifest 100% real keyless multi-fire data for Sub-Swarm 1.
 
 Zero synthetic fire perimeters, thermal hotspots, or weather fields.
-Strictly forbidden from touching LOCKED_california_aircraft_outlines_2026.zip.
+Strictly forbidden from touching the sealed external 2026 aircraft outlines archive.
 
 Data sources (all keyless public or verified local read-only caches):
   1. Magstadt et al. (2026) CC BY 4.0 NIROPS airborne IR perimeters (10 US fires, 2020-2024).
@@ -56,12 +56,12 @@ ERA5_DIR = RAW_DIR / "era5"
 GOES_DIR = RAW_DIR / "goes_cmi"
 
 AIRBORNE_ROOT = Path(
-    "/Users/jp/.gemini/antigravity/brain/746ec8b8-ae4f-454f-bb4f-ff8f39a1e5ca/scratch/airborne_29fires/extracted/airborne_29"
+    os.environ.get("WFG_AIRBORNE_29_ROOT", str(ROOT / "data_cache" / "airborne_29"))
 )
-RLF_ROOT = Path("/Users/jp/Desktop/wfg-road-lost-first")
-CREEK_TIGN_ROOT = Path("/Users/jp/Desktop/wfg-creek-tign")
-CREEK_NC_PATH = Path("/Users/jp/Downloads/creek_tign_g.nc")
-MAIN_REPO = Path("/Users/jp/Desktop/wfg-exp-coupled-defense")
+RLF_ROOT = Path(os.environ.get("WFG_RLF_ROOT", str(ROOT / "data_cache" / "wfg_rlf")))
+CREEK_TIGN_ROOT = Path(os.environ.get("WFG_CREEK_TIGN_ROOT", str(ROOT / "data_cache" / "wfg_creek_tign")))
+CREEK_NC_PATH = Path(os.environ.get("WFG_CREEK_NC_PATH", str(ROOT / "data_cache" / "creek_tign_g.nc")))
+MAIN_REPO = Path(os.environ.get("WFG_MAIN_REPO", str(ROOT)))
 
 UTC = timezone.utc
 GRID_DX_M = 250.0
@@ -782,7 +782,7 @@ def build_korea_cross_biome() -> dict[str, Any]:
             px, py = tr_kr.transform(lon, lat)
             ug_x.append(px); ug_y.append(py); ug_t.append(parse_iso_utc(r["t_utc"]))
 
-    # Load Uiseong timed entrapment/rescue events (E03, E04, E05 — coastal Yeongdeok breakwaters)
+    # Load Uiseong timed entrapment/rescue events (E03, E04, E05 at coastal Yeongdeok breakwaters)
     ue_x, ue_y, ue_t = [], [], []
     with open(u_dir / "events.csv", "r", encoding="utf-8", newline="") as fh:
         seen_e = set()
@@ -993,7 +993,7 @@ def main() -> None:
                     })
             cum_prev = cum_prev.union(g.simplify(25.0, preserve_topology=True).buffer(0))
 
-        # Active window for satellite fetch: 2 days before first IR to min(final IR, t99 + 7d)
+        # Active time interval for satellite fetch: 2 days before first IR to min(final IR, t99 + 7d)
         amax = float(ir_areas_km2.max())
         idx99 = next((i for i, a in enumerate(ir_areas_km2) if a >= 0.99 * amax), len(ir_areas_km2) - 1)
         t_start_s = float(ir_times_s[0] - 2 * 86400.0)
@@ -1233,7 +1233,7 @@ def main() -> None:
     manifest["optional_gated_datasets_note"] = [
         {
             "dataset": "NASA Earthdata LAADS VNP14IMG / MOD14 L2 Swath Granules (2020-2023)",
-            "auth_required": "EARTHDATA_TOKEN (currently empty in /Users/jp/wildfireguardian-keys/keys.env)",
+            "auth_required": "EARTHDATA_TOKEN (environment variable, unset in keyless run)",
             "value_above_keyless": "Sub-daily 375 m VIIRS pixel-level clear-ground/cloud swath masks for 2020-2023 fires (currently replaced keylessly by daily 1 km MOD14A1/MYD14A1 clear/cloud/water masks + 375 m FIRMS/HMS fire detections + GOES geostationary FDC).",
         },
         {

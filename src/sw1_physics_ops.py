@@ -113,8 +113,17 @@ def compute_prefire_clear_bound(
             if np.any(pre):
                 L_1km[pre] = np.maximum(L_1km[pre], t_obs)
 
-    L_250 = np.repeat(np.repeat(L_1km, 4, axis=0), 4, axis=1)[:ny, :nx]
-    ever_clr = np.repeat(np.repeat((clr_cnt > 0).astype(np.uint8), 4, axis=0), 4, axis=1)[:ny, :nx]
+    L_250_raw = np.repeat(np.repeat(L_1km, 4, axis=0), 4, axis=1)
+    ever_raw = np.repeat(np.repeat((clr_cnt > 0).astype(np.uint8), 4, axis=0), 4, axis=1)
+    hy, hx = L_250_raw.shape
+    if hy < ny or hx < nx:
+        L_250 = np.full((ny, nx), -np.inf, dtype=np.float64)
+        ever_clr = np.zeros((ny, nx), dtype=np.uint8)
+        L_250[: min(hy, ny), : min(hx, nx)] = L_250_raw[: min(hy, ny), : min(hx, nx)]
+        ever_clr[: min(hy, ny), : min(hx, nx)] = ever_raw[: min(hy, ny), : min(hx, nx)]
+    else:
+        L_250 = L_250_raw[:ny, :nx]
+        ever_clr = ever_raw[:ny, :nx]
     return L_250, ever_clr
 
 
@@ -141,17 +150,23 @@ def build_anisotropic_eikonal_graph(
     n_cells = ny * nx
     dx = fire.dx
 
-    ws_c = np.clip(ws.astype(np.float64), 0.0, 22.0)
+    ws_clean = np.nan_to_num(ws.astype(np.float64), nan=0.0, posinf=22.0, neginf=0.0)
+    ux_clean = np.nan_to_num(ux.astype(np.float64), nan=0.0, posinf=0.0, neginf=0.0)
+    uy_clean = np.nan_to_num(uy.astype(np.float64), nan=0.0, posinf=0.0, neginf=0.0)
+    rh_clean = np.nan_to_num(rh.astype(np.float64), nan=30.0, posinf=100.0, neginf=15.0)
+    slope_clean = np.nan_to_num(fire.slope_rad.astype(np.float64), nan=0.0, posinf=1.15, neginf=0.0)
+    up_x = np.nan_to_num(fire.uphill_x.astype(np.float64), nan=0.0, posinf=0.0, neginf=0.0)
+    up_y = np.nan_to_num(fire.uphill_y.astype(np.float64), nan=0.0, posinf=0.0, neginf=0.0)
+
+    ws_c = np.clip(ws_clean, 0.0, 22.0)
     spd_safe = np.maximum(ws_c, 1e-4)
-    uhat_x = ux.astype(np.float64) / spd_safe
-    uhat_y = uy.astype(np.float64) / spd_safe
+    uhat_x = ux_clean / spd_safe
+    uhat_y = uy_clean / spd_safe
     has_wind = (ws_c > 0.3).astype(np.float64)
 
-    tan_s = np.tan(np.clip(fire.slope_rad.astype(np.float64), 0.0, 1.15))
+    tan_s = np.tan(np.clip(slope_clean, 0.0, 1.15))
     tan_s2 = np.minimum(tan_s * tan_s, 1.8)
-    up_x = fire.uphill_x.astype(np.float64)
-    up_y = fire.uphill_y.astype(np.float64)
-    dry_fac = np.exp(-rh_decay * np.clip(rh.astype(np.float64) - 15.0, 0.0, 85.0) / 100.0)
+    dry_fac = np.exp(-rh_decay * np.clip(rh_clean - 15.0, 0.0, 85.0) / 100.0)
     water = fire.water_mask > 0
 
     rows_l: list[np.ndarray] = []
@@ -284,6 +299,14 @@ def compute_downwind_spotting_field(
     if fx.size == 0:
         return spot_score.astype(np.float32), spot_t_best
 
+    # Filter out any non-finite coordinates or timestamps cleanly
+    fin_in = np.isfinite(fx) & np.isfinite(fy) & np.isfinite(ft) & np.isfinite(fconf)
+    if not np.any(fin_in):
+        return spot_score.astype(np.float32), spot_t_best
+    fx, fy, ft = fx[fin_in], fy[fin_in], ft[fin_in]
+    fconf = fconf[fin_in]
+    ffrp = np.nan_to_num(ffrp[fin_in], nan=0.0, posinf=0.0, neginf=0.0)
+
     # Filter to confident active burning sources with convective lofting FRP
     # Note: if FRP is mostly 0 (missing in sensor), fall back to confidence >= 80 with nominal 35 MW
     frp_eff = np.where(ffrp > 0.5, ffrp, np.where(fconf >= 80.0, 30.0, 10.0))
@@ -293,6 +316,10 @@ def compute_downwind_spotting_field(
 
     sx, sy, st, sfrp = fx[cand], fy[cand], ft[cand], frp_eff[cand]
     ux_s, uy_s, ws_s, rh_s = fire.wind_to_vector_at(st)
+    ux_s = np.nan_to_num(ux_s, nan=0.0, posinf=0.0, neginf=0.0)
+    uy_s = np.nan_to_num(uy_s, nan=0.0, posinf=0.0, neginf=0.0)
+    ws_s = np.nan_to_num(ws_s, nan=0.0, posinf=0.0, neginf=0.0)
+    rh_s = np.nan_to_num(rh_s, nan=30.0, posinf=100.0, neginf=12.0)
     windy = ws_s >= min_wind_mps
     if not np.any(windy):
         return spot_score.astype(np.float32), spot_t_best
@@ -320,7 +347,8 @@ def compute_downwind_spotting_field(
 
     grid_xs = fire.grid_xs
     grid_ys = fire.grid_ys
-    tan_slope = np.tan(np.clip(fire.slope_rad.astype(np.float64), 0.0, 1.1))
+    slope_clean = np.nan_to_num(fire.slope_rad.astype(np.float64), nan=0.0, posinf=1.1, neginf=0.0)
+    tan_slope = np.tan(np.clip(slope_clean, 0.0, 1.1))
     not_water = (fire.water_mask == 0).astype(np.float64)
     rad_cells = int(math.ceil(max_jump_m / dx))
 

@@ -2,7 +2,7 @@
 """Frozen Multi-Fire Real-Data LOFO Benchmark Harness for Sub-Swarm 1.
 
 Evaluates arrival-time estimators with ZERO airborne-IR label leakage across:
-  - 10 real US NIROPS airborne-IR wildfires (716 perimeters, 765 detached spot islands >=300 m):
+  - 10 real US NIROPS airborne-IR wildfires (716 perimeters, 855 detached spot islands >=300 m):
       * 5 Farguell et al. (2021) 2020 CA overlap fires (Creek, August, North, SQF, RedSalmon)
       * 5 Held-out out-of-state / out-of-year fires (CameronPeak 2020 CO, Dixie 2021 CA,
         CedarCreek 2022 OR, HermitsPeak 2022 NM, Wapiti 2024 ID)
@@ -56,6 +56,8 @@ METRIC_KEYS = [
     "Interval_MAE_h",
     "Midpoint_MAE_h",
     "Late_MAE_h",
+    "Cell_Cov_Tlow_le_IR",
+    "Cell_Cov_Interval_Intersects",
     "Spot_POD_300m",
     "Spot_Hit25_300m",
     "Spot_MAE_h_300m",
@@ -131,9 +133,18 @@ def evaluate_creek_wrfsfire(fire: FireDataset, pred: ArrivalPrediction) -> dict[
     return out
 
 
-def evaluate_creek_ground_events(fire: FireDataset, pred: ArrivalPrediction) -> dict[str, Any]:
-    """Check arrival timing at Creek Fire's 3 real timed ground records (Mammoth Pool, Camp Edison, Cressman's)."""
-    ev_path = Path("/Users/jp/Desktop/wfg-creek-tign/fires/creek_2020/inputs/events.csv")
+def evaluate_creek_ground_events(
+    fire: FireDataset,
+    pred: ArrivalPrediction,
+    *,
+    causal_fn: Callable[[FireDataset, float], ArrivalPrediction] | None = None,
+) -> dict[str, Any]:
+    """Check arrival timing at Creek Fire's 3 real timed ground records (Mammoth Pool, Camp Edison, Cressman's).
+
+    Reports BOTH retrospective reconstruction timing (full-fire detections) and strictly causal
+    online timing (`t <= t_record_s`, zero future detections) when `causal_fn` is provided.
+    """
+    ev_path = Path(os.environ.get("WFG_CREEK_EVENTS_CSV", str(DATA_DIR / "creek_ground_events.csv")))
     if not ev_path.exists():
         return {"available": False}
     import csv
@@ -159,16 +170,135 @@ def evaluate_creek_ground_events(fire: FireDataset, pred: ArrivalPrediction) -> 
                 "event_id": r["event_id"],
                 "type": r["type"],
                 "t_record_s": ts,
-                "lead_500m_h": round((ts - t_hat_500m) / 3600.0, 2) if np.isfinite(t_hat_500m) else None,
-                "err_pt_h": round((t_hat_pt - ts) / 3600.0, 2) if np.isfinite(t_hat_pt) else None,
-                "detected_by_record_500m": bool(t_hat_500m <= ts),
+                "retrospective_lead_500m_h": round((ts - t_hat_500m) / 3600.0, 2) if np.isfinite(t_hat_500m) else None,
+                "retrospective_err_pt_h": round((t_hat_pt - ts) / 3600.0, 2) if np.isfinite(t_hat_pt) else None,
+                "retrospective_detected_by_record_500m": bool(t_hat_500m <= ts),
             }
             if pred.t_low_s is not None:
                 tl_500m = float(np.min(pred.t_low_s[y0:y1, x0:x1]))
-                entry["t_low_lead_500m_h"] = round((ts - tl_500m) / 3600.0, 2) if np.isfinite(tl_500m) else None
-                entry["t_low_detected_by_record_500m"] = bool(tl_500m <= ts)
+                entry["retrospective_t_low_lead_500m_h"] = round((ts - tl_500m) / 3600.0, 2) if np.isfinite(tl_500m) else None
+                entry["retrospective_t_low_detected_by_record_500m"] = bool(tl_500m <= ts)
+            if causal_fn is not None:
+                p_c = causal_fn(fire, ts)
+                tc_500m = float(np.min(p_c.t_arrival_s[y0:y1, x0:x1]))
+                entry["causal_lead_500m_h"] = round((ts - tc_500m) / 3600.0, 2) if np.isfinite(tc_500m) else None
+                entry["causal_detected_by_record_500m"] = bool(tc_500m <= ts)
+                if p_c.t_low_s is not None:
+                    tcl_500m = float(np.min(p_c.t_low_s[y0:y1, x0:x1]))
+                    entry["causal_t_low_lead_500m_h"] = round((ts - tcl_500m) / 3600.0, 2) if np.isfinite(tcl_500m) else None
+                    entry["causal_t_low_detected_by_record_500m"] = bool(tcl_500m <= ts)
             rows.append(entry)
     return {"available": True, "events": rows}
+
+
+def evaluate_real_osm_road_graph_propagation(
+    fire: FireDataset,
+    pred: ArrivalPrediction,
+) -> dict[str, Any]:
+    """Audit downstream backward leave-by propagation via `src/solvers.py::_baseline_backward_permanent`
+    on a real OSM road graph (`data_exp14/glass_2020/graph.json`, 7,110 nodes, 13,336 edges),
+    comparing `T_low` against `T_hat` (exact monotone safety) and honestly against real NIROPS IR
+    and real Creek WRF-SFIRE arrival times.
+    """
+    g_path = ROOT / "data_exp14" / "glass_2020" / "graph.json"
+    if not g_path.exists() or pred.t_low_s is None:
+        return {"available": False}
+    from src.model import DynamicGraph
+    from src.solvers import _baseline_backward_permanent
+
+    gdata = json.loads(g_path.read_text(encoding="utf-8"))
+    nodes = gdata["nodes"]
+    edges = gdata["edges"]
+    id_to_idx = {n["id"]: i for i, n in enumerate(nodes)}
+    n_nodes = len(nodes)
+    nxs = np.array([n["x"] for n in nodes], dtype=np.float64)
+    nys = np.array([n["y"] for n in nodes], dtype=np.float64)
+    u_frac = (nxs - nxs.min()) / max(nxs.max() - nxs.min(), 1.0)
+    v_frac = (nys - nys.min()) / max(nys.max() - nys.min(), 1.0)
+    cx = np.clip((0.1 + 0.8 * u_frac) * (fire.nx - 1), 0, fire.nx - 1).astype(np.int32)
+    cy = np.clip((0.1 + 0.8 * (1.0 - v_frac)) * (fire.ny - 1), 0, fire.ny - 1).astype(np.int32)
+
+    x_lo, x_hi = np.percentile(nxs, [2, 98])
+    y_lo, y_hi = np.percentile(nys, [2, 98])
+    shelters = {
+        i for i in range(n_nodes)
+        if nxs[i] <= x_lo or nxs[i] >= x_hi or nys[i] <= y_lo or nys[i] >= y_hi
+    }
+    tail = [id_to_idx[e["u"]] for e in edges]
+    head = [id_to_idx[e["v"]] for e in edges]
+    D = [max(1, int(e.get("travel_ticks", 1))) for e in edges]
+    dt_tick = 60.0
+    H = int(np.ceil((fire.t_end_s - fire.t_start_s) / dt_tick)) + 1000
+
+    def _run_solver(grid_s: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+        B_l: list[list[tuple[int, int]]] = []
+        A_l: list[list[tuple[int, int]]] = []
+        raw_s = np.empty(len(edges), dtype=np.float64)
+        for i in range(len(edges)):
+            u, v = tail[i], head[i]
+            ts = min(float(grid_s[cy[u], cx[u]]), float(grid_s[cy[v], cx[v]]))
+            raw_s[i] = ts
+            if not np.isfinite(ts):
+                B_l.append([])
+                A_l.append([(0, H)])
+            else:
+                bt = max(1, int(round((ts - fire.t_start_s) / dt_tick)))
+                if bt > H:
+                    B_l.append([])
+                    A_l.append([(0, H)])
+                else:
+                    B_l.append([(bt, H)])
+                    A_l.append([(0, bt - 1)])
+        g = DynamicGraph(H=H, n_nodes=n_nodes, tail=tail, head=head, D=D, B=B_l, A=A_l, waitable=[True] * n_nodes)
+        best_g = _baseline_backward_permanent(g, shelters)
+        L = np.full(n_nodes, -1, dtype=np.int64)
+        for s in shelters:
+            L[s] = H
+        for e_i in range(len(edges)):
+            u = tail[e_i]
+            if u in shelters:
+                continue
+            k = best_g[e_i]
+            if k < 0:
+                continue
+            b_s = B_l[e_i][0][0] if B_l[e_i] else H + 10
+            dep = min(k - D[e_i], b_s - 1)
+            if dep > L[u]:
+                L[u] = dep
+        return L, raw_s
+
+    L_hat, raw_hat = _run_solver(pred.t_arrival_s)
+    L_low, raw_low = _run_solver(pred.t_low_s)
+
+    first_k = np.full((fire.ny, fire.nx), -1, dtype=np.int32)
+    for kk in range(len(fire.ir_times_s)):
+        first_k[(fire.ir_masks[kk] > 0) & (first_k < 0)] = kk
+    t_ir_hi = np.where(first_k >= 0, fire.ir_times_s[np.maximum(first_k, 0)], np.inf)
+    L_ir, _ = _run_solver(t_ir_hi)
+
+    out: dict[str, Any] = {
+        "available": True,
+        "graph_source": "data_exp14/glass_2020/graph.json",
+        "n_nodes": n_nodes,
+        "n_edges": len(edges),
+        "n_shelters": len(shelters),
+        "t_low_vs_t_hat_unsafe_overestimates": int(np.sum((L_low >= 0) & (L_hat >= 0) & (L_low > L_hat))),
+        "t_low_vs_nirops_ir_unsafe_overestimates": int(np.sum((L_low > L_ir) & (L_ir < H))),
+        "t_low_vs_nirops_ir_false_unblocked": int(np.sum((L_low == H) & (L_ir < H))),
+        "lipschitz_1_check_osm": verify_1_lipschitz_leave_by_propagation(
+            raw_hat, raw_low, np.array([d * dt_tick for d in D], dtype=np.float64),
+            list(zip(tail, head)), shelters, n_nodes,
+        ),
+    }
+    wrf_p = DATA_DIR / "creek_wrfsfire_ref.npz"
+    if wrf_p.exists():
+        z = np.load(wrf_p)
+        t_wrf = np.asarray(z["tign_mean_s"], dtype=np.float64)
+        w_b = np.asarray(z["burned_mask"], dtype=np.uint8) > 0
+        L_wrf, _ = _run_solver(np.where(w_b & np.isfinite(t_wrf), t_wrf, np.inf))
+        out["t_low_vs_wrfsfire_unsafe_overestimates"] = int(np.sum((L_low > L_wrf) & (L_wrf < H)))
+        out["t_low_vs_wrfsfire_false_unblocked"] = int(np.sum((L_low == H) & (L_wrf < H)))
+    return out
 
 
 def evaluate_nifc_2018_crew_spots(
@@ -401,13 +531,30 @@ def evaluate_korea_cross_biome(
         "uiseong_gwis_SC": round((2.0 * a) / max(2.0 * a + b + c, 1.0), 4),
         "uiseong_gwis_POD": round(a / max(a + b, 1.0), 4),
         "uiseong_gwis_FAR": round(c / max(a + c, 1.0), 4),
-        "coastal_entrapment_leads_h": ev_leads,
-        "coastal_entrapment_early_count": int(sum(1 for v in ev_leads if v is not None and v >= 0.0)),
+        "retrospective_coastal_entrapment_leads_h": ev_leads,
+        "retrospective_coastal_entrapment_early_count": int(sum(1 for v in ev_leads if v is not None and v >= 0.0)),
         "coastal_entrapment_total": len(ev_leads),
     }
     if ev_leads_tlow:
-        out["t_low_coastal_leads_h"] = ev_leads_tlow
-        out["t_low_coastal_early_count"] = int(sum(1 for v in ev_leads_tlow if v is not None and v >= 0.0))
+        out["retrospective_t_low_coastal_leads_h"] = ev_leads_tlow
+        out["retrospective_t_low_coastal_early_count"] = int(sum(1 for v in ev_leads_tlow if v is not None and v >= 0.0))
+    # Strictly causal check (t <= t_ev) when model supports causal_cutoff_s
+    if model_fn.__name__ == "predict_sw1_physics_lofo":
+        from src.sw1_physics_svm_arrival import predict_sw1_physics_lofo
+        c_leads, c_leads_tl = [], []
+        for x, y, t_ev in zip(ex, ey, et):
+            ix = int(np.clip(round((x - x0) / dx - 0.5), 0, nx - 1))
+            iy = int(np.clip(round((y_top - y) / dx - 0.5), 0, ny - 1))
+            p_c = predict_sw1_physics_lofo(train_fires, fd, causal_cutoff_s=float(t_ev))
+            th_c = float(np.min(p_c.t_arrival_s[max(0, iy - 4):min(ny, iy + 5), max(0, ix - 4):min(nx, ix + 5)]))
+            c_leads.append(round((t_ev - th_c) / 3600.0, 2) if np.isfinite(th_c) else None)
+            if p_c.t_low_s is not None:
+                tl_c = float(np.min(p_c.t_low_s[max(0, iy - 4):min(ny, iy + 5), max(0, ix - 4):min(nx, ix + 5)]))
+                c_leads_tl.append(round((t_ev - tl_c) / 3600.0, 2) if np.isfinite(tl_c) else None)
+        out["causal_coastal_entrapment_leads_h"] = c_leads
+        out["causal_coastal_entrapment_early_count"] = int(sum(1 for v in c_leads if v is not None and v >= 0.0))
+        out["causal_t_low_coastal_leads_h"] = c_leads_tl
+        out["causal_t_low_coastal_early_count"] = int(sum(1 for v in c_leads_tl if v is not None and v >= 0.0))
     return out
 
 
@@ -488,7 +635,11 @@ def run_benchmark(
 
                 if reg_name == "full" and eval_fire.fire_id == "creek_2020":
                     creek_wrf = evaluate_creek_wrfsfire(eval_fire, pred)
-                    creek_ev = evaluate_creek_ground_events(eval_fire, pred)
+                    causal_cb = None
+                    if mname == "sw1_physics_arrival":
+                        from src.sw1_physics_svm_arrival import predict_sw1_physics_lofo
+                        causal_cb = lambda f_c, t_cut, _tr=tr_fires: predict_sw1_physics_lofo(_tr, f_c, causal_cutoff_s=t_cut)
+                    creek_ev = evaluate_creek_ground_events(eval_fire, pred, causal_fn=causal_cb)
                     if pred.t_low_s is not None:
                         # Real 20x20 Creek core lattice 1-Lipschitz Theorem 1 check
                         sy0, sx0 = eval_fire.ny // 3, eval_fire.nx // 3
@@ -517,6 +668,7 @@ def run_benchmark(
                             shelters,
                             sub_h * sub_w,
                         )
+                        creek_wrf["real_osm_road_graph_check"] = evaluate_real_osm_road_graph_propagation(eval_fire, pred)
 
             f2020 = [r for r in per_fire_rows if r["cohort"] == "farguell_2020_ca"]
             hoos = [r for r in per_fire_rows if r["cohort"] == "heldout_oos"]
@@ -556,18 +708,26 @@ def run_benchmark(
         m_out["korea_cross_biome"] = evaluate_korea_cross_biome(fn, fires)
 
         # Dedicated 1-core repeatability latency check on timing_fire_id (benchmark-checklist Q5)
+        # Reports apples-to-apples fixed-hyperparameter single-fire inference latency (no 31-fit CV in loop)
+        # alongside full suite wall time (which includes cold calibration / per-fire CV).
         t_fire_list = [f for f in fires if f.fire_id == timing_fire_id] or [fires[0]]
         tf = t_fire_list[0]
         tr_tf = [f for f in fires if f.fire_id != tf.fire_id]
         lat_runs: list[float] = []
         for _ in range(max(1, timing_repeats)):
             t0 = time.perf_counter()
-            p_chk = fn(tr_tf, tf)
+            if mname == "farguell_2021_polar":
+                p_chk = FarguellSVM2021(include_geo=False, fixed_kc=5e5, fixed_gamma=1500.0, seed=42).predict(tf)
+            elif mname == "farguell_2021_plusgeo":
+                p_chk = FarguellSVM2021(include_geo=True, fixed_kc=5e5, fixed_gamma=1500.0, seed=42).predict(tf)
+            else:
+                p_chk = fn(tr_tf, tf)
             lat_runs.append(time.perf_counter() - t0)
             if int(np.isnan(p_chk.t_arrival_s).sum()) > 0:
                 m_out["error_count"] += 1
         m_out["latency_1core"] = {
             "fire_id": tf.fire_id,
+            "mode": "fixed_hyperparam_single_fire_inference",
             "n_repeats": len(lat_runs),
             "median_s": round(float(np.median(lat_runs)), 4),
             "min_s": round(float(np.min(lat_runs)), 4),

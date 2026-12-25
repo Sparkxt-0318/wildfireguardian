@@ -8,6 +8,7 @@ Zero modifications to frozen routing, CTM, or PASS-4 modules.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 import time
@@ -373,8 +374,11 @@ class FarguellSVM2021:
         include_geo: bool = False,
         max_fire_pts: int = 1000,
         clear_ratio: float = 3.0,
-        kc_grid: Sequence[float] = (1e4, 1e5),
-        kgamma_grid: Sequence[float] = (0.02, 0.06, 0.15),
+        kc_grid: Sequence[float] = (1e4, 1e5, 5e5, 1e6),
+        kgamma_grid: Sequence[float] = (0.06, 0.15, 0.40, 1.0),
+        fixed_kc: float | None = None,
+        fixed_gamma: float | None = None,
+        decision_threshold: float = 0.0,
         n_time_mesh: int = 64,
         seed: int = 42,
     ) -> None:
@@ -383,6 +387,9 @@ class FarguellSVM2021:
         self.clear_ratio = float(clear_ratio)
         self.kc_grid = tuple(float(v) for v in kc_grid)
         self.kgamma_grid = tuple(float(v) for v in kgamma_grid)
+        self.fixed_kc = float(fixed_kc) if fixed_kc is not None else None
+        self.fixed_gamma = float(fixed_gamma) if fixed_gamma is not None else None
+        self.decision_threshold = float(decision_threshold)
         self.n_time_mesh = int(n_time_mesh)
         self.seed = int(seed)
 
@@ -405,7 +412,15 @@ class FarguellSVM2021:
         ft = np.concatenate(ft_l)
         fc = np.concatenate(fc_l)
 
-        keep = (fc >= 70.0) & (ft >= fire.t_start_s) & (ft <= fire.t_end_s)
+        keep = (
+            np.isfinite(fx)
+            & np.isfinite(fy)
+            & np.isfinite(ft)
+            & np.isfinite(fc)
+            & (fc >= 70.0)
+            & (ft >= fire.t_start_s)
+            & (ft <= fire.t_end_s)
+        )
         fx, fy, ft, fc = fx[keep], fy[keep], ft[keep], fc[keep]
         if fx.size == 0:
             return np.zeros((0, 3)), np.zeros((0,), dtype=np.int32), np.zeros((0,))
@@ -441,8 +456,9 @@ class FarguellSVM2021:
                 yi, xi = np.nonzero(cube[d_i] == 5)
                 if yi.size == 0:
                     continue
-                step = max(1, yi.size // per_day)
-                yi, xi = yi[::step], xi[::step]
+                if yi.size > per_day:
+                    sel_d = rng.choice(yi.size, size=per_day, replace=False)
+                    yi, xi = yi[sel_d], xi[sel_d]
                 clr_x.append(xs_m[xi])
                 clr_y.append(ys_m[yi])
                 clr_t.append(np.full(yi.size, t_obs, dtype=np.float64))
@@ -491,32 +507,43 @@ class FarguellSVM2021:
         n_pts = X_norm.shape[0]
         s_x = max(float(np.std(X_norm)), 1e-6)
 
-        # 5-fold stratified CV grid search over (k_C, k_gamma) on satellite points ONLY
-        skf = StratifiedKFold(n_splits=5, shuffle=True, random_state=self.seed)
-        splits = list(skf.split(X_norm, y))
-        best_err = float("inf")
-        best_kc = self.kc_grid[0]
-        best_kg = self.kgamma_grid[0]
+        if self.fixed_kc is not None and self.fixed_gamma is not None:
+            best_kc = self.fixed_kc
+            gamma_best = self.fixed_gamma
+            best_kg = math.sqrt(n_pts) / max(gamma_best * 3.0 * s_x, 1e-12)
+            best_err = float("nan")
+        elif len(self.kc_grid) == 1 and len(self.kgamma_grid) == 1:
+            best_kc = self.kc_grid[0]
+            best_kg = self.kgamma_grid[0]
+            gamma_best = math.sqrt(n_pts) / (best_kg * 3.0 * s_x)
+            best_err = float("nan")
+        else:
+            # 5-fold stratified CV grid search over (k_C, k_gamma) on satellite points ONLY
+            skf = StratifiedKFold(n_splits=5, shuffle=True, random_state=self.seed)
+            splits = list(skf.split(X_norm, y))
+            best_err = float("inf")
+            best_kc = self.kc_grid[0]
+            best_kg = self.kgamma_grid[0]
 
-        for kc in self.kc_grid:
-            sw = np.clip((conf ** 3) / kc, 1e-4, 1e6)
-            for kg in self.kgamma_grid:
-                gamma = math.sqrt(n_pts) / (kg * 3.0 * s_x)
-                fold_errs = []
-                for tr_idx, va_idx in splits:
-                    clf = SVC(C=1.0, kernel="rbf", gamma=gamma, cache_size=256)
-                    clf.fit(X_norm[tr_idx], y[tr_idx], sample_weight=sw[tr_idx])
-                    pred = clf.predict(X_norm[va_idx])
-                    fold_errs.append(float(np.mean(pred != y[va_idx])))
-                mean_err = float(np.mean(fold_errs))
-                if mean_err < best_err:
-                    best_err = mean_err
-                    best_kc = kc
-                    best_kg = kg
+            for kc in self.kc_grid:
+                sw = np.clip((conf ** 3) / kc, 1e-4, 1e6)
+                for kg in self.kgamma_grid:
+                    gamma = math.sqrt(n_pts) / (kg * 3.0 * s_x)
+                    fold_errs = []
+                    for tr_idx, va_idx in splits:
+                        clf = SVC(C=1.0, kernel="rbf", gamma=gamma, cache_size=256)
+                        clf.fit(X_norm[tr_idx], y[tr_idx], sample_weight=sw[tr_idx])
+                        pred = clf.predict(X_norm[va_idx])
+                        fold_errs.append(float(np.mean(pred != y[va_idx])))
+                    mean_err = float(np.mean(fold_errs))
+                    if mean_err < best_err:
+                        best_err = mean_err
+                        best_kc = kc
+                        best_kg = kg
+            gamma_best = math.sqrt(n_pts) / (best_kg * 3.0 * s_x)
 
         # Refit on full satellite training set
         sw_best = np.clip((conf ** 3) / best_kc, 1e-4, 1e6)
-        gamma_best = math.sqrt(n_pts) / (best_kg * 3.0 * s_x)
         clf_final = SVC(C=1.0, kernel="rbf", gamma=gamma_best, cache_size=256)
         clf_final.fit(X_norm, y, sample_weight=sw_best)
 
@@ -550,7 +577,9 @@ class FarguellSVM2021:
             f_flat[i0:i1] = K_sp @ W_time + b
 
         f_vol = f_flat.reshape(fire.ny, fire.nx, self.n_time_mesh)
-        t_arr = _earliest_root_from_decision_volume(f_vol, t_mesh_s, threshold=0.0, use_cubic_spline=True)
+        t_arr = _earliest_root_from_decision_volume(
+            f_vol, t_mesh_s, threshold=self.decision_threshold, use_cubic_spline=True
+        )
 
         return ArrivalPrediction(
             t_arrival_s=t_arr,
@@ -644,12 +673,22 @@ def evaluate_arrival_against_ir(
         fn_unburned_rate = float(np.mean(unburned_fn))
         # Conformal-style safety coverage: true upper bound t_hi_true >= t_hat (predicted <= IR arrival)
         cov_le_ir = float(np.mean(t_hat <= t_hi_true))
+        if pred.t_low_s is not None and pred.t_high_s is not None:
+            tl_b = pred.t_low_s[br_mask]
+            th_b = pred.t_high_s[br_mask]
+            cell_cov_tlow = float(np.mean(tl_b <= t_hi_true))
+            cell_cov_interval = float(np.mean(np.isfinite(tl_b) & (tl_b <= t_hi_true) & (th_b >= t_lo_true)))
+        else:
+            cell_cov_tlow = float("nan")
+            cell_cov_interval = float("nan")
     else:
         interval_mae_h = float("nan")
         midpoint_mae_h = float("nan")
         late_mae_h = float("nan")
         fn_unburned_rate = float("nan")
         cov_le_ir = float("nan")
+        cell_cov_tlow = float("nan")
+        cell_cov_interval = float("nan")
 
     # Detached spot-fire island metrics (>=300 m and >=1000 m)
     spot_pods_300, spot_hits_300, spot_maes_300 = [], [], []
@@ -687,6 +726,8 @@ def evaluate_arrival_against_ir(
         "Late_MAE_h": late_mae_h,
         "Unburned_FN_rate": fn_unburned_rate,
         "Coverage_le_IR": cov_le_ir,
+        "Cell_Cov_Tlow_le_IR": cell_cov_tlow,
+        "Cell_Cov_Interval_Intersects": cell_cov_interval,
         "n_spots_300m": len(spot_pods_300),
         "Spot_POD_300m": float(np.mean(spot_pods_300)) if spot_pods_300 else float("nan"),
         "Spot_Hit25_300m": float(np.mean(spot_hits_300)) if spot_hits_300 else float("nan"),
@@ -715,16 +756,10 @@ def verify_1_lipschitz_leave_by_propagation(
         adj_rev: list[list[tuple[int, float, float]]] = [[] for _ in range(n_nodes)]
         for idx, (u, v) in enumerate(edges_uv):
             adj_rev[v].append((u, float(edge_travel_s[idx]), float(edge_block_s[idx])))
-        L = np.full(n_nodes, -math.inf, dtype=np.float64)
-        pq: list[tuple[float, int]] = []
-        for s in shelter_nodes:
-            L[s] = math.inf
-            heapq.heappush(pq, (-math.inf, s))
-        # Dijkstra on max-min path: pop largest L[v]
         # Replace +inf with large finite horizon for heap arithmetic
         H_BIG = 1e12
-        L[:] = -H_BIG
-        pq = []
+        L = np.full(n_nodes, -H_BIG, dtype=np.float64)
+        pq: list[tuple[float, int]] = []
         for s in shelter_nodes:
             L[s] = H_BIG
             heapq.heappush(pq, (-H_BIG, s))
@@ -747,34 +782,47 @@ def verify_1_lipschitz_leave_by_propagation(
     L_low = _backward_leave_by(t_low_edges)
     finite_both = (L_true > -1e11) & (L_low > -1e11) & (L_true < 1e11) & (L_low < 1e11)
     unsafe_overestimates = int(np.sum(L_low > L_true + 1e-6))
-    finite_shift = t_true_edges[np.isfinite(t_true_edges) & np.isfinite(t_low_edges)] - t_low_edges[np.isfinite(t_true_edges) & np.isfinite(t_low_edges)]
+
+    both_fin_e = np.isfinite(t_true_edges) & np.isfinite(t_low_edges)
+    inf_to_finite_edges = int(np.sum((~np.isfinite(t_true_edges)) & np.isfinite(t_low_edges)))
+    finite_shift = t_true_edges[both_fin_e] - t_low_edges[both_fin_e]
     max_edge_shift = float(np.max(finite_shift)) if finite_shift.size > 0 else 0.0
     max_lb_shift = float(np.max(L_true[finite_both] - L_low[finite_both])) if np.any(finite_both) else 0.0
-    lipschitz_violation = bool(max_lb_shift > max_edge_shift + 1e-5)
+
+    # When T_low also activates a finite safety fringe on +inf T_true edges, those fringe edges have
+    # infinite input shift (monotone safety L(T_low) <= L(T_true) still holds universally). Check exact
+    # finite-perturbation 1-Lipschitz on matched finite support alongside full-graph monotone safety.
+    if inf_to_finite_edges > 0:
+        t_low_matched = np.where(np.isfinite(t_true_edges), t_low_edges, np.inf)
+        L_low_matched = _backward_leave_by(t_low_matched)
+        fin_m = (L_true > -1e11) & (L_low_matched > -1e11) & (L_true < 1e11) & (L_low_matched < 1e11)
+        max_lb_shift_matched = float(np.max(L_true[fin_m] - L_low_matched[fin_m])) if np.any(fin_m) else 0.0
+        lipschitz_violation = bool(max_lb_shift_matched > max_edge_shift + 1e-5)
+    else:
+        max_lb_shift_matched = max_lb_shift
+        lipschitz_violation = bool(max_lb_shift > max_edge_shift + 1e-5)
+
     return {
         "n_nodes": n_nodes,
         "n_finite_both": int(np.sum(finite_both)),
+        "inf_to_finite_edges": inf_to_finite_edges,
         "unsafe_overestimates": unsafe_overestimates,
+        "monotone_safe": (unsafe_overestimates == 0),
         "max_edge_shift_s": max_edge_shift,
         "max_leave_by_shift_s": max_lb_shift,
+        "max_leave_by_shift_matched_support_s": max_lb_shift_matched,
         "lipschitz_1_holds": (unsafe_overestimates == 0) and (not lipschitz_violation),
     }
 
 
 class SW1PhysicsArrival:
     """Synthesized SW1 Winning Architecture: Density-Invariant Anisotropic Geodesic Closing +
-    Downwind Sardoy/Albini Spotting Protection + Causal GOES/MODIS Fusion + Split-Conformal [T_low, T_high].
+    Downwind Sardoy/Albini Spotting Protection + GOES Fusion + Out-of-Fold Conformal [T_low, T_high].
 
-    Combines the proven mechanisms from Arena Candidates A, B, and C under one clean unified model:
-      1. Footprint-aware VIIRS/MODIS filtering with Sardoy (2008)/Albini (1983) downwind plume
-         protection for detached spot-fire islands (>=300 m, >=1 km).
-      2. Density-invariant Anisotropic Geodesic Closing (wind-slope-dryness-water Eikonal expand ->
-         interior hole fill -> exact reverse-Eikonal erosion) adapting automatically to observable
-         nearest-neighbor spacing (resilient to 50%-75% sparse thinning with zero outer perimeter halo).
-      3. Local anisotropic arrival-time interpolation fused with gated geostationary GOES temporal
-         anchoring and strictly causal pre-fire MODIS FireMask==5 clear-ground lower bounds.
-      4. Strict LOFO heteroscedastic split-conformal asymmetric bounds [T_low, T_high] satisfying
-         T_low <= T_hat <= T_high and 1-Lipschitz Theorem 1 safe leave-by propagation.
+    Default `predict(fire)` performs retrospective space-time arrival-time reconstruction over
+    `[t_start_s, t_end_s]` (matching Farguell et al. 2021). Passing `causal_cutoff_s=t_now`
+    (or calling `predict_causal(fire, t_now)`) strictly truncates all polar, GEO, and MODIS
+    observations to `t <= t_now` with bit-for-bit future-detection invariance.
     """
 
     def __init__(
@@ -796,14 +844,13 @@ class SW1PhysicsArrival:
         q_early_sigma: float = 1.5,
         q_late_sigma: float = 1.2,
         spot_protect_thresh: float = 0.025,
-        spot_low_thresh: float = 0.45,
+        spot_low_thresh: float = 0.35,
         geo_max_dist_m: float = 750.0,
         geo_max_lead_s: float = 18.0 * 3600.0,
         enable_anisotropic_eikonal: bool = True,
         enable_geodesic_closing: bool = True,
         enable_spotting_module: bool = True,
         enable_goes_fusion: bool = True,
-        enable_modis_clear: bool = True,
         enable_modis_gating: bool = True,
         enable_conformal_bounds: bool = True,
     ) -> None:
@@ -830,11 +877,14 @@ class SW1PhysicsArrival:
         self.enable_geodesic_closing = bool(enable_geodesic_closing)
         self.enable_spotting_module = bool(enable_spotting_module)
         self.enable_goes_fusion = bool(enable_goes_fusion)
-        self.enable_modis_clear = bool(enable_modis_clear)
         self.enable_modis_gating = bool(enable_modis_gating)
         self.enable_conformal_bounds = bool(enable_conformal_bounds)
 
-    def predict(self, fire: FireDataset) -> ArrivalPrediction:
+    def predict_causal(self, fire: FireDataset, t_now_s: float) -> ArrivalPrediction:
+        """Strictly causal online arrival estimate using ONLY observations with t <= t_now_s."""
+        return self.predict(fire, causal_cutoff_s=float(t_now_s))
+
+    def predict(self, fire: FireDataset, *, causal_cutoff_s: float | None = None) -> ArrivalPrediction:
         from scipy.ndimage import binary_dilation, binary_fill_holes, distance_transform_edt, gaussian_filter, label, minimum_filter
         from scipy.spatial import cKDTree
         from .sw1_physics_ops import (
@@ -848,14 +898,21 @@ class SW1PhysicsArrival:
         t0_wall = time.perf_counter()
         ny, nx, dx = fire.ny, fire.nx, fire.dx
         not_water = fire.water_mask == 0
+        t_end_eff = min(fire.t_end_s, float(causal_cutoff_s)) if causal_cutoff_s is not None else fire.t_end_s
 
-        keep = (fire.polar_conf >= 70.0) & (fire.polar_t >= fire.t_start_s) & (fire.polar_t <= fire.t_end_s)
+        fin_p = (
+            np.isfinite(fire.polar_x)
+            & np.isfinite(fire.polar_y)
+            & np.isfinite(fire.polar_t)
+            & np.isfinite(fire.polar_conf)
+        )
+        keep = fin_p & (fire.polar_conf >= 70.0) & (fire.polar_t >= fire.t_start_s) & (fire.polar_t <= t_end_eff)
         fx = fire.polar_x[keep]
         fy = fire.polar_y[keep]
         ft = fire.polar_t[keep]
         fc = fire.polar_conf[keep]
-        ffrp = fire.polar_frp[keep]
-        fres = fire.polar_res_m[keep]
+        ffrp = np.nan_to_num(fire.polar_frp[keep], nan=0.0, posinf=0.0, neginf=0.0)
+        fres = np.nan_to_num(fire.polar_res_m[keep], nan=375.0, posinf=1000.0, neginf=375.0)
 
         if fx.size == 0:
             inf_g = np.full((ny, nx), np.inf, dtype=np.float64)
@@ -1036,13 +1093,19 @@ class SW1PhysicsArrival:
             detached_spots = np.zeros((ny, nx), dtype=bool)
             final_burn_mask = burned_seed.copy()
 
-        # 5. Causal Geostationary GOES Temporal Fusion strictly inside verified burned manifold
+        # 5. Geostationary GOES Temporal Fusion strictly inside verified burned manifold
         # Propagate verified GOES onset across its 3x3 (750 m) core footprint strictly inside final_burn_mask
         # and within [t_pol_near - geo_max_lead_s, t_pol_near] so it bridges 12-h polar gaps with ZERO spatial FAR!
         t_anchor = t_first.copy()
         geo_pulled = np.zeros((ny, nx), dtype=bool)
         if self.enable_goes_fusion and fire.geo_t.size > 0 and sy.size > 0:
-            g_keep = (fire.geo_conf >= 75.0) & (fire.geo_t >= fire.t_start_s) & (fire.geo_t <= fire.t_end_s)
+            fin_g = (
+                np.isfinite(fire.geo_x)
+                & np.isfinite(fire.geo_y)
+                & np.isfinite(fire.geo_t)
+                & np.isfinite(fire.geo_conf)
+            )
+            g_keep = fin_g & (fire.geo_conf >= 75.0) & (fire.geo_t >= fire.t_start_s) & (fire.geo_t <= t_end_eff)
             if np.any(g_keep):
                 gx, gy, gt = fire.geo_x[g_keep], fire.geo_y[g_keep], fire.geo_t[g_keep]
                 gix = np.clip(np.floor((gx - fire.x0) / dx).astype(np.int32), 0, nx - 1)
@@ -1071,7 +1134,7 @@ class SW1PhysicsArrival:
         # main-front overpass deconvolution (`overpass_lag_frac > 0`) can pull direct detections earlier
         # (for interpolated cells, `t_hat >= t_nw_s` already exceeds any pre-fire clear time `< t_nw_s - 1800 s`,
         #  so skipping a guaranteed no-op second pass avoids wasted work while water_mask stays strictly enforced).
-        need_l_clear = bool(self.enable_modis_clear and self.overpass_lag_frac > 0.0)
+        need_l_clear = bool(self.overpass_lag_frac > 0.0)
         l_clear_raw = compute_prefire_clear_bound(fire, t_first)[0] if need_l_clear else np.full((ny, nx), -np.inf, dtype=np.float64)
 
         # Space-Time Detached Spot-Ignition Detector (catches BOTH permanent AND later-merging spot fires!):
@@ -1133,7 +1196,7 @@ class SW1PhysicsArrival:
                 t_sp = np.maximum(fire.t_start_s, spot_earliest_t[sp_ok])
                 t_anchor[sp_ok] = np.minimum(t_anchor[sp_ok], t_sp)
 
-        # 6. Causal Local Space-Time Arrival Regression (zero Day-1 Dijkstra overrun + zero intermediate-front bloat!)
+        # 6. Local Space-Time Arrival Regression (Retrospective over t <= t_end_eff; zero Day-1 Dijkstra overrun)
         # Fade causal_std_beta smoothly under sparse thinning where interpolated cells are genuine front pixels.
         has_obs = np.isfinite(t_anchor) & final_burn_mask
         t_rel_h = np.where(has_obs, (t_anchor - fire.t_start_s) / 3600.0, 0.0)
@@ -1150,7 +1213,7 @@ class SW1PhysicsArrival:
         eff_beta = self.causal_std_beta * float(np.clip(1.75 - 0.55 * sparsity_scale, 0.15, 1.0))
         t_interp_s = np.where(
             has_den,
-            np.minimum(fire.t_end_s, fire.t_start_s + (mean_h + eff_beta * std_h) * 3600.0),
+            np.minimum(t_end_eff, fire.t_start_s + (mean_h + eff_beta * std_h) * 3600.0),
             np.inf,
         )
 
@@ -1181,11 +1244,9 @@ class SW1PhysicsArrival:
 
         if abs(self.lead_shift_s) > 1.0:
             fin = np.isfinite(t_hat)
-            t_hat = np.where(fin, np.clip(t_hat - self.lead_shift_s, fire.t_start_s, fire.t_end_s), np.inf)
+            t_hat = np.where(fin, np.clip(t_hat - self.lead_shift_s, fire.t_start_s, t_end_eff), np.inf)
 
-        # 7. Heteroscedastic Observable Uncertainty & Split-Conformal Asymmetric [T_low, T_high]
-        # Base scale reflects physical polar revisit half-period + NIROPS 24 h bracket uncertainty (~6 h),
-        # growing smoothly with distance to nearest detection, observable thinning, and downwind spotting flux.
+        # 7. Heteroscedastic Observable Uncertainty & Out-of-Fold Conformal Asymmetric [T_low, T_high]
         sigma_obs_s = np.sqrt(
             (3600.0 * 6.0) ** 2
             + (3600.0 * 3.0 * (np.minimum(dist_eucl_m, 4000.0) / 375.0)) ** 2
@@ -1198,7 +1259,7 @@ class SW1PhysicsArrival:
             low_geo = (d_expand <= min(eff_close_s * 0.65, 2000.0)) & not_water
             low_spot = (
                 self.enable_spotting_module
-                & (spot_score >= 0.35)
+                & (spot_score >= self.spot_low_thresh)
                 & (dist_eucl_m <= 2000.0)
                 & not_water
             )
@@ -1256,20 +1317,83 @@ class SW1PhysicsArrival:
 
 
 def _fire_fingerprint(f: FireDataset) -> tuple[Any, ...]:
-    """Content-sensitive cache fingerprint preventing stale reuse across thinned or mutated datasets."""
-    return (
-        f.fire_id,
-        int(f.polar_t.size),
-        int(f.geo_t.size),
-        float(f.polar_t[0]) if f.polar_t.size else 0.0,
-        float(f.polar_t[-1]) if f.polar_t.size else 0.0,
-        int(f.ir_masks.shape[0]),
-    )
+    """Cryptographic content-sensitive cache fingerprint preventing stale reuse on mutated masks/detections."""
+    h = hashlib.sha256()
+    h.update(f.fire_id.encode("utf-8"))
+    h.update(np.ascontiguousarray(f.ir_masks).tobytes())
+    h.update(np.ascontiguousarray(f.ir_times_s).tobytes())
+    h.update(np.ascontiguousarray(f.polar_x).tobytes())
+    h.update(np.ascontiguousarray(f.polar_y).tobytes())
+    h.update(np.ascontiguousarray(f.polar_t).tobytes())
+    h.update(np.ascontiguousarray(f.geo_x).tobytes())
+    h.update(np.ascontiguousarray(f.geo_y).tobytes())
+    h.update(np.ascontiguousarray(f.geo_t).tobytes())
+    return (f.fire_id, h.hexdigest()[:24])
 
 
 _LOFO_SW1_CACHE: dict[tuple[Any, ...], tuple[float, float, float, float, float]] = {}
 _SW1_CAL_EVAL_CACHE: dict[tuple[Any, ...], tuple[float, float, float, float, float]] = {}
 _SW1_CAL_RESID_CACHE: dict[tuple[Any, ...], tuple[float, float]] = {}
+_FARGUELL_LOFO_EVAL_CACHE: dict[tuple[Any, ...], tuple[float, float, float, float]] = {}
+_FARGUELL_LOFO_CACHE: dict[tuple[Any, ...], tuple[float, float, float]] = {}
+
+
+def predict_farguell_fair_lofo(
+    train_fires: list[FireDataset],
+    test_fire: FireDataset,
+    *,
+    include_geo: bool = False,
+) -> ArrivalPrediction:
+    """Fair strict-LOFO 3D isotropic RBF-SVM comparator (same 9-fire LOFO protocol as SW1PhysicsArrival)."""
+    key = (tuple(_fire_fingerprint(f) for f in train_fires), bool(include_geo))
+    if key not in _FARGUELL_LOFO_CACHE:
+        best_cfg = (1500.0, 5e5, 0.0)
+        best_obj = -1e9
+        for gamma_v in (500.0, 1500.0):
+            for kc_v in (5e5, 1e6):
+                for thr_v in (0.0, 0.25, 0.50):
+                    scs, apes, mpes, maes = [], [], [], []
+                    for cf in train_fires:
+                        ck = (_fire_fingerprint(cf), bool(include_geo), gamma_v, kc_v, thr_v)
+                        if ck not in _FARGUELL_LOFO_EVAL_CACHE:
+                            m = FarguellSVM2021(
+                                include_geo=include_geo,
+                                fixed_kc=kc_v,
+                                fixed_gamma=gamma_v,
+                                decision_threshold=thr_v,
+                                seed=42,
+                            )
+                            ev = evaluate_arrival_against_ir(cf, m.predict(cf))
+                            _FARGUELL_LOFO_EVAL_CACHE[ck] = (ev["SC"], ev["APE_pct"], ev["MPE_abs_pct"], ev["Interval_MAE_h"])
+                        sc_v, ape_v, mpe_v, mae_v = _FARGUELL_LOFO_EVAL_CACHE[ck]
+                        scs.append(sc_v)
+                        apes.append(ape_v)
+                        mpes.append(mpe_v)
+                        maes.append(mae_v)
+                    obj = (
+                        float(np.mean(scs))
+                        - 0.0055 * max(0.0, float(np.mean(apes)) - 7.5)
+                        - 0.0065 * max(0.0, float(np.mean(mpes)) - 3.0)
+                        - 0.00020 * float(np.mean(maes))
+                    )
+                    if obj > best_obj:
+                        best_obj = obj
+                        best_cfg = (gamma_v, kc_v, thr_v)
+        _FARGUELL_LOFO_CACHE[key] = best_cfg
+
+    gamma_v, kc_v, thr_v = _FARGUELL_LOFO_CACHE[key]
+    pred = FarguellSVM2021(
+        include_geo=include_geo,
+        fixed_kc=kc_v,
+        fixed_gamma=gamma_v,
+        decision_threshold=thr_v,
+        seed=42,
+    ).predict(test_fire)
+    pred.meta["model"] = "FarguellSVM2021_FairLOFO"
+    pred.meta["lofo_gamma"] = gamma_v
+    pred.meta["lofo_kc"] = kc_v
+    pred.meta["lofo_threshold"] = thr_v
+    return pred
 
 
 def predict_sw1_physics_lofo(
@@ -1277,94 +1401,112 @@ def predict_sw1_physics_lofo(
     test_fire: FireDataset,
     *,
     ablation_kwargs: dict[str, Any] | None = None,
+    causal_cutoff_s: float | None = None,
 ) -> ArrivalPrediction:
-    """Strict Leave-One-Fire-Out SW1PhysicsArrival (zero test-fire IR access)."""
+    """Strict Leave-One-Fire-Out SW1PhysicsArrival with inner-LOFO out-of-fold conformal calibration."""
     ab = dict(ablation_kwargs or {})
     ab_key = tuple(sorted(ab.items()))
-    key = (tuple(_fire_fingerprint(f) for f in train_fires), ab_key)
+    fps = [_fire_fingerprint(f) for f in train_fires]
+    key = (tuple(fps), ab_key)
 
     if key not in _LOFO_SW1_CACHE:
-        best_cfg = (1850.0, 20.0, 0.65)
-        best_obj = -1e9
-        for ct_s in (1600.0, 1850.0, 2100.0):
-            for c_frp in (16.0, 22.0):
-                for c_beta in (0.45, 0.70):
-                    m = SW1PhysicsArrival(
-                        close_time_s=ct_s,
-                        erode_ratio=1.00,
-                        debloom_s=1100.0,
-                        core_frp_mw=c_frp,
-                        causal_std_beta=c_beta,
-                        overpass_lag_frac=0.0,
-                        spot_lag_frac=1.0,
-                        enable_conformal_bounds=False,
-                        **{k: v for k, v in ab.items() if k != "enable_conformal_bounds"},
-                    )
-                    scs, apes, mpes, maes, spods = [], [], [], [], []
-                    for cf in train_fires:
-                        ck = (_fire_fingerprint(cf), ab_key, ct_s, c_frp, c_beta)
-                        if ck not in _SW1_CAL_EVAL_CACHE:
-                            ev = evaluate_arrival_against_ir(cf, m.predict(cf))
-                            _SW1_CAL_EVAL_CACHE[ck] = (ev["SC"], ev["APE_pct"], ev["MPE_abs_pct"], ev["Interval_MAE_h"], ev["Spot_POD_300m"])
-                        sc_v, ape_v, mpe_v, mae_v, sp_v = _SW1_CAL_EVAL_CACHE[ck]
-                        scs.append(sc_v)
-                        apes.append(ape_v)
-                        mpes.append(mpe_v)
-                        maes.append(mae_v)
-                        if np.isfinite(sp_v):
-                            spods.append(sp_v)
-                    obj = (
-                        float(np.mean(scs))
-                        + 0.025 * (float(np.mean(spods)) if spods else 0.0)
-                        - 0.0055 * max(0.0, float(np.mean(apes)) - 7.5)
-                        - 0.0065 * max(0.0, float(np.mean(mpes)) - 3.0)
-                        - 0.00020 * float(np.mean(maes))
-                    )
-                    if obj > best_obj:
-                        best_obj = obj
-                        best_cfg = (ct_s, c_frp, c_beta)
+        grid_cfgs = [
+            (ct_s, c_frp, c_beta)
+            for ct_s in (1600.0, 1850.0, 2100.0)
+            for c_frp in (16.0, 22.0)
+            for c_beta in (0.45, 0.70)
+        ]
 
-        ct_s, c_frp, c_beta = best_cfg
-        # Calibrate unclipped fire-level finite-sample split-conformal quantiles (q_early, q_late)
-        # on train_fires ONLY: for n=9 fires and alpha=0.20, rank=ceil((n+1)*(1-alpha))=8 (2nd-largest)
-        # guarantees P(q85(r_early_test) <= q_e) >= 0.80 without artificial ceiling clip saturation!
-        base_m = SW1PhysicsArrival(
-            close_time_s=ct_s,
-            erode_ratio=1.00,
-            debloom_s=1100.0,
-            core_frp_mw=c_frp,
-            causal_std_beta=c_beta,
-            overpass_lag_frac=0.0,
-            spot_lag_frac=1.0,
-            q_early_sigma=0.0,
-            q_late_sigma=0.0,
-            **ab,
-        )
+        # Populate exact per-fire evaluation cache across the 12 grid configs
+        for ct_s, c_frp, c_beta in grid_cfgs:
+            m = SW1PhysicsArrival(
+                close_time_s=ct_s,
+                erode_ratio=1.00,
+                debloom_s=1100.0,
+                core_frp_mw=c_frp,
+                causal_std_beta=c_beta,
+                overpass_lag_frac=0.0,
+                spot_lag_frac=1.0,
+                enable_conformal_bounds=False,
+                **{k: v for k, v in ab.items() if k != "enable_conformal_bounds"},
+            )
+            for cf, cfp in zip(train_fires, fps):
+                ck = (cfp, ab_key, ct_s, c_frp, c_beta)
+                if ck not in _SW1_CAL_EVAL_CACHE:
+                    ev = evaluate_arrival_against_ir(cf, m.predict(cf))
+                    _SW1_CAL_EVAL_CACHE[ck] = (ev["SC"], ev["APE_pct"], ev["MPE_abs_pct"], ev["Interval_MAE_h"], ev["Spot_POD_300m"])
+
+        def _select_best_cfg(sub_fps: list[tuple[Any, ...]]) -> tuple[float, float, float]:
+            best_c = (1850.0, 20.0, 0.65)
+            best_o = -1e9
+            for ct_s, c_frp, c_beta in grid_cfgs:
+                scs, apes, mpes, maes, spods = [], [], [], [], []
+                for cfp in sub_fps:
+                    sc_v, ape_v, mpe_v, mae_v, sp_v = _SW1_CAL_EVAL_CACHE[(cfp, ab_key, ct_s, c_frp, c_beta)]
+                    scs.append(sc_v)
+                    apes.append(ape_v)
+                    mpes.append(mpe_v)
+                    maes.append(mae_v)
+                    if np.isfinite(sp_v):
+                        spods.append(sp_v)
+                obj = (
+                    float(np.mean(scs))
+                    + 0.025 * (float(np.mean(spods)) if spods else 0.0)
+                    - 0.0055 * max(0.0, float(np.mean(apes)) - 7.5)
+                    - 0.0065 * max(0.0, float(np.mean(mpes)) - 3.0)
+                    - 0.00020 * float(np.mean(maes))
+                )
+                if obj > best_o:
+                    best_o = obj
+                    best_c = (ct_s, c_frp, c_beta)
+            return best_c
+
+        best_cfg = _select_best_cfg(fps)
+
+        # Out-of-fold (inner-LOFO / CV+) unconditioned conformal calibration:
+        # For each training fire cf_j, select hyperparameters using ONLY train_fires \ {cf_j}
+        # and score residuals over ALL IR-burned cells (never dropping unburned false negatives!).
         fire_q85_e: list[float] = []
-        fire_q75_l: list[float] = []
-        for cf in train_fires:
-            rk = (_fire_fingerprint(cf), ab_key, ct_s, c_frp, c_beta)
+        fire_q85_l: list[float] = []
+        for j, (cf, cfp) in enumerate(zip(train_fires, fps)):
+            inner_fps = [fp for idx_i, fp in enumerate(fps) if idx_i != j]
+            cfg_j = _select_best_cfg(inner_fps) if inner_fps else best_cfg
+            ct_j, frp_j, beta_j = cfg_j
+            rk = (cfp, ab_key, ct_j, frp_j, beta_j, "all_ir_v2")
             if rk not in _SW1_CAL_RESID_CACHE:
-                pr = base_m.predict(cf)
+                m_j = SW1PhysicsArrival(
+                    close_time_s=ct_j,
+                    erode_ratio=1.00,
+                    debloom_s=1100.0,
+                    core_frp_mw=frp_j,
+                    causal_std_beta=beta_j,
+                    overpass_lag_frac=0.0,
+                    spot_lag_frac=1.0,
+                    q_early_sigma=0.0,
+                    q_late_sigma=0.0,
+                    **ab,
+                )
+                pr = m_j.predict(cf)
                 t_hat = pr.t_arrival_s
                 sig = np.maximum(pr.sigma_obs_s, 1800.0)
                 k_n = len(cf.ir_times_s)
                 first_k = np.full((cf.ny, cf.nx), -1, dtype=np.int32)
                 for k in range(k_n):
                     first_k[(cf.ir_masks[k] > 0) & (first_k < 0)] = k
-                br = (first_k >= 1) & np.isfinite(t_hat)
+                br = first_k >= 1
                 if np.any(br):
                     ks = first_k[br]
                     t_lo = cf.ir_times_s[ks - 1]
                     t_hi = cf.ir_times_s[ks]
-                    r_early = np.maximum(0.0, t_hat[br] - t_hi) / sig[br]
-                    r_late = np.maximum(0.0, t_lo - t_hat[br]) / sig[br]
-                    _SW1_CAL_RESID_CACHE[rk] = (float(np.quantile(r_early, 0.85)), float(np.quantile(r_late, 0.75)))
+                    t_hat_eval = np.where(np.isfinite(t_hat[br]), t_hat[br], cf.t_end_s)
+                    r_early = np.maximum(0.0, t_hat_eval - t_hi) / sig[br]
+                    r_late = np.maximum(0.0, t_lo - t_hat_eval) / sig[br]
+                    _SW1_CAL_RESID_CACHE[rk] = (float(np.quantile(r_early, 0.85)), float(np.quantile(r_late, 0.85)))
                 else:
-                    _SW1_CAL_RESID_CACHE[rk] = (1.5, 1.2)
+                    _SW1_CAL_RESID_CACHE[rk] = (1.5, 1.5)
             qe_f, ql_f = _SW1_CAL_RESID_CACHE[rk]
             fire_q85_e.append(qe_f)
-            fire_q75_l.append(ql_f)
+            fire_q85_l.append(ql_f)
 
         def _conf_rank_unclipped(vals: list[float], alpha: float = 0.20) -> float:
             if not vals:
@@ -1375,7 +1517,8 @@ def predict_sw1_physics_lofo(
             return float(max(0.25, s[rank - 1]))
 
         q_e = _conf_rank_unclipped(fire_q85_e, alpha=0.20)
-        q_l = _conf_rank_unclipped(fire_q75_l, alpha=0.20)
+        q_l = _conf_rank_unclipped(fire_q85_l, alpha=0.20)
+        ct_s, c_frp, c_beta = best_cfg
         _LOFO_SW1_CACHE[key] = (ct_s, c_frp, c_beta, q_e, q_l)
 
     ct_s, c_frp, c_beta, q_e, q_l = _LOFO_SW1_CACHE[key]
@@ -1390,16 +1533,17 @@ def predict_sw1_physics_lofo(
         q_early_sigma=q_e,
         q_late_sigma=q_l,
         **ab,
-    ).predict(test_fire)
+    ).predict(test_fire, causal_cutoff_s=causal_cutoff_s)
 
 
 def get_arena_models() -> dict[str, Callable[[list[FireDataset], FireDataset], ArrivalPrediction]]:
-    """Return competing Phase 2 arena candidates, synthesized SW1 winner, and component ablations (strict LOFO)."""
+    """Return fair LOFO Farguell baseline, Phase 2 arena candidates, synthesized SW1 winner, and live ablations."""
     from .sw1_cand_a_piek_svm import predict_cand_a_lofo
     from .sw1_cand_b_jump_rkhs import predict_cand_b_lofo
     from .sw1_cand_c_conformal import predict_cand_c_lofo
 
     return {
+        "farguell_2021_fair_lofo": predict_farguell_fair_lofo,
         "cand_a_piek_svm": predict_cand_a_lofo,
         "cand_b_jump_rkhs": predict_cand_b_lofo,
         "cand_c_conformal": predict_cand_c_lofo,
@@ -1408,7 +1552,6 @@ def get_arena_models() -> dict[str, Callable[[list[FireDataset], FireDataset], A
         "sw1_ablate_no_closing": lambda tr, te: predict_sw1_physics_lofo(tr, te, ablation_kwargs={"enable_geodesic_closing": False}),
         "sw1_ablate_no_spotting": lambda tr, te: predict_sw1_physics_lofo(tr, te, ablation_kwargs={"enable_spotting_module": False}),
         "sw1_ablate_no_goes": lambda tr, te: predict_sw1_physics_lofo(tr, te, ablation_kwargs={"enable_goes_fusion": False}),
-        "sw1_ablate_no_modis_clear": lambda tr, te: predict_sw1_physics_lofo(tr, te, ablation_kwargs={"enable_modis_clear": False}),
         "sw1_ablate_no_modis_gating": lambda tr, te: predict_sw1_physics_lofo(tr, te, ablation_kwargs={"enable_modis_gating": False}),
     }
 
