@@ -345,6 +345,31 @@ class MultiModalTelemetry:
 
 
 @dataclass(frozen=True, slots=True)
+class FundamentalDiagramConfig:
+    """Opt-in HCM 6th Ed. Ch. 12 sub-critical speed-flow bend & multi-lane HOV cross-section slowdown cap.
+
+    Preserves exact CTM cell flux conservation (`S`, `R` unchanged) while replacing the flat
+    triangular sub-critical speed plateau with a smooth, strictly monotonic HCM quadratic bend
+    above `bp_rho_frac * rho_c` and bounding multi-lane divided interstate (`lanes >= hov_min_lanes`)
+    cross-section speed degradation when inner HOV/express lanes remain partially flowing.
+    """
+
+    bp_rho_frac: float = 0.55
+    crit_slowdown_mult: float = 1.25
+    enable_multilane_hov_cap: bool = False
+    hov_min_lanes: float = 5.0
+    multilane_hov_max_mult: float = 3.2
+
+    def __post_init__(self) -> None:
+        if not (0.1 <= self.bp_rho_frac < 1.0):
+            raise ValueError(f"bp_rho_frac must be in [0.1, 1.0), got {self.bp_rho_frac}")
+        if not (1.0 <= self.crit_slowdown_mult <= 2.5):
+            raise ValueError(f"crit_slowdown_mult must be in [1.0, 2.5], got {self.crit_slowdown_mult}")
+        if self.multilane_hov_max_mult < 1.5:
+            raise ValueError(f"multilane_hov_max_mult must be >= 1.5, got {self.multilane_hov_max_mult}")
+
+
+@dataclass(frozen=True, slots=True)
 class TrafficRealismConfig:
     """Single opt-in container passed to `build_shared_dynamic_ctm_network` & `run_strategy_simulation`."""
 
@@ -353,6 +378,7 @@ class TrafficRealismConfig:
     asymmetric_merge: AsymmetricMergeConfig | None = None
     contraflow_transition: ContraflowTransitionSpec | None = None
     multimodal: MultiModalFleetSpec | None = None
+    fundamental_diagram: FundamentalDiagramConfig | None = None
 
 
 # ---------------------------------------------------------------------------
@@ -372,6 +398,8 @@ def build_edge_lanes_override(
     include_non_motorway_osm: bool = True,
     mainline_lane_source: str = "osm_smoothed_with_pems_floor",
     hov_bonus_lanes: float = 0.0,
+    heal_motorway_artifacts: bool = False,
+    min_motorway_link_lanes: float = 1.0,
 ) -> EdgeLaneOverrideMap:
     """Build a strictly zero-leakage per-edge directional lane-count map from:
       - real OSM `lanes` tags already archived in `data_exp14/<fire_id>/graph.json`
@@ -379,19 +407,35 @@ def build_edge_lanes_override(
         propagated cleanly along continuous directed mainline freeway corridors so 1-lane OSM
         ramp-gore/collector split artifacts never create artificial bottlenecks on 5-7 lane freeways.
 
-    `mainline_lane_source`:
-      - `"pems_meta_only"`: propagates exact `ca_meta_lanes` GP lane counts between PeMS stations.
-      - `"osm_smoothed_with_pems_floor"`: uses median OSM directional lanes between consecutive
-        PeMS stations floored by `ca_meta_lanes` (retains real HOV/aux lanes on I-5 while fixing
-        1-lane OSM collector artifacts).
-      - `"pems_plus_hov"`: uses `ca_meta_lanes + hov_bonus_lanes` (capped by local OSM `lanes`).
+    When `heal_motorway_artifacts=True`:
+      - Heals 1-lane OSM HOV-bypass/gore slivers on named `raw_highway == "motorway"` carriageways
+        (e.g., a 1-lane sliver on 6-lane Santa Ana Freeway I-5 downstream of the last PeMS station)
+        to the corridor's median mainline OSM lane count for that freeway `ref`/`name` (or `>= 2`
+        lane mainline neighbors).
+      - Applies `min_motorway_link_lanes` floor to `raw_highway == "motorway_link"` ramps so
+        cropped bounding-box shelter ramps do not create artificial 1-lane boundary gridlock.
     """
     edges_raw = graph_json["edges"]
     edge_lanes_map: dict[int, float] = {}
 
+    # Optional freeway mainline median lookup by ref/name (using >=2 lane true motorway edges)
+    mw_median_by_key: dict[str, float] = {}
+    if heal_motorway_artifacts:
+        by_key: dict[str, list[float]] = defaultdict(list)
+        for ed in edges_raw:
+            if ed.get("raw_highway") == "motorway" and ed.get("lanes") is not None:
+                v = float(ed["lanes"])
+                if math.isfinite(v) and v >= 2.0:
+                    key = str(ed.get("ref") or ed.get("name") or "").strip()
+                    if key:
+                        by_key[key].append(v)
+        for k, vals in by_key.items():
+            mw_median_by_key[k] = float(np.median(vals))
+
     # Step 1: Real OSM directional lane tags
     for idx, ed in enumerate(edges_raw):
         cls = str(ed.get("highway") or "unclassified")
+        raw_hw = str(ed.get("raw_highway") or cls)
         osm_ln = ed.get("lanes")
         if osm_ln is None:
             continue
@@ -400,6 +444,15 @@ def build_edge_lanes_override(
         val = float(osm_ln)
         if not math.isfinite(val) or val <= 0.0:
             continue
+        if heal_motorway_artifacts:
+            if raw_hw == "motorway" and val < 2.0:
+                key = str(ed.get("ref") or ed.get("name") or "").strip()
+                # Also strip " HOV" suffix to match parent freeway mainline capacity when parallel
+                base_key = key[:-4].strip() if key.endswith(" HOV") else key
+                healed = mw_median_by_key.get(key) or mw_median_by_key.get(base_key) or ROAD_CLASS_LANES["motorway"]
+                val = max(val, float(healed))
+            elif raw_hw == "motorway_link":
+                val = max(val, float(min_motorway_link_lanes))
         edge_lanes_map[idx] = _clamp_class_lanes(cls, val)
 
     # Step 2: Clean mainline freeway propagation between consecutive PeMS stations (strictly pre-fire metadata)
@@ -453,8 +506,16 @@ def build_edge_lanes_override(
                 if mainline_lane_source == "pems_meta_only":
                     ln_val = m0 if e == path_edges[p0] else pems_seg
                 elif mainline_lane_source == "pems_plus_hov":
-                    target_hov = min(max(m0, med_osm), m0 + max(0.0, hov_bonus_lanes))
-                    ln_val = max(m0, target_hov)
+                    seg_base = max(m0, m1) if seg_idx + 1 < len(anchors) else m0
+                    hov_avail = max(0.0, med_osm - seg_base)
+                    ln_val = seg_base + min(max(0.0, hov_bonus_lanes), hov_avail)
+                elif mainline_lane_source == "osm_bounded_by_pems_through":
+                    # Keep local OSM if within [pems_floor, pems_seg + hov_bonus_lanes];
+                    # heals both 1-lane OSM dips AND 7-8 lane interchange exit-only gore spikes.
+                    pems_floor = min(m0, m1)
+                    pems_ceil = pems_seg + max(0.0, hov_bonus_lanes)
+                    ln_val = raw_osm_f if raw_osm_f >= pems_floor else max(pems_floor, med_osm)
+                    ln_val = min(ln_val, pems_ceil)
                 else:
                     # "osm_smoothed_with_pems_floor": keep local OSM if >= pems_floor, else heal dip to med_osm
                     pems_floor = min(m0, m1)
@@ -935,15 +996,415 @@ def build_sw2_pems_simulation_inputs(
             "sim_kwargs": {"traffic_realism": tr_cfg},
         }
 
-    if variant in ("iter5_full_realism", "full_realism"):
+    if variant == "iter5_pems_plus_hov":
         lane_map = build_edge_lanes_override(
-            g_raw, det_snap, routine_bg, include_non_motorway_osm=True, mainline_lane_source="osm_smoothed_with_pems_floor"
+            g_raw,
+            det_snap,
+            routine_bg,
+            include_non_motorway_osm=True,
+            mainline_lane_source="pems_plus_hov",
+            hov_bonus_lanes=1.0,
+        )
+        ramp_prof = build_prefire_corridor_ramp_profile(fire_id, det_snap, routine_bg, enable_mid_ramps=True)
+        tr_cfg = TrafficRealismConfig(
+            edge_lanes=lane_map,
+            ramp_profile=ramp_prof,
+        )
+        cap_lofo = float(lofo_rec["cap_scale_lofo"])
+        cap_ra = float(lofo_rec["diagnostic_routine_anchored_lofo"]["cap_scale_routine_anchored_lofo"])
+        cap_phys = max(cap_lofo, cap_ra)
+        return {
+            "capacity_scale": cap_phys,
+            "free_flow_speed_scale": float(lofo_rec["speed_scale_lofo"]),
+            "background_edge_inflow_vph": ramp_prof.combined_background_inflow_vph(),
+            "background_corridor_paths": ramp_prof.combined_corridor_paths(),
+            "ctm_kwargs": {"traffic_realism": tr_cfg},
+            "sim_kwargs": {"traffic_realism": tr_cfg},
+        }
+
+    if variant == "iter6_pems_hov_gentle_asym_merge":
+        lane_map = build_edge_lanes_override(
+            g_raw,
+            det_snap,
+            routine_bg,
+            include_non_motorway_osm=True,
+            mainline_lane_source="pems_plus_hov",
+            hov_bonus_lanes=1.0,
         )
         ramp_prof = build_prefire_corridor_ramp_profile(fire_id, det_snap, routine_bg, enable_mid_ramps=True)
         asym = AsymmetricMergeConfig(
-            mainline_priority_mult=1.60,
+            mainline_priority_mult=1.25,
             arterial_priority_mult=1.00,
-            ramp_priority_mult=0.60,
+            ramp_priority_mult=0.80,
+        )
+        tr_cfg = TrafficRealismConfig(
+            edge_lanes=lane_map,
+            ramp_profile=ramp_prof,
+            asymmetric_merge=asym,
+        )
+        cap_lofo = float(lofo_rec["cap_scale_lofo"])
+        cap_ra = float(lofo_rec["diagnostic_routine_anchored_lofo"]["cap_scale_routine_anchored_lofo"])
+        cap_phys = max(cap_lofo, cap_ra)
+        return {
+            "capacity_scale": cap_phys,
+            "free_flow_speed_scale": float(lofo_rec["speed_scale_lofo"]),
+            "background_edge_inflow_vph": ramp_prof.combined_background_inflow_vph(),
+            "background_corridor_paths": ramp_prof.combined_corridor_paths(),
+            "ctm_kwargs": {"traffic_realism": tr_cfg},
+            "sim_kwargs": {"traffic_realism": tr_cfg},
+        }
+
+    if variant == "iter6_heal_motorway_artifacts":
+        lane_map = build_edge_lanes_override(
+            g_raw,
+            det_snap,
+            routine_bg,
+            include_non_motorway_osm=True,
+            mainline_lane_source="osm_smoothed_with_pems_floor",
+            heal_motorway_artifacts=True,
+            min_motorway_link_lanes=2.0,
+        )
+        ramp_prof = build_prefire_corridor_ramp_profile(fire_id, det_snap, routine_bg, enable_mid_ramps=True)
+        tr_cfg = TrafficRealismConfig(
+            edge_lanes=lane_map,
+            ramp_profile=ramp_prof,
+        )
+        cap_lofo = float(lofo_rec["cap_scale_lofo"])
+        cap_ra = float(lofo_rec["diagnostic_routine_anchored_lofo"]["cap_scale_routine_anchored_lofo"])
+        cap_phys = max(cap_lofo, cap_ra)
+        return {
+            "capacity_scale": cap_phys,
+            "free_flow_speed_scale": float(lofo_rec["speed_scale_lofo"]),
+            "background_edge_inflow_vph": ramp_prof.combined_background_inflow_vph(),
+            "background_corridor_paths": ramp_prof.combined_corridor_paths(),
+            "ctm_kwargs": {"traffic_realism": tr_cfg},
+            "sim_kwargs": {"traffic_realism": tr_cfg},
+        }
+
+    if variant == "iter6b_heal_plus_pems_hov":
+        lane_map = build_edge_lanes_override(
+            g_raw,
+            det_snap,
+            routine_bg,
+            include_non_motorway_osm=True,
+            mainline_lane_source="pems_plus_hov",
+            hov_bonus_lanes=1.0,
+            heal_motorway_artifacts=True,
+            min_motorway_link_lanes=2.0,
+        )
+        ramp_prof = build_prefire_corridor_ramp_profile(fire_id, det_snap, routine_bg, enable_mid_ramps=True)
+        tr_cfg = TrafficRealismConfig(
+            edge_lanes=lane_map,
+            ramp_profile=ramp_prof,
+        )
+        cap_lofo = float(lofo_rec["cap_scale_lofo"])
+        cap_ra = float(lofo_rec["diagnostic_routine_anchored_lofo"]["cap_scale_routine_anchored_lofo"])
+        cap_phys = max(cap_lofo, cap_ra)
+        return {
+            "capacity_scale": cap_phys,
+            "free_flow_speed_scale": float(lofo_rec["speed_scale_lofo"]),
+            "background_edge_inflow_vph": ramp_prof.combined_background_inflow_vph(),
+            "background_corridor_paths": ramp_prof.combined_corridor_paths(),
+            "ctm_kwargs": {"traffic_realism": tr_cfg},
+            "sim_kwargs": {"traffic_realism": tr_cfg},
+        }
+
+    if variant == "iter6c_heal_mainline_only":
+        lane_map = build_edge_lanes_override(
+            g_raw,
+            det_snap,
+            routine_bg,
+            include_non_motorway_osm=True,
+            mainline_lane_source="osm_smoothed_with_pems_floor",
+            heal_motorway_artifacts=True,
+            min_motorway_link_lanes=1.0,
+        )
+        ramp_prof = build_prefire_corridor_ramp_profile(fire_id, det_snap, routine_bg, enable_mid_ramps=True)
+        tr_cfg = TrafficRealismConfig(
+            edge_lanes=lane_map,
+            ramp_profile=ramp_prof,
+        )
+        cap_lofo = float(lofo_rec["cap_scale_lofo"])
+        cap_ra = float(lofo_rec["diagnostic_routine_anchored_lofo"]["cap_scale_routine_anchored_lofo"])
+        cap_phys = max(cap_lofo, cap_ra)
+        return {
+            "capacity_scale": cap_phys,
+            "free_flow_speed_scale": float(lofo_rec["speed_scale_lofo"]),
+            "background_edge_inflow_vph": ramp_prof.combined_background_inflow_vph(),
+            "background_corridor_paths": ramp_prof.combined_corridor_paths(),
+            "ctm_kwargs": {"traffic_realism": tr_cfg},
+            "sim_kwargs": {"traffic_realism": tr_cfg},
+        }
+
+    if variant == "iter7a_hcm_subcritical_only":
+        lane_map = build_edge_lanes_override(
+            g_raw,
+            det_snap,
+            routine_bg,
+            include_non_motorway_osm=True,
+            mainline_lane_source="osm_smoothed_with_pems_floor",
+            heal_motorway_artifacts=True,
+            min_motorway_link_lanes=1.0,
+        )
+        ramp_prof = build_prefire_corridor_ramp_profile(fire_id, det_snap, routine_bg, enable_mid_ramps=True)
+        fd_cfg = FundamentalDiagramConfig(
+            bp_rho_frac=0.55,
+            crit_slowdown_mult=1.25,
+            enable_multilane_hov_cap=False,
+        )
+        tr_cfg = TrafficRealismConfig(
+            edge_lanes=lane_map,
+            ramp_profile=ramp_prof,
+            fundamental_diagram=fd_cfg,
+        )
+        cap_lofo = float(lofo_rec["cap_scale_lofo"])
+        cap_ra = float(lofo_rec["diagnostic_routine_anchored_lofo"]["cap_scale_routine_anchored_lofo"])
+        cap_phys = max(cap_lofo, cap_ra)
+        return {
+            "capacity_scale": cap_phys,
+            "free_flow_speed_scale": float(lofo_rec["speed_scale_lofo"]),
+            "background_edge_inflow_vph": ramp_prof.combined_background_inflow_vph(),
+            "background_corridor_paths": ramp_prof.combined_corridor_paths(),
+            "ctm_kwargs": {"traffic_realism": tr_cfg},
+            "sim_kwargs": {"traffic_realism": tr_cfg},
+        }
+
+    if variant == "iter7b_hcm_plus_multilane_hov":
+        lane_map = build_edge_lanes_override(
+            g_raw,
+            det_snap,
+            routine_bg,
+            include_non_motorway_osm=True,
+            mainline_lane_source="osm_smoothed_with_pems_floor",
+            heal_motorway_artifacts=True,
+            min_motorway_link_lanes=1.0,
+        )
+        ramp_prof = build_prefire_corridor_ramp_profile(fire_id, det_snap, routine_bg, enable_mid_ramps=True)
+        fd_cfg = FundamentalDiagramConfig(
+            bp_rho_frac=0.55,
+            crit_slowdown_mult=1.25,
+            enable_multilane_hov_cap=True,
+            hov_min_lanes=5.0,
+            multilane_hov_max_mult=3.2,
+        )
+        tr_cfg = TrafficRealismConfig(
+            edge_lanes=lane_map,
+            ramp_profile=ramp_prof,
+            fundamental_diagram=fd_cfg,
+        )
+        cap_lofo = float(lofo_rec["cap_scale_lofo"])
+        cap_ra = float(lofo_rec["diagnostic_routine_anchored_lofo"]["cap_scale_routine_anchored_lofo"])
+        cap_phys = max(cap_lofo, cap_ra)
+        return {
+            "capacity_scale": cap_phys,
+            "free_flow_speed_scale": float(lofo_rec["speed_scale_lofo"]),
+            "background_edge_inflow_vph": ramp_prof.combined_background_inflow_vph(),
+            "background_corridor_paths": ramp_prof.combined_corridor_paths(),
+            "ctm_kwargs": {"traffic_realism": tr_cfg},
+            "sim_kwargs": {"traffic_realism": tr_cfg},
+        }
+
+    if variant == "iter7c_pems_hov_plus_hcm_multilane":
+        lane_map = build_edge_lanes_override(
+            g_raw,
+            det_snap,
+            routine_bg,
+            include_non_motorway_osm=True,
+            mainline_lane_source="pems_plus_hov",
+            hov_bonus_lanes=1.0,
+            heal_motorway_artifacts=True,
+            min_motorway_link_lanes=1.0,
+        )
+        ramp_prof = build_prefire_corridor_ramp_profile(fire_id, det_snap, routine_bg, enable_mid_ramps=True)
+        fd_cfg = FundamentalDiagramConfig(
+            bp_rho_frac=0.55,
+            crit_slowdown_mult=1.25,
+            enable_multilane_hov_cap=True,
+            hov_min_lanes=5.0,
+            multilane_hov_max_mult=3.2,
+        )
+        tr_cfg = TrafficRealismConfig(
+            edge_lanes=lane_map,
+            ramp_profile=ramp_prof,
+            fundamental_diagram=fd_cfg,
+        )
+        cap_lofo = float(lofo_rec["cap_scale_lofo"])
+        cap_ra = float(lofo_rec["diagnostic_routine_anchored_lofo"]["cap_scale_routine_anchored_lofo"])
+        cap_phys = max(cap_lofo, cap_ra)
+        return {
+            "capacity_scale": cap_phys,
+            "free_flow_speed_scale": float(lofo_rec["speed_scale_lofo"]),
+            "background_edge_inflow_vph": ramp_prof.combined_background_inflow_vph(),
+            "background_corridor_paths": ramp_prof.combined_corridor_paths(),
+            "ctm_kwargs": {"traffic_realism": tr_cfg},
+            "sim_kwargs": {"traffic_realism": tr_cfg},
+        }
+
+    if variant == "iter8a_multilane_hov_cap_clean_fd":
+        lane_map = build_edge_lanes_override(
+            g_raw,
+            det_snap,
+            routine_bg,
+            include_non_motorway_osm=True,
+            mainline_lane_source="osm_smoothed_with_pems_floor",
+            heal_motorway_artifacts=True,
+            min_motorway_link_lanes=1.0,
+        )
+        ramp_prof = build_prefire_corridor_ramp_profile(fire_id, det_snap, routine_bg, enable_mid_ramps=True)
+        fd_cfg = FundamentalDiagramConfig(
+            bp_rho_frac=0.55,
+            crit_slowdown_mult=1.0,
+            enable_multilane_hov_cap=True,
+            hov_min_lanes=5.0,
+            multilane_hov_max_mult=3.2,
+        )
+        tr_cfg = TrafficRealismConfig(
+            edge_lanes=lane_map,
+            ramp_profile=ramp_prof,
+            fundamental_diagram=fd_cfg,
+        )
+        cap_lofo = float(lofo_rec["cap_scale_lofo"])
+        cap_ra = float(lofo_rec["diagnostic_routine_anchored_lofo"]["cap_scale_routine_anchored_lofo"])
+        cap_phys = max(cap_lofo, cap_ra)
+        return {
+            "capacity_scale": cap_phys,
+            "free_flow_speed_scale": float(lofo_rec["speed_scale_lofo"]),
+            "background_edge_inflow_vph": ramp_prof.combined_background_inflow_vph(),
+            "background_corridor_paths": ramp_prof.combined_corridor_paths(),
+            "ctm_kwargs": {"traffic_realism": tr_cfg},
+            "sim_kwargs": {"traffic_realism": tr_cfg},
+        }
+
+    if variant == "iter8b_through_bounded_hov_cap_clean_fd":
+        lane_map = build_edge_lanes_override(
+            g_raw,
+            det_snap,
+            routine_bg,
+            include_non_motorway_osm=True,
+            mainline_lane_source="osm_bounded_by_pems_through",
+            hov_bonus_lanes=1.0,
+            heal_motorway_artifacts=True,
+            min_motorway_link_lanes=1.0,
+        )
+        ramp_prof = build_prefire_corridor_ramp_profile(fire_id, det_snap, routine_bg, enable_mid_ramps=True)
+        fd_cfg = FundamentalDiagramConfig(
+            bp_rho_frac=0.55,
+            crit_slowdown_mult=1.0,
+            enable_multilane_hov_cap=True,
+            hov_min_lanes=5.0,
+            multilane_hov_max_mult=3.2,
+        )
+        tr_cfg = TrafficRealismConfig(
+            edge_lanes=lane_map,
+            ramp_profile=ramp_prof,
+            fundamental_diagram=fd_cfg,
+        )
+        cap_lofo = float(lofo_rec["cap_scale_lofo"])
+        cap_ra = float(lofo_rec["diagnostic_routine_anchored_lofo"]["cap_scale_routine_anchored_lofo"])
+        cap_phys = max(cap_lofo, cap_ra)
+        return {
+            "capacity_scale": cap_phys,
+            "free_flow_speed_scale": float(lofo_rec["speed_scale_lofo"]),
+            "background_edge_inflow_vph": ramp_prof.combined_background_inflow_vph(),
+            "background_corridor_paths": ramp_prof.combined_corridor_paths(),
+            "ctm_kwargs": {"traffic_realism": tr_cfg},
+            "sim_kwargs": {"traffic_realism": tr_cfg},
+        }
+
+    if variant == "iter8c_pems_hov_clean_fd":
+        lane_map = build_edge_lanes_override(
+            g_raw,
+            det_snap,
+            routine_bg,
+            include_non_motorway_osm=True,
+            mainline_lane_source="pems_plus_hov",
+            hov_bonus_lanes=1.0,
+            heal_motorway_artifacts=True,
+            min_motorway_link_lanes=1.0,
+        )
+        ramp_prof = build_prefire_corridor_ramp_profile(fire_id, det_snap, routine_bg, enable_mid_ramps=True)
+        fd_cfg = FundamentalDiagramConfig(
+            bp_rho_frac=0.55,
+            crit_slowdown_mult=1.0,
+            enable_multilane_hov_cap=True,
+            hov_min_lanes=5.0,
+            multilane_hov_max_mult=3.2,
+        )
+        tr_cfg = TrafficRealismConfig(
+            edge_lanes=lane_map,
+            ramp_profile=ramp_prof,
+            fundamental_diagram=fd_cfg,
+        )
+        cap_lofo = float(lofo_rec["cap_scale_lofo"])
+        cap_ra = float(lofo_rec["diagnostic_routine_anchored_lofo"]["cap_scale_routine_anchored_lofo"])
+        cap_phys = max(cap_lofo, cap_ra)
+        return {
+            "capacity_scale": cap_phys,
+            "free_flow_speed_scale": float(lofo_rec["speed_scale_lofo"]),
+            "background_edge_inflow_vph": ramp_prof.combined_background_inflow_vph(),
+            "background_corridor_paths": ramp_prof.combined_corridor_paths(),
+            "ctm_kwargs": {"traffic_realism": tr_cfg},
+            "sim_kwargs": {"traffic_realism": tr_cfg},
+        }
+
+    if variant == "iter8d_hov_cap_gentle_merge":
+        lane_map = build_edge_lanes_override(
+            g_raw,
+            det_snap,
+            routine_bg,
+            include_non_motorway_osm=True,
+            mainline_lane_source="osm_smoothed_with_pems_floor",
+            heal_motorway_artifacts=True,
+            min_motorway_link_lanes=1.0,
+        )
+        ramp_prof = build_prefire_corridor_ramp_profile(fire_id, det_snap, routine_bg, enable_mid_ramps=True)
+        asym = AsymmetricMergeConfig(
+            mainline_priority_mult=1.20,
+            arterial_priority_mult=1.00,
+            ramp_priority_mult=0.85,
+        )
+        fd_cfg = FundamentalDiagramConfig(
+            bp_rho_frac=0.55,
+            crit_slowdown_mult=1.0,
+            enable_multilane_hov_cap=True,
+            hov_min_lanes=5.0,
+            multilane_hov_max_mult=3.2,
+        )
+        tr_cfg = TrafficRealismConfig(
+            edge_lanes=lane_map,
+            ramp_profile=ramp_prof,
+            asymmetric_merge=asym,
+            fundamental_diagram=fd_cfg,
+        )
+        cap_lofo = float(lofo_rec["cap_scale_lofo"])
+        cap_ra = float(lofo_rec["diagnostic_routine_anchored_lofo"]["cap_scale_routine_anchored_lofo"])
+        cap_phys = max(cap_lofo, cap_ra)
+        return {
+            "capacity_scale": cap_phys,
+            "free_flow_speed_scale": float(lofo_rec["speed_scale_lofo"]),
+            "background_edge_inflow_vph": ramp_prof.combined_background_inflow_vph(),
+            "background_corridor_paths": ramp_prof.combined_corridor_paths(),
+            "ctm_kwargs": {"traffic_realism": tr_cfg},
+            "sim_kwargs": {"traffic_realism": tr_cfg},
+        }
+
+    if variant in ("iter5_full_realism", "full_realism"):
+        lane_map = build_edge_lanes_override(
+            g_raw,
+            det_snap,
+            routine_bg,
+            include_non_motorway_osm=True,
+            mainline_lane_source="osm_smoothed_with_pems_floor",
+            heal_motorway_artifacts=True,
+            min_motorway_link_lanes=1.0,
+        )
+        ramp_prof = build_prefire_corridor_ramp_profile(fire_id, det_snap, routine_bg, enable_mid_ramps=True)
+        fd_cfg = FundamentalDiagramConfig(
+            bp_rho_frac=0.55,
+            crit_slowdown_mult=1.0,
+            enable_multilane_hov_cap=True,
+            hov_min_lanes=5.0,
+            multilane_hov_max_mult=3.2,
         )
         cf_spec = ContraflowTransitionSpec(
             clearing_delay_s=600.0,
@@ -953,12 +1414,14 @@ def build_sw2_pems_simulation_inputs(
         tr_cfg = TrafficRealismConfig(
             edge_lanes=lane_map,
             ramp_profile=ramp_prof,
-            asymmetric_merge=asym,
             contraflow_transition=cf_spec,
+            fundamental_diagram=fd_cfg,
         )
+        cap_lofo = float(lofo_rec["cap_scale_lofo"])
         cap_ra = float(lofo_rec["diagnostic_routine_anchored_lofo"]["cap_scale_routine_anchored_lofo"])
+        cap_phys = max(cap_lofo, cap_ra)
         return {
-            "capacity_scale": cap_ra,
+            "capacity_scale": cap_phys,
             "free_flow_speed_scale": float(lofo_rec["speed_scale_lofo"]),
             "background_edge_inflow_vph": ramp_prof.combined_background_inflow_vph(),
             "background_corridor_paths": ramp_prof.combined_corridor_paths(),
@@ -977,6 +1440,7 @@ __all__ = [
     "DEFAULT_TRAFFIC_CLASS_PARAMS",
     "EdgeLaneOverrideMap",
     "EmergencyApparatusSpec",
+    "FundamentalDiagramConfig",
     "MultiModalFleetSpec",
     "MultiModalTelemetry",
     "RailShuttleHubSpec",

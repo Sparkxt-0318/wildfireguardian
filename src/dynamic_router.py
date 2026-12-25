@@ -2358,6 +2358,7 @@ def run_strategy_simulation(
     _tr_asym = traffic_realism.asymmetric_merge if (traffic_realism is not None and getattr(traffic_realism, "asymmetric_merge", None) is not None) else None
     _tr_cf = traffic_realism.contraflow_transition if (traffic_realism is not None and getattr(traffic_realism, "contraflow_transition", None) is not None) else None
     _tr_mm = traffic_realism.multimodal if (traffic_realism is not None and getattr(traffic_realism, "multimodal", None) is not None) else None
+    _tr_fd = traffic_realism.fundamental_diagram if (traffic_realism is not None and getattr(traffic_realism, "fundamental_diagram", None) is not None) else None
 
     cell_lanes_arr = np.array(
         [
@@ -2625,14 +2626,34 @@ def run_strategy_simulation(
         comb_out_2 = c_out
         merge_2_in_triples = {v: c_in[v] for v in merge_2_list}
 
+    _fd_cell_max_mult = (
+        np.where(
+            cell_lanes_arr >= float(_tr_fd.hov_min_lanes) - 1.0e-6,
+            float(_tr_fd.multilane_hov_max_mult),
+            float(MAX_CTM_SLOWDOWN_MULT),
+        )
+        if (_tr_fd is not None and _tr_fd.enable_multilane_hov_cap)
+        else None
+    )
+
     def _compute_cell_mults() -> np.ndarray:
         n_eff_m = (n + n_bus * bus_pce) if has_bus else n
         rho = np.clip(n_eff_m / np.maximum(n_jam_phys, 1.0e-9), 0.0, 1.0)
         mult_arr = np.ones(n_cells, dtype=float)
+        if _tr_fd is not None:
+            rho_bp = float(_tr_fd.bp_rho_frac) * rho_c
+            sub = (rho > rho_bp) & (rho <= rho_c)
+            if np.any(sub):
+                u_s = (rho[sub] - rho_bp) / max(1.0e-6, rho_c - rho_bp)
+                mult_arr[sub] = 1.0 + (float(_tr_fd.crit_slowdown_mult) - 1.0) * (u_s * u_s)
         cong = rho > rho_c
         if np.any(cong):
             denom = np.maximum(WAVE_RATIO_W_OVER_VF * (1.0 - rho[cong]), 1.0e-6)
-            mult_arr[cong] = np.clip(rho[cong] / denom, 1.0, MAX_CTM_SLOWDOWN_MULT)
+            base_m = rho[cong] / denom
+            if _tr_fd is not None:
+                base_m = np.maximum(float(_tr_fd.crit_slowdown_mult), base_m)
+            cap_hi = _fd_cell_max_mult[cong] if _fd_cell_max_mult is not None else MAX_CTM_SLOWDOWN_MULT
+            mult_arr[cong] = np.clip(base_m, 1.0, cap_hi)
         if cap_scale != 1.0:
             # Trapezoidal Daganzo capacity plateau: when free-flow demand exceeds scaled q_base,
             # kinematic speed drops as v = q_cap / k (mult_cap = (alpha_send * n) / q_base)
@@ -2640,8 +2661,9 @@ def run_strategy_simulation(
             cap_sat = ff_send > q_base
             if np.any(cap_sat):
                 mult_cap = ff_send[cap_sat] / np.maximum(q_base[cap_sat], 1.0e-9)
+                cap_hi_s = _fd_cell_max_mult[cap_sat] if _fd_cell_max_mult is not None else MAX_CTM_SLOWDOWN_MULT
                 mult_arr[cap_sat] = np.clip(
-                    np.maximum(mult_arr[cap_sat], mult_cap), 1.0, MAX_CTM_SLOWDOWN_MULT
+                    np.maximum(mult_arr[cap_sat], mult_cap), 1.0, cap_hi_s
                 )
         return mult_arr
 
