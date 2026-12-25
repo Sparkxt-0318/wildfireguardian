@@ -181,21 +181,25 @@ class ConformalAsymmetricArrival:
         )
 
 
-_LOFO_CACHE_C: dict[tuple[str, ...], tuple[float, float, float]] = {}
-_CAL_EVAL_C: dict[tuple[str, float], tuple[float, float]] = {}
-_CAL_RESID_C: dict[tuple[str, float], tuple[float, float]] = {}
+_LOFO_CACHE_C: dict[tuple[Any, ...], tuple[float, float, float]] = {}
+_CAL_EVAL_C: dict[tuple[Any, ...], tuple[float, float]] = {}
+_CAL_RESID_C: dict[tuple[Any, ...], tuple[float, float]] = {}
+
+
+def _fp_c(f: FireDataset) -> tuple[Any, ...]:
+    return (f.fire_id, int(f.polar_t.size), int(f.geo_t.size), float(f.polar_t[0]) if f.polar_t.size else 0.0)
 
 
 def predict_cand_c_lofo(train_fires: list[FireDataset], test_fire: FireDataset) -> ArrivalPrediction:
     """Strict Leave-One-Fire-Out split-conformal calibration on train_fires ONLY."""
-    key = tuple(f.fire_id for f in train_fires)
+    key = tuple(_fp_c(f) for f in train_fires)
     if key not in _LOFO_CACHE_C:
         best_occ, best_obj = 0.28, -1e9
         for occ_t in (0.18, 0.26, 0.34, 0.42):
             m = ConformalAsymmetricArrival(occ_thresh=occ_t)
             scs, apes = [], []
             for cf in train_fires:
-                ck = (cf.fire_id, occ_t)
+                ck = (_fp_c(cf), occ_t)
                 if ck not in _CAL_EVAL_C:
                     ev = evaluate_arrival_against_ir(cf, m.predict(cf))
                     _CAL_EVAL_C[ck] = (ev["SC"], ev["APE_pct"])
@@ -211,7 +215,7 @@ def predict_cand_c_lofo(train_fires: list[FireDataset], test_fire: FireDataset) 
         fire_q90_early: list[float] = []
         fire_q90_late: list[float] = []
         for cf in train_fires:
-            rk = (cf.fire_id, best_occ)
+            rk = (_fp_c(cf), best_occ)
             if rk not in _CAL_RESID_C:
                 pr = base_m.predict(cf)
                 t_hat = pr.t_arrival_s

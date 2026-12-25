@@ -220,13 +220,17 @@ class JumpRKHSArrival:
         )
 
 
-_LOFO_CACHE_B: dict[tuple[str, ...], tuple[float, float, float]] = {}
-_CAL_EVAL_B: dict[tuple[str, float, float, float], tuple[float, float]] = {}
+_LOFO_CACHE_B: dict[tuple[Any, ...], tuple[float, float, float]] = {}
+_CAL_EVAL_B: dict[tuple[Any, ...], tuple[float, float]] = {}
+
+
+def _fp_b(f: FireDataset) -> tuple[Any, ...]:
+    return (f.fire_id, int(f.polar_t.size), int(f.geo_t.size), float(f.polar_t[0]) if f.polar_t.size else 0.0)
 
 
 def predict_cand_b_lofo(train_fires: list[FireDataset], test_fire: FireDataset) -> ArrivalPrediction:
     """Strict Leave-One-Fire-Out Candidate B: tunes (close_time_s, erode_ratio, temporal_lead_shift_s) on train_fires only."""
-    key = tuple(f.fire_id for f in train_fires)
+    key = tuple(_fp_b(f) for f in train_fires)
     if key not in _LOFO_CACHE_B:
         best_cfg = (2400.0, 0.96, 0.0)
         best_score = -1e9
@@ -236,7 +240,7 @@ def predict_cand_b_lofo(train_fires: list[FireDataset], test_fire: FireDataset) 
                     m = JumpRKHSArrival(close_time_s=ct_s, erode_ratio=er, temporal_lead_shift_s=lead_s)
                     scs, apes = [], []
                     for cf in train_fires:
-                        ck = (cf.fire_id, ct_s, er, lead_s)
+                        ck = (_fp_b(cf), ct_s, er, lead_s)
                         if ck not in _CAL_EVAL_B:
                             ev = evaluate_arrival_against_ir(cf, m.predict(cf))
                             _CAL_EVAL_B[ck] = (ev["SC"], ev["APE_pct"])

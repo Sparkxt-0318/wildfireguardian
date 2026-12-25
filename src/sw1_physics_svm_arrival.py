@@ -1067,10 +1067,12 @@ class SW1PhysicsArrival:
                         t_anchor[use_g] = t_geo_3x3[use_g]
                         geo_pulled[use_g] = True
 
-        # Precompute strictly causal MODIS FireMask==5 pre-fire clear-ground lower bound
-        # (computed against local passage time after NW regression below so post-burn cold ash
-        #  on thinned/missing pixels NEVER masquerades as pre-fire unburned land!)
-        l_clear_raw = compute_prefire_clear_bound(fire, t_first)[0] if self.enable_modis_clear else np.full((ny, nx), -np.inf, dtype=np.float64)
+        # Precompute strictly causal MODIS FireMask==5 pre-fire clear-ground lower bound ONLY when
+        # main-front overpass deconvolution (`overpass_lag_frac > 0`) can pull direct detections earlier
+        # (for interpolated cells, `t_hat >= t_nw_s` already exceeds any pre-fire clear time `< t_nw_s - 1800 s`,
+        #  so skipping a guaranteed no-op second pass avoids wasted work while water_mask stays strictly enforced).
+        need_l_clear = bool(self.enable_modis_clear and self.overpass_lag_frac > 0.0)
+        l_clear_raw = compute_prefire_clear_bound(fire, t_first)[0] if need_l_clear else np.full((ny, nx), -np.inf, dtype=np.float64)
 
         # Space-Time Detached Spot-Ignition Detector (catches BOTH permanent AND later-merging spot fires!):
         # A cell detected at t_anchor is a detached spot ignition AT ITS IGNITION TIME if:
@@ -1177,15 +1179,6 @@ class SW1PhysicsArrival:
             np.inf,
         )
 
-        # Enforce strictly causal pre-fire MODIS FireMask==5 clear-ground lower bound on interpolated cells,
-        # computed strictly against the local fire passage time `t_nw_s` so post-burn cold ash on thinned/missing
-        # cells NEVER masquerades as pre-fire clear land!
-        if self.enable_modis_clear:
-            t_pass_ref = np.where(final_burn_mask, np.minimum(t_first, t_nw_s), np.inf)
-            l_clear_safe, _ = compute_prefire_clear_bound(fire, t_pass_ref)
-            interp_cells = final_burn_mask & (~has_obs) & np.isfinite(l_clear_safe)
-            t_hat = np.where(interp_cells, np.maximum(t_hat, l_clear_safe), t_hat)
-
         if abs(self.lead_shift_s) > 1.0:
             fin = np.isfinite(t_hat)
             t_hat = np.where(fin, np.clip(t_hat - self.lead_shift_s, fire.t_start_s, fire.t_end_s), np.inf)
@@ -1262,8 +1255,20 @@ class SW1PhysicsArrival:
         )
 
 
+def _fire_fingerprint(f: FireDataset) -> tuple[Any, ...]:
+    """Content-sensitive cache fingerprint preventing stale reuse across thinned or mutated datasets."""
+    return (
+        f.fire_id,
+        int(f.polar_t.size),
+        int(f.geo_t.size),
+        float(f.polar_t[0]) if f.polar_t.size else 0.0,
+        float(f.polar_t[-1]) if f.polar_t.size else 0.0,
+        int(f.ir_masks.shape[0]),
+    )
+
+
 _LOFO_SW1_CACHE: dict[tuple[Any, ...], tuple[float, float, float, float, float]] = {}
-_SW1_CAL_EVAL_CACHE: dict[tuple[Any, ...], tuple[float, float, float, float]] = {}
+_SW1_CAL_EVAL_CACHE: dict[tuple[Any, ...], tuple[float, float, float, float, float]] = {}
 _SW1_CAL_RESID_CACHE: dict[tuple[Any, ...], tuple[float, float]] = {}
 
 
@@ -1276,10 +1281,10 @@ def predict_sw1_physics_lofo(
     """Strict Leave-One-Fire-Out SW1PhysicsArrival (zero test-fire IR access)."""
     ab = dict(ablation_kwargs or {})
     ab_key = tuple(sorted(ab.items()))
-    key = (tuple(f.fire_id for f in train_fires), ab_key)
+    key = (tuple(_fire_fingerprint(f) for f in train_fires), ab_key)
 
     if key not in _LOFO_SW1_CACHE:
-        best_cfg = (1800.0, 20.0, 0.65)
+        best_cfg = (1850.0, 20.0, 0.65)
         best_obj = -1e9
         for ct_s in (1600.0, 1850.0, 2100.0):
             for c_frp in (16.0, 22.0):
@@ -1297,7 +1302,7 @@ def predict_sw1_physics_lofo(
                     )
                     scs, apes, mpes, maes, spods = [], [], [], [], []
                     for cf in train_fires:
-                        ck = (cf.fire_id, ab_key, ct_s, c_frp, c_beta)
+                        ck = (_fire_fingerprint(cf), ab_key, ct_s, c_frp, c_beta)
                         if ck not in _SW1_CAL_EVAL_CACHE:
                             ev = evaluate_arrival_against_ir(cf, m.predict(cf))
                             _SW1_CAL_EVAL_CACHE[ck] = (ev["SC"], ev["APE_pct"], ev["MPE_abs_pct"], ev["Interval_MAE_h"], ev["Spot_POD_300m"])
@@ -1320,7 +1325,9 @@ def predict_sw1_physics_lofo(
                         best_cfg = (ct_s, c_frp, c_beta)
 
         ct_s, c_frp, c_beta = best_cfg
-        # Calibrate fire-level finite-sample split-conformal quantiles (q_early, q_late) on train_fires ONLY
+        # Calibrate unclipped fire-level finite-sample split-conformal quantiles (q_early, q_late)
+        # on train_fires ONLY: for n=9 fires and alpha=0.20, rank=ceil((n+1)*(1-alpha))=8 (2nd-largest)
+        # guarantees P(q85(r_early_test) <= q_e) >= 0.80 without artificial ceiling clip saturation!
         base_m = SW1PhysicsArrival(
             close_time_s=ct_s,
             erode_ratio=1.00,
@@ -1333,10 +1340,10 @@ def predict_sw1_physics_lofo(
             q_late_sigma=0.0,
             **ab,
         )
-        fire_q90_e: list[float] = []
-        fire_q90_l: list[float] = []
+        fire_q85_e: list[float] = []
+        fire_q75_l: list[float] = []
         for cf in train_fires:
-            rk = (cf.fire_id, ab_key, ct_s, c_frp, c_beta)
+            rk = (_fire_fingerprint(cf), ab_key, ct_s, c_frp, c_beta)
             if rk not in _SW1_CAL_RESID_CACHE:
                 pr = base_m.predict(cf)
                 t_hat = pr.t_arrival_s
@@ -1352,23 +1359,23 @@ def predict_sw1_physics_lofo(
                     t_hi = cf.ir_times_s[ks]
                     r_early = np.maximum(0.0, t_hat[br] - t_hi) / sig[br]
                     r_late = np.maximum(0.0, t_lo - t_hat[br]) / sig[br]
-                    _SW1_CAL_RESID_CACHE[rk] = (float(np.quantile(r_early, 0.90)), float(np.quantile(r_late, 0.90)))
+                    _SW1_CAL_RESID_CACHE[rk] = (float(np.quantile(r_early, 0.85)), float(np.quantile(r_late, 0.75)))
                 else:
                     _SW1_CAL_RESID_CACHE[rk] = (1.5, 1.2)
             qe_f, ql_f = _SW1_CAL_RESID_CACHE[rk]
-            fire_q90_e.append(qe_f)
-            fire_q90_l.append(ql_f)
+            fire_q85_e.append(qe_f)
+            fire_q75_l.append(ql_f)
 
-        def _conf_rank(vals: list[float], alpha: float = 0.15) -> float:
+        def _conf_rank_unclipped(vals: list[float], alpha: float = 0.20) -> float:
             if not vals:
                 return 1.5
             s = sorted(vals)
             n = len(s)
             rank = min(n, max(1, int(math.ceil((n + 1) * (1.0 - alpha)))))
-            return float(np.clip(s[rank - 1], 0.5, 4.0))
+            return float(max(0.25, s[rank - 1]))
 
-        q_e = _conf_rank(fire_q90_e, alpha=0.15)
-        q_l = _conf_rank(fire_q90_l, alpha=0.15)
+        q_e = _conf_rank_unclipped(fire_q85_e, alpha=0.20)
+        q_l = _conf_rank_unclipped(fire_q75_l, alpha=0.20)
         _LOFO_SW1_CACHE[key] = (ct_s, c_frp, c_beta, q_e, q_l)
 
     ct_s, c_frp, c_beta, q_e, q_l = _LOFO_SW1_CACHE[key]

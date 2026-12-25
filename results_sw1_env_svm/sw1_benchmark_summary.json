@@ -12976,18 +12976,18 @@
               "n_spots_1000m": 28,
               "Spot_POD_1000m": 0.24761009667024705,
               "Spot_Hit25_1000m": 0.35714285714285715,
-              "wall_s": 36.899,
+              "wall_s": 36.2237,
               "meta": {
                 "model": "SW1PhysicsArrival",
                 "close_time_s": 1850.0,
                 "erode_ratio": 1.0,
                 "lead_shift_s": 0.0,
-                "q_early_sigma": 4.0,
-                "q_late_sigma": 4.0,
+                "q_early_sigma": 2.193,
+                "q_late_sigma": 3.716,
                 "p75_spacing_m": 500.0,
                 "sparsity_scale": 1.459,
                 "n_burned_cells": 24711,
-                "wall_s": 0.43887104200075555
+                "wall_s": 0.420016084000963
               }
             },
             {
@@ -13014,18 +13014,18 @@
               "n_spots_1000m": 98,
               "Spot_POD_1000m": 0.2874977028460171,
               "Spot_Hit25_1000m": 0.35714285714285715,
-              "wall_s": 6.4833,
+              "wall_s": 6.2203,
               "meta": {
                 "model": "SW1PhysicsArrival",
                 "close_time_s": 1850.0,
                 "erode_ratio": 1.0,
                 "lead_shift_s": 0.0,
-                "q_early_sigma": 4.0,
-                "q_late_sigma": 4.0,
+                "q_early_sigma": 2.193,
+                "q_late_sigma": 4.099,
                 "p75_spacing_m": 559.0,
                 "sparsity_scale": 1.659,
                 "n_burned_cells": 69344,
-                "wall_s": 0.7608322090000001
+                "wall_s": 0.7132870000023104
               }
             },
             {
@@ -13052,18 +13052,18 @@
               "n_spots_1000m": 13,
               "Spot_POD_1000m": 0.5576923076923076,
               "Spot_Hit25_1000m": 0.6153846153846154,
-              "wall_s": 3.1446,
+              "wall_s": 3.3706,
               "meta": {
                 "model": "SW1PhysicsArrival",
                 "close_time_s": 1850.0,
                 "erode_ratio": 1.0,
                 "lead_shift_s": 0.0,
-                "q_early_sigma": 4.0,
-                "q_late_sigma": 4.0,
+                "q_early_sigma": 1.559,
+                "q_late_sigma": 4.166,
                 "p75_spacing_m": 559.0,
                 "sparsity_scale": 1.659,
                 "n_burned_cells": 20322,
-                "wall_s": 0.20036066600005142
+                "wall_s": 0.21703537500070524
               }
             },
             {
@@ -13090,18 +13090,18 @@
               "n_spots_1000m": 37,
               "Spot_POD_1000m": 0.2839427920509001,
               "Spot_Hit25_1000m": 0.35135135135135137,
-              "wall_s": 0.4178,
+              "wall_s": 0.4461,
               "meta": {
                 "model": "SW1PhysicsArrival",
                 "close_time_s": 1850.0,
                 "erode_ratio": 1.0,
                 "lead_shift_s": 0.0,
-                "q_early_sigma": 4.0,
-                "q_late_sigma": 4.0,
+                "q_early_sigma": 1.559,
+                "q_late_sigma": 4.166,
                 "p75_spacing_m": 500.0,
                 "sparsity_scale": 1.459,
                 "n_burned_cells": 12805,
-                "wall_s": 0.21047112500127696
+                "wall_s": 0.22406204200160573
               }
             },
             {
@@ -13128,18 +13128,18 @@
               "n_spots_1000m": 17,
               "Spot_POD_1000m": 0.21764705882352942,
               "Spot_Hit25_1000m": 0.29411764705882354,
-              "wall_s": 0.1438,
+              "wall_s": 0.1472,
               "meta": {
                 "model": "SW1PhysicsArrival",
                 "close_time_s": 1850.0,
                 "erode_ratio": 1.0,
                 "lead_shift_s": 0.0,
-                "q_early_sigma": 4.0,
-                "q_late_sigma": 4.0,
+                "q_early_sigma": 1.559,
+                "q_late_sigma": 3.789,
                 "p75_spacing_m": 500.0,
                 "sparsity_scale": 1.459,
                 "n_burned_cells": 9501,
-                "wall_s": 0.14282987499973387
+                "wall_s": 0.14456916699782596
               }
             },
             {
@@ -13166,18 +13166,18 @@
               "n_spots_1000m": 53,
               "Spot_POD_1000m": 0.08086253369272237,
               "Spot_Hit25_1000m": 0.09433962264150944,
-              "wall_s": 0.1146,
+              "wall_s": 0.1141,
               "meta": {
                 "model": "SW1PhysicsArrival",
                 "close_time_s": 1850.0,
                 "erode_ratio": 1.0,
                 "lead_shift_s": 0.0,
-                "q_early_sigma": 4.0,
-                "q_late_sigma": 4.0,
+                "q_early_sigma": 0.67,
+                "q_late_sigma": 4.166,
                 "p75_spacing_m": 707.1,
                 "sparsity_scale": 2.174,
                 "n_burned_cells": 14964,
-                "wall_s": 0.11399070900006336
+                "wall_s": 0.1131026250004652
               }
             },
             {
@@ -13204,18 +13204,18 @@
               "n_spots_1000m": 132,
               "Spot_POD_1000m": 0.29539508104009016,
               "Spot_Hit25_1000m": 0.3181818181818182,
-              "wall_s": 0.8526,
+              "wall_s": 0.8305,
               "meta": {
                 "model": "SW1PhysicsArrival",
                 "close_time_s": 1850.0,
                 "erode_ratio": 1.0,
                 "lead_shift_s": 0.0,
-                "q_early_sigma": 4.0,
-                "q_late_sigma": 4.0,
+                "q_early_sigma": 1.559,
+                "q_late_sigma": 4.166,
                 "p75_spacing_m": 559.0,
                 "sparsity_scale": 1.659,
                 "n_burned_cells": 62196,
-                "wall_s": 0.8499791659996845
+                "wall_s": 0.8263911249996454
               }
             },
             {
@@ -13242,18 +13242,18 @@
               "n_spots_1000m": 26,
               "Spot_POD_1000m": 0.1806451612903226,
               "Spot_Hit25_1000m": 0.19230769230769232,
-              "wall_s": 0.1186,
+              "wall_s": 0.1268,
               "meta": {
                 "model": "SW1PhysicsArrival",
                 "close_time_s": 1850.0,
                 "erode_ratio": 1.0,
                 "lead_shift_s": 0.0,
-                "q_early_sigma": 4.0,
-                "q_late_sigma": 4.0,
+                "q_early_sigma": 0.903,
+                "q_late_sigma": 4.099,
                 "p75_spacing_m": 559.0,
                 "sparsity_scale": 1.659,
                 "n_burned_cells": 7860,
-                "wall_s": 0.11716670799978601
+                "wall_s": 0.12273999999888474
               }
             },
             {
@@ -13280,18 +13280,18 @@
               "n_spots_1000m": 60,
               "Spot_POD_1000m": 0.3579279279279279,
               "Spot_Hit25_1000m": 0.4,
-              "wall_s": 0.1786,
+              "wall_s": 0.1936,
               "meta": {
                 "model": "SW1PhysicsArrival",
                 "close_time_s": 1850.0,
                 "erode_ratio": 1.0,
                 "lead_shift_s": 0.0,
-                "q_early_sigma": 4.0,
-                "q_late_sigma": 4.0,
+                "q_early_sigma": 2.193,
+                "q_late_sigma": 4.099,
                 "p75_spacing_m": 559.0,
                 "sparsity_scale": 1.659,
                 "n_burned_cells": 22150,
-                "wall_s": 0.17763804100104608
+                "wall_s": 0.190779417000158
               }
             },
             {
@@ -13318,49 +13318,49 @@
               "n_spots_1000m": 22,
               "Spot_POD_1000m": 0.312483039348711,
               "Spot_Hit25_1000m": 0.3181818181818182,
-              "wall_s": 3.1543,
+              "wall_s": 3.2072,
               "meta": {
                 "model": "SW1PhysicsArrival",
                 "close_time_s": 1850.0,
                 "erode_ratio": 1.0,
                 "lead_shift_s": 0.0,
-                "q_early_sigma": 4.0,
-                "q_late_sigma": 4.0,
+                "q_early_sigma": 2.193,
+                "q_late_sigma": 4.086,
                 "p75_spacing_m": 559.0,
                 "sparsity_scale": 1.659,
                 "n_burned_cells": 9476,
-                "wall_s": 0.15105608300109452
+                "wall_s": 0.155489958000544
               }
             }
           ],
           "t_low_all_10": {
             "n_fires": 10,
             "SC": {
-              "mean": 0.81631,
+              "mean": 0.83407,
               "ci95": [
-                0.77485,
-                0.85597
+                0.79548,
+                0.87005
               ]
             },
             "POD": {
-              "mean": 0.96389,
+              "mean": 0.95852,
               "ci95": [
-                0.94786,
-                0.97726
+                0.94087,
+                0.97345
               ]
             },
             "FAR": {
-              "mean": 0.27417,
+              "mean": 0.25004,
               "ci95": [
-                0.2193,
-                0.33026
+                0.19903,
+                0.30434
               ]
             },
             "APE_pct": {
-              "mean": 49.11716,
+              "mean": 35.35745,
               "ci95": [
-                35.40422,
-                65.99894
+                25.47457,
+                48.42113
               ]
             },
             "MPE_abs_pct": {
@@ -13371,66 +13371,66 @@
               ]
             },
             "MP_overpred_pct": {
-              "mean": 89.69923,
+              "mean": 87.97497,
               "ci95": [
-                86.58535,
-                92.9995
+                84.47986,
+                91.73994
               ]
             },
             "Interval_MAE_h": {
-              "mean": 105.79617,
+              "mean": 88.21309,
               "ci95": [
-                86.8132,
-                125.93607
+                70.57324,
+                107.44405
               ]
             },
             "Midpoint_MAE_h": {
-              "mean": 119.55412,
+              "mean": 100.69432,
               "ci95": [
-                101.52329,
-                139.73843
+                83.14166,
+                119.86284
               ]
             },
             "Late_MAE_h": {
-              "mean": 43.75701,
+              "mean": 45.5426,
               "ci95": [
-                28.17679,
-                60.52003
+                29.38274,
+                62.19803
               ]
             },
             "Spot_POD_300m": {
-              "mean": 0.74926,
+              "mean": 0.65217,
               "ci95": [
-                0.62468,
-                0.84226
+                0.52976,
+                0.74389
               ]
             },
             "Spot_Hit25_300m": {
-              "mean": 0.76982,
+              "mean": 0.68101,
               "ci95": [
-                0.6494,
-                0.85955
+                0.55635,
+                0.77353
               ]
             },
             "Spot_MAE_h_300m": {
-              "mean": 136.51262,
+              "mean": 132.70328,
               "ci95": [
-                86.85104,
-                192.23491
+                80.87614,
+                194.72777
               ]
             },
             "Spot_POD_1000m": {
-              "mean": 0.71933,
+              "mean": 0.60154,
               "ci95": [
-                0.59565,
-                0.81818
+                0.49397,
+                0.68107
               ]
             },
             "Spot_Hit25_1000m": {
-              "mean": 0.74313,
+              "mean": 0.63489,
               "ci95": [
-                0.61968,
-                0.83985
+                0.52038,
+                0.72098
               ]
             }
           },
@@ -13440,250 +13440,250 @@
               "cohort": "farguell_2020_ca",
               "n_ir": 59,
               "nan_count": 0,
-              "SC": 0.8817718303058982,
-              "POD": 0.975441569537077,
-              "FAR": 0.1893936303517755,
-              "APE_pct": 23.527245764265118,
+              "SC": 0.8881147686198749,
+              "POD": 0.9745290208248092,
+              "FAR": 0.180413831415668,
+              "APE_pct": 20.556297189022967,
               "PE_total_pct": 13.402439024390244,
               "MPE_abs_pct": 13.402439024390244,
-              "MP_overpred_pct": 89.06821742092848,
-              "Interval_MAE_h": 110.85223152630908,
-              "Midpoint_MAE_h": 123.25916388684578,
-              "Late_MAE_h": 44.24867453662309,
+              "MP_overpred_pct": 88.50892231253654,
+              "Interval_MAE_h": 97.6087042923511,
+              "Midpoint_MAE_h": 109.37991562749292,
+              "Late_MAE_h": 44.823132307170205,
               "Unburned_FN_rate": 0.031820015237753775,
-              "Coverage_le_IR": 0.9384215479765159,
+              "Coverage_le_IR": 0.92304934343208,
               "n_spots_300m": 56,
-              "Spot_POD_300m": 0.7069444444444445,
-              "Spot_Hit25_300m": 0.7321428571428571,
-              "Spot_MAE_h_300m": 60.76158192521128,
+              "Spot_POD_300m": 0.6294288548752834,
+              "Spot_Hit25_300m": 0.6607142857142857,
+              "Spot_MAE_h_300m": 59.35018105402283,
               "n_spots_1000m": 28,
-              "Spot_POD_1000m": 0.6857142857142857,
-              "Spot_Hit25_1000m": 0.7142857142857143
+              "Spot_POD_1000m": 0.63187358276644,
+              "Spot_Hit25_1000m": 0.6785714285714286
             },
             {
               "fire_id": "august_2020",
               "cohort": "farguell_2020_ca",
               "n_ir": 62,
               "nan_count": 0,
-              "SC": 0.9189457162790095,
-              "POD": 0.9823583909531709,
-              "FAR": 0.1318904813612307,
-              "APE_pct": 15.181613954091617,
+              "SC": 0.9270272274705995,
+              "POD": 0.9814905114813749,
+              "FAR": 0.11898683593453133,
+              "APE_pct": 12.437856108710863,
               "PE_total_pct": 8.543480211792156,
               "MPE_abs_pct": 8.543480211792156,
-              "MP_overpred_pct": 88.58507776167549,
-              "Interval_MAE_h": 57.743157233833195,
-              "Midpoint_MAE_h": 78.68339627048844,
-              "Late_MAE_h": 19.369133414691767,
+              "MP_overpred_pct": 87.46383493965098,
+              "Interval_MAE_h": 46.316084878481526,
+              "Midpoint_MAE_h": 65.40978947637996,
+              "Late_MAE_h": 19.706444418842633,
               "Unburned_FN_rate": 0.01383117089109539,
-              "Coverage_le_IR": 0.9677061193414332,
+              "Coverage_le_IR": 0.9550169717349237,
               "n_spots_300m": 184,
-              "Spot_POD_300m": 0.855233483757792,
-              "Spot_Hit25_300m": 0.8858695652173914,
-              "Spot_MAE_h_300m": 42.595644545651666,
+              "Spot_POD_300m": 0.7907802649319869,
+              "Spot_Hit25_300m": 0.8315217391304348,
+              "Spot_MAE_h_300m": 38.917768255006095,
               "n_spots_1000m": 98,
-              "Spot_POD_1000m": 0.8332634947275022,
-              "Spot_Hit25_1000m": 0.8571428571428571
+              "Spot_POD_1000m": 0.7336778593810925,
+              "Spot_Hit25_1000m": 0.7653061224489796
             },
             {
               "fire_id": "north_2020",
               "cohort": "farguell_2020_ca",
               "n_ir": 73,
               "nan_count": 0,
-              "SC": 0.8516613713651902,
-              "POD": 0.9674527244862198,
-              "FAR": 0.21915472603819233,
-              "APE_pct": 49.4103717815515,
+              "SC": 0.8702262609012672,
+              "POD": 0.9635202430579893,
+              "FAR": 0.19578207964311456,
+              "APE_pct": 28.180220501155073,
               "PE_total_pct": 12.012012012012011,
               "MPE_abs_pct": 12.012012012012011,
-              "MP_overpred_pct": 86.39445225478849,
-              "Interval_MAE_h": 91.7802226639598,
-              "Midpoint_MAE_h": 104.14791606708286,
-              "Late_MAE_h": 53.76845194374396,
+              "MP_overpred_pct": 84.88489905149187,
+              "Interval_MAE_h": 71.56313079840723,
+              "Midpoint_MAE_h": 82.26028788193554,
+              "Late_MAE_h": 55.0821193329082,
               "Unburned_FN_rate": 0.040441521841240016,
-              "Coverage_le_IR": 0.9251761390324096,
+              "Coverage_le_IR": 0.8772663222170033,
               "n_spots_300m": 35,
-              "Spot_POD_300m": 0.8499999999999999,
-              "Spot_Hit25_300m": 0.8571428571428571,
-              "Spot_MAE_h_300m": 145.08136136401615,
+              "Spot_POD_300m": 0.7642857142857142,
+              "Spot_Hit25_300m": 0.7714285714285715,
+              "Spot_MAE_h_300m": 133.4367695469512,
               "n_spots_1000m": 13,
-              "Spot_POD_1000m": 0.75,
-              "Spot_Hit25_1000m": 0.7692307692307693
+              "Spot_POD_1000m": 0.596153846153846,
+              "Spot_Hit25_1000m": 0.6153846153846154
             },
             {
               "fire_id": "sqf_2020",
               "cohort": "farguell_2020_ca",
               "n_ir": 75,
               "nan_count": 0,
-              "SC": 0.7988656240990104,
-              "POD": 0.9908045180986431,
-              "FAR": 0.32669583716822503,
-              "APE_pct": 50.21473204553259,
+              "SC": 0.8116789198587857,
+              "POD": 0.9868656550783805,
+              "FAR": 0.3091938797116729,
+              "APE_pct": 43.93721237193046,
               "PE_total_pct": 32.63853148052839,
               "MPE_abs_pct": 32.63853148052839,
-              "MP_overpred_pct": 97.94469588263831,
-              "Interval_MAE_h": 85.88574698162745,
-              "Midpoint_MAE_h": 97.94635952728328,
-              "Late_MAE_h": 15.024912381687107,
+              "MP_overpred_pct": 97.4518406525,
+              "Interval_MAE_h": 66.94324179528027,
+              "Midpoint_MAE_h": 78.01077347263167,
+              "Late_MAE_h": 15.40051222308565,
               "Unburned_FN_rate": 0.01310778496147374,
-              "Coverage_le_IR": 0.9756443184837481,
+              "Coverage_le_IR": 0.95252856257196,
               "n_spots_300m": 62,
-              "Spot_POD_300m": 0.8947934512450642,
-              "Spot_Hit25_300m": 0.9193548387096774,
-              "Spot_MAE_h_300m": 73.47759676353022,
+              "Spot_POD_300m": 0.7160093321383644,
+              "Spot_Hit25_300m": 0.7741935483870968,
+              "Spot_MAE_h_300m": 66.24413695676138,
               "n_spots_1000m": 37,
-              "Spot_POD_1000m": 0.8684253900470117,
-              "Spot_Hit25_1000m": 0.8918918918918919
+              "Spot_POD_1000m": 0.5868592084808302,
+              "Spot_Hit25_1000m": 0.6486486486486487
             },
             {
               "fire_id": "redsalmon_2020",
               "cohort": "farguell_2020_ca",
               "n_ir": 90,
               "nan_count": 0,
-              "SC": 0.850980812206831,
-              "POD": 0.9759183521786181,
-              "FAR": 0.23453998767797818,
-              "APE_pct": 33.71632596747147,
+              "SC": 0.8665490780990966,
+              "POD": 0.9722000066651476,
+              "FAR": 0.2104837345157915,
+              "APE_pct": 27.35577626869612,
               "PE_total_pct": 11.778512749386536,
               "MPE_abs_pct": 11.778512749386536,
-              "MP_overpred_pct": 92.69951721710993,
-              "Interval_MAE_h": 99.06622054899773,
-              "Midpoint_MAE_h": 113.71141568990978,
-              "Late_MAE_h": 23.982323904592928,
+              "MP_overpred_pct": 91.14150705686303,
+              "Interval_MAE_h": 79.57202972831236,
+              "Midpoint_MAE_h": 93.18371992883482,
+              "Late_MAE_h": 24.569677837967344,
               "Unburned_FN_rate": 0.013190086161046697,
-              "Coverage_le_IR": 0.9648973513456015,
+              "Coverage_le_IR": 0.9436230188277843,
               "n_spots_300m": 38,
-              "Spot_POD_300m": 0.9078947368421053,
-              "Spot_Hit25_300m": 0.9210526315789473,
-              "Spot_MAE_h_300m": 161.36165248436524,
+              "Spot_POD_300m": 0.8201754385964911,
+              "Spot_Hit25_300m": 0.8421052631578947,
+              "Spot_MAE_h_300m": 148.91433527269078,
               "n_spots_1000m": 17,
-              "Spot_POD_1000m": 0.9117647058823529,
-              "Spot_Hit25_1000m": 0.9411764705882353
+              "Spot_POD_1000m": 0.7745098039215685,
+              "Spot_Hit25_1000m": 0.8235294117647058
             },
             {
               "fire_id": "cameron_2020",
               "cohort": "heldout_oos",
               "n_ir": 68,
               "nan_count": 0,
-              "SC": 0.7759631994354885,
-              "POD": 0.9586790012214145,
-              "FAR": 0.34160383710111286,
-              "APE_pct": 50.77593247685381,
+              "SC": 0.7995727279974174,
+              "POD": 0.9458437518731967,
+              "FAR": 0.3061663046492944,
+              "APE_pct": 36.69340235185614,
               "PE_total_pct": 35.87978384780517,
               "MPE_abs_pct": 35.87978384780517,
-              "MP_overpred_pct": 91.77461193862031,
-              "Interval_MAE_h": 126.26642082560974,
-              "Midpoint_MAE_h": 140.47380328966787,
-              "Late_MAE_h": 55.976028494241454,
+              "MP_overpred_pct": 88.77620814572643,
+              "Interval_MAE_h": 102.494072528691,
+              "Midpoint_MAE_h": 114.45540458840335,
+              "Late_MAE_h": 61.65345034687111,
               "Unburned_FN_rate": 0.02780506233471855,
-              "Coverage_le_IR": 0.868303740083113,
+              "Coverage_le_IR": 0.7744616547034379,
               "n_spots_300m": 66,
-              "Spot_POD_300m": 0.3236832611832612,
-              "Spot_Hit25_300m": 0.3484848484848485,
-              "Spot_MAE_h_300m": 316.4284434822781,
+              "Spot_POD_300m": 0.21645021645021645,
+              "Spot_Hit25_300m": 0.24242424242424243,
+              "Spot_MAE_h_300m": 337.0677423353529,
               "n_spots_1000m": 53,
-              "Spot_POD_1000m": 0.29380053908355797,
-              "Spot_Hit25_1000m": 0.3018867924528302
+              "Spot_POD_1000m": 0.23180592991913745,
+              "Spot_Hit25_1000m": 0.24528301886792453
             },
             {
               "fire_id": "dixie_2021",
               "cohort": "heldout_oos",
               "n_ir": 75,
               "nan_count": 0,
-              "SC": 0.8599701692995846,
-              "POD": 0.9747872155298806,
-              "FAR": 0.2086504095299057,
-              "APE_pct": 43.82812695064759,
+              "SC": 0.8788021600234329,
+              "POD": 0.9707254673233613,
+              "FAR": 0.18191458773287753,
+              "APE_pct": 30.675361785097095,
               "PE_total_pct": 9.023604634392578,
               "MPE_abs_pct": 9.023604634392578,
-              "MP_overpred_pct": 87.09189077276011,
-              "Interval_MAE_h": 88.95860219249641,
-              "Midpoint_MAE_h": 100.54141466136535,
-              "Late_MAE_h": 49.73682028612586,
+              "MP_overpred_pct": 85.1831567005308,
+              "Interval_MAE_h": 72.27230570867205,
+              "Midpoint_MAE_h": 82.18690541267634,
+              "Late_MAE_h": 50.38023041085999,
               "Unburned_FN_rate": 0.04242857142857143,
-              "Coverage_le_IR": 0.9388412698412698,
+              "Coverage_le_IR": 0.8996666666666666,
               "n_spots_300m": 225,
-              "Spot_POD_300m": 0.8203111560148149,
-              "Spot_Hit25_300m": 0.8355555555555556,
-              "Spot_MAE_h_300m": 93.06854229788952,
+              "Spot_POD_300m": 0.6830562345069742,
+              "Spot_Hit25_300m": 0.7066666666666667,
+              "Spot_MAE_h_300m": 85.8431789735398,
               "n_spots_1000m": 132,
-              "Spot_POD_1000m": 0.8459068649583119,
-              "Spot_Hit25_1000m": 0.8636363636363636
+              "Spot_POD_1000m": 0.6902934125629149,
+              "Spot_Hit25_1000m": 0.7196969696969697
             },
             {
               "fire_id": "cedarcreek_2022",
               "cohort": "heldout_oos",
               "n_ir": 64,
               "nan_count": 0,
-              "SC": 0.766089314812668,
-              "POD": 0.928901265031171,
-              "FAR": 0.3309842393711955,
-              "APE_pct": 50.84960754157321,
+              "SC": 0.799893260701508,
+              "POD": 0.9161960193874639,
+              "FAR": 0.2838576802887339,
+              "APE_pct": 30.783268162668854,
               "PE_total_pct": 25.73440155377519,
               "MPE_abs_pct": 25.73440155377519,
-              "MP_overpred_pct": 84.79536167968813,
-              "Interval_MAE_h": 154.48667411705915,
-              "Midpoint_MAE_h": 169.6548826320872,
-              "Late_MAE_h": 61.185719717107816,
+              "MP_overpred_pct": 80.51371554389094,
+              "Interval_MAE_h": 132.9063872709249,
+              "Midpoint_MAE_h": 146.50672429437643,
+              "Late_MAE_h": 67.01900308326948,
               "Unburned_FN_rate": 0.03075045759609518,
-              "Coverage_le_IR": 0.8281879194630872,
+              "Coverage_le_IR": 0.7912141549725442,
               "n_spots_300m": 53,
-              "Spot_POD_300m": 0.5621829985798337,
-              "Spot_Hit25_300m": 0.6037735849056604,
-              "Spot_MAE_h_300m": 250.06218221886772,
+              "Spot_POD_300m": 0.4709880300263745,
+              "Spot_Hit25_300m": 0.49056603773584906,
+              "Spot_MAE_h_300m": 252.00614487465336,
               "n_spots_1000m": 26,
-              "Spot_POD_1000m": 0.5177832919768404,
-              "Spot_Hit25_1000m": 0.5769230769230769
+              "Spot_POD_1000m": 0.4472704714640198,
+              "Spot_Hit25_1000m": 0.46153846153846156
             },
             {
               "fire_id": "hermitspeak_2022",
               "cohort": "heldout_oos",
               "n_ir": 87,
               "nan_count": 0,
-              "SC": 0.7777499731696593,
-              "POD": 0.910220483779693,
-              "FAR": 0.2998801218407233,
-              "APE_pct": 58.84025327926462,
+              "SC": 0.7956632716887327,
+              "POD": 0.9056277196286583,
+              "FAR": 0.27705268697716756,
+              "APE_pct": 36.28066543498391,
               "PE_total_pct": 17.931096844199296,
               "MPE_abs_pct": 17.931096844199296,
-              "MP_overpred_pct": 80.86431424604284,
-              "Interval_MAE_h": 159.19272272766366,
-              "Midpoint_MAE_h": 171.93742833561717,
-              "Late_MAE_h": 101.59894723936732,
+              "MP_overpred_pct": 79.00683078659412,
+              "Interval_MAE_h": 144.46204076651654,
+              "Midpoint_MAE_h": 156.4365813023294,
+              "Late_MAE_h": 102.52895630243685,
               "Unburned_FN_rate": 0.05704067948144837,
-              "Coverage_le_IR": 0.9032632990612427,
+              "Coverage_le_IR": 0.8791238265534198,
               "n_spots_300m": 82,
-              "Spot_POD_300m": 0.7907190727312678,
-              "Spot_Hit25_300m": 0.8170731707317073,
-              "Spot_MAE_h_300m": 153.91520101848553,
+              "Spot_POD_300m": 0.7069454907869542,
+              "Spot_Hit25_300m": 0.7682926829268293,
+              "Spot_MAE_h_300m": 145.74229356941726,
               "n_spots_1000m": 60,
-              "Spot_POD_1000m": 0.7973160660660662,
-              "Spot_Hit25_1000m": 0.8333333333333334
+              "Spot_POD_1000m": 0.7286588374088374,
+              "Spot_Hit25_1000m": 0.8
             },
             {
               "fire_id": "wapiti_2024",
               "cohort": "heldout_oos",
               "n_ir": 63,
               "nan_count": 0,
-              "SC": 0.6811097989606266,
-              "POD": 0.9743790499392052,
-              "FAR": 0.45888588354745974,
-              "APE_pct": 114.82737353825327,
+              "SC": 0.7032129977875189,
+              "POD": 0.9681797697600483,
+              "FAR": 0.43652057253967713,
+              "APE_pct": 86.67446106125955,
               "PE_total_pct": 48.29606600502212,
               "MPE_abs_pct": 48.29606600502212,
-              "MP_overpred_pct": 97.77412945621182,
-              "Interval_MAE_h": 83.72974326160715,
-              "Midpoint_MAE_h": 95.18542936494923,
-              "Late_MAE_h": 12.679071706528088,
+              "MP_overpred_pct": 96.81874317623846,
+              "Interval_MAE_h": 67.99293281000416,
+              "Midpoint_MAE_h": 79.11307948017699,
+              "Late_MAE_h": 14.262460818674207,
               "Unburned_FN_rate": 0.006878862072985893,
-              "Coverage_le_IR": 0.9247988807275271,
+              "Coverage_le_IR": 0.8958843418444677,
               "n_spots_300m": 54,
-              "Spot_POD_300m": 0.7808181315644002,
-              "Spot_Hit25_300m": 0.7777777777777778,
-              "Spot_MAE_h_300m": 68.37400006439952,
+              "Spot_POD_300m": 0.7236042012161414,
+              "Spot_Hit25_300m": 0.7222222222222222,
+              "Spot_MAE_h_300m": 59.510255845358145,
               "n_spots_1000m": 22,
-              "Spot_POD_1000m": 0.689280868385346,
-              "Spot_Hit25_1000m": 0.6818181818181818
+              "Spot_POD_1000m": 0.5943012211668928,
+              "Spot_Hit25_1000m": 0.5909090909090909
             }
           ],
           "creek_wrfsfire": {
@@ -13694,14 +13694,14 @@
             "bias_h": 236.3365235666627,
             "pearson_r": 0.9011258588680745,
             "unburned_fn_rate": 0.14771286040415998,
-            "t_low_safe_coverage": 0.7074067810941067,
-            "t_low_mae_h": 164.02569393797998,
+            "t_low_safe_coverage": 0.5891603957047434,
+            "t_low_mae_h": 156.8371757966646,
             "lipschitz_1_check": {
               "n_nodes": 400,
               "n_finite_both": 380,
               "unsafe_overestimates": 0,
-              "max_edge_shift_s": 209595.65625,
-              "max_leave_by_shift_s": 209161.578125,
+              "max_edge_shift_s": 115669.625,
+              "max_leave_by_shift_s": 115669.625,
               "lipschitz_1_holds": true
             }
           },
@@ -13715,7 +13715,7 @@
                 "lead_500m_h": -2.52,
                 "err_pt_h": 16.51,
                 "detected_by_record_500m": false,
-                "t_low_lead_500m_h": 30.33,
+                "t_low_lead_500m_h": 15.49,
                 "t_low_detected_by_record_500m": true
               },
               {
@@ -13725,7 +13725,7 @@
                 "lead_500m_h": 8.1,
                 "err_pt_h": null,
                 "detected_by_record_500m": true,
-                "t_low_lead_500m_h": 66.19,
+                "t_low_lead_500m_h": 39.95,
                 "t_low_detected_by_record_500m": true
               },
               {
@@ -13735,7 +13735,7 @@
                 "lead_500m_h": -0.52,
                 "err_pt_h": 12.94,
                 "detected_by_record_500m": false,
-                "t_low_lead_500m_h": 34.84,
+                "t_low_lead_500m_h": 18.87,
                 "t_low_detected_by_record_500m": true
               }
             ]
@@ -14070,18 +14070,18 @@
               "n_spots_1000m": 28,
               "Spot_POD_1000m": 0.11731486454230815,
               "Spot_Hit25_1000m": 0.14285714285714285,
-              "wall_s": 0.2163,
+              "wall_s": 0.2066,
               "meta": {
                 "model": "SW1PhysicsArrival",
                 "close_time_s": 1850.0,
                 "erode_ratio": 1.0,
                 "lead_shift_s": 0.0,
-                "q_early_sigma": 4.0,
-                "q_late_sigma": 4.0,
+                "q_early_sigma": 2.193,
+                "q_late_sigma": 3.716,
                 "p75_spacing_m": 559.0,
                 "sparsity_scale": 1.659,
                 "n_burned_cells": 26082,
-                "wall_s": 0.214507542001229
+                "wall_s": 0.205379292001453
               }
             },
             {
@@ -14108,18 +14108,18 @@
               "n_spots_1000m": 98,
               "Spot_POD_1000m": 0.1731633704439186,
               "Spot_Hit25_1000m": 0.24489795918367346,
-              "wall_s": 0.3971,
+              "wall_s": 0.3873,
               "meta": {
                 "model": "SW1PhysicsArrival",
                 "close_time_s": 1850.0,
                 "erode_ratio": 1.0,
                 "lead_shift_s": 0.0,
-                "q_early_sigma": 4.0,
-                "q_late_sigma": 4.0,
+                "q_early_sigma": 2.193,
+                "q_late_sigma": 4.099,
                 "p75_spacing_m": 559.0,
                 "sparsity_scale": 1.659,
                 "n_burned_cells": 69476,
-                "wall_s": 0.39448279200041725
+                "wall_s": 0.3855365419985901
               }
             },
             {
@@ -14146,18 +14146,18 @@
               "n_spots_1000m": 13,
               "Spot_POD_1000m": 0.37820512820512825,
               "Spot_Hit25_1000m": 0.38461538461538464,
-              "wall_s": 0.1412,
+              "wall_s": 0.1272,
               "meta": {
                 "model": "SW1PhysicsArrival",
                 "close_time_s": 1850.0,
                 "erode_ratio": 1.0,
                 "lead_shift_s": 0.0,
-                "q_early_sigma": 4.0,
-                "q_late_sigma": 4.0,
+                "q_early_sigma": 1.559,
+                "q_late_sigma": 4.166,
                 "p75_spacing_m": 750.0,
                 "sparsity_scale": 2.326,
                 "n_burned_cells": 21425,
-                "wall_s": 0.13974666700050875
+                "wall_s": 0.12565674999859766
               }
             },
             {
@@ -14184,18 +14184,18 @@
               "n_spots_1000m": 37,
               "Spot_POD_1000m": 0.29244269244269244,
               "Spot_Hit25_1000m": 0.32432432432432434,
-              "wall_s": 0.1374,
+              "wall_s": 0.1237,
               "meta": {
                 "model": "SW1PhysicsArrival",
                 "close_time_s": 1850.0,
                 "erode_ratio": 1.0,
                 "lead_shift_s": 0.0,
-                "q_early_sigma": 4.0,
-                "q_late_sigma": 4.0,
+                "q_early_sigma": 1.559,
+                "q_late_sigma": 4.166,
                 "p75_spacing_m": 559.0,
                 "sparsity_scale": 1.659,
                 "n_burned_cells": 13342,
-                "wall_s": 0.1359905829995114
+                "wall_s": 0.12215908300277079
               }
             },
             {
@@ -14222,18 +14222,18 @@
               "n_spots_1000m": 17,
               "Spot_POD_1000m": 0.21764705882352942,
               "Spot_Hit25_1000m": 0.29411764705882354,
-              "wall_s": 0.0827,
+              "wall_s": 0.0804,
               "meta": {
                 "model": "SW1PhysicsArrival",
                 "close_time_s": 1850.0,
                 "erode_ratio": 1.0,
                 "lead_shift_s": 0.0,
-                "q_early_sigma": 4.0,
-                "q_late_sigma": 4.0,
+                "q_early_sigma": 1.559,
+                "q_late_sigma": 3.789,
                 "p75_spacing_m": 559.0,
                 "sparsity_scale": 1.659,
                 "n_burned_cells": 9775,
-                "wall_s": 0.08243616700019629
+                "wall_s": 0.07914845899722422
               }
             },
             {
@@ -14260,18 +14260,18 @@
               "n_spots_1000m": 53,
               "Spot_POD_1000m": 0.08086253369272237,
               "Spot_Hit25_1000m": 0.09433962264150944,
-              "wall_s": 0.0813,
+              "wall_s": 0.0832,
               "meta": {
                 "model": "SW1PhysicsArrival",
                 "close_time_s": 1850.0,
                 "erode_ratio": 1.0,
                 "lead_shift_s": 0.0,
-                "q_early_sigma": 4.0,
-                "q_late_sigma": 4.0,
+                "q_early_sigma": 0.67,
+                "q_late_sigma": 4.166,
                 "p75_spacing_m": 790.6,
                 "sparsity_scale": 2.471,
                 "n_burned_cells": 14462,
-                "wall_s": 0.08070591700015939
+                "wall_s": 0.08153049999964423
               }
             },
             {
@@ -14298,18 +14298,18 @@
               "n_spots_1000m": 132,
               "Spot_POD_1000m": 0.15733797081570744,
               "Spot_Hit25_1000m": 0.1893939393939394,
-              "wall_s": 0.4559,
+              "wall_s": 0.4378,
               "meta": {
                 "model": "SW1PhysicsArrival",
                 "close_time_s": 1850.0,
                 "erode_ratio": 1.0,
                 "lead_shift_s": 0.0,
-                "q_early_sigma": 4.0,
-                "q_late_sigma": 4.0,
+                "q_early_sigma": 1.559,
+                "q_late_sigma": 4.166,
                 "p75_spacing_m": 559.0,
                 "sparsity_scale": 1.659,
                 "n_burned_cells": 62673,
-                "wall_s": 0.4531828340004722
+                "wall_s": 0.435562458998902
               }
             },
             {
@@ -14336,18 +14336,18 @@
               "n_spots_1000m": 26,
               "Spot_POD_1000m": 0.1140198511166253,
               "Spot_Hit25_1000m": 0.15384615384615385,
-              "wall_s": 0.0718,
+              "wall_s": 0.0703,
               "meta": {
                 "model": "SW1PhysicsArrival",
                 "close_time_s": 1850.0,
                 "erode_ratio": 1.0,
                 "lead_shift_s": 0.0,
-                "q_early_sigma": 4.0,
-                "q_late_sigma": 4.0,
+                "q_early_sigma": 0.903,
+                "q_late_sigma": 4.099,
                 "p75_spacing_m": 559.0,
                 "sparsity_scale": 1.659,
                 "n_burned_cells": 8374,
-                "wall_s": 0.07078683400141017
+                "wall_s": 0.0687934170018707
               }
             },
             {
@@ -14374,18 +14374,18 @@
               "n_spots_1000m": 60,
               "Spot_POD_1000m": 0.29530257530257525,
               "Spot_Hit25_1000m": 0.3333333333333333,
-              "wall_s": 0.119,
+              "wall_s": 0.1148,
               "meta": {
                 "model": "SW1PhysicsArrival",
                 "close_time_s": 1850.0,
                 "erode_ratio": 1.0,
                 "lead_shift_s": 0.0,
-                "q_early_sigma": 4.0,
-                "q_late_sigma": 4.0,
+                "q_early_sigma": 2.193,
+                "q_late_sigma": 4.099,
                 "p75_spacing_m": 750.0,
                 "sparsity_scale": 2.326,
                 "n_burned_cells": 21853,
-                "wall_s": 0.11784549999902083
+                "wall_s": 0.11362562499925843
               }
             },
             {
@@ -14418,43 +14418,43 @@
                 "close_time_s": 1850.0,
                 "erode_ratio": 1.0,
                 "lead_shift_s": 0.0,
-                "q_early_sigma": 4.0,
-                "q_late_sigma": 4.0,
+                "q_early_sigma": 2.193,
+                "q_late_sigma": 4.086,
                 "p75_spacing_m": 559.0,
                 "sparsity_scale": 1.659,
                 "n_burned_cells": 9919,
-                "wall_s": 0.08580870900004811
+                "wall_s": 0.08498141699965345
               }
             }
           ],
           "t_low_all_10": {
             "n_fires": 10,
             "SC": {
-              "mean": 0.82442,
+              "mean": 0.83805,
               "ci95": [
-                0.78593,
-                0.86144
+                0.80192,
+                0.87258
               ]
             },
             "POD": {
-              "mean": 0.94692,
+              "mean": 0.93607,
               "ci95": [
-                0.91978,
-                0.96857
+                0.90635,
+                0.96056
               ]
             },
             "FAR": {
-              "mean": 0.25515,
+              "mean": 0.23142,
               "ci95": [
-                0.20667,
-                0.30818
+                0.18678,
+                0.28192
               ]
             },
             "APE_pct": {
-              "mean": 38.90334,
+              "mean": 27.92586,
               "ci95": [
-                27.77556,
-                53.39799
+                19.63891,
+                39.06115
               ]
             },
             "MPE_abs_pct": {
@@ -14465,66 +14465,66 @@
               ]
             },
             "MP_overpred_pct": {
-              "mean": 85.82847,
+              "mean": 82.63106,
               "ci95": [
-                80.44822,
-                90.75539
+                76.27022,
+                88.24925
               ]
             },
             "Interval_MAE_h": {
-              "mean": 99.81402,
+              "mean": 86.78662,
               "ci95": [
-                78.07362,
-                124.22898
+                65.34467,
+                110.84245
               ]
             },
             "Midpoint_MAE_h": {
-              "mean": 113.238,
+              "mean": 98.95569,
               "ci95": [
-                91.5673,
-                137.60888
+                77.38235,
+                123.21278
               ]
             },
             "Late_MAE_h": {
-              "mean": 49.65425,
+              "mean": 53.04893,
               "ci95": [
-                30.524,
-                69.64776
+                33.05874,
+                74.2116
               ]
             },
             "Spot_POD_300m": {
-              "mean": 0.62408,
+              "mean": 0.50846,
               "ci95": [
-                0.50951,
-                0.71984
+                0.40567,
+                0.59501
               ]
             },
             "Spot_Hit25_300m": {
-              "mean": 0.66027,
+              "mean": 0.55825,
               "ci95": [
-                0.54726,
-                0.75474
+                0.44735,
+                0.64623
               ]
             },
             "Spot_MAE_h_300m": {
-              "mean": 147.19933,
+              "mean": 147.52509,
               "ci95": [
-                82.6644,
-                231.68253
+                80.2318,
+                236.72987
               ]
             },
             "Spot_POD_1000m": {
-              "mean": 0.59614,
+              "mean": 0.46017,
               "ci95": [
-                0.48523,
-                0.68863
+                0.36547,
+                0.54233
               ]
             },
             "Spot_Hit25_1000m": {
-              "mean": 0.63036,
+              "mean": 0.51537,
               "ci95": [
-                0.51488,
-                0.72435
+                0.41113,
+                0.60117
               ]
             }
           },
@@ -14534,24 +14534,24 @@
               "cohort": "farguell_2020_ca",
               "n_ir": 59,
               "nan_count": 0,
-              "SC": 0.884017459217696,
-              "POD": 0.9727390451440844,
-              "FAR": 0.18571109084780948,
-              "APE_pct": 21.526360671231828,
+              "SC": 0.8896944642263717,
+              "POD": 0.969543760794932,
+              "FAR": 0.17620719882760544,
+              "APE_pct": 18.436327566917004,
               "PE_total_pct": 15.004065040650408,
               "MPE_abs_pct": 15.004065040650408,
-              "MP_overpred_pct": 88.48429455902395,
-              "Interval_MAE_h": 94.93426727000153,
-              "Midpoint_MAE_h": 106.99895049315711,
-              "Late_MAE_h": 44.903801859761664,
+              "MP_overpred_pct": 87.19765860982366,
+              "Interval_MAE_h": 85.32518444308451,
+              "Midpoint_MAE_h": 96.66097920366207,
+              "Late_MAE_h": 46.7034283140316,
               "Unburned_FN_rate": 0.02944471832563976,
-              "Coverage_le_IR": 0.8783668713306144,
+              "Coverage_le_IR": 0.8300990453995428,
               "n_spots_300m": 56,
-              "Spot_POD_300m": 0.46191445876596254,
-              "Spot_Hit25_300m": 0.5178571428571429,
-              "Spot_MAE_h_300m": 77.8586499654176,
+              "Spot_POD_300m": 0.37316020706528225,
+              "Spot_Hit25_300m": 0.4642857142857143,
+              "Spot_MAE_h_300m": 82.2800430421346,
               "n_spots_1000m": 28,
-              "Spot_POD_1000m": 0.4599400286430361,
+              "Spot_POD_1000m": 0.3776696204797708,
               "Spot_Hit25_1000m": 0.5357142857142857
             },
             {
@@ -14559,225 +14559,225 @@
               "cohort": "farguell_2020_ca",
               "n_ir": 62,
               "nan_count": 0,
-              "SC": 0.9213717218043918,
-              "POD": 0.9730250243478453,
-              "FAR": 0.12176877254364803,
-              "APE_pct": 12.084456772419383,
+              "SC": 0.9281890332882974,
+              "POD": 0.9705154405692097,
+              "FAR": 0.1091783694997563,
+              "APE_pct": 9.446645888834636,
               "PE_total_pct": 8.27874001615364,
               "MPE_abs_pct": 8.27874001615364,
-              "MP_overpred_pct": 83.24344824033906,
-              "Interval_MAE_h": 56.95267094182745,
-              "Midpoint_MAE_h": 76.96132004308511,
-              "Late_MAE_h": 28.555157283107544,
+              "MP_overpred_pct": 80.94759130828535,
+              "Interval_MAE_h": 48.67855280951864,
+              "Midpoint_MAE_h": 66.87294392873068,
+              "Late_MAE_h": 29.638728774914775,
               "Unburned_FN_rate": 0.01754274656599943,
-              "Coverage_le_IR": 0.9198997557339086,
+              "Coverage_le_IR": 0.8836722393173239,
               "n_spots_300m": 184,
-              "Spot_POD_300m": 0.6759171775010191,
-              "Spot_Hit25_300m": 0.7391304347826086,
-              "Spot_MAE_h_300m": 43.44518085782525,
+              "Spot_POD_300m": 0.5667570484701175,
+              "Spot_Hit25_300m": 0.6413043478260869,
+              "Spot_MAE_h_300m": 44.26627547333805,
               "n_spots_1000m": 98,
-              "Spot_POD_1000m": 0.6315457952338244,
-              "Spot_Hit25_1000m": 0.6836734693877551
+              "Spot_POD_1000m": 0.5177121030203145,
+              "Spot_Hit25_1000m": 0.5816326530612245
             },
             {
               "fire_id": "north_2020",
               "cohort": "farguell_2020_ca",
               "n_ir": 73,
               "nan_count": 0,
-              "SC": 0.8433639321988367,
-              "POD": 0.9562257219623159,
-              "FAR": 0.22876116659351453,
-              "APE_pct": 44.06761506838567,
+              "SC": 0.8600753870810391,
+              "POD": 0.9481377685810299,
+              "FAR": 0.20541767323521407,
+              "APE_pct": 24.853354172487798,
               "PE_total_pct": 13.300397171364914,
               "MPE_abs_pct": 13.300397171364914,
-              "MP_overpred_pct": 85.73926012067642,
-              "Interval_MAE_h": 87.93122918946978,
-              "Midpoint_MAE_h": 100.16274900209747,
-              "Late_MAE_h": 53.871856849918586,
+              "MP_overpred_pct": 83.16450102650812,
+              "Interval_MAE_h": 70.62949999529667,
+              "Midpoint_MAE_h": 81.10491293335294,
+              "Late_MAE_h": 56.40394848524759,
               "Unburned_FN_rate": 0.03950211366838891,
-              "Coverage_le_IR": 0.8999530295913575,
+              "Coverage_le_IR": 0.8084077031470174,
               "n_spots_300m": 35,
-              "Spot_POD_300m": 0.7380952380952381,
-              "Spot_Hit25_300m": 0.7428571428571429,
-              "Spot_MAE_h_300m": 108.75289908139904,
+              "Spot_POD_300m": 0.6642857142857143,
+              "Spot_Hit25_300m": 0.6857142857142857,
+              "Spot_MAE_h_300m": 100.51515526089007,
               "n_spots_1000m": 13,
-              "Spot_POD_1000m": 0.6794871794871795,
-              "Spot_Hit25_1000m": 0.6923076923076923
+              "Spot_POD_1000m": 0.5192307692307693,
+              "Spot_Hit25_1000m": 0.5384615384615384
             },
             {
               "fire_id": "sqf_2020",
               "cohort": "farguell_2020_ca",
               "n_ir": 75,
               "nan_count": 0,
-              "SC": 0.8101989430234523,
-              "POD": 0.9866639628818353,
-              "FAR": 0.3106547964014044,
-              "APE_pct": 44.70221010811481,
+              "SC": 0.8197358532172196,
+              "POD": 0.9775479954180948,
+              "FAR": 0.293791270168702,
+              "APE_pct": 38.585372643958785,
               "PE_total_pct": 32.98164350660491,
               "MPE_abs_pct": 32.98164350660491,
-              "MP_overpred_pct": 97.40310013756303,
-              "Interval_MAE_h": 71.47046928289322,
-              "Midpoint_MAE_h": 83.09933733903995,
-              "Late_MAE_h": 13.760421884403572,
+              "MP_overpred_pct": 95.68723504666491,
+              "Interval_MAE_h": 57.983793264115285,
+              "Midpoint_MAE_h": 68.54581885207887,
+              "Late_MAE_h": 15.524812352608615,
               "Unburned_FN_rate": 0.009919404835709857,
-              "Coverage_le_IR": 0.9322469223275175,
+              "Coverage_le_IR": 0.8547515720485342,
               "n_spots_300m": 62,
-              "Spot_POD_300m": 0.7263704037897586,
-              "Spot_Hit25_300m": 0.7903225806451613,
-              "Spot_MAE_h_300m": 55.597663949877656,
+              "Spot_POD_300m": 0.5534124477672864,
+              "Spot_Hit25_300m": 0.6290322580645161,
+              "Spot_MAE_h_300m": 52.802340510154394,
               "n_spots_1000m": 37,
-              "Spot_POD_1000m": 0.6442827442827442,
-              "Spot_Hit25_1000m": 0.7027027027027027
+              "Spot_POD_1000m": 0.4487723987723987,
+              "Spot_Hit25_1000m": 0.5135135135135135
             },
             {
               "fire_id": "redsalmon_2020",
               "cohort": "farguell_2020_ca",
               "n_ir": 90,
               "nan_count": 0,
-              "SC": 0.8638155464989968,
-              "POD": 0.9656081218073753,
-              "FAR": 0.2125950830348395,
-              "APE_pct": 25.86381498884448,
+              "SC": 0.8751437543461451,
+              "POD": 0.9563118686033925,
+              "FAR": 0.1900359912026014,
+              "APE_pct": 19.92367660045547,
               "PE_total_pct": 12.696041822255413,
               "MPE_abs_pct": 12.696041822255413,
-              "MP_overpred_pct": 90.6211097404802,
-              "Interval_MAE_h": 79.36022330520207,
-              "Midpoint_MAE_h": 93.50553827638515,
-              "Late_MAE_h": 22.415140432188124,
+              "MP_overpred_pct": 87.39077137003635,
+              "Interval_MAE_h": 64.98992146500835,
+              "Midpoint_MAE_h": 77.9681359090402,
+              "Late_MAE_h": 24.342707724094254,
               "Unburned_FN_rate": 0.010637166258908627,
-              "Coverage_le_IR": 0.9141580682906074,
+              "Coverage_le_IR": 0.8562918838421445,
               "n_spots_300m": 38,
-              "Spot_POD_300m": 0.8100563909774436,
-              "Spot_Hit25_300m": 0.8421052631578947,
-              "Spot_MAE_h_300m": 116.78467007891605,
+              "Spot_POD_300m": 0.6452694235588973,
+              "Spot_Hit25_300m": 0.7105263157894737,
+              "Spot_MAE_h_300m": 110.10477526304564,
               "n_spots_1000m": 17,
-              "Spot_POD_1000m": 0.848529411764706,
-              "Spot_Hit25_1000m": 0.8823529411764706
+              "Spot_POD_1000m": 0.7112745098039216,
+              "Spot_Hit25_1000m": 0.7647058823529411
             },
             {
               "fire_id": "cameron_2020",
               "cohort": "heldout_oos",
               "n_ir": 68,
               "nan_count": 0,
-              "SC": 0.7842354585256511,
-              "POD": 0.9387964439983391,
-              "FAR": 0.3202350417592583,
-              "APE_pct": 42.18387821356651,
+              "SC": 0.8003774526319847,
+              "POD": 0.9157974650247845,
+              "FAR": 0.2868376525339612,
+              "APE_pct": 28.863513103591547,
               "PE_total_pct": 30.579613590939374,
               "MPE_abs_pct": 30.579613590939374,
-              "MP_overpred_pct": 87.37008445900231,
-              "Interval_MAE_h": 130.99624483700129,
-              "Midpoint_MAE_h": 145.10371495383237,
-              "Late_MAE_h": 68.29080508871489,
+              "MP_overpred_pct": 82.27195496596177,
+              "Interval_MAE_h": 113.56815178202534,
+              "Midpoint_MAE_h": 125.60659864213244,
+              "Late_MAE_h": 76.86816661936005,
               "Unburned_FN_rate": 0.03377408386853041,
-              "Coverage_le_IR": 0.8049867774839441,
+              "Coverage_le_IR": 0.6883264072534945,
               "n_spots_300m": 66,
-              "Spot_POD_300m": 0.28427128427128423,
-              "Spot_Hit25_300m": 0.3181818181818182,
-              "Spot_MAE_h_300m": 438.2505730751781,
+              "Spot_POD_300m": 0.19182900432900432,
+              "Spot_Hit25_300m": 0.21212121212121213,
+              "Spot_MAE_h_300m": 453.6098261468369,
               "n_spots_1000m": 53,
-              "Spot_POD_1000m": 0.23450134770889489,
-              "Spot_Hit25_1000m": 0.24528301886792453
+              "Spot_POD_1000m": 0.17520215633423178,
+              "Spot_Hit25_1000m": 0.18867924528301888
             },
             {
               "fire_id": "dixie_2021",
               "cohort": "heldout_oos",
               "n_ir": 75,
               "nan_count": 0,
-              "SC": 0.8672621931566868,
-              "POD": 0.9711262708179847,
-              "FAR": 0.19513647159795466,
-              "APE_pct": 40.484310889248775,
+              "SC": 0.8827838761027156,
+              "POD": 0.962635636601614,
+              "FAR": 0.1700167974690579,
+              "APE_pct": 28.01196412727423,
               "PE_total_pct": 8.43068442222329,
               "MPE_abs_pct": 8.43068442222329,
-              "MP_overpred_pct": 84.90595589403415,
-              "Interval_MAE_h": 83.85605532196473,
-              "Midpoint_MAE_h": 95.08703838824727,
-              "Late_MAE_h": 52.22188856543732,
+              "MP_overpred_pct": 81.4476898524845,
+              "Interval_MAE_h": 70.43476259258487,
+              "Midpoint_MAE_h": 80.18525220121964,
+              "Late_MAE_h": 53.84407898755976,
               "Unburned_FN_rate": 0.04396825396825397,
-              "Coverage_le_IR": 0.9055555555555556,
+              "Coverage_le_IR": 0.8207619047619048,
               "n_spots_300m": 225,
-              "Spot_POD_300m": 0.6914250135621013,
-              "Spot_Hit25_300m": 0.7155555555555555,
-              "Spot_MAE_h_300m": 124.94818415200196,
+              "Spot_POD_300m": 0.5005466482391091,
+              "Spot_Hit25_300m": 0.5377777777777778,
+              "Spot_MAE_h_300m": 124.23191955694149,
               "n_spots_1000m": 132,
-              "Spot_POD_1000m": 0.714684524496841,
-              "Spot_Hit25_1000m": 0.7424242424242424
+              "Spot_POD_1000m": 0.48091488846483665,
+              "Spot_Hit25_1000m": 0.5303030303030303
             },
             {
               "fire_id": "cedarcreek_2022",
               "cohort": "heldout_oos",
               "n_ir": 64,
               "nan_count": 0,
-              "SC": 0.7720337962624664,
-              "POD": 0.8652067053195056,
-              "FAR": 0.28540937157719065,
-              "APE_pct": 32.257530289995536,
+              "SC": 0.793807881148396,
+              "POD": 0.8417688970230811,
+              "FAR": 0.23875981412542793,
+              "APE_pct": 19.04039704177845,
               "PE_total_pct": 24.848264141781986,
               "MPE_abs_pct": 24.848264141781986,
-              "MP_overpred_pct": 70.27517176991164,
-              "Interval_MAE_h": 162.99204048815014,
-              "Midpoint_MAE_h": 177.89878435754164,
-              "Late_MAE_h": 91.18199113671346,
+              "MP_overpred_pct": 63.068943496061294,
+              "Interval_MAE_h": 151.7867919645491,
+              "Midpoint_MAE_h": 165.48327422136035,
+              "Late_MAE_h": 101.12950282832153,
               "Unburned_FN_rate": 0.03148261134838316,
-              "Coverage_le_IR": 0.7161683953630262,
+              "Coverage_le_IR": 0.6464917632702868,
               "n_spots_300m": 53,
-              "Spot_POD_300m": 0.3996043822276324,
-              "Spot_Hit25_300m": 0.4339622641509434,
-              "Spot_MAE_h_300m": 291.8793961468405,
+              "Spot_POD_300m": 0.3165855143031041,
+              "Spot_Hit25_300m": 0.3584905660377358,
+              "Spot_MAE_h_300m": 303.0571151576011,
               "n_spots_1000m": 26,
-              "Spot_POD_1000m": 0.4299627791563276,
-              "Spot_Hit25_1000m": 0.46153846153846156
+              "Spot_POD_1000m": 0.2991935483870968,
+              "Spot_Hit25_1000m": 0.34615384615384615
             },
             {
               "fire_id": "hermitspeak_2022",
               "cohort": "heldout_oos",
               "n_ir": 87,
               "nan_count": 0,
-              "SC": 0.7995259027312818,
-              "POD": 0.8814788254392198,
-              "FAR": 0.2550249532359906,
-              "APE_pct": 30.634859150988085,
+              "SC": 0.8137133962154445,
+              "POD": 0.8731147232621385,
+              "FAR": 0.2294291556028327,
+              "APE_pct": 20.685132912383747,
               "PE_total_pct": 14.522108689754951,
               "MPE_abs_pct": 14.522108689754951,
-              "MP_overpred_pct": 73.8471189461119,
-              "Interval_MAE_h": 162.2628425068013,
-              "Midpoint_MAE_h": 174.88690360994158,
-              "Late_MAE_h": 110.0798401071931,
+              "MP_overpred_pct": 70.56720335512155,
+              "Interval_MAE_h": 148.9384158197808,
+              "Midpoint_MAE_h": 160.87354245487924,
+              "Late_MAE_h": 111.78041021637041,
               "Unburned_FN_rate": 0.06177916852928029,
-              "Coverage_le_IR": 0.8663835493965132,
+              "Coverage_le_IR": 0.8274027715690657,
               "n_spots_300m": 82,
-              "Spot_POD_300m": 0.7317505692505694,
-              "Spot_Hit25_300m": 0.7804878048780488,
-              "Spot_MAE_h_300m": 143.7013491811799,
+              "Spot_POD_300m": 0.631799224177273,
+              "Spot_Hit25_300m": 0.6951219512195121,
+              "Spot_MAE_h_300m": 139.18914987097105,
               "n_spots_1000m": 60,
-              "Spot_POD_1000m": 0.7221744959244958,
-              "Spot_Hit25_1000m": 0.7666666666666667
+              "Spot_POD_1000m": 0.6272409909909911,
+              "Spot_Hit25_1000m": 0.7
             },
             {
               "fire_id": "wapiti_2024",
               "cohort": "heldout_oos",
               "n_ir": 63,
               "nan_count": 0,
-              "SC": 0.6983666139906144,
-              "POD": 0.9582851490347625,
-              "FAR": 0.43620281726503446,
-              "APE_pct": 95.22837886041057,
+              "SC": 0.7169647578655455,
+              "POD": 0.9453507112525322,
+              "FAR": 0.4145378913660362,
+              "APE_pct": 71.41218026900502,
               "PE_total_pct": 46.98074853521463,
               "MPE_abs_pct": 46.98074853521463,
-              "MP_overpred_pct": 96.39516224933084,
-              "Interval_MAE_h": 67.38415210038934,
-              "Midpoint_MAE_h": 78.67564304973082,
-              "Late_MAE_h": 11.261595826616839,
+              "MP_overpred_pct": 94.56709551719128,
+              "Interval_MAE_h": 55.5311327928712,
+              "Midpoint_MAE_h": 66.2554686168272,
+              "Late_MAE_h": 14.25352573840749,
               "Unburned_FN_rate": 0.002681590299638568,
-              "Coverage_le_IR": 0.8632388947184331,
+              "Coverage_le_IR": 0.8173020869767984,
               "n_spots_300m": 54,
-              "Spot_POD_300m": 0.7213469688594066,
-              "Spot_Hit25_300m": 0.7222222222222222,
-              "Spot_MAE_h_300m": 70.774703196131,
+              "Spot_POD_300m": 0.6409848903629999,
+              "Spot_Hit25_300m": 0.6481481481481481,
+              "Spot_MAE_h_300m": 65.1943467775366,
               "n_spots_1000m": 22,
-              "Spot_POD_1000m": 0.596336499321574,
-              "Spot_Hit25_1000m": 0.5909090909090909
+              "Spot_POD_1000m": 0.444538670284939,
+              "Spot_Hit25_1000m": 0.45454545454545453
             }
           ]
         },
@@ -15110,18 +15110,18 @@
               "n_spots_1000m": 28,
               "Spot_POD_1000m": 0.04341583124477861,
               "Spot_Hit25_1000m": 0.07142857142857142,
-              "wall_s": 0.1447,
+              "wall_s": 0.1345,
               "meta": {
                 "model": "SW1PhysicsArrival",
                 "close_time_s": 1850.0,
                 "erode_ratio": 1.0,
                 "lead_shift_s": 0.0,
-                "q_early_sigma": 4.0,
-                "q_late_sigma": 4.0,
+                "q_early_sigma": 2.193,
+                "q_late_sigma": 3.716,
                 "p75_spacing_m": 750.0,
                 "sparsity_scale": 2.326,
                 "n_burned_cells": 25477,
-                "wall_s": 0.14366845800032024
+                "wall_s": 0.1324979999990319
               }
             },
             {
@@ -15148,18 +15148,18 @@
               "n_spots_1000m": 98,
               "Spot_POD_1000m": 0.15769341876611329,
               "Spot_Hit25_1000m": 0.19387755102040816,
-              "wall_s": 0.2872,
+              "wall_s": 0.2844,
               "meta": {
                 "model": "SW1PhysicsArrival",
                 "close_time_s": 1850.0,
                 "erode_ratio": 1.0,
                 "lead_shift_s": 0.0,
-                "q_early_sigma": 4.0,
-                "q_late_sigma": 4.0,
+                "q_early_sigma": 2.193,
+                "q_late_sigma": 4.099,
                 "p75_spacing_m": 790.6,
                 "sparsity_scale": 2.471,
                 "n_burned_cells": 68793,
-                "wall_s": 0.2849906669998745
+                "wall_s": 0.2784946250030771
               }
             },
             {
@@ -15186,18 +15186,18 @@
               "n_spots_1000m": 13,
               "Spot_POD_1000m": 0.2948717948717949,
               "Spot_Hit25_1000m": 0.38461538461538464,
-              "wall_s": 0.1052,
+              "wall_s": 0.113,
               "meta": {
                 "model": "SW1PhysicsArrival",
                 "close_time_s": 1850.0,
                 "erode_ratio": 1.0,
                 "lead_shift_s": 0.0,
-                "q_early_sigma": 4.0,
-                "q_late_sigma": 4.0,
+                "q_early_sigma": 1.559,
+                "q_late_sigma": 4.166,
                 "p75_spacing_m": 1000.0,
                 "sparsity_scale": 3.238,
                 "n_burned_cells": 21290,
-                "wall_s": 0.10362924999935785
+                "wall_s": 0.11057904199697077
               }
             },
             {
@@ -15224,18 +15224,18 @@
               "n_spots_1000m": 37,
               "Spot_POD_1000m": 0.15316429370483425,
               "Spot_Hit25_1000m": 0.1891891891891892,
-              "wall_s": 0.0965,
+              "wall_s": 0.1016,
               "meta": {
                 "model": "SW1PhysicsArrival",
                 "close_time_s": 1850.0,
                 "erode_ratio": 1.0,
                 "lead_shift_s": 0.0,
-                "q_early_sigma": 4.0,
-                "q_late_sigma": 4.0,
+                "q_early_sigma": 1.559,
+                "q_late_sigma": 4.166,
                 "p75_spacing_m": 750.0,
                 "sparsity_scale": 2.326,
                 "n_burned_cells": 12973,
-                "wall_s": 0.09614283299924864
+                "wall_s": 0.0991517920010665
               }
             },
             {
@@ -15262,18 +15262,18 @@
               "n_spots_1000m": 17,
               "Spot_POD_1000m": 0.07058823529411765,
               "Spot_Hit25_1000m": 0.11764705882352941,
-              "wall_s": 0.0615,
+              "wall_s": 0.0599,
               "meta": {
                 "model": "SW1PhysicsArrival",
                 "close_time_s": 1850.0,
                 "erode_ratio": 1.0,
                 "lead_shift_s": 0.0,
-                "q_early_sigma": 4.0,
-                "q_late_sigma": 4.0,
+                "q_early_sigma": 1.559,
+                "q_late_sigma": 3.789,
                 "p75_spacing_m": 707.1,
                 "sparsity_scale": 2.174,
                 "n_burned_cells": 9692,
-                "wall_s": 0.0600937499984866
+                "wall_s": 0.05886633299815003
               }
             },
             {
@@ -15300,18 +15300,18 @@
               "n_spots_1000m": 53,
               "Spot_POD_1000m": 0.06199460916442048,
               "Spot_Hit25_1000m": 0.07547169811320754,
-              "wall_s": 0.0725,
+              "wall_s": 0.0712,
               "meta": {
                 "model": "SW1PhysicsArrival",
                 "close_time_s": 1850.0,
                 "erode_ratio": 1.0,
                 "lead_shift_s": 0.0,
-                "q_early_sigma": 4.0,
-                "q_late_sigma": 4.0,
+                "q_early_sigma": 0.67,
+                "q_late_sigma": 4.166,
                 "p75_spacing_m": 1060.7,
                 "sparsity_scale": 3.465,
                 "n_burned_cells": 14132,
-                "wall_s": 0.07164550000015879
+                "wall_s": 0.07002700000157347
               }
             },
             {
@@ -15338,18 +15338,18 @@
               "n_spots_1000m": 132,
               "Spot_POD_1000m": 0.1255856401276155,
               "Spot_Hit25_1000m": 0.14393939393939395,
-              "wall_s": 0.3489,
+              "wall_s": 0.3317,
               "meta": {
                 "model": "SW1PhysicsArrival",
                 "close_time_s": 1850.0,
                 "erode_ratio": 1.0,
                 "lead_shift_s": 0.0,
-                "q_early_sigma": 4.0,
-                "q_late_sigma": 4.0,
+                "q_early_sigma": 1.559,
+                "q_late_sigma": 4.166,
                 "p75_spacing_m": 790.6,
                 "sparsity_scale": 2.471,
                 "n_burned_cells": 61664,
-                "wall_s": 0.3467586249989836
+                "wall_s": 0.328402917002677
               }
             },
             {
@@ -15376,18 +15376,18 @@
               "n_spots_1000m": 26,
               "Spot_POD_1000m": 0.0358560794044665,
               "Spot_Hit25_1000m": 0.07692307692307693,
-              "wall_s": 0.0534,
+              "wall_s": 0.0537,
               "meta": {
                 "model": "SW1PhysicsArrival",
                 "close_time_s": 1850.0,
                 "erode_ratio": 1.0,
                 "lead_shift_s": 0.0,
-                "q_early_sigma": 4.0,
-                "q_late_sigma": 4.0,
+                "q_early_sigma": 0.903,
+                "q_late_sigma": 4.099,
                 "p75_spacing_m": 790.6,
                 "sparsity_scale": 2.471,
                 "n_burned_cells": 8195,
-                "wall_s": 0.052224082999600796
+                "wall_s": 0.05269337500067195
               }
             },
             {
@@ -15414,18 +15414,18 @@
               "n_spots_1000m": 60,
               "Spot_POD_1000m": 0.24095959595959596,
               "Spot_Hit25_1000m": 0.25,
-              "wall_s": 0.0892,
+              "wall_s": 0.089,
               "meta": {
                 "model": "SW1PhysicsArrival",
                 "close_time_s": 1850.0,
                 "erode_ratio": 1.0,
                 "lead_shift_s": 0.0,
-                "q_early_sigma": 4.0,
-                "q_late_sigma": 4.0,
+                "q_early_sigma": 2.193,
+                "q_late_sigma": 4.099,
                 "p75_spacing_m": 901.4,
                 "sparsity_scale": 2.873,
                 "n_burned_cells": 21051,
-                "wall_s": 0.08803699999953096
+                "wall_s": 0.08772154200050863
               }
             },
             {
@@ -15452,49 +15452,49 @@
               "n_spots_1000m": 22,
               "Spot_POD_1000m": 0.037042062415196746,
               "Spot_Hit25_1000m": 0.045454545454545456,
-              "wall_s": 0.0605,
+              "wall_s": 0.0635,
               "meta": {
                 "model": "SW1PhysicsArrival",
                 "close_time_s": 1850.0,
                 "erode_ratio": 1.0,
                 "lead_shift_s": 0.0,
-                "q_early_sigma": 4.0,
-                "q_late_sigma": 4.0,
+                "q_early_sigma": 2.193,
+                "q_late_sigma": 4.086,
                 "p75_spacing_m": 750.0,
                 "sparsity_scale": 2.326,
                 "n_burned_cells": 10267,
-                "wall_s": 0.059336667000025045
+                "wall_s": 0.06276066699865623
               }
             }
           ],
           "t_low_all_10": {
             "n_fires": 10,
             "SC": {
-              "mean": 0.82685,
+              "mean": 0.83655,
               "ci95": [
-                0.78899,
-                0.86338
+                0.79953,
+                0.87268
               ]
             },
             "POD": {
-              "mean": 0.92142,
+              "mean": 0.90615,
               "ci95": [
-                0.88517,
-                0.94937
+                0.86606,
+                0.93686
               ]
             },
             "FAR": {
-              "mean": 0.2349,
+              "mean": 0.21088,
               "ci95": [
-                0.18985,
-                0.28049
+                0.1695,
+                0.25386
               ]
             },
             "APE_pct": {
-              "mean": 30.19509,
+              "mean": 21.49423,
               "ci95": [
-                21.90594,
-                39.34058
+                15.43038,
+                28.60749
               ]
             },
             "MPE_abs_pct": {
@@ -15505,66 +15505,66 @@
               ]
             },
             "MP_overpred_pct": {
-              "mean": 79.4685,
+              "mean": 75.14901,
               "ci95": [
-                73.26144,
-                85.0022
+                68.20359,
+                81.12206
               ]
             },
             "Interval_MAE_h": {
-              "mean": 109.78714,
+              "mean": 99.6783,
               "ci95": [
-                86.11554,
-                136.44091
+                76.36655,
+                126.05607
               ]
             },
             "Midpoint_MAE_h": {
-              "mean": 123.11326,
+              "mean": 111.86267,
               "ci95": [
-                99.83326,
-                149.74972
+                88.39896,
+                138.10614
               ]
             },
             "Late_MAE_h": {
-              "mean": 63.62986,
+              "mean": 68.45682,
               "ci95": [
-                43.27425,
-                85.34959
+                47.46421,
+                91.08286
               ]
             },
             "Spot_POD_300m": {
-              "mean": 0.54153,
+              "mean": 0.3978,
               "ci95": [
-                0.44679,
-                0.627
+                0.31218,
+                0.47882
               ]
             },
             "Spot_Hit25_300m": {
-              "mean": 0.5829,
+              "mean": 0.44239,
               "ci95": [
-                0.48939,
-                0.66205
+                0.35285,
+                0.52349
               ]
             },
             "Spot_MAE_h_300m": {
-              "mean": 156.6287,
+              "mean": 160.49675,
               "ci95": [
-                110.41818,
-                207.88254
+                112.90591,
+                215.67633
               ]
             },
             "Spot_POD_1000m": {
-              "mean": 0.49508,
+              "mean": 0.32359,
               "ci95": [
-                0.38588,
-                0.59429
+                0.23188,
+                0.41203
               ]
             },
             "Spot_Hit25_1000m": {
-              "mean": 0.54643,
+              "mean": 0.37627,
               "ci95": [
-                0.44242,
-                0.64292
+                0.2826,
+                0.46959
               ]
             }
           },
@@ -15574,250 +15574,250 @@
               "cohort": "farguell_2020_ca",
               "n_ir": 59,
               "nan_count": 0,
-              "SC": 0.8889069821572955,
-              "POD": 0.9591521533088571,
-              "FAR": 0.16827495766320047,
-              "APE_pct": 16.91936369417443,
+              "SC": 0.8934156633382617,
+              "POD": 0.9535061763260733,
+              "FAR": 0.15843447100075628,
+              "APE_pct": 13.701783396991443,
               "PE_total_pct": 12.422764227642276,
               "MPE_abs_pct": 12.422764227642276,
-              "MP_overpred_pct": 82.22942425324415,
-              "Interval_MAE_h": 103.47993813617444,
-              "Midpoint_MAE_h": 115.42157516977882,
-              "Late_MAE_h": 61.59732584929905,
+              "MP_overpred_pct": 79.99379634755775,
+              "Interval_MAE_h": 97.24704083726238,
+              "Midpoint_MAE_h": 108.5947927846273,
+              "Late_MAE_h": 64.98687418437798,
               "Unburned_FN_rate": 0.03876663828261551,
-              "Coverage_le_IR": 0.784565051763546,
+              "Coverage_le_IR": 0.7173844843813024,
               "n_spots_300m": 56,
-              "Spot_POD_300m": 0.334093791025182,
-              "Spot_Hit25_300m": 0.4107142857142857,
-              "Spot_MAE_h_300m": 105.36532662104732,
+              "Spot_POD_300m": 0.1923969149063134,
+              "Spot_Hit25_300m": 0.25,
+              "Spot_MAE_h_300m": 113.0611715714352,
               "n_spots_1000m": 28,
-              "Spot_POD_1000m": 0.24596535982814177,
-              "Spot_Hit25_1000m": 0.39285714285714285
+              "Spot_POD_1000m": 0.11653986155865856,
+              "Spot_Hit25_1000m": 0.21428571428571427
             },
             {
               "fire_id": "august_2020",
               "cohort": "farguell_2020_ca",
               "n_ir": 62,
               "nan_count": 0,
-              "SC": 0.9181381305061017,
-              "POD": 0.9521556036505259,
-              "FAR": 0.11108465319787245,
-              "APE_pct": 8.261794693787024,
+              "SC": 0.9236575507187302,
+              "POD": 0.9482766089176563,
+              "FAR": 0.09852377929311,
+              "APE_pct": 6.139153397610203,
               "PE_total_pct": 5.804840108887492,
               "MPE_abs_pct": 5.804840108887492,
-              "MP_overpred_pct": 71.91088475387029,
-              "Interval_MAE_h": 71.34303871093393,
-              "Midpoint_MAE_h": 91.16996887216058,
-              "Late_MAE_h": 44.352258991509544,
+              "MP_overpred_pct": 68.71207440043011,
+              "Interval_MAE_h": 64.31387807877623,
+              "Midpoint_MAE_h": 82.53594495538826,
+              "Late_MAE_h": 46.072271501220776,
               "Unburned_FN_rate": 0.02720236018145481,
-              "Coverage_le_IR": 0.8794689591726675,
+              "Coverage_le_IR": 0.829362687561463,
               "n_spots_300m": 184,
-              "Spot_POD_300m": 0.5787575893121761,
-              "Spot_Hit25_300m": 0.6467391304347826,
-              "Spot_MAE_h_300m": 48.912322153227876,
+              "Spot_POD_300m": 0.44579321461751414,
+              "Spot_Hit25_300m": 0.5163043478260869,
+              "Spot_MAE_h_300m": 52.24363123362635,
               "n_spots_1000m": 98,
-              "Spot_POD_1000m": 0.5150813930614335,
-              "Spot_Hit25_1000m": 0.5918367346938775
+              "Spot_POD_1000m": 0.3682036749758292,
+              "Spot_Hit25_1000m": 0.42857142857142855
             },
             {
               "fire_id": "north_2020",
               "cohort": "farguell_2020_ca",
               "n_ir": 73,
               "nan_count": 0,
-              "SC": 0.8441169171997087,
-              "POD": 0.9426098644329888,
-              "FAR": 0.22140749176874894,
-              "APE_pct": 39.54296242658211,
+              "SC": 0.8595633119054369,
+              "POD": 0.9311849881241681,
+              "FAR": 0.19660686274604572,
+              "APE_pct": 19.547440738848547,
               "PE_total_pct": 11.915140947399012,
               "MPE_abs_pct": 11.915140947399012,
-              "MP_overpred_pct": 83.36234818357991,
-              "Interval_MAE_h": 91.98036817318992,
-              "Midpoint_MAE_h": 104.25116934129501,
-              "Late_MAE_h": 57.960932681307966,
+              "MP_overpred_pct": 79.74243858032692,
+              "Interval_MAE_h": 76.0501821425726,
+              "Midpoint_MAE_h": 86.17292791988993,
+              "Late_MAE_h": 61.401270951816336,
               "Unburned_FN_rate": 0.04170972287458901,
-              "Coverage_le_IR": 0.8744950681070925,
+              "Coverage_le_IR": 0.7712071395021136,
               "n_spots_300m": 35,
-              "Spot_POD_300m": 0.6976190476190477,
-              "Spot_Hit25_300m": 0.7142857142857143,
-              "Spot_MAE_h_300m": 90.01468840813716,
+              "Spot_POD_300m": 0.5833333333333334,
+              "Spot_Hit25_300m": 0.6,
+              "Spot_MAE_h_300m": 84.72398990448995,
               "n_spots_1000m": 13,
-              "Spot_POD_1000m": 0.7243589743589745,
-              "Spot_Hit25_1000m": 0.7692307692307693
+              "Spot_POD_1000m": 0.4935897435897436,
+              "Spot_Hit25_1000m": 0.5384615384615384
             },
             {
               "fire_id": "sqf_2020",
               "cohort": "farguell_2020_ca",
               "n_ir": 75,
               "nan_count": 0,
-              "SC": 0.8299732582820333,
-              "POD": 0.9706415221699188,
-              "FAR": 0.2737803223346554,
-              "APE_pct": 34.526983716180204,
+              "SC": 0.8345583373635171,
+              "POD": 0.95602713022415,
+              "FAR": 0.25865163043712536,
+              "APE_pct": 29.033719498632333,
               "PE_total_pct": 25.433178932921596,
               "MPE_abs_pct": 25.433178932921596,
-              "MP_overpred_pct": 93.30832614447169,
-              "Interval_MAE_h": 80.23897022244117,
-              "Midpoint_MAE_h": 91.6166436924478,
-              "Late_MAE_h": 30.90864159438883,
+              "MP_overpred_pct": 90.26754766142108,
+              "Interval_MAE_h": 71.47700526842748,
+              "Midpoint_MAE_h": 82.05195642719357,
+              "Late_MAE_h": 34.41101227013068,
               "Unburned_FN_rate": 0.02196439642192897,
-              "Coverage_le_IR": 0.8578513860596936,
+              "Coverage_le_IR": 0.7417412098131255,
               "n_spots_300m": 62,
-              "Spot_POD_300m": 0.4848973607038123,
-              "Spot_Hit25_300m": 0.5806451612903226,
-              "Spot_MAE_h_300m": 125.02293382031709,
+              "Spot_POD_300m": 0.3760637212250116,
+              "Spot_Hit25_300m": 0.45161290322580644,
+              "Spot_MAE_h_300m": 129.10985889224196,
               "n_spots_1000m": 37,
-              "Spot_POD_1000m": 0.4436369936369936,
-              "Spot_Hit25_1000m": 0.5405405405405406
+              "Spot_POD_1000m": 0.2949091449091449,
+              "Spot_Hit25_1000m": 0.35135135135135137
             },
             {
               "fire_id": "redsalmon_2020",
               "cohort": "farguell_2020_ca",
               "n_ir": 90,
               "nan_count": 0,
-              "SC": 0.8713537677368594,
-              "POD": 0.9337531049071857,
-              "FAR": 0.1803277142035759,
-              "APE_pct": 15.639748705485863,
+              "SC": 0.8768143098646572,
+              "POD": 0.9185963724351845,
+              "FAR": 0.16005139256803536,
+              "APE_pct": 10.35480623405973,
               "PE_total_pct": 9.644724207831004,
               "MPE_abs_pct": 9.644724207831004,
-              "MP_overpred_pct": 80.5775594785897,
-              "Interval_MAE_h": 86.67572420871964,
-              "Midpoint_MAE_h": 100.4928367850583,
-              "Late_MAE_h": 39.9522993468366,
+              "MP_overpred_pct": 75.29655718246453,
+              "Interval_MAE_h": 77.55473304758401,
+              "Midpoint_MAE_h": 90.41127220431243,
+              "Late_MAE_h": 43.61434555615369,
               "Unburned_FN_rate": 0.018934155940857355,
-              "Coverage_le_IR": 0.8326773747473672,
+              "Coverage_le_IR": 0.7454526114243165,
               "n_spots_300m": 38,
-              "Spot_POD_300m": 0.687218045112782,
-              "Spot_Hit25_300m": 0.7105263157894737,
-              "Spot_MAE_h_300m": 199.33561932287122,
+              "Spot_POD_300m": 0.4654135338345865,
+              "Spot_Hit25_300m": 0.5526315789473685,
+              "Spot_MAE_h_300m": 197.48416541737492,
               "n_spots_1000m": 17,
-              "Spot_POD_1000m": 0.6705882352941177,
-              "Spot_Hit25_1000m": 0.7058823529411765
+              "Spot_POD_1000m": 0.43529411764705883,
+              "Spot_Hit25_1000m": 0.5294117647058824
             },
             {
               "fire_id": "cameron_2020",
               "cohort": "heldout_oos",
               "n_ir": 68,
               "nan_count": 0,
-              "SC": 0.7744820432927563,
-              "POD": 0.9221060135319914,
-              "FAR": 0.3254970977920076,
-              "APE_pct": 40.8593601634209,
+              "SC": 0.785960035976616,
+              "POD": 0.890846548387441,
+              "FAR": 0.2917404074260826,
+              "APE_pct": 28.0418909297802,
               "PE_total_pct": 30.165075135095123,
               "MPE_abs_pct": 30.165075135095123,
-              "MP_overpred_pct": 84.89997752674117,
-              "Interval_MAE_h": 137.3471490604977,
-              "Midpoint_MAE_h": 151.53847909104954,
-              "Late_MAE_h": 72.93042681608773,
+              "MP_overpred_pct": 78.85234369242517,
+              "Interval_MAE_h": 120.86525713889927,
+              "Midpoint_MAE_h": 132.9710015283595,
+              "Late_MAE_h": 83.23428371451914,
               "Unburned_FN_rate": 0.034529656214582545,
-              "Coverage_le_IR": 0.7796751038911975,
+              "Coverage_le_IR": 0.6564412542500945,
               "n_spots_300m": 66,
-              "Spot_POD_300m": 0.3259379509379509,
-              "Spot_Hit25_300m": 0.36363636363636365,
-              "Spot_MAE_h_300m": 288.3833383463804,
+              "Spot_POD_300m": 0.18993506493506493,
+              "Spot_Hit25_300m": 0.21212121212121213,
+              "Spot_MAE_h_300m": 308.23730800793254,
               "n_spots_1000m": 53,
-              "Spot_POD_1000m": 0.2533692722371968,
-              "Spot_Hit25_1000m": 0.2641509433962264
+              "Spot_POD_1000m": 0.1563342318059299,
+              "Spot_Hit25_1000m": 0.16981132075471697
             },
             {
               "fire_id": "dixie_2021",
               "cohort": "heldout_oos",
               "n_ir": 75,
               "nan_count": 0,
-              "SC": 0.8731613293897796,
-              "POD": 0.9584513851897268,
-              "FAR": 0.17820925841161514,
-              "APE_pct": 32.31045016954827,
+              "SC": 0.8892062293663394,
+              "POD": 0.9481536843602976,
+              "FAR": 0.15043529834314423,
+              "APE_pct": 20.055208731515698,
               "PE_total_pct": 5.539797766133039,
               "MPE_abs_pct": 5.539797766133039,
-              "MP_overpred_pct": 78.10230970367395,
-              "Interval_MAE_h": 98.49328124959447,
-              "Midpoint_MAE_h": 109.71851444547933,
-              "Late_MAE_h": 68.45802282354214,
+              "MP_overpred_pct": 72.98012085758451,
+              "Interval_MAE_h": 86.11491542825217,
+              "Midpoint_MAE_h": 96.05031815141149,
+              "Late_MAE_h": 70.96955027570617,
               "Unburned_FN_rate": 0.054619047619047616,
-              "Coverage_le_IR": 0.8704285714285714,
+              "Coverage_le_IR": 0.7604603174603175,
               "n_spots_300m": 225,
-              "Spot_POD_300m": 0.6244070353399687,
-              "Spot_Hit25_300m": 0.6577777777777778,
-              "Spot_MAE_h_300m": 123.44269006952503,
+              "Spot_POD_300m": 0.3890629748981318,
+              "Spot_Hit25_300m": 0.4177777777777778,
+              "Spot_MAE_h_300m": 125.02933508552543,
               "n_spots_1000m": 132,
-              "Spot_POD_1000m": 0.6576100819250547,
-              "Spot_Hit25_1000m": 0.6893939393939394
+              "Spot_POD_1000m": 0.400216992699168,
+              "Spot_Hit25_1000m": 0.4393939393939394
             },
             {
               "fire_id": "cedarcreek_2022",
               "cohort": "heldout_oos",
               "n_ir": 64,
               "nan_count": 0,
-              "SC": 0.7596394536802427,
-              "POD": 0.8041494631946213,
-              "FAR": 0.2528193928658684,
-              "APE_pct": 27.21610424920996,
+              "SC": 0.7648730313732042,
+              "POD": 0.7721356536204628,
+              "FAR": 0.21422223895389153,
+              "APE_pct": 22.14497845824751,
               "PE_total_pct": 18.96091284292304,
               "MPE_abs_pct": 18.96091284292304,
-              "MP_overpred_pct": 60.54953633726083,
-              "Interval_MAE_h": 167.79416228755508,
-              "Midpoint_MAE_h": 182.56160841041074,
-              "Late_MAE_h": 104.09859806374759,
+              "MP_overpred_pct": 53.478751388921594,
+              "Interval_MAE_h": 164.5471692409054,
+              "Midpoint_MAE_h": 178.44564547525047,
+              "Late_MAE_h": 117.38705014717479,
               "Unburned_FN_rate": 0.042098840756558877,
-              "Coverage_le_IR": 0.6223306894447834,
+              "Coverage_le_IR": 0.5217815741305675,
               "n_spots_300m": 53,
-              "Spot_POD_300m": 0.34044430919050517,
-              "Spot_Hit25_300m": 0.3584905660377358,
-              "Spot_MAE_h_300m": 285.8254498012021,
+              "Spot_POD_300m": 0.26119902617163726,
+              "Spot_Hit25_300m": 0.2830188679245283,
+              "Spot_MAE_h_300m": 300.7798294400419,
               "n_spots_1000m": 26,
-              "Spot_POD_1000m": 0.34782878411910667,
-              "Spot_Hit25_1000m": 0.38461538461538464
+              "Spot_POD_1000m": 0.18629032258064518,
+              "Spot_Hit25_1000m": 0.23076923076923078
             },
             {
               "fire_id": "hermitspeak_2022",
               "cohort": "heldout_oos",
               "n_ir": 87,
               "nan_count": 0,
-              "SC": 0.7850057690348754,
-              "POD": 0.8517017740526905,
-              "FAR": 0.26080238796373195,
-              "APE_pct": 26.145952142054213,
+              "SC": 0.7962472393963097,
+              "POD": 0.840546721474734,
+              "FAR": 0.23424188301874882,
+              "APE_pct": 18.850324081473385,
               "PE_total_pct": 12.139433945203,
               "MPE_abs_pct": 12.139433945203,
-              "MP_overpred_pct": 69.79007373083664,
-              "Interval_MAE_h": 192.6684424861198,
-              "Midpoint_MAE_h": 205.4300495151053,
-              "Late_MAE_h": 137.96608320678266,
+              "MP_overpred_pct": 65.9023795806114,
+              "Interval_MAE_h": 179.19572126557512,
+              "Midpoint_MAE_h": 191.30141026225454,
+              "Late_MAE_h": 139.98658134218002,
               "Unburned_FN_rate": 0.0781403665623603,
-              "Coverage_le_IR": 0.8435851586946804,
+              "Coverage_le_IR": 0.8016987036209209,
               "n_spots_300m": 82,
-              "Spot_POD_300m": 0.6805916644331279,
-              "Spot_Hit25_300m": 0.7195121951219512,
-              "Spot_MAE_h_300m": 192.624479711644,
+              "Spot_POD_300m": 0.5714806370294175,
+              "Spot_Hit25_300m": 0.6219512195121951,
+              "Spot_MAE_h_300m": 189.32445746628588,
               "n_spots_1000m": 60,
-              "Spot_POD_1000m": 0.6812103174603175,
-              "Spot_Hit25_1000m": 0.7166666666666667
+              "Spot_POD_1000m": 0.5793141355641356,
+              "Spot_Hit25_1000m": 0.6333333333333333
             },
             {
               "fire_id": "wapiti_2024",
               "cohort": "heldout_oos",
               "n_ir": 63,
               "nan_count": 0,
-              "SC": 0.7237125939576462,
-              "POD": 0.9194621412685537,
-              "FAR": 0.3767637539045862,
-              "APE_pct": 60.52822254525915,
+              "SC": 0.7411822543498944,
+              "POD": 0.9022355708662815,
+              "FAR": 0.34590689045227235,
+              "APE_pct": 47.072959283869196,
               "PE_total_pct": 44.13487982781298,
               "MPE_abs_pct": 44.13487982781298,
-              "MP_overpred_pct": 89.95452713211948,
-              "Interval_MAE_h": 67.85033331130568,
-              "Midpoint_MAE_h": 78.93176237394641,
-              "Late_MAE_h": 18.074039183843226,
+              "MP_overpred_pct": 86.26411848167848,
+              "Interval_MAE_h": 59.41710027523894,
+              "Midpoint_MAE_h": 70.09146101327119,
+              "Late_MAE_h": 22.50496669881082,
               "Unburned_FN_rate": 0.0062959076600209865,
-              "Coverage_le_IR": 0.8041273172437915,
+              "Coverage_le_IR": 0.727177334732424,
               "n_spots_300m": 54,
-              "Spot_POD_300m": 0.6613230145568454,
-              "Spot_Hit25_300m": 0.6666666666666666,
-              "Spot_MAE_h_300m": 107.36010814465251,
+              "Spot_POD_300m": 0.5033628155518703,
+              "Spot_Hit25_300m": 0.5185185185185185,
+              "Spot_MAE_h_300m": 104.97378079041725,
               "n_spots_1000m": 22,
-              "Spot_POD_1000m": 0.41112618724559025,
-              "Spot_Hit25_1000m": 0.4090909090909091
+              "Spot_POD_1000m": 0.20522388059701493,
+              "Spot_Hit25_1000m": 0.22727272727272727
             }
           ]
         }
@@ -16031,31 +16031,31 @@
         "t_low_summary": {
           "n_fires": 4,
           "SC": {
-            "mean": 0.77078,
+            "mean": 0.78854,
             "ci95": [
-              0.70527,
-              0.83496
+              0.72633,
+              0.84979
             ]
           },
           "POD": {
-            "mean": 0.9473,
+            "mean": 0.94243,
             "ci95": [
-              0.9195,
-              0.97511
+              0.91407,
+              0.97078
             ]
           },
           "FAR": {
-            "mean": 0.32544,
+            "mean": 0.30357,
             "ci95": [
-              0.242,
-              0.41913
+              0.22167,
+              0.39665
             ]
           },
           "APE_pct": {
-            "mean": 67.59779,
+            "mean": 49.5091,
             "ci95": [
-              48.36177,
-              98.77527
+              35.76529,
+              74.07601
             ]
           },
           "MPE_abs_pct": {
@@ -16066,66 +16066,66 @@
             ]
           },
           "MP_overpred_pct": {
-            "mean": 87.83295,
+            "mean": 86.29786,
             "ci95": [
-              82.63159,
-              94.52058
+              80.85567,
+              93.29019
             ]
           },
           "Interval_MAE_h": {
-            "mean": 120.69443,
+            "mean": 106.47772,
             "ci95": [
-              84.80852,
-              156.58033
+              70.59456,
+              142.36087
             ]
           },
           "Midpoint_MAE_h": {
-            "mean": 133.41928,
+            "mean": 118.42964,
             "ci95": [
-              96.30688,
-              170.53168
+              81.27682,
+              155.58245
             ]
           },
           "Late_MAE_h": {
-            "mean": 55.73806,
+            "mean": 57.30744,
             "ci95": [
-              24.85576,
-              88.02131
+              26.85901,
+              88.84414
             ]
           },
           "Spot_POD_300m": {
-            "mean": 0.73509,
+            "mean": 0.6655,
             "ci95": [
-              0.61696,
-              0.80253
+              0.5638,
+              0.72159
             ]
           },
           "Spot_Hit25_300m": {
-            "mean": 0.75632,
+            "mean": 0.69498,
             "ci95": [
-              0.6571,
-              0.82187
+              0.59593,
+              0.75678
             ]
           },
           "Spot_MAE_h_300m": {
-            "mean": 141.33376,
+            "mean": 135.50527,
             "ci95": [
-              80.72718,
-              210.74419
+              73.22866,
+              209.10288
             ]
           },
           "Spot_POD_1000m": {
-            "mean": 0.71192,
+            "mean": 0.64085,
             "ci95": [
-              0.58767,
-              0.82031
+              0.54643,
+              0.73528
             ]
           },
           "Spot_Hit25_1000m": {
-            "mean": 0.73893,
+            "mean": 0.67363,
             "ci95": [
-              0.62937,
-              0.84848
+              0.56469,
+              0.78258
             ]
           }
         }
@@ -16167,7 +16167,7 @@
           }
         ],
         "t_low_pooled_recall_6h": 0.5896,
-        "t_low_pooled_mae_h": 221.01
+        "t_low_pooled_mae_h": 212.32
       },
       "korea_cross_biome": {
         "available": true,
@@ -16182,26 +16182,26 @@
         "coastal_entrapment_early_count": 3,
         "coastal_entrapment_total": 3,
         "t_low_coastal_leads_h": [
-          43.37,
-          42.4,
-          32.88
+          25.63,
+          24.56,
+          17.82
         ],
         "t_low_coastal_early_count": 3
       },
       "latency_1core": {
         "fire_id": "creek_2020",
         "n_repeats": 5,
-        "median_s": 0.4215,
-        "min_s": 0.4177,
-        "max_s": 0.4312,
+        "median_s": 0.4308,
+        "min_s": 0.4216,
+        "max_s": 0.4403,
         "runs_s": [
-          0.4215,
-          0.4177,
+          0.4403,
           0.4312,
-          0.4263,
-          0.4207
+          0.4308,
+          0.4237,
+          0.4216
         ],
-        "total_suite_s": 58.8
+        "total_suite_s": 58.42
       }
     }
   }

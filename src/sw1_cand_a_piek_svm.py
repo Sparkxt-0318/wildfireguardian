@@ -330,25 +330,30 @@ class PIEKSVMArrival:
         )
 
 
-_LOFO_CACHE_A: dict[tuple[str, ...], float] = {}
-_CAL_FIRE_VOL_A: dict[str, tuple[Any, ...]] = {}
+_LOFO_CACHE_A: dict[tuple[Any, ...], float] = {}
+_CAL_FIRE_VOL_A: dict[tuple[Any, ...], tuple[Any, ...]] = {}
+
+
+def _fp_a(f: FireDataset) -> tuple[Any, ...]:
+    return (f.fire_id, int(f.polar_t.size), int(f.geo_t.size), float(f.polar_t[0]) if f.polar_t.size else 0.0)
 
 
 def predict_cand_a_lofo(train_fires: list[FireDataset], test_fire: FireDataset) -> ArrivalPrediction:
     """Strict Leave-One-Fire-Out Candidate A (calibrates decision threshold strictly on train_fires)."""
-    key = tuple(f.fire_id for f in train_fires)
+    key = tuple(_fp_a(f) for f in train_fires)
     if key not in _LOFO_CACHE_A:
         cal_fires = train_fires[:5] if len(train_fires) > 5 else train_fires
         base_m = PIEKSVMArrival(seed=42)
         for cf in cal_fires:
-            if cf.fire_id not in _CAL_FIRE_VOL_A:
+            fk = _fp_a(cf)
+            if fk not in _CAL_FIRE_VOL_A:
                 base_m.predict(cf, threshold_override=0.0)
-                _CAL_FIRE_VOL_A[cf.fire_id] = base_m._last_f_vol
+                _CAL_FIRE_VOL_A[fk] = base_m._last_f_vol
         best_thr, best_obj = 0.05, -1e9
         for thr in (-0.20, 0.0, 0.15, 0.30, 0.45):
             scs, apes = [], []
             for cf in cal_fires:
-                vol = _CAL_FIRE_VOL_A[cf.fire_id]
+                vol = _CAL_FIRE_VOL_A[_fp_a(cf)]
                 if vol is None:
                     continue
                 cand_idx, f_vol_cand, t_mesh, ny, nx, wmask = vol

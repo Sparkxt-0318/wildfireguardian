@@ -189,11 +189,18 @@ def test_1_lipschitz_leave_by_passes_safe_and_rejects_unsafe_counterexample() ->
 
 
 def test_sw1_winner_and_arena_zero_ir_leakage_and_interval_nesting() -> None:
-    """Adversarially corrupting test_fire IR masks and spot islands must yield bit-identical outputs."""
-    tr = [_make_minimal_fire(seed=1), _make_minimal_fire(seed=2)]
+    """Adversarially corrupting test_fire IR masks, timestamps, and spot islands must yield bit-identical outputs."""
+    tr0 = _make_minimal_fire(seed=1)
+    tr0.fire_id = "unit_tr_0"
+    tr1 = _make_minimal_fire(seed=2)
+    tr1.fire_id = "unit_tr_1"
+    tr = [tr0, tr1]
     te_clean = _make_minimal_fire(seed=7)
+    te_clean.fire_id = "unit_te"
     te_corrupt = _make_minimal_fire(seed=7)
+    te_corrupt.fire_id = "unit_te"
     te_corrupt.ir_masks = (1 - te_corrupt.ir_masks).astype(np.uint8)
+    te_corrupt.ir_times_s = te_corrupt.ir_times_s + 999_999.0
     te_corrupt.ir_areas_km2 = np.full_like(te_corrupt.ir_areas_km2, 123456.0)
     te_corrupt.spot_islands = [{"ys": [0], "xs": [0], "t_prev_s": 0.0, "t_ir_s": 1.0, "jump_dist_m": 2000.0}]
 
@@ -212,6 +219,25 @@ def test_sw1_winner_and_arena_zero_ir_leakage_and_interval_nesting() -> None:
             # Strict conformal interval nesting: T_low <= T_hat <= T_high everywhere (including +inf)
             assert np.all(p1.t_low_s <= p1.t_arrival_s + 1e-6), f"T_low > T_hat in {name}"
             assert np.all(p1.t_arrival_s <= p1.t_high_s + 1e-6), f"T_hat > T_high in {name}"
+
+
+def test_lofo_cache_fingerprints_separate_full_vs_thinned_training_fires() -> None:
+    """Content-fingerprinted LOFO cache must never reuse full-density calibration when train_fires are thinned."""
+    from src.sw1_physics_svm_arrival import _LOFO_SW1_CACHE, _fire_fingerprint, predict_sw1_physics_lofo
+
+    tr_full = [_make_minimal_fire(seed=10), _make_minimal_fire(seed=11)]
+    tr_full[0].fire_id = "cache_f0"
+    tr_full[1].fire_id = "cache_f1"
+    tr_thin = [f.thinned_copy(0.25, seed=99) for f in tr_full]
+    te = _make_minimal_fire(seed=12)
+    te.fire_id = "cache_te"
+
+    assert _fire_fingerprint(tr_full[0]) != _fire_fingerprint(tr_thin[0])
+    predict_sw1_physics_lofo(tr_full, te)
+    predict_sw1_physics_lofo(tr_thin, te)
+    k_full = (tuple(_fire_fingerprint(f) for f in tr_full), ())
+    k_thin = (tuple(_fire_fingerprint(f) for f in tr_thin), ())
+    assert k_full in _LOFO_SW1_CACHE and k_thin in _LOFO_SW1_CACHE and k_full != k_thin
 
 
 def test_anisotropic_eikonal_wind_reversal_symmetry() -> None:
