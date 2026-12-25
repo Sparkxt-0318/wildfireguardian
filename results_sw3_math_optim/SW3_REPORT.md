@@ -13,7 +13,7 @@ Sub-Swarm 3 resolved both Dec 24 Exp 18 mathematical caveats from root causes, a
 | **Exp 18 Compact Safe-Bound (`JF_compact / JF_ref_deg2`)** | Max `1.1533` (`3/7` violations; `2.09` Uiseong vs `Ref_Full`) | **Max `1.0000` (`0/7` violations)** | **0 violations**; Palisades `0.6586 -> 0.8675`, Eaton `0.8609 -> 0.8912` | `7/7` stdlib `embedding_check` + min-cut certs (`errors = 0`) |
 | **Coupled `C4_AMR_Graph` Reachability (`1800 s` tick)** | `32.87 ms` med / `97.57 ms` max | **`14.59 ms` med / `46.65 ms` max** | **`2.25x` med / `2.09x` max** (beats `21.8 / 78.9 ms` targets) | **`0.0 s` max drift** vs `Ref_Full`; `0` unsafe overestimates |
 | **`G_lift` (`B = 10`) Reverse Routing + Leave-By** | `56.15 ms` med / `107.94 ms` max | **`27.13 ms` med / `68.18 ms` max** | **`2.07x` med / `1.58x` max** (beats `78.9 ms` max target) | **`0.0 s` leave-by drift**; `1.14e-13` float cost drift |
-| **Exact Dynamic Flows (MaxFlow + Gale EAF + QT + UE vs SO)** | `305.6 ms` med / `15,606.4 ms` max (single uncertified MaxFlow) | **`394.8 ms` med / `9,142.3 ms` max** (full 4-stage certified suite; Eaton MF alone `14.9x`) | **`1.71x` max** (`4.43x` on Eaton); **`100.0%` interior link-spillback reduction** on `7/7` | **`0.0 veh` flow error** on `7/7`; `14/14` stdlib certs (`errors = 0`) |
+| **Exact Dynamic Flows (MaxFlow + Gale EAF + QT + UE vs SO)** | `305.6 ms` med / `15,606.4 ms` max (single uncertified MaxFlow) | **`394.8 ms` med / `9,142.3 ms` max** (full 4-stage certified suite; `1.29x` med on small fires, `4.43x` faster on Eaton) | **`1.71x` max** (`4.43x` on Eaton); **`100.0%` interior link-spillback reduction** (via pre-entry origin staging) | **`0.0 veh` flow error** on `7/7`; `14/14` stdlib certs (`errors = 0`) |
 | **Exact TD-MILP Rescue (11 cases, `F in {2, 4, 8}`, up to 1,177 origins)** | `6.126 s` med / `17.790 s` max (`7,352` residents) | **`1.320 s` med / `2.390 s` max (`7,583` residents)** | **`4.64x` med / `7.44x` max** (`9.40x` Palisades `F=8`: `17.79 -> 1.89 s`); **`+231` residents** | **`0/11` optimality loss**, **`0` entrapments**, `11/11` stdlib edge-by-edge certs |
 | **Phase 3 Novel Mechanism (`CD-EMMP`, `[-600 s, +300 s]` interval)** | `C4_AMR_Graph`: `3,676.9 ms` med (`3/7` violations) | **`202.8 ms` med / `875.0 ms` max** (`0/7` violations, max `1.0000`) | **`18.1x` med vs `C4`** (`34.8x` Eaton); `5/7` exact zero-gap certificates (`0.0 == 0.0`) | `0 / 1,200` fuzz violations (`6,000` realizations); `14/14` real + `1,450/1,450` fuzz + `600/600` tamper kills |
 
@@ -27,7 +27,7 @@ Controlled decomposition across Uiseong (`2.09`), Uljin (`1.67`), Lahaina (`1.15
 2. **Additive capacity double-counting across overlapping Macro-Shortcuts:** Exp 18 `C4_AMR_Graph` allowed multiple Macro-Shortcuts sharing the same physical residential pocket edges to sum capacities independently (`C4 / Ref_Deg2 = 1.0786` on Uiseong vs `0.852` without shortcuts; `1.1533` on Lahaina vs `1.024`).
 3. **Unmetered origin-to-portal demand teleportation:** Assigning full residential demand directly onto trunk portals omitted local ingress edge bottlenecks (`1.024` residual inflation on Lahaina).
 
-**Structural Resolution (`src/sw3_safe_compact_flow.py` and `src/sw3_novel_mechanism.py`):** Forming the active sub-network $E_{\mathrm{active}} \subseteq E(G_{\mathrm{deg2}})$ (trunk + ingress + unlocked shortcuts) and contracting strictly pairwise edge-disjoint degree-2 chains inside $G_{\mathrm{deg2}}$ with exact step-sum durations $\sum d_{\mathrm{ref}}$, minimum capacities $\min c_{\mathrm{ref}}$, and clamped shifted blocking limits $\max(0, \min(b_{\mathrm{ref}} - p_j, v_{\mathrm{ref}} - p_{j+1}))$ proves a 1-to-1 primal lifting into $G_{\mathrm{deg2}}$ (`ratio <= 1.0000` universally). Across all 7 fires, `sw3_safe_compact_flow` achieved `0 / 7` violations (`max_ratio_vs_deg2 = 1.0000`, `7/7` stdlib `embedding_check` certs; raw-reference checks on Uiseong, Uljin, and Lahaina also dropped from `2.09 / 1.67 / 1.15` to `1.0000 / 1.0000 / 0.9966`).
+**Structural Resolution (`src/sw3_safe_compact_flow.py` and `src/sw3_novel_mechanism.py`):** Forming the active sub-network $E_{\mathrm{active}} \subseteq E(G_{\mathrm{deg2}})$ (trunk + ingress + unlocked shortcuts) and contracting strictly pairwise edge-disjoint degree-2 chains inside $G_{\mathrm{deg2}}$ with exact step-sum durations $\sum d_{\mathrm{ref}}$, minimum capacities $\min c_{\mathrm{ref}}$, and clamped shifted blocking limits $\max(0, \min(b_{\mathrm{ref}} - p_j, v_{\mathrm{ref}} - p_{j+1}))$ proves a 1-to-1 primal lifting into $G_{\mathrm{deg2}}$ (`ratio <= 1.0000` universally). Across all 7 fires in `sw3_benchmark_summary.json`, `sw3_safe_compact_flow` achieved `0 / 7` violations (`max_ratio_vs_deg2 = 1.0000`, `7/7` stdlib `embedding_check` certs). In separate diagnostic probes (`use_raw_ref=True`, recorded in `decision_sw3.tsv`), uncontracted raw-reference ratios on Uiseong, Uljin, and Lahaina also dropped from `2.09 / 1.67 / 1.15` to `1.0000 / 1.0000 / 0.9966`.
 
 ### 2.2 Why `C1` / `C2` Showed Simulated Entrapment Increases vs `C0`
 Audit of `results_exp18/ablation_10fire_summary.json` and `src/exp18_adaptive_multiepoch_synthesis.py` identified two mechanisms:
@@ -57,20 +57,22 @@ Techniques: Zone-1 lossless degree-2 contraction + dense CSR node-state search, 
 | `gangneung_2023` | 5.16 | **2.73** | `1.89x` | 4.45 | **2.67** | `1.67x` | `(0.0 s, 0.0 s)` |
 | **Median / Max** | **32.87 / 97.57** | **14.59 / 46.65** | **`2.25x` / `2.09x`** | **56.15 / 107.94** | **27.13 / 68.18** | **`2.07x` / `1.58x`** | **`0.0 s` everywhere** |
 
+*(Spread note: Table 3.1 reports per-fire medians across `N = 5` alternating runs. One single-repeat GC/cold-sample outlier occurred on `eaton_2025` `G_lift` at `370.02 ms` against its `68.18 ms` median; base max was `112.92 ms`.)*
+
 ### 3.2 Exact Dynamic Network Flows and Safe-Bound Compact Flow (`src/sw3_dynamic_flows.py`, `src/sw3_safe_compact_flow.py`)
 Techniques: Exact 2-hop Origin-Hub Star (`SRC -> hub(o) -> (o, t)`), full-horizon shelter collapse into `SNK`, transpose duality (`mat.T` when $|O| > |\mathcal{S}|$), incremental residual Dinic for Gale Earliest-Arrival Flow (EAF) with Quickest Transshipment `t* - 1` impossibility cuts, and identical-physics link-queue UE vs SO staging replay. (Dead ends tried and reverted in `decision_sw3.tsv`: 2-stage capacity scaling `B in {32, 64, 128}` and static preflow lifting into residual Dinic, both slower than direct DAG Dinic.)
 
-| Fire | `Ref_Deg2` Flow (veh) | Exp 18 `C4` Ratio | SW3 Safe Ratio | Safe Wall (ms) | DynFlow Base (ms) | SW3 Full Suite (ms) | EAF Wall (ms) | Flow Err (veh) | UE vs SO Spillback Red. | Stdlib Certs |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `camp_fire_2018` | 26,540.2 | 1.0033 (viol) | **1.0000** | 299.5 | 2,098.6 | **1,416.5** | 879.8 | `0.0` | `100.0%` | `3/3` |
-| `palisades_2025` | 30,015.5 | 0.6586 | **0.8675** | 803.3 | 15,606.4 | **9,142.3** | 301.5 | `0.0` | `100.0%` | `3/3` |
-| `eaton_2025` | 31,897.2 | 0.8609 | **0.8912** | 1,389.2 | 12,212.7 | **2,755.4** | 981.1 | `0.0` | `100.0%` | `3/3` |
-| `lahaina_2023` | 5,528.8 | 1.1533 (viol) | **0.9962** | 62.5 | 202.0 | 298.5 | 28.7 | `0.0` | `100.0%` | `3/3` |
-| `uiseong_yeongdeok_2025` | 14,278.6 | 1.0786 (viol) | **1.0000** | 241.3 | 305.6 | 394.8 | 243.9 | `0.0` | `100.0%` | `3/3` |
-| `uljin_samcheok_2022` | 19,237.5 | 1.0000 | **1.0000** | 43.9 | 178.6 | **77.3** | 33.8 | `0.0` | `100.0%` | `3/3` |
-| `gangneung_2023` | 5,814.6 | 1.0000 | **1.0000** | 35.8 | 134.3 | 154.7 | 70.6 | `0.0` | `100.0%` | `3/3` |
+| Fire | `Ref_Deg2` Flow (veh) | Exp 18 `C4` Ratio | SW3 Safe Ratio | Safe Wall (ms) | Safe Cert | DynFlow Base (ms) | SW3 Full Suite (ms) | EAF+QT Wall (ms) | Flow Err (veh) | UE vs SO Link Spillback Red. | DynFlow Certs |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `camp_fire_2018` | 26,540.2 | 1.0033 (viol) | **1.0000** | 299.5 | `PASS` | 2,098.6 | **1,416.5** | 879.8 | `0.0` | `100.0%` | `2/2` |
+| `palisades_2025` | 30,015.5 | 0.6586 | **0.8675** | 803.3 | `PASS` | 15,606.4 | **9,142.3** | 301.5 | `0.0` | `100.0%` | `2/2` |
+| `eaton_2025` | 31,897.2 | 0.8609 | **0.8912** | 1,389.2 | `PASS` | 12,212.7 | **2,755.4** | 981.1 | `0.0` | `100.0%` | `2/2` |
+| `lahaina_2023` | 5,528.8 | 1.1533 (viol) | **0.9962** | 62.5 | `PASS` | 202.0 | 298.5 | 28.7 | `0.0` | `100.0%` | `2/2` |
+| `uiseong_yeongdeok_2025` | 14,278.6 | 1.0786 (viol) | **1.0000** | 241.3 | `PASS` | 305.6 | 394.8 | 243.9 | `0.0` | `100.0%` | `2/2` |
+| `uljin_samcheok_2022` | 19,237.5 | 1.0000 | **1.0000** | 43.9 | `PASS` | 178.6 | **77.3** | 33.8 | `0.0` | `100.0%` | `2/2` |
+| `gangneung_2023` | 5,814.6 | 1.0000 | **1.0000** | 35.8 | `PASS` | 134.3 | 154.7 | 70.6 | `0.0` | `100.0%` | `2/2` |
 
-*(Note: SW3 Full Suite executes vectorized Max-Flow + Min-Cut certificate + Gale EAF `dt=300 s` + Quickest Transshipment certificate + UE vs SO link-queue replay, whereas Baseline runs only one uncertified Max-Flow solve.)*
+*(Notes: SW3 Full Suite executes vectorized Max-Flow + Min-Cut certificate + combined Gale EAF / Quickest Transshipment `dt=300 s` certificate + UE vs SO link-queue replay, whereas Baseline runs only one uncertified Max-Flow solve; hence SW3 median is `1.29x` higher on small fires [`394.8` vs `305.6 ms`], with one single-repeat outlier of `569.26 ms` on `gangneung_2023`, while speeding up large urban fires `1.71x` to `4.43x`. `eaf_wall_ms` and `quickest_transshipment_wall_ms` share one joint incremental Dinic timer.)*
 
 ### 3.3 Exact TD-MILP Rescue Accelerator (`src/sw3_milp_accelerator.py`)
 Techniques: Lossless TD degree-2 contraction (`_ContractedTDVanGraph`), flat-array touched-reset admissible A* with inlined integer-floor FIFO evaluation, exact static-LB branch-and-bound rollout and tail completion (`_pick_best_exact_trip` evaluating ~3 to 10 local A* queries per trip instead of full-city Dijkstras), exact transition equivalence-class symmetry collapse in HiGHS (collapsing identical-signature active villages into aggregated integer columns linked via TU piecewise-linear load rows), and self-contained edge-by-edge stdlib certificates.
@@ -96,20 +98,25 @@ Additional stress verification on the harder `pass4_geo_m03` Satellite tier (whe
 
 ## 4. Phase 3 Novel Mechanism (`CD-EMMP`, Selected via `/pstack:arena`)
 
-Complete formal theorems, proofs, complexity analysis, and Arena synthesis notes are documented in [`THEOREM_AND_PROOF.md`](THEOREM_AND_PROOF.md) and implemented in [`src/sw3_novel_mechanism.py`](../src/sw3_novel_mechanism.py).
+Complete formal theorems, proofs, complexity analysis, and Arena synthesis notes are documented in [`THEOREM_AND_PROOF.md`](THEOREM_AND_PROOF.md) and implemented in [`src/sw3_novel_mechanism.py`](../src/sw3_novel_mechanism.py). Per `/pstack:arena`, Candidate 1 (`CD-EMMP`, `83/100`) and Candidate 2 (`AJ-ERC`, `78/100`) were evaluated by a read-only cross-judge (`Gemini Helium (High)`, distinct from Candidate 1 `inherit` and Candidate 2 `Gemini Carbon (High)`; all harness seats are Gemini-family models so an external-lab cross-vendor check did not run).
 
 ### 4.1 Real-Fire Dominance Over `C4_AMR_Graph` and `Ref_Deg2` (`[-600 s, +300 s]` Asymmetric Uncertainty, `dt = 60 s, H = 7200 s`)
 Data from [`sw3_novel_mechanism_eval.json`](sw3_novel_mechanism_eval.json) (`OMP_NUM_THREADS=1`, including full C-speed `csgraph.breadth_first_order` extremal dual pricing and hardened certificate generation):
 
-| Fire | `C4` Ratio | `CD-EMMP` Ratio | `C4` Wall (ms) | `Ref_Deg2` Tuned (ms) | `CD-EMMP` Wall (ms) | Dual BFS (ms) | Gap (veh) | Certified Dual UB (veh) | UE vs SO Link Spillback Red. | CSR Leave-By (ms / drift) | Hardened Certs |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `camp_fire_2018` | 1.0033 | **1.0000** | 4,890.5 | 337.5 | **202.8** | 6.4 | 458.6 | 1,044.0 | `100.0%` | 14.7 / `0 s` | `2/2` |
-| `palisades_2025` | 0.6586 | **0.8675** | 15,252.3 | 7,855.6 | **875.0** | 17.4 | `0.0` | **`0.0`** | `100.0%` | 21.0 / `0 s` | `2/2` |
-| `eaton_2025` | 0.8609 | **0.8912** | 28,588.6 | 926.9 | **820.9** | 31.6 | `0.0` | **`0.0`** | `100.0%` | 22.3 / `0 s` | `2/2` |
-| `lahaina_2023` | 1.1533 | **0.9962** | 532.9 | 149.4 | **59.8** | 1.8 | 858.8 | 18,010.8 | `100.0%` | 5.1 / `0 s` | `2/2` |
-| `uiseong_yeongdeok_2025` | 1.0786 | **1.0000** | 3,676.9 | 78.0 | 221.7 | 4.8 | `0.0` | **`0.0`** | `100.0%` | 19.1 / `0 s` | `2/2` |
-| `uljin_samcheok_2022` | 1.0000 | **1.0000** | 1,983.4 | 32.6 | 45.9 | 2.4 | `0.0` | **`0.0`** | `100.0%` | 2.4 / `0 s` | `2/2` |
-| `gangneung_2023` | 1.0000 | **1.0000** | 540.8 | 41.7 | 163.0 | 2.4 | `0.0` | **`0.0`** | `100.0%` | 1.6 / `0 s` | `2/2` |
+| Fire | `C4` Ratio | `CD-EMMP` Ratio | `C4` Wall (ms) | `Ref_Deg2` Tuned (ms) | `CD-EMMP` Wall (ms) | Dual BFS (ms) | Gap (veh) | Dual UB (veh) | PD Flow UB (veh) | Origin Staging Peak (veh) | Node Holdover (veh) | CSR Leave-By (ms / drift) | Certs |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `camp_fire_2018` | 1.0033 | **1.0000** | 4,890.5 | 337.5 | **202.8** | 6.4 | 458.6 | 1,044.0 | 718.0 (`1.57x`) | 25,584.8 | 20.4 | 14.7 / `0 s` | `2/2` |
+| `palisades_2025` | 0.6586 | **0.8675** | 15,252.3 | 7,855.6 | **875.0** | 17.4 | `0.0` | **`0.0`** | `0.0` | 24,328.4 | 5.9 | 21.0 / `0 s` | `2/2` |
+| `eaton_2025` | 0.8609 | **0.8912** | 28,588.6 | 926.9 | **820.9** | 31.6 | `0.0` | **`0.0`** | `0.0` | 27,287.8 | 12.1 | 22.3 / `0 s` | `2/2` |
+| `lahaina_2023` | 1.1533 | **0.9962** | 532.9 | 149.4 | **59.8** | 1.8 | 858.8 | 18,010.8 | 2,631.9 (`3.06x`) | 4,630.7 | 0.0 | 5.1 / `0 s` | `2/2` |
+| `uiseong_yeongdeok_2025` | 1.0786 | **1.0000** | 3,676.9 | 78.0 | 221.7 | 4.8 | `0.0` | **`0.0`** | `0.0` | 13,562.5 | 14.9 | 19.1 / `0 s` | `2/2` |
+| `uljin_samcheok_2022` | 1.0000 | **1.0000** | 1,983.4 | 32.6 | 45.9 | 2.4 | `0.0` | **`0.0`** | `0.0` | 18,465.2 | 0.0 | 2.4 / `0 s` | `2/2` |
+| `gangneung_2023` | 1.0000 | **1.0000** | 540.8 | 41.7 | 163.0 | 2.4 | `0.0` | **`0.0`** | `0.0` | 5,713.8 | 0.0 | 1.6 / `0 s` | `2/2` |
+
+- **Honest Interpretation of Staging, Zero-Gap Screening, and Wall-Time Tradeoffs:**
+  - *Origin staging disclosure:* Across all 7 fires, CD-EMMP achieves `100.0%` interior road-link spillback reduction and `0.0` entrapped vehicles (compared against un-staged `t = 0` myopic UE) by metering departures into pre-entry origin staging (`93.4%` to `98.3%` of `flow_low_veh` at peak) plus `0.0` to `20.4 veh` of safe intermediate node holdover.
+  - *Zero-gap and bound slackness:* On `5/7` fires at `H = 7200 s`, the `[-600 s, +300 s]` arrival uncertainty lies outside the active `7200 s` bottleneck cut, so the Zero-Gap Corollary certifies `0.0 == 0.0` without a second Dinic solve. On `lahaina_2023`, the dual-only bound before solving $f^{\mathrm{high}}$ is loose (`18,010.8` vs `858.8`, `20.97x` due to parallel uncertain corridors sharing an upstream bottleneck), tightening to `2,631.9` (`3.06x`) under the primal-dual flow-weighted bound.
+  - *Latency:* Including full extremal dual pricing and hardened certificate construction, `CD-EMMP` beats `C4_AMR_Graph` by `18.1x` at median (`3,676.9 -> 202.8 ms`) and `9.0x` on Palisades vs uncertified `Ref_Deg2 Tuned` (`7,855.6 -> 875.0 ms`), while running `1.36x` slower at median than uncertified single-pass `Ref_Deg2 Tuned` on small fires (`149.4` vs `202.8 ms`).
 
 - **Adversarial Fuzz Verification (`sw3_novel_mechanism_eval.json`):** `1,200` random dynamic graphs, `6,000` interior realizations $T_{\mathrm{true}} \in [T_{\mathrm{low}}, T_{\mathrm{high}}]$, `414` Zero-Gap Corollary short-circuits, `250` compact-contraction embedding checks, `1,450` hardened stdlib certificates: **`0` violations**, **`600 / 600` (`100.0%`) tampered certificates rejected**.
 
