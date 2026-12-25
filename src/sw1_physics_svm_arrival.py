@@ -1028,7 +1028,7 @@ class SW1PhysicsArrival:
 
             # Separate outer perimeter blooming collar from genuinely detached spot-fire islands (>=250 m off main hull)
             collar = binary_dilation(closed_mask, iterations=1) & (~closed_mask)
-            rim_keep = core_seed & collar & ((cell_cnt >= 3) | (cell_max_frp >= 35.0) | (bloom_scale < 0.20))
+            rim_keep = core_seed & collar & ((cell_cnt >= 3) | (cell_max_frp >= 35.0) | (mean_mult < 1.65))
             detached_spots = burned_seed & (~closed_mask) & (~collar)
             final_burn_mask = (closed_mask | rim_keep | detached_spots) & not_water
         else:
@@ -1179,25 +1179,27 @@ class SW1PhysicsArrival:
             t_hat = np.where(fin, np.clip(t_hat - self.lead_shift_s, fire.t_start_s, fire.t_end_s), np.inf)
 
         # 7. Heteroscedastic Observable Uncertainty & Split-Conformal Asymmetric [T_low, T_high]
+        # Base scale reflects physical polar revisit half-period + NIROPS 24 h bracket uncertainty (~6 h),
+        # growing smoothly with distance to nearest detection, observable thinning, and downwind spotting flux.
         sigma_obs_s = np.sqrt(
-            (3600.0 * 2.0) ** 2
-            + (3600.0 * 2.5 * (np.minimum(dist_eucl_m, 4000.0) / 375.0)) ** 2
-            + (3600.0 * 2.0 * max(0.0, p75_spacing_m / 375.0 - 1.0)) ** 2
-            + (3600.0 * 3.5 * np.minimum(spot_score, 2.0)) ** 2
+            (3600.0 * 6.0) ** 2
+            + (3600.0 * 3.0 * (np.minimum(dist_eucl_m, 4000.0) / 375.0)) ** 2
+            + (3600.0 * 3.0 * max(0.0, p75_spacing_m / 360.0 - 1.0)) ** 2
+            + (3600.0 * 5.0 * np.minimum(spot_score, 2.5)) ** 2
         )
 
         if self.enable_conformal_bounds:
-            # T_low activates tight anisotropic expansion + corroborated downwind spotting corridor
-            low_geo = (d_expand <= eff_close_s * 1.15) & not_water
+            # T_low activates tight 1-cell anisotropic safety collar + verified burned seeds + corroborated downwind spotting corridor
+            low_geo = (d_expand <= min(eff_close_s * 0.65, 2000.0)) & not_water
             low_spot = (
                 self.enable_spotting_module
-                & (spot_score >= self.spot_low_thresh)
-                & (dist_eucl_m <= 1800.0)
+                & (spot_score >= 0.35)
+                & (dist_eucl_m <= 2000.0)
                 & not_water
             )
-            burn_low = (final_burn_mask | low_geo | low_spot) & not_water
+            burn_low = (final_burn_mask | burned_seed | low_geo | low_spot) & not_water
 
-            # Assign base time to the thin low_geo/low_spot safety fringe via local t_nw_s or spot_earliest_t
+            # Assign base time to the thin safety fringe via local t_nw_s or causal spot_earliest_t
             t_low_base = t_hat.copy()
             fringe = burn_low & (~np.isfinite(t_low_base))
             if np.any(fringe):
