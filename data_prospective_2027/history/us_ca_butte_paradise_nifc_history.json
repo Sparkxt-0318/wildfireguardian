@@ -1,0 +1,110 @@
+{
+  "basin_id": "us_ca_butte_paradise",
+  "source": "NIFC Operational Data Archives (2018, 2019, 2022-2025) ArcGIS REST",
+  "queried_services": [
+    "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/National_Incident_Feature_Service_2018/FeatureServer/2",
+    "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/2019_NIFS_OpenData/FeatureServer/2",
+    "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/Operational_Data_Archive_2022/FeatureServer/7",
+    "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/Operational_Data_Archive_2023/FeatureServer/7",
+    "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/Operational_Data_Archive_2024/FeatureServer/6",
+    "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/Operational_Data_Archive_2025/FeatureServer/6"
+  ],
+  "radius_km": 50.0,
+  "n_unique_incidents": 31,
+  "cumulative_burned_area_ha": 276666.0,
+  "nearest_event_km": 0.0,
+  "top_incidents": [
+    {
+      "year": 2024,
+      "name": "PARK",
+      "gis_acres": 429602.9,
+      "area_ha": 173854.3
+    },
+    {
+      "year": 2018,
+      "name": "CAMP",
+      "gis_acres": 147859.2,
+      "area_ha": 59836.5
+    },
+    {
+      "year": 2018,
+      "name": "ERIC BEVIS @ ‎11‎/‎8‎/‎2018",
+      "gis_acres": 99940.9,
+      "area_ha": 40444.7
+    },
+    {
+      "year": 2024,
+      "name": "THOMPSON",
+      "gis_acres": 3790.6,
+      "area_ha": 1534.0
+    },
+    {
+      "year": 2022,
+      "name": "RICES",
+      "gis_acres": 1024.1,
+      "area_ha": 414.4
+    },
+    {
+      "year": 2023,
+      "name": "RED BLUFF VM RX",
+      "gis_acres": 300.0,
+      "area_ha": 121.4
+    },
+    {
+      "year": 2022,
+      "name": "GRAHAM",
+      "gis_acres": 177.5,
+      "area_ha": 71.8
+    },
+    {
+      "year": 2024,
+      "name": "PHOENIX RX",
+      "gis_acres": 153.0,
+      "area_ha": 61.9
+    },
+    {
+      "year": 2023,
+      "name": "SCOTT",
+      "gis_acres": 115.5,
+      "area_ha": 46.7
+    },
+    {
+      "year": 2025,
+      "name": "PONDEROSA",
+      "gis_acres": 87.2,
+      "area_ha": 35.3
+    },
+    {
+      "year": 2025,
+      "name": "PLEASANT GROVE LN / DROBISH RD",
+      "gis_acres": 78.2,
+      "area_ha": 31.6
+    },
+    {
+      "year": 2025,
+      "name": "LASSEN TRL  VINA",
+      "gis_acres": 51.0,
+      "area_ha": 20.6
+    },
+    {
+      "year": 2024,
+      "name": "GAYLORD",
+      "gis_acres": 47.0,
+      "area_ha": 19.0
+    },
+    {
+      "year": 2019,
+      "name": "MEADOW",
+      "gis_acres": 46.8,
+      "area_ha": 18.9
+    },
+    {
+      "year": 2025,
+      "name": "DISTRICT CENTER DR / FORTUNE WAY",
+      "gis_acres": 44.0,
+      "area_ha": 17.8
+    }
+  ],
+  "query_errors": [],
+  "_retrieved_utc": "2026-12-25T03:04:20Z"
+}

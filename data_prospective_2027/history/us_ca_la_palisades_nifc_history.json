@@ -1,0 +1,110 @@
+{
+  "basin_id": "us_ca_la_palisades",
+  "source": "NIFC Operational Data Archives (2018, 2019, 2022-2025) ArcGIS REST",
+  "queried_services": [
+    "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/National_Incident_Feature_Service_2018/FeatureServer/2",
+    "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/2019_NIFS_OpenData/FeatureServer/2",
+    "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/Operational_Data_Archive_2022/FeatureServer/7",
+    "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/Operational_Data_Archive_2023/FeatureServer/7",
+    "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/Operational_Data_Archive_2024/FeatureServer/6",
+    "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/Operational_Data_Archive_2025/FeatureServer/6"
+  ],
+  "radius_km": 50.0,
+  "n_unique_incidents": 24,
+  "cumulative_burned_area_ha": 82989.3,
+  "nearest_event_km": 0.0,
+  "top_incidents": [
+    {
+      "year": 2018,
+      "name": "WOOLSEY",
+      "gis_acres": 99024.7,
+      "area_ha": 40073.9
+    },
+    {
+      "year": 2025,
+      "name": "PALISADES",
+      "gis_acres": 23713.0,
+      "area_ha": 9596.3
+    },
+    {
+      "year": 2025,
+      "name": "EATON",
+      "gis_acres": 14021.1,
+      "area_ha": 5674.1
+    },
+    {
+      "year": 2019,
+      "name": "MARIA",
+      "gis_acres": 11982.3,
+      "area_ha": 4849.1
+    },
+    {
+      "year": 2025,
+      "name": "HUGHES",
+      "gis_acres": 10703.0,
+      "area_ha": 4331.3
+    },
+    {
+      "year": 2024,
+      "name": "RANCHO",
+      "gis_acres": 9950.0,
+      "area_ha": 4026.6
+    },
+    {
+      "year": 2019,
+      "name": "SADDLE RIDGE",
+      "gis_acres": 8799.3,
+      "area_ha": 3561.0
+    },
+    {
+      "year": 2018,
+      "name": "HILL",
+      "gis_acres": 8000.0,
+      "area_ha": 3237.5
+    },
+    {
+      "year": 2025,
+      "name": "CANYON",
+      "gis_acres": 5370.0,
+      "area_ha": 2173.2
+    },
+    {
+      "year": 2019,
+      "name": "LAC-326166",
+      "gis_acres": 4586.2,
+      "area_ha": 1856.0
+    },
+    {
+      "year": 2019,
+      "name": "TICK",
+      "gis_acres": 4581.7,
+      "area_ha": 1854.2
+    },
+    {
+      "year": 2025,
+      "name": "KENNETH",
+      "gis_acres": 1000.0,
+      "area_ha": 404.7
+    },
+    {
+      "year": 2025,
+      "name": "HURST",
+      "gis_acres": 850.0,
+      "area_ha": 344.0
+    },
+    {
+      "year": 2025,
+      "name": "HURST (2025-CALFD-003294)",
+      "gis_acres": 771.0,
+      "area_ha": 312.0
+    },
+    {
+      "year": 2019,
+      "name": "GETTY",
+      "gis_acres": 745.2,
+      "area_ha": 301.6
+    }
+  ],
+  "query_errors": [],
+  "_retrieved_utc": "2026-12-25T03:04:18Z"
+}

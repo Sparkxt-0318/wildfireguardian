@@ -1,0 +1,110 @@
+{
+  "basin_id": "us_ca_orange_silverado",
+  "source": "NIFC Operational Data Archives (2018, 2019, 2022-2025) ArcGIS REST",
+  "queried_services": [
+    "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/National_Incident_Feature_Service_2018/FeatureServer/2",
+    "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/2019_NIFS_OpenData/FeatureServer/2",
+    "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/Operational_Data_Archive_2022/FeatureServer/7",
+    "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/Operational_Data_Archive_2023/FeatureServer/7",
+    "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/Operational_Data_Archive_2024/FeatureServer/6",
+    "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/Operational_Data_Archive_2025/FeatureServer/6"
+  ],
+  "radius_km": 50.0,
+  "n_unique_incidents": 33,
+  "cumulative_burned_area_ha": 8320.6,
+  "nearest_event_km": 0.0,
+  "top_incidents": [
+    {
+      "year": 2025,
+      "name": "EATON",
+      "gis_acres": 14021.1,
+      "area_ha": 5674.1
+    },
+    {
+      "year": 2018,
+      "name": "MARK CAMPBELL @ 5/7/2018",
+      "gis_acres": 2965.9,
+      "area_ha": 1200.3
+    },
+    {
+      "year": 2025,
+      "name": "JUNIPER",
+      "gis_acres": 681.0,
+      "area_ha": 275.6
+    },
+    {
+      "year": 2022,
+      "name": "JIM",
+      "gis_acres": 552.5,
+      "area_ha": 223.6
+    },
+    {
+      "year": 2025,
+      "name": "PYRITE",
+      "gis_acres": 551.0,
+      "area_ha": 223.0
+    },
+    {
+      "year": 2018,
+      "name": "ROCK",
+      "gis_acres": 331.1,
+      "area_ha": 134.0
+    },
+    {
+      "year": 2022,
+      "name": "COASTAL",
+      "gis_acres": 202.1,
+      "area_ha": 81.8
+    },
+    {
+      "year": 2022,
+      "name": "EMERALD",
+      "gis_acres": 154.6,
+      "area_ha": 62.6
+    },
+    {
+      "year": 2018,
+      "name": "EUCLID",
+      "gis_acres": 120.0,
+      "area_ha": 48.6
+    },
+    {
+      "year": 2025,
+      "name": "EUCLID",
+      "gis_acres": 120.0,
+      "area_ha": 48.6
+    },
+    {
+      "year": 2019,
+      "name": "OBSERVATION CAMPGROUND #8",
+      "gis_acres": 110.0,
+      "area_ha": 44.5
+    },
+    {
+      "year": 2025,
+      "name": "PHILADELPHIA",
+      "gis_acres": 100.0,
+      "area_ha": 40.5
+    },
+    {
+      "year": 2025,
+      "name": "7G",
+      "gis_acres": 83.0,
+      "area_ha": 33.6
+    },
+    {
+      "year": 2025,
+      "name": "WB HY 91 TO NB HY 71 COR",
+      "gis_acres": 75.0,
+      "area_ha": 30.4
+    },
+    {
+      "year": 2025,
+      "name": "CRUMP",
+      "gis_acres": 55.0,
+      "area_ha": 22.3
+    }
+  ],
+  "query_errors": [],
+  "_retrieved_utc": "2026-12-25T03:04:55Z"
+}

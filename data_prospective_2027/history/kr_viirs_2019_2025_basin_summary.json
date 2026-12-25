@@ -1,0 +1,421 @@
+{
+  "source": "NASA FIRMS VIIRS S-NPP & NOAA-20 (JPSS1) 2019-2025 Republic of Korea (type=0, nominal/high conf)",
+  "source_dir": "/Users/jp/wildfireguardian-forecast/research/kcf-spot/DATA/firms",
+  "n_csv_files": 14,
+  "csv_sha256": {
+    "viirs-jpss1_2019_Republic_of_Korea.csv": "006ac28805f13975dee581a04811cb360923d1a62d50d21f3e63b9642e0a1788",
+    "viirs-jpss1_2020_Republic_of_Korea.csv": "c4cf25b6c09b7e9ef72b631af6a757601e3a4254d5a0baf91b3854866782febe",
+    "viirs-jpss1_2021_Republic_of_Korea.csv": "133c336b6b4ca554f650fca3269d046390a5da6285c17389e6198d0bada10c8f",
+    "viirs-jpss1_2022_Republic_of_Korea.csv": "d4028494fd6cfa458df9cd4d81940c337df59732de24570c825b5df01fe7a074",
+    "viirs-jpss1_2023_Republic_of_Korea.csv": "fdf0c3308f2640a62d8de869883cdd35abb526436d078f479f423d4d189507a3",
+    "viirs-jpss1_2024_Republic_of_Korea.csv": "1e950173aa36d776217a178b5be6b535699fb4e6cd949e03e35dc552258ef1f3",
+    "viirs-jpss1_2025_Republic_of_Korea.csv": "2aedf6756368b9b9de573ad7d1f51dfa43e8f55abd87a39ddd72d339d55db17a",
+    "viirs-snpp_2019_Republic_of_Korea.csv": "c9125caba310dcd226507419f1b8e3f3fb8f1b1545d5539603a38b8826dbcc8f",
+    "viirs-snpp_2020_Republic_of_Korea.csv": "70fd228f036ee2f0ff3974e59c2868b9885aa9c6f0f6b1ae2f56071dca4b74cc",
+    "viirs-snpp_2021_Republic_of_Korea.csv": "4fca7346f5c16e5362fe302cf423bd8d6ee97f87c6ce1691ddb74152beaf7a50",
+    "viirs-snpp_2022_Republic_of_Korea.csv": "11189061096d84c33ee4ecdcda65ae0e4ce6a4cfd88b8f8e7ae760757407173f",
+    "viirs-snpp_2023_Republic_of_Korea.csv": "afca6bf527069019131eb627a0cddfd47346409b560157c639050f0f936e68b6",
+    "viirs-snpp_2024_Republic_of_Korea.csv": "a9f226e5b4dbf6e88028225a1ec225479bb4e9a2157107c313df0424e255483e",
+    "viirs-snpp_2025_Republic_of_Korea.csv": "991230c0358dcead74cf8e7d883852e8e3e3c936d384a125123a668c0051a0f8"
+  },
+  "radius_km": 50.0,
+  "_retrieved_utc": "2026-12-25T12:26:21Z",
+  "basins": {
+    "kr_gb_uiseong_andong": {
+      "n_fire_clusters": 11,
+      "n_viirs_detections": 5494,
+      "cumulative_frp_mw": 35446.9,
+      "nearest_event_km": 0.39,
+      "top_episodes": [
+        {
+          "date": "2025-03-24",
+          "detections": 4347,
+          "sum_frp_mw": 26693.5,
+          "min_km": 0.39
+        },
+        {
+          "date": "2025-03-22",
+          "detections": 638,
+          "sum_frp_mw": 5805.9,
+          "min_km": 11.35
+        },
+        {
+          "date": "2022-02-16",
+          "detections": 62,
+          "sum_frp_mw": 1005.5,
+          "min_km": 38.29
+        },
+        {
+          "date": "2020-04-24",
+          "detections": 99,
+          "sum_frp_mw": 417.0,
+          "min_km": 25.59
+        },
+        {
+          "date": "2022-04-10",
+          "detections": 61,
+          "sum_frp_mw": 269.7,
+          "min_km": 34.07
+        },
+        {
+          "date": "2020-04-08",
+          "detections": 12,
+          "sum_frp_mw": 101.1,
+          "min_km": 15.16
+        },
+        {
+          "date": "2021-04-10",
+          "detections": 10,
+          "sum_frp_mw": 100.7,
+          "min_km": 42.99
+        },
+        {
+          "date": "2023-04-02",
+          "detections": 12,
+          "sum_frp_mw": 96.7,
+          "min_km": 40.05
+        },
+        {
+          "date": "2021-02-21",
+          "detections": 47,
+          "sum_frp_mw": 68.3,
+          "min_km": 12.72
+        },
+        {
+          "date": "2020-11-09",
+          "detections": 10,
+          "sum_frp_mw": 61.5,
+          "min_km": 5.35
+        }
+      ]
+    },
+    "kr_gb_gw_uljin_samcheok": {
+      "n_fire_clusters": 8,
+      "n_viirs_detections": 2378,
+      "cumulative_frp_mw": 30561.9,
+      "nearest_event_km": 1.73,
+      "top_episodes": [
+        {
+          "date": "2022-03-04",
+          "detections": 1701,
+          "sum_frp_mw": 28239.4,
+          "min_km": 1.73
+        },
+        {
+          "date": "2022-03-08",
+          "detections": 358,
+          "sum_frp_mw": 1660.7,
+          "min_km": 5.86
+        },
+        {
+          "date": "2022-05-28",
+          "detections": 16,
+          "sum_frp_mw": 55.0,
+          "min_km": 16.12
+        },
+        {
+          "date": "2025-08-25",
+          "detections": 5,
+          "sum_frp_mw": 35.7,
+          "min_km": 13.07
+        },
+        {
+          "date": "2022-03-12",
+          "detections": 7,
+          "sum_frp_mw": 21.8,
+          "min_km": 8.23
+        },
+        {
+          "date": "2022-05-16",
+          "detections": 7,
+          "sum_frp_mw": 8.3,
+          "min_km": 36.5
+        },
+        {
+          "date": "2022-09-20",
+          "detections": 5,
+          "sum_frp_mw": 5.4,
+          "min_km": 46.25
+        },
+        {
+          "date": "2023-10-03",
+          "detections": 5,
+          "sum_frp_mw": 5.0,
+          "min_km": 36.12
+        }
+      ]
+    },
+    "kr_gw_gangneung": {
+      "n_fire_clusters": 12,
+      "n_viirs_detections": 1107,
+      "cumulative_frp_mw": 8764.7,
+      "nearest_event_km": 0.28,
+      "top_episodes": [
+        {
+          "date": "2022-03-04",
+          "detections": 494,
+          "sum_frp_mw": 6091.9,
+          "min_km": 5.74
+        },
+        {
+          "date": "2019-04-04",
+          "detections": 208,
+          "sum_frp_mw": 1587.6,
+          "min_km": 23.63
+        },
+        {
+          "date": "2022-12-25",
+          "detections": 10,
+          "sum_frp_mw": 142.9,
+          "min_km": 23.46
+        },
+        {
+          "date": "2022-04-22",
+          "detections": 7,
+          "sum_frp_mw": 117.2,
+          "min_km": 28.71
+        },
+        {
+          "date": "2023-04-11",
+          "detections": 11,
+          "sum_frp_mw": 91.7,
+          "min_km": 0.28
+        },
+        {
+          "date": "2025-02-21",
+          "detections": 10,
+          "sum_frp_mw": 83.8,
+          "min_km": 36.97
+        },
+        {
+          "date": "2019-01-01",
+          "detections": 15,
+          "sum_frp_mw": 54.7,
+          "min_km": 40.39
+        },
+        {
+          "date": "2025-11-22",
+          "detections": 5,
+          "sum_frp_mw": 17.3,
+          "min_km": 39.62
+        },
+        {
+          "date": "2022-05-16",
+          "detections": 7,
+          "sum_frp_mw": 8.3,
+          "min_km": 46.92
+        },
+        {
+          "date": "2022-09-20",
+          "detections": 6,
+          "sum_frp_mw": 6.7,
+          "min_km": 36.17
+        }
+      ]
+    },
+    "kr_gn_miryang": {
+      "n_fire_clusters": 123,
+      "n_viirs_detections": 2166,
+      "cumulative_frp_mw": 6189.2,
+      "nearest_event_km": 0.12,
+      "top_episodes": [
+        {
+          "date": "2025-03-21",
+          "detections": 97,
+          "sum_frp_mw": 574.1,
+          "min_km": 13.08
+        },
+        {
+          "date": "2025-03-24",
+          "detections": 114,
+          "sum_frp_mw": 437.3,
+          "min_km": 26.38
+        },
+        {
+          "date": "2022-03-04",
+          "detections": 71,
+          "sum_frp_mw": 236.2,
+          "min_km": 29.11
+        },
+        {
+          "date": "2022-05-30",
+          "detections": 25,
+          "sum_frp_mw": 219.7,
+          "min_km": 0.12
+        },
+        {
+          "date": "2025-04-28",
+          "detections": 59,
+          "sum_frp_mw": 157.1,
+          "min_km": 9.37
+        },
+        {
+          "date": "2020-03-19",
+          "detections": 52,
+          "sum_frp_mw": 134.7,
+          "min_km": 29.98
+        },
+        {
+          "date": "2024-08-06",
+          "detections": 17,
+          "sum_frp_mw": 115.2,
+          "min_km": 12.26
+        },
+        {
+          "date": "2022-06-01",
+          "detections": 45,
+          "sum_frp_mw": 102.7,
+          "min_km": 0.48
+        },
+        {
+          "date": "2022-12-04",
+          "detections": 11,
+          "sum_frp_mw": 78.9,
+          "min_km": 29.92
+        },
+        {
+          "date": "2019-04-02",
+          "detections": 21,
+          "sum_frp_mw": 72.0,
+          "min_km": 20.51
+        }
+      ]
+    },
+    "kr_gw_goseong_sokcho": {
+      "n_fire_clusters": 13,
+      "n_viirs_detections": 728,
+      "cumulative_frp_mw": 2980.5,
+      "nearest_event_km": 0.38,
+      "top_episodes": [
+        {
+          "date": "2022-04-08",
+          "detections": 403,
+          "sum_frp_mw": 1746.4,
+          "min_km": 34.17
+        },
+        {
+          "date": "2019-04-04",
+          "detections": 140,
+          "sum_frp_mw": 298.2,
+          "min_km": 0.38
+        },
+        {
+          "date": "2025-04-24",
+          "detections": 15,
+          "sum_frp_mw": 211.2,
+          "min_km": 38.65
+        },
+        {
+          "date": "2022-12-26",
+          "detections": 8,
+          "sum_frp_mw": 140.2,
+          "min_km": 13.85
+        },
+        {
+          "date": "2022-04-22",
+          "detections": 7,
+          "sum_frp_mw": 117.2,
+          "min_km": 27.5
+        },
+        {
+          "date": "2025-04-10",
+          "detections": 24,
+          "sum_frp_mw": 103.5,
+          "min_km": 46.68
+        },
+        {
+          "date": "2019-01-01",
+          "detections": 15,
+          "sum_frp_mw": 54.7,
+          "min_km": 17.85
+        },
+        {
+          "date": "2019-04-17",
+          "detections": 5,
+          "sum_frp_mw": 36.0,
+          "min_km": 34.92
+        },
+        {
+          "date": "2025-11-20",
+          "detections": 8,
+          "sum_frp_mw": 27.7,
+          "min_km": 28.66
+        },
+        {
+          "date": "2020-05-01",
+          "detections": 15,
+          "sum_frp_mw": 17.9,
+          "min_km": 8.03
+        }
+      ]
+    },
+    "kr_gn_sancheong_hadong": {
+      "n_fire_clusters": 24,
+      "n_viirs_detections": 851,
+      "cumulative_frp_mw": 5866.2,
+      "nearest_event_km": 3.45,
+      "top_episodes": [
+        {
+          "date": "2025-03-21",
+          "detections": 203,
+          "sum_frp_mw": 2077.5,
+          "min_km": 3.45
+        },
+        {
+          "date": "2023-03-08",
+          "detections": 33,
+          "sum_frp_mw": 533.2,
+          "min_km": 17.86
+        },
+        {
+          "date": "2025-04-05",
+          "detections": 15,
+          "sum_frp_mw": 525.9,
+          "min_km": 12.88
+        },
+        {
+          "date": "2025-03-24",
+          "detections": 127,
+          "sum_frp_mw": 498.5,
+          "min_km": 5.47
+        },
+        {
+          "date": "2020-04-08",
+          "detections": 14,
+          "sum_frp_mw": 190.6,
+          "min_km": 30.96
+        },
+        {
+          "date": "2022-02-24",
+          "detections": 13,
+          "sum_frp_mw": 117.7,
+          "min_km": 31.79
+        },
+        {
+          "date": "2019-04-06",
+          "detections": 7,
+          "sum_frp_mw": 85.4,
+          "min_km": 9.91
+        },
+        {
+          "date": "2025-03-28",
+          "detections": 17,
+          "sum_frp_mw": 68.4,
+          "min_km": 4.59
+        },
+        {
+          "date": "2024-02-16",
+          "detections": 6,
+          "sum_frp_mw": 56.4,
+          "min_km": 18.8
+        },
+        {
+          "date": "2022-03-04",
+          "detections": 6,
+          "sum_frp_mw": 43.1,
+          "min_km": 6.03
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "basin_id": "us_ca_napa_glass",
+  "source": "NIFC Operational Data Archives (2018, 2019, 2022-2025) ArcGIS REST",
+  "queried_services": [
+    "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/National_Incident_Feature_Service_2018/FeatureServer/2",
+    "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/2019_NIFS_OpenData/FeatureServer/2",
+    "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/Operational_Data_Archive_2022/FeatureServer/7",
+    "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/Operational_Data_Archive_2023/FeatureServer/7",
+    "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/Operational_Data_Archive_2024/FeatureServer/6",
+    "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/Operational_Data_Archive_2025/FeatureServer/6"
+  ],
+  "radius_km": 50.0,
+  "n_unique_incidents": 36,
+  "cumulative_burned_area_ha": 240971.9,
+  "nearest_event_km": 0.0,
+  "top_incidents": [
+    {
+      "year": 2018,
+      "name": "MENDOCINO COMPLEX",
+      "gis_acres": 256817.1,
+      "area_ha": 103930.3
+    },
+    {
+      "year": 2018,
+      "name": "KEVIN WICHMAN @ 7/2/2018",
+      "gis_acres": 151195.3,
+      "area_ha": 61186.6
+    },
+    {
+      "year": 2018,
+      "name": "COUNTY",
+      "gis_acres": 90284.3,
+      "area_ha": 36536.8
+    },
+    {
+      "year": 2019,
+      "name": "KINCADE",
+      "gis_acres": 77751.7,
+      "area_ha": 31465.0
+    },
+    {
+      "year": 2025,
+      "name": "PICKETT",
+      "gis_acres": 6830.0,
+      "area_ha": 2764.0
+    },
+    {
+      "year": 2025,
+      "name": "PICKETT RD  CALISTOGA_NORTH",
+      "gis_acres": 3992.6,
+      "area_ha": 1615.7
+    },
+    {
+      "year": 2019,
+      "name": "SAND",
+      "gis_acres": 2422.0,
+      "area_ha": 980.2
+    },
+    {
+      "year": 2018,
+      "name": "NELSON",
+      "gis_acres": 1700.0,
+      "area_ha": 688.0
+    },
+    {
+      "year": 2024,
+      "name": "POINT",
+      "gis_acres": 1207.8,
+      "area_ha": 488.8
+    },
+    {
+      "year": 2018,
+      "name": "EIGHTY EIGHT",
+      "gis_acres": 820.0,
+      "area_ha": 331.8
+    },
+    {
+      "year": 2024,
+      "name": "LAKE SONOMA RX",
+      "gis_acres": 420.0,
+      "area_ha": 170.0
+    },
+    {
+      "year": 2025,
+      "name": "LAKE",
+      "gis_acres": 400.7,
+      "area_ha": 162.2
+    },
+    {
+      "year": 2018,
+      "name": "SNELL",
+      "gis_acres": 400.0,
+      "area_ha": 161.9
+    },
+    {
+      "year": 2025,
+      "name": "HERMAN",
+      "gis_acres": 167.0,
+      "area_ha": 67.6
+    },
+    {
+      "year": 2024,
+      "name": "TOLAY RX",
+      "gis_acres": 120.0,
+      "area_ha": 48.6
+    }
+  ],
+  "query_errors": [],
+  "_retrieved_utc": "2026-12-25T03:04:45Z"
+}

@@ -1,0 +1,1114 @@
+{
+  "protocol_version": "SW4_PROSPECTIVE_2027_V1.0",
+  "generated_utc": "2026-12-25T12:53:31Z",
+  "country": "US",
+  "n_basins": 7,
+  "rankings": [
+    {
+      "basin_id": "us_ca_napa_glass",
+      "country": "US",
+      "region": "California (Napa-Sonoma)",
+      "display_name": "Napa-Sonoma / Calistoga-St. Helena-Santa Rosa (CA)",
+      "risk_score_0_100": 65.51,
+      "p_severe_evac_2027": 0.7592,
+      "rank_within_country": 1,
+      "rank_overall": 2,
+      "pillar_scores": {
+        "dryness": 0.7248,
+        "wind": 0.5264,
+        "history": 0.9732,
+        "terrain_fuel": 0.4326,
+        "evac_exposure": 0.6572
+      },
+      "pillar_weights": {
+        "dryness": 0.25,
+        "wind": 0.25,
+        "history": 0.15,
+        "terrain_fuel": 0.15,
+        "evac_exposure": 0.2
+      },
+      "usdm_dsci_latest": 0.0,
+      "usdm_dsci_2026_mean": 16.08,
+      "era5": {
+        "basin_id": "us_ca_napa_glass",
+        "n_days_total": 4007,
+        "start_date": "2016-01-01",
+        "end_date": "2026-12-20",
+        "precip_2026_mm": 735.3,
+        "precip_baseline_mean_mm": 807.9,
+        "precip_baseline_std_mm": 330.0,
+        "precip_deficit_z": 0.22,
+        "soil_moisture_late2026_m3m3": 0.2003,
+        "soil_moisture_baseline_mean_m3m3": 0.2487,
+        "soil_moisture_baseline_std_m3m3": 0.0268,
+        "soil_deficit_z": 1.802,
+        "vpd_fire_season_p95_kpa": 5.02,
+        "vpd_2026_p95_kpa": 4.447,
+        "rh_min_p10_pct": 12.0,
+        "low_rh_days_2026": 49,
+        "wind_p95_ms": 5.08,
+        "wind_p99_ms": 6.0,
+        "gust_p50_ms": 11.1,
+        "gust_p90_ms": 14.5,
+        "gust_p95_ms": 15.74,
+        "gust_p99_ms": 19.4,
+        "primary_wind_sector": "W",
+        "primary_wind_from_deg": 270.0,
+        "primary_spread_toward_deg": 90.0,
+        "primary_sector_freq": 0.5693,
+        "secondary_wind_sector": "NE",
+        "secondary_wind_from_deg": 45.0,
+        "secondary_spread_toward_deg": 225.0,
+        "secondary_sector_freq": 0.1287,
+        "wind_rose_8sector": {
+          "N": {
+            "count": 26,
+            "freq": 0.1287,
+            "gust_p95_ms": 18.3,
+            "gust_p99_ms": 19.2,
+            "vpd_mean_kpa": 4.184
+          },
+          "NE": {
+            "count": 26,
+            "freq": 0.1287,
+            "gust_p95_ms": 23.6,
+            "gust_p99_ms": 24.9,
+            "vpd_mean_kpa": 3.623
+          },
+          "E": {
+            "count": 0,
+            "freq": 0.0,
+            "gust_p95_ms": 0.0,
+            "gust_p99_ms": 0.0,
+            "vpd_mean_kpa": 0.0
+          },
+          "SE": {
+            "count": 0,
+            "freq": 0.0,
+            "gust_p95_ms": 0.0,
+            "gust_p99_ms": 0.0,
+            "vpd_mean_kpa": 0.0
+          },
+          "S": {
+            "count": 0,
+            "freq": 0.0,
+            "gust_p95_ms": 0.0,
+            "gust_p99_ms": 0.0,
+            "vpd_mean_kpa": 0.0
+          },
+          "SW": {
+            "count": 17,
+            "freq": 0.0842,
+            "gust_p95_ms": 14.62,
+            "gust_p99_ms": 15.96,
+            "vpd_mean_kpa": 4.658
+          },
+          "W": {
+            "count": 115,
+            "freq": 0.5693,
+            "gust_p95_ms": 16.26,
+            "gust_p99_ms": 17.13,
+            "vpd_mean_kpa": 5.038
+          },
+          "NW": {
+            "count": 18,
+            "freq": 0.0891,
+            "gust_p95_ms": 15.96,
+            "gust_p99_ms": 17.59,
+            "vpd_mean_kpa": 5.373
+          }
+        }
+      },
+      "history": {
+        "source": "NIFC Operational Data Archives (2018, 2019, 2022-2025) ArcGIS REST",
+        "radius_km": 50.0,
+        "years_covered": "2018-2025 (NIFC REST)",
+        "n_incidents_or_clusters": 36,
+        "cumulative_area_ha_or_frp_mw": 240971.9,
+        "nearest_event_km": 0.0,
+        "history_metric_type": "nifc_perimeters",
+        "notable_events": [
+          "MENDOCINO COMPLEX (2018, 103930 ha)",
+          "KEVIN WICHMAN @ 7/2/2018 (2018, 61187 ha)",
+          "COUNTY (2018, 36537 ha)",
+          "KINCADE (2019, 31465 ha)",
+          "PICKETT (2025, 2764 ha)"
+        ]
+      },
+      "terrain_fuel": {
+        "dem_source": "Copernicus DEM GLO-30 (data_exp14/glass_2020)",
+        "mean_elev_m": 208.8,
+        "p90_elev_m": 497.8,
+        "mean_slope_deg": 7.55,
+        "p90_slope_deg": 17.22,
+        "frac_slope_gt_20deg": 0.0554,
+        "fuel_class": "montane_conifer_chaparral",
+        "crown_fraction_burned_p95": 1.0,
+        "safe_separation_m_p95": 213.92,
+        "crown_standoff_severity": 0.8937
+      },
+      "demographic_exposure": {
+        "is_real_data": true,
+        "demographics_source": "US Census ACS 5-yr 2020-2024 tract demographics (is_real_data=True)",
+        "total_population": 134582.0,
+        "total_vehicles": 74767.8,
+        "elderly_65_plus_count": 32493.0,
+        "elderly_65_plus_share": 0.2414,
+        "zero_veh_or_assisted_share": 0.0488,
+        "assisted_pickup_demand_residents": 2490,
+        "n_origins": 138,
+        "n_exit_corridors": 6,
+        "total_exit_corridor_cap_vph": 9036.0,
+        "throat_clearing_hours_ratio": 8.274
+      }
+    },
+    {
+      "basin_id": "us_ca_butte_paradise",
+      "country": "US",
+      "region": "California (Sierra Foothills)",
+      "display_name": "Butte County / Paradise-Magalia Sierra Foothills (CA)",
+      "risk_score_0_100": 64.47,
+      "p_severe_evac_2027": 0.7427,
+      "rank_within_country": 2,
+      "rank_overall": 4,
+      "pillar_scores": {
+        "dryness": 0.7546,
+        "wind": 0.5064,
+        "history": 0.9573,
+        "terrain_fuel": 0.4947,
+        "evac_exposure": 0.558
+      },
+      "pillar_weights": {
+        "dryness": 0.25,
+        "wind": 0.25,
+        "history": 0.15,
+        "terrain_fuel": 0.15,
+        "evac_exposure": 0.2
+      },
+      "usdm_dsci_latest": 19.74,
+      "usdm_dsci_2026_mean": 69.31,
+      "era5": {
+        "basin_id": "us_ca_butte_paradise",
+        "n_days_total": 4007,
+        "start_date": "2016-01-01",
+        "end_date": "2026-12-20",
+        "precip_2026_mm": 1128.5,
+        "precip_baseline_mean_mm": 1384.9,
+        "precip_baseline_std_mm": 504.7,
+        "precip_deficit_z": 0.508,
+        "soil_moisture_late2026_m3m3": 0.2157,
+        "soil_moisture_baseline_mean_m3m3": 0.266,
+        "soil_moisture_baseline_std_m3m3": 0.0272,
+        "soil_deficit_z": 1.847,
+        "vpd_fire_season_p95_kpa": 6.01,
+        "vpd_2026_p95_kpa": 5.132,
+        "rh_min_p10_pct": 10.0,
+        "low_rh_days_2026": 118,
+        "wind_p95_ms": 6.74,
+        "wind_p99_ms": 8.59,
+        "gust_p50_ms": 10.0,
+        "gust_p90_ms": 13.8,
+        "gust_p95_ms": 15.5,
+        "gust_p99_ms": 19.0,
+        "primary_wind_sector": "NE",
+        "primary_wind_from_deg": 45.0,
+        "primary_spread_toward_deg": 225.0,
+        "primary_sector_freq": 0.3663,
+        "secondary_wind_sector": "N",
+        "secondary_wind_from_deg": 0.0,
+        "secondary_spread_toward_deg": 180.0,
+        "secondary_sector_freq": 0.2129,
+        "wind_rose_8sector": {
+          "N": {
+            "count": 43,
+            "freq": 0.2129,
+            "gust_p95_ms": 15.79,
+            "gust_p99_ms": 15.96,
+            "vpd_mean_kpa": 6.185
+          },
+          "NE": {
+            "count": 74,
+            "freq": 0.3663,
+            "gust_p95_ms": 22.06,
+            "gust_p99_ms": 25.5,
+            "vpd_mean_kpa": 4.682
+          },
+          "E": {
+            "count": 18,
+            "freq": 0.0891,
+            "gust_p95_ms": 13.13,
+            "gust_p99_ms": 15.11,
+            "vpd_mean_kpa": 6.766
+          },
+          "SE": {
+            "count": 37,
+            "freq": 0.1832,
+            "gust_p95_ms": 13.46,
+            "gust_p99_ms": 14.82,
+            "vpd_mean_kpa": 5.567
+          },
+          "S": {
+            "count": 10,
+            "freq": 0.0495,
+            "gust_p95_ms": 13.38,
+            "gust_p99_ms": 13.64,
+            "vpd_mean_kpa": 5.766
+          },
+          "SW": {
+            "count": 4,
+            "freq": 0.0198,
+            "gust_p95_ms": 11.33,
+            "gust_p99_ms": 11.47,
+            "vpd_mean_kpa": 6.077
+          },
+          "W": {
+            "count": 6,
+            "freq": 0.0297,
+            "gust_p95_ms": 12.07,
+            "gust_p99_ms": 12.09,
+            "vpd_mean_kpa": 6.528
+          },
+          "NW": {
+            "count": 10,
+            "freq": 0.0495,
+            "gust_p95_ms": 15.86,
+            "gust_p99_ms": 15.89,
+            "vpd_mean_kpa": 5.39
+          }
+        }
+      },
+      "history": {
+        "source": "NIFC Operational Data Archives (2018, 2019, 2022-2025) ArcGIS REST",
+        "radius_km": 50.0,
+        "years_covered": "2018-2025 (NIFC REST)",
+        "n_incidents_or_clusters": 31,
+        "cumulative_area_ha_or_frp_mw": 276666.0,
+        "nearest_event_km": 0.0,
+        "history_metric_type": "nifc_perimeters",
+        "notable_events": [
+          "PARK (2024, 173854 ha)",
+          "CAMP (2018, 59836 ha)",
+          "ERIC BEVIS @ ‎11‎/‎8‎/‎2018 (2018, 40445 ha)",
+          "THOMPSON (2024, 1534 ha)",
+          "RICES (2022, 414 ha)"
+        ]
+      },
+      "terrain_fuel": {
+        "dem_source": "Copernicus DEM GLO-30 MPC (us_ca_butte_paradise)",
+        "mean_elev_m": 389.2,
+        "p90_elev_m": 810.3,
+        "mean_slope_deg": 9.75,
+        "p90_slope_deg": 22.15,
+        "frac_slope_gt_20deg": 0.1396,
+        "fuel_class": "montane_conifer_chaparral",
+        "crown_fraction_burned_p95": 1.0,
+        "safe_separation_m_p95": 229.16,
+        "crown_standoff_severity": 0.9288
+      },
+      "demographic_exposure": {
+        "is_real_data": true,
+        "demographics_source": "US Census ACS 5-yr tract demographics (is_real_data=True)",
+        "total_population": 67967.0,
+        "total_vehicles": 37759.4,
+        "elderly_65_plus_count": 16162.0,
+        "elderly_65_plus_share": 0.2378,
+        "zero_veh_or_assisted_share": 0.0552,
+        "assisted_pickup_demand_residents": 2187,
+        "n_origins": 147,
+        "n_exit_corridors": 9,
+        "total_exit_corridor_cap_vph": 8892.0,
+        "throat_clearing_hours_ratio": 4.246
+      }
+    },
+    {
+      "basin_id": "us_ca_sonoma_kincade",
+      "country": "US",
+      "region": "California (Sonoma Mayacamas)",
+      "display_name": "Sonoma County / Geyserville-Healdsburg Mayacamas (CA)",
+      "risk_score_0_100": 59.56,
+      "p_severe_evac_2027": 0.6553,
+      "rank_within_country": 3,
+      "rank_overall": 5,
+      "pillar_scores": {
+        "dryness": 0.69,
+        "wind": 0.3838,
+        "history": 0.9645,
+        "terrain_fuel": 0.4138,
+        "evac_exposure": 0.602
+      },
+      "pillar_weights": {
+        "dryness": 0.25,
+        "wind": 0.25,
+        "history": 0.15,
+        "terrain_fuel": 0.15,
+        "evac_exposure": 0.2
+      },
+      "usdm_dsci_latest": 0.0,
+      "usdm_dsci_2026_mean": 7.99,
+      "era5": {
+        "basin_id": "us_ca_sonoma_kincade",
+        "n_days_total": 4007,
+        "start_date": "2016-01-01",
+        "end_date": "2026-12-20",
+        "precip_2026_mm": 661.1,
+        "precip_baseline_mean_mm": 829.5,
+        "precip_baseline_std_mm": 344.0,
+        "precip_deficit_z": 0.49,
+        "soil_moisture_late2026_m3m3": 0.2098,
+        "soil_moisture_baseline_mean_m3m3": 0.2453,
+        "soil_moisture_baseline_std_m3m3": 0.0274,
+        "soil_deficit_z": 1.295,
+        "vpd_fire_season_p95_kpa": 5.64,
+        "vpd_2026_p95_kpa": 5.139,
+        "rh_min_p10_pct": 13.0,
+        "low_rh_days_2026": 43,
+        "wind_p95_ms": 6.0,
+        "wind_p99_ms": 7.16,
+        "gust_p50_ms": 9.4,
+        "gust_p90_ms": 13.0,
+        "gust_p95_ms": 14.4,
+        "gust_p99_ms": 16.0,
+        "primary_wind_sector": "NW",
+        "primary_wind_from_deg": 315.0,
+        "primary_spread_toward_deg": 135.0,
+        "primary_sector_freq": 0.3713,
+        "secondary_wind_sector": "W",
+        "secondary_wind_from_deg": 270.0,
+        "secondary_spread_toward_deg": 90.0,
+        "secondary_sector_freq": 0.2426,
+        "wind_rose_8sector": {
+          "N": {
+            "count": 8,
+            "freq": 0.0396,
+            "gust_p95_ms": 15.2,
+            "gust_p99_ms": 15.28,
+            "vpd_mean_kpa": 6.04
+          },
+          "NE": {
+            "count": 8,
+            "freq": 0.0396,
+            "gust_p95_ms": 20.12,
+            "gust_p99_ms": 20.9,
+            "vpd_mean_kpa": 4.565
+          },
+          "E": {
+            "count": 1,
+            "freq": 0.005,
+            "gust_p95_ms": 8.6,
+            "gust_p99_ms": 8.6,
+            "vpd_mean_kpa": 5.62
+          },
+          "SE": {
+            "count": 12,
+            "freq": 0.0594,
+            "gust_p95_ms": 11.95,
+            "gust_p99_ms": 11.99,
+            "vpd_mean_kpa": 6.145
+          },
+          "S": {
+            "count": 38,
+            "freq": 0.1881,
+            "gust_p95_ms": 13.02,
+            "gust_p99_ms": 13.67,
+            "vpd_mean_kpa": 6.221
+          },
+          "SW": {
+            "count": 11,
+            "freq": 0.0545,
+            "gust_p95_ms": 13.35,
+            "gust_p99_ms": 13.71,
+            "vpd_mean_kpa": 5.719
+          },
+          "W": {
+            "count": 49,
+            "freq": 0.2426,
+            "gust_p95_ms": 15.82,
+            "gust_p99_ms": 16.1,
+            "vpd_mean_kpa": 5.171
+          },
+          "NW": {
+            "count": 75,
+            "freq": 0.3713,
+            "gust_p95_ms": 15.89,
+            "gust_p99_ms": 16.53,
+            "vpd_mean_kpa": 5.009
+          }
+        }
+      },
+      "history": {
+        "source": "NIFC Operational Data Archives (2018, 2019, 2022-2025) ArcGIS REST",
+        "radius_km": 50.0,
+        "years_covered": "2018-2025 (NIFC REST)",
+        "n_incidents_or_clusters": 33,
+        "cumulative_area_ha_or_frp_mw": 410888.8,
+        "nearest_event_km": 0.0,
+        "history_metric_type": "nifc_perimeters",
+        "notable_events": [
+          "MENDOCINO COMPLEX (2018, 166003 ha)",
+          "PAUL LACKOVIC @ 8/8/2018 (2018, 101510 ha)",
+          "KEVIN WICHMAN @ 7/2/2018 (2018, 61187 ha)",
+          "COUNTY (2018, 36537 ha)",
+          "KINCADE (2019, 31465 ha)"
+        ]
+      },
+      "terrain_fuel": {
+        "dem_source": "Copernicus DEM GLO-30 (data_exp14/kincade_2019)",
+        "mean_elev_m": 232.6,
+        "p90_elev_m": 619.3,
+        "mean_slope_deg": 7.77,
+        "p90_slope_deg": 17.28,
+        "frac_slope_gt_20deg": 0.0559,
+        "fuel_class": "coastal_oak_chaparral",
+        "crown_fraction_burned_p95": 1.0,
+        "safe_separation_m_p95": 195.57,
+        "crown_standoff_severity": 0.8513
+      },
+      "demographic_exposure": {
+        "is_real_data": true,
+        "demographics_source": "US Census ACS 5-yr 2020-2024 tract demographics (is_real_data=True)",
+        "total_population": 174250.0,
+        "total_vehicles": 96805.6,
+        "elderly_65_plus_count": 37596.0,
+        "elderly_65_plus_share": 0.2158,
+        "zero_veh_or_assisted_share": 0.0362,
+        "assisted_pickup_demand_residents": 2695,
+        "n_origins": 203,
+        "n_exit_corridors": 7,
+        "total_exit_corridor_cap_vph": 7272.0,
+        "throat_clearing_hours_ratio": 13.312
+      }
+    },
+    {
+      "basin_id": "us_ca_la_eaton",
+      "country": "US",
+      "region": "California (San Gabriel Foothills)",
+      "display_name": "Los Angeles / Altadena-Pasadena San Gabriel Foothills (CA)",
+      "risk_score_0_100": 55.22,
+      "p_severe_evac_2027": 0.568,
+      "rank_within_country": 4,
+      "rank_overall": 8,
+      "pillar_scores": {
+        "dryness": 0.4564,
+        "wind": 0.3751,
+        "history": 0.888,
+        "terrain_fuel": 0.6847,
+        "evac_exposure": 0.5422
+      },
+      "pillar_weights": {
+        "dryness": 0.25,
+        "wind": 0.25,
+        "history": 0.15,
+        "terrain_fuel": 0.15,
+        "evac_exposure": 0.2
+      },
+      "usdm_dsci_latest": 0.0,
+      "usdm_dsci_2026_mean": 0.97,
+      "era5": {
+        "basin_id": "us_ca_la_eaton",
+        "n_days_total": 4007,
+        "start_date": "2016-01-01",
+        "end_date": "2026-12-20",
+        "precip_2026_mm": 616.0,
+        "precip_baseline_mean_mm": 556.1,
+        "precip_baseline_std_mm": 255.9,
+        "precip_deficit_z": -0.234,
+        "soil_moisture_late2026_m3m3": 0.1716,
+        "soil_moisture_baseline_mean_m3m3": 0.1705,
+        "soil_moisture_baseline_std_m3m3": 0.0248,
+        "soil_deficit_z": -0.047,
+        "vpd_fire_season_p95_kpa": 4.758,
+        "vpd_2026_p95_kpa": 4.46,
+        "rh_min_p10_pct": 13.0,
+        "low_rh_days_2026": 57,
+        "wind_p95_ms": 4.83,
+        "wind_p99_ms": 6.63,
+        "gust_p50_ms": 9.4,
+        "gust_p90_ms": 11.4,
+        "gust_p95_ms": 12.9,
+        "gust_p99_ms": 17.9,
+        "primary_wind_sector": "NE",
+        "primary_wind_from_deg": 45.0,
+        "primary_spread_toward_deg": 225.0,
+        "primary_sector_freq": 0.223,
+        "secondary_wind_sector": "S",
+        "secondary_wind_from_deg": 180.0,
+        "secondary_spread_toward_deg": 0.0,
+        "secondary_sector_freq": 0.2751,
+        "wind_rose_8sector": {
+          "N": {
+            "count": 17,
+            "freq": 0.0632,
+            "gust_p95_ms": 15.74,
+            "gust_p99_ms": 17.47,
+            "vpd_mean_kpa": 3.672
+          },
+          "NE": {
+            "count": 60,
+            "freq": 0.223,
+            "gust_p95_ms": 24.34,
+            "gust_p99_ms": 26.66,
+            "vpd_mean_kpa": 3.326
+          },
+          "E": {
+            "count": 3,
+            "freq": 0.0112,
+            "gust_p95_ms": 15.28,
+            "gust_p99_ms": 15.7,
+            "vpd_mean_kpa": 3.477
+          },
+          "SE": {
+            "count": 32,
+            "freq": 0.119,
+            "gust_p95_ms": 13.83,
+            "gust_p99_ms": 14.28,
+            "vpd_mean_kpa": 4.192
+          },
+          "S": {
+            "count": 74,
+            "freq": 0.2751,
+            "gust_p95_ms": 12.54,
+            "gust_p99_ms": 14.35,
+            "vpd_mean_kpa": 4.808
+          },
+          "SW": {
+            "count": 59,
+            "freq": 0.2193,
+            "gust_p95_ms": 12.9,
+            "gust_p99_ms": 13.24,
+            "vpd_mean_kpa": 5.001
+          },
+          "W": {
+            "count": 20,
+            "freq": 0.0743,
+            "gust_p95_ms": 12.85,
+            "gust_p99_ms": 13.61,
+            "vpd_mean_kpa": 5.087
+          },
+          "NW": {
+            "count": 4,
+            "freq": 0.0149,
+            "gust_p95_ms": 20.59,
+            "gust_p99_ms": 21.4,
+            "vpd_mean_kpa": 4.177
+          }
+        }
+      },
+      "history": {
+        "source": "NIFC Operational Data Archives (2018, 2019, 2022-2025) ArcGIS REST",
+        "radius_km": 50.0,
+        "years_covered": "2018-2025 (NIFC REST)",
+        "n_incidents_or_clusters": 31,
+        "cumulative_area_ha_or_frp_mw": 29006.3,
+        "nearest_event_km": 0.0,
+        "history_metric_type": "nifc_perimeters",
+        "notable_events": [
+          "PALISADES (2025, 9596 ha)",
+          "EATON (2025, 5674 ha)",
+          "HUGHES (2025, 4331 ha)",
+          "SADDLE RIDGE (2019, 3561 ha)",
+          "CANYON (2025, 2173 ha)"
+        ]
+      },
+      "terrain_fuel": {
+        "dem_source": "Copernicus DEM GLO-30 MPC (us_ca_la_eaton)",
+        "mean_elev_m": 666.9,
+        "p90_elev_m": 1291.9,
+        "mean_slope_deg": 17.01,
+        "p90_slope_deg": 35.54,
+        "frac_slope_gt_20deg": 0.4373,
+        "fuel_class": "chaparral_shrub",
+        "crown_fraction_burned_p95": 1.0,
+        "safe_separation_m_p95": 254.35,
+        "crown_standoff_severity": 0.987
+      },
+      "demographic_exposure": {
+        "is_real_data": true,
+        "demographics_source": "US Census ACS 5-yr tract demographics (is_real_data=True)",
+        "total_population": 163247.0,
+        "total_vehicles": 62787.3,
+        "elderly_65_plus_count": 32783.0,
+        "elderly_65_plus_share": 0.2008,
+        "zero_veh_or_assisted_share": 0.0395,
+        "assisted_pickup_demand_residents": 3591,
+        "n_origins": 1177,
+        "n_exit_corridors": 11,
+        "total_exit_corridor_cap_vph": 11880.0,
+        "throat_clearing_hours_ratio": 5.285
+      }
+    },
+    {
+      "basin_id": "us_ca_la_palisades",
+      "country": "US",
+      "region": "California (Santa Monica Mtns)",
+      "display_name": "Los Angeles / Pacific Palisades-Malibu Santa Monica Mtns (CA)",
+      "risk_score_0_100": 54.3,
+      "p_severe_evac_2027": 0.5487,
+      "rank_within_country": 5,
+      "rank_overall": 9,
+      "pillar_scores": {
+        "dryness": 0.2983,
+        "wind": 0.5053,
+        "history": 0.8928,
+        "terrain_fuel": 0.5282,
+        "evac_exposure": 0.6449
+      },
+      "pillar_weights": {
+        "dryness": 0.25,
+        "wind": 0.25,
+        "history": 0.15,
+        "terrain_fuel": 0.15,
+        "evac_exposure": 0.2
+      },
+      "usdm_dsci_latest": 0.0,
+      "usdm_dsci_2026_mean": 0.97,
+      "era5": {
+        "basin_id": "us_ca_la_palisades",
+        "n_days_total": 4007,
+        "start_date": "2016-01-01",
+        "end_date": "2026-12-20",
+        "precip_2026_mm": 465.7,
+        "precip_baseline_mean_mm": 382.0,
+        "precip_baseline_std_mm": 192.5,
+        "precip_deficit_z": -0.435,
+        "soil_moisture_late2026_m3m3": 0.1872,
+        "soil_moisture_baseline_mean_m3m3": 0.1768,
+        "soil_moisture_baseline_std_m3m3": 0.0233,
+        "soil_deficit_z": -0.448,
+        "vpd_fire_season_p95_kpa": 3.49,
+        "vpd_2026_p95_kpa": 3.416,
+        "rh_min_p10_pct": 17.0,
+        "low_rh_days_2026": 34,
+        "wind_p95_ms": 5.95,
+        "wind_p99_ms": 7.86,
+        "gust_p50_ms": 9.5,
+        "gust_p90_ms": 12.7,
+        "gust_p95_ms": 14.9,
+        "gust_p99_ms": 19.85,
+        "primary_wind_sector": "N",
+        "primary_wind_from_deg": 0.0,
+        "primary_spread_toward_deg": 180.0,
+        "primary_sector_freq": 0.6729,
+        "secondary_wind_sector": "W",
+        "secondary_wind_from_deg": 270.0,
+        "secondary_spread_toward_deg": 90.0,
+        "secondary_sector_freq": 0.0967,
+        "wind_rose_8sector": {
+          "N": {
+            "count": 181,
+            "freq": 0.6729,
+            "gust_p95_ms": 20.9,
+            "gust_p99_ms": 22.62,
+            "vpd_mean_kpa": 2.887
+          },
+          "NE": {
+            "count": 11,
+            "freq": 0.0409,
+            "gust_p95_ms": 23.45,
+            "gust_p99_ms": 23.81,
+            "vpd_mean_kpa": 2.383
+          },
+          "E": {
+            "count": 6,
+            "freq": 0.0223,
+            "gust_p95_ms": 13.88,
+            "gust_p99_ms": 14.13,
+            "vpd_mean_kpa": 3.87
+          },
+          "SE": {
+            "count": 2,
+            "freq": 0.0074,
+            "gust_p95_ms": 14.86,
+            "gust_p99_ms": 15.05,
+            "vpd_mean_kpa": 5.215
+          },
+          "S": {
+            "count": 6,
+            "freq": 0.0223,
+            "gust_p95_ms": 13.75,
+            "gust_p99_ms": 14.11,
+            "vpd_mean_kpa": 4.605
+          },
+          "SW": {
+            "count": 14,
+            "freq": 0.052,
+            "gust_p95_ms": 13.92,
+            "gust_p99_ms": 14.54,
+            "vpd_mean_kpa": 3.861
+          },
+          "W": {
+            "count": 26,
+            "freq": 0.0967,
+            "gust_p95_ms": 14.6,
+            "gust_p99_ms": 15.95,
+            "vpd_mean_kpa": 4.292
+          },
+          "NW": {
+            "count": 23,
+            "freq": 0.0855,
+            "gust_p95_ms": 15.87,
+            "gust_p99_ms": 19.61,
+            "vpd_mean_kpa": 4.017
+          }
+        }
+      },
+      "history": {
+        "source": "NIFC Operational Data Archives (2018, 2019, 2022-2025) ArcGIS REST",
+        "radius_km": 50.0,
+        "years_covered": "2018-2025 (NIFC REST)",
+        "n_incidents_or_clusters": 24,
+        "cumulative_area_ha_or_frp_mw": 82989.3,
+        "nearest_event_km": 0.0,
+        "history_metric_type": "nifc_perimeters",
+        "notable_events": [
+          "WOOLSEY (2018, 40074 ha)",
+          "PALISADES (2025, 9596 ha)",
+          "EATON (2025, 5674 ha)",
+          "MARIA (2019, 4849 ha)",
+          "HUGHES (2025, 4331 ha)"
+        ]
+      },
+      "terrain_fuel": {
+        "dem_source": "Copernicus DEM GLO-30 MPC (us_ca_la_palisades)",
+        "mean_elev_m": 250.0,
+        "p90_elev_m": 474.3,
+        "mean_slope_deg": 10.93,
+        "p90_slope_deg": 25.08,
+        "frac_slope_gt_20deg": 0.2038,
+        "fuel_class": "chaparral_shrub",
+        "crown_fraction_burned_p95": 1.0,
+        "safe_separation_m_p95": 227.33,
+        "crown_standoff_severity": 0.9246
+      },
+      "demographic_exposure": {
+        "is_real_data": true,
+        "demographics_source": "US Census ACS 5-yr tract demographics (is_real_data=True)",
+        "total_population": 94757.0,
+        "total_vehicles": 36445.0,
+        "elderly_65_plus_count": 22702.0,
+        "elderly_65_plus_share": 0.2396,
+        "zero_veh_or_assisted_share": 0.0416,
+        "assisted_pickup_demand_residents": 2138,
+        "n_origins": 634,
+        "n_exit_corridors": 6,
+        "total_exit_corridor_cap_vph": 5184.0,
+        "throat_clearing_hours_ratio": 7.03
+      }
+    },
+    {
+      "basin_id": "us_ca_orange_silverado",
+      "country": "US",
+      "region": "California (Orange County Foothills)",
+      "display_name": "Orange County / Irvine-Lake Forest Santa Ana Foothills (CA)",
+      "risk_score_0_100": 49.59,
+      "p_severe_evac_2027": 0.449,
+      "rank_within_country": 6,
+      "rank_overall": 12,
+      "pillar_scores": {
+        "dryness": 0.4264,
+        "wind": 0.4297,
+        "history": 0.855,
+        "terrain_fuel": 0.3733,
+        "evac_exposure": 0.4882
+      },
+      "pillar_weights": {
+        "dryness": 0.25,
+        "wind": 0.25,
+        "history": 0.15,
+        "terrain_fuel": 0.15,
+        "evac_exposure": 0.2
+      },
+      "usdm_dsci_latest": 0.0,
+      "usdm_dsci_2026_mean": 0.0,
+      "era5": {
+        "basin_id": "us_ca_orange_silverado",
+        "n_days_total": 4007,
+        "start_date": "2016-01-01",
+        "end_date": "2026-12-20",
+        "precip_2026_mm": 420.4,
+        "precip_baseline_mean_mm": 348.0,
+        "precip_baseline_std_mm": 159.5,
+        "precip_deficit_z": -0.454,
+        "soil_moisture_late2026_m3m3": 0.1288,
+        "soil_moisture_baseline_mean_m3m3": 0.1348,
+        "soil_moisture_baseline_std_m3m3": 0.0218,
+        "soil_deficit_z": 0.275,
+        "vpd_fire_season_p95_kpa": 4.118,
+        "vpd_2026_p95_kpa": 4.13,
+        "rh_min_p10_pct": 14.3,
+        "low_rh_days_2026": 63,
+        "wind_p95_ms": 6.38,
+        "wind_p99_ms": 9.35,
+        "gust_p50_ms": 8.7,
+        "gust_p90_ms": 11.0,
+        "gust_p95_ms": 13.48,
+        "gust_p99_ms": 19.1,
+        "primary_wind_sector": "NE",
+        "primary_wind_from_deg": 45.0,
+        "primary_spread_toward_deg": 225.0,
+        "primary_sector_freq": 0.5465,
+        "secondary_wind_sector": "W",
+        "secondary_wind_from_deg": 270.0,
+        "secondary_spread_toward_deg": 90.0,
+        "secondary_sector_freq": 0.1078,
+        "wind_rose_8sector": {
+          "N": {
+            "count": 11,
+            "freq": 0.0409,
+            "gust_p95_ms": 14.2,
+            "gust_p99_ms": 16.68,
+            "vpd_mean_kpa": 4.183
+          },
+          "NE": {
+            "count": 147,
+            "freq": 0.5465,
+            "gust_p95_ms": 20.77,
+            "gust_p99_ms": 23.11,
+            "vpd_mean_kpa": 2.993
+          },
+          "E": {
+            "count": 11,
+            "freq": 0.0409,
+            "gust_p95_ms": 17.4,
+            "gust_p99_ms": 18.04,
+            "vpd_mean_kpa": 3.385
+          },
+          "SE": {
+            "count": 6,
+            "freq": 0.0223,
+            "gust_p95_ms": 14.8,
+            "gust_p99_ms": 14.88,
+            "vpd_mean_kpa": 2.528
+          },
+          "S": {
+            "count": 23,
+            "freq": 0.0855,
+            "gust_p95_ms": 12.98,
+            "gust_p99_ms": 13.78,
+            "vpd_mean_kpa": 4.274
+          },
+          "SW": {
+            "count": 24,
+            "freq": 0.0892,
+            "gust_p95_ms": 11.08,
+            "gust_p99_ms": 11.1,
+            "vpd_mean_kpa": 4.643
+          },
+          "W": {
+            "count": 29,
+            "freq": 0.1078,
+            "gust_p95_ms": 10.92,
+            "gust_p99_ms": 12.51,
+            "vpd_mean_kpa": 5.058
+          },
+          "NW": {
+            "count": 18,
+            "freq": 0.0669,
+            "gust_p95_ms": 11.04,
+            "gust_p99_ms": 14.85,
+            "vpd_mean_kpa": 4.656
+          }
+        }
+      },
+      "history": {
+        "source": "NIFC Operational Data Archives (2018, 2019, 2022-2025) ArcGIS REST",
+        "radius_km": 50.0,
+        "years_covered": "2018-2025 (NIFC REST)",
+        "n_incidents_or_clusters": 33,
+        "cumulative_area_ha_or_frp_mw": 8320.6,
+        "nearest_event_km": 0.0,
+        "history_metric_type": "nifc_perimeters",
+        "notable_events": [
+          "EATON (2025, 5674 ha)",
+          "MARK CAMPBELL @ 5/7/2018 (2018, 1200 ha)",
+          "JUNIPER (2025, 276 ha)",
+          "JIM (2022, 224 ha)",
+          "PYRITE (2025, 223 ha)"
+        ]
+      },
+      "terrain_fuel": {
+        "dem_source": "Copernicus DEM GLO-30 (data_exp14/silverado_2020)",
+        "mean_elev_m": 159.0,
+        "p90_elev_m": 357.7,
+        "mean_slope_deg": 5.71,
+        "p90_slope_deg": 14.89,
+        "frac_slope_gt_20deg": 0.0401,
+        "fuel_class": "coastal_sage_chaparral",
+        "crown_fraction_burned_p95": 1.0,
+        "safe_separation_m_p95": 164.88,
+        "crown_standoff_severity": 0.7805
+      },
+      "demographic_exposure": {
+        "is_real_data": true,
+        "demographics_source": "US Census ACS 5-yr 2020-2024 tract demographics (is_real_data=True)",
+        "total_population": 278875.0,
+        "total_vehicles": 154930.6,
+        "elderly_65_plus_count": 40654.0,
+        "elderly_65_plus_share": 0.1458,
+        "zero_veh_or_assisted_share": 0.0296,
+        "assisted_pickup_demand_residents": 2514,
+        "n_origins": 78,
+        "n_exit_corridors": 8,
+        "total_exit_corridor_cap_vph": 11664.0,
+        "throat_clearing_hours_ratio": 13.283
+      }
+    },
+    {
+      "basin_id": "us_hi_maui_lahaina",
+      "country": "US",
+      "region": "Western US / Hawaii (West Maui)",
+      "display_name": "West Maui / Lahaina-Kaanapali Downslope Corridor (HI)",
+      "risk_score_0_100": 46.9,
+      "p_severe_evac_2027": 0.3933,
+      "rank_within_country": 7,
+      "rank_overall": 13,
+      "pillar_scores": {
+        "dryness": 0.2228,
+        "wind": 0.6629,
+        "history": 0.7392,
+        "terrain_fuel": 0.1556,
+        "evac_exposure": 0.567
+      },
+      "pillar_weights": {
+        "dryness": 0.25,
+        "wind": 0.25,
+        "history": 0.15,
+        "terrain_fuel": 0.15,
+        "evac_exposure": 0.2
+      },
+      "usdm_dsci_latest": 27.54,
+      "usdm_dsci_2026_mean": 99.71,
+      "era5": {
+        "basin_id": "us_hi_maui_lahaina",
+        "n_days_total": 4007,
+        "start_date": "2016-01-01",
+        "end_date": "2026-12-20",
+        "precip_2026_mm": 1540.5,
+        "precip_baseline_mean_mm": 825.0,
+        "precip_baseline_std_mm": 244.1,
+        "precip_deficit_z": -2.931,
+        "soil_moisture_late2026_m3m3": 0.2932,
+        "soil_moisture_baseline_mean_m3m3": 0.2944,
+        "soil_moisture_baseline_std_m3m3": 0.054,
+        "soil_deficit_z": 0.024,
+        "vpd_fire_season_p95_kpa": 2.41,
+        "vpd_2026_p95_kpa": 2.694,
+        "rh_min_p10_pct": 47.0,
+        "low_rh_days_2026": 0,
+        "wind_p95_ms": 8.72,
+        "wind_p99_ms": 10.29,
+        "gust_p50_ms": 11.9,
+        "gust_p90_ms": 16.4,
+        "gust_p95_ms": 18.0,
+        "gust_p99_ms": 21.2,
+        "primary_wind_sector": "NE",
+        "primary_wind_from_deg": 45.0,
+        "primary_spread_toward_deg": 225.0,
+        "primary_sector_freq": 0.9754,
+        "secondary_wind_sector": "E",
+        "secondary_wind_from_deg": 90.0,
+        "secondary_spread_toward_deg": 270.0,
+        "secondary_sector_freq": 0.0246,
+        "wind_rose_8sector": {
+          "N": {
+            "count": 0,
+            "freq": 0.0,
+            "gust_p95_ms": 0.0,
+            "gust_p99_ms": 0.0,
+            "vpd_mean_kpa": 0.0
+          },
+          "NE": {
+            "count": 198,
+            "freq": 0.9754,
+            "gust_p95_ms": 22.01,
+            "gust_p99_ms": 23.43,
+            "vpd_mean_kpa": 2.13
+          },
+          "E": {
+            "count": 5,
+            "freq": 0.0246,
+            "gust_p95_ms": 25.38,
+            "gust_p99_ms": 25.48,
+            "vpd_mean_kpa": 2.336
+          },
+          "SE": {
+            "count": 0,
+            "freq": 0.0,
+            "gust_p95_ms": 0.0,
+            "gust_p99_ms": 0.0,
+            "vpd_mean_kpa": 0.0
+          },
+          "S": {
+            "count": 0,
+            "freq": 0.0,
+            "gust_p95_ms": 0.0,
+            "gust_p99_ms": 0.0,
+            "vpd_mean_kpa": 0.0
+          },
+          "SW": {
+            "count": 0,
+            "freq": 0.0,
+            "gust_p95_ms": 0.0,
+            "gust_p99_ms": 0.0,
+            "vpd_mean_kpa": 0.0
+          },
+          "W": {
+            "count": 0,
+            "freq": 0.0,
+            "gust_p95_ms": 0.0,
+            "gust_p99_ms": 0.0,
+            "vpd_mean_kpa": 0.0
+          },
+          "NW": {
+            "count": 0,
+            "freq": 0.0,
+            "gust_p95_ms": 0.0,
+            "gust_p99_ms": 0.0,
+            "vpd_mean_kpa": 0.0
+          }
+        }
+      },
+      "history": {
+        "source": "NIFC Operational Data Archives (2018, 2019, 2022-2025) ArcGIS REST",
+        "radius_km": 50.0,
+        "years_covered": "2018-2025 (NIFC REST)",
+        "n_incidents_or_clusters": 10,
+        "cumulative_area_ha_or_frp_mw": 14049.4,
+        "nearest_event_km": 0.0,
+        "history_metric_type": "nifc_perimeters",
+        "notable_events": [
+          "WAIKO RD. (2019, 3642 ha)",
+          "CENTRAL MAUI (2019, 3107 ha)",
+          "KULA (2023, 2835 ha)",
+          "PULEHU (2023, 1310 ha)",
+          "LAHAINA (2023, 1060 ha)"
+        ]
+      },
+      "terrain_fuel": {
+        "dem_source": "Copernicus DEM GLO-30 MPC (us_hi_maui_lahaina)",
+        "mean_elev_m": 266.2,
+        "p90_elev_m": 904.4,
+        "mean_slope_deg": 10.6,
+        "p90_slope_deg": 36.71,
+        "frac_slope_gt_20deg": 0.2162,
+        "fuel_class": "tropical_dry_grassland",
+        "crown_fraction_burned_p95": 0.0,
+        "safe_separation_m_p95": 35.3,
+        "crown_standoff_severity": 0.0815
+      },
+      "demographic_exposure": {
+        "is_real_data": true,
+        "demographics_source": "US Census ACS 5-yr tract demographics (is_real_data=True)",
+        "total_population": 14027.0,
+        "total_vehicles": 6375.9,
+        "elderly_65_plus_count": 2858.0,
+        "elderly_65_plus_share": 0.2037,
+        "zero_veh_or_assisted_share": 0.0582,
+        "assisted_pickup_demand_residents": 378,
+        "n_origins": 45,
+        "n_exit_corridors": 1,
+        "total_exit_corridor_cap_vph": 1224.0,
+        "throat_clearing_hours_ratio": 5.209
+      }
+    }
+  ]
+}
