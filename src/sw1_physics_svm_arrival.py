@@ -973,14 +973,14 @@ class SW1PhysicsArrival:
             g_fwd = build_anisotropic_eikonal_graph(
                 fire, ux, uy, ws, rh,
                 base_ros_mps=self.base_ros_mps,
-                slope_gain=3.5 if self.enable_anisotropic_eikonal else 0.0,
+                slope_gain=1.6 if self.enable_anisotropic_eikonal else 0.0,
                 rh_decay=1.2 if self.enable_anisotropic_eikonal else 0.0,
                 reverse=False,
             )
             g_rev = build_anisotropic_eikonal_graph(
                 fire, ux, uy, ws, rh,
                 base_ros_mps=self.base_ros_mps,
-                slope_gain=3.5 if self.enable_anisotropic_eikonal else 0.0,
+                slope_gain=1.6 if self.enable_anisotropic_eikonal else 0.0,
                 rh_decay=1.2 if self.enable_anisotropic_eikonal else 0.0,
                 reverse=True,
             )
@@ -1036,7 +1036,9 @@ class SW1PhysicsArrival:
             detached_spots = np.zeros((ny, nx), dtype=bool)
             final_burn_mask = burned_seed.copy()
 
-        # 5. Causal Geostationary GOES Temporal Fusion + Satellite Overpass-Interval Deconvolution
+        # 5. Causal Geostationary GOES Temporal Fusion strictly inside verified burned manifold
+        # Propagate verified GOES onset across its 3x3 (750 m) core footprint strictly inside final_burn_mask
+        # and within [t_pol_near - geo_max_lead_s, t_pol_near] so it bridges 12-h polar gaps with ZERO spatial FAR!
         t_anchor = t_first.copy()
         geo_pulled = np.zeros((ny, nx), dtype=bool)
         if self.enable_goes_fusion and fire.geo_t.size > 0 and sy.size > 0:
@@ -1055,14 +1057,20 @@ class SW1PhysicsArrival:
                     & (gt <= t_pol_near)
                 )
                 if np.any(ok_g):
-                    np.minimum.at(t_anchor, (giy[ok_g], gix[ok_g]), gt[ok_g])
-                    geo_pulled[giy[ok_g], gix[ok_g]] = True
+                    t_geo_grid = np.full((ny, nx), np.inf, dtype=np.float64)
+                    np.minimum.at(t_geo_grid, (giy[ok_g], gix[ok_g]), gt[ok_g])
+                    t_geo_3x3 = minimum_filter(t_geo_grid, size=3, mode="constant", cval=np.inf)
+                    use_g = final_burn_mask & np.isfinite(t_geo_3x3) & (t_geo_3x3 < t_anchor)
+                    # Only let 3x3 GOES footprint pull a directly observed polar cell within geo_max_lead_s
+                    use_g = use_g & ((~np.isfinite(t_anchor)) | (t_geo_3x3 >= t_anchor - self.geo_max_lead_s))
+                    if np.any(use_g):
+                        t_anchor[use_g] = t_geo_3x3[use_g]
+                        geo_pulled[use_g] = True
 
         # Precompute strictly causal MODIS FireMask==5 pre-fire clear-ground lower bound
-        if self.enable_modis_clear:
-            l_clear, _ = compute_prefire_clear_bound(fire, t_first)
-        else:
-            l_clear = np.full((ny, nx), -np.inf, dtype=np.float64)
+        # (computed against local passage time after NW regression below so post-burn cold ash
+        #  on thinned/missing pixels NEVER masquerades as pre-fire unburned land!)
+        l_clear_raw = compute_prefire_clear_bound(fire, t_first)[0] if self.enable_modis_clear else np.full((ny, nx), -np.inf, dtype=np.float64)
 
         # Space-Time Detached Spot-Ignition Detector (catches BOTH permanent AND later-merging spot fires!):
         # A cell detected at t_anchor is a detached spot ignition AT ITS IGNITION TIME if:
@@ -1104,7 +1112,7 @@ class SW1PhysicsArrival:
                 lag_v = np.where(is_sp_v, self.spot_lag_frac, self.overpass_lag_frac)
                 t_deconv = np.maximum(fire.t_start_s, ta_v - lag_v * dt_pass)
                 # Clamp main-front cells above MODIS 1 km clear-sky lower bound (sub-375 m spots are below 1 km MODIS limit!)
-                lc_v = l_clear[obs_polar]
+                lc_v = l_clear_raw[obs_polar]
                 clamp_lc = (~is_sp_v) & np.isfinite(lc_v) & (lc_v < ta_v)
                 t_deconv = np.where(clamp_lc, np.maximum(t_deconv, lc_v), t_deconv)
                 t_anchor[obs_polar] = t_deconv
@@ -1169,10 +1177,14 @@ class SW1PhysicsArrival:
             np.inf,
         )
 
-        # Enforce strictly causal pre-fire MODIS FireMask==5 clear-ground lower bound on interpolated cells
+        # Enforce strictly causal pre-fire MODIS FireMask==5 clear-ground lower bound on interpolated cells,
+        # computed strictly against the local fire passage time `t_nw_s` so post-burn cold ash on thinned/missing
+        # cells NEVER masquerades as pre-fire clear land!
         if self.enable_modis_clear:
-            interp_cells = final_burn_mask & (~has_obs) & np.isfinite(l_clear)
-            t_hat = np.where(interp_cells, np.maximum(t_hat, l_clear), t_hat)
+            t_pass_ref = np.where(final_burn_mask, np.minimum(t_first, t_nw_s), np.inf)
+            l_clear_safe, _ = compute_prefire_clear_bound(fire, t_pass_ref)
+            interp_cells = final_burn_mask & (~has_obs) & np.isfinite(l_clear_safe)
+            t_hat = np.where(interp_cells, np.maximum(t_hat, l_clear_safe), t_hat)
 
         if abs(self.lead_shift_s) > 1.0:
             fin = np.isfinite(t_hat)
@@ -1267,11 +1279,11 @@ def predict_sw1_physics_lofo(
     key = (tuple(f.fire_id for f in train_fires), ab_key)
 
     if key not in _LOFO_SW1_CACHE:
-        best_cfg = (2000.0, 18.0, 0.55)
+        best_cfg = (1800.0, 20.0, 0.65)
         best_obj = -1e9
-        for ct_s in (1800.0, 2200.0):
-            for c_frp in (12.0, 20.0, 28.0):
-                for c_beta in (0.35, 0.65):
+        for ct_s in (1600.0, 1850.0, 2100.0):
+            for c_frp in (16.0, 22.0):
+                for c_beta in (0.45, 0.70):
                     m = SW1PhysicsArrival(
                         close_time_s=ct_s,
                         erode_ratio=1.00,
@@ -1299,9 +1311,9 @@ def predict_sw1_physics_lofo(
                     obj = (
                         float(np.mean(scs))
                         + 0.025 * (float(np.mean(spods)) if spods else 0.0)
-                        - 0.0040 * max(0.0, float(np.mean(apes)) - 7.5)
-                        - 0.0040 * max(0.0, float(np.mean(mpes)) - 3.0)
-                        - 0.00025 * float(np.mean(maes))
+                        - 0.0055 * max(0.0, float(np.mean(apes)) - 7.5)
+                        - 0.0065 * max(0.0, float(np.mean(mpes)) - 3.0)
+                        - 0.00020 * float(np.mean(maes))
                     )
                     if obj > best_obj:
                         best_obj = obj
