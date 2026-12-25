@@ -30,7 +30,7 @@ import heapq
 import math
 import time
 from collections import Counter, defaultdict, deque
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Any, Mapping, Sequence
 
 import numpy as np
@@ -1397,11 +1397,33 @@ class AdaptiveDualMapRouter:
         cfg: RouterConfig = RouterConfig(),
         capacity_scale: float = 1.0,
         free_flow_speed_scale: float = 1.0,
+        biome_profile: Any | None = None,
     ) -> None:
         if strategy not in VALID_STRATEGIES:
             raise ValueError(f"Unknown strategy={strategy!r}")
         self.bundle = bundle
-        self.arm_cfg = bundle.arm_cfg
+        self.biome_profile = biome_profile
+        self.biome_isolation_tag: str | None = None
+        self.biome_contraflow_spec: Any | None = None
+        self.biome_blackout_persistence_s: int = 0
+        arm_cfg = bundle.arm_cfg
+        if biome_profile is not None:
+            r_bp = biome_profile.routing
+            self.biome_isolation_tag = str(biome_profile.isolation_tag)
+            self.biome_contraflow_spec = biome_profile.contraflow_spec
+            self.biome_blackout_persistence_s = int(r_bp.blackout_persistence_s)
+            if (
+                arm_cfg.use_dual_canyon_gate != bool(r_bp.use_single_spine_canyon_gate)
+                or arm_cfg.jam_mult_threshold != float(r_bp.jam_mult_threshold)
+                or arm_cfg.collector_min_cap_vps != float(r_bp.collector_min_cap_vps)
+            ):
+                arm_cfg = replace(
+                    arm_cfg,
+                    use_dual_canyon_gate=bool(r_bp.use_single_spine_canyon_gate),
+                    jam_mult_threshold=float(r_bp.jam_mult_threshold),
+                    collector_min_cap_vps=float(r_bp.collector_min_cap_vps),
+                )
+        self.arm_cfg = arm_cfg
         self.skel = bundle.skel
         self.g_detail = self.skel.g_detail
         self.g_traffic = self.skel.g_traffic
