@@ -391,6 +391,11 @@
           "label": "Exp 18 Capstone Adaptive Multi-Epoch Synthesis (C4_AMR_Graph) & 3-Regime Cartography",
           "value": "Winner C4_AMR_Graph | 0/55,514 cuts | Camp 75.2->86.2% | 21.8ms 1c | 1.43x AMR (0.0 drift) | 259/259 pytest",
           "detail": "All 4 additive factors (C1 multi-epoch backup trunk + off-trunk shelter connectors, C2 turn-legal multi-hop CC, C3 universal dual canyon gate + M03 persistence, C4 3-zone spatial AMR & exact sparse AMR-CTM) improved the Pareto frontier across 10 fires (7 unified + 3 CA PeMS 64-station) and 175 cuts (0 unsafe overestimates, max mass err 6.36e-14, 0.00e+00 AMR drift, 1.14x-2.20x CTM speedup, 21.8 ms median / 78.9 ms max 1-core). Pillar 3 classified 1,712 feasible origins across 3 biomes (21/21 stdlib min-cut certs): R-I 112 (6.54%, 59.1% Maui grassland), R-II 1,599 (93.40%, 92.9% KR pine & 95.0% CA canyons), R-III 1 (0.06%, with 1.3%-27.4% fleet spillback gap). Model outputs on reconstructed fire timing in simulated scenarios."
+        },
+        {
+          "label": "SW2 Gap 4 Traffic Realism & Zero-Overhead Country/Biome Registry",
+          "value": "Silverado RMSE -62% (59.5->22.6) | dirMAE -51% | flwSp +60% | Biome <=2% overhead | 279/279 pytest",
+          "detail": "Closed Exp 15 Structural Gap 4 on 64 CA PeMS stations + Uiseong KEC VDS with zero eval-day leakage and zero unsourced constants (per-edge OSM/PeMS lanes, pre-fire mid-corridor ramps, max(lofo, routine_anchored), motorway sliver healing; G1 mass err <=4.18e-14, 0 FIFO/mono/S4>S3). Added opt-in multi-modal (bus/rail/apparatus) + contraflow-delay dynamics and compiled 4-country BiomeProfile registry (US/KR/CA/AU) with BiomeContaminationError isolation and <=2% 1-core latency/memory overhead across native and differentiated CA/AU runs. Model outputs on reconstructed fire timing in simulated scenarios."
         }
       ],
       "metrics_failed_or_weak": [
@@ -719,6 +724,21 @@
           "label": "Exp 18 Fig 4: AMR Spatial Zones & 1-Core Latency",
           "path": "results_exp18/figures/fig4_amr_spatial_zones_and_latency.png",
           "type": "figure"
+        },
+        {
+          "label": "SW2 Traffic Realism Module",
+          "path": "src/traffic_realism.py",
+          "type": "code"
+        },
+        {
+          "label": "SW2 Country/Biome Dispatch Registry",
+          "path": "src/biome_registry.py",
+          "type": "code"
+        },
+        {
+          "label": "SW2 Traffic & Biome Benchmark Report",
+          "path": "results_sw2_traffic_biome/SW2_REPORT.md",
+          "type": "report"
         }
       ]
     },
