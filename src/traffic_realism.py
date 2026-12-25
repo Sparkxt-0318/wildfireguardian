@@ -888,6 +888,26 @@ def build_sw2_pems_simulation_inputs(
             "sim_kwargs": {"traffic_realism": tr_cfg},
         }
 
+    if variant == "iter3b_phys_floor_lofo_fd":
+        lane_map = build_edge_lanes_override(
+            g_raw, det_snap, routine_bg, include_non_motorway_osm=True, mainline_lane_source="osm_smoothed_with_pems_floor"
+        )
+        ramp_prof = build_prefire_corridor_ramp_profile(fire_id, det_snap, routine_bg, enable_mid_ramps=True)
+        tr_cfg = TrafficRealismConfig(edge_lanes=lane_map, ramp_profile=ramp_prof)
+        cap_lofo = float(lofo_rec["cap_scale_lofo"])
+        cap_ra = float(lofo_rec["diagnostic_routine_anchored_lofo"]["cap_scale_routine_anchored_lofo"])
+        # Zero-leakage physical capacity lower bound: a corridor's wildfire capacity cannot sit below
+        # its own pre-fire routine throughput scaled by the out-of-sample LOFO wildfire drop.
+        cap_phys = max(cap_lofo, cap_ra)
+        return {
+            "capacity_scale": cap_phys,
+            "free_flow_speed_scale": float(lofo_rec["speed_scale_lofo"]),
+            "background_edge_inflow_vph": ramp_prof.combined_background_inflow_vph(),
+            "background_corridor_paths": ramp_prof.combined_corridor_paths(),
+            "ctm_kwargs": {"traffic_realism": tr_cfg},
+            "sim_kwargs": {"traffic_realism": tr_cfg},
+        }
+
     if variant == "iter4_lanes_ramps_ra_asym_merge":
         lane_map = build_edge_lanes_override(
             g_raw, det_snap, routine_bg, include_non_motorway_osm=True, mainline_lane_source="osm_smoothed_with_pems_floor"
@@ -903,9 +923,11 @@ def build_sw2_pems_simulation_inputs(
             ramp_profile=ramp_prof,
             asymmetric_merge=asym,
         )
+        cap_lofo = float(lofo_rec["cap_scale_lofo"])
         cap_ra = float(lofo_rec["diagnostic_routine_anchored_lofo"]["cap_scale_routine_anchored_lofo"])
+        cap_phys = max(cap_lofo, cap_ra)
         return {
-            "capacity_scale": cap_ra,
+            "capacity_scale": cap_phys,
             "free_flow_speed_scale": float(lofo_rec["speed_scale_lofo"]),
             "background_edge_inflow_vph": ramp_prof.combined_background_inflow_vph(),
             "background_corridor_paths": ramp_prof.combined_corridor_paths(),
