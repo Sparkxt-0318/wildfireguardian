@@ -4,18 +4,18 @@
   "suite": "all",
   "pems": {
     "variant": "full_realism",
-    "wall_s": 221.306,
+    "wall_s": 169.966,
     "errors_total": 0,
     "error_reasons": [],
     "work_counts": {
       "stations_evaluated": 64,
       "total_5min_bins_evaluated": 9216,
       "total_ctm_steps": 34560,
-      "total_vehicles_simulated": 2897105.6
+      "total_vehicles_simulated": 2890425.0
     },
     "g1_invariants": {
-      "max_mass_conservation_rel_err": 6.637882810841892e-14,
-      "max_background_mass_conservation_rel_err": 6.637882810841892e-14,
+      "max_mass_conservation_rel_err": 4.17575694035353e-14,
+      "max_background_mass_conservation_rel_err": 3.579104283288085e-14,
       "fifo_violations_total": 0,
       "monotonicity_violations_total": 0,
       "s4_gt_s3_regressions": 0,
@@ -23,34 +23,34 @@
     },
     "pooled_64_S1": {
       "n_stations": 64,
-      "speed_rmse_kmh_median": 26.79,
+      "speed_rmse_kmh_median": 24.75,
       "speed_rmse_kmh_iqr": [
         8.02,
-        45.64
+        49.65
       ],
-      "speed_rmse_kmh_mean": 27.26,
-      "us101_46stn_rmse_median": 16.47,
-      "us101_46stn_rmse_mean": 25.15,
-      "silverado_18stn_rmse_median": 33.41,
-      "silverado_18stn_rmse_mean": 32.66,
-      "min_speed_mae_kmh": 35.77,
-      "dir_share_mae_3fire_mean": 0.1758,
-      "norm_flow_spearman_median": 0.3976,
+      "speed_rmse_kmh_mean": 29.08,
+      "us101_46stn_rmse_median": 14.11,
+      "us101_46stn_rmse_mean": 24.66,
+      "silverado_18stn_rmse_median": 42.0,
+      "silverado_18stn_rmse_mean": 40.38,
+      "min_speed_mae_kmh": 39.6,
+      "dir_share_mae_3fire_mean": 0.1757,
+      "norm_flow_spearman_median": 0.4134,
       "n_valid_flow_corr": 64,
-      "speed_spearman_median": 0.4574,
-      "onset_err_fixed_ff_min_median": 30.0,
-      "onset_abs_err_fixed_ff_min_median": 107.5,
+      "speed_spearman_median": 0.4686,
+      "onset_err_fixed_ff_min_median": -30.0,
+      "onset_abs_err_fixed_ff_min_median": 110.0,
       "n_obs_congested": 31,
-      "n_sim_congested": 29,
-      "n_both_congested": 16,
+      "n_sim_congested": 28,
+      "n_both_congested": 15,
       "congested_station_cls": {
-        "tp": 16,
+        "tp": 15,
         "fp": 13,
-        "fn": 15,
+        "fn": 16,
         "tn": 20,
-        "precision": 0.5517,
-        "recall": 0.5161,
-        "f1": 0.5333
+        "precision": 0.5357,
+        "recall": 0.4839,
+        "f1": 0.5085
       }
     },
     "pooled_64_S2": {
@@ -58,31 +58,31 @@
       "speed_rmse_kmh_median": 12.0,
       "speed_rmse_kmh_iqr": [
         6.03,
-        24.26
+        28.71
       ],
-      "speed_rmse_kmh_mean": 16.68,
+      "speed_rmse_kmh_mean": 17.46,
       "us101_46stn_rmse_median": 9.7,
-      "us101_46stn_rmse_mean": 15.64,
-      "silverado_18stn_rmse_median": 21.84,
-      "silverado_18stn_rmse_mean": 19.36,
-      "min_speed_mae_kmh": 26.3,
-      "dir_share_mae_3fire_mean": 0.0337,
-      "norm_flow_spearman_median": 0.4563,
+      "us101_46stn_rmse_mean": 16.17,
+      "silverado_18stn_rmse_median": 22.59,
+      "silverado_18stn_rmse_mean": 20.77,
+      "min_speed_mae_kmh": 26.74,
+      "dir_share_mae_3fire_mean": 0.0341,
+      "norm_flow_spearman_median": 0.4783,
       "n_valid_flow_corr": 64,
-      "speed_spearman_median": 0.2178,
-      "onset_err_fixed_ff_min_median": -47.5,
-      "onset_abs_err_fixed_ff_min_median": 75.0,
+      "speed_spearman_median": 0.1696,
+      "onset_err_fixed_ff_min_median": -27.5,
+      "onset_abs_err_fixed_ff_min_median": 130.0,
       "n_obs_congested": 31,
-      "n_sim_congested": 13,
-      "n_both_congested": 12,
+      "n_sim_congested": 15,
+      "n_both_congested": 14,
       "congested_station_cls": {
-        "tp": 12,
+        "tp": 14,
         "fp": 1,
-        "fn": 19,
+        "fn": 17,
         "tn": 32,
-        "precision": 0.9231,
-        "recall": 0.3871,
-        "f1": 0.5455
+        "precision": 0.9333,
+        "recall": 0.4516,
+        "f1": 0.6087
       }
     },
     "per_fire": {
@@ -96,10 +96,10 @@
           "strategy": "S1",
           "capacity_scale": 0.803838,
           "free_flow_speed_scale": 0.992696,
-          "background_injected_vehicles": 116627.83,
-          "background_arrived_vehicles": 91405.01,
-          "max_mass_conservation_rel_err": 6.42577001425484e-14,
-          "background_mass_conservation_rel_err": 6.42577001425484e-14,
+          "background_injected_vehicles": 115600.17,
+          "background_arrived_vehicles": 90416.73,
+          "max_mass_conservation_rel_err": 3.5372684115256025e-14,
+          "background_mass_conservation_rel_err": 3.5372684115256025e-14,
           "fifo_violations_civ": 0,
           "fifo_violations_van": 0,
           "n_matched_stations_evaluated": 23,
@@ -113,18 +113,18 @@
             3.7,
             41.41
           ],
-          "speed_rmse_kmh_mean": 21.29,
+          "speed_rmse_kmh_mean": 21.28,
           "peak_congestion_min_speed_mae_kmh": 23.69,
           "onset_err_fixed_ff_min_median": -50.0,
           "onset_abs_err_fixed_ff_min_median": 50.0,
           "onset_err_p95_min_median": -50.0,
           "onset_abs_err_p95_min_median": 50.0,
-          "norm_flow_spearman_median": 0.4479,
+          "norm_flow_spearman_median": 0.4399,
           "norm_flow_spearman_iqr": [
-            0.3384,
-            0.502
+            0.3566,
+            0.5008
           ],
-          "norm_flow_pearson_median": 0.3889,
+          "norm_flow_pearson_median": 0.3704,
           "speed_spearman_median": 0.4204,
           "n_stations_with_valid_flow_corr": 23,
           "n_stations_with_valid_speed_corr": 4,
@@ -134,10 +134,10 @@
               "S": 0.5117
             },
             "simulated_mean_flow_share": {
-              "N": 0.7313,
-              "S": 0.2687
+              "N": 0.7317,
+              "S": 0.2683
             },
-            "direction_flow_share_mae": 0.243
+            "direction_flow_share_mae": 0.2434
           },
           "congested_station_cls": {
             "tp": 4,
@@ -155,10 +155,10 @@
           "strategy": "S2",
           "capacity_scale": 0.803838,
           "free_flow_speed_scale": 0.992696,
-          "background_injected_vehicles": 116627.83,
-          "background_arrived_vehicles": 111809.55,
-          "max_mass_conservation_rel_err": 5.964112751094783e-14,
-          "background_mass_conservation_rel_err": 5.964112751094783e-14,
+          "background_injected_vehicles": 115600.17,
+          "background_arrived_vehicles": 109778.0,
+          "max_mass_conservation_rel_err": 3.0899194727052826e-14,
+          "background_mass_conservation_rel_err": 2.901032266558673e-14,
           "fifo_violations_civ": 0,
           "fifo_violations_van": 0,
           "n_matched_stations_evaluated": 23,
@@ -170,21 +170,21 @@
           "speed_rmse_kmh_median": 7.29,
           "speed_rmse_kmh_iqr": [
             3.7,
-            36.19
+            37.25
           ],
-          "speed_rmse_kmh_mean": 17.71,
-          "peak_congestion_min_speed_mae_kmh": 19.48,
+          "speed_rmse_kmh_mean": 17.61,
+          "peak_congestion_min_speed_mae_kmh": 19.45,
           "onset_err_fixed_ff_min_median": -47.5,
-          "onset_abs_err_fixed_ff_min_median": 57.5,
+          "onset_abs_err_fixed_ff_min_median": 75.0,
           "onset_err_p95_min_median": -47.5,
-          "onset_abs_err_p95_min_median": 57.5,
-          "norm_flow_spearman_median": 0.2924,
+          "onset_abs_err_p95_min_median": 75.0,
+          "norm_flow_spearman_median": 0.3714,
           "norm_flow_spearman_iqr": [
-            0.1396,
-            0.3353
+            0.2329,
+            0.4538
           ],
-          "norm_flow_pearson_median": 0.3193,
-          "speed_spearman_median": 0.5095,
+          "norm_flow_pearson_median": 0.3835,
+          "speed_spearman_median": 0.4416,
           "n_stations_with_valid_flow_corr": 23,
           "n_stations_with_valid_speed_corr": 6,
           "corridor_direction_flow_shares": {
@@ -193,10 +193,10 @@
               "S": 0.5117
             },
             "simulated_mean_flow_share": {
-              "N": 0.5343,
-              "S": 0.4657
+              "N": 0.5297,
+              "S": 0.4703
             },
-            "direction_flow_share_mae": 0.046
+            "direction_flow_share_mae": 0.0414
           },
           "congested_station_cls": {
             "tp": 6,
@@ -225,9 +225,9 @@
             "min_speed_sim_kmh": 106.15,
             "min_speed_err_kmh": 10.39,
             "mean_flow_obs_vph": 1839.5,
-            "mean_flow_sim_vph": 2127.1,
+            "mean_flow_sim_vph": 2115.2,
             "mean_flow_obs_vph_lane": 919.8,
-            "mean_flow_sim_vph_lane": 709.0,
+            "mean_flow_sim_vph_lane": 705.1,
             "onset_obs_min": null,
             "onset_sim_fixed_ff_min": null,
             "onset_err_fixed_ff_min": null,
@@ -238,8 +238,8 @@
             "sim_congested_p95": false,
             "speed_spearman": null,
             "speed_pearson": null,
-            "norm_flow_spearman": 0.293,
-            "norm_flow_pearson": 0.4092
+            "norm_flow_spearman": 0.2904,
+            "norm_flow_pearson": 0.4234
           },
           {
             "detector": "L2N",
@@ -257,9 +257,9 @@
             "min_speed_sim_kmh": 101.53,
             "min_speed_err_kmh": 13.02,
             "mean_flow_obs_vph": 2771.1,
-            "mean_flow_sim_vph": 3585.1,
+            "mean_flow_sim_vph": 3605.2,
             "mean_flow_obs_vph_lane": 923.7,
-            "mean_flow_sim_vph_lane": 1195.0,
+            "mean_flow_sim_vph_lane": 1201.7,
             "onset_obs_min": null,
             "onset_sim_fixed_ff_min": null,
             "onset_err_fixed_ff_min": null,
@@ -270,8 +270,8 @@
             "sim_congested_p95": false,
             "speed_spearman": null,
             "speed_pearson": null,
-            "norm_flow_spearman": 0.421,
-            "norm_flow_pearson": 0.4197
+            "norm_flow_spearman": 0.4467,
+            "norm_flow_pearson": 0.4218
           },
           {
             "detector": "L3N",
@@ -289,9 +289,9 @@
             "min_speed_sim_kmh": 104.98,
             "min_speed_err_kmh": 13.41,
             "mean_flow_obs_vph": 2539.5,
-            "mean_flow_sim_vph": 3503.5,
+            "mean_flow_sim_vph": 3497.5,
             "mean_flow_obs_vph_lane": 846.5,
-            "mean_flow_sim_vph_lane": 1167.8,
+            "mean_flow_sim_vph_lane": 1165.8,
             "onset_obs_min": null,
             "onset_sim_fixed_ff_min": null,
             "onset_err_fixed_ff_min": null,
@@ -302,8 +302,8 @@
             "sim_congested_p95": false,
             "speed_spearman": null,
             "speed_pearson": null,
-            "norm_flow_spearman": 0.4903,
-            "norm_flow_pearson": 0.6312
+            "norm_flow_spearman": 0.5466,
+            "norm_flow_pearson": 0.6455
           },
           {
             "detector": "L4N",
@@ -321,9 +321,9 @@
             "min_speed_sim_kmh": 102.61,
             "min_speed_err_kmh": 31.48,
             "mean_flow_obs_vph": 2202.7,
-            "mean_flow_sim_vph": 2694.1,
+            "mean_flow_sim_vph": 2690.0,
             "mean_flow_obs_vph_lane": 734.2,
-            "mean_flow_sim_vph_lane": 898.0,
+            "mean_flow_sim_vph_lane": 896.7,
             "onset_obs_min": 375.0,
             "onset_sim_fixed_ff_min": null,
             "onset_err_fixed_ff_min": null,
@@ -334,8 +334,8 @@
             "sim_congested_p95": false,
             "speed_spearman": null,
             "speed_pearson": null,
-            "norm_flow_spearman": 0.3348,
-            "norm_flow_pearson": 0.4743
+            "norm_flow_spearman": 0.4298,
+            "norm_flow_pearson": 0.5008
           },
           {
             "detector": "L5N",
@@ -353,9 +353,9 @@
             "min_speed_sim_kmh": 107.11,
             "min_speed_err_kmh": 17.31,
             "mean_flow_obs_vph": 2678.8,
-            "mean_flow_sim_vph": 2388.7,
+            "mean_flow_sim_vph": 2406.0,
             "mean_flow_obs_vph_lane": 892.9,
-            "mean_flow_sim_vph_lane": 796.2,
+            "mean_flow_sim_vph_lane": 802.0,
             "onset_obs_min": null,
             "onset_sim_fixed_ff_min": null,
             "onset_err_fixed_ff_min": null,
@@ -366,8 +366,8 @@
             "sim_congested_p95": false,
             "speed_spearman": null,
             "speed_pearson": null,
-            "norm_flow_spearman": 0.1394,
-            "norm_flow_pearson": 0.1376
+            "norm_flow_spearman": 0.1115,
+            "norm_flow_pearson": 0.1281
           },
           {
             "detector": "L6N",
@@ -385,9 +385,9 @@
             "min_speed_sim_kmh": 106.34,
             "min_speed_err_kmh": 3.66,
             "mean_flow_obs_vph": 2278.4,
-            "mean_flow_sim_vph": 2961.2,
+            "mean_flow_sim_vph": 2949.7,
             "mean_flow_obs_vph_lane": 759.5,
-            "mean_flow_sim_vph_lane": 987.1,
+            "mean_flow_sim_vph_lane": 983.2,
             "onset_obs_min": null,
             "onset_sim_fixed_ff_min": null,
             "onset_err_fixed_ff_min": null,
@@ -398,8 +398,8 @@
             "sim_congested_p95": false,
             "speed_spearman": null,
             "speed_pearson": null,
-            "norm_flow_spearman": 0.4545,
-            "norm_flow_pearson": 0.3904
+            "norm_flow_spearman": 0.4399,
+            "norm_flow_pearson": 0.3789
           },
           {
             "detector": "L7N",
@@ -417,9 +417,9 @@
             "min_speed_sim_kmh": 107.21,
             "min_speed_err_kmh": 14.99,
             "mean_flow_obs_vph": 2409.5,
-            "mean_flow_sim_vph": 3277.8,
+            "mean_flow_sim_vph": 3209.9,
             "mean_flow_obs_vph_lane": 803.2,
-            "mean_flow_sim_vph_lane": 1092.6,
+            "mean_flow_sim_vph_lane": 1070.0,
             "onset_obs_min": null,
             "onset_sim_fixed_ff_min": null,
             "onset_err_fixed_ff_min": null,
@@ -430,8 +430,8 @@
             "sim_congested_p95": false,
             "speed_spearman": null,
             "speed_pearson": null,
-            "norm_flow_spearman": 0.267,
-            "norm_flow_pearson": 0.3193
+            "norm_flow_spearman": 0.3991,
+            "norm_flow_pearson": 0.3835
           },
           {
             "detector": "L8N",
@@ -449,9 +449,9 @@
             "min_speed_sim_kmh": 101.85,
             "min_speed_err_kmh": 5.13,
             "mean_flow_obs_vph": 2462.5,
-            "mean_flow_sim_vph": 3231.2,
+            "mean_flow_sim_vph": 3154.0,
             "mean_flow_obs_vph_lane": 820.8,
-            "mean_flow_sim_vph_lane": 1077.1,
+            "mean_flow_sim_vph_lane": 1051.3,
             "onset_obs_min": null,
             "onset_sim_fixed_ff_min": null,
             "onset_err_fixed_ff_min": null,
@@ -462,8 +462,8 @@
             "sim_congested_p95": false,
             "speed_spearman": null,
             "speed_pearson": null,
-            "norm_flow_spearman": 0.3062,
-            "norm_flow_pearson": 0.3389
+            "norm_flow_spearman": 0.4609,
+            "norm_flow_pearson": 0.4675
           },
           {
             "detector": "L9N",
@@ -481,9 +481,9 @@
             "min_speed_sim_kmh": 107.21,
             "min_speed_err_kmh": 6.63,
             "mean_flow_obs_vph": 1868.7,
-            "mean_flow_sim_vph": 2487.6,
+            "mean_flow_sim_vph": 2420.6,
             "mean_flow_obs_vph_lane": 622.9,
-            "mean_flow_sim_vph_lane": 829.2,
+            "mean_flow_sim_vph_lane": 806.9,
             "onset_obs_min": null,
             "onset_sim_fixed_ff_min": null,
             "onset_err_fixed_ff_min": null,
@@ -494,8 +494,8 @@
             "sim_congested_p95": false,
             "speed_spearman": null,
             "speed_pearson": null,
-            "norm_flow_spearman": 0.2924,
-            "norm_flow_pearson": 0.2654
+            "norm_flow_spearman": 0.5028,
+            "norm_flow_pearson": 0.4192
           },
           {
             "detector": "L10N",
@@ -513,9 +513,9 @@
             "min_speed_sim_kmh": 105.01,
             "min_speed_err_kmh": 11.02,
             "mean_flow_obs_vph": 1913.1,
-            "mean_flow_sim_vph": 2625.7,
+            "mean_flow_sim_vph": 2521.8,
             "mean_flow_obs_vph_lane": 637.7,
-            "mean_flow_sim_vph_lane": 875.2,
+            "mean_flow_sim_vph_lane": 840.6,
             "onset_obs_min": null,
             "onset_sim_fixed_ff_min": null,
             "onset_err_fixed_ff_min": null,
@@ -526,8 +526,8 @@
             "sim_congested_p95": false,
             "speed_spearman": null,
             "speed_pearson": null,
-            "norm_flow_spearman": 0.3323,
-            "norm_flow_pearson": 0.2751
+            "norm_flow_spearman": 0.5006,
+            "norm_flow_pearson": 0.3674
           },
           {
             "detector": "L11N",
@@ -545,9 +545,9 @@
             "min_speed_sim_kmh": 101.03,
             "min_speed_err_kmh": 0.45,
             "mean_flow_obs_vph": 1274.8,
-            "mean_flow_sim_vph": 2171.8,
+            "mean_flow_sim_vph": 2123.3,
             "mean_flow_obs_vph_lane": 424.9,
-            "mean_flow_sim_vph_lane": 723.9,
+            "mean_flow_sim_vph_lane": 707.8,
             "onset_obs_min": null,
             "onset_sim_fixed_ff_min": null,
             "onset_err_fixed_ff_min": null,
@@ -558,8 +558,8 @@
             "sim_congested_p95": false,
             "speed_spearman": null,
             "speed_pearson": null,
-            "norm_flow_spearman": 0.1943,
-            "norm_flow_pearson": 0.106
+            "norm_flow_spearman": 0.3385,
+            "norm_flow_pearson": 0.1662
           },
           {
             "detector": "L12N",
@@ -577,9 +577,9 @@
             "min_speed_sim_kmh": 102.05,
             "min_speed_err_kmh": 4.04,
             "mean_flow_obs_vph": 942.8,
-            "mean_flow_sim_vph": 1955.1,
+            "mean_flow_sim_vph": 1918.4,
             "mean_flow_obs_vph_lane": 314.3,
-            "mean_flow_sim_vph_lane": 651.7,
+            "mean_flow_sim_vph_lane": 639.5,
             "onset_obs_min": null,
             "onset_sim_fixed_ff_min": null,
             "onset_err_fixed_ff_min": null,
@@ -590,8 +590,8 @@
             "sim_congested_p95": false,
             "speed_spearman": null,
             "speed_pearson": null,
-            "norm_flow_spearman": 0.1377,
-            "norm_flow_pearson": 0.1199
+            "norm_flow_spearman": 0.3228,
+            "norm_flow_pearson": 0.2153
           },
           {
             "detector": "L2S",
@@ -609,9 +609,9 @@
             "min_speed_sim_kmh": 103.22,
             "min_speed_err_kmh": 87.13,
             "mean_flow_obs_vph": 2891.4,
-            "mean_flow_sim_vph": 3123.2,
+            "mean_flow_sim_vph": 3125.4,
             "mean_flow_obs_vph_lane": 963.8,
-            "mean_flow_sim_vph_lane": 1041.1,
+            "mean_flow_sim_vph_lane": 1041.8,
             "onset_obs_min": 210.0,
             "onset_sim_fixed_ff_min": null,
             "onset_err_fixed_ff_min": null,
@@ -622,8 +622,8 @@
             "sim_congested_p95": false,
             "speed_spearman": null,
             "speed_pearson": null,
-            "norm_flow_spearman": 0.1154,
-            "norm_flow_pearson": 0.3607
+            "norm_flow_spearman": 0.1954,
+            "norm_flow_pearson": 0.4601
           },
           {
             "detector": "L3S",
@@ -641,9 +641,9 @@
             "min_speed_sim_kmh": 107.21,
             "min_speed_err_kmh": 9.2,
             "mean_flow_obs_vph": 2104.6,
-            "mean_flow_sim_vph": 2087.2,
+            "mean_flow_sim_vph": 2079.6,
             "mean_flow_obs_vph_lane": 701.5,
-            "mean_flow_sim_vph_lane": 695.7,
+            "mean_flow_sim_vph_lane": 693.2,
             "onset_obs_min": null,
             "onset_sim_fixed_ff_min": null,
             "onset_err_fixed_ff_min": null,
@@ -654,8 +654,8 @@
             "sim_congested_p95": false,
             "speed_spearman": null,
             "speed_pearson": null,
-            "norm_flow_spearman": 0.0831,
-            "norm_flow_pearson": 0.278
+            "norm_flow_spearman": 0.1437,
+            "norm_flow_pearson": 0.3393
           },
           {
             "detector": "L4S",
@@ -673,9 +673,9 @@
             "min_speed_sim_kmh": 105.95,
             "min_speed_err_kmh": 28.86,
             "mean_flow_obs_vph": 2567.2,
-            "mean_flow_sim_vph": 2122.8,
+            "mean_flow_sim_vph": 2152.6,
             "mean_flow_obs_vph_lane": 855.7,
-            "mean_flow_sim_vph_lane": 707.6,
+            "mean_flow_sim_vph_lane": 717.5,
             "onset_obs_min": 160.0,
             "onset_sim_fixed_ff_min": null,
             "onset_err_fixed_ff_min": null,
@@ -686,8 +686,8 @@
             "sim_congested_p95": false,
             "speed_spearman": null,
             "speed_pearson": null,
-            "norm_flow_spearman": -0.0438,
-            "norm_flow_pearson": 0.022
+            "norm_flow_spearman": 0.02,
+            "norm_flow_pearson": 0.0631
           },
           {
             "detector": "L5S",
@@ -705,9 +705,9 @@
             "min_speed_sim_kmh": 102.78,
             "min_speed_err_kmh": 51.6,
             "mean_flow_obs_vph": 3343.6,
-            "mean_flow_sim_vph": 3042.0,
+            "mean_flow_sim_vph": 3037.0,
             "mean_flow_obs_vph_lane": 1114.5,
-            "mean_flow_sim_vph_lane": 1014.0,
+            "mean_flow_sim_vph_lane": 1012.3,
             "onset_obs_min": 245.0,
             "onset_sim_fixed_ff_min": null,
             "onset_err_fixed_ff_min": null,
@@ -718,8 +718,8 @@
             "sim_congested_p95": false,
             "speed_spearman": null,
             "speed_pearson": null,
-            "norm_flow_spearman": 0.0553,
-            "norm_flow_pearson": 0.0187
+            "norm_flow_spearman": 0.154,
+            "norm_flow_pearson": 0.1161
           },
           {
             "detector": "L6S",
@@ -731,27 +731,27 @@
             "n_aligned_5min_bins": 144,
             "v_free_routine_kmh": 102.35,
             "thr_fixed_ff_kmh": 76.76,
-            "speed_rmse_kmh": 47.13,
-            "speed_mae_kmh": 33.57,
+            "speed_rmse_kmh": 43.44,
+            "speed_mae_kmh": 29.74,
             "min_speed_obs_kmh": 24.62,
-            "min_speed_sim_kmh": 14.25,
-            "min_speed_err_kmh": -10.37,
+            "min_speed_sim_kmh": 15.0,
+            "min_speed_err_kmh": -9.62,
             "mean_flow_obs_vph": 3021.8,
-            "mean_flow_sim_vph": 2633.2,
+            "mean_flow_sim_vph": 2643.7,
             "mean_flow_obs_vph_lane": 1007.2,
-            "mean_flow_sim_vph_lane": 877.7,
+            "mean_flow_sim_vph_lane": 881.2,
             "onset_obs_min": 140.0,
-            "onset_sim_fixed_ff_min": 320.0,
-            "onset_err_fixed_ff_min": 180.0,
-            "onset_sim_p95_min": 320.0,
-            "onset_err_p95_min": 180.0,
+            "onset_sim_fixed_ff_min": 340.0,
+            "onset_err_fixed_ff_min": 200.0,
+            "onset_sim_p95_min": 340.0,
+            "onset_err_p95_min": 200.0,
             "obs_congested": true,
             "sim_congested_fixed_ff": true,
             "sim_congested_p95": true,
-            "speed_spearman": 0.2178,
-            "speed_pearson": 0.1808,
-            "norm_flow_spearman": 0.1398,
-            "norm_flow_pearson": 0.1256
+            "speed_spearman": 0.2893,
+            "speed_pearson": 0.2517,
+            "norm_flow_spearman": 0.2481,
+            "norm_flow_pearson": 0.2388
           },
           {
             "detector": "L7S",
@@ -769,9 +769,9 @@
             "min_speed_sim_kmh": 104.45,
             "min_speed_err_kmh": 76.45,
             "mean_flow_obs_vph": 2855.8,
-            "mean_flow_sim_vph": 2303.7,
+            "mean_flow_sim_vph": 2346.0,
             "mean_flow_obs_vph_lane": 951.9,
-            "mean_flow_sim_vph_lane": 767.9,
+            "mean_flow_sim_vph_lane": 782.0,
             "onset_obs_min": 175.0,
             "onset_sim_fixed_ff_min": null,
             "onset_err_fixed_ff_min": null,
@@ -782,8 +782,8 @@
             "sim_congested_p95": false,
             "speed_spearman": null,
             "speed_pearson": null,
-            "norm_flow_spearman": 0.1496,
-            "norm_flow_pearson": 0.1129
+            "norm_flow_spearman": 0.249,
+            "norm_flow_pearson": 0.2243
           },
           {
             "detector": "L8S",
@@ -795,27 +795,27 @@
             "n_aligned_5min_bins": 144,
             "v_free_routine_kmh": 108.03,
             "thr_fixed_ff_kmh": 80.0,
-            "speed_rmse_kmh": 39.39,
-            "speed_mae_kmh": 27.66,
+            "speed_rmse_kmh": 37.84,
+            "speed_mae_kmh": 26.19,
             "min_speed_obs_kmh": 48.28,
             "min_speed_sim_kmh": 14.29,
             "min_speed_err_kmh": -33.99,
             "mean_flow_obs_vph": 2388.7,
-            "mean_flow_sim_vph": 2664.1,
+            "mean_flow_sim_vph": 2730.0,
             "mean_flow_obs_vph_lane": 796.2,
-            "mean_flow_sim_vph_lane": 888.0,
+            "mean_flow_sim_vph_lane": 910.0,
             "onset_obs_min": 245.0,
-            "onset_sim_fixed_ff_min": 200.0,
-            "onset_err_fixed_ff_min": -45.0,
-            "onset_sim_p95_min": 200.0,
-            "onset_err_p95_min": -45.0,
+            "onset_sim_fixed_ff_min": 595.0,
+            "onset_err_fixed_ff_min": 350.0,
+            "onset_sim_p95_min": 595.0,
+            "onset_err_p95_min": 350.0,
             "obs_congested": true,
             "sim_congested_fixed_ff": true,
             "sim_congested_p95": true,
-            "speed_spearman": 0.0703,
-            "speed_pearson": -0.0351,
-            "norm_flow_spearman": 0.1645,
-            "norm_flow_pearson": 0.1319
+            "speed_spearman": -0.0506,
+            "speed_pearson": -0.1288,
+            "norm_flow_spearman": 0.2176,
+            "norm_flow_pearson": 0.1784
           },
           {
             "detector": "L9S",
@@ -827,15 +827,15 @@
             "n_aligned_5min_bins": 144,
             "v_free_routine_kmh": 104.77,
             "thr_fixed_ff_kmh": 78.58,
-            "speed_rmse_kmh": 43.18,
-            "speed_mae_kmh": 31.31,
+            "speed_rmse_kmh": 39.35,
+            "speed_mae_kmh": 27.93,
             "min_speed_obs_kmh": 22.05,
             "min_speed_sim_kmh": 14.08,
             "min_speed_err_kmh": -7.97,
             "mean_flow_obs_vph": 2504.7,
-            "mean_flow_sim_vph": 3364.7,
+            "mean_flow_sim_vph": 3368.3,
             "mean_flow_obs_vph_lane": 834.9,
-            "mean_flow_sim_vph_lane": 1121.6,
+            "mean_flow_sim_vph_lane": 1122.8,
             "onset_obs_min": 130.0,
             "onset_sim_fixed_ff_min": 85.0,
             "onset_err_fixed_ff_min": -45.0,
@@ -844,10 +844,10 @@
             "obs_congested": true,
             "sim_congested_fixed_ff": true,
             "sim_congested_p95": true,
-            "speed_spearman": 0.4725,
-            "speed_pearson": 0.603,
-            "norm_flow_spearman": 0.3061,
-            "norm_flow_pearson": 0.393
+            "speed_spearman": 0.5045,
+            "speed_pearson": 0.6575,
+            "norm_flow_spearman": 0.3902,
+            "norm_flow_pearson": 0.4578
           },
           {
             "detector": "L10S",
@@ -859,15 +859,15 @@
             "n_aligned_5min_bins": 144,
             "v_free_routine_kmh": 108.39,
             "thr_fixed_ff_kmh": 80.0,
-            "speed_rmse_kmh": 38.16,
-            "speed_mae_kmh": 23.41,
+            "speed_rmse_kmh": 35.66,
+            "speed_mae_kmh": 21.54,
             "min_speed_obs_kmh": 19.31,
             "min_speed_sim_kmh": 14.29,
             "min_speed_err_kmh": -5.02,
             "mean_flow_obs_vph": 2067.9,
-            "mean_flow_sim_vph": 2993.4,
+            "mean_flow_sim_vph": 2994.9,
             "mean_flow_obs_vph_lane": 689.3,
-            "mean_flow_sim_vph_lane": 997.8,
+            "mean_flow_sim_vph_lane": 998.3,
             "onset_obs_min": 140.0,
             "onset_sim_fixed_ff_min": 90.0,
             "onset_err_fixed_ff_min": -50.0,
@@ -876,10 +876,10 @@
             "obs_congested": true,
             "sim_congested_fixed_ff": true,
             "sim_congested_p95": true,
-            "speed_spearman": 0.5465,
-            "speed_pearson": 0.6922,
-            "norm_flow_spearman": 0.3359,
-            "norm_flow_pearson": 0.4152
+            "speed_spearman": 0.4855,
+            "speed_pearson": 0.6737,
+            "norm_flow_spearman": 0.3714,
+            "norm_flow_pearson": 0.437
           },
           {
             "detector": "L11S",
@@ -891,15 +891,15 @@
             "n_aligned_5min_bins": 144,
             "v_free_routine_kmh": 107.58,
             "thr_fixed_ff_kmh": 80.0,
-            "speed_rmse_kmh": 34.2,
-            "speed_mae_kmh": 18.96,
+            "speed_rmse_kmh": 37.29,
+            "speed_mae_kmh": 21.2,
             "min_speed_obs_kmh": 11.1,
             "min_speed_sim_kmh": 13.31,
             "min_speed_err_kmh": 2.21,
             "mean_flow_obs_vph": 1550.1,
-            "mean_flow_sim_vph": 2646.8,
+            "mean_flow_sim_vph": 2667.4,
             "mean_flow_obs_vph_lane": 516.7,
-            "mean_flow_sim_vph_lane": 882.3,
+            "mean_flow_sim_vph_lane": 889.1,
             "onset_obs_min": 130.0,
             "onset_sim_fixed_ff_min": 65.0,
             "onset_err_fixed_ff_min": -65.0,
@@ -908,10 +908,10 @@
             "obs_congested": true,
             "sim_congested_fixed_ff": true,
             "sim_congested_p95": true,
-            "speed_spearman": 0.618,
-            "speed_pearson": 0.6616,
-            "norm_flow_spearman": 0.5544,
-            "norm_flow_pearson": 0.5983
+            "speed_spearman": 0.523,
+            "speed_pearson": 0.5876,
+            "norm_flow_spearman": 0.6331,
+            "norm_flow_pearson": 0.6533
           },
           {
             "detector": "L12S",
@@ -923,15 +923,15 @@
             "n_aligned_5min_bins": 144,
             "v_free_routine_kmh": 108.51,
             "thr_fixed_ff_kmh": 80.0,
-            "speed_rmse_kmh": 35.17,
-            "speed_mae_kmh": 16.88,
+            "speed_rmse_kmh": 41.48,
+            "speed_mae_kmh": 22.01,
             "min_speed_obs_kmh": 10.46,
             "min_speed_sim_kmh": 14.14,
             "min_speed_err_kmh": 3.68,
             "mean_flow_obs_vph": 1092.8,
-            "mean_flow_sim_vph": 1795.3,
+            "mean_flow_sim_vph": 1808.8,
             "mean_flow_obs_vph_lane": 546.4,
-            "mean_flow_sim_vph_lane": 897.6,
+            "mean_flow_sim_vph_lane": 904.4,
             "onset_obs_min": 160.0,
             "onset_sim_fixed_ff_min": 75.0,
             "onset_err_fixed_ff_min": -85.0,
@@ -940,15 +940,15 @@
             "obs_congested": true,
             "sim_congested_fixed_ff": true,
             "sim_congested_p95": true,
-            "speed_spearman": 0.5466,
-            "speed_pearson": 0.6265,
-            "norm_flow_spearman": 0.458,
-            "norm_flow_pearson": 0.4696
+            "speed_spearman": 0.3977,
+            "speed_pearson": 0.4337,
+            "norm_flow_spearman": 0.5413,
+            "norm_flow_pearson": 0.5381
           }
         ],
         "S3_S4_g1": {
-          "S3_arrival_rate": 0.5571,
-          "S4_arrival_rate": 0.6738,
+          "S3_arrival_rate": 0.552,
+          "S4_arrival_rate": 0.6696,
           "S3_entrapped": 48.26,
           "S4_entrapped": 48.26,
           "S4_le_S3": true
@@ -964,57 +964,57 @@
           "strategy": "S1",
           "capacity_scale": 0.760404,
           "free_flow_speed_scale": 0.987574,
-          "background_injected_vehicles": 63740.0,
-          "background_arrived_vehicles": 41029.62,
-          "max_mass_conservation_rel_err": 4.187012349896262e-14,
-          "background_mass_conservation_rel_err": 3.037273890236466e-14,
+          "background_injected_vehicles": 63225.33,
+          "background_arrived_vehicles": 41215.23,
+          "max_mass_conservation_rel_err": 4.17575694035353e-14,
+          "background_mass_conservation_rel_err": 2.0739564210598635e-14,
           "fifo_violations_civ": 0,
           "fifo_violations_van": 0,
           "n_matched_stations_evaluated": 23,
           "n_obs_congested_stations": 7,
-          "n_sim_congested_fixed_ff": 12,
-          "n_both_congested_fixed_ff": 3,
-          "n_sim_congested_p95": 12,
-          "n_both_congested_p95": 3,
-          "speed_rmse_kmh_median": 27.83,
+          "n_sim_congested_fixed_ff": 11,
+          "n_both_congested_fixed_ff": 2,
+          "n_sim_congested_p95": 11,
+          "n_both_congested_p95": 2,
+          "speed_rmse_kmh_median": 20.58,
           "speed_rmse_kmh_iqr": [
             10.16,
-            46.7
+            46.84
           ],
-          "speed_rmse_kmh_mean": 29.01,
-          "peak_congestion_min_speed_mae_kmh": 48.54,
-          "onset_err_fixed_ff_min_median": 90.0,
-          "onset_abs_err_fixed_ff_min_median": 90.0,
-          "onset_err_p95_min_median": 90.0,
-          "onset_abs_err_p95_min_median": 90.0,
-          "norm_flow_spearman_median": 0.7781,
+          "speed_rmse_kmh_mean": 28.03,
+          "peak_congestion_min_speed_mae_kmh": 48.65,
+          "onset_err_fixed_ff_min_median": 95.0,
+          "onset_abs_err_fixed_ff_min_median": 160.0,
+          "onset_err_p95_min_median": 95.0,
+          "onset_abs_err_p95_min_median": 160.0,
+          "norm_flow_spearman_median": 0.7922,
           "norm_flow_spearman_iqr": [
-            0.1089,
-            0.8586
+            0.1364,
+            0.8581
           ],
-          "norm_flow_pearson_median": 0.8248,
-          "speed_spearman_median": 0.7011,
+          "norm_flow_pearson_median": 0.8572,
+          "speed_spearman_median": 0.7552,
           "n_stations_with_valid_flow_corr": 23,
-          "n_stations_with_valid_speed_corr": 12,
+          "n_stations_with_valid_speed_corr": 11,
           "corridor_direction_flow_shares": {
             "observed_mean_flow_share": {
               "N": 0.5106,
               "S": 0.4894
             },
             "simulated_mean_flow_share": {
-              "N": 0.3147,
-              "S": 0.6853
+              "N": 0.3156,
+              "S": 0.6844
             },
-            "direction_flow_share_mae": 0.1959
+            "direction_flow_share_mae": 0.195
           },
           "congested_station_cls": {
-            "tp": 3,
+            "tp": 2,
             "fp": 9,
-            "fn": 4,
+            "fn": 5,
             "tn": 7,
-            "precision": 0.25,
-            "recall": 0.4286,
-            "f1": 0.3158
+            "precision": 0.1818,
+            "recall": 0.2857,
+            "f1": 0.2222
           }
         },
         "S2": {
@@ -1023,36 +1023,36 @@
           "strategy": "S2",
           "capacity_scale": 0.760404,
           "free_flow_speed_scale": 0.987574,
-          "background_injected_vehicles": 63740.0,
-          "background_arrived_vehicles": 61223.11,
-          "max_mass_conservation_rel_err": 3.061471395623073e-14,
-          "background_mass_conservation_rel_err": 1.764296220703985e-14,
+          "background_injected_vehicles": 63225.33,
+          "background_arrived_vehicles": 60705.63,
+          "max_mass_conservation_rel_err": 3.1627700815076606e-14,
+          "background_mass_conservation_rel_err": 2.2511693390287303e-14,
           "fifo_violations_civ": 0,
           "fifo_violations_van": 0,
           "n_matched_stations_evaluated": 23,
           "n_obs_congested_stations": 7,
-          "n_sim_congested_fixed_ff": 4,
-          "n_both_congested_fixed_ff": 3,
-          "n_sim_congested_p95": 4,
-          "n_both_congested_p95": 3,
+          "n_sim_congested_fixed_ff": 5,
+          "n_both_congested_fixed_ff": 4,
+          "n_sim_congested_p95": 5,
+          "n_both_congested_p95": 4,
           "speed_rmse_kmh_median": 11.06,
           "speed_rmse_kmh_iqr": [
             7.27,
-            14.97
+            16.01
           ],
-          "speed_rmse_kmh_mean": 13.57,
-          "peak_congestion_min_speed_mae_kmh": 25.74,
-          "onset_err_fixed_ff_min_median": -195.0,
-          "onset_abs_err_fixed_ff_min_median": 195.0,
-          "onset_err_p95_min_median": -195.0,
-          "onset_abs_err_p95_min_median": 195.0,
-          "norm_flow_spearman_median": 0.8774,
+          "speed_rmse_kmh_mean": 14.72,
+          "peak_congestion_min_speed_mae_kmh": 26.61,
+          "onset_err_fixed_ff_min_median": -157.5,
+          "onset_abs_err_fixed_ff_min_median": 157.5,
+          "onset_err_p95_min_median": -157.5,
+          "onset_abs_err_p95_min_median": 157.5,
+          "norm_flow_spearman_median": 0.8839,
           "norm_flow_spearman_iqr": [
-            0.6064,
-            0.8998
+            0.6023,
+            0.8968
           ],
-          "norm_flow_pearson_median": 0.9581,
-          "speed_spearman_median": 0.0179,
+          "norm_flow_pearson_median": 0.9598,
+          "speed_spearman_median": 0.0788,
           "n_stations_with_valid_flow_corr": 23,
           "n_stations_with_valid_speed_corr": 5,
           "corridor_direction_flow_shares": {
@@ -1061,19 +1061,19 @@
               "S": 0.4894
             },
             "simulated_mean_flow_share": {
-              "N": 0.4747,
-              "S": 0.5253
+              "N": 0.4752,
+              "S": 0.5248
             },
-            "direction_flow_share_mae": 0.0359
+            "direction_flow_share_mae": 0.0354
           },
           "congested_station_cls": {
-            "tp": 3,
+            "tp": 4,
             "fp": 1,
-            "fn": 4,
+            "fn": 3,
             "tn": 15,
-            "precision": 0.75,
-            "recall": 0.4286,
-            "f1": 0.5455
+            "precision": 0.8,
+            "recall": 0.5714,
+            "f1": 0.6667
           }
         },
         "S2_per_station": [
@@ -1093,9 +1093,9 @@
             "min_speed_sim_kmh": 106.66,
             "min_speed_err_kmh": 8.49,
             "mean_flow_obs_vph": 690.5,
-            "mean_flow_sim_vph": 645.8,
+            "mean_flow_sim_vph": 644.3,
             "mean_flow_obs_vph_lane": 345.2,
-            "mean_flow_sim_vph_lane": 215.3,
+            "mean_flow_sim_vph_lane": 214.8,
             "onset_obs_min": null,
             "onset_sim_fixed_ff_min": null,
             "onset_err_fixed_ff_min": null,
@@ -1106,8 +1106,8 @@
             "sim_congested_p95": false,
             "speed_spearman": null,
             "speed_pearson": null,
-            "norm_flow_spearman": 0.9436,
-            "norm_flow_pearson": 0.9816
+            "norm_flow_spearman": 0.945,
+            "norm_flow_pearson": 0.9817
           },
           {
             "detector": "N3-406287",
@@ -1125,9 +1125,9 @@
             "min_speed_sim_kmh": 105.6,
             "min_speed_err_kmh": 24.01,
             "mean_flow_obs_vph": 1565.0,
-            "mean_flow_sim_vph": 1388.2,
+            "mean_flow_sim_vph": 1393.2,
             "mean_flow_obs_vph_lane": 782.5,
-            "mean_flow_sim_vph_lane": 462.7,
+            "mean_flow_sim_vph_lane": 464.4,
             "onset_obs_min": null,
             "onset_sim_fixed_ff_min": null,
             "onset_err_fixed_ff_min": null,
@@ -1138,8 +1138,8 @@
             "sim_congested_p95": false,
             "speed_spearman": null,
             "speed_pearson": null,
-            "norm_flow_spearman": 0.9148,
-            "norm_flow_pearson": 0.9821
+            "norm_flow_spearman": 0.9157,
+            "norm_flow_pearson": 0.9813
           },
           {
             "detector": "N4-406553",
@@ -1157,9 +1157,9 @@
             "min_speed_sim_kmh": 101.01,
             "min_speed_err_kmh": 10.89,
             "mean_flow_obs_vph": 1607.3,
-            "mean_flow_sim_vph": 2430.7,
+            "mean_flow_sim_vph": 2424.7,
             "mean_flow_obs_vph_lane": 535.8,
-            "mean_flow_sim_vph_lane": 810.2,
+            "mean_flow_sim_vph_lane": 808.2,
             "onset_obs_min": null,
             "onset_sim_fixed_ff_min": null,
             "onset_err_fixed_ff_min": null,
@@ -1170,8 +1170,8 @@
             "sim_congested_p95": false,
             "speed_spearman": null,
             "speed_pearson": null,
-            "norm_flow_spearman": 0.7488,
-            "norm_flow_pearson": 0.8386
+            "norm_flow_spearman": 0.781,
+            "norm_flow_pearson": 0.8427
           },
           {
             "detector": "N5-406554",
@@ -1189,9 +1189,9 @@
             "min_speed_sim_kmh": 106.66,
             "min_speed_err_kmh": 17.99,
             "mean_flow_obs_vph": 1602.9,
-            "mean_flow_sim_vph": 1406.8,
+            "mean_flow_sim_vph": 1410.8,
             "mean_flow_obs_vph_lane": 534.3,
-            "mean_flow_sim_vph_lane": 468.9,
+            "mean_flow_sim_vph_lane": 470.3,
             "onset_obs_min": null,
             "onset_sim_fixed_ff_min": null,
             "onset_err_fixed_ff_min": null,
@@ -1202,8 +1202,8 @@
             "sim_congested_p95": false,
             "speed_spearman": null,
             "speed_pearson": null,
-            "norm_flow_spearman": 0.9095,
-            "norm_flow_pearson": 0.9826
+            "norm_flow_spearman": 0.9132,
+            "norm_flow_pearson": 0.9834
           },
           {
             "detector": "N6-406557",
@@ -1221,9 +1221,9 @@
             "min_speed_sim_kmh": 102.08,
             "min_speed_err_kmh": 12.28,
             "mean_flow_obs_vph": 1548.3,
-            "mean_flow_sim_vph": 1345.0,
+            "mean_flow_sim_vph": 1345.7,
             "mean_flow_obs_vph_lane": 516.1,
-            "mean_flow_sim_vph_lane": 448.3,
+            "mean_flow_sim_vph_lane": 448.6,
             "onset_obs_min": null,
             "onset_sim_fixed_ff_min": null,
             "onset_err_fixed_ff_min": null,
@@ -1234,8 +1234,8 @@
             "sim_congested_p95": false,
             "speed_spearman": null,
             "speed_pearson": null,
-            "norm_flow_spearman": 0.9024,
-            "norm_flow_pearson": 0.9772
+            "norm_flow_spearman": 0.9043,
+            "norm_flow_pearson": 0.9797
           },
           {
             "detector": "N7-406562",
@@ -1253,9 +1253,9 @@
             "min_speed_sim_kmh": 106.56,
             "min_speed_err_kmh": 18.05,
             "mean_flow_obs_vph": 2238.3,
-            "mean_flow_sim_vph": 1710.5,
+            "mean_flow_sim_vph": 1703.8,
             "mean_flow_obs_vph_lane": 746.1,
-            "mean_flow_sim_vph_lane": 570.2,
+            "mean_flow_sim_vph_lane": 567.9,
             "onset_obs_min": null,
             "onset_sim_fixed_ff_min": null,
             "onset_err_fixed_ff_min": null,
@@ -1266,8 +1266,8 @@
             "sim_congested_p95": false,
             "speed_spearman": null,
             "speed_pearson": null,
-            "norm_flow_spearman": 0.8238,
-            "norm_flow_pearson": 0.8806
+            "norm_flow_spearman": 0.8228,
+            "norm_flow_pearson": 0.8805
           },
           {
             "detector": "N8-401598",
@@ -1285,9 +1285,9 @@
             "min_speed_sim_kmh": 105.8,
             "min_speed_err_kmh": 39.5,
             "mean_flow_obs_vph": 1761.2,
-            "mean_flow_sim_vph": 1560.9,
+            "mean_flow_sim_vph": 1574.0,
             "mean_flow_obs_vph_lane": 587.1,
-            "mean_flow_sim_vph_lane": 520.3,
+            "mean_flow_sim_vph_lane": 524.7,
             "onset_obs_min": 460.0,
             "onset_sim_fixed_ff_min": null,
             "onset_err_fixed_ff_min": null,
@@ -1298,8 +1298,8 @@
             "sim_congested_p95": false,
             "speed_spearman": null,
             "speed_pearson": null,
-            "norm_flow_spearman": 0.9015,
-            "norm_flow_pearson": 0.9777
+            "norm_flow_spearman": 0.8978,
+            "norm_flow_pearson": 0.9794
           },
           {
             "detector": "N9-401602",
@@ -1317,9 +1317,9 @@
             "min_speed_sim_kmh": 106.66,
             "min_speed_err_kmh": 33.76,
             "mean_flow_obs_vph": 2055.2,
-            "mean_flow_sim_vph": 1898.2,
+            "mean_flow_sim_vph": 1912.2,
             "mean_flow_obs_vph_lane": 685.1,
-            "mean_flow_sim_vph_lane": 632.7,
+            "mean_flow_sim_vph_lane": 637.4,
             "onset_obs_min": null,
             "onset_sim_fixed_ff_min": null,
             "onset_err_fixed_ff_min": null,
@@ -1330,8 +1330,8 @@
             "sim_congested_p95": false,
             "speed_spearman": null,
             "speed_pearson": null,
-            "norm_flow_spearman": 0.8898,
-            "norm_flow_pearson": 0.9781
+            "norm_flow_spearman": 0.8957,
+            "norm_flow_pearson": 0.9809
           },
           {
             "detector": "N10-402129",
@@ -1349,9 +1349,9 @@
             "min_speed_sim_kmh": 101.32,
             "min_speed_err_kmh": 45.15,
             "mean_flow_obs_vph": 2248.2,
-            "mean_flow_sim_vph": 2135.9,
+            "mean_flow_sim_vph": 2142.3,
             "mean_flow_obs_vph_lane": 749.4,
-            "mean_flow_sim_vph_lane": 712.0,
+            "mean_flow_sim_vph_lane": 714.1,
             "onset_obs_min": 470.0,
             "onset_sim_fixed_ff_min": null,
             "onset_err_fixed_ff_min": null,
@@ -1362,8 +1362,8 @@
             "sim_congested_p95": false,
             "speed_spearman": null,
             "speed_pearson": null,
-            "norm_flow_spearman": 0.8774,
-            "norm_flow_pearson": 0.9685
+            "norm_flow_spearman": 0.8839,
+            "norm_flow_pearson": 0.9723
           },
           {
             "detector": "N11-409674",
@@ -1381,9 +1381,9 @@
             "min_speed_sim_kmh": 106.66,
             "min_speed_err_kmh": 30.06,
             "mean_flow_obs_vph": 1943.0,
-            "mean_flow_sim_vph": 1867.3,
+            "mean_flow_sim_vph": 1870.9,
             "mean_flow_obs_vph_lane": 647.7,
-            "mean_flow_sim_vph_lane": 622.4,
+            "mean_flow_sim_vph_lane": 623.6,
             "onset_obs_min": null,
             "onset_sim_fixed_ff_min": null,
             "onset_err_fixed_ff_min": null,
@@ -1394,8 +1394,8 @@
             "sim_congested_p95": false,
             "speed_spearman": null,
             "speed_pearson": null,
-            "norm_flow_spearman": 0.89,
-            "norm_flow_pearson": 0.9625
+            "norm_flow_spearman": 0.8934,
+            "norm_flow_pearson": 0.9651
           },
           {
             "detector": "N12-409673",
@@ -1413,9 +1413,9 @@
             "min_speed_sim_kmh": 104.46,
             "min_speed_err_kmh": 22.54,
             "mean_flow_obs_vph": 2117.8,
-            "mean_flow_sim_vph": 2501.6,
+            "mean_flow_sim_vph": 2515.9,
             "mean_flow_obs_vph_lane": 705.9,
-            "mean_flow_sim_vph_lane": 833.9,
+            "mean_flow_sim_vph_lane": 838.6,
             "onset_obs_min": null,
             "onset_sim_fixed_ff_min": null,
             "onset_err_fixed_ff_min": null,
@@ -1426,8 +1426,8 @@
             "sim_congested_p95": false,
             "speed_spearman": null,
             "speed_pearson": null,
-            "norm_flow_spearman": 0.7174,
-            "norm_flow_pearson": 0.805
+            "norm_flow_spearman": 0.7006,
+            "norm_flow_pearson": 0.7938
           },
           {
             "detector": "N13-409668",
@@ -1445,9 +1445,9 @@
             "min_speed_sim_kmh": 100.51,
             "min_speed_err_kmh": 89.24,
             "mean_flow_obs_vph": 1330.5,
-            "mean_flow_sim_vph": 1725.8,
+            "mean_flow_sim_vph": 1748.1,
             "mean_flow_obs_vph_lane": 443.5,
-            "mean_flow_sim_vph_lane": 575.3,
+            "mean_flow_sim_vph_lane": 582.7,
             "onset_obs_min": 45.0,
             "onset_sim_fixed_ff_min": null,
             "onset_err_fixed_ff_min": null,
@@ -1458,8 +1458,8 @@
             "sim_congested_p95": false,
             "speed_spearman": null,
             "speed_pearson": null,
-            "norm_flow_spearman": 0.5195,
-            "norm_flow_pearson": 0.5128
+            "norm_flow_spearman": 0.5283,
+            "norm_flow_pearson": 0.5006
           },
           {
             "detector": "S2-416620",
@@ -1471,15 +1471,15 @@
             "n_aligned_5min_bins": 144,
             "v_free_routine_kmh": 103.32,
             "thr_fixed_ff_kmh": 77.49,
-            "speed_rmse_kmh": 25.75,
-            "speed_mae_kmh": 16.56,
+            "speed_rmse_kmh": 28.75,
+            "speed_mae_kmh": 18.82,
             "min_speed_obs_kmh": 30.09,
-            "min_speed_sim_kmh": 23.1,
-            "min_speed_err_kmh": -6.99,
+            "min_speed_sim_kmh": 32.8,
+            "min_speed_err_kmh": 2.71,
             "mean_flow_obs_vph": 2458.8,
-            "mean_flow_sim_vph": 3018.7,
+            "mean_flow_sim_vph": 3048.4,
             "mean_flow_obs_vph_lane": 819.6,
-            "mean_flow_sim_vph_lane": 1006.2,
+            "mean_flow_sim_vph_lane": 1016.1,
             "onset_obs_min": 385.0,
             "onset_sim_fixed_ff_min": 110.0,
             "onset_err_fixed_ff_min": -275.0,
@@ -1488,10 +1488,10 @@
             "obs_congested": true,
             "sim_congested_fixed_ff": true,
             "sim_congested_p95": true,
-            "speed_spearman": 0.5589,
-            "speed_pearson": 0.6269,
-            "norm_flow_spearman": 0.5983,
-            "norm_flow_pearson": 0.622
+            "speed_spearman": -0.2064,
+            "speed_pearson": -0.1135,
+            "norm_flow_spearman": 0.6054,
+            "norm_flow_pearson": 0.6239
           },
           {
             "detector": "S3-406577",
@@ -1503,15 +1503,15 @@
             "n_aligned_5min_bins": 144,
             "v_free_routine_kmh": 106.46,
             "thr_fixed_ff_kmh": 79.84,
-            "speed_rmse_kmh": 12.48,
-            "speed_mae_kmh": 7.23,
+            "speed_rmse_kmh": 15.83,
+            "speed_mae_kmh": 8.32,
             "min_speed_obs_kmh": 44.9,
-            "min_speed_sim_kmh": 15.04,
-            "min_speed_err_kmh": -29.86,
+            "min_speed_sim_kmh": 14.93,
+            "min_speed_err_kmh": -29.97,
             "mean_flow_obs_vph": 2381.4,
-            "mean_flow_sim_vph": 2929.4,
+            "mean_flow_sim_vph": 2960.1,
             "mean_flow_obs_vph_lane": 793.8,
-            "mean_flow_sim_vph_lane": 976.5,
+            "mean_flow_sim_vph_lane": 986.7,
             "onset_obs_min": 475.0,
             "onset_sim_fixed_ff_min": 485.0,
             "onset_err_fixed_ff_min": 10.0,
@@ -1520,10 +1520,10 @@
             "obs_congested": true,
             "sim_congested_fixed_ff": true,
             "sim_congested_p95": true,
-            "speed_spearman": 0.3937,
-            "speed_pearson": 0.7304,
-            "norm_flow_spearman": 0.5536,
-            "norm_flow_pearson": 0.5826
+            "speed_spearman": 0.5341,
+            "speed_pearson": 0.847,
+            "norm_flow_spearman": 0.5537,
+            "norm_flow_pearson": 0.5887
           },
           {
             "detector": "S4-409712",
@@ -1535,15 +1535,15 @@
             "n_aligned_5min_bins": 144,
             "v_free_routine_kmh": 104.12,
             "thr_fixed_ff_kmh": 78.09,
-            "speed_rmse_kmh": 41.26,
-            "speed_mae_kmh": 24.94,
+            "speed_rmse_kmh": 40.08,
+            "speed_mae_kmh": 24.0,
             "min_speed_obs_kmh": 56.33,
             "min_speed_sim_kmh": 14.05,
             "min_speed_err_kmh": -42.28,
             "mean_flow_obs_vph": 1916.9,
-            "mean_flow_sim_vph": 2592.1,
+            "mean_flow_sim_vph": 2638.2,
             "mean_flow_obs_vph_lane": 639.0,
-            "mean_flow_sim_vph_lane": 864.0,
+            "mean_flow_sim_vph_lane": 879.4,
             "onset_obs_min": 520.0,
             "onset_sim_fixed_ff_min": 325.0,
             "onset_err_fixed_ff_min": -195.0,
@@ -1552,10 +1552,10 @@
             "obs_congested": true,
             "sim_congested_fixed_ff": true,
             "sim_congested_p95": true,
-            "speed_spearman": 0.0179,
-            "speed_pearson": -0.0603,
-            "norm_flow_spearman": 0.4714,
-            "norm_flow_pearson": 0.5083
+            "speed_spearman": 0.189,
+            "speed_pearson": 0.2576,
+            "norm_flow_spearman": 0.4855,
+            "norm_flow_pearson": 0.5158
           },
           {
             "detector": "S5-401766",
@@ -1573,9 +1573,9 @@
             "min_speed_sim_kmh": 102.25,
             "min_speed_err_kmh": 12.61,
             "mean_flow_obs_vph": 1544.4,
-            "mean_flow_sim_vph": 2404.8,
+            "mean_flow_sim_vph": 2454.7,
             "mean_flow_obs_vph_lane": 514.8,
-            "mean_flow_sim_vph_lane": 801.6,
+            "mean_flow_sim_vph_lane": 818.2,
             "onset_obs_min": null,
             "onset_sim_fixed_ff_min": null,
             "onset_err_fixed_ff_min": null,
@@ -1586,8 +1586,8 @@
             "sim_congested_p95": false,
             "speed_spearman": null,
             "speed_pearson": null,
-            "norm_flow_spearman": 0.5231,
-            "norm_flow_pearson": 0.5596
+            "norm_flow_spearman": 0.5632,
+            "norm_flow_pearson": 0.5792
           },
           {
             "detector": "S6-401601",
@@ -1605,9 +1605,9 @@
             "min_speed_sim_kmh": 106.36,
             "min_speed_err_kmh": 16.24,
             "mean_flow_obs_vph": 2169.8,
-            "mean_flow_sim_vph": 2633.3,
+            "mean_flow_sim_vph": 2646.3,
             "mean_flow_obs_vph_lane": 723.2,
-            "mean_flow_sim_vph_lane": 877.8,
+            "mean_flow_sim_vph_lane": 882.1,
             "onset_obs_min": null,
             "onset_sim_fixed_ff_min": null,
             "onset_err_fixed_ff_min": null,
@@ -1618,8 +1618,8 @@
             "sim_congested_p95": false,
             "speed_spearman": null,
             "speed_pearson": null,
-            "norm_flow_spearman": 0.4248,
-            "norm_flow_pearson": 0.4296
+            "norm_flow_spearman": 0.4653,
+            "norm_flow_pearson": 0.4472
           },
           {
             "detector": "S7-401599",
@@ -1631,15 +1631,15 @@
             "n_aligned_5min_bins": 144,
             "v_free_routine_kmh": 104.69,
             "thr_fixed_ff_kmh": 78.52,
-            "speed_rmse_kmh": 39.75,
-            "speed_mae_kmh": 25.06,
+            "speed_rmse_kmh": 44.11,
+            "speed_mae_kmh": 29.23,
             "min_speed_obs_kmh": 75.0,
             "min_speed_sim_kmh": 13.86,
             "min_speed_err_kmh": -61.14,
             "mean_flow_obs_vph": 2387.8,
-            "mean_flow_sim_vph": 2540.2,
+            "mean_flow_sim_vph": 2473.8,
             "mean_flow_obs_vph_lane": 795.9,
-            "mean_flow_sim_vph_lane": 846.7,
+            "mean_flow_sim_vph_lane": 824.6,
             "onset_obs_min": null,
             "onset_sim_fixed_ff_min": 80.0,
             "onset_err_fixed_ff_min": null,
@@ -1648,10 +1648,10 @@
             "obs_congested": false,
             "sim_congested_fixed_ff": true,
             "sim_congested_p95": true,
-            "speed_spearman": -0.1804,
-            "speed_pearson": -0.2034,
-            "norm_flow_spearman": 0.6145,
-            "norm_flow_pearson": 0.6351
+            "speed_spearman": 0.0788,
+            "speed_pearson": 0.1511,
+            "norm_flow_spearman": 0.5992,
+            "norm_flow_pearson": 0.5957
           },
           {
             "detector": "S8-402126",
@@ -1663,27 +1663,27 @@
             "n_aligned_5min_bins": 144,
             "v_free_routine_kmh": 104.45,
             "thr_fixed_ff_kmh": 78.34,
-            "speed_rmse_kmh": 17.83,
-            "speed_mae_kmh": 10.98,
+            "speed_rmse_kmh": 34.9,
+            "speed_mae_kmh": 20.76,
             "min_speed_obs_kmh": 39.91,
-            "min_speed_sim_kmh": 38.42,
-            "min_speed_err_kmh": -1.49,
+            "min_speed_sim_kmh": 14.22,
+            "min_speed_err_kmh": -25.69,
             "mean_flow_obs_vph": 1913.6,
-            "mean_flow_sim_vph": 1940.4,
+            "mean_flow_sim_vph": 1866.5,
             "mean_flow_obs_vph_lane": 637.9,
-            "mean_flow_sim_vph_lane": 646.8,
+            "mean_flow_sim_vph_lane": 622.2,
             "onset_obs_min": 475.0,
-            "onset_sim_fixed_ff_min": null,
-            "onset_err_fixed_ff_min": null,
-            "onset_sim_p95_min": null,
-            "onset_err_p95_min": null,
+            "onset_sim_fixed_ff_min": 355.0,
+            "onset_err_fixed_ff_min": -120.0,
+            "onset_sim_p95_min": 355.0,
+            "onset_err_p95_min": -120.0,
             "obs_congested": true,
-            "sim_congested_fixed_ff": false,
-            "sim_congested_p95": false,
-            "speed_spearman": -0.034,
-            "speed_pearson": -0.0517,
-            "norm_flow_spearman": 0.7302,
-            "norm_flow_pearson": 0.7942
+            "sim_congested_fixed_ff": true,
+            "sim_congested_p95": true,
+            "speed_spearman": 0.0606,
+            "speed_pearson": -0.0805,
+            "norm_flow_spearman": 0.6828,
+            "norm_flow_pearson": 0.7519
           },
           {
             "detector": "S9-409722",
@@ -1701,9 +1701,9 @@
             "min_speed_sim_kmh": 105.03,
             "min_speed_err_kmh": 16.84,
             "mean_flow_obs_vph": 1602.4,
-            "mean_flow_sim_vph": 1495.4,
+            "mean_flow_sim_vph": 1492.6,
             "mean_flow_obs_vph_lane": 534.1,
-            "mean_flow_sim_vph_lane": 498.5,
+            "mean_flow_sim_vph_lane": 497.5,
             "onset_obs_min": null,
             "onset_sim_fixed_ff_min": null,
             "onset_err_fixed_ff_min": null,
@@ -1714,8 +1714,8 @@
             "sim_congested_p95": false,
             "speed_spearman": null,
             "speed_pearson": null,
-            "norm_flow_spearman": 0.9022,
-            "norm_flow_pearson": 0.9581
+            "norm_flow_spearman": 0.9046,
+            "norm_flow_pearson": 0.962
           },
           {
             "detector": "S10-409733",
@@ -1733,9 +1733,9 @@
             "min_speed_sim_kmh": 106.66,
             "min_speed_err_kmh": 22.49,
             "mean_flow_obs_vph": 1574.2,
-            "mean_flow_sim_vph": 1495.4,
+            "mean_flow_sim_vph": 1499.6,
             "mean_flow_obs_vph_lane": 524.8,
-            "mean_flow_sim_vph_lane": 498.5,
+            "mean_flow_sim_vph_lane": 499.9,
             "onset_obs_min": null,
             "onset_sim_fixed_ff_min": null,
             "onset_err_fixed_ff_min": null,
@@ -1746,8 +1746,8 @@
             "sim_congested_p95": false,
             "speed_spearman": null,
             "speed_pearson": null,
-            "norm_flow_spearman": 0.8927,
-            "norm_flow_pearson": 0.9594
+            "norm_flow_spearman": 0.8944,
+            "norm_flow_pearson": 0.9598
           },
           {
             "detector": "S11-409728",
@@ -1765,9 +1765,9 @@
             "min_speed_sim_kmh": 100.87,
             "min_speed_err_kmh": 15.09,
             "mean_flow_obs_vph": 1104.1,
-            "mean_flow_sim_vph": 1040.6,
+            "mean_flow_sim_vph": 1039.3,
             "mean_flow_obs_vph_lane": 368.0,
-            "mean_flow_sim_vph_lane": 346.9,
+            "mean_flow_sim_vph_lane": 346.4,
             "onset_obs_min": null,
             "onset_sim_fixed_ff_min": null,
             "onset_err_fixed_ff_min": null,
@@ -1778,8 +1778,8 @@
             "sim_congested_p95": false,
             "speed_spearman": null,
             "speed_pearson": null,
-            "norm_flow_spearman": 0.882,
-            "norm_flow_pearson": 0.9846
+            "norm_flow_spearman": 0.8931,
+            "norm_flow_pearson": 0.9858
           },
           {
             "detector": "S12-410545",
@@ -1797,9 +1797,9 @@
             "min_speed_sim_kmh": 105.53,
             "min_speed_err_kmh": 15.08,
             "mean_flow_obs_vph": 793.6,
-            "mean_flow_sim_vph": 727.1,
+            "mean_flow_sim_vph": 725.9,
             "mean_flow_obs_vph_lane": 396.8,
-            "mean_flow_sim_vph_lane": 363.6,
+            "mean_flow_sim_vph_lane": 362.9,
             "onset_obs_min": null,
             "onset_sim_fixed_ff_min": null,
             "onset_err_fixed_ff_min": null,
@@ -1810,12 +1810,12 @@
             "sim_congested_p95": false,
             "speed_spearman": null,
             "speed_pearson": null,
-            "norm_flow_spearman": 0.8981,
-            "norm_flow_pearson": 0.9799
+            "norm_flow_spearman": 0.8939,
+            "norm_flow_pearson": 0.9807
           }
         ],
         "S3_S4_g1": {
-          "S3_arrival_rate": 0.8291,
+          "S3_arrival_rate": 0.8295,
           "S4_arrival_rate": 0.8384,
           "S3_entrapped": 1439.86,
           "S4_entrapped": 1439.86,
@@ -1832,10 +1832,10 @@
           "strategy": "S1",
           "capacity_scale": 0.878579,
           "free_flow_speed_scale": 0.990258,
-          "background_injected_vehicles": 241229.67,
-          "background_arrived_vehicles": 181900.71,
-          "max_mass_conservation_rel_err": 2.6850080323922944e-14,
-          "background_mass_conservation_rel_err": 2.4894656568112282e-14,
+          "background_injected_vehicles": 241101.83,
+          "background_arrived_vehicles": 181772.83,
+          "max_mass_conservation_rel_err": 2.8015089631057656e-14,
+          "background_mass_conservation_rel_err": 2.8015089631057656e-14,
           "fifo_violations_civ": 0,
           "fifo_violations_van": 0,
           "n_matched_stations_evaluated": 18,
@@ -1844,23 +1844,23 @@
           "n_both_congested_fixed_ff": 9,
           "n_sim_congested_p95": 13,
           "n_both_congested_p95": 9,
-          "speed_rmse_kmh_median": 33.41,
+          "speed_rmse_kmh_median": 42.0,
           "speed_rmse_kmh_iqr": [
-            26.65,
-            41.43
+            27.78,
+            56.31
           ],
-          "speed_rmse_kmh_mean": 32.66,
-          "peak_congestion_min_speed_mae_kmh": 34.88,
+          "speed_rmse_kmh_mean": 40.38,
+          "peak_congestion_min_speed_mae_kmh": 48.36,
           "onset_err_fixed_ff_min_median": 125.0,
           "onset_abs_err_fixed_ff_min_median": 145.0,
           "onset_err_p95_min_median": 125.0,
           "onset_abs_err_p95_min_median": 145.0,
-          "norm_flow_spearman_median": 0.2781,
+          "norm_flow_spearman_median": 0.2833,
           "norm_flow_spearman_iqr": [
-            0.1791,
-            0.3711
+            0.1703,
+            0.3729
           ],
-          "norm_flow_pearson_median": 0.1594,
+          "norm_flow_pearson_median": 0.1636,
           "speed_spearman_median": 0.095,
           "n_stations_with_valid_flow_corr": 18,
           "n_stations_with_valid_speed_corr": 13,
@@ -1870,10 +1870,10 @@
               "S": 0.5251
             },
             "simulated_mean_flow_share": {
-              "N": 0.3865,
-              "S": 0.6135
+              "N": 0.3863,
+              "S": 0.6137
             },
-            "direction_flow_share_mae": 0.0884
+            "direction_flow_share_mae": 0.0886
           },
           "congested_station_cls": {
             "tp": 9,
@@ -1891,57 +1891,57 @@
           "strategy": "S2",
           "capacity_scale": 0.878579,
           "free_flow_speed_scale": 0.990258,
-          "background_injected_vehicles": 241229.67,
-          "background_arrived_vehicles": 224149.6,
-          "max_mass_conservation_rel_err": 2.341478424314283e-14,
-          "background_mass_conservation_rel_err": 2.3182614346697632e-14,
+          "background_injected_vehicles": 241101.83,
+          "background_arrived_vehicles": 222807.25,
+          "max_mass_conservation_rel_err": 2.8015089631057656e-14,
+          "background_mass_conservation_rel_err": 2.8015089631057656e-14,
           "fifo_violations_civ": 0,
           "fifo_violations_van": 0,
           "n_matched_stations_evaluated": 18,
           "n_obs_congested_stations": 13,
-          "n_sim_congested_fixed_ff": 3,
-          "n_both_congested_fixed_ff": 3,
-          "n_sim_congested_p95": 3,
-          "n_both_congested_p95": 3,
-          "speed_rmse_kmh_median": 21.84,
+          "n_sim_congested_fixed_ff": 4,
+          "n_both_congested_fixed_ff": 4,
+          "n_sim_congested_p95": 4,
+          "n_both_congested_p95": 4,
+          "speed_rmse_kmh_median": 22.59,
           "speed_rmse_kmh_iqr": [
             10.61,
-            26.54
+            28.52
           ],
-          "speed_rmse_kmh_mean": 19.36,
-          "peak_congestion_min_speed_mae_kmh": 35.74,
-          "onset_err_fixed_ff_min_median": 440.0,
-          "onset_abs_err_fixed_ff_min_median": 440.0,
-          "onset_err_p95_min_median": 440.0,
-          "onset_abs_err_p95_min_median": 440.0,
-          "norm_flow_spearman_median": 0.358,
+          "speed_rmse_kmh_mean": 20.77,
+          "peak_congestion_min_speed_mae_kmh": 36.22,
+          "onset_err_fixed_ff_min_median": 277.5,
+          "onset_abs_err_fixed_ff_min_median": 277.5,
+          "onset_err_p95_min_median": 275.0,
+          "onset_abs_err_p95_min_median": 275.0,
+          "norm_flow_spearman_median": 0.3206,
           "norm_flow_spearman_iqr": [
-            0.2373,
-            0.5428
+            0.2178,
+            0.5402
           ],
-          "norm_flow_pearson_median": 0.3492,
-          "speed_spearman_median": -0.0771,
+          "norm_flow_pearson_median": 0.2308,
+          "speed_spearman_median": 0.0476,
           "n_stations_with_valid_flow_corr": 18,
-          "n_stations_with_valid_speed_corr": 4,
+          "n_stations_with_valid_speed_corr": 5,
           "corridor_direction_flow_shares": {
             "observed_mean_flow_share": {
               "N": 0.4749,
               "S": 0.5251
             },
             "simulated_mean_flow_share": {
-              "N": 0.4942,
-              "S": 0.5058
+              "N": 0.5004,
+              "S": 0.4996
             },
-            "direction_flow_share_mae": 0.0193
+            "direction_flow_share_mae": 0.0255
           },
           "congested_station_cls": {
-            "tp": 3,
+            "tp": 4,
             "fp": 0,
-            "fn": 10,
+            "fn": 9,
             "tn": 5,
             "precision": 1.0,
-            "recall": 0.2308,
-            "f1": 0.375
+            "recall": 0.3077,
+            "f1": 0.4706
           }
         },
         "S2_per_station": [
@@ -1961,9 +1961,9 @@
             "min_speed_sim_kmh": 103.02,
             "min_speed_err_kmh": 24.97,
             "mean_flow_obs_vph": 4939.0,
-            "mean_flow_sim_vph": 5321.8,
+            "mean_flow_sim_vph": 5323.9,
             "mean_flow_obs_vph_lane": 1234.8,
-            "mean_flow_sim_vph_lane": 1064.4,
+            "mean_flow_sim_vph_lane": 1064.8,
             "onset_obs_min": null,
             "onset_sim_fixed_ff_min": null,
             "onset_err_fixed_ff_min": null,
@@ -1974,8 +1974,8 @@
             "sim_congested_p95": false,
             "speed_spearman": null,
             "speed_pearson": null,
-            "norm_flow_spearman": 0.6473,
-            "norm_flow_pearson": 0.6619
+            "norm_flow_spearman": 0.6377,
+            "norm_flow_pearson": 0.6665
           },
           {
             "detector": "L2N",
@@ -1993,9 +1993,9 @@
             "min_speed_sim_kmh": 102.8,
             "min_speed_err_kmh": 17.34,
             "mean_flow_obs_vph": 4552.6,
-            "mean_flow_sim_vph": 4900.8,
+            "mean_flow_sim_vph": 4899.4,
             "mean_flow_obs_vph_lane": 1138.1,
-            "mean_flow_sim_vph_lane": 980.2,
+            "mean_flow_sim_vph_lane": 979.9,
             "onset_obs_min": null,
             "onset_sim_fixed_ff_min": null,
             "onset_err_fixed_ff_min": null,
@@ -2006,8 +2006,8 @@
             "sim_congested_p95": false,
             "speed_spearman": null,
             "speed_pearson": null,
-            "norm_flow_spearman": 0.6044,
-            "norm_flow_pearson": 0.6194
+            "norm_flow_spearman": 0.6163,
+            "norm_flow_pearson": 0.647
           },
           {
             "detector": "L3N",
@@ -2025,9 +2025,9 @@
             "min_speed_sim_kmh": 96.77,
             "min_speed_err_kmh": 29.66,
             "mean_flow_obs_vph": 7039.3,
-            "mean_flow_sim_vph": 7540.1,
+            "mean_flow_sim_vph": 7553.6,
             "mean_flow_obs_vph_lane": 1173.2,
-            "mean_flow_sim_vph_lane": 1077.2,
+            "mean_flow_sim_vph_lane": 1079.1,
             "onset_obs_min": null,
             "onset_sim_fixed_ff_min": null,
             "onset_err_fixed_ff_min": null,
@@ -2038,8 +2038,8 @@
             "sim_congested_p95": false,
             "speed_spearman": null,
             "speed_pearson": null,
-            "norm_flow_spearman": 0.531,
-            "norm_flow_pearson": 0.5717
+            "norm_flow_spearman": 0.5632,
+            "norm_flow_pearson": 0.5835
           },
           {
             "detector": "L4N",
@@ -2057,9 +2057,9 @@
             "min_speed_sim_kmh": 103.68,
             "min_speed_err_kmh": 21.44,
             "mean_flow_obs_vph": 6875.5,
-            "mean_flow_sim_vph": 7168.6,
+            "mean_flow_sim_vph": 7157.6,
             "mean_flow_obs_vph_lane": 1375.1,
-            "mean_flow_sim_vph_lane": 1024.1,
+            "mean_flow_sim_vph_lane": 1022.5,
             "onset_obs_min": null,
             "onset_sim_fixed_ff_min": null,
             "onset_err_fixed_ff_min": null,
@@ -2070,8 +2070,8 @@
             "sim_congested_p95": false,
             "speed_spearman": null,
             "speed_pearson": null,
-            "norm_flow_spearman": 0.5468,
-            "norm_flow_pearson": 0.426
+            "norm_flow_spearman": 0.5859,
+            "norm_flow_pearson": 0.4395
           },
           {
             "detector": "L5N",
@@ -2089,9 +2089,9 @@
             "min_speed_sim_kmh": 106.36,
             "min_speed_err_kmh": 51.0,
             "mean_flow_obs_vph": 5538.9,
-            "mean_flow_sim_vph": 6082.2,
+            "mean_flow_sim_vph": 6035.2,
             "mean_flow_obs_vph_lane": 1107.8,
-            "mean_flow_sim_vph_lane": 1013.7,
+            "mean_flow_sim_vph_lane": 1005.9,
             "onset_obs_min": 115.0,
             "onset_sim_fixed_ff_min": null,
             "onset_err_fixed_ff_min": null,
@@ -2102,8 +2102,8 @@
             "sim_congested_p95": false,
             "speed_spearman": null,
             "speed_pearson": null,
-            "norm_flow_spearman": 0.5666,
-            "norm_flow_pearson": 0.4799
+            "norm_flow_spearman": 0.5867,
+            "norm_flow_pearson": 0.508
           },
           {
             "detector": "L6N",
@@ -2115,15 +2115,15 @@
             "n_aligned_5min_bins": 144,
             "v_free_routine_kmh": 98.81,
             "thr_fixed_ff_kmh": 74.11,
-            "speed_rmse_kmh": 37.06,
-            "speed_mae_kmh": 30.86,
+            "speed_rmse_kmh": 36.67,
+            "speed_mae_kmh": 30.62,
             "min_speed_obs_kmh": 43.94,
-            "min_speed_sim_kmh": 68.12,
-            "min_speed_err_kmh": 24.18,
+            "min_speed_sim_kmh": 45.73,
+            "min_speed_err_kmh": 1.79,
             "mean_flow_obs_vph": 5888.4,
-            "mean_flow_sim_vph": 6786.1,
+            "mean_flow_sim_vph": 6781.5,
             "mean_flow_obs_vph_lane": 1177.7,
-            "mean_flow_sim_vph_lane": 1131.0,
+            "mean_flow_sim_vph_lane": 1130.2,
             "onset_obs_min": 95.0,
             "onset_sim_fixed_ff_min": null,
             "onset_err_fixed_ff_min": null,
@@ -2132,10 +2132,10 @@
             "obs_congested": true,
             "sim_congested_fixed_ff": false,
             "sim_congested_p95": false,
-            "speed_spearman": -0.0107,
-            "speed_pearson": 0.0467,
-            "norm_flow_spearman": 0.1777,
-            "norm_flow_pearson": 0.1693
+            "speed_spearman": 0.1503,
+            "speed_pearson": 0.1327,
+            "norm_flow_spearman": 0.2007,
+            "norm_flow_pearson": 0.1771
           },
           {
             "detector": "L7N",
@@ -2153,9 +2153,9 @@
             "min_speed_sim_kmh": 103.95,
             "min_speed_err_kmh": 45.85,
             "mean_flow_obs_vph": 5564.7,
-            "mean_flow_sim_vph": 6335.0,
+            "mean_flow_sim_vph": 6340.2,
             "mean_flow_obs_vph_lane": 1112.9,
-            "mean_flow_sim_vph_lane": 1055.8,
+            "mean_flow_sim_vph_lane": 1056.7,
             "onset_obs_min": 235.0,
             "onset_sim_fixed_ff_min": null,
             "onset_err_fixed_ff_min": null,
@@ -2166,8 +2166,8 @@
             "sim_congested_p95": false,
             "speed_spearman": null,
             "speed_pearson": null,
-            "norm_flow_spearman": 0.3303,
-            "norm_flow_pearson": 0.4
+            "norm_flow_spearman": 0.3304,
+            "norm_flow_pearson": 0.4083
           },
           {
             "detector": "L8N",
@@ -2179,27 +2179,27 @@
             "n_aligned_5min_bins": 144,
             "v_free_routine_kmh": 96.64,
             "thr_fixed_ff_kmh": 72.48,
-            "speed_rmse_kmh": 32.95,
-            "speed_mae_kmh": 30.62,
+            "speed_rmse_kmh": 36.19,
+            "speed_mae_kmh": 32.97,
             "min_speed_obs_kmh": 58.9,
-            "min_speed_sim_kmh": 33.35,
-            "min_speed_err_kmh": -25.55,
+            "min_speed_sim_kmh": 15.04,
+            "min_speed_err_kmh": -43.86,
             "mean_flow_obs_vph": 7153.3,
-            "mean_flow_sim_vph": 8319.3,
+            "mean_flow_sim_vph": 8573.4,
             "mean_flow_obs_vph_lane": 1430.7,
-            "mean_flow_sim_vph_lane": 1386.6,
+            "mean_flow_sim_vph_lane": 1428.9,
             "onset_obs_min": 220.0,
-            "onset_sim_fixed_ff_min": 165.0,
-            "onset_err_fixed_ff_min": -55.0,
-            "onset_sim_p95_min": 165.0,
-            "onset_err_p95_min": -55.0,
+            "onset_sim_fixed_ff_min": 210.0,
+            "onset_err_fixed_ff_min": -10.0,
+            "onset_sim_p95_min": 210.0,
+            "onset_err_p95_min": -10.0,
             "obs_congested": true,
             "sim_congested_fixed_ff": true,
             "sim_congested_p95": true,
-            "speed_spearman": 0.4503,
-            "speed_pearson": 0.4372,
-            "norm_flow_spearman": 0.2415,
-            "norm_flow_pearson": 0.3317
+            "speed_spearman": 0.4224,
+            "speed_pearson": 0.3482,
+            "norm_flow_spearman": 0.2157,
+            "norm_flow_pearson": 0.286
           },
           {
             "detector": "L9N",
@@ -2217,9 +2217,9 @@
             "min_speed_sim_kmh": 106.95,
             "min_speed_err_kmh": 44.51,
             "mean_flow_obs_vph": 7249.3,
-            "mean_flow_sim_vph": 8451.4,
+            "mean_flow_sim_vph": 8517.0,
             "mean_flow_obs_vph_lane": 1449.9,
-            "mean_flow_sim_vph_lane": 1207.3,
+            "mean_flow_sim_vph_lane": 1216.7,
             "onset_obs_min": 460.0,
             "onset_sim_fixed_ff_min": null,
             "onset_err_fixed_ff_min": null,
@@ -2230,8 +2230,8 @@
             "sim_congested_p95": false,
             "speed_spearman": null,
             "speed_pearson": null,
-            "norm_flow_spearman": 0.0525,
-            "norm_flow_pearson": 0.2014
+            "norm_flow_spearman": -0.1244,
+            "norm_flow_pearson": 0.1318
           },
           {
             "detector": "L1S",
@@ -2249,9 +2249,9 @@
             "min_speed_sim_kmh": 101.94,
             "min_speed_err_kmh": 5.54,
             "mean_flow_obs_vph": 6213.2,
-            "mean_flow_sim_vph": 5515.2,
+            "mean_flow_sim_vph": 5163.3,
             "mean_flow_obs_vph_lane": 1035.5,
-            "mean_flow_sim_vph_lane": 787.9,
+            "mean_flow_sim_vph_lane": 737.6,
             "onset_obs_min": null,
             "onset_sim_fixed_ff_min": null,
             "onset_err_fixed_ff_min": null,
@@ -2262,8 +2262,8 @@
             "sim_congested_p95": false,
             "speed_spearman": null,
             "speed_pearson": null,
-            "norm_flow_spearman": 0.3472,
-            "norm_flow_pearson": 0.3667
+            "norm_flow_spearman": 0.2241,
+            "norm_flow_pearson": 0.0197
           },
           {
             "detector": "L2S",
@@ -2275,27 +2275,27 @@
             "n_aligned_5min_bins": 144,
             "v_free_routine_kmh": 104.49,
             "thr_fixed_ff_kmh": 78.37,
-            "speed_rmse_kmh": 23.29,
-            "speed_mae_kmh": 12.9,
+            "speed_rmse_kmh": 34.63,
+            "speed_mae_kmh": 18.89,
             "min_speed_obs_kmh": 56.33,
-            "min_speed_sim_kmh": 30.66,
-            "min_speed_err_kmh": -25.67,
+            "min_speed_sim_kmh": 13.08,
+            "min_speed_err_kmh": -43.25,
             "mean_flow_obs_vph": 6776.4,
-            "mean_flow_sim_vph": 6674.7,
+            "mean_flow_sim_vph": 6368.9,
             "mean_flow_obs_vph_lane": 1355.3,
-            "mean_flow_sim_vph_lane": 1112.5,
+            "mean_flow_sim_vph_lane": 1061.5,
             "onset_obs_min": 75.0,
-            "onset_sim_fixed_ff_min": 670.0,
-            "onset_err_fixed_ff_min": 595.0,
-            "onset_sim_p95_min": 670.0,
-            "onset_err_p95_min": 595.0,
+            "onset_sim_fixed_ff_min": 625.0,
+            "onset_err_fixed_ff_min": 550.0,
+            "onset_sim_p95_min": 625.0,
+            "onset_err_p95_min": 550.0,
             "obs_congested": true,
             "sim_congested_fixed_ff": true,
             "sim_congested_p95": true,
-            "speed_spearman": -0.3821,
-            "speed_pearson": -0.2972,
-            "norm_flow_spearman": 0.6019,
-            "norm_flow_pearson": 0.5339
+            "speed_spearman": -0.4303,
+            "speed_pearson": -0.3475,
+            "norm_flow_spearman": 0.3267,
+            "norm_flow_pearson": 0.2076
           },
           {
             "detector": "L3S",
@@ -2307,27 +2307,27 @@
             "n_aligned_5min_bins": 144,
             "v_free_routine_kmh": 103.28,
             "thr_fixed_ff_kmh": 77.46,
-            "speed_rmse_kmh": 27.47,
-            "speed_mae_kmh": 20.76,
+            "speed_rmse_kmh": 31.37,
+            "speed_mae_kmh": 22.53,
             "min_speed_obs_kmh": 63.41,
-            "min_speed_sim_kmh": 33.42,
-            "min_speed_err_kmh": -29.99,
+            "min_speed_sim_kmh": 14.26,
+            "min_speed_err_kmh": -49.15,
             "mean_flow_obs_vph": 7289.6,
-            "mean_flow_sim_vph": 7259.1,
+            "mean_flow_sim_vph": 6919.7,
             "mean_flow_obs_vph_lane": 1457.9,
-            "mean_flow_sim_vph_lane": 1037.0,
+            "mean_flow_sim_vph_lane": 988.5,
             "onset_obs_min": 225.0,
-            "onset_sim_fixed_ff_min": 665.0,
-            "onset_err_fixed_ff_min": 440.0,
-            "onset_sim_p95_min": 665.0,
-            "onset_err_p95_min": 440.0,
+            "onset_sim_fixed_ff_min": 640.0,
+            "onset_err_fixed_ff_min": 415.0,
+            "onset_sim_p95_min": 640.0,
+            "onset_err_p95_min": 415.0,
             "obs_congested": true,
             "sim_congested_fixed_ff": true,
             "sim_congested_p95": true,
-            "speed_spearman": -0.1435,
-            "speed_pearson": -0.1067,
-            "norm_flow_spearman": 0.4519,
-            "norm_flow_pearson": 0.4496
+            "speed_spearman": 0.0476,
+            "speed_pearson": 0.1035,
+            "norm_flow_spearman": 0.244,
+            "norm_flow_pearson": 0.2421
           },
           {
             "detector": "L4S",
@@ -2339,27 +2339,27 @@
             "n_aligned_5min_bins": 144,
             "v_free_routine_kmh": 102.76,
             "thr_fixed_ff_kmh": 77.07,
-            "speed_rmse_kmh": 20.8,
-            "speed_mae_kmh": 17.17,
+            "speed_rmse_kmh": 28.0,
+            "speed_mae_kmh": 20.95,
             "min_speed_obs_kmh": 48.6,
-            "min_speed_sim_kmh": 106.95,
-            "min_speed_err_kmh": 58.35,
+            "min_speed_sim_kmh": 14.26,
+            "min_speed_err_kmh": -34.34,
             "mean_flow_obs_vph": 7320.3,
-            "mean_flow_sim_vph": 6870.8,
+            "mean_flow_sim_vph": 6608.3,
             "mean_flow_obs_vph_lane": 1220.1,
-            "mean_flow_sim_vph_lane": 981.5,
+            "mean_flow_sim_vph_lane": 944.0,
             "onset_obs_min": 540.0,
-            "onset_sim_fixed_ff_min": null,
-            "onset_err_fixed_ff_min": null,
-            "onset_sim_p95_min": null,
-            "onset_err_p95_min": null,
+            "onset_sim_fixed_ff_min": 680.0,
+            "onset_err_fixed_ff_min": 140.0,
+            "onset_sim_p95_min": 675.0,
+            "onset_err_p95_min": 135.0,
             "obs_congested": true,
-            "sim_congested_fixed_ff": false,
-            "sim_congested_p95": false,
-            "speed_spearman": null,
-            "speed_pearson": null,
-            "norm_flow_spearman": -0.0848,
-            "norm_flow_pearson": 0.1327
+            "sim_congested_fixed_ff": true,
+            "sim_congested_p95": true,
+            "speed_spearman": -0.065,
+            "speed_pearson": -0.105,
+            "norm_flow_spearman": 0.0299,
+            "norm_flow_pearson": 0.2194
           },
           {
             "detector": "L5S",
@@ -2377,9 +2377,9 @@
             "min_speed_sim_kmh": 105.34,
             "min_speed_err_kmh": 29.54,
             "mean_flow_obs_vph": 6000.7,
-            "mean_flow_sim_vph": 5917.2,
+            "mean_flow_sim_vph": 5916.2,
             "mean_flow_obs_vph_lane": 1200.1,
-            "mean_flow_sim_vph_lane": 986.2,
+            "mean_flow_sim_vph_lane": 986.0,
             "onset_obs_min": 190.0,
             "onset_sim_fixed_ff_min": null,
             "onset_err_fixed_ff_min": null,
@@ -2390,8 +2390,8 @@
             "sim_congested_p95": false,
             "speed_spearman": null,
             "speed_pearson": null,
-            "norm_flow_spearman": 0.3315,
-            "norm_flow_pearson": 0.1824
+            "norm_flow_spearman": 0.3145,
+            "norm_flow_pearson": 0.1854
           },
           {
             "detector": "L6S",
@@ -2409,9 +2409,9 @@
             "min_speed_sim_kmh": 104.33,
             "min_speed_err_kmh": 58.95,
             "mean_flow_obs_vph": 5994.2,
-            "mean_flow_sim_vph": 6545.8,
+            "mean_flow_sim_vph": 6539.9,
             "mean_flow_obs_vph_lane": 1198.9,
-            "mean_flow_sim_vph_lane": 1091.0,
+            "mean_flow_sim_vph_lane": 1090.0,
             "onset_obs_min": 40.0,
             "onset_sim_fixed_ff_min": null,
             "onset_err_fixed_ff_min": null,
@@ -2422,8 +2422,8 @@
             "sim_congested_p95": false,
             "speed_spearman": null,
             "speed_pearson": null,
-            "norm_flow_spearman": 0.3689,
-            "norm_flow_pearson": 0.1976
+            "norm_flow_spearman": 0.3777,
+            "norm_flow_pearson": 0.2033
           },
           {
             "detector": "L7S",
@@ -2441,9 +2441,9 @@
             "min_speed_sim_kmh": 105.44,
             "min_speed_err_kmh": 57.48,
             "mean_flow_obs_vph": 6965.8,
-            "mean_flow_sim_vph": 7874.7,
+            "mean_flow_sim_vph": 7878.1,
             "mean_flow_obs_vph_lane": 1393.1,
-            "mean_flow_sim_vph_lane": 984.3,
+            "mean_flow_sim_vph_lane": 984.8,
             "onset_obs_min": 25.0,
             "onset_sim_fixed_ff_min": null,
             "onset_err_fixed_ff_min": null,
@@ -2454,8 +2454,8 @@
             "sim_congested_p95": false,
             "speed_spearman": null,
             "speed_pearson": null,
-            "norm_flow_spearman": 0.4842,
-            "norm_flow_pearson": 0.3173
+            "norm_flow_spearman": 0.4711,
+            "norm_flow_pearson": 0.3214
           },
           {
             "detector": "L8S",
@@ -2473,9 +2473,9 @@
             "min_speed_sim_kmh": 103.57,
             "min_speed_err_kmh": 37.75,
             "mean_flow_obs_vph": 6899.8,
-            "mean_flow_sim_vph": 7702.9,
+            "mean_flow_sim_vph": 7722.6,
             "mean_flow_obs_vph_lane": 1380.0,
-            "mean_flow_sim_vph_lane": 1283.8,
+            "mean_flow_sim_vph_lane": 1287.1,
             "onset_obs_min": 50.0,
             "onset_sim_fixed_ff_min": null,
             "onset_err_fixed_ff_min": null,
@@ -2486,8 +2486,8 @@
             "sim_congested_p95": false,
             "speed_spearman": null,
             "speed_pearson": null,
-            "norm_flow_spearman": 0.2359,
-            "norm_flow_pearson": 0.1211
+            "norm_flow_spearman": 0.2377,
+            "norm_flow_pearson": 0.131
           },
           {
             "detector": "L9S",
@@ -2505,9 +2505,9 @@
             "min_speed_sim_kmh": 105.3,
             "min_speed_err_kmh": 55.57,
             "mean_flow_obs_vph": 7126.2,
-            "mean_flow_sim_vph": 7963.1,
+            "mean_flow_sim_vph": 7973.4,
             "mean_flow_obs_vph_lane": 1425.2,
-            "mean_flow_sim_vph_lane": 1592.6,
+            "mean_flow_sim_vph_lane": 1594.7,
             "onset_obs_min": 5.0,
             "onset_sim_fixed_ff_min": null,
             "onset_err_fixed_ff_min": null,
@@ -2518,13 +2518,13 @@
             "sim_congested_p95": false,
             "speed_spearman": null,
             "speed_pearson": null,
-            "norm_flow_spearman": 0.1206,
-            "norm_flow_pearson": 0.1239
+            "norm_flow_spearman": 0.1327,
+            "norm_flow_pearson": 0.1249
           }
         ],
         "S3_S4_g1": {
-          "S3_arrival_rate": 0.8194,
-          "S4_arrival_rate": 0.8284,
+          "S3_arrival_rate": 0.8328,
+          "S4_arrival_rate": 0.8222,
           "S3_entrapped": 20.61,
           "S4_entrapped": 20.61,
           "S4_le_S3": true
@@ -2534,7 +2534,7 @@
   },
   "uiseong": {
     "variant": "full_realism",
-    "wall_s": 48.342,
+    "wall_s": 42.649,
     "errors_total": 0,
     "error_reasons": [],
     "work_counts": {
@@ -2563,7 +2563,7 @@
         "entrapped_veh": 878.2,
         "exit_corridor_jungang_share": 0.5688,
         "abs_err_vs_kec_mar25_jungang": 0.2388,
-        "mass_err": 1.4091880117586367e-14
+        "mass_err": 1.397731198654908e-14
       },
       "S2": {
         "arrival_rate": 0.8282,
@@ -2592,12 +2592,12 @@
   "latency": {
     "variant": "full_realism",
     "n_repeats_alternating": 7,
-    "wall_s": 119.565,
+    "wall_s": 132.298,
     "system_context": {
       "loadavg_1_5_15": [
-        17.59,
-        20.28,
-        17.92
+        8.79,
+        9.0,
+        9.73
       ],
       "cpu_count": 15,
       "omp_num_threads": "1"
@@ -2606,86 +2606,179 @@
     "error_reasons": [],
     "work_counts": {
       "fires_benchmarked": 7,
-      "coupled_ticks_timed": 98,
-      "origin_leave_by_solves": 31108
+      "differentiated_biome_cases": 2,
+      "coupled_ticks_timed": 126,
+      "origin_leave_by_solves": 49644
     },
     "pooled_7fire": {
-      "baseline_median_ms": 39.267,
-      "treatment_median_ms": 38.739,
-      "median_latency_delta_pct": -1.346,
-      "baseline_max_ms": 95.896,
-      "treatment_max_ms": 96.549,
-      "max_latency_delta_pct": 0.681,
+      "baseline_median_ms": 28.194,
+      "treatment_median_ms": 27.65,
+      "median_latency_delta_pct": -1.931,
+      "baseline_max_ms": 98.804,
+      "treatment_max_ms": 99.457,
+      "max_latency_delta_pct": 0.661,
       "baseline_peak_mem_kb_median": 1691.19,
       "treatment_peak_mem_kb_median": 1691.17,
       "median_peak_mem_delta_pct": -0.001,
       "pooled_peak_mem_delta_pct": -0.001,
       "overhead_under_2pct_pass": true
     },
-    "profile_limiter": "1-core Python/NumPy Dijkstra & leave-by (exp18_adaptive_multiepoch_synthesis.py:988:solve_exp18_dual_map_leave_by 114.814 ms; exp18_adaptive_multiepoch_synthesis.py:651:compute_exp18_unlocked_shortcuts 59.622 ms)",
+    "differentiated_biomes": {
+      "pooled_differentiated": {
+        "baseline_median_ms": 65.961,
+        "treatment_median_ms": 64.487,
+        "median_latency_delta_pct": -2.234,
+        "baseline_max_ms": 93.178,
+        "treatment_max_ms": 91.012,
+        "max_latency_delta_pct": -2.324,
+        "baseline_peak_mem_kb_median": 3098.7,
+        "treatment_peak_mem_kb_median": 3128.71,
+        "median_peak_mem_delta_pct": 0.968,
+        "pooled_peak_mem_delta_pct": 0.968,
+        "all_param_diffs_active": true,
+        "overhead_under_2pct_pass": true
+      },
+      "per_case": {
+        "camp_fire_2018__CA_BOREAL_HIGHWAY": {
+          "graph_fire_id": "camp_fire_2018",
+          "biome_fire_id": "jasper_2024",
+          "biome_id": "CA_BOREAL_HIGHWAY",
+          "bundle_matches_router": true,
+          "param_diffs_active": true,
+          "arm_cfg_changed": true,
+          "collector_shortcuts_base_vs_treat": [
+            704,
+            109,
+            704
+          ],
+          "conservative_portal_margin_s": 300,
+          "baseline_ms_median": 38.744,
+          "baseline_ms_range": [
+            37.068,
+            40.14
+          ],
+          "treatment_ms_median": 37.962,
+          "treatment_ms_range": [
+            36.056,
+            39.369
+          ],
+          "latency_delta_pct": -2.017,
+          "baseline_peak_mem_kb_median": 3064.26,
+          "treatment_peak_mem_kb_median": 3085.18,
+          "peak_mem_delta_pct": 0.683,
+          "work_cohorts_a_b": [
+            448,
+            448
+          ],
+          "work_feasible_origins_a_b": [
+            139,
+            139
+          ],
+          "unsafe_leave_by_overestimates": 0
+        },
+        "eaton_2025__AU_EUCALYPTUS_BLACKOUT": {
+          "graph_fire_id": "eaton_2025",
+          "biome_fire_id": "black_summer_2019",
+          "biome_id": "AU_EUCALYPTUS_BLACKOUT",
+          "bundle_matches_router": true,
+          "param_diffs_active": true,
+          "arm_cfg_changed": false,
+          "collector_shortcuts_base_vs_treat": [
+            3977,
+            3977,
+            3979
+          ],
+          "conservative_portal_margin_s": 600,
+          "baseline_ms_median": 93.178,
+          "baseline_ms_range": [
+            90.2,
+            96.661
+          ],
+          "treatment_ms_median": 91.012,
+          "treatment_ms_range": [
+            89.502,
+            92.758
+          ],
+          "latency_delta_pct": -2.324,
+          "baseline_peak_mem_kb_median": 3133.14,
+          "treatment_peak_mem_kb_median": 3172.23,
+          "peak_mem_delta_pct": 1.248,
+          "work_cohorts_a_b": [
+            2392,
+            2392
+          ],
+          "work_feasible_origins_a_b": [
+            794,
+            794
+          ],
+          "unsafe_leave_by_overestimates": 0
+        }
+      }
+    },
+    "profile_limiter": "1-core Python/NumPy Dijkstra & leave-by (exp18_adaptive_multiepoch_synthesis.py:988:solve_exp18_dual_map_leave_by 103.082 ms; exp18_adaptive_multiepoch_synthesis.py:651:compute_exp18_unlocked_shortcuts 50.8 ms)",
     "profile_top5_by_fire": {
       "eaton_2025": [
         {
           "func": "exp18_adaptive_multiepoch_synthesis.py:988:solve_exp18_dual_map_leave_by",
           "calls": 3,
-          "tottime_ms": 114.814,
-          "cumtime_ms": 219.862
+          "tottime_ms": 103.082,
+          "cumtime_ms": 197.524
         },
         {
           "func": "exp18_adaptive_multiepoch_synthesis.py:651:compute_exp18_unlocked_shortcuts",
           "calls": 6,
-          "tottime_ms": 59.622,
-          "cumtime_ms": 132.274
-        },
-        {
-          "func": "dynamic_router.py:377:_reverse_multi_source_dijkstra",
-          "calls": 27,
-          "tottime_ms": 50.472,
-          "cumtime_ms": 62.37
+          "tottime_ms": 50.8,
+          "cumtime_ms": 115.237
         },
         {
           "func": "exp17_dual_map_coupling.py:2674:_project_hazard_arrays_to_traffic",
           "calls": 3,
-          "tottime_ms": 50.186,
-          "cumtime_ms": 74.81
+          "tottime_ms": 44.423,
+          "cumtime_ms": 66.563
+        },
+        {
+          "func": "dynamic_router.py:377:_reverse_multi_source_dijkstra",
+          "calls": 27,
+          "tottime_ms": 42.491,
+          "cumtime_ms": 53.092
         },
         {
           "func": "dynamic_router.py:415:_trace_path",
           "calls": 5310,
-          "tottime_ms": 47.159,
-          "cumtime_ms": 59.668
+          "tottime_ms": 41.07,
+          "cumtime_ms": 52.458
         }
       ],
       "uiseong_yeongdeok_2025": [
         {
           "func": "exp18_adaptive_multiepoch_synthesis.py:988:solve_exp18_dual_map_leave_by",
           "calls": 3,
-          "tottime_ms": 55.601,
-          "cumtime_ms": 90.646
+          "tottime_ms": 48.59,
+          "cumtime_ms": 79.034
         },
         {
           "func": "exp17_dual_map_coupling.py:2674:_project_hazard_arrays_to_traffic",
           "calls": 3,
-          "tottime_ms": 39.155,
-          "cumtime_ms": 49.942
+          "tottime_ms": 33.609,
+          "cumtime_ms": 42.789
         },
         {
           "func": "exp18_adaptive_multiepoch_synthesis.py:651:compute_exp18_unlocked_shortcuts",
           "calls": 6,
-          "tottime_ms": 17.326,
-          "cumtime_ms": 29.15
+          "tottime_ms": 14.71,
+          "cumtime_ms": 24.564
         },
         {
           "func": "~:0:<method 'get' of 'dict' objects>",
           "calls": 283848,
-          "tottime_ms": 15.141,
-          "cumtime_ms": 15.141
+          "tottime_ms": 12.506,
+          "cumtime_ms": 12.506
         },
         {
-          "func": "hazard_interface.py:183:count_monotonicity_violations",
+          "func": "exp18_adaptive_multiepoch_synthesis.py:2084:<setcomp>",
           "calls": 3,
-          "tottime_ms": 12.652,
-          "cumtime_ms": 12.678
+          "tottime_ms": 10.28,
+          "cumtime_ms": 16.125
         }
       ]
     },
@@ -2694,17 +2787,17 @@
         "biome_id": "US_WUI_CANYON",
         "n_edges": 32722,
         "n_origins": 147,
-        "baseline_ms_median": 41.336,
+        "baseline_ms_median": 36.09,
         "baseline_ms_range": [
-          39.526,
-          43.127
+          32.685,
+          39.081
         ],
-        "treatment_ms_median": 41.39,
+        "treatment_ms_median": 36.361,
         "treatment_ms_range": [
-          38.79,
-          44.374
+          34.182,
+          37.149
         ],
-        "latency_delta_pct": 0.129,
+        "latency_delta_pct": 0.753,
         "baseline_peak_mem_kb_median": 3064.26,
         "treatment_peak_mem_kb_median": 3064.29,
         "peak_mem_delta_pct": 0.001,
@@ -2722,17 +2815,17 @@
         "biome_id": "US_WUI_CANYON",
         "n_edges": 34433,
         "n_origins": 634,
-        "baseline_ms_median": 52.366,
+        "baseline_ms_median": 51.358,
         "baseline_ms_range": [
-          51.198,
-          55.622
+          49.227,
+          52.335
         ],
-        "treatment_ms_median": 53.592,
+        "treatment_ms_median": 50.649,
         "treatment_ms_range": [
-          49.726,
-          55.557
+          48.117,
+          55.338
         ],
-        "latency_delta_pct": 2.34,
+        "latency_delta_pct": -1.381,
         "baseline_peak_mem_kb_median": 1691.19,
         "treatment_peak_mem_kb_median": 1691.17,
         "peak_mem_delta_pct": -0.001,
@@ -2750,17 +2843,17 @@
         "biome_id": "US_WUI_CANYON",
         "n_edges": 35395,
         "n_origins": 1177,
-        "baseline_ms_median": 95.896,
+        "baseline_ms_median": 98.804,
         "baseline_ms_range": [
-          93.402,
-          106.664
+          94.131,
+          101.655
         ],
-        "treatment_ms_median": 96.549,
+        "treatment_ms_median": 99.457,
         "treatment_ms_range": [
-          95.906,
-          97.822
+          95.804,
+          102.542
         ],
-        "latency_delta_pct": 0.681,
+        "latency_delta_pct": 0.661,
         "baseline_peak_mem_kb_median": 3133.14,
         "treatment_peak_mem_kb_median": 3133.12,
         "peak_mem_delta_pct": -0.001,
@@ -2778,17 +2871,17 @@
         "biome_id": "US_WUI_CANYON",
         "n_edges": 7878,
         "n_origins": 45,
-        "baseline_ms_median": 8.238,
+        "baseline_ms_median": 6.495,
         "baseline_ms_range": [
-          7.657,
-          13.513
+          5.81,
+          7.204
         ],
-        "treatment_ms_median": 7.951,
+        "treatment_ms_median": 6.534,
         "treatment_ms_range": [
-          7.426,
-          9.123
+          6.08,
+          7.057
         ],
-        "latency_delta_pct": -3.49,
+        "latency_delta_pct": 0.603,
         "baseline_peak_mem_kb_median": 321.23,
         "treatment_peak_mem_kb_median": 321.23,
         "peak_mem_delta_pct": 0.0,
@@ -2806,17 +2899,17 @@
         "biome_id": "KR_MOUNTAIN_PINE",
         "n_edges": 43826,
         "n_origins": 84,
-        "baseline_ms_median": 39.267,
+        "baseline_ms_median": 28.194,
         "baseline_ms_range": [
-          37.584,
-          40.288
+          27.34,
+          29.468
         ],
-        "treatment_ms_median": 38.739,
+        "treatment_ms_median": 27.65,
         "treatment_ms_range": [
-          36.947,
-          42.84
+          26.994,
+          30.117
         ],
-        "latency_delta_pct": -1.346,
+        "latency_delta_pct": -1.931,
         "baseline_peak_mem_kb_median": 2975.07,
         "treatment_peak_mem_kb_median": 2975.05,
         "peak_mem_delta_pct": -0.001,
@@ -2834,17 +2927,17 @@
         "biome_id": "KR_MOUNTAIN_PINE",
         "n_edges": 3655,
         "n_origins": 64,
-        "baseline_ms_median": 7.871,
+        "baseline_ms_median": 6.162,
         "baseline_ms_range": [
-          7.303,
-          9.78
+          5.903,
+          6.888
         ],
-        "treatment_ms_median": 8.145,
+        "treatment_ms_median": 6.178,
         "treatment_ms_range": [
-          7.188,
-          10.168
+          6.1,
+          6.778
         ],
-        "latency_delta_pct": 3.473,
+        "latency_delta_pct": 0.249,
         "baseline_peak_mem_kb_median": 641.68,
         "treatment_peak_mem_kb_median": 641.68,
         "peak_mem_delta_pct": 0.0,
@@ -2862,17 +2955,17 @@
         "biome_id": "KR_MOUNTAIN_PINE",
         "n_edges": 3033,
         "n_origins": 71,
-        "baseline_ms_median": 6.967,
+        "baseline_ms_median": 5.109,
         "baseline_ms_range": [
-          6.245,
-          7.987
+          4.852,
+          5.305
         ],
-        "treatment_ms_median": 6.958,
+        "treatment_ms_median": 4.97,
         "treatment_ms_range": [
-          6.514,
-          7.611
+          4.635,
+          5.75
         ],
-        "latency_delta_pct": -0.141,
+        "latency_delta_pct": -2.732,
         "baseline_peak_mem_kb_median": 342.57,
         "treatment_peak_mem_kb_median": 342.54,
         "peak_mem_delta_pct": -0.007,
@@ -2887,913 +2980,5 @@
         "unsafe_leave_by_overestimates": 0
       }
     }
-  },
-  "registry_isolation_audit": {
-    "n_profiles": 4,
-    "n_countries": 4,
-    "profiles_verified": 4,
-    "zero_cross_country_contamination": true
-  },
-  "baseline_reference": {
-    "pems_pooled_64_S2": {
-      "n_stations": 64,
-      "speed_rmse_kmh_median": 14.97,
-      "speed_rmse_kmh_iqr": [
-        6.3,
-        45.68
-      ],
-      "speed_rmse_kmh_mean": 26.38,
-      "us101_46stn_rmse_median": 9.7,
-      "us101_46stn_rmse_mean": 15.64,
-      "silverado_18stn_rmse_median": 59.49,
-      "silverado_18stn_rmse_mean": 53.82,
-      "min_speed_mae_kmh": 30.45,
-      "dir_share_mae_3fire_mean": 0.0693,
-      "norm_flow_spearman_median": 0.2995,
-      "n_valid_flow_corr": 64,
-      "speed_spearman_median": 0.0487,
-      "onset_err_fixed_ff_min_median": -47.5,
-      "onset_abs_err_fixed_ff_min_median": 105.0,
-      "n_obs_congested": 31,
-      "n_sim_congested": 25,
-      "n_both_congested": 20,
-      "congested_station_cls": {
-        "tp": 20,
-        "fp": 5,
-        "fn": 11,
-        "tn": 28,
-        "precision": 0.8,
-        "recall": 0.6452,
-        "f1": 0.7143
-      }
-    },
-    "pems_pooled_64_S1": {
-      "n_stations": 64,
-      "speed_rmse_kmh_median": 24.73,
-      "speed_rmse_kmh_iqr": [
-        6.69,
-        56.56
-      ],
-      "speed_rmse_kmh_mean": 31.69,
-      "us101_46stn_rmse_median": 10.16,
-      "us101_46stn_rmse_mean": 21.6,
-      "silverado_18stn_rmse_median": 63.86,
-      "silverado_18stn_rmse_mean": 57.49,
-      "min_speed_mae_kmh": 35.75,
-      "dir_share_mae_3fire_mean": 0.2069,
-      "norm_flow_spearman_median": 0.3015,
-      "n_valid_flow_corr": 64,
-      "speed_spearman_median": 0.3865,
-      "onset_err_fixed_ff_min_median": -15.0,
-      "onset_abs_err_fixed_ff_min_median": 142.5,
-      "n_obs_congested": 31,
-      "n_sim_congested": 30,
-      "n_both_congested": 20,
-      "congested_station_cls": {
-        "tp": 20,
-        "fp": 10,
-        "fn": 11,
-        "tn": 23,
-        "precision": 0.6667,
-        "recall": 0.6452,
-        "f1": 0.6557
-      }
-    },
-    "pems_per_fire_S2": {
-      "kincade_2019": {
-        "stage": "baseline",
-        "hindcast_label": "baseline_S2",
-        "strategy": "S2",
-        "capacity_scale": 0.803838,
-        "free_flow_speed_scale": 0.992696,
-        "background_injected_vehicles": 65539.5,
-        "background_arrived_vehicles": 60872.58,
-        "max_mass_conservation_rel_err": 3.2066574804241397e-14,
-        "background_mass_conservation_rel_err": 1.3994470158936624e-14,
-        "fifo_violations_civ": 0,
-        "fifo_violations_van": 0,
-        "n_matched_stations_evaluated": 23,
-        "n_obs_congested_stations": 11,
-        "n_sim_congested_fixed_ff": 5,
-        "n_both_congested_fixed_ff": 5,
-        "n_sim_congested_p95": 5,
-        "n_both_congested_p95": 5,
-        "speed_rmse_kmh_median": 7.29,
-        "speed_rmse_kmh_iqr": [
-          3.7,
-          40.86
-        ],
-        "speed_rmse_kmh_mean": 18.69,
-        "peak_congestion_min_speed_mae_kmh": 22.58,
-        "onset_err_fixed_ff_min_median": -65.0,
-        "onset_abs_err_fixed_ff_min_median": 65.0,
-        "onset_err_p95_min_median": -65.0,
-        "onset_abs_err_p95_min_median": 65.0,
-        "norm_flow_spearman_median": 0.2735,
-        "norm_flow_spearman_iqr": [
-          0.1733,
-          0.3286
-        ],
-        "norm_flow_pearson_median": 0.2388,
-        "speed_spearman_median": 0.3287,
-        "n_stations_with_valid_flow_corr": 23,
-        "n_stations_with_valid_speed_corr": 5,
-        "corridor_direction_flow_shares": {
-          "observed_mean_flow_share": {
-            "N": 0.4883,
-            "S": 0.5117
-          },
-          "simulated_mean_flow_share": {
-            "N": 0.5892,
-            "S": 0.4108
-          },
-          "direction_flow_share_mae": 0.1009
-        },
-        "congested_station_cls": {
-          "tp": 5,
-          "fp": 0,
-          "fn": 6,
-          "tn": 12,
-          "precision": 1.0,
-          "recall": 0.4545,
-          "f1": 0.625
-        }
-      },
-      "glass_2020": {
-        "stage": "baseline",
-        "hindcast_label": "baseline_S2",
-        "strategy": "S2",
-        "capacity_scale": 0.760404,
-        "free_flow_speed_scale": 0.987574,
-        "background_injected_vehicles": 24667.5,
-        "background_arrived_vehicles": 22897.98,
-        "max_mass_conservation_rel_err": 2.8138523856829718e-14,
-        "background_mass_conservation_rel_err": 1.7975102932067698e-14,
-        "fifo_violations_civ": 0,
-        "fifo_violations_van": 0,
-        "n_matched_stations_evaluated": 23,
-        "n_obs_congested_stations": 7,
-        "n_sim_congested_fixed_ff": 3,
-        "n_both_congested_fixed_ff": 2,
-        "n_sim_congested_p95": 3,
-        "n_both_congested_p95": 2,
-        "speed_rmse_kmh_median": 10.18,
-        "speed_rmse_kmh_iqr": [
-          6.53,
-          14.97
-        ],
-        "speed_rmse_kmh_mean": 12.59,
-        "peak_congestion_min_speed_mae_kmh": 26.74,
-        "onset_err_fixed_ff_min_median": -92.5,
-        "onset_abs_err_fixed_ff_min_median": 92.5,
-        "onset_err_p95_min_median": -92.5,
-        "onset_abs_err_p95_min_median": 92.5,
-        "norm_flow_spearman_median": 0.7757,
-        "norm_flow_spearman_iqr": [
-          0.5862,
-          0.8835
-        ],
-        "norm_flow_pearson_median": 0.829,
-        "speed_spearman_median": -0.0935,
-        "n_stations_with_valid_flow_corr": 23,
-        "n_stations_with_valid_speed_corr": 5,
-        "corridor_direction_flow_shares": {
-          "observed_mean_flow_share": {
-            "N": 0.5106,
-            "S": 0.4894
-          },
-          "simulated_mean_flow_share": {
-            "N": 0.4394,
-            "S": 0.5606
-          },
-          "direction_flow_share_mae": 0.0712
-        },
-        "congested_station_cls": {
-          "tp": 2,
-          "fp": 1,
-          "fn": 5,
-          "tn": 15,
-          "precision": 0.6667,
-          "recall": 0.2857,
-          "f1": 0.4
-        }
-      },
-      "silverado_2020": {
-        "stage": "baseline",
-        "hindcast_label": "baseline_S2",
-        "strategy": "S2",
-        "capacity_scale": 0.706061,
-        "free_flow_speed_scale": 0.990258,
-        "background_injected_vehicles": 105325.72,
-        "background_arrived_vehicles": 72434.12,
-        "max_mass_conservation_rel_err": 2.3720316359784687e-14,
-        "background_mass_conservation_rel_err": 2.117289519436447e-14,
-        "fifo_violations_civ": 0,
-        "fifo_violations_van": 0,
-        "n_matched_stations_evaluated": 18,
-        "n_obs_congested_stations": 13,
-        "n_sim_congested_fixed_ff": 17,
-        "n_both_congested_fixed_ff": 13,
-        "n_sim_congested_p95": 17,
-        "n_both_congested_p95": 13,
-        "speed_rmse_kmh_median": 59.49,
-        "speed_rmse_kmh_iqr": [
-          48.66,
-          63.95
-        ],
-        "speed_rmse_kmh_mean": 53.82,
-        "peak_congestion_min_speed_mae_kmh": 45.22,
-        "onset_err_fixed_ff_min_median": 80.0,
-        "onset_abs_err_fixed_ff_min_median": 230.0,
-        "onset_err_p95_min_median": 80.0,
-        "onset_abs_err_p95_min_median": 230.0,
-        "norm_flow_spearman_median": 0.1977,
-        "norm_flow_spearman_iqr": [
-          -0.0017,
-          0.2478
-        ],
-        "norm_flow_pearson_median": 0.2273,
-        "speed_spearman_median": 0.0487,
-        "n_stations_with_valid_flow_corr": 18,
-        "n_stations_with_valid_speed_corr": 17,
-        "corridor_direction_flow_shares": {
-          "observed_mean_flow_share": {
-            "N": 0.4749,
-            "S": 0.5251
-          },
-          "simulated_mean_flow_share": {
-            "N": 0.5108,
-            "S": 0.4892
-          },
-          "direction_flow_share_mae": 0.0359
-        },
-        "congested_station_cls": {
-          "tp": 13,
-          "fp": 4,
-          "fn": 0,
-          "tn": 1,
-          "precision": 0.7647,
-          "recall": 1.0,
-          "f1": 0.8667
-        }
-      }
-    },
-    "uiseong": {
-      "variant": "baseline",
-      "wall_s": 38.579,
-      "errors_total": 0,
-      "error_reasons": [],
-      "work_counts": {
-        "uiseong_edges": 43826,
-        "ctm_cells": 2423,
-        "monitored_expressway_edges": 925,
-        "kec_conzones_with_data": 70
-      },
-      "kec_empirical": {
-        "covered_sections_with_run": {
-          "n_conzone_directions": 24,
-          "with_a_run_22_27_Mar": 20
-        },
-        "controls_with_run": {
-          "n_conzone_directions": 46,
-          "with_a_run_22_27_Mar": 3
-        },
-        "observed_mar25_jungang_route55_share": 0.8076,
-        "rd1_to_rd8_early_count": 6,
-        "rd1_to_rd8_total": 8,
-        "rd1_to_rd8_median_lead_min": -45.0
-      },
-      "by_strategy": {
-        "S1": {
-          "arrival_rate": 0.8107,
-          "entrapped_veh": 878.2,
-          "exit_corridor_jungang_share": 0.5688,
-          "abs_err_vs_kec_mar25_jungang": 0.2388,
-          "mass_err": 1.4091880117586367e-14
-        },
-        "S2": {
-          "arrival_rate": 0.8282,
-          "entrapped_veh": 558.86,
-          "exit_corridor_jungang_share": 0.7002,
-          "abs_err_vs_kec_mar25_jungang": 0.1074,
-          "mass_err": 2.520498882820326e-15
-        },
-        "S3": {
-          "arrival_rate": 0.83,
-          "entrapped_veh": 526.05,
-          "exit_corridor_jungang_share": 0.6943,
-          "abs_err_vs_kec_mar25_jungang": 0.1133,
-          "mass_err": 1.5129080998140254e-15
-        },
-        "S4": {
-          "arrival_rate": 0.83,
-          "entrapped_veh": 526.05,
-          "exit_corridor_jungang_share": 0.6943,
-          "abs_err_vs_kec_mar25_jungang": 0.1133,
-          "mass_err": 1.5129080998140254e-15
-        }
-      },
-      "g1_pass": true
-    },
-    "latency_pooled_7fire_null": {
-      "baseline_median_ms": 22.482,
-      "treatment_median_ms": 22.289,
-      "median_latency_delta_pct": -0.858,
-      "baseline_max_ms": 79.599,
-      "treatment_max_ms": 79.841,
-      "max_latency_delta_pct": 0.304,
-      "baseline_peak_mem_kb_median": 1691.19,
-      "treatment_peak_mem_kb_median": 1691.17,
-      "median_peak_mem_delta_pct": -0.001,
-      "pooled_peak_mem_delta_pct": -0.001,
-      "overhead_under_2pct_pass": true
-    },
-    "pems_g1_invariants": {
-      "max_mass_conservation_rel_err": 3.5454540059605446e-14,
-      "max_background_mass_conservation_rel_err": 2.237590060313518e-14,
-      "fifo_violations_total": 0,
-      "monotonicity_violations_total": 0,
-      "s4_gt_s3_regressions": 0,
-      "pass": true
-    }
-  },
-  "registry_only_latency_n11": {
-    "variant": "registry_only",
-    "n_repeats_alternating": 11,
-    "wall_s": 176.258,
-    "system_context": {
-      "loadavg_1_5_15": [
-        19.4,
-        19.81,
-        18.02
-      ],
-      "cpu_count": 15,
-      "omp_num_threads": "1"
-    },
-    "errors_total": 0,
-    "error_reasons": [],
-    "work_counts": {
-      "fires_benchmarked": 7,
-      "coupled_ticks_timed": 154,
-      "origin_leave_by_solves": 48884
-    },
-    "pooled_7fire": {
-      "baseline_median_ms": 31.323,
-      "treatment_median_ms": 31.876,
-      "median_latency_delta_pct": 1.764,
-      "baseline_max_ms": 115.041,
-      "treatment_max_ms": 114.509,
-      "max_latency_delta_pct": -0.463,
-      "baseline_peak_mem_kb_median": 1691.19,
-      "treatment_peak_mem_kb_median": 1691.17,
-      "median_peak_mem_delta_pct": -0.001,
-      "pooled_peak_mem_delta_pct": -0.001,
-      "overhead_under_2pct_pass": true
-    },
-    "profile_limiter": "1-core Python/NumPy Dijkstra & leave-by (exp18_adaptive_multiepoch_synthesis.py:988:solve_exp18_dual_map_leave_by 131.696 ms; exp18_adaptive_multiepoch_synthesis.py:651:compute_exp18_unlocked_shortcuts 63.749 ms)",
-    "profile_top5_by_fire": {
-      "eaton_2025": [
-        {
-          "func": "exp18_adaptive_multiepoch_synthesis.py:988:solve_exp18_dual_map_leave_by",
-          "calls": 3,
-          "tottime_ms": 131.696,
-          "cumtime_ms": 251.534
-        },
-        {
-          "func": "exp18_adaptive_multiepoch_synthesis.py:651:compute_exp18_unlocked_shortcuts",
-          "calls": 6,
-          "tottime_ms": 63.749,
-          "cumtime_ms": 143.093
-        },
-        {
-          "func": "dynamic_router.py:377:_reverse_multi_source_dijkstra",
-          "calls": 27,
-          "tottime_ms": 55.276,
-          "cumtime_ms": 67.971
-        },
-        {
-          "func": "exp17_dual_map_coupling.py:2674:_project_hazard_arrays_to_traffic",
-          "calls": 3,
-          "tottime_ms": 54.245,
-          "cumtime_ms": 81.181
-        },
-        {
-          "func": "dynamic_router.py:415:_trace_path",
-          "calls": 5310,
-          "tottime_ms": 49.818,
-          "cumtime_ms": 62.923
-        }
-      ],
-      "uiseong_yeongdeok_2025": [
-        {
-          "func": "exp18_adaptive_multiepoch_synthesis.py:988:solve_exp18_dual_map_leave_by",
-          "calls": 3,
-          "tottime_ms": 52.596,
-          "cumtime_ms": 87.247
-        },
-        {
-          "func": "exp17_dual_map_coupling.py:2674:_project_hazard_arrays_to_traffic",
-          "calls": 3,
-          "tottime_ms": 36.863,
-          "cumtime_ms": 47.543
-        },
-        {
-          "func": "exp18_adaptive_multiepoch_synthesis.py:651:compute_exp18_unlocked_shortcuts",
-          "calls": 6,
-          "tottime_ms": 16.436,
-          "cumtime_ms": 28.184
-        },
-        {
-          "func": "~:0:<method 'get' of 'dict' objects>",
-          "calls": 283848,
-          "tottime_ms": 15.48,
-          "cumtime_ms": 15.48
-        },
-        {
-          "func": "exp18_adaptive_multiepoch_synthesis.py:2059:<setcomp>",
-          "calls": 3,
-          "tottime_ms": 12.306,
-          "cumtime_ms": 18.953
-        }
-      ]
-    },
-    "per_fire": {
-      "camp_fire_2018": {
-        "biome_id": "US_WUI_CANYON",
-        "n_edges": 32722,
-        "n_origins": 147,
-        "baseline_ms_median": 44.828,
-        "baseline_ms_range": [
-          43.128,
-          49.328
-        ],
-        "treatment_ms_median": 46.465,
-        "treatment_ms_range": [
-          42.685,
-          48.425
-        ],
-        "latency_delta_pct": 3.652,
-        "baseline_peak_mem_kb_median": 3055.27,
-        "treatment_peak_mem_kb_median": 3055.25,
-        "peak_mem_delta_pct": -0.001,
-        "work_cohorts_a_b": [
-          448,
-          448
-        ],
-        "work_feasible_origins_a_b": [
-          139,
-          139
-        ],
-        "unsafe_leave_by_overestimates": 0
-      },
-      "palisades_2025": {
-        "biome_id": "US_WUI_CANYON",
-        "n_edges": 34433,
-        "n_origins": 634,
-        "baseline_ms_median": 63.239,
-        "baseline_ms_range": [
-          60.65,
-          65.323
-        ],
-        "treatment_ms_median": 61.758,
-        "treatment_ms_range": [
-          60.22,
-          62.754
-        ],
-        "latency_delta_pct": -2.341,
-        "baseline_peak_mem_kb_median": 1691.19,
-        "treatment_peak_mem_kb_median": 1691.17,
-        "peak_mem_delta_pct": -0.001,
-        "work_cohorts_a_b": [
-          1328,
-          1328
-        ],
-        "work_feasible_origins_a_b": [
-          565,
-          565
-        ],
-        "unsafe_leave_by_overestimates": 0
-      },
-      "eaton_2025": {
-        "biome_id": "US_WUI_CANYON",
-        "n_edges": 35395,
-        "n_origins": 1177,
-        "baseline_ms_median": 115.041,
-        "baseline_ms_range": [
-          106.11,
-          123.515
-        ],
-        "treatment_ms_median": 114.509,
-        "treatment_ms_range": [
-          109.684,
-          122.545
-        ],
-        "latency_delta_pct": -0.463,
-        "baseline_peak_mem_kb_median": 3133.14,
-        "treatment_peak_mem_kb_median": 3133.12,
-        "peak_mem_delta_pct": -0.001,
-        "work_cohorts_a_b": [
-          2392,
-          2392
-        ],
-        "work_feasible_origins_a_b": [
-          794,
-          794
-        ],
-        "unsafe_leave_by_overestimates": 0
-      },
-      "lahaina_2023": {
-        "biome_id": "US_WUI_CANYON",
-        "n_edges": 7878,
-        "n_origins": 45,
-        "baseline_ms_median": 7.842,
-        "baseline_ms_range": [
-          7.235,
-          8.426
-        ],
-        "treatment_ms_median": 7.643,
-        "treatment_ms_range": [
-          6.762,
-          8.11
-        ],
-        "latency_delta_pct": -2.536,
-        "baseline_peak_mem_kb_median": 320.49,
-        "treatment_peak_mem_kb_median": 320.49,
-        "peak_mem_delta_pct": 0.0,
-        "work_cohorts_a_b": [
-          116,
-          116
-        ],
-        "work_feasible_origins_a_b": [
-          44,
-          44
-        ],
-        "unsafe_leave_by_overestimates": 0
-      },
-      "uiseong_yeongdeok_2025": {
-        "biome_id": "KR_MOUNTAIN_PINE",
-        "n_edges": 43826,
-        "n_origins": 84,
-        "baseline_ms_median": 31.323,
-        "baseline_ms_range": [
-          29.709,
-          33.19
-        ],
-        "treatment_ms_median": 31.876,
-        "treatment_ms_range": [
-          30.18,
-          35.594
-        ],
-        "latency_delta_pct": 1.764,
-        "baseline_peak_mem_kb_median": 2975.05,
-        "treatment_peak_mem_kb_median": 2975.05,
-        "peak_mem_delta_pct": 0.0,
-        "work_cohorts_a_b": [
-          229,
-          229
-        ],
-        "work_feasible_origins_a_b": [
-          49,
-          49
-        ],
-        "unsafe_leave_by_overestimates": 0
-      },
-      "uljin_samcheok_2022": {
-        "biome_id": "KR_MOUNTAIN_PINE",
-        "n_edges": 3655,
-        "n_origins": 64,
-        "baseline_ms_median": 7.34,
-        "baseline_ms_range": [
-          6.829,
-          8.807
-        ],
-        "treatment_ms_median": 7.516,
-        "treatment_ms_range": [
-          6.892,
-          8.351
-        ],
-        "latency_delta_pct": 2.4,
-        "baseline_peak_mem_kb_median": 641.68,
-        "treatment_peak_mem_kb_median": 641.68,
-        "peak_mem_delta_pct": 0.0,
-        "work_cohorts_a_b": [
-          272,
-          272
-        ],
-        "work_feasible_origins_a_b": [
-          63,
-          63
-        ],
-        "unsafe_leave_by_overestimates": 0
-      },
-      "gangneung_2023": {
-        "biome_id": "KR_MOUNTAIN_PINE",
-        "n_edges": 3033,
-        "n_origins": 71,
-        "baseline_ms_median": 5.985,
-        "baseline_ms_range": [
-          5.584,
-          6.917
-        ],
-        "treatment_ms_median": 6.115,
-        "treatment_ms_range": [
-          5.676,
-          6.84
-        ],
-        "latency_delta_pct": 2.171,
-        "baseline_peak_mem_kb_median": 342.57,
-        "treatment_peak_mem_kb_median": 342.54,
-        "peak_mem_delta_pct": -0.007,
-        "work_cohorts_a_b": [
-          142,
-          142
-        ],
-        "work_feasible_origins_a_b": [
-          57,
-          57
-        ],
-        "unsafe_leave_by_overestimates": 0
-      }
-    }
-  },
-  "registry_only_latency_n7_high_load": {
-    "baseline_median_ms": 27.559,
-    "treatment_median_ms": 28.369,
-    "median_latency_delta_pct": 2.938,
-    "baseline_max_ms": 113.59,
-    "treatment_max_ms": 111.775,
-    "max_latency_delta_pct": -1.598,
-    "baseline_peak_mem_kb_median": 1691.19,
-    "treatment_peak_mem_kb_median": 1691.17,
-    "median_peak_mem_delta_pct": -0.001,
-    "pooled_peak_mem_delta_pct": -0.001,
-    "overhead_under_2pct_pass": false
-  },
-  "high_f1_sensitivity_iter8c_pems_hov": {
-    "variant": "iter8c_pems_hov_clean_fd",
-    "pems_pooled_64_S2": {
-      "n_stations": 64,
-      "speed_rmse_kmh_median": 12.0,
-      "speed_rmse_kmh_iqr": [
-        6.03,
-        27.72
-      ],
-      "speed_rmse_kmh_mean": 18.11,
-      "us101_46stn_rmse_median": 9.7,
-      "us101_46stn_rmse_mean": 16.97,
-      "silverado_18stn_rmse_median": 23.98,
-      "silverado_18stn_rmse_mean": 21.02,
-      "min_speed_mae_kmh": 24.76,
-      "dir_share_mae_3fire_mean": 0.0343,
-      "norm_flow_spearman_median": 0.4596,
-      "n_valid_flow_corr": 64,
-      "speed_spearman_median": -0.0053,
-      "onset_err_fixed_ff_min_median": -17.5,
-      "onset_abs_err_fixed_ff_min_median": 135.0,
-      "n_obs_congested": 31,
-      "n_sim_congested": 19,
-      "n_both_congested": 18,
-      "congested_station_cls": {
-        "tp": 18,
-        "fp": 1,
-        "fn": 13,
-        "tn": 32,
-        "precision": 0.9474,
-        "recall": 0.5806,
-        "f1": 0.72
-      }
-    },
-    "pems_per_fire_S2": {
-      "kincade_2019": {
-        "stage": "iter8c_pems_hov_clean_fd",
-        "hindcast_label": "iter8c_pems_hov_clean_fd_S2",
-        "strategy": "S2",
-        "capacity_scale": 0.803838,
-        "free_flow_speed_scale": 0.992696,
-        "background_injected_vehicles": 116627.83,
-        "background_arrived_vehicles": 111746.43,
-        "max_mass_conservation_rel_err": 5.670684528520594e-14,
-        "background_mass_conservation_rel_err": 5.670684528520594e-14,
-        "fifo_violations_civ": 0,
-        "fifo_violations_van": 0,
-        "n_matched_stations_evaluated": 23,
-        "n_obs_congested_stations": 11,
-        "n_sim_congested_fixed_ff": 6,
-        "n_both_congested_fixed_ff": 6,
-        "n_sim_congested_p95": 6,
-        "n_both_congested_p95": 6,
-        "speed_rmse_kmh_median": 7.29,
-        "speed_rmse_kmh_iqr": [
-          3.7,
-          41.0
-        ],
-        "speed_rmse_kmh_mean": 19.78,
-        "peak_congestion_min_speed_mae_kmh": 19.46,
-        "onset_err_fixed_ff_min_median": 17.5,
-        "onset_abs_err_fixed_ff_min_median": 72.5,
-        "onset_err_p95_min_median": 17.5,
-        "onset_abs_err_p95_min_median": 72.5,
-        "norm_flow_spearman_median": 0.293,
-        "norm_flow_spearman_iqr": [
-          -0.128,
-          0.4215
-        ],
-        "norm_flow_pearson_median": 0.2344,
-        "speed_spearman_median": 0.3794,
-        "n_stations_with_valid_flow_corr": 23,
-        "n_stations_with_valid_speed_corr": 6,
-        "corridor_direction_flow_shares": {
-          "observed_mean_flow_share": {
-            "N": 0.4883,
-            "S": 0.5117
-          },
-          "simulated_mean_flow_share": {
-            "N": 0.534,
-            "S": 0.466
-          },
-          "direction_flow_share_mae": 0.0457
-        },
-        "congested_station_cls": {
-          "tp": 6,
-          "fp": 0,
-          "fn": 5,
-          "tn": 12,
-          "precision": 1.0,
-          "recall": 0.5455,
-          "f1": 0.7059
-        }
-      },
-      "glass_2020": {
-        "stage": "iter8c_pems_hov_clean_fd",
-        "hindcast_label": "iter8c_pems_hov_clean_fd_S2",
-        "strategy": "S2",
-        "capacity_scale": 0.760404,
-        "free_flow_speed_scale": 0.987574,
-        "background_injected_vehicles": 63740.0,
-        "background_arrived_vehicles": 61322.34,
-        "max_mass_conservation_rel_err": 2.80259697614024e-14,
-        "background_mass_conservation_rel_err": 1.9899380660169952e-14,
-        "fifo_violations_civ": 0,
-        "fifo_violations_van": 0,
-        "n_matched_stations_evaluated": 23,
-        "n_obs_congested_stations": 7,
-        "n_sim_congested_fixed_ff": 5,
-        "n_both_congested_fixed_ff": 4,
-        "n_sim_congested_p95": 5,
-        "n_both_congested_p95": 4,
-        "speed_rmse_kmh_median": 11.06,
-        "speed_rmse_kmh_iqr": [
-          7.27,
-          17.6
-        ],
-        "speed_rmse_kmh_mean": 14.16,
-        "peak_congestion_min_speed_mae_kmh": 26.96,
-        "onset_err_fixed_ff_min_median": -122.5,
-        "onset_abs_err_fixed_ff_min_median": 122.5,
-        "onset_err_p95_min_median": -122.5,
-        "onset_abs_err_p95_min_median": 122.5,
-        "norm_flow_spearman_median": 0.8724,
-        "norm_flow_spearman_iqr": [
-          0.6167,
-          0.8971
-        ],
-        "norm_flow_pearson_median": 0.9528,
-        "speed_spearman_median": -0.0956,
-        "n_stations_with_valid_flow_corr": 23,
-        "n_stations_with_valid_speed_corr": 5,
-        "corridor_direction_flow_shares": {
-          "observed_mean_flow_share": {
-            "N": 0.5106,
-            "S": 0.4894
-          },
-          "simulated_mean_flow_share": {
-            "N": 0.4859,
-            "S": 0.5141
-          },
-          "direction_flow_share_mae": 0.0247
-        },
-        "congested_station_cls": {
-          "tp": 4,
-          "fp": 1,
-          "fn": 3,
-          "tn": 15,
-          "precision": 0.8,
-          "recall": 0.5714,
-          "f1": 0.6667
-        }
-      },
-      "silverado_2020": {
-        "stage": "iter8c_pems_hov_clean_fd",
-        "hindcast_label": "iter8c_pems_hov_clean_fd_S2",
-        "strategy": "S2",
-        "capacity_scale": 0.878579,
-        "free_flow_speed_scale": 0.990258,
-        "background_injected_vehicles": 241229.67,
-        "background_arrived_vehicles": 223815.05,
-        "max_mass_conservation_rel_err": 2.7198102429883747e-14,
-        "background_mass_conservation_rel_err": 2.5729000106618406e-14,
-        "fifo_violations_civ": 0,
-        "fifo_violations_van": 0,
-        "n_matched_stations_evaluated": 18,
-        "n_obs_congested_stations": 13,
-        "n_sim_congested_fixed_ff": 8,
-        "n_both_congested_fixed_ff": 8,
-        "n_sim_congested_p95": 8,
-        "n_both_congested_p95": 8,
-        "speed_rmse_kmh_median": 23.98,
-        "speed_rmse_kmh_iqr": [
-          10.61,
-          28.21
-        ],
-        "speed_rmse_kmh_mean": 21.02,
-        "peak_congestion_min_speed_mae_kmh": 28.73,
-        "onset_err_fixed_ff_min_median": 225.0,
-        "onset_abs_err_fixed_ff_min_median": 270.0,
-        "onset_err_p95_min_median": 225.0,
-        "onset_abs_err_p95_min_median": 270.0,
-        "norm_flow_spearman_median": 0.358,
-        "norm_flow_spearman_iqr": [
-          0.2286,
-          0.5223
-        ],
-        "norm_flow_pearson_median": 0.2394,
-        "speed_spearman_median": -0.0222,
-        "n_stations_with_valid_flow_corr": 18,
-        "n_stations_with_valid_speed_corr": 9,
-        "corridor_direction_flow_shares": {
-          "observed_mean_flow_share": {
-            "N": 0.4749,
-            "S": 0.5251
-          },
-          "simulated_mean_flow_share": {
-            "N": 0.5073,
-            "S": 0.4927
-          },
-          "direction_flow_share_mae": 0.0324
-        },
-        "congested_station_cls": {
-          "tp": 8,
-          "fp": 0,
-          "fn": 5,
-          "tn": 5,
-          "precision": 1.0,
-          "recall": 0.6154,
-          "f1": 0.7619
-        }
-      }
-    },
-    "pems_pooled_64_S1": {
-      "n_stations": 64,
-      "speed_rmse_kmh_median": 27.38,
-      "speed_rmse_kmh_iqr": [
-        8.02,
-        45.81
-      ],
-      "speed_rmse_kmh_mean": 27.86,
-      "us101_46stn_rmse_median": 16.47,
-      "us101_46stn_rmse_mean": 25.64,
-      "silverado_18stn_rmse_median": 31.49,
-      "silverado_18stn_rmse_mean": 33.52,
-      "min_speed_mae_kmh": 35.03,
-      "dir_share_mae_3fire_mean": 0.1827,
-      "norm_flow_spearman_median": 0.4101,
-      "n_valid_flow_corr": 64,
-      "speed_spearman_median": 0.4962,
-      "onset_err_fixed_ff_min_median": 35.0,
-      "onset_abs_err_fixed_ff_min_median": 80.0,
-      "n_obs_congested": 31,
-      "n_sim_congested": 30,
-      "n_both_congested": 17,
-      "congested_station_cls": {
-        "tp": 17,
-        "fp": 13,
-        "fn": 14,
-        "tn": 20,
-        "precision": 0.5667,
-        "recall": 0.5484,
-        "f1": 0.5574
-      }
-    },
-    "pems_g1_invariants": {
-      "max_mass_conservation_rel_err": 5.889249411122881e-14,
-      "max_background_mass_conservation_rel_err": 5.889249411122881e-14,
-      "fifo_violations_total": 0,
-      "monotonicity_violations_total": 0,
-      "s4_gt_s3_regressions": 0,
-      "pass": true
-    }
-  },
-  "full_realism_latency_run1_high_load": {
-    "baseline_median_ms": 28.662,
-    "treatment_median_ms": 29.019,
-    "median_latency_delta_pct": 1.245,
-    "baseline_max_ms": 95.011,
-    "treatment_max_ms": 94.948,
-    "max_latency_delta_pct": -0.066,
-    "baseline_peak_mem_kb_median": 1691.19,
-    "treatment_peak_mem_kb_median": 1691.17,
-    "median_peak_mem_delta_pct": -0.001,
-    "pooled_peak_mem_delta_pct": -0.001,
-    "overhead_under_2pct_pass": true
   }
 }

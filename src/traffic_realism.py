@@ -10,12 +10,13 @@ or changing any default Exp 10-18 behavior:
      exact CTM mass conservation (`<= 1e-12`) and zero evaluation-day leakage.
   3. Daganzo asymmetric merge & intersection spillback (`AsymmetricMergeConfig`).
   4. Two-phase DOT/Police contraflow setup-delay transition dynamics (`ContraflowTransitionSpec`):
-     clearing interval (opposing flush) followed by linear mobilization ramp and smooth release.
+     clearing interval (opposing flush with full 1.00x outbound flow by default) followed by
+     linear mobilization ramp and smooth release.
   5. Multi-modal traffic classes (`CIV_CAR`, `TRANSIT_BUS`, `RAIL_SHUTTLE_HUB`,
-     `EMERGENCY_FIRE_APPARATUS`): PCE-weighted bus flow with hub loading priority, bounded
+     `EMERGENCY_FIRE_APPARATUS`): PCE-weighted bus flow with first-claim hub loading, bounded
      intermodal rail-shuttle transfer capacity, and counter-flow/shoulder-adjacent emergency
      apparatus travel times decoupled from civilian jam crawl (except under total physical
-     blockage) with explicit opposing-lane capacity drag.
+     blockage) with lane-width-dependent opposing-lane capacity drag.
 
 Zero Layer 1/2 wildfire-physics imports (AST-pure Layer 3). All simulation outputs are model
 outputs on reconstructed fire timing in simulated scenarios.
@@ -70,52 +71,32 @@ CLASS_LANE_BOUNDS: dict[str | None, tuple[float, float]] = {
 # 1. Typed Domain Models (Model the Domain + Foundational Thinking)
 # ---------------------------------------------------------------------------
 
+def _require_finite(name: str, val: float) -> float:
+    v = float(val)
+    if not math.isfinite(v):
+        raise ValueError(f"{name} must be finite, got {val!r}")
+    return v
+
+
+def _require_pos(name: str, val: float) -> float:
+    v = _require_finite(name, val)
+    if v <= 0.0:
+        raise ValueError(f"{name} must be > 0, got {val!r}")
+    return v
+
+
+def _require_nonneg(name: str, val: float) -> float:
+    v = _require_finite(name, val)
+    if v < 0.0:
+        raise ValueError(f"{name} must be >= 0, got {val!r}")
+    return v
+
+
 class TrafficClass(str, Enum):
     CIV_CAR = "CIV_CAR"
     TRANSIT_BUS = "TRANSIT_BUS"
     RAIL_SHUTTLE_HUB = "RAIL_SHUTTLE_HUB"
     EMERGENCY_FIRE_APPARATUS = "EMERGENCY_FIRE_APPARATUS"
-
-
-@dataclass(frozen=True, slots=True)
-class TrafficClassParams:
-    traffic_class: TrafficClass
-    pce: float
-    pax_per_vehicle: float
-    free_flow_speed_mult: float = 1.0
-    counterflow_capable: bool = False
-
-
-DEFAULT_TRAFFIC_CLASS_PARAMS: dict[TrafficClass, TrafficClassParams] = {
-    TrafficClass.CIV_CAR: TrafficClassParams(
-        traffic_class=TrafficClass.CIV_CAR,
-        pce=1.0,
-        pax_per_vehicle=1.8,
-        free_flow_speed_mult=1.0,
-        counterflow_capable=False,
-    ),
-    TrafficClass.TRANSIT_BUS: TrafficClassParams(
-        traffic_class=TrafficClass.TRANSIT_BUS,
-        pce=2.5,
-        pax_per_vehicle=40.0,
-        free_flow_speed_mult=0.90,
-        counterflow_capable=False,
-    ),
-    TrafficClass.RAIL_SHUTTLE_HUB: TrafficClassParams(
-        traffic_class=TrafficClass.RAIL_SHUTTLE_HUB,
-        pce=0.0,
-        pax_per_vehicle=240.0,
-        free_flow_speed_mult=1.0,
-        counterflow_capable=False,
-    ),
-    TrafficClass.EMERGENCY_FIRE_APPARATUS: TrafficClassParams(
-        traffic_class=TrafficClass.EMERGENCY_FIRE_APPARATUS,
-        pce=3.0,
-        pax_per_vehicle=4.0,
-        free_flow_speed_mult=0.95,
-        counterflow_capable=True,
-    ),
-}
 
 
 @dataclass(frozen=True, slots=True)
@@ -127,6 +108,14 @@ class EdgeLaneOverrideMap:
     source_mode: str = "osm_and_pems_meta"
     n_edges_overridden: int = 0
     zero_eval_day_leakage: bool = True
+
+    def __post_init__(self) -> None:
+        if self.n_edges_overridden < 0:
+            raise ValueError(f"n_edges_overridden must be >= 0, got {self.n_edges_overridden}")
+        for e, ln in self.edge_lanes.items():
+            _require_pos(f"edge_lanes[{e}]", ln)
+        for e, ln in self.monitor_edge_lanes.items():
+            _require_pos(f"monitor_edge_lanes[{e}]", ln)
 
     def lanes_for_edge(self, graph: DynamicGraph, e: int) -> float:
         ov = self.edge_lanes.get(e)
@@ -194,9 +183,11 @@ class AsymmetricMergeConfig:
     merge_turbulence_cap_frac: float = 1.00
 
     def __post_init__(self) -> None:
-        if self.mainline_priority_mult <= 0.0 or self.arterial_priority_mult <= 0.0 or self.ramp_priority_mult <= 0.0:
-            raise ValueError("Merge priority multipliers must be > 0")
-        if not (0.50 <= self.merge_turbulence_cap_frac <= 1.00):
+        _require_pos("mainline_priority_mult", self.mainline_priority_mult)
+        _require_pos("arterial_priority_mult", self.arterial_priority_mult)
+        _require_pos("ramp_priority_mult", self.ramp_priority_mult)
+        turb = _require_finite("merge_turbulence_cap_frac", self.merge_turbulence_cap_frac)
+        if not (0.50 <= turb <= 1.00):
             raise ValueError(f"merge_turbulence_cap_frac must be in [0.50, 1.00], got {self.merge_turbulence_cap_frac}")
 
     def cell_priority_multiplier(self, road_class: str | None) -> float:
@@ -213,8 +204,9 @@ class ContraflowTransitionSpec:
 
     - Phase 0 (`t < t_activate`): `1.0` (normal lanes).
     - Phase 1 (`t_activate <= t < t_activate + clearing_delay_s`):
-        clearing interval where opposing traffic flushes out; outbound capacity applies
-        minor cone/staging drag `clearing_staging_drag` (no gain yet).
+        clearing interval where opposing inbound traffic flushes out while existing outbound
+        civilian lanes continue at full `1.00x` by default (`clearing_staging_drag=1.0`).
+        Any `< 1.0` experimental drag is strictly opt-in and safety-margin gated in CTM.
     - Phase 2 (`t_activate + clearing_delay_s <= t < t_activate + clearing_delay_s + ramp_duration_s`):
         linear mobilization ramp from `clearing_staging_drag` up to `1.0 + capacity_gain_frac`.
     - Phase 3 (`t >= t_activate + clearing_delay_s + ramp_duration_s`):
@@ -226,18 +218,27 @@ class ContraflowTransitionSpec:
     clearing_delay_s: float = 600.0
     ramp_duration_s: float = 600.0
     capacity_gain_frac: float = 0.65
-    clearing_staging_drag: float = 0.95
+    clearing_staging_drag: float = 1.0
     release_ramp_s: float = 300.0
     # Optional explicit scheduled contraflow edge activations: edge_id -> (t_activate_s, t_release_s or None)
     scheduled_edge_activations: Mapping[int, tuple[float, float | None]] = field(default_factory=dict)
 
     def __post_init__(self) -> None:
-        if self.clearing_delay_s < 0.0 or self.ramp_duration_s < 0.0 or self.release_ramp_s < 0.0:
-            raise ValueError("Contraflow transition durations must be >= 0")
-        if self.capacity_gain_frac < 0.0 or self.capacity_gain_frac > 1.5:
+        _require_nonneg("clearing_delay_s", self.clearing_delay_s)
+        _require_nonneg("ramp_duration_s", self.ramp_duration_s)
+        _require_nonneg("release_ramp_s", self.release_ramp_s)
+        gain = _require_finite("capacity_gain_frac", self.capacity_gain_frac)
+        if gain < 0.0 or gain > 1.5:
             raise ValueError(f"capacity_gain_frac must be in [0.0, 1.5], got {self.capacity_gain_frac}")
-        if not (0.5 <= self.clearing_staging_drag <= 1.0):
+        drag = _require_finite("clearing_staging_drag", self.clearing_staging_drag)
+        if not (0.5 <= drag <= 1.0):
             raise ValueError(f"clearing_staging_drag must be in [0.5, 1.0], got {self.clearing_staging_drag}")
+        for e_id, (ta_s, tr_s) in self.scheduled_edge_activations.items():
+            ta = _require_nonneg(f"scheduled_edge_activations[{e_id}][0]", ta_s)
+            if tr_s is not None:
+                tr = _require_nonneg(f"scheduled_edge_activations[{e_id}][1]", tr_s)
+                if tr < ta:
+                    raise ValueError(f"scheduled_edge_activations[{e_id}] release {tr} < activate {ta}")
 
     def capacity_multiplier(
         self,
@@ -274,14 +275,21 @@ class ContraflowTransitionSpec:
 
 @dataclass(frozen=True, slots=True)
 class TransitBusSpec:
-    """High-capacity transit bus species sharing CTM PCE capacity with priority hub loading."""
+    """High-capacity transit bus species sharing CTM PCE capacity with first-claim hub loading."""
 
     hub_demand_buses: Mapping[int, float]
     pce: float = 2.5
     pax_per_bus: float = 40.0
-    hub_loading_priority_mult: float = 2.0
     departure_start_s: float = 0.0
     mobilization_horizon_s: float = 3600.0
+
+    def __post_init__(self) -> None:
+        _require_pos("pce", self.pce)
+        _require_pos("pax_per_bus", self.pax_per_bus)
+        _require_nonneg("departure_start_s", self.departure_start_s)
+        _require_pos("mobilization_horizon_s", self.mobilization_horizon_s)
+        for h_node, demand in self.hub_demand_buses.items():
+            _require_nonneg(f"hub_demand_buses[{h_node}]", demand)
 
 
 @dataclass(frozen=True, slots=True)
@@ -291,7 +299,10 @@ class RailShuttleHubSpec:
     hub_nodes: tuple[int, ...]
     transfer_cap_pax_per_h: float = 2400.0
     headway_s: int = 600
-    pax_per_feeder_bus: float = 40.0
+
+    def __post_init__(self) -> None:
+        _require_pos("transfer_cap_pax_per_h", self.transfer_cap_pax_per_h)
+        _require_pos("headway_s", float(self.headway_s))
 
 
 @dataclass(frozen=True, slots=True)
@@ -301,13 +312,36 @@ class EmergencyApparatusSpec:
     # Directed outbound edges where fire apparatus travel counter-flow against civilians:
     # edge_id -> (t_start_s, t_end_s)
     counterflow_active_windows: Mapping[int, tuple[float, float]] = field(default_factory=dict)
-    pce: float = 3.0
     shoulder_speed_factor: float = 0.85
     counterflow_speed_factor: float = 0.80
     opposing_drag_narrow: float = 0.25          # lanes <= 2.0 (mountain/canyon 2-lane)
     opposing_drag_arterial: float = 0.12        # 2.0 < lanes <= 3.5
     opposing_drag_divided_freeway: float = 0.03 # lanes > 3.5 (divided multi-lane interstate)
     block_threshold_eng: float = 0.50
+
+    def __post_init__(self) -> None:
+        ssf = _require_pos("shoulder_speed_factor", self.shoulder_speed_factor)
+        if ssf > 1.0:
+            raise ValueError(f"shoulder_speed_factor must be in (0, 1], got {self.shoulder_speed_factor}")
+        csf = _require_pos("counterflow_speed_factor", self.counterflow_speed_factor)
+        if csf > 1.0:
+            raise ValueError(f"counterflow_speed_factor must be in (0, 1], got {self.counterflow_speed_factor}")
+        for name, val in (
+            ("opposing_drag_narrow", self.opposing_drag_narrow),
+            ("opposing_drag_arterial", self.opposing_drag_arterial),
+            ("opposing_drag_divided_freeway", self.opposing_drag_divided_freeway),
+        ):
+            v = _require_nonneg(name, val)
+            if v >= 1.0:
+                raise ValueError(f"{name} must be in [0, 1), got {val}")
+        bt = _require_nonneg("block_threshold_eng", self.block_threshold_eng)
+        if bt > 1.0:
+            raise ValueError(f"block_threshold_eng must be in [0, 1], got {self.block_threshold_eng}")
+        for e_id, (tw0, tw1) in self.counterflow_active_windows.items():
+            t0 = _require_finite(f"counterflow_active_windows[{e_id}][0]", tw0)
+            t1 = _require_finite(f"counterflow_active_windows[{e_id}][1]", tw1)
+            if t1 < t0:
+                raise ValueError(f"counterflow_active_windows[{e_id}] end {t1} < start {t0}")
 
     def opposing_capacity_factor(self, lanes: float) -> float:
         if lanes <= 2.0 + 1.0e-6:
@@ -346,27 +380,38 @@ class MultiModalTelemetry:
 
 @dataclass(frozen=True, slots=True)
 class FundamentalDiagramConfig:
-    """Opt-in HCM 6th Ed. Ch. 12 sub-critical speed-flow bend & multi-lane HOV cross-section slowdown cap.
+    """Opt-in HCM 6th Ed. Ch. 12 sub-critical speed-flow bend & optional multi-lane HOV cap.
 
     Preserves exact CTM cell flux conservation (`S`, `R` unchanged) while replacing the flat
     triangular sub-critical speed plateau with a smooth, strictly monotonic HCM quadratic bend
-    above `bp_rho_frac * rho_c` and bounding multi-lane divided interstate (`lanes >= hov_min_lanes`)
-    cross-section speed degradation when inner HOV/express lanes remain partially flowing.
+    above `bp_rho_frac * rho_c`.
+
+    Note: `enable_multilane_hov_cap` defaults to `False` and is disabled in default `full_realism`.
+    `hov_min_lanes` and `multilane_hov_max_mult` are UNSOURCED research-sensitivity constants.
     """
 
     bp_rho_frac: float = 0.55
     crit_slowdown_mult: float = 1.25
-    enable_multilane_hov_cap: bool = False
-    hov_min_lanes: float = 5.0
-    multilane_hov_max_mult: float = 3.2
+    enable_multilane_hov_cap: bool = False  # Disabled by default; HOV cap constants are UNSOURCED
+    hov_min_lanes: float = 5.0              # UNSOURCED opt-in sensitivity parameter
+    multilane_hov_max_mult: float = 3.2     # UNSOURCED opt-in sensitivity parameter
 
     def __post_init__(self) -> None:
-        if not (0.1 <= self.bp_rho_frac < 1.0):
+        bp = _require_finite("bp_rho_frac", self.bp_rho_frac)
+        if not (0.1 <= bp < 1.0):
             raise ValueError(f"bp_rho_frac must be in [0.1, 1.0), got {self.bp_rho_frac}")
-        if not (1.0 <= self.crit_slowdown_mult <= 2.5):
+        crit = _require_finite("crit_slowdown_mult", self.crit_slowdown_mult)
+        if not (1.0 <= crit <= 2.5):
             raise ValueError(f"crit_slowdown_mult must be in [1.0, 2.5], got {self.crit_slowdown_mult}")
-        if self.multilane_hov_max_mult < 1.5:
+        _require_pos("hov_min_lanes", self.hov_min_lanes)
+        hov_max = _require_finite("multilane_hov_max_mult", self.multilane_hov_max_mult)
+        if hov_max < 1.5:
             raise ValueError(f"multilane_hov_max_mult must be >= 1.5, got {self.multilane_hov_max_mult}")
+        if self.enable_multilane_hov_cap and crit > hov_max:
+            raise ValueError(
+                f"crit_slowdown_mult ({crit}) must be <= multilane_hov_max_mult ({hov_max}) "
+                "when enable_multilane_hov_cap=True to preserve speed monotonicity"
+            )
 
 
 @dataclass(frozen=True, slots=True)
@@ -541,7 +586,13 @@ def build_edge_lanes_override(
 # ---------------------------------------------------------------------------
 
 def _excel_serial_to_dt(serial: float) -> datetime.datetime:
-    return datetime.datetime(1899, 12, 30) + datetime.timedelta(days=float(serial))
+    base = datetime.datetime(1899, 12, 30) + datetime.timedelta(days=float(serial))
+    # Round to nearest minute to avoid floating-point HH:MM:59.999999 truncation artifacts
+    sec = round(base.second + base.microsecond / 1e6)
+    base = base.replace(second=0, microsecond=0) + datetime.timedelta(seconds=sec)
+    if base.second >= 30:
+        return base.replace(second=0) + datetime.timedelta(minutes=1)
+    return base.replace(second=0)
 
 
 def extract_or_load_prefire_station_routine_profiles(
@@ -1398,23 +1449,20 @@ def build_sw2_pems_simulation_inputs(
             min_motorway_link_lanes=1.0,
         )
         ramp_prof = build_prefire_corridor_ramp_profile(fire_id, det_snap, routine_bg, enable_mid_ramps=True)
-        fd_cfg = FundamentalDiagramConfig(
-            bp_rho_frac=0.55,
-            crit_slowdown_mult=1.0,
-            enable_multilane_hov_cap=True,
-            hov_min_lanes=5.0,
-            multilane_hov_max_mult=3.2,
-        )
+        # Keep default full_realism free of unsourced fire-specific HOV slowdown caps:
+        # rely solely on real OSM/PeMS lanes, pre-fire mid-corridor ramps, motorway sliver healing,
+        # and zero-leakage physical capacity lower bound max(lofo, routine_anchored).
         cf_spec = ContraflowTransitionSpec(
             clearing_delay_s=600.0,
             ramp_duration_s=600.0,
             capacity_gain_frac=0.65,
+            clearing_staging_drag=1.0,
         )
         tr_cfg = TrafficRealismConfig(
             edge_lanes=lane_map,
             ramp_profile=ramp_prof,
             contraflow_transition=cf_spec,
-            fundamental_diagram=fd_cfg,
+            fundamental_diagram=None,
         )
         cap_lofo = float(lofo_rec["cap_scale_lofo"])
         cap_ra = float(lofo_rec["diagnostic_routine_anchored_lofo"]["cap_scale_routine_anchored_lofo"])
@@ -1436,7 +1484,6 @@ __all__ = [
     "CLASS_LANE_BOUNDS",
     "ContraflowTransitionSpec",
     "CorridorRampProfile",
-    "DEFAULT_TRAFFIC_CLASS_PARAMS",
     "EdgeLaneOverrideMap",
     "EmergencyApparatusSpec",
     "FundamentalDiagramConfig",
@@ -1444,7 +1491,6 @@ __all__ = [
     "MultiModalTelemetry",
     "RailShuttleHubSpec",
     "TrafficClass",
-    "TrafficClassParams",
     "TrafficRealismConfig",
     "TransitBusSpec",
     "build_apparatus_fifo_travel_times",

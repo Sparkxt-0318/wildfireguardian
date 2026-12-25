@@ -35,10 +35,14 @@ from src.biome_registry import (
     BIOME_REGISTRY,
     COUNTRY_TO_BIOMES,
     BiomeContaminationError,
+    BiomeDomainSpec,
     BiomeId,
+    BiomeProfile,
+    BiomeRoutingParams,
     CountryCode,
     assert_no_cross_country_contamination,
     dispatch_biome_profile,
+    get_sw2_latency_treatment,
     resolve_biome_for_fire,
     verify_registry_isolation,
 )
@@ -68,8 +72,10 @@ from src.traffic_realism import (
     TrafficClass,
     TrafficRealismConfig,
     TransitBusSpec,
+    _excel_serial_to_dt,
     build_apparatus_fifo_travel_times,
     build_edge_lanes_override,
+    build_sw2_pems_simulation_inputs,
     simulate_rail_shuttle_transfer_step,
 )
 
@@ -620,7 +626,7 @@ def test_biome_registry_adapter_preserves_g1_leave_by_conservatism() -> None:
         rep = router.compute_routing_update(0.0, hz0)
         assert len(rep["cohort_routes"]) > 0
         lb = solve_exp18_dual_map_leave_by(
-            c4,
+            router.bundle,
             [0, 1],
             hazard_states=hz0,
             t_eval_s=0.0,
@@ -628,3 +634,431 @@ def test_biome_registry_adapter_preserves_g1_leave_by_conservatism() -> None:
         )
         for o in (0, 1):
             assert lb.origin_leave_by[o] <= lb_ref[o], f"{bid} produced unsafe leave-by overestimate on origin {o}"
+
+
+# ---------------------------------------------------------------------------
+# 7. Permanent Regression Tests for Interrogate Findings 1-11
+# ---------------------------------------------------------------------------
+
+def test_finding1_excel_serial_minute_rounding_prevents_bin_drops() -> None:
+    import datetime
+
+    # 2020-10-12 09:14:59.999999 must round to 09:15:00 rather than truncating to 09:14
+    dt_exact = datetime.datetime(2020, 10, 12, 9, 15, 0)
+    ser_exact = (dt_exact - datetime.datetime(1899, 12, 30)).total_seconds() / 86400.0
+    for eps in (-1.0e-10, -1.0e-9, -1.0e-8, 0.0, 1.0e-9):
+        dt_out = _excel_serial_to_dt(ser_exact + eps)
+        assert dt_out == dt_exact, f"eps={eps} produced {dt_out} instead of {dt_exact}"
+    # Verify all 3 regenerated routine files contain strictly valid 5-min bins and non-zero routine profiles
+    for fid in ("kincade_2019", "glass_2020", "silverado_2020"):
+        prof = json.loads((DATA_SW2 / f"{fid}_prefire_station_routines.json").read_text(encoding="utf-8"))
+        assert len(prof["stations"]) >= 18
+        for st in prof["stations"].values():
+            assert len(st["routine_flow_vph_total_5min"]) == len(prof["tods_local"])
+
+
+def test_finding2_default_contraflow_transition_never_regresses_s4_above_s3() -> None:
+    g = DynamicGraph(
+        H=1800,
+        n_nodes=4,
+        tail=[0, 1, 2, 1, 2, 3],
+        head=[1, 2, 3, 0, 1, 2],
+        D=[40] * 6,
+        length_m=[1000.0] * 6,
+        waitable=[True] * 4,
+        reverse_edge=[3, 4, 5, 0, 1, 2],
+        edge_classes=["primary"] * 6,
+        edge_names=["Main"] * 6,
+        node_xy=[(0.0, 0.0), (1000.0, 0.0), (2000.0, 0.0), (3000.0, 0.0)],
+    )
+    for e in (0, 1, 2):
+        g.B[e] = [(900, INF_TIME)]
+    stream = {
+        float(t): {
+            e: _make_hazard_state(e, float(t), blocked=(e < 3 and t >= 900))
+            for e in range(6)
+        }
+        for t in range(0, 1801, 150)
+    }
+    corrs = enumerate_exit_corridors(g, [0], [3], max_corridors=2)
+    cfg = RouterConfig(dt_s=15, update_interval_s=300, mobilization_horizon_s=900, occupancy=2.0)
+    sctm = build_shared_dynamic_ctm_network(g, {0: 2500.0}, [3], corrs, dt_s=15)
+
+    cf_def = ContraflowTransitionSpec()
+    assert cf_def.clearing_staging_drag == pytest.approx(1.0)
+    for cf_spec in (cf_def, ContraflowTransitionSpec(clearing_staging_drag=0.90)):
+        tr = TrafficRealismConfig(contraflow_transition=cf_spec)
+        r3 = run_strategy_simulation(g, {0: 5000.0}, [3], stream, strategy="S3", corridors=corrs, shared_ctm=sctm, cfg=cfg, traffic_realism=tr)
+        r4 = run_strategy_simulation(g, {0: 5000.0}, [3], stream, strategy="S4", corridors=corrs, shared_ctm=sctm, cfg=cfg, traffic_realism=tr)
+        assert r4.total_simulated_entrapped_vehicles <= r3.total_simulated_entrapped_vehicles + 1.0e-6
+
+
+def test_finding3_non_shelter_rail_hub_never_creates_fake_civilian_sink() -> None:
+    g = DynamicGraph(
+        H=1800,
+        n_nodes=5,
+        tail=[0, 1, 1, 0, 4],
+        head=[1, 2, 3, 4, 2],
+        D=[40, 40, 10, 80, 80],
+        length_m=[800.0, 800.0, 200.0, 1600.0, 1600.0],
+        waitable=[True] * 5,
+        reverse_edge=[None] * 5,
+        edge_classes=["primary"] * 5,
+        edge_names=["Fast1", "FastToShelter", "DeadEndRailHub", "Alt1", "AltToShelter"],
+        node_xy=[(0.0, 0.0), (800.0, 0.0), (1600.0, 0.0), (800.0, 200.0), (800.0, -800.0)],
+    )
+    g.B[1] = [(150, INF_TIME)]
+    g.B[0] = [(600, INF_TIME)]
+    stream = {
+        float(t): {
+            e: _make_hazard_state(e, float(t), blocked=((e == 1 and t >= 150) or (e == 0 and t >= 600)))
+            for e in range(5)
+        }
+        for t in range(0, 1801, 150)
+    }
+    corrs = enumerate_exit_corridors(g, [0], [2], max_corridors=4)
+    cfg = RouterConfig(dt_s=15, update_interval_s=150, mobilization_horizon_s=600, occupancy=2.0)
+    tr = TrafficRealismConfig(
+        multimodal=MultiModalFleetSpec(
+            transit_bus=TransitBusSpec(hub_demand_buses={0: 2.0}, pce=2.5, pax_per_bus=40.0, mobilization_horizon_s=600.0),
+            rail_shuttle=RailShuttleHubSpec(hub_nodes=(3,), transfer_cap_pax_per_h=3600.0, headway_s=300),
+        )
+    )
+    sctm_no = build_shared_dynamic_ctm_network(g, {0: 1500.0}, [2], corrs, dt_s=15)
+    sctm_mm = build_shared_dynamic_ctm_network(g, {0: 1500.0}, [2], corrs, dt_s=15, traffic_realism=tr)
+    c_rail = sctm_mm.cells[sctm_mm.edge_to_cell[2]]
+    assert c_rail.is_sink is False
+
+    r0 = run_strategy_simulation(g, {0: 3000.0}, [2], stream, strategy="S2", corridors=corrs, shared_ctm=sctm_no, cfg=cfg)
+    r1 = run_strategy_simulation(
+        g, {0: 3000.0}, [2], stream, strategy="S2", corridors=corrs, shared_ctm=sctm_mm, cfg=cfg,
+        monitor_edges=[2], traffic_realism=tr,
+    )
+    assert r1.total_arrived_vehicles == pytest.approx(r0.total_arrived_vehicles, abs=1.0e-6)
+    assert r1.total_simulated_entrapped_vehicles == pytest.approx(r0.total_simulated_entrapped_vehicles, abs=1.0e-6)
+    assert sum(row["flow_vph_total"] for row in r1.edge_timeseries[2]) == pytest.approx(0.0, abs=1.0e-6)
+    assert r1.multimodal_telemetry is not None
+    assert r1.multimodal_telemetry.rail_pax_arrived_at_hubs > 0.0
+    assert r1.multimodal_telemetry.rail_mass_conservation_rel_err <= 1.0e-12
+
+
+def test_finding4_apparatus_drag_deduplicates_per_contracted_cell() -> None:
+    g = DynamicGraph(
+        H=1800,
+        n_nodes=5,
+        tail=[0, 1, 2, 3],
+        head=[1, 2, 3, 4],
+        D=[6] * 4,
+        length_m=[100.0] * 4,
+        waitable=[True] * 5,
+        reverse_edge=[None] * 4,
+        edge_classes=["secondary"] * 4,
+        edge_names=["Seg"] * 4,
+        node_xy=[(i * 100.0, 0.0) for i in range(5)],
+    )
+    stream = _clear_hazard_stream(g)
+    corrs = enumerate_exit_corridors(g, [0], [4], max_corridors=2)
+    cfg = RouterConfig(dt_s=15, update_interval_s=300, mobilization_horizon_s=900, occupancy=2.0)
+    sctm = build_shared_dynamic_ctm_network(g, {0: 3000.0}, [4], corrs, dt_s=15)
+    assert len(sctm.cells[0].edges) == 4
+
+    app1 = EmergencyApparatusSpec(counterflow_active_windows={0: (0.0, 1800.0)})
+    app4 = EmergencyApparatusSpec(counterflow_active_windows={e: (0.0, 1800.0) for e in range(4)})
+    r1 = run_strategy_simulation(
+        g, {0: 6000.0}, [4], stream, strategy="S2", corridors=corrs, shared_ctm=sctm, cfg=cfg,
+        monitor_edges=[0], traffic_realism=TrafficRealismConfig(multimodal=MultiModalFleetSpec(emergency_apparatus=app1)),
+    )
+    r4 = run_strategy_simulation(
+        g, {0: 6000.0}, [4], stream, strategy="S2", corridors=corrs, shared_ctm=sctm, cfg=cfg,
+        monitor_edges=[0], traffic_realism=TrafficRealismConfig(multimodal=MultiModalFleetSpec(emergency_apparatus=app4)),
+    )
+    assert r1.multimodal_telemetry is not None and r4.multimodal_telemetry is not None
+    assert r4.multimodal_telemetry.apparatus_counterflow_drag_cell_steps == 120
+    assert r4.multimodal_telemetry.apparatus_counterflow_drag_cell_steps == r1.multimodal_telemetry.apparatus_counterflow_drag_cell_steps
+    f1 = max(row["flow_vph_total"] for row in r1.edge_timeseries[0])
+    f4 = max(row["flow_vph_total"] for row in r4.edge_timeseries[0])
+    assert f4 == pytest.approx(f1, abs=1.0e-6)
+    assert f4 == pytest.approx(1620.0, abs=1.0)
+
+
+def test_finding5_contraflow_reactivation_resets_clearing_and_ramp() -> None:
+    g = DynamicGraph(
+        H=3600,
+        n_nodes=4,
+        tail=[0, 1, 2, 1, 2, 3],
+        head=[1, 2, 3, 0, 1, 2],
+        D=[40] * 6,
+        length_m=[1000.0] * 6,
+        waitable=[True] * 4,
+        reverse_edge=[3, 4, 5, 0, 1, 2],
+        edge_classes=["primary"] * 6,
+        edge_names=["Main"] * 6,
+        node_xy=[(0.0, 0.0), (1000.0, 0.0), (2000.0, 0.0), (3000.0, 0.0)],
+    )
+    stream = {
+        float(t): {
+            e: _make_hazard_state(e, float(t), blocked=(e >= 3 and 1200 <= t <= 2100))
+            for e in range(6)
+        }
+        for t in range(0, 3601, 300)
+    }
+    corrs = enumerate_exit_corridors(g, [0], [3], max_corridors=2)
+    cfg = RouterConfig(dt_s=15, update_interval_s=300, mobilization_horizon_s=3600, occupancy=2.0)
+    cf = ContraflowTransitionSpec(
+        clearing_delay_s=600.0, ramp_duration_s=600.0, capacity_gain_frac=0.65,
+        clearing_staging_drag=0.95, release_ramp_s=300.0,
+    )
+    r = run_strategy_simulation(
+        g, {0: 12000.0}, [3], stream, strategy="S4", corridors=corrs, cfg=cfg,
+        monitor_edges=[0], traffic_realism=TrafficRealismConfig(contraflow_transition=cf),
+    )
+    by_t = {row["t_s"]: row["flow_vph_total"] for row in r.edge_timeseries[0]}
+    # After release (t=1200..2100) and reactivation at t=2400, clearing delay runs t=2400..3000 (not 5346 vph!)
+    assert by_t[2400.0] == pytest.approx(3078.0, abs=10.0)
+    assert by_t[2700.0] == pytest.approx(3078.0, abs=10.0)
+    # Then linear ramp rises during t=3000..3600
+    assert by_t[3000.0] > by_t[2700.0] + 100.0
+    assert by_t[3300.0] > by_t[3000.0] + 500.0
+
+
+def test_finding6_ramp_profile_autounpack_rail_park_and_ride_and_no_dead_fields() -> None:
+    g = _make_corridor_graph(horizon_s=3600, n_main_edges=4, road_class="motorway")
+    stream = _clear_hazard_stream(g)
+    corrs = enumerate_exit_corridors(g, [0], [4], max_corridors=2)
+    cfg = RouterConfig(dt_s=15, update_interval_s=300, mobilization_horizon_s=1800, occupancy=2.0)
+    n_bins = g.H // 300
+    ramp = CorridorRampProfile(
+        upstream_inflow_vph={0: (5000.0,) * n_bins},
+        mainline_corridor_paths={0: (0, 1, 2, 3)},
+        mid_onramp_inflow_vph={1: (1500.0,) * n_bins},
+        mid_offramp_exit_frac={2: (0.25,) * n_bins},
+    )
+    r_alone = run_strategy_simulation(
+        g, {0: 2000.0}, [4], stream, strategy="S2", corridors=corrs, cfg=cfg,
+        traffic_realism=TrafficRealismConfig(ramp_profile=ramp),
+    )
+    r_manual = run_strategy_simulation(
+        g, {0: 2000.0}, [4], stream, strategy="S2", corridors=corrs, cfg=cfg,
+        background_edge_inflow_vph=ramp.combined_background_inflow_vph(),
+        background_corridor_paths=ramp.combined_corridor_paths(),
+        traffic_realism=TrafficRealismConfig(ramp_profile=ramp),
+    )
+    assert r_alone.background_injected_vehicles == pytest.approx(r_manual.background_injected_vehicles, abs=1.0e-6)
+    assert r_alone.background_injected_vehicles > 6000.0
+    assert r_alone.background_mass_conservation_rel_err <= 1.0e-12
+
+    # Rail shuttle works cleanly without transit_bus via direct park-and-ride at shelter hub
+    r_rail = run_strategy_simulation(
+        g, {0: 2000.0}, [4], stream, strategy="S2", corridors=corrs, cfg=cfg,
+        traffic_realism=TrafficRealismConfig(
+            multimodal=MultiModalFleetSpec(rail_shuttle=RailShuttleHubSpec(hub_nodes=(4,), transfer_cap_pax_per_h=3600.0, headway_s=600))
+        ),
+    )
+    assert r_rail.multimodal_telemetry is not None
+    assert r_rail.multimodal_telemetry.rail_pax_arrived_at_hubs == pytest.approx(2000.0, abs=1.0e-4)
+    assert r_rail.multimodal_telemetry.rail_pax_boarded > 0.0
+    assert r_rail.multimodal_telemetry.rail_mass_conservation_rel_err <= 1.0e-12
+
+    # Non-shelter rail hub with transit_bus=None fails loudly rather than silently returning 0.0
+    with pytest.raises(ValueError, match="park-and-ride"):
+        run_strategy_simulation(
+            g, {0: 2000.0}, [4], stream, strategy="S2", corridors=corrs, cfg=cfg,
+            traffic_realism=TrafficRealismConfig(
+                multimodal=MultiModalFleetSpec(rail_shuttle=RailShuttleHubSpec(hub_nodes=(2,), transfer_cap_pax_per_h=3600.0, headway_s=600))
+            ),
+        )
+
+    # Dead no-op fields are removed from the API
+    with pytest.raises(TypeError):
+        TransitBusSpec(hub_demand_buses={0: 1.0}, hub_loading_priority_mult=2.0)  # type: ignore[call-arg]
+    with pytest.raises(TypeError):
+        RailShuttleHubSpec(hub_nodes=(4,), pax_per_feeder_bus=40.0)  # type: ignore[call-arg]
+    with pytest.raises(TypeError):
+        EmergencyApparatusSpec(pce=3.0)  # type: ignore[call-arg]
+
+
+def test_finding7_fd_monotonicity_and_boundary_validation_reject_nan_and_nonpositive() -> None:
+    # Non-monotonic FD config is rejected at construction
+    with pytest.raises(ValueError, match="monotonicity"):
+        FundamentalDiagramConfig(
+            bp_rho_frac=0.55, crit_slowdown_mult=2.2, enable_multilane_hov_cap=True,
+            hov_min_lanes=5.0, multilane_hov_max_mult=1.8,
+        )
+    # NaN / non-positive / out-of-range inputs rejected at construction
+    with pytest.raises(ValueError):
+        AsymmetricMergeConfig(mainline_priority_mult=float("nan"))
+    with pytest.raises(ValueError):
+        AsymmetricMergeConfig(ramp_priority_mult=float("inf"))
+    with pytest.raises(ValueError):
+        TransitBusSpec(hub_demand_buses={0: 10.0}, pce=0.0)
+    with pytest.raises(ValueError):
+        TransitBusSpec(hub_demand_buses={0: float("nan")})
+    with pytest.raises(ValueError):
+        RailShuttleHubSpec(hub_nodes=(1,), transfer_cap_pax_per_h=0.0)
+    with pytest.raises(ValueError):
+        RailShuttleHubSpec(hub_nodes=(1,), headway_s=0)
+    with pytest.raises(ValueError):
+        EmergencyApparatusSpec(shoulder_speed_factor=float("nan"))
+    with pytest.raises(ValueError):
+        ContraflowTransitionSpec(clearing_delay_s=float("nan"))
+    with pytest.raises(ValueError):
+        EdgeLaneOverrideMap(edge_lanes={0: 0.0})
+    with pytest.raises(ValueError):
+        BiomeRoutingParams(
+            shadow_evac_multiplier=float("nan"), default_occupancy=2.0, mobilization_horizon_s=3600,
+            use_single_spine_canyon_gate=True, jam_mult_threshold=2.5, collector_min_cap_vps=0.24,
+            conservative_portal_margin_s=0, capacity_scale_default=1.0, free_flow_speed_scale_default=1.0,
+            blackout_persistence_s=0, contraflow_clearing_delay_s=0.0, contraflow_ramp_duration_s=0.0,
+            contraflow_capacity_gain_frac=0.5,
+        )
+
+    # Valid FD config has strictly non-increasing speed as density rises
+    g = _make_corridor_graph(horizon_s=1800, n_main_edges=2, road_class="motorway")
+    stream = _clear_hazard_stream(g)
+    corrs = enumerate_exit_corridors(g, [0], [2], max_corridors=2)
+    fd_valid = FundamentalDiagramConfig(
+        bp_rho_frac=0.55, crit_slowdown_mult=1.25, enable_multilane_hov_cap=True,
+        hov_min_lanes=5.0, multilane_hov_max_mult=2.5,
+    )
+    cfg = RouterConfig(dt_s=15, update_interval_s=300, knot_step_s=15, mobilization_horizon_s=1800, occupancy=1.0)
+    n_steps = g.H // cfg.dt_s
+    r = run_strategy_simulation(
+        g, {0: 1500.0}, [2], stream, strategy="S2", corridors=corrs, cfg=cfg,
+        departure_weights_override=[1.0 / n_steps] * n_steps, monitor_edges=[0],
+        traffic_realism=TrafficRealismConfig(
+            edge_lanes=EdgeLaneOverrideMap(edge_lanes={0: 6.0, 1: 1.0}, n_edges_overridden=2),
+            fundamental_diagram=fd_valid,
+        ),
+    )
+    pts = [(x["rho"], x["speed_kmh"]) for x in r.edge_timeseries[0]]
+    for (rho_a, v_a), (rho_b, v_b) in zip(pts, pts[1:]):
+        if rho_b > rho_a + 1.0e-6:
+            assert v_b <= v_a + 1.0e-6, f"Non-monotonic FD speed jump: rho {rho_a}->{rho_b}, v {v_a}->{v_b}"
+
+
+def test_finding8_default_full_realism_disables_unsourced_hov_cap() -> None:
+    lofo_all = json.loads((DATA_EXP15 / "lofo_fundamental_diagram.json").read_text(encoding="utf-8"))
+    for fid in ("kincade_2019", "glass_2020", "silverado_2020"):
+        det_snap = json.loads((DATA_EXP14 / f"{fid}/detectors_snapped.json").read_text(encoding="utf-8"))
+        routine_bg = json.loads((DATA_EXP15 / f"{fid}/routine_background_flow.json").read_text(encoding="utf-8"))
+        zone_mob = json.loads((DATA_EXP15 / f"{fid}/zone_mobilization.json").read_text(encoding="utf-8"))
+        ov = build_sw2_pems_simulation_inputs(
+            fire_id=fid,
+            variant="full_realism",
+            bundle={"detectors_snapped": det_snap},
+            lofo_rec=lofo_all["lofo_by_target_fire"][fid],
+            routine_bg=routine_bg,
+            zone_mob=zone_mob,
+            cfg=RouterConfig(),
+        )
+        tr_cfg: TrafficRealismConfig = ov["sim_kwargs"]["traffic_realism"]
+        assert tr_cfg.fundamental_diagram is None or tr_cfg.fundamental_diagram.enable_multilane_hov_cap is False
+        assert tr_cfg.contraflow_transition is not None
+        assert tr_cfg.contraflow_transition.clearing_staging_drag == pytest.approx(1.0)
+
+
+def test_finding9_biome_contamination_bypasses_all_blocked() -> None:
+    us = dispatch_biome_profile(BiomeId.US_WUI_CANYON, country_code=CountryCode.US)
+    kr = dispatch_biome_profile(BiomeId.KR_MOUNTAIN_PINE, country_code=CountryCode.KR)
+
+    # Bypass 1: Forged KR profile with US_WUI_CANYON biome_id / US protocol / PeMS / Carr 1.1902 / camp_fire_2018
+    with pytest.raises(BiomeContaminationError):
+        BiomeProfile(
+            biome_id=BiomeId.US_WUI_CANYON,
+            country_code=CountryCode.KR,
+            display_name="Forged1",
+            isolation_tag="KR::US_WUI_CANYON",
+            routing=us.routing,
+            domain=BiomeDomainSpec("US_SHERIFF_GENASYS_ZONES", "Caltrans_PeMS_5min", "chaparral", 25.0, 120.0, 800.0),
+            contraflow_spec=us.contraflow_spec,
+            canonical_fire_ids=("camp_fire_2018",),
+        )
+
+    # Bypass 2: Forged KR_MOUNTAIN_PINE carrying US domain flags & Carr 1.1902
+    with pytest.raises(BiomeContaminationError):
+        BiomeProfile(
+            biome_id=BiomeId.KR_MOUNTAIN_PINE,
+            country_code=CountryCode.KR,
+            display_name="Forged2",
+            isolation_tag="KR::KR_MOUNTAIN_PINE",
+            routing=us.routing,
+            domain=us.domain,
+            contraflow_spec=us.contraflow_spec,
+            canonical_fire_ids=("uiseong_yeongdeok_2025",),
+        )
+
+    # Bypass 3: Forged KR profile carrying only Carr 1.1902 shadow_evac_multiplier
+    with pytest.raises(BiomeContaminationError):
+        BiomeProfile(
+            biome_id=BiomeId.KR_MOUNTAIN_PINE,
+            country_code=CountryCode.KR,
+            display_name="ForgedCarr",
+            isolation_tag="KR::KR_MOUNTAIN_PINE",
+            routing=us.routing,
+            domain=kr.domain,
+            contraflow_spec=kr.contraflow_spec,
+            canonical_fire_ids=("uiseong_yeongdeok_2025",),
+        )
+
+    # Bypass 4: Forged KR profile carrying a US canonical fire ID
+    with pytest.raises(BiomeContaminationError):
+        BiomeProfile(
+            biome_id=BiomeId.KR_MOUNTAIN_PINE,
+            country_code=CountryCode.KR,
+            display_name="ForgedFire",
+            isolation_tag="KR::KR_MOUNTAIN_PINE",
+            routing=kr.routing,
+            domain=kr.domain,
+            contraflow_spec=kr.contraflow_spec,
+            canonical_fire_ids=("camp_fire_2018",),
+        )
+
+    # Bypass 5: Duck-typed fake profile passed directly to AdaptiveDualMapRouter
+    g = _make_corridor_graph(horizon_s=3600, n_main_edges=2, road_class="primary")
+    corrs = enumerate_exit_corridors(g, [0], [2], max_corridors=2)
+    c4 = build_exp18_ablation_arms(g, {0: 300.0}, [2], corridors=corrs)["C4_AMR_Graph"]
+    fake_profile = type("FakeProfile", (), {"country_code": CountryCode.KR, "routing": us.routing, "isolation_tag": "KR::FAKE", "contraflow_spec": us.contraflow_spec})()
+    with pytest.raises(BiomeContaminationError):
+        AdaptiveDualMapRouter(c4, {0: 300.0}, strategy="S4", biome_profile=fake_profile)
+
+
+def test_finding10_get_sw2_latency_treatment_returns_compiled_bundle() -> None:
+    g = _make_corridor_graph(horizon_s=7200, n_main_edges=4, road_class="primary")
+    origin_veh = {0: 300.0}
+    shelters = [4]
+    corrs = enumerate_exit_corridors(g, [0], shelters, max_corridors=2)
+    c4 = build_exp18_ablation_arms(g, origin_veh, shelters, corridors=corrs)["C4_AMR_Graph"]
+    ts = get_sw2_latency_treatment(
+        fire_id="jasper_2024",
+        variant="registry_only",
+        bundle=c4,
+        origin_veh=origin_veh,
+        corridors=corrs,
+        cfg=RouterConfig(),
+    )
+    assert ts["biome_id"] == "CA_BOREAL_HIGHWAY"
+    assert ts["bundle"] is ts["router"].bundle
+    assert ts["bundle"].arm_cfg.use_dual_canyon_gate is False
+    assert ts["bundle"].arm_cfg.jam_mult_threshold == pytest.approx(3.0)
+    assert ts["bundle"].arm_cfg.collector_min_cap_vps == pytest.approx(0.30)
+    assert ts["leave_by_kwargs"] == {"conservative_portal_margin_s": 300}
+
+
+def test_finding11_data_manifest_clean_paths_and_hashes() -> None:
+    import hashlib
+
+    raw_txt = (DATA_SW2 / "data_manifest.json").read_text(encoding="utf-8")
+    assert "closure-run" not in raw_txt.lower()
+    manifest = json.loads(raw_txt)
+    for entry in manifest["inputs"]:
+        for key in ("path", "resolved_path"):
+            p_val = entry[key]
+            assert not Path(p_val).is_absolute(), f"Manifest {key} must not be an absolute local path: {p_val}"
+            assert "brain/" not in p_val.lower(), f"Leaked scratch path in {key}: {p_val}"
+        rp = entry["resolved_path"]
+        if not rp.startswith("external_readonly:"):
+            p = ROOT / rp
+            assert p.exists(), f"Manifest entry missing on disk: {rp}"
+            h = hashlib.sha256(p.read_bytes()).hexdigest()
+            assert h == entry["sha256"], f"SHA-256 mismatch on {rp}: manifest={entry['sha256']} actual={h}"
+            assert p.stat().st_size == entry["bytes"], f"Byte size mismatch on {rp}"

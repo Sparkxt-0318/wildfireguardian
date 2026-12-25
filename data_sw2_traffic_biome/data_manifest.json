@@ -1,6 +1,6 @@
 {
   "schema_version": "sw2.data_manifest.v1",
-  "generated_utc": "2026-12-25T11:18:37Z",
+  "generated_utc": "2026-12-25T12:11:12Z",
   "gate_g0_real_data_only": true,
   "zero_eval_day_leakage_verified": true,
   "n_inputs": 27,
@@ -8,7 +8,7 @@
     {
       "id": "pems_meta_ca_meta_csv",
       "path": "data_exp14/raw/pems_meta/ca_meta.csv",
-      "resolved_path": "/Users/jp/Desktop/wfg-exp-coupled-defense/data_exp14/raw/pems_meta/ca_meta.csv",
+      "resolved_path": "data_exp14/raw/pems_meta/ca_meta.csv",
       "bytes": 570431,
       "sha256": "57c5edb5e6f1d1802440426f2bd07f54d812859135989c740ab96b1448b087ee",
       "provenance": "Caltrans PeMS official station metadata (LargeST NeurIPS 2023 ca_meta.csv, 8,600 CA stations)",
@@ -17,7 +17,7 @@
     {
       "id": "kincade_graph_osm",
       "path": "data_exp14/kincade_2019/graph.json",
-      "resolved_path": "/Users/jp/.gemini/antigravity/brain/746ec8b8-ae4f-454f-bb4f-ff8f39a1e5ca/scratch/wt-sw2-traffic-biome/data_exp14/kincade_2019/graph.json",
+      "resolved_path": "data_exp14/kincade_2019/graph.json",
       "bytes": 4298913,
       "sha256": "13d24c767640a210f3e4689aca60bcd97f18f4477f82bc479bf95fb938b52f2c",
       "provenance": "Real OSM road network + directional lanes tags for Kincade 2019 (Sonoma US-101)",
@@ -26,7 +26,7 @@
     {
       "id": "kincade_detectors_snapped",
       "path": "data_exp14/kincade_2019/detectors_snapped.json",
-      "resolved_path": "/Users/jp/.gemini/antigravity/brain/746ec8b8-ae4f-454f-bb4f-ff8f39a1e5ca/scratch/wt-sw2-traffic-biome/data_exp14/kincade_2019/detectors_snapped.json",
+      "resolved_path": "data_exp14/kincade_2019/detectors_snapped.json",
       "bytes": 16464,
       "sha256": "7fb1248edf19193dac8b0e7c1445d61e4c6259393e207fe08cfb9d372c8620d7",
       "provenance": "23 matched Caltrans PeMS US-101 stations + ca_meta_lanes for Kincade 2019",
@@ -35,7 +35,7 @@
     {
       "id": "kincade_pems_parsed",
       "path": "data_exp14/kincade_2019/pems_parsed.json",
-      "resolved_path": "/Users/jp/.gemini/antigravity/brain/746ec8b8-ae4f-454f-bb4f-ff8f39a1e5ca/scratch/wt-sw2-traffic-biome/data_exp14/kincade_2019/pems_parsed.json",
+      "resolved_path": "data_exp14/kincade_2019/pems_parsed.json",
       "bytes": 1683086,
       "sha256": "4795ef9b901ca1445747f783e54711d01b582d4d16a1119999e42263aa3ff985",
       "provenance": "Parsed Zenodo 7410114 5-min PeMS speeds/flows for Kincade 2019",
@@ -44,7 +44,7 @@
     {
       "id": "kincade_raw_xlsx",
       "path": "data_exp14/raw/kincade_2019/data_routine_evacuation.xlsx",
-      "resolved_path": "/Users/jp/Desktop/wfg-exp-coupled-defense/data_exp14/raw/kincade_2019/data_routine_evacuation.xlsx",
+      "resolved_path": "data_exp14/raw/kincade_2019/data_routine_evacuation.xlsx",
       "bytes": 12888979,
       "sha256": "e4e92a9406f3374f2524e29925268e0f038a187ab0ccc676ed23bbaaeea2e770",
       "provenance": "Raw Zenodo 7410114 Caltrans PeMS 5-min workbook (Kincade 2019)",
@@ -53,7 +53,7 @@
     {
       "id": "glass_graph_osm",
       "path": "data_exp14/glass_2020/graph.json",
-      "resolved_path": "/Users/jp/.gemini/antigravity/brain/746ec8b8-ae4f-454f-bb4f-ff8f39a1e5ca/scratch/wt-sw2-traffic-biome/data_exp14/glass_2020/graph.json",
+      "resolved_path": "data_exp14/glass_2020/graph.json",
       "bytes": 4185678,
       "sha256": "a48a06c030ea0c3f25a6425c38b22c47c8f1a964a1b777e693841e1d33c3dc2a",
       "provenance": "Real OSM road network + directional lanes tags for Glass 2020 (Sonoma/Napa US-101)",
@@ -62,7 +62,7 @@
     {
       "id": "glass_detectors_snapped",
       "path": "data_exp14/glass_2020/detectors_snapped.json",
-      "resolved_path": "/Users/jp/.gemini/antigravity/brain/746ec8b8-ae4f-454f-bb4f-ff8f39a1e5ca/scratch/wt-sw2-traffic-biome/data_exp14/glass_2020/detectors_snapped.json",
+      "resolved_path": "data_exp14/glass_2020/detectors_snapped.json",
       "bytes": 16438,
       "sha256": "aa8ed05679f7a6378ec89684bc2cf3051a12fb4da1430307395916e2d7b33c1f",
       "provenance": "23 matched Caltrans PeMS US-101 stations + ca_meta_lanes for Glass 2020",
@@ -71,7 +71,7 @@
     {
       "id": "glass_pems_parsed",
       "path": "data_exp14/glass_2020/pems_parsed.json",
-      "resolved_path": "/Users/jp/.gemini/antigravity/brain/746ec8b8-ae4f-454f-bb4f-ff8f39a1e5ca/scratch/wt-sw2-traffic-biome/data_exp14/glass_2020/pems_parsed.json",
+      "resolved_path": "data_exp14/glass_2020/pems_parsed.json",
       "bytes": 1758082,
       "sha256": "e3b18dad649d2514028a639a81c1dd92e55cf354b2ae74bbb4dba27e704eb601",
       "provenance": "Parsed Zenodo 7410114 5-min PeMS speeds/flows for Glass 2020",
@@ -80,7 +80,7 @@
     {
       "id": "glass_raw_xlsx",
       "path": "data_exp14/raw/glass_2020/data.xlsx",
-      "resolved_path": "/Users/jp/Desktop/wfg-exp-coupled-defense/data_exp14/raw/glass_2020/data.xlsx",
+      "resolved_path": "data_exp14/raw/glass_2020/data.xlsx",
       "bytes": 16925975,
       "sha256": "fcafd4149246b1e6ea4ea6020245f670ded4901a9e26b01afd6b3f2ada5dabf5",
       "provenance": "Raw Zenodo 7410114 Caltrans PeMS 5-min workbook (Glass 2020)",
@@ -89,7 +89,7 @@
     {
       "id": "silverado_graph_osm",
       "path": "data_exp14/silverado_2020/graph.json",
-      "resolved_path": "/Users/jp/.gemini/antigravity/brain/746ec8b8-ae4f-454f-bb4f-ff8f39a1e5ca/scratch/wt-sw2-traffic-biome/data_exp14/silverado_2020/graph.json",
+      "resolved_path": "data_exp14/silverado_2020/graph.json",
       "bytes": 7847819,
       "sha256": "e53fb828c53d1849378c45044952e968f1a96d9f4d4a42addfac2c193d5e4feb",
       "provenance": "Real OSM road network + directional lanes tags for Silverado 2020 (Orange County I-5)",
@@ -98,7 +98,7 @@
     {
       "id": "silverado_detectors_snapped",
       "path": "data_exp14/silverado_2020/detectors_snapped.json",
-      "resolved_path": "/Users/jp/.gemini/antigravity/brain/746ec8b8-ae4f-454f-bb4f-ff8f39a1e5ca/scratch/wt-sw2-traffic-biome/data_exp14/silverado_2020/detectors_snapped.json",
+      "resolved_path": "data_exp14/silverado_2020/detectors_snapped.json",
       "bytes": 12534,
       "sha256": "ca0825de238440f62b346c922cad49d313fd3bc13f1ecaac07326ac7ad500fe7",
       "provenance": "18 matched Caltrans PeMS I-5 stations + ca_meta_lanes for Silverado 2020",
@@ -107,7 +107,7 @@
     {
       "id": "silverado_pems_parsed",
       "path": "data_exp14/silverado_2020/pems_parsed.json",
-      "resolved_path": "/Users/jp/.gemini/antigravity/brain/746ec8b8-ae4f-454f-bb4f-ff8f39a1e5ca/scratch/wt-sw2-traffic-biome/data_exp14/silverado_2020/pems_parsed.json",
+      "resolved_path": "data_exp14/silverado_2020/pems_parsed.json",
       "bytes": 1271377,
       "sha256": "30c5c44898c6379d87a2dcddc17fe927c2e04446d115fc86ce04d073d1a422c8",
       "provenance": "Parsed Zenodo 7410114 5-min PeMS speeds/flows for Silverado 2020",
@@ -116,7 +116,7 @@
     {
       "id": "silverado_raw_xlsx",
       "path": "data_exp14/raw/silverado_2020/data.xlsx",
-      "resolved_path": "/Users/jp/Desktop/wfg-exp-coupled-defense/data_exp14/raw/silverado_2020/data.xlsx",
+      "resolved_path": "data_exp14/raw/silverado_2020/data.xlsx",
       "bytes": 9348871,
       "sha256": "d7585e1bbf1182cbd77eaaf0350e3ccaf658debf6b266a05135c147fc6383025",
       "provenance": "Raw Zenodo 7410114 Caltrans PeMS 5-min workbook (Silverado 2020)",
@@ -125,7 +125,7 @@
     {
       "id": "exp15_lofo_fd",
       "path": "data_exp15/lofo_fundamental_diagram.json",
-      "resolved_path": "/Users/jp/.gemini/antigravity/brain/746ec8b8-ae4f-454f-bb4f-ff8f39a1e5ca/scratch/wt-sw2-traffic-biome/data_exp15/lofo_fundamental_diagram.json",
+      "resolved_path": "data_exp15/lofo_fundamental_diagram.json",
       "bytes": 3757,
       "sha256": "c699290b72fb252da4f34411ee9b3102a411015a421792bc700b471c4f784061",
       "provenance": "Out-of-sample LOFO wildfire fundamental diagram & routine-anchored capacity lower bound",
@@ -134,7 +134,7 @@
     {
       "id": "exp15_carr_kernel",
       "path": "data_exp15/carr_2018_departure_kernel.json",
-      "resolved_path": "/Users/jp/.gemini/antigravity/brain/746ec8b8-ae4f-454f-bb4f-ff8f39a1e5ca/scratch/wt-sw2-traffic-biome/data_exp15/carr_2018_departure_kernel.json",
+      "resolved_path": "data_exp15/carr_2018_departure_kernel.json",
       "bytes": 767,
       "sha256": "f0342cf3fb49a5ad8f5735fbb9851549a98d49d2b85c04ab309f162fe81a8c6a",
       "provenance": "Empirical Carr 2018 departure kernel (19.02% shadow evacuation)",
@@ -143,7 +143,7 @@
     {
       "id": "exp15_kincade_routine_bg",
       "path": "data_exp15/kincade_2019/routine_background_flow.json",
-      "resolved_path": "/Users/jp/.gemini/antigravity/brain/746ec8b8-ae4f-454f-bb4f-ff8f39a1e5ca/scratch/wt-sw2-traffic-biome/data_exp15/kincade_2019/routine_background_flow.json",
+      "resolved_path": "data_exp15/kincade_2019/routine_background_flow.json",
       "bytes": 29714,
       "sha256": "15b47864767b45f2d5a0a8e1fee4873d218d7e6abc4eed358dc67404db304951",
       "provenance": "Pre-fire Saturday routine upstream corridor metadata (Kincade 2019)",
@@ -152,7 +152,7 @@
     {
       "id": "exp15_glass_routine_bg",
       "path": "data_exp15/glass_2020/routine_background_flow.json",
-      "resolved_path": "/Users/jp/.gemini/antigravity/brain/746ec8b8-ae4f-454f-bb4f-ff8f39a1e5ca/scratch/wt-sw2-traffic-biome/data_exp15/glass_2020/routine_background_flow.json",
+      "resolved_path": "data_exp15/glass_2020/routine_background_flow.json",
       "bytes": 29501,
       "sha256": "59daf87d15a64f266a2f62926b627ae801262560f072bec3114b6a85e31be390",
       "provenance": "Pre-fire Monday routine upstream corridor metadata (Glass 2020)",
@@ -161,7 +161,7 @@
     {
       "id": "exp15_silverado_routine_bg",
       "path": "data_exp15/silverado_2020/routine_background_flow.json",
-      "resolved_path": "/Users/jp/.gemini/antigravity/brain/746ec8b8-ae4f-454f-bb4f-ff8f39a1e5ca/scratch/wt-sw2-traffic-biome/data_exp15/silverado_2020/routine_background_flow.json",
+      "resolved_path": "data_exp15/silverado_2020/routine_background_flow.json",
       "bytes": 30332,
       "sha256": "d061b42f2c683512ba98b6dee248d6788905f983334afb5b8701157c1cedd711",
       "provenance": "Pre-fire Monday routine upstream corridor metadata (Silverado 2020)",
@@ -170,7 +170,7 @@
     {
       "id": "exp15_kincade_zones",
       "path": "data_exp15/kincade_2019/zone_mobilization.json",
-      "resolved_path": "/Users/jp/.gemini/antigravity/brain/746ec8b8-ae4f-454f-bb4f-ff8f39a1e5ca/scratch/wt-sw2-traffic-biome/data_exp15/kincade_2019/zone_mobilization.json",
+      "resolved_path": "data_exp15/kincade_2019/zone_mobilization.json",
       "bytes": 50692,
       "sha256": "a426a73d84e96f530f68c3e99e3956a7d61dbc2f16d10dd2df5d02a274c7b85a",
       "provenance": "Documented historical evacuation order waves (Kincade 2019)",
@@ -179,7 +179,7 @@
     {
       "id": "exp15_glass_zones",
       "path": "data_exp15/glass_2020/zone_mobilization.json",
-      "resolved_path": "/Users/jp/.gemini/antigravity/brain/746ec8b8-ae4f-454f-bb4f-ff8f39a1e5ca/scratch/wt-sw2-traffic-biome/data_exp15/glass_2020/zone_mobilization.json",
+      "resolved_path": "data_exp15/glass_2020/zone_mobilization.json",
       "bytes": 35503,
       "sha256": "4b038c504b37a6a2941b8c0b275e4cd8fdd1417605090198298fe635b7893be5",
       "provenance": "Documented historical evacuation order waves (Glass 2020)",
@@ -188,7 +188,7 @@
     {
       "id": "exp15_silverado_zones",
       "path": "data_exp15/silverado_2020/zone_mobilization.json",
-      "resolved_path": "/Users/jp/.gemini/antigravity/brain/746ec8b8-ae4f-454f-bb4f-ff8f39a1e5ca/scratch/wt-sw2-traffic-biome/data_exp15/silverado_2020/zone_mobilization.json",
+      "resolved_path": "data_exp15/silverado_2020/zone_mobilization.json",
       "bytes": 22249,
       "sha256": "70a5bf5d617ed68ed6bf6d8b5f6e4027555242aaa84b9d015e5801435e953317",
       "provenance": "Documented historical evacuation order waves (Silverado 2020)",
@@ -196,17 +196,17 @@
     },
     {
       "id": "kec_vds2_summary",
-      "path": "/Users/jp/wildfireguardian-forecast/research/kcf-validate/out/vds/vds2_summary.json",
-      "resolved_path": "/Users/jp/wildfireguardian-forecast/research/kcf-validate/out/vds/vds2_summary.json",
+      "path": "external_readonly:wildfireguardian-forecast/research/kcf-validate/out/vds/vds2_summary.json",
+      "resolved_path": "external_readonly:wildfireguardian-forecast/research/kcf-validate/out/vds/vds2_summary.json",
       "bytes": 577,
       "sha256": "f9c47588d121b958f4b817384233153e21c9e99a67db6fee6d4f66c6b30a05a2",
-      "provenance": "Verified read-only KEC Dataset 148 VDS closure-run summary (Uiseong-Andong 2025)",
+      "provenance": "Verified read-only KEC Dataset 148 VDS blockage-run summary (Uiseong-Andong 2025)",
       "real_empirical_source": true
     },
     {
       "id": "kec_vds2_vs_model_rd",
-      "path": "/Users/jp/wildfireguardian-forecast/research/kcf-validate/out/vds/vds2_vs_model_RD.csv",
-      "resolved_path": "/Users/jp/wildfireguardian-forecast/research/kcf-validate/out/vds/vds2_vs_model_RD.csv",
+      "path": "external_readonly:wildfireguardian-forecast/research/kcf-validate/out/vds/vds2_vs_model_RD.csv",
+      "resolved_path": "external_readonly:wildfireguardian-forecast/research/kcf-validate/out/vds/vds2_vs_model_RD.csv",
       "bytes": 1040,
       "sha256": "4d8c5701c6939d50ae7c83dc238923344fc1fee661aa5556004bfee6e4f0385f",
       "provenance": "Verified read-only KEC Dataset 148 VDS vs RD1-RD8 evacuation timing table",
@@ -214,8 +214,8 @@
     },
     {
       "id": "kec_daily_sections",
-      "path": "/Users/jp/wildfireguardian-forecast/research/kcf-validate/out/kec_daily_sections.csv",
-      "resolved_path": "/Users/jp/wildfireguardian-forecast/research/kcf-validate/out/kec_daily_sections.csv",
+      "path": "external_readonly:wildfireguardian-forecast/research/kcf-validate/out/kec_daily_sections.csv",
+      "resolved_path": "external_readonly:wildfireguardian-forecast/research/kcf-validate/out/kec_daily_sections.csv",
       "bytes": 5182,
       "sha256": "cf4b0a33245eafb4786bcba7f97b460c3a7e9ec07567cd580fc1cf7ccbf274d4",
       "provenance": "Verified read-only KEC Dataset 148 Route 30 / Route 55 daily section volumes",
@@ -224,27 +224,27 @@
     {
       "id": "sw2_kincade_prefire_routines",
       "path": "data_sw2_traffic_biome/kincade_2019_prefire_station_routines.json",
-      "resolved_path": "/Users/jp/.gemini/antigravity/brain/746ec8b8-ae4f-454f-bb4f-ff8f39a1e5ca/scratch/wt-sw2-traffic-biome/data_sw2_traffic_biome/kincade_2019_prefire_station_routines.json",
-      "bytes": 111648,
-      "sha256": "4b56cf76c28ef90da5242d7b98a5ec58b2610614a1ffeeeb0c32fbc73dffb499",
+      "resolved_path": "data_sw2_traffic_biome/kincade_2019_prefire_station_routines.json",
+      "bytes": 111650,
+      "sha256": "1b585ab9c6b3f3b6f3f0bda81a10813bbb79b17f001b6b8dd34850ff02d3a705",
       "provenance": "Derived zero-leakage pre-fire DOW 5-min routine profiles for all 23 Kincade PeMS stations",
       "real_empirical_source": true
     },
     {
       "id": "sw2_glass_prefire_routines",
       "path": "data_sw2_traffic_biome/glass_2020_prefire_station_routines.json",
-      "resolved_path": "/Users/jp/.gemini/antigravity/brain/746ec8b8-ae4f-454f-bb4f-ff8f39a1e5ca/scratch/wt-sw2-traffic-biome/data_sw2_traffic_biome/glass_2020_prefire_station_routines.json",
-      "bytes": 108985,
-      "sha256": "afaacf397ef3127231b591c4967dcda4699e1b925f4b303520b4afe026b5013a",
+      "resolved_path": "data_sw2_traffic_biome/glass_2020_prefire_station_routines.json",
+      "bytes": 108987,
+      "sha256": "f662e26639bcba0983bf45344d02ef7d0ee342a855876dbdf3c923e745282161",
       "provenance": "Derived zero-leakage pre-fire DOW 5-min routine profiles for all 23 Glass PeMS stations",
       "real_empirical_source": true
     },
     {
       "id": "sw2_silverado_prefire_routines",
       "path": "data_sw2_traffic_biome/silverado_2020_prefire_station_routines.json",
-      "resolved_path": "/Users/jp/.gemini/antigravity/brain/746ec8b8-ae4f-454f-bb4f-ff8f39a1e5ca/scratch/wt-sw2-traffic-biome/data_sw2_traffic_biome/silverado_2020_prefire_station_routines.json",
-      "bytes": 89391,
-      "sha256": "220a4948b1db52ea3e787c06697918a587e85b0607a4a5167a0c83106a19c85a",
+      "resolved_path": "data_sw2_traffic_biome/silverado_2020_prefire_station_routines.json",
+      "bytes": 89399,
+      "sha256": "bf21db1c06c20dcdbb4b3495e7bb13d02a852715d1b3de263a1b9cbff694ae9e",
       "provenance": "Derived zero-leakage pre-fire DOW 5-min routine profiles for all 18 Silverado PeMS stations",
       "real_empirical_source": true
     }

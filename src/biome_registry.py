@@ -27,6 +27,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, replace
 from enum import Enum
+import math
 from types import MappingProxyType
 from typing import Any, Mapping, Sequence
 
@@ -61,6 +62,61 @@ class BiomeContaminationError(ValueError):
     """Raised when a cross-country biome dispatch or rule contamination is attempted."""
 
 
+_RAW_COUNTRY_MAP: dict[CountryCode, tuple[BiomeId, ...]] = {
+    CountryCode.US: (BiomeId.US_WUI_CANYON,),
+    CountryCode.KR: (BiomeId.KR_MOUNTAIN_PINE,),
+    CountryCode.CA: (BiomeId.CA_BOREAL_HIGHWAY,),
+    CountryCode.AU: (BiomeId.AU_EUCALYPTUS_BLACKOUT,),
+}
+COUNTRY_TO_BIOMES: Mapping[CountryCode, tuple[BiomeId, ...]] = MappingProxyType(_RAW_COUNTRY_MAP)
+
+_COUNTRY_PROTOCOL_PREFIX: dict[CountryCode, str] = {
+    CountryCode.US: "US_",
+    CountryCode.KR: "KR_",
+    CountryCode.CA: "CA_",
+    CountryCode.AU: "AU_",
+}
+_COUNTRY_SENSOR_MARKERS: dict[CountryCode, tuple[str, ...]] = {
+    CountryCode.US: ("CALTRANS", "PEMS", "US_"),
+    CountryCode.KR: ("KEC", "KR_"),
+    CountryCode.CA: ("CA_",),
+    CountryCode.AU: ("AU_",),
+}
+_COUNTRY_CANONICAL_FIRES: dict[CountryCode, frozenset[str]] = {
+    CountryCode.US: frozenset({
+        "camp_fire_2018",
+        "camp_2018",
+        "palisades_2025",
+        "eaton_2025",
+        "lahaina_2023",
+        "kincade_2019",
+        "glass_2020",
+        "silverado_2020",
+    }),
+    CountryCode.KR: frozenset({
+        "uiseong_yeongdeok_2025",
+        "uljin_samcheok_2022",
+        "gangneung_2023",
+    }),
+    CountryCode.CA: frozenset({
+        "fort_mcmurray_2016",
+        "jasper_2024",
+        "lytton_2021",
+        "kelowna_2023",
+    }),
+    CountryCode.AU: frozenset({
+        "black_saturday_2009",
+        "black_summer_2019",
+        "mallacoota_2019",
+        "cobargo_2019",
+    }),
+}
+_CANONICAL_FIRE_OWNER: dict[str, CountryCode] = {
+    fid: cc for cc, fids in _COUNTRY_CANONICAL_FIRES.items() for fid in fids
+}
+_US_CARR_SHADOW_EVAC_MULT = 1.1902
+
+
 # ---------------------------------------------------------------------------
 # 2. Frozen Slotted Profile Types (Zero Per-Tick Dict Lookups)
 # ---------------------------------------------------------------------------
@@ -84,18 +140,132 @@ class BiomeRoutingParams:
     contraflow_capacity_gain_frac: float
 
     def __post_init__(self) -> None:
-        if self.shadow_evac_multiplier < 1.0:
-            raise ValueError(f"shadow_evac_multiplier must be >= 1.0, got {self.shadow_evac_multiplier}")
-        if self.default_occupancy <= 0.0:
-            raise ValueError(f"default_occupancy must be > 0, got {self.default_occupancy}")
+        if (not math.isfinite(self.shadow_evac_multiplier)) or self.shadow_evac_multiplier < 1.0:
+            raise ValueError(f"shadow_evac_multiplier must be finite and >= 1.0, got {self.shadow_evac_multiplier}")
+        if (not math.isfinite(self.default_occupancy)) or self.default_occupancy <= 0.0:
+            raise ValueError(f"default_occupancy must be finite and > 0, got {self.default_occupancy}")
         if self.mobilization_horizon_s <= 0:
             raise ValueError(f"mobilization_horizon_s must be > 0, got {self.mobilization_horizon_s}")
+        if (not math.isfinite(self.jam_mult_threshold)) or self.jam_mult_threshold <= 0.0:
+            raise ValueError(f"jam_mult_threshold must be finite and > 0, got {self.jam_mult_threshold}")
+        if (not math.isfinite(self.collector_min_cap_vps)) or self.collector_min_cap_vps <= 0.0:
+            raise ValueError(f"collector_min_cap_vps must be finite and > 0, got {self.collector_min_cap_vps}")
         if self.conservative_portal_margin_s < 0:
             raise ValueError(
                 f"conservative_portal_margin_s must be >= 0 (G1 conservatism), got {self.conservative_portal_margin_s}"
             )
+        if (not math.isfinite(self.capacity_scale_default)) or self.capacity_scale_default <= 0.0:
+            raise ValueError(f"capacity_scale_default must be finite and > 0, got {self.capacity_scale_default}")
+        if (not math.isfinite(self.free_flow_speed_scale_default)) or self.free_flow_speed_scale_default <= 0.0:
+            raise ValueError(
+                f"free_flow_speed_scale_default must be finite and > 0, got {self.free_flow_speed_scale_default}"
+            )
         if self.blackout_persistence_s < 0:
             raise ValueError(f"blackout_persistence_s must be >= 0, got {self.blackout_persistence_s}")
+        if (not math.isfinite(self.contraflow_clearing_delay_s)) or self.contraflow_clearing_delay_s < 0.0:
+            raise ValueError(f"contraflow_clearing_delay_s must be finite and >= 0, got {self.contraflow_clearing_delay_s}")
+        if (not math.isfinite(self.contraflow_ramp_duration_s)) or self.contraflow_ramp_duration_s < 0.0:
+            raise ValueError(f"contraflow_ramp_duration_s must be finite and >= 0, got {self.contraflow_ramp_duration_s}")
+        if (not math.isfinite(self.contraflow_capacity_gain_frac)) or not (0.0 <= self.contraflow_capacity_gain_frac <= 1.5):
+            raise ValueError(
+                f"contraflow_capacity_gain_frac must be finite and in [0.0, 1.5], got {self.contraflow_capacity_gain_frac}"
+            )
+
+
+def _validate_profile_country_isolation(
+    profile: BiomeProfile,
+    expected_country: CountryCode,
+    *,
+    fire_id: str | None = None,
+) -> None:
+    """Single source of truth enforcing complete structural country isolation on `BiomeProfile`."""
+    if profile.country_code != expected_country:
+        raise BiomeContaminationError(
+            f"Profile country {profile.country_code.value} != expected {expected_country.value}"
+        )
+    allowed_biomes = COUNTRY_TO_BIOMES.get(expected_country, ())
+    if profile.biome_id not in allowed_biomes:
+        raise BiomeContaminationError(
+            f"Biome {profile.biome_id.value} does not belong to country {expected_country.value} "
+            f"(allowed={tuple(b.value for b in allowed_biomes)})"
+        )
+    expected_tag = f"{expected_country.value}::{profile.biome_id.value}"
+    if profile.isolation_tag != expected_tag:
+        raise BiomeContaminationError(
+            f"Isolation tag mismatch: got {profile.isolation_tag!r}, expected {expected_tag!r}"
+        )
+
+    dom = profile.domain
+    if expected_country != CountryCode.US:
+        if dom.us_genasys_zone_staging or dom.us_pems_multilane_freeway:
+            raise BiomeContaminationError(f"US rules contaminated non-US profile {profile.biome_id.value}")
+        if abs(float(profile.routing.shadow_evac_multiplier) - _US_CARR_SHADOW_EVAC_MULT) < 1.0e-4:
+            raise BiomeContaminationError(
+                f"US Carr 2018 shadow_evac_multiplier ({_US_CARR_SHADOW_EVAC_MULT}) contaminated "
+                f"{expected_country.value} profile {profile.biome_id.value}"
+            )
+    if expected_country != CountryCode.KR:
+        if (
+            dom.kr_steep_pine_ridge_gt20deg
+            or dom.kr_elderly_nondriving_fleet_priority
+            or dom.kr_stand_type_fuel_slope_mode != "none"
+        ):
+            raise BiomeContaminationError(f"KR rules contaminated non-KR profile {profile.biome_id.value}")
+    if expected_country != CountryCode.CA:
+        if dom.ca_boreal_tourist_surge or dom.ca_sparse_tower_redundancy:
+            raise BiomeContaminationError(f"CA rules contaminated non-CA profile {profile.biome_id.value}")
+    if expected_country != CountryCode.AU:
+        if dom.au_cool_change_wind_reversal_guard or dom.au_power_telecom_blackout_persistence:
+            raise BiomeContaminationError(f"AU rules contaminated non-AU profile {profile.biome_id.value}")
+
+    proto_up = str(dom.agency_staging_protocol).strip().upper()
+    req_prefix = _COUNTRY_PROTOCOL_PREFIX[expected_country]
+    if not proto_up.startswith(req_prefix):
+        raise BiomeContaminationError(
+            f"agency_staging_protocol {dom.agency_staging_protocol!r} must start with {req_prefix!r} "
+            f"for country {expected_country.value}"
+        )
+    if expected_country != CountryCode.US and "GENASYS" in proto_up:
+        raise BiomeContaminationError(
+            f"US Genasys protocol {dom.agency_staging_protocol!r} contaminated {expected_country.value}"
+        )
+
+    sensor_up = str(dom.traffic_sensor_source).strip().upper()
+    if not any(tok in sensor_up for tok in _COUNTRY_SENSOR_MARKERS[expected_country]):
+        raise BiomeContaminationError(
+            f"traffic_sensor_source {dom.traffic_sensor_source!r} is not valid for country {expected_country.value}"
+        )
+    for other_cc, markers in _COUNTRY_SENSOR_MARKERS.items():
+        if other_cc == expected_country:
+            continue
+        if any(tok in sensor_up for tok in markers):
+            raise BiomeContaminationError(
+                f"{other_cc.value} traffic_sensor_source {dom.traffic_sensor_source!r} contaminated "
+                f"{expected_country.value} profile {profile.biome_id.value}"
+            )
+
+    for raw_fid in profile.canonical_fire_ids:
+        fid_l = str(raw_fid).strip().lower()
+        owner_cc = _CANONICAL_FIRE_OWNER.get(fid_l)
+        if owner_cc is not None and owner_cc != expected_country:
+            raise BiomeContaminationError(
+                f"Canonical fire {fid_l!r} belongs to {owner_cc.value}, cannot appear on "
+                f"{expected_country.value} profile {profile.biome_id.value}"
+            )
+
+    if fire_id is not None:
+        fid = str(fire_id).strip().lower()
+        known_cc = _CANONICAL_FIRE_OWNER.get(fid)
+        if known_cc is not None and known_cc != expected_country:
+            raise BiomeContaminationError(
+                f"Fire {fid!r} belongs to country {known_cc.value}, not {expected_country.value}"
+            )
+        if "FIRE_ID_TO_BIOME" in globals():
+            known_bid = FIRE_ID_TO_BIOME.get(fid)
+            if known_bid is not None and known_bid != profile.biome_id:
+                raise BiomeContaminationError(
+                    f"Fire {fid!r} maps to {known_bid.value}, not {profile.biome_id.value}"
+                )
 
 
 @dataclass(frozen=True, slots=True)
@@ -134,11 +304,7 @@ class BiomeProfile:
     canonical_fire_ids: tuple[str, ...]
 
     def __post_init__(self) -> None:
-        expected_tag = f"{self.country_code.value}::{self.biome_id.value}"
-        if self.isolation_tag != expected_tag:
-            raise BiomeContaminationError(
-                f"Isolation tag mismatch: got {self.isolation_tag!r}, expected {expected_tag!r}"
-            )
+        _validate_profile_country_isolation(self, self.country_code)
 
 
 # ---------------------------------------------------------------------------
@@ -179,7 +345,7 @@ _US_WUI_CANYON = BiomeProfile(
         clearing_delay_s=600.0,
         ramp_duration_s=600.0,
         capacity_gain_frac=0.65,
-        clearing_staging_drag=0.95,
+        clearing_staging_drag=1.0,
         release_ramp_s=300.0,
     ),
     canonical_fire_ids=(
@@ -229,7 +395,7 @@ _KR_MOUNTAIN_PINE = BiomeProfile(
         clearing_delay_s=900.0,
         ramp_duration_s=600.0,
         capacity_gain_frac=0.55,
-        clearing_staging_drag=0.92,
+        clearing_staging_drag=1.0,
         release_ramp_s=300.0,
     ),
     canonical_fire_ids=(
@@ -273,7 +439,7 @@ _CA_BOREAL_HIGHWAY = BiomeProfile(
         clearing_delay_s=900.0,
         ramp_duration_s=900.0,
         capacity_gain_frac=0.70,
-        clearing_staging_drag=0.92,
+        clearing_staging_drag=1.0,
         release_ramp_s=450.0,
     ),
     canonical_fire_ids=(
@@ -318,7 +484,7 @@ _AU_EUCALYPTUS_BLACKOUT = BiomeProfile(
         clearing_delay_s=720.0,
         ramp_duration_s=600.0,
         capacity_gain_frac=0.60,
-        clearing_staging_drag=0.94,
+        clearing_staging_drag=1.0,
         release_ramp_s=300.0,
     ),
     canonical_fire_ids=(
@@ -338,14 +504,6 @@ _RAW_REGISTRY: dict[BiomeId, BiomeProfile] = {
 
 BIOME_REGISTRY: Mapping[BiomeId, BiomeProfile] = MappingProxyType(_RAW_REGISTRY)
 BIOME_BY_NAME: Mapping[str, BiomeProfile] = MappingProxyType({k.value: v for k, v in _RAW_REGISTRY.items()})
-
-_RAW_COUNTRY_MAP: dict[CountryCode, tuple[BiomeId, ...]] = {
-    CountryCode.US: (BiomeId.US_WUI_CANYON,),
-    CountryCode.KR: (BiomeId.KR_MOUNTAIN_PINE,),
-    CountryCode.CA: (BiomeId.CA_BOREAL_HIGHWAY,),
-    CountryCode.AU: (BiomeId.AU_EUCALYPTUS_BLACKOUT,),
-}
-COUNTRY_TO_BIOMES: Mapping[CountryCode, tuple[BiomeId, ...]] = MappingProxyType(_RAW_COUNTRY_MAP)
 
 _RAW_FIRE_MAP: dict[str, BiomeId] = {}
 _RAW_FIRE_COUNTRY_MAP: dict[str, CountryCode] = {}
@@ -418,40 +576,7 @@ def assert_no_cross_country_contamination(
 ) -> None:
     """Hard invariant proving country-specific mechanisms never leak across country namespaces."""
     cc = _coerce_country(expected_country)
-    if profile.country_code != cc:
-        raise BiomeContaminationError(
-            f"Profile country {profile.country_code.value} != expected {cc.value}"
-        )
-    if not profile.isolation_tag.startswith(f"{cc.value}::"):
-        raise BiomeContaminationError(
-            f"Profile isolation_tag {profile.isolation_tag!r} violates country {cc.value}"
-        )
-    if fire_id is not None:
-        fid = str(fire_id).strip().lower()
-        known_cc = FIRE_ID_TO_COUNTRY.get(fid)
-        if known_cc is not None and known_cc != cc:
-            raise BiomeContaminationError(
-                f"Fire {fid!r} belongs to country {known_cc.value}, not {cc.value}"
-            )
-        known_bid = FIRE_ID_TO_BIOME.get(fid)
-        if known_bid is not None and known_bid != profile.biome_id:
-            raise BiomeContaminationError(
-                f"Fire {fid!r} maps to {known_bid.value}, not {profile.biome_id.value}"
-            )
-
-    dom = profile.domain
-    if cc != CountryCode.US:
-        if dom.us_genasys_zone_staging or dom.us_pems_multilane_freeway:
-            raise BiomeContaminationError(f"US rules contaminated non-US profile {profile.biome_id.value}")
-    if cc != CountryCode.KR:
-        if dom.kr_steep_pine_ridge_gt20deg or dom.kr_elderly_nondriving_fleet_priority or dom.kr_stand_type_fuel_slope_mode != "none":
-            raise BiomeContaminationError(f"KR rules contaminated non-KR profile {profile.biome_id.value}")
-    if cc != CountryCode.CA:
-        if dom.ca_boreal_tourist_surge or dom.ca_sparse_tower_redundancy:
-            raise BiomeContaminationError(f"CA rules contaminated non-CA profile {profile.biome_id.value}")
-    if cc != CountryCode.AU:
-        if dom.au_cool_change_wind_reversal_guard or dom.au_power_telecom_blackout_persistence:
-            raise BiomeContaminationError(f"AU rules contaminated non-AU profile {profile.biome_id.value}")
+    _validate_profile_country_isolation(profile, cc, fire_id=fire_id)
 
 
 def verify_registry_isolation() -> dict[str, Any]:
@@ -552,7 +677,7 @@ def get_sw2_latency_treatment(
         "country_code": profile.country_code.value,
         "isolation_tag": profile.isolation_tag,
         "router": router,
-        "bundle": bundle,
+        "bundle": router.bundle,
         "leave_by_kwargs": lb_kwargs,
     }
 

@@ -311,17 +311,27 @@ def run_suite_pems(
             res_by_s[strat] = res
             total_ctm_steps += n_steps
             total_veh_sim += float(res.total_injected_vehicles) + float(res.background_injected_vehicles)
-            max_mass_err = max(max_mass_err, float(res.max_mass_conservation_rel_err))
-            max_bg_mass_err = max(max_bg_mass_err, float(res.background_mass_conservation_rel_err))
+            ev_m = float(res.max_mass_conservation_rel_err)
+            bg_m = float(res.background_mass_conservation_rel_err)
+            max_mass_err = (
+                math.inf
+                if (not math.isfinite(ev_m) or not math.isfinite(max_mass_err))
+                else max(max_mass_err, ev_m)
+            )
+            max_bg_mass_err = (
+                math.inf
+                if (not math.isfinite(bg_m) or not math.isfinite(max_bg_mass_err))
+                else max(max_bg_mass_err, bg_m)
+            )
             total_fifo_viol += int(res.fifo_violations_civ) + int(res.fifo_violations_van)
             total_mono_viol += int(res.monotonicity_violations)
 
-            if res.max_mass_conservation_rel_err > 1.0e-12:
+            if (not math.isfinite(ev_m)) or ev_m > 1.0e-12:
                 errors_total += 1
-                error_reasons.append(f"{fid}/{strat} mass_err={res.max_mass_conservation_rel_err:.2e}")
-            if res.background_mass_conservation_rel_err > 1.0e-12:
+                error_reasons.append(f"{fid}/{strat} mass_err={ev_m:.2e}")
+            if (not math.isfinite(bg_m)) or bg_m > 1.0e-12:
                 errors_total += 1
-                error_reasons.append(f"{fid}/{strat} bg_mass_err={res.background_mass_conservation_rel_err:.2e}")
+                error_reasons.append(f"{fid}/{strat} bg_mass_err={bg_m:.2e}")
             if res.fifo_violations_civ > 0 or res.fifo_violations_van > 0:
                 errors_total += 1
                 error_reasons.append(f"{fid}/{strat} fifo={res.fifo_violations_civ}/{res.fifo_violations_van}")
@@ -396,7 +406,9 @@ def run_suite_pems(
             "s4_gt_s3_regressions": s4_gt_s3_reg,
             "pass": bool(
                 errors_total == 0
+                and math.isfinite(max_mass_err)
                 and max_mass_err <= 1.0e-12
+                and math.isfinite(max_bg_mass_err)
                 and max_bg_mass_err <= 1.0e-12
                 and total_fifo_viol == 0
                 and total_mono_viol == 0
@@ -499,7 +511,12 @@ def run_suite_uiseong(variant: str) -> dict[str, Any]:
             monitor_edges=mon_all,
         )
         s_objs[strat] = res
-        max_mass_err = max(max_mass_err, float(res.max_mass_conservation_rel_err))
+        ui_m = float(res.max_mass_conservation_rel_err)
+        max_mass_err = (
+            math.inf
+            if (not math.isfinite(ui_m) or not math.isfinite(max_mass_err))
+            else max(max_mass_err, ui_m)
+        )
         total_fifo += int(res.fifo_violations_civ) + int(res.fifo_violations_van)
         total_mono += int(res.monotonicity_violations)
         c1_share = round(
@@ -510,10 +527,10 @@ def run_suite_uiseong(variant: str) -> dict[str, Any]:
             "entrapped_veh": res.total_simulated_entrapped_vehicles,
             "exit_corridor_jungang_share": c1_share,
             "abs_err_vs_kec_mar25_jungang": round(abs(c1_share - obs_r55_share), 4),
-            "mass_err": float(res.max_mass_conservation_rel_err),
+            "mass_err": ui_m,
         }
 
-    if max_mass_err > 1.0e-12 or total_fifo > 0 or total_mono > 0:
+    if (not math.isfinite(max_mass_err)) or max_mass_err > 1.0e-12 or total_fifo > 0 or total_mono > 0:
         errors_total += 1
         error_reasons.append(f"G1 fail mass={max_mass_err:.2e} fifo={total_fifo} mono={total_mono}")
     if s_objs["S4"].total_simulated_entrapped_vehicles > s_objs["S3"].total_simulated_entrapped_vehicles + 1.0e-6:
@@ -588,6 +605,16 @@ def run_suite_latency(
     total_ticks_executed = 0
     total_origins_solved = 0
     profile_hotspots: dict[str, list[dict[str, Any]]] = {}
+    # Differentiated non-US/KR biome runtime compilation & hot-loop stress cases (CA & AU)
+    diff_cases_cfg: dict[str, tuple[str, str]] = {
+        "camp_fire_2018": ("jasper_2024", "CA_BOREAL_HIGHWAY"),
+        "eaton_2025": ("black_summer_2019", "AU_EUCALYPTUS_BLACKOUT"),
+    }
+    diff_per_case: dict[str, Any] = {}
+    diff_base_meds: list[float] = []
+    diff_treat_meds: list[float] = []
+    diff_base_mems: list[float] = []
+    diff_treat_mems: list[float] = []
 
     for fid in ALL_SEVEN_FIRES:
         b = load_exp13_fire_bundle(fid)
@@ -737,6 +764,119 @@ def run_suite_latency(
             "unsafe_leave_by_overestimates": n_unsafe,
         }
 
+        # Real biome-differentiated runtime path benchmark (non-default arm_cfg & portal margin)
+        if reg_hook is not None and fid in diff_cases_cfg:
+            diff_fid, expected_bid = diff_cases_cfg[fid]
+            # Construct a fresh baseline router paired 1-to-1 with router_d (identical warmup & state)
+            router_a_diff = AdaptiveDualMapRouter(
+                bun_base, origin_veh, strategy="S4", detail_corridors=corridors, cfg=cfg
+            )
+            t_diff = reg_hook(
+                fire_id=diff_fid,
+                variant=variant,
+                bundle=bun_base,
+                origin_veh=origin_veh,
+                corridors=corridors,
+                cfg=cfg,
+            )
+            router_d = t_diff["router"]
+            bun_d = t_diff["bundle"]
+            lb_d_kw = dict(t_diff.get("leave_by_kwargs", {}))
+            if bun_d is not router_d.bundle:
+                errors_total += 1
+                error_reasons.append(f"diff/{diff_fid} returned stale bundle != router.bundle")
+            n_sc_tot = len(bun_base.skel.shortcuts)
+            n_coll_base = sum(1 for v in bun_base.shortcut_is_collector_grade.values() if v)
+            n_coll_diff = sum(1 for v in bun_d.shortcut_is_collector_grade.values() if v)
+            arm_diff = bun_d.arm_cfg != bun_base.arm_cfg
+            margin_s = int(lb_d_kw.get("conservative_portal_margin_s", 0))
+            param_diffs_active = bool(arm_diff or margin_s > 0)
+            if not param_diffs_active:
+                errors_total += 1
+                error_reasons.append(f"diff/{diff_fid} had zero active runtime parameter differences")
+
+            _run_coupled_tick(router_a_diff, bun_base, origins, hz0, 0.0)
+            _run_coupled_tick(router_d, bun_d, origins, hz0, 0.0, lb_d_kw)
+
+            d_times_a: list[float] = []
+            d_times_b: list[float] = []
+            d_work_a = (0, 0)
+            d_work_b = (0, 0)
+            for r in range(n_repeats):
+                t_ev = 1800.0 + r * 300.0
+                if r % 2 == 0:
+                    ta, ra, fa = _run_coupled_tick(router_a_diff, bun_base, origins, hz0, t_ev)
+                    tb, rb, fb = _run_coupled_tick(router_d, bun_d, origins, hz0, t_ev, lb_d_kw)
+                else:
+                    tb, rb, fb = _run_coupled_tick(router_d, bun_d, origins, hz0, t_ev, lb_d_kw)
+                    ta, ra, fa = _run_coupled_tick(router_a_diff, bun_base, origins, hz0, t_ev)
+                d_times_a.append(ta)
+                d_times_b.append(tb)
+                d_work_a = (ra, fa)
+                d_work_b = (rb, fb)
+                total_ticks_executed += 2
+                total_origins_solved += len(origins) * 2
+                if ra == 0 or rb == 0:
+                    errors_total += 1
+                    error_reasons.append(f"diff/{diff_fid} empty routes ra={ra} rb={rb}")
+
+            lb_d_chk = solve_exp18_dual_map_leave_by(bun_d, origins, **lb_d_kw)
+            n_unsafe_d = sum(1 for o in origins if lb_d_chk.origin_leave_by[o] > lb_ref[o])
+            if n_unsafe_d > 0:
+                errors_total += 1
+                error_reasons.append(f"diff/{diff_fid} unsafe leave-by overestimates={n_unsafe_d}")
+
+            d_peaks_a: list[int] = []
+            d_peaks_b: list[int] = []
+            for r in range(n_repeats):
+                t_ev = 1800.0 + r * 300.0
+                order = ("A", "B") if (r % 2 == 0) else ("B", "A")
+                for side in order:
+                    gc.collect()
+                    tracemalloc.start()
+                    if side == "A":
+                        _run_coupled_tick(router_a_diff, bun_base, origins, hz0, t_ev)
+                        _, pk = tracemalloc.get_traced_memory()
+                        tracemalloc.stop()
+                        d_peaks_a.append(int(pk))
+                    else:
+                        _run_coupled_tick(router_d, bun_d, origins, hz0, t_ev, lb_d_kw)
+                        _, pk = tracemalloc.get_traced_memory()
+                        tracemalloc.stop()
+                        d_peaks_b.append(int(pk))
+
+            d_med_a = float(np.median(d_times_a))
+            d_med_b = float(np.median(d_times_b))
+            d_lat_pct = 100.0 * (d_med_b - d_med_a) / max(1.0e-6, d_med_a)
+            d_mem_a = float(np.median(d_peaks_a))
+            d_mem_b = float(np.median(d_peaks_b))
+            d_mem_pct = 100.0 * (d_mem_b - d_mem_a) / max(1.0, d_mem_a)
+            diff_base_meds.append(d_med_a)
+            diff_treat_meds.append(d_med_b)
+            diff_base_mems.append(d_mem_a)
+            diff_treat_mems.append(d_mem_b)
+            diff_per_case[f"{fid}__{expected_bid}"] = {
+                "graph_fire_id": fid,
+                "biome_fire_id": diff_fid,
+                "biome_id": t_diff.get("biome_id"),
+                "bundle_matches_router": bool(bun_d is router_d.bundle),
+                "param_diffs_active": param_diffs_active,
+                "arm_cfg_changed": arm_diff,
+                "collector_shortcuts_base_vs_treat": [n_coll_base, n_coll_diff, n_sc_tot],
+                "conservative_portal_margin_s": margin_s,
+                "baseline_ms_median": round(d_med_a, 3),
+                "baseline_ms_range": [round(min(d_times_a), 3), round(max(d_times_a), 3)],
+                "treatment_ms_median": round(d_med_b, 3),
+                "treatment_ms_range": [round(min(d_times_b), 3), round(max(d_times_b), 3)],
+                "latency_delta_pct": round(d_lat_pct, 3),
+                "baseline_peak_mem_kb_median": round(d_mem_a / 1024.0, 2),
+                "treatment_peak_mem_kb_median": round(d_mem_b / 1024.0, 2),
+                "peak_mem_delta_pct": round(d_mem_pct, 3),
+                "work_cohorts_a_b": [d_work_a[0], d_work_b[0]],
+                "work_feasible_origins_a_b": [d_work_a[1], d_work_b[1]],
+                "unsafe_leave_by_overestimates": n_unsafe_d,
+            }
+
     pool_base_med = float(np.median(base_meds))
     pool_treat_med = float(np.median(treat_meds))
     pool_base_max = float(max(base_meds))
@@ -758,6 +898,41 @@ def run_suite_latency(
             limiter_summary += f"; {h1['func']} {h1['tottime_ms']} ms"
         limiter_summary += ")"
 
+    diff_summary: dict[str, Any] | None = None
+    if diff_per_case:
+        d_pool_base_med = float(np.median(diff_base_meds))
+        d_pool_treat_med = float(np.median(diff_treat_meds))
+        d_pool_base_max = float(max(diff_base_meds))
+        d_pool_treat_max = float(max(diff_treat_meds))
+        d_lat_med_pct = 100.0 * (d_pool_treat_med - d_pool_base_med) / max(1.0e-6, d_pool_base_med)
+        d_lat_max_pct = 100.0 * (d_pool_treat_max - d_pool_base_max) / max(1.0e-6, d_pool_base_max)
+        d_mem_med_pct = 100.0 * (float(np.median(diff_treat_mems)) - float(np.median(diff_base_mems))) / max(
+            1.0, float(np.median(diff_base_mems))
+        )
+        d_mem_sum_pct = 100.0 * (sum(diff_treat_mems) - sum(diff_base_mems)) / max(1.0, sum(diff_base_mems))
+        diff_summary = {
+            "pooled_differentiated": {
+                "baseline_median_ms": round(d_pool_base_med, 3),
+                "treatment_median_ms": round(d_pool_treat_med, 3),
+                "median_latency_delta_pct": round(d_lat_med_pct, 3),
+                "baseline_max_ms": round(d_pool_base_max, 3),
+                "treatment_max_ms": round(d_pool_treat_max, 3),
+                "max_latency_delta_pct": round(d_lat_max_pct, 3),
+                "baseline_peak_mem_kb_median": round(float(np.median(diff_base_mems)) / 1024.0, 2),
+                "treatment_peak_mem_kb_median": round(float(np.median(diff_treat_mems)) / 1024.0, 2),
+                "median_peak_mem_delta_pct": round(d_mem_med_pct, 3),
+                "pooled_peak_mem_delta_pct": round(d_mem_sum_pct, 3),
+                "all_param_diffs_active": all(v["param_diffs_active"] for v in diff_per_case.values()),
+                "overhead_under_2pct_pass": bool(
+                    d_lat_med_pct <= 2.0
+                    and d_lat_max_pct <= 2.0
+                    and d_mem_med_pct <= 2.0
+                    and d_mem_sum_pct <= 2.0
+                ),
+            },
+            "per_case": diff_per_case,
+        }
+
     return {
         "variant": variant,
         "n_repeats_alternating": n_repeats,
@@ -771,6 +946,7 @@ def run_suite_latency(
         "error_reasons": error_reasons,
         "work_counts": {
             "fires_benchmarked": len(ALL_SEVEN_FIRES),
+            "differentiated_biome_cases": len(diff_per_case),
             "coupled_ticks_timed": total_ticks_executed,
             "origin_leave_by_solves": total_origins_solved,
         },
@@ -792,6 +968,7 @@ def run_suite_latency(
                 and pool_mem_sum_delta_pct <= 2.0
             ),
         },
+        "differentiated_biomes": diff_summary,
         "profile_limiter": limiter_summary,
         "profile_top5_by_fire": profile_hotspots,
         "per_fire": per_fire,
@@ -860,6 +1037,15 @@ def _print_summary(report: Mapping[str, Any]) -> None:
             f"<=2% PASS={p7['overhead_under_2pct_pass']}",
             flush=True,
         )
+        if lt.get("differentiated_biomes"):
+            pd = lt["differentiated_biomes"]["pooled_differentiated"]
+            print(
+                f"  Diff Biomes (CA/AU): med {pd['baseline_median_ms']:.3f} -> {pd['treatment_median_ms']:.3f} ms ({pd['median_latency_delta_pct']:+.2f}%) | "
+                f"max {pd['baseline_max_ms']:.3f} -> {pd['treatment_max_ms']:.3f} ms ({pd['max_latency_delta_pct']:+.2f}%) | "
+                f"peakMem {pd['baseline_peak_mem_kb_median']:.1f} -> {pd['treatment_peak_mem_kb_median']:.1f} KB ({pd['median_peak_mem_delta_pct']:+.2f}%, sum {pd['pooled_peak_mem_delta_pct']:+.2f}%) | "
+                f"diffs_active={pd['all_param_diffs_active']} <=2% PASS={pd['overhead_under_2pct_pass']}",
+                flush=True,
+            )
         print(f"  Limiter: {lt['profile_limiter']}", flush=True)
 
 

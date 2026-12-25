@@ -1408,6 +1408,19 @@ class AdaptiveDualMapRouter:
         self.biome_blackout_persistence_s: int = 0
         arm_cfg = bundle.arm_cfg
         if biome_profile is not None:
+            from .biome_registry import (
+                BiomeContaminationError,
+                BiomeProfile,
+                assert_no_cross_country_contamination,
+            )
+
+            if not isinstance(biome_profile, BiomeProfile):
+                raise BiomeContaminationError(
+                    f"biome_profile must be a BiomeProfile instance, got {type(biome_profile).__name__}"
+                )
+            assert_no_cross_country_contamination(
+                biome_profile, expected_country=biome_profile.country_code
+            )
             r_bp = biome_profile.routing
             self.biome_isolation_tag = str(biome_profile.isolation_tag)
             self.biome_contraflow_spec = biome_profile.contraflow_spec
