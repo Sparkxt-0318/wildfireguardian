@@ -787,6 +787,8 @@ class SW1PhysicsArrival:
         max_hole_cells: int = 20,
         skin_peel_mode: int = 2,
         sparsity_exp: float = 1.15,
+        overpass_lag_frac: float = 0.65,
+        spot_timing_max_pull_s: float = 20.0 * 3600.0,
         lead_shift_s: float = 0.0,
         q_early_sigma: float = 1.5,
         q_late_sigma: float = 1.2,
@@ -809,6 +811,8 @@ class SW1PhysicsArrival:
         self.max_hole_cells = int(max_hole_cells)
         self.skin_peel_mode = int(skin_peel_mode)
         self.sparsity_exp = float(sparsity_exp)
+        self.overpass_lag_frac = float(overpass_lag_frac)
+        self.spot_timing_max_pull_s = float(spot_timing_max_pull_s)
         self.lead_shift_s = float(lead_shift_s)
         self.q_early_sigma = float(q_early_sigma)
         self.q_late_sigma = float(q_late_sigma)
@@ -1004,15 +1008,15 @@ class SW1PhysicsArrival:
             d_expand = dist_eucl_m / max(self.base_ros_mps, 0.05)
             final_burn_mask = burned_seed.copy()
 
-        # 5. Causal Geostationary GOES Temporal Fusion strictly inside verified burned manifold
+        # 5. Causal Geostationary GOES Temporal Fusion + Satellite Overpass-Interval Deconvolution
         t_anchor = t_first.copy()
+        geo_pulled = np.zeros((ny, nx), dtype=bool)
         if self.enable_goes_fusion and fire.geo_t.size > 0 and sy.size > 0:
             g_keep = (fire.geo_conf >= 75.0) & (fire.geo_t >= fire.t_start_s) & (fire.geo_t <= fire.t_end_s)
             if np.any(g_keep):
                 gx, gy, gt = fire.geo_x[g_keep], fire.geo_y[g_keep], fire.geo_t[g_keep]
                 gix = np.clip(np.floor((gx - fire.x0) / dx).astype(np.int32), 0, nx - 1)
                 giy = np.clip(np.floor((fire.y_top - gy) / dx).astype(np.int32), 0, ny - 1)
-                # Nearest polar seed time for temporal causality clamp (prevents noisy early GOES pulls)
                 p_tree = cKDTree(np.column_stack([fx, fy]))
                 gd, gi = p_tree.query(np.column_stack([gx, gy]), k=1)
                 t_pol_near = ft[gi]
@@ -1024,6 +1028,57 @@ class SW1PhysicsArrival:
                 )
                 if np.any(ok_g):
                     np.minimum.at(t_anchor, (giy[ok_g], gix[ok_g]), gt[ok_g])
+                    geo_pulled[giy[ok_g], gix[ok_g]] = True
+
+        # Precompute strictly causal MODIS FireMask==5 pre-fire clear-ground lower bound
+        if self.enable_modis_clear:
+            l_clear, _ = compute_prefire_clear_bound(fire, t_first)
+        else:
+            l_clear = np.full((ny, nx), -np.inf, dtype=np.float64)
+
+        # Satellite Overpass-Interval Midpoint Deconvolution (100% satellite-only!):
+        # Extract discrete polar overpass timestamps from ft (clusters separated by > 1.5 h).
+        # A cell first seen at overpass P_m ignited in [max(P_{m-1}, L_clear), P_m];
+        # deconvolving by overpass_lag_frac * (P_m - P_{m-1}) removes systematic polar revisit lag!
+        if self.overpass_lag_frac > 0.0 and ft.size >= 2:
+            ft_sorted = np.sort(ft)
+            breaks = np.flatnonzero(np.diff(ft_sorted) > 1.5 * 3600.0) + 1
+            starts = np.concatenate([[0], breaks])
+            ends = np.concatenate([breaks, [ft_sorted.size]])
+            pass_t = np.array([0.5 * (ft_sorted[s] + ft_sorted[e - 1]) for s, e in zip(starts, ends)], dtype=np.float64)
+            obs_polar = np.isfinite(t_anchor) & final_burn_mask & (~geo_pulled)
+            if np.any(obs_polar) and pass_t.size >= 1:
+                ta_v = t_anchor[obs_polar]
+                p_idx = np.clip(np.searchsorted(pass_t, ta_v, side="right") - 1, 0, pass_t.size - 1)
+                prev_idx = np.maximum(0, p_idx - 1)
+                dt_pass = np.where(
+                    p_idx > 0,
+                    np.clip(ta_v - pass_t[prev_idx], 1800.0, 18.0 * 3600.0),
+                    9.0 * 3600.0,
+                )
+                t_deconv = np.maximum(fire.t_start_s, ta_v - self.overpass_lag_frac * dt_pass)
+                # Clamp strictly above MODIS pre-fire clear-sky lower bound when available
+                lc_v = l_clear[obs_polar]
+                t_deconv = np.where(np.isfinite(lc_v) & (lc_v < ta_v), np.maximum(t_deconv, lc_v), t_deconv)
+                t_anchor[obs_polar] = t_deconv
+
+        # Causal Downwind Spotting Arrival Timing Prior (bounded <= spot_timing_max_pull_s, zero spatial bloat!):
+        # If a verified burned cell received strong downwind ember flux shortly before polar detection,
+        # pull arrival toward causal spot_earliest_t (clamped above L_clear and within spot_timing_max_pull_s).
+        if self.enable_spotting_module and self.spot_timing_max_pull_s > 0.0:
+            sp_ok = (
+                final_burn_mask
+                & np.isfinite(t_anchor)
+                & (spot_score >= 0.08)
+                & np.isfinite(spot_earliest_t)
+                & (spot_earliest_t < t_anchor)
+                & (spot_earliest_t >= t_anchor - self.spot_timing_max_pull_s)
+            )
+            if np.any(sp_ok):
+                t_sp = np.maximum(fire.t_start_s, spot_earliest_t[sp_ok])
+                lc_sp = l_clear[sp_ok]
+                t_sp = np.where(np.isfinite(lc_sp) & (lc_sp < t_anchor[sp_ok]), np.maximum(t_sp, lc_sp), t_sp)
+                t_anchor[sp_ok] = np.minimum(t_anchor[sp_ok], t_sp)
 
         # 6. Local Space-Time Arrival Regression (zero Day-1 Dijkstra overrun!)
         has_obs = np.isfinite(t_anchor) & final_burn_mask
@@ -1058,7 +1113,6 @@ class SW1PhysicsArrival:
 
         # Enforce strictly causal pre-fire MODIS FireMask==5 clear-ground lower bound on interpolated cells
         if self.enable_modis_clear:
-            l_clear, _ = compute_prefire_clear_bound(fire, t_first)
             interp_cells = final_burn_mask & (~has_obs) & np.isfinite(l_clear)
             t_hat = np.where(interp_cells, np.maximum(t_hat, l_clear), t_hat)
 
@@ -1153,47 +1207,50 @@ def predict_sw1_physics_lofo(
     key = (tuple(f.fire_id for f in train_fires), ab_key)
 
     if key not in _LOFO_SW1_CACHE:
-        best_cfg = (2200.0, 650.0, 0.0)
+        best_cfg = (1800.0, 1050.0, 0.65)
         best_obj = -1e9
         for ct_s in (1800.0, 2400.0):
-            for db_s in (0.0, 550.0, 1050.0):
-                for lead_s in (0.0, 3600.0 * 3.0):
+            for db_s in (550.0, 1050.0):
+                for lag_f in (0.0, 0.55, 0.90):
                     m = SW1PhysicsArrival(
                         close_time_s=ct_s,
                         erode_ratio=1.00,
                         debloom_s=db_s,
-                        lead_shift_s=lead_s,
+                        overpass_lag_frac=lag_f,
                         enable_conformal_bounds=False,
                         **{k: v for k, v in ab.items() if k != "enable_conformal_bounds"},
                     )
-                    scs, apes, mpes, maes = [], [], [], []
+                    scs, apes, mpes, maes, spods = [], [], [], [], []
                     for cf in train_fires:
-                        ck = (cf.fire_id, ab_key, ct_s, db_s, lead_s)
+                        ck = (cf.fire_id, ab_key, ct_s, db_s, lag_f)
                         if ck not in _SW1_CAL_EVAL_CACHE:
                             ev = evaluate_arrival_against_ir(cf, m.predict(cf))
-                            _SW1_CAL_EVAL_CACHE[ck] = (ev["SC"], ev["APE_pct"], ev["MPE_abs_pct"], ev["Interval_MAE_h"])
-                        sc_v, ape_v, mpe_v, mae_v = _SW1_CAL_EVAL_CACHE[ck]
+                            _SW1_CAL_EVAL_CACHE[ck] = (ev["SC"], ev["APE_pct"], ev["MPE_abs_pct"], ev["Interval_MAE_h"], ev["Spot_POD_300m"])
+                        sc_v, ape_v, mpe_v, mae_v, sp_v = _SW1_CAL_EVAL_CACHE[ck]
                         scs.append(sc_v)
                         apes.append(ape_v)
                         mpes.append(mpe_v)
                         maes.append(mae_v)
+                        if np.isfinite(sp_v):
+                            spods.append(sp_v)
                     obj = (
                         float(np.mean(scs))
+                        + 0.04 * (float(np.mean(spods)) if spods else 0.0)
                         - 0.0030 * max(0.0, float(np.mean(apes)) - 8.0)
                         - 0.0025 * max(0.0, float(np.mean(mpes)) - 3.0)
                         - 0.0002 * float(np.mean(maes))
                     )
                     if obj > best_obj:
                         best_obj = obj
-                        best_cfg = (ct_s, db_s, lead_s)
+                        best_cfg = (ct_s, db_s, lag_f)
 
-        ct_s, db_s, lead_s = best_cfg
+        ct_s, db_s, lag_f = best_cfg
         # Calibrate fire-level finite-sample split-conformal quantiles (q_early, q_late) on train_fires ONLY
         base_m = SW1PhysicsArrival(
             close_time_s=ct_s,
             erode_ratio=1.00,
             debloom_s=db_s,
-            lead_shift_s=lead_s,
+            overpass_lag_frac=lag_f,
             q_early_sigma=0.0,
             q_late_sigma=0.0,
             **ab,
@@ -1201,7 +1258,7 @@ def predict_sw1_physics_lofo(
         fire_q90_e: list[float] = []
         fire_q90_l: list[float] = []
         for cf in train_fires:
-            rk = (cf.fire_id, ab_key, ct_s, db_s, lead_s)
+            rk = (cf.fire_id, ab_key, ct_s, db_s, lag_f)
             if rk not in _SW1_CAL_RESID_CACHE:
                 pr = base_m.predict(cf)
                 t_hat = pr.t_arrival_s
@@ -1234,14 +1291,14 @@ def predict_sw1_physics_lofo(
 
         q_e = _conf_rank(fire_q90_e, alpha=0.15)
         q_l = _conf_rank(fire_q90_l, alpha=0.15)
-        _LOFO_SW1_CACHE[key] = (ct_s, db_s, lead_s, q_e, q_l)
+        _LOFO_SW1_CACHE[key] = (ct_s, db_s, lag_f, q_e, q_l)
 
-    ct_s, db_s, lead_s, q_e, q_l = _LOFO_SW1_CACHE[key]
+    ct_s, db_s, lag_f, q_e, q_l = _LOFO_SW1_CACHE[key]
     return SW1PhysicsArrival(
         close_time_s=ct_s,
         erode_ratio=1.00,
         debloom_s=db_s,
-        lead_shift_s=lead_s,
+        overpass_lag_frac=lag_f,
         q_early_sigma=q_e,
         q_late_sigma=q_l,
         **ab,
