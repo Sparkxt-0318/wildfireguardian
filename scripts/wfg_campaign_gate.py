@@ -33,20 +33,16 @@ for _env_key in (
     os.environ[_env_key] = "1"
 
 import argparse
+import importlib
+import importlib.util
+import json
+import subprocess
 import sys
+import tempfile
 from pathlib import Path
+from typing import Any
 
-ROOT = Path(__file__).resolve().parent.parent
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
-
-from scripts.cloud_sync import atomic_write_json  # noqa: E402
-from src.campaign_audit import (  # noqa: E402
-    DEFAULT_BASE_REF,
-    render_campaign_audit_markdown,
-    run_full_campaign_audit,
-    run_gate_g0,
-)
+HARNESS_ROOT = Path(os.environ.get("WFG_SW5_HARNESS_ROOT", str(Path(__file__).resolve().parent.parent))).resolve()
 
 DEFAULT_FIRES: tuple[str, ...] = (
     "camp_fire_2018",
@@ -55,6 +51,78 @@ DEFAULT_FIRES: tuple[str, ...] = (
     "uiseong_yeongdeok_2025",
     "gangneung_2023",
 )
+DEFAULT_BASE_REF = "84a796e"
+
+
+def _atomic_write_json(path: Path, payload: Any) -> None:
+    """Write JSON atomically via temp file + os.replace without extra repo imports."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp_name = tempfile.mkstemp(prefix=f".{path.name}.", suffix=".tmp", dir=str(path.parent))
+    tmp_path = Path(tmp_name)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            json.dump(payload, f, indent=2, sort_keys=False)
+            f.write("\n")
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp_path, path)
+    except Exception:
+        if tmp_path.exists():
+            try:
+                tmp_path.unlink()
+            except OSError:
+                pass
+        raise
+
+
+def _load_campaign_audit_module(target_repo: Path) -> Any:
+    """Load campaign_audit.py isolated against `target_repo` so all `src.*` imports come from target_repo."""
+    target_resolved = target_repo.resolve()
+    harness_resolved = HARNESS_ROOT.resolve()
+
+    if target_resolved == harness_resolved:
+        if str(harness_resolved) not in sys.path:
+            sys.path.insert(0, str(harness_resolved))
+        return importlib.import_module("src.campaign_audit")
+
+    # Cross-worktree isolation: put ONLY target_repo first, NEVER harness_root!
+    os.chdir(target_resolved)
+    cleaned: list[str] = []
+    for entry in sys.path:
+        try:
+            rp = Path(entry or ".").resolve()
+        except Exception:
+            cleaned.append(entry)
+            continue
+        if rp == harness_resolved or rp == (harness_resolved / "scripts"):
+            continue
+        cleaned.append(entry)
+    sys.path[:] = [str(target_resolved)] + [p for p in cleaned if p != str(target_resolved)]
+
+    # Clear any pre-imported src.* modules to prevent cross-worktree cache contamination
+    for mod_name in list(sys.modules.keys()):
+        if mod_name == "src" or mod_name.startswith("src.") or mod_name == "scripts" or mod_name.startswith("scripts."):
+            sys.modules.pop(mod_name, None)
+
+    ca_path = harness_resolved / "src" / "campaign_audit.py"
+    spec = importlib.util.spec_from_file_location("_wfg_sw5_campaign_audit", ca_path)
+    if spec is None or spec.loader is None:
+        raise ImportError(f"Unable to load campaign_audit module from {ca_path}")
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules["_wfg_sw5_campaign_audit"] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def _resolve_candidate_hook(hook_spec: str) -> Any:
+    if ":" not in hook_spec:
+        raise ValueError(f"--candidate-hook must be '<module>:<callable>', got {hook_spec!r}")
+    mod_name, fn_name = hook_spec.split(":", 1)
+    mod = importlib.import_module(mod_name.strip())
+    fn = getattr(mod, fn_name.strip())
+    if not callable(fn):
+        raise TypeError(f"Resolved hook {hook_spec!r} is not callable")
+    return fn
 
 
 def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
@@ -69,8 +137,8 @@ def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument(
         "--target-repo",
         type=Path,
-        default=ROOT,
-        help="Target git checkout/worktree to audit for Gate G0 and pytest (default: this repo).",
+        default=HARNESS_ROOT,
+        help="Target git checkout/worktree to audit across all Gates G0-G5 (default: this repo).",
     )
     parser.add_argument(
         "--fires",
@@ -85,6 +153,11 @@ def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         help="Alternating single-core benchmark trials per side (must be >= 5; default: 5).",
     )
     parser.add_argument(
+        "--candidate-hook",
+        default=None,
+        help="Optional Gate G2 candidate comparator callable as '<module.path>:<callable_name>'.",
+    )
+    parser.add_argument(
         "--g0-only",
         action="store_true",
         help="Run only fast static Gate G0 checks (freeze, author/watermark, wording, manifests, locked-zip, AST).",
@@ -97,8 +170,8 @@ def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument(
         "--pytest-targets",
         nargs="+",
-        default=["tests/test_sw5_stress_audit.py"],
-        help="Pytest target paths when --run-pytest is enabled.",
+        default=None,
+        help="Pytest target paths when --run-pytest is enabled (default: candidate repo's tests/).",
     )
     parser.add_argument(
         "--no-working-tree",
@@ -121,41 +194,97 @@ def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
 
 
 def main(argv: list[str] | None = None) -> int:
+    orig_cwd = Path.cwd()
     args = _parse_args(argv)
     target_repo = args.target_repo.resolve()
+    out_json = (orig_cwd / args.out_json).resolve() if args.out_json is not None and not args.out_json.is_absolute() else args.out_json
+    out_md = (orig_cwd / args.out_md).resolve() if args.out_md is not None and not args.out_md.is_absolute() else args.out_md
     check_wt = not bool(args.no_working_tree)
 
+    # Re-exec inside a clean isolated child Python process when auditing an external candidate repo
+    if (
+        not args.g0_only
+        and target_repo != HARNESS_ROOT.resolve()
+        and os.environ.get("WFG_SW5_ISOLATED_CHILD") != "1"
+    ):
+        child_argv: list[str] = [
+            sys.executable,
+            str(Path(__file__).resolve()),
+            "--base-ref",
+            str(args.base_ref),
+            "--target-repo",
+            str(target_repo),
+            "--n-trials",
+            str(args.n_trials),
+            "--fires",
+            *[str(f) for f in args.fires],
+        ]
+        if args.candidate_hook:
+            child_argv.extend(["--candidate-hook", str(args.candidate_hook)])
+        if args.run_pytest:
+            child_argv.append("--run-pytest")
+        if args.pytest_targets:
+            child_argv.extend(["--pytest-targets", *[str(t) for t in args.pytest_targets]])
+        if args.no_working_tree:
+            child_argv.append("--no-working-tree")
+        if out_json is not None:
+            child_argv.extend(["--out-json", str(out_json)])
+        if out_md is not None:
+            child_argv.extend(["--out-md", str(out_md)])
+
+        child_env = dict(os.environ)
+        for _k in (
+            "OMP_NUM_THREADS",
+            "OPENBLAS_NUM_THREADS",
+            "MKL_NUM_THREADS",
+            "VECLIB_MAXIMUM_THREADS",
+            "NUMEXPR_NUM_THREADS",
+        ):
+            child_env[_k] = "1"
+        child_env["WFG_SW5_ISOLATED_CHILD"] = "1"
+        child_env["WFG_SW5_HARNESS_ROOT"] = str(HARNESS_ROOT.resolve())
+        child_env["PYTHONPATH"] = str(target_repo)
+        proc = subprocess.run(child_argv, cwd=str(target_repo), env=child_env, check=False)
+        return int(proc.returncode)
+
+    ca = _load_campaign_audit_module(target_repo)
+
     if args.g0_only:
-        g0 = run_gate_g0(target_repo, base_ref=args.base_ref, check_working_tree=check_wt)
+        g0 = ca.run_gate_g0(target_repo, base_ref=args.base_ref, check_working_tree=check_wt)
         payload = {"mode": "g0_only", "target_repo": str(target_repo), "base_ref": args.base_ref, "G0": g0.to_dict()}
-        if args.out_json is not None:
-            atomic_write_json(args.out_json, payload)
+        if out_json is not None:
+            _atomic_write_json(out_json, payload)
         status = "PASS" if g0.passed else "FAIL"
         print(f"[wfg_campaign_gate] G0={status} | {g0.summary}")
         for v in g0.violations:
             print(f"  - VIOLATION: {v}")
         return 0 if g0.passed else 1
 
-    report = run_full_campaign_audit(
+    cand_fn = _resolve_candidate_hook(args.candidate_hook) if args.candidate_hook else None
+    report = ca.run_full_campaign_audit(
         target_repo,
         base_ref=args.base_ref,
         fire_ids=tuple(args.fires),
         n_trials=int(args.n_trials),
         skip_pytest=not bool(args.run_pytest),
-        pytest_targets=tuple(args.pytest_targets),
+        pytest_targets=tuple(args.pytest_targets) if args.pytest_targets else None,
         check_working_tree=check_wt,
+        candidate_wrapper_fn=cand_fn,
     )
 
-    if args.out_json is not None:
-        atomic_write_json(args.out_json, report)
+    if out_json is not None:
+        _atomic_write_json(out_json, report)
 
-    md_text = render_campaign_audit_markdown(report)
-    if args.out_md is not None:
-        args.out_md.parent.mkdir(parents=True, exist_ok=True)
-        args.out_md.write_text(md_text, encoding="utf-8")
+    md_text = ca.render_campaign_audit_markdown(report)
+    if out_md is not None:
+        out_md.parent.mkdir(parents=True, exist_ok=True)
+        out_md.write_text(md_text, encoding="utf-8")
 
     verdict = "PASS" if report["overall_passed"] else "FAIL"
-    print(f"[wfg_campaign_gate] OVERALL={verdict} | branch={report['branch']} head={report['head_sha']} wall={report['total_wall_s']}s")
+    print(
+        f"[wfg_campaign_gate] OVERALL={verdict} | branch={report['branch']} head={report['head_sha']} "
+        f"runtime_src={report.get('runtime_src_root')} wall={report['total_wall_s']}s"
+    )
     for gid in ("G0", "G1", "G2", "G3", "G4", "G5"):
         g = report["gates"][gid]
         print(f"  [{gid}] {'PASS' if g['passed'] else 'FAIL'} | {g['summary']}")

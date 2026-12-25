@@ -1,12 +1,13 @@
 {
   "schema_version": "wfg.campaign_audit.v1",
-  "generated_utc": "2026-12-25T03:19:38Z",
+  "generated_utc": "2026-12-25T12:00:10Z",
   "disclaimer": "All simulation metrics in this audit are strictly model outputs on reconstructed fire timing in simulated scenarios. No real-world outcomes are claimed.",
   "repo_root": "/Users/jp/.gemini/antigravity/brain/746ec8b8-ae4f-454f-bb4f-ff8f39a1e5ca/scratch/wt-sw5-stress-audit",
+  "runtime_src_root": "/Users/jp/.gemini/antigravity/brain/746ec8b8-ae4f-454f-bb4f-ff8f39a1e5ca/scratch/wt-sw5-stress-audit",
   "branch": "campaign27/sw5-stress-audit-harness",
-  "head_sha": "84a796e",
+  "head_sha": "57631f0",
   "base_ref": "84a796e",
-  "total_wall_s": 343.56,
+  "total_wall_s": 290.43,
   "overall_passed": true,
   "gates": {
     "G0": {
@@ -21,11 +22,11 @@
             "gate_id": "G0.1",
             "name": "Frozen-Path Guard",
             "passed": true,
-            "summary": "Checked 3 changed files vs 84a796e; 0 frozen violations.",
+            "summary": "Checked 6 changed files vs 84a796e; 0 frozen violations.",
             "violations": [],
             "metrics": {
               "base_ref": "84a796e",
-              "changed_file_count": 3,
+              "changed_file_count": 6,
               "frozen_violations": 0
             }
           },
@@ -33,10 +34,10 @@
             "gate_id": "G0.2",
             "name": "Commit Author & Zero-Watermark Hygiene",
             "passed": true,
-            "summary": "Audited 0 non-merge commits since 84a796e; 0 hygiene violations.",
+            "summary": "Audited 2 commit(s) since 84a796e; 0 hygiene violations.",
             "violations": [],
             "metrics": {
-              "commits_checked": 0,
+              "commits_checked": 2,
               "hygiene_violations": 0
             }
           },
@@ -44,10 +45,10 @@
             "gate_id": "G0.3",
             "name": "Terminology & Overclaim Wording Lint",
             "passed": true,
-            "summary": "Linted 0 prose file(s); 0 wording violations.",
+            "summary": "Linted 2 prose file(s); 0 wording violations.",
             "violations": [],
             "metrics": {
-              "files_linted": 0,
+              "files_linted": 2,
               "wording_violations": 0
             }
           },
@@ -60,6 +61,7 @@
             "metrics": {
               "manifests_audited": 0,
               "digests_verified": 0,
+              "unresolved_sha_count": 0,
               "manifest_violations": 0
             }
           },
@@ -67,10 +69,10 @@
             "gate_id": "G0.5",
             "name": "Sealed Archive Leakage Guard",
             "passed": true,
-            "summary": "Scanned 105 code/config file(s); 0 sealed-archive references.",
+            "summary": "Scanned 138 code/test/notebook file(s); 0 sealed-archive references.",
             "violations": [],
             "metrics": {
-              "files_scanned": 105,
+              "files_scanned": 138,
               "sealed_archive_violations": 0
             }
           },
@@ -100,7 +102,7 @@
             "gate_id": "G1.1",
             "name": "Axis 1: Sensor Blackouts (60/120/180 min Total & Frozen-Buffer)",
             "passed": true,
-            "summary": "Layer 2 checked 216 outage class-steps (0 silent false-OPEN=True, 0 mono violations=True); Layer 3 audited 2 cached fires.",
+            "summary": "Layer 2 checked 216 outage class-steps (silent false-OPEN=0, mono violations=0); Layer 3 audited 2 cached fire(s), 0 total violations.",
             "violations": [],
             "metrics": {
               "durations_min": [
@@ -153,7 +155,7 @@
             "gate_id": "G1.2",
             "name": "Axis 2: Arrival Lag Sweeps ([-60..+60] min Uniform & Asymmetric)",
             "passed": true,
-            "summary": "Ran 14 lag-sweep cases across cached fires; 0 S4 regressions, 0 unsafe leave-by bounds, max mass err 4.79e-15.",
+            "summary": "Ran 14 lag-sweep cases across cached fires; 0 S4 regressions, 0 unsafe leave-by bounds, max mass err 4.79e-15, 0 violations.",
             "violations": [],
             "metrics": {
               "n_cases": 14,
@@ -170,7 +172,8 @@
                   "s4_entrapped": 0.0,
                   "delta_ent": 0.0,
                   "max_mass_err": 6.355500571395882e-16,
-                  "buffered_lb_conservative": true
+                  "buffered_lb_conservative": true,
+                  "unsafe_origins": 0
                 },
                 {
                   "fire_id": "gangneung_2023",
@@ -181,7 +184,8 @@
                   "s4_entrapped": 0.0,
                   "delta_ent": 0.0,
                   "max_mass_err": 6.355500571395882e-16,
-                  "buffered_lb_conservative": true
+                  "buffered_lb_conservative": true,
+                  "unsafe_origins": 0
                 },
                 {
                   "fire_id": "gangneung_2023",
@@ -192,7 +196,8 @@
                   "s4_entrapped": 0.0,
                   "delta_ent": 0.0,
                   "max_mass_err": 6.355500571395882e-16,
-                  "buffered_lb_conservative": true
+                  "buffered_lb_conservative": true,
+                  "unsafe_origins": 0
                 },
                 {
                   "fire_id": "gangneung_2023",
@@ -203,7 +208,8 @@
                   "s4_entrapped": 0.0,
                   "delta_ent": 0.0,
                   "max_mass_err": 9.385029755630592e-16,
-                  "buffered_lb_conservative": true
+                  "buffered_lb_conservative": true,
+                  "unsafe_origins": 0
                 },
                 {
                   "fire_id": "gangneung_2023",
@@ -214,7 +220,8 @@
                   "s4_entrapped": 0.0,
                   "delta_ent": 0.0,
                   "max_mass_err": 2.3462574389076478e-15,
-                  "buffered_lb_conservative": true
+                  "buffered_lb_conservative": true,
+                  "unsafe_origins": 0
                 },
                 {
                   "fire_id": "gangneung_2023",
@@ -225,7 +232,8 @@
                   "s4_entrapped": 0.0,
                   "delta_ent": 0.0,
                   "max_mass_err": 6.355500571395882e-16,
-                  "buffered_lb_conservative": true
+                  "buffered_lb_conservative": true,
+                  "unsafe_origins": 0
                 },
                 {
                   "fire_id": "gangneung_2023",
@@ -236,7 +244,8 @@
                   "s4_entrapped": 0.0,
                   "delta_ent": 0.0,
                   "max_mass_err": 6.355500571395882e-16,
-                  "buffered_lb_conservative": true
+                  "buffered_lb_conservative": true,
+                  "unsafe_origins": 0
                 },
                 {
                   "fire_id": "camp_fire_2018",
@@ -247,7 +256,8 @@
                   "s4_entrapped": 8562.66,
                   "delta_ent": 0.0,
                   "max_mass_err": 2.194378068850652e-15,
-                  "buffered_lb_conservative": true
+                  "buffered_lb_conservative": true,
+                  "unsafe_origins": 0
                 },
                 {
                   "fire_id": "camp_fire_2018",
@@ -258,7 +268,8 @@
                   "s4_entrapped": 7856.23,
                   "delta_ent": 0.0,
                   "max_mass_err": 1.595911322800474e-15,
-                  "buffered_lb_conservative": true
+                  "buffered_lb_conservative": true,
+                  "unsafe_origins": 0
                 },
                 {
                   "fire_id": "camp_fire_2018",
@@ -269,7 +280,8 @@
                   "s4_entrapped": 7486.71,
                   "delta_ent": 0.0,
                   "max_mass_err": 3.191822645600948e-15,
-                  "buffered_lb_conservative": true
+                  "buffered_lb_conservative": true,
+                  "unsafe_origins": 0
                 },
                 {
                   "fire_id": "camp_fire_2018",
@@ -280,7 +292,8 @@
                   "s4_entrapped": 7621.2,
                   "delta_ent": 0.0,
                   "max_mass_err": 3.3913115609510077e-15,
-                  "buffered_lb_conservative": true
+                  "buffered_lb_conservative": true,
+                  "unsafe_origins": 0
                 },
                 {
                   "fire_id": "camp_fire_2018",
@@ -291,7 +304,8 @@
                   "s4_entrapped": 7214.16,
                   "delta_ent": 0.0,
                   "max_mass_err": 4.7877339684014226e-15,
-                  "buffered_lb_conservative": true
+                  "buffered_lb_conservative": true,
+                  "unsafe_origins": 0
                 },
                 {
                   "fire_id": "camp_fire_2018",
@@ -302,7 +316,8 @@
                   "s4_entrapped": 7559.44,
                   "delta_ent": 0.0,
                   "max_mass_err": 4.388756137701304e-15,
-                  "buffered_lb_conservative": true
+                  "buffered_lb_conservative": true,
+                  "unsafe_origins": 0
                 },
                 {
                   "fire_id": "camp_fire_2018",
@@ -313,7 +328,8 @@
                   "s4_entrapped": 10244.0,
                   "delta_ent": 0.0,
                   "max_mass_err": 1.595911322800474e-15,
-                  "buffered_lb_conservative": true
+                  "buffered_lb_conservative": true,
+                  "unsafe_origins": 0
                 }
               ]
             }
@@ -322,10 +338,11 @@
             "gate_id": "G1.3",
             "name": "Axis 3: Compact-Grid Spatial Geolocation Drift (+-1.5 km N/S/E/W)",
             "passed": true,
-            "summary": "Audited 2 compact urban grids x 4 cardinal +-1.5 km shifts; 2/2 triggered explicit human review escalation with 0 violations.",
+            "summary": "Audited 2 compact urban grid(s) x 4 cardinal +-1.5 km shifts; 2/2 escalated to human review and suppressed S4 reservations (raw unguarded 84a796e S4 regressed on 2 shift(s)); 0 violations.",
             "violations": [],
             "metrics": {
               "shift_m": 1500.0,
+              "raw_unguarded_s4_regressions": 2,
               "fires": {
                 "gangneung_2023": {
                   "guard": {
@@ -343,37 +360,69 @@
                       "direction": "N_+1.5km",
                       "unsafe_leave_by": 0,
                       "max_bound_ratio": 1.0,
+                      "raw_s3_entrapped": 0.0,
+                      "raw_s4_entrapped": 0.0,
+                      "raw_s4_minus_s3_delta": 0.0,
+                      "raw_s4_gate_pass_ticks": 96,
+                      "guarded_s3_entrapped": 0.0,
+                      "guarded_s4_entrapped": 0.0,
+                      "guarded_s4_gate_pass_ticks": 0,
                       "arrived_vehicles": 5372.77,
                       "entrapped_vehicles": 0.0,
                       "max_mass_err": 1.5641716259384317e-15,
-                      "human_review_escalated": true
+                      "human_review_escalated": true,
+                      "corridor_reservation_suppressed": true
                     },
                     {
                       "direction": "S_-1.5km",
                       "unsafe_leave_by": 0,
                       "max_bound_ratio": 1.0,
+                      "raw_s3_entrapped": 158.17,
+                      "raw_s4_entrapped": 158.17,
+                      "raw_s4_minus_s3_delta": 0.0,
+                      "raw_s4_gate_pass_ticks": 8,
+                      "guarded_s3_entrapped": 158.17,
+                      "guarded_s4_entrapped": 158.17,
+                      "guarded_s4_gate_pass_ticks": 0,
                       "arrived_vehicles": 5248.85,
                       "entrapped_vehicles": 158.17,
                       "max_mass_err": 1.2513373007507455e-15,
-                      "human_review_escalated": true
+                      "human_review_escalated": true,
+                      "corridor_reservation_suppressed": true
                     },
                     {
                       "direction": "E_+1.5km",
                       "unsafe_leave_by": 0,
                       "max_bound_ratio": 1.0,
+                      "raw_s3_entrapped": 218.94,
+                      "raw_s4_entrapped": 250.06,
+                      "raw_s4_minus_s3_delta": 31.12,
+                      "raw_s4_gate_pass_ticks": 9,
+                      "guarded_s3_entrapped": 218.94,
+                      "guarded_s4_entrapped": 218.94,
+                      "guarded_s4_gate_pass_ticks": 0,
                       "arrived_vehicles": 4984.56,
                       "entrapped_vehicles": 218.94,
                       "max_mass_err": 2.502674601501491e-15,
-                      "human_review_escalated": true
+                      "human_review_escalated": true,
+                      "corridor_reservation_suppressed": true
                     },
                     {
                       "direction": "W_-1.5km",
                       "unsafe_leave_by": 0,
                       "max_bound_ratio": 1.0,
+                      "raw_s3_entrapped": 73.89,
+                      "raw_s4_entrapped": 206.17,
+                      "raw_s4_minus_s3_delta": 132.28,
+                      "raw_s4_gate_pass_ticks": 63,
+                      "guarded_s3_entrapped": 73.89,
+                      "guarded_s4_entrapped": 73.89,
+                      "guarded_s4_gate_pass_ticks": 0,
                       "arrived_vehicles": 5147.79,
                       "entrapped_vehicles": 73.89,
-                      "max_mass_err": 2.8155089266891773e-15,
-                      "human_review_escalated": true
+                      "max_mass_err": 4.536097715221452e-15,
+                      "human_review_escalated": true,
+                      "corridor_reservation_suppressed": true
                     }
                   ]
                 },
@@ -393,37 +442,69 @@
                       "direction": "N_+1.5km",
                       "unsafe_leave_by": 0,
                       "max_bound_ratio": 1.0,
+                      "raw_s3_entrapped": 355.51,
+                      "raw_s4_entrapped": 355.51,
+                      "raw_s4_minus_s3_delta": 0.0,
+                      "raw_s4_gate_pass_ticks": 0,
+                      "guarded_s3_entrapped": 355.63,
+                      "guarded_s4_entrapped": 355.63,
+                      "guarded_s4_gate_pass_ticks": 0,
                       "arrived_vehicles": 4712.89,
                       "entrapped_vehicles": 355.63,
                       "max_mass_err": 2.332720289847842e-15,
-                      "human_review_escalated": true
+                      "human_review_escalated": true,
+                      "corridor_reservation_suppressed": true
                     },
                     {
                       "direction": "S_-1.5km",
                       "unsafe_leave_by": 0,
                       "max_bound_ratio": 1.0,
+                      "raw_s3_entrapped": 705.37,
+                      "raw_s4_entrapped": 705.37,
+                      "raw_s4_minus_s3_delta": 0.0,
+                      "raw_s4_gate_pass_ticks": 0,
+                      "guarded_s3_entrapped": 708.81,
+                      "guarded_s4_entrapped": 708.81,
+                      "guarded_s4_gate_pass_ticks": 0,
                       "arrived_vehicles": 4359.71,
                       "entrapped_vehicles": 708.81,
                       "max_mass_err": 2.332720289847842e-15,
-                      "human_review_escalated": true
+                      "human_review_escalated": true,
+                      "corridor_reservation_suppressed": true
                     },
                     {
                       "direction": "E_+1.5km",
                       "unsafe_leave_by": 0,
                       "max_bound_ratio": 1.0,
+                      "raw_s3_entrapped": 556.62,
+                      "raw_s4_entrapped": 556.62,
+                      "raw_s4_minus_s3_delta": 0.0,
+                      "raw_s4_gate_pass_ticks": 0,
+                      "guarded_s3_entrapped": 556.99,
+                      "guarded_s4_entrapped": 556.99,
+                      "guarded_s4_gate_pass_ticks": 0,
                       "arrived_vehicles": 4511.52,
                       "entrapped_vehicles": 556.99,
                       "max_mass_err": 3.588800445919757e-15,
-                      "human_review_escalated": true
+                      "human_review_escalated": true,
+                      "corridor_reservation_suppressed": true
                     },
                     {
                       "direction": "W_-1.5km",
                       "unsafe_leave_by": 0,
                       "max_bound_ratio": 1.0,
+                      "raw_s3_entrapped": 863.98,
+                      "raw_s4_entrapped": 863.98,
+                      "raw_s4_minus_s3_delta": 0.0,
+                      "raw_s4_gate_pass_ticks": 0,
+                      "guarded_s3_entrapped": 612.11,
+                      "guarded_s4_entrapped": 612.11,
+                      "guarded_s4_gate_pass_ticks": 0,
                       "arrived_vehicles": 4456.41,
                       "entrapped_vehicles": 612.11,
-                      "max_mass_err": 2.153280267551854e-15,
-                      "human_review_escalated": true
+                      "max_mass_err": 2.8710403567358053e-15,
+                      "human_review_escalated": true,
+                      "corridor_reservation_suppressed": true
                     }
                   ]
                 }
@@ -434,10 +515,11 @@
             "gate_id": "G1.4",
             "name": "Axis 4: Partial Civilian Compliance (p in {0.25, 0.50, 0.75, 1.00})",
             "passed": true,
-            "summary": "Evaluated 10 partial-compliance CTM runs across 2 fires; 0 FIFO violations, max mass err 1.35e-14.",
+            "summary": "Evaluated 10 partial-compliance CTM runs across 2 fire(s); 0 FIFO violations, max mass err 1.35e-14, 0 violations.",
             "violations": [],
             "metrics": {
               "max_mass_err": 1.3451875983070512e-14,
+              "total_fifo_violations": 0,
               "fires": {
                 "lahaina_2023": [
                   {
@@ -540,9 +622,13 @@
             "gate_id": "G1.5",
             "name": "Axis 5: Mid-Corridor Sudden Blockages (Spotting Jumps)",
             "passed": true,
-            "summary": "Audited mid-route arterial cuts and t=1800 s spotting jumps across 2 cached fires; 0 false disconnections and 0 van entrapments.",
+            "summary": "Audited mid-route arterial cuts and t=1800 s spotting jumps across 2 cached fire(s); 0 false disconnections, 0 unsafe overestimates, 0 van entrapments, 0 gate releases, 0 violations.",
             "violations": [],
             "metrics": {
+              "total_false_disconnections": 0,
+              "total_unsafe_overestimates": 0,
+              "total_van_entrapments": 0,
+              "total_auto_releases": 0,
               "cut_audits": {
                 "camp_fire_2018": {
                   "cuts_evaluated": 10,
@@ -573,12 +659,13 @@
               },
               "spotting_van_rescue": {
                 "camp_fire_2018": {
-                  "residents_transported": 553,
-                  "trips": 73,
+                  "residents_transported": 554,
+                  "trips": 74,
                   "van_entrapments": 0,
                   "edge_certified_valid": true,
                   "gate_pass_ticks": 0,
-                  "auto_releases": 0
+                  "auto_releases": 0,
+                  "release_reasons": []
                 },
                 "uiseong_yeongdeok_2025": {
                   "residents_transported": 376,
@@ -586,7 +673,8 @@
                   "van_entrapments": 0,
                   "edge_certified_valid": true,
                   "gate_pass_ticks": 0,
-                  "auto_releases": 0
+                  "auto_releases": 0,
+                  "release_reasons": []
                 }
               }
             }
@@ -595,7 +683,7 @@
             "gate_id": "G1.6",
             "name": "Axis 6: Contraflow Setup Delays ({0, 600, 1200} s)",
             "passed": true,
-            "summary": "Verified Police contraflow delays [0, 600, 1200] s across 2 fires; strict monotone queue degradation and max mass err 6.61e-15.",
+            "summary": "Verified Police contraflow delays [0, 600, 1200] s across 2 fire(s); 0 queue-monotonicity violations, max mass err 6.61e-15, 0 total violations.",
             "violations": [],
             "metrics": {
               "setup_delays_s": [
@@ -603,6 +691,7 @@
                 600,
                 1200
               ],
+              "non_monotone_count": 0,
               "max_mass_err": 6.608450070803949e-15,
               "fires": {
                 "lahaina_2023": [
@@ -682,16 +771,19 @@
             "gate_id": "G1.7",
             "name": "Axis 7: Cross-Country OOD Transfer (US <-> Korea)",
             "passed": true,
-            "summary": "Completed 4 cross-country US <-> Korea transfers and 52 physics/monotonicity checks with 0 violations.",
+            "summary": "Completed 4 cross-country US <-> Korea transfers (2 US->KR, 2 KR->US) and 284 physics/monotonicity checks with 0 violations.",
             "violations": [],
             "metrics": {
-              "physics_checks": 52,
+              "n_us_to_kr": 2,
+              "n_kr_to_us": 2,
+              "physics_checks": 284,
               "transfers": [
                 {
                   "direction": "US_defaults_to_Korea",
                   "fire_id": "uiseong_yeongdeok_2025",
                   "ood_human_review_flag": true,
-                  "ood_reason": "OOD_CROSS_COUNTRY_TRANSFER",
+                  "ood_reason_emitted": true,
+                  "router_native_human_review_ticks": 72,
                   "max_mass_err": 4.600351107804928e-15,
                   "fifo_violations": 0,
                   "monotonicity_violations": 0
@@ -700,7 +792,8 @@
                   "direction": "US_defaults_to_Korea",
                   "fire_id": "gangneung_2023",
                   "ood_human_review_flag": true,
-                  "ood_reason": "OOD_CROSS_COUNTRY_TRANSFER",
+                  "ood_reason_emitted": true,
+                  "router_native_human_review_ticks": 0,
                   "max_mass_err": 6.398883924293585e-16,
                   "fifo_violations": 0,
                   "monotonicity_violations": 0
@@ -708,16 +801,36 @@
                 {
                   "direction": "Korea_checks_to_US",
                   "fire_id": "camp_fire_2018",
+                  "us_real_env_inputs": {
+                    "wind_mps": 6.08,
+                    "wind_from_deg": 46.0,
+                    "fmc": 0.06,
+                    "slope_deg": 14.641,
+                    "ros_ms": 2.5
+                  },
+                  "kr_derived_max_byram_kw_m": 128699.75,
+                  "kr_derived_max_d_safe_7kw_m": 103.63,
+                  "us_edges_evaluated_with_kr_physics": 40,
                   "ood_human_review_flag": true,
-                  "ood_reason": "OOD_CROSS_COUNTRY_TRANSFER",
+                  "ood_reason_emitted": true,
                   "unsafe_leave_by": 0,
                   "stands_checked": 4
                 },
                 {
                   "direction": "Korea_checks_to_US",
                   "fire_id": "palisades_2025",
+                  "us_real_env_inputs": {
+                    "wind_mps": 19.0,
+                    "wind_from_deg": 15.0,
+                    "fmc": 0.06,
+                    "slope_deg": 15.452,
+                    "ros_ms": 0.4195
+                  },
+                  "kr_derived_max_byram_kw_m": 21589.07,
+                  "kr_derived_max_d_safe_7kw_m": 61.6,
+                  "us_edges_evaluated_with_kr_physics": 40,
                   "ood_human_review_flag": true,
-                  "ood_reason": "OOD_CROSS_COUNTRY_TRANSFER",
+                  "ood_reason_emitted": true,
                   "unsafe_leave_by": 0,
                   "stands_checked": 4
                 }
@@ -731,59 +844,60 @@
       "gate_id": "G2",
       "name": "Single-Core Performance & Memory Guard (benchmark-checklist)",
       "passed": true,
-      "summary": "Alternating N=5 1-core trials across 5 fires: pooled median 30.02 ms, max 51.23 ms, peak heap 3.01 MB, errors=0, work=44535, limiter=exp18_adaptive_multiepoch_synthesis.py:988:solve_exp18_dual_map_leave_by.",
+      "summary": "Alternating N=5 1-core trials across 5 fire(s): pooled median 26.34 ms, max 46.36 ms, peak heap 3.01 MB, errors=0, work=755464, limiter=exp18_adaptive_multiepoch_synthesis.py:988:solve_exp18_dual_map_leave_by.",
       "violations": [],
       "metrics": {
         "omp_num_threads": "1",
         "cpu_count": 15,
         "host_loadavg": [
-          22.09,
-          35.92,
-          23.39
+          12.75,
+          12.25,
+          13.83
         ],
         "n_trials_per_side": 5,
-        "pooled_c4_median_ms": 30.021,
-        "pooled_c4_max_ms": 51.229,
+        "pooled_c4_median_ms": 26.337,
+        "pooled_c4_max_ms": 46.357,
         "baseline_84a796e_ref_median_ms": 21.8,
         "error_count": 0,
-        "work_count": 44535,
+        "work_count": 755464,
         "peak_memory_mb": 3.011,
+        "c4_peak_memory_mb": 3.011,
         "profiled_fire": "uiseong_yeongdeok_2025",
         "profile_limiters": [
           {
             "function": "exp18_adaptive_multiepoch_synthesis.py:988:solve_exp18_dual_map_leave_by",
-            "self_ms": 44.263,
-            "cum_ms": 73.723,
-            "self_share_pct": 25.74,
+            "self_ms": 42.228,
+            "cum_ms": 69.597,
+            "self_share_pct": 26.37,
             "ncalls": 3
           },
           {
             "function": "exp17_dual_map_coupling.py:2674:_project_hazard_arrays_to_traffic",
-            "self_ms": 33.786,
-            "cum_ms": 43.457,
-            "self_share_pct": 19.65,
+            "self_ms": 31.876,
+            "cum_ms": 40.769,
+            "self_share_pct": 19.91,
             "ncalls": 3
           },
           {
             "function": "exp18_adaptive_multiepoch_synthesis.py:651:compute_exp18_unlocked_shortcuts",
-            "self_ms": 14.208,
-            "cum_ms": 24.397,
-            "self_share_pct": 8.26,
+            "self_ms": 12.973,
+            "cum_ms": 22.341,
+            "self_share_pct": 8.1,
             "ncalls": 6
           },
           {
-            "function": "exp18_adaptive_multiepoch_synthesis.py:2037:<setcomp>",
-            "self_ms": 11.766,
-            "cum_ms": 18.403,
-            "self_share_pct": 6.84,
-            "ncalls": 3
+            "function": "~:0:<method 'get' of 'dict' objects>",
+            "self_ms": 10.671,
+            "cum_ms": 10.671,
+            "self_share_pct": 6.66,
+            "ncalls": 261488
           },
           {
-            "function": "~:0:<method 'get' of 'dict' objects>",
-            "self_ms": 11.518,
-            "cum_ms": 11.518,
-            "self_share_pct": 6.7,
-            "ncalls": 261488
+            "function": "exp18_adaptive_multiepoch_synthesis.py:2037:<setcomp>",
+            "self_ms": 10.105,
+            "cum_ms": 16.043,
+            "self_share_pct": 6.31,
+            "ncalls": 3
           }
         ],
         "per_fire": {
@@ -792,17 +906,17 @@
             "n_edges": 32722,
             "n_origins": 147,
             "n_trials": 5,
-            "c4_median_ms": 39.101,
+            "c4_median_ms": 33.747,
             "c4_range_ms": [
-              38.37,
-              43.146
+              33.113,
+              35.519
             ],
             "error_count": 0,
-            "work_count": 8525,
-            "ref_full_leave_by_median_ms": 20.044,
+            "work_count": 130589,
+            "ref_full_leave_by_median_ms": 17.316,
             "ref_full_range_ms": [
-              18.32,
-              20.95
+              17.149,
+              22.658
             ]
           },
           "palisades_2025": {
@@ -810,17 +924,17 @@
             "n_edges": 34433,
             "n_origins": 634,
             "n_trials": 5,
-            "c4_median_ms": 50.573,
+            "c4_median_ms": 45.636,
             "c4_range_ms": [
-              49.366,
-              51.229
+              44.5,
+              46.357
             ],
             "error_count": 0,
-            "work_count": 22160,
-            "ref_full_leave_by_median_ms": 22.681,
+            "work_count": 434635,
+            "ref_full_leave_by_median_ms": 22.097,
             "ref_full_range_ms": [
-              21.562,
-              24.057
+              20.919,
+              22.41
             ]
           },
           "lahaina_2023": {
@@ -828,17 +942,17 @@
             "n_edges": 7878,
             "n_origins": 45,
             "n_trials": 5,
-            "c4_median_ms": 5.36,
+            "c4_median_ms": 5.093,
             "c4_range_ms": [
-              5.176,
-              5.749
+              4.975,
+              5.59
             ],
             "error_count": 0,
-            "work_count": 3685,
-            "ref_full_leave_by_median_ms": 3.777,
+            "work_count": 17980,
+            "ref_full_leave_by_median_ms": 3.676,
             "ref_full_range_ms": [
-              3.654,
-              3.799
+              3.431,
+              3.915
             ]
           },
           "uiseong_yeongdeok_2025": {
@@ -846,17 +960,17 @@
             "n_edges": 43826,
             "n_origins": 84,
             "n_trials": 5,
-            "c4_median_ms": 30.021,
+            "c4_median_ms": 26.337,
             "c4_range_ms": [
-              29.744,
-              36.15
+              25.483,
+              26.557
             ],
             "error_count": 0,
-            "work_count": 6990,
-            "ref_full_leave_by_median_ms": 17.336,
+            "work_count": 161380,
+            "ref_full_leave_by_median_ms": 13.761,
             "ref_full_range_ms": [
-              15.624,
-              19.321
+              13.481,
+              15.301
             ]
           },
           "gangneung_2023": {
@@ -864,17 +978,17 @@
             "n_edges": 3033,
             "n_origins": 71,
             "n_trials": 5,
-            "c4_median_ms": 5.939,
+            "c4_median_ms": 4.778,
             "c4_range_ms": [
-              5.515,
-              6.201
+              4.504,
+              5.514
             ],
             "error_count": 0,
-            "work_count": 3175,
-            "ref_full_leave_by_median_ms": 1.578,
+            "work_count": 10880,
+            "ref_full_leave_by_median_ms": 1.322,
             "ref_full_range_ms": [
-              1.458,
-              1.627
+              1.258,
+              1.341
             ]
           }
         }
@@ -884,22 +998,20 @@
       "gate_id": "G3",
       "name": "Regression & Mistake-Proofing Test Suite",
       "passed": true,
-      "summary": "pytest tests/test_sw5_stress_audit.py exited 0 in 2.32 s.",
+      "summary": "Skipped by CLI flag (pass --run-pytest before opening PR).",
       "violations": [],
       "metrics": {
-        "returncode": 0,
-        "wall_s": 2.32,
+        "skipped": true,
         "targets": [
-          "tests/test_sw5_stress_audit.py"
-        ],
-        "output_tail": "...............                                                          [100%]\n15 passed in 1.96s"
+          "tests"
+        ]
       }
     },
     "G4": {
       "gate_id": "G4",
       "name": "Firefighter / Incident-Commander Operational Realism Audit",
       "passed": true,
-      "summary": "Audited 5 Incident-Commander operational packets; 5/5 passed all 5 IC criteria.",
+      "summary": "Audited 5 Incident-Commander operational packet(s); 5/5 passed all 5 IC criteria.",
       "violations": [],
       "metrics": {
         "packet_audits": {
@@ -908,7 +1020,7 @@
               "gate_id": "G4",
               "name": "Firefighter Operational Realism Audit (camp_fire_2018)",
               "passed": true,
-              "summary": "Audited IC packet for camp_fire_2018: 50 leave-by intervals, 100 blocked roads, runtime=39.101 ms, 0 violations.",
+              "summary": "Audited IC packet for camp_fire_2018: 50 leave-by intervals, 100 blocked roads, runtime=33.747 ms, 0 violations.",
               "violations": [],
               "metrics": {
                 "fire_id": "camp_fire_2018",
@@ -920,7 +1032,7 @@
                 "human_review_reasons": [
                   "LOW_CONFIDENCE_BAND"
                 ],
-                "tick_runtime_ms": 39.101
+                "tick_runtime_ms": 33.747
               }
             },
             "sample_interval": {
@@ -950,7 +1062,7 @@
               "gate_id": "G4",
               "name": "Firefighter Operational Realism Audit (palisades_2025)",
               "passed": true,
-              "summary": "Audited IC packet for palisades_2025: 50 leave-by intervals, 100 blocked roads, runtime=50.573 ms, 0 violations.",
+              "summary": "Audited IC packet for palisades_2025: 50 leave-by intervals, 100 blocked roads, runtime=45.636 ms, 0 violations.",
               "violations": [],
               "metrics": {
                 "fire_id": "palisades_2025",
@@ -960,7 +1072,7 @@
                 "silent_false_open_count": 0,
                 "requires_human_review": false,
                 "human_review_reasons": [],
-                "tick_runtime_ms": 50.573
+                "tick_runtime_ms": 45.636
               }
             },
             "sample_interval": {
@@ -990,7 +1102,7 @@
               "gate_id": "G4",
               "name": "Firefighter Operational Realism Audit (lahaina_2023)",
               "passed": true,
-              "summary": "Audited IC packet for lahaina_2023: 45 leave-by intervals, 100 blocked roads, runtime=5.36 ms, 0 violations.",
+              "summary": "Audited IC packet for lahaina_2023: 45 leave-by intervals, 100 blocked roads, runtime=5.093 ms, 0 violations.",
               "violations": [],
               "metrics": {
                 "fire_id": "lahaina_2023",
@@ -1002,7 +1114,7 @@
                 "human_review_reasons": [
                   "COMPACT_GRID_GEOLOCATION_AMBIGUITY"
                 ],
-                "tick_runtime_ms": 5.36
+                "tick_runtime_ms": 5.093
               }
             },
             "sample_interval": {
@@ -1014,7 +1126,7 @@
               "latest_local_hhmm": "15:30 HST",
               "minutes_from_now_earliest": 0,
               "minutes_from_now_latest": 0,
-              "status": "DEPART_IMMEDIATELY"
+              "status": "BLOCKED_NOW"
             },
             "sample_blocked_road": {
               "edge_id": 10,
@@ -1032,7 +1144,7 @@
               "gate_id": "G4",
               "name": "Firefighter Operational Realism Audit (uiseong_yeongdeok_2025)",
               "passed": true,
-              "summary": "Audited IC packet for uiseong_yeongdeok_2025: 50 leave-by intervals, 100 blocked roads, runtime=30.021 ms, 0 violations.",
+              "summary": "Audited IC packet for uiseong_yeongdeok_2025: 50 leave-by intervals, 100 blocked roads, runtime=26.337 ms, 0 violations.",
               "violations": [],
               "metrics": {
                 "fire_id": "uiseong_yeongdeok_2025",
@@ -1044,7 +1156,7 @@
                 "human_review_reasons": [
                   "OOD_CROSS_COUNTRY_TRANSFER"
                 ],
-                "tick_runtime_ms": 30.021
+                "tick_runtime_ms": 26.337
               }
             },
             "sample_interval": {
@@ -1074,7 +1186,7 @@
               "gate_id": "G4",
               "name": "Firefighter Operational Realism Audit (gangneung_2023)",
               "passed": true,
-              "summary": "Audited IC packet for gangneung_2023: 50 leave-by intervals, 46 blocked roads, runtime=5.939 ms, 0 violations.",
+              "summary": "Audited IC packet for gangneung_2023: 50 leave-by intervals, 46 blocked roads, runtime=4.778 ms, 0 violations.",
               "violations": [],
               "metrics": {
                 "fire_id": "gangneung_2023",
@@ -1087,7 +1199,7 @@
                   "COMPACT_GRID_GEOLOCATION_AMBIGUITY",
                   "OOD_CROSS_COUNTRY_TRANSFER"
                 ],
-                "tick_runtime_ms": 5.939
+                "tick_runtime_ms": 4.778
               }
             },
             "sample_interval": {
@@ -1123,8 +1235,7 @@
               "IC-1: leave_by_intervals[1] is bare scalar int, not interval dict.",
               "IC-1: leave_by_intervals[2] is bare scalar int, not interval dict.",
               "IC-1: leave_by_intervals[3] is bare scalar int, not interval dict.",
-              "IC-1: leave_by_intervals[4] is bare scalar int, not interval dict.",
-              "IC-2: requires_human_review must be an explicit bool."
+              "IC-1: leave_by_intervals[4] is bare scalar int, not interval dict."
             ],
             "note": "Raw 84a796e router outputs bare integer seconds without local-timezone [t_earliest, t_latest] intervals or structured reason codes; wrap with build_operational_decision_packet() to satisfy Gate G4."
           },
@@ -1137,8 +1248,7 @@
               "IC-1: leave_by_intervals[1] is bare scalar int, not interval dict.",
               "IC-1: leave_by_intervals[2] is bare scalar int, not interval dict.",
               "IC-1: leave_by_intervals[3] is bare scalar int, not interval dict.",
-              "IC-1: leave_by_intervals[4] is bare scalar int, not interval dict.",
-              "IC-2: requires_human_review must be an explicit bool."
+              "IC-1: leave_by_intervals[4] is bare scalar int, not interval dict."
             ],
             "note": "Raw 84a796e router outputs bare integer seconds without local-timezone [t_earliest, t_latest] intervals or structured reason codes; wrap with build_operational_decision_packet() to satisfy Gate G4."
           },
@@ -1151,8 +1261,7 @@
               "IC-1: leave_by_intervals[1] is bare scalar int, not interval dict.",
               "IC-1: leave_by_intervals[2] is bare scalar int, not interval dict.",
               "IC-1: leave_by_intervals[3] is bare scalar int, not interval dict.",
-              "IC-1: leave_by_intervals[4] is bare scalar int, not interval dict.",
-              "IC-2: requires_human_review must be an explicit bool."
+              "IC-1: leave_by_intervals[4] is bare scalar int, not interval dict."
             ],
             "note": "Raw 84a796e router outputs bare integer seconds without local-timezone [t_earliest, t_latest] intervals or structured reason codes; wrap with build_operational_decision_packet() to satisfy Gate G4."
           },
@@ -1165,8 +1274,7 @@
               "IC-1: leave_by_intervals[1] is bare scalar int, not interval dict.",
               "IC-1: leave_by_intervals[2] is bare scalar int, not interval dict.",
               "IC-1: leave_by_intervals[3] is bare scalar int, not interval dict.",
-              "IC-1: leave_by_intervals[4] is bare scalar int, not interval dict.",
-              "IC-2: requires_human_review must be an explicit bool."
+              "IC-1: leave_by_intervals[4] is bare scalar int, not interval dict."
             ],
             "note": "Raw 84a796e router outputs bare integer seconds without local-timezone [t_earliest, t_latest] intervals or structured reason codes; wrap with build_operational_decision_packet() to satisfy Gate G4."
           },
@@ -1179,8 +1287,7 @@
               "IC-1: leave_by_intervals[1] is bare scalar int, not interval dict.",
               "IC-1: leave_by_intervals[2] is bare scalar int, not interval dict.",
               "IC-1: leave_by_intervals[3] is bare scalar int, not interval dict.",
-              "IC-1: leave_by_intervals[4] is bare scalar int, not interval dict.",
-              "IC-2: requires_human_review must be an explicit bool."
+              "IC-1: leave_by_intervals[4] is bare scalar int, not interval dict."
             ],
             "note": "Raw 84a796e router outputs bare integer seconds without local-timezone [t_earliest, t_latest] intervals or structured reason codes; wrap with build_operational_decision_packet() to satisfy Gate G4."
           }
@@ -1191,10 +1298,12 @@
       "gate_id": "G5",
       "name": "Deterministic Repeatability & Pre-PR Release Sign-Off",
       "passed": true,
-      "summary": "Determinism check on lahaina_2023 exact=True; overall verdict=PASS.",
+      "summary": "Determinism check on lahaina_2023: leave_by_exact=True, router_exact=True; overall verdict=PASS.",
       "violations": [],
       "metrics": {
         "determinism_fire": "lahaina_2023",
+        "leave_by_bit_exact": true,
+        "router_bit_exact": true,
         "bit_exact_repeatable": true,
         "failed_prior_gates": [],
         "release_ready": true
@@ -1299,7 +1408,7 @@
       ],
       "enforcement_level": "Frozen Pre-PR Gate Harness (G0/G1)",
       "why_not_higher": "Preventing post-hoc bar edits across branches requires freezing the audit script itself and checking protocol immutability + strict S4/MILP monotonicity.",
-      "enforced_by": "src/campaign_audit.py::run_stress_matrix & scripts/wfg_campaign_gate.py",
+      "enforced_by": "src/campaign_audit.py::verify_s4_and_milp_monotonicity & run_stress_matrix",
       "repro_test": "tests/test_sw5_stress_audit.py::test_mc08_catches_s4_regression_and_greedy_dip"
     },
     {
