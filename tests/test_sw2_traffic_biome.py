@@ -11,7 +11,7 @@ Covers:
      linear mobilization ramp + smooth release) and measurable throughput delay vs. instant contraflow.
   6. Multi-modal traffic classes (`CIV_CAR`, `TRANSIT_BUS` 2.5 PCE, `RAIL_SHUTTLE_HUB` headway
      transfer, `EMERGENCY_FIRE_APPARATUS` decoupled counter-flow travel times + physical-blockage
-     cutoff + lane-width-dependent opposing-lane drag).
+     threshold + lane-width-dependent opposing-lane drag).
   7. Immutable Country/Biome Dispatch Registry (`US_WUI_CANYON`, `KR_MOUNTAIN_PINE`,
      `CA_BOREAL_HIGHWAY`, `AU_EUCALYPTUS_BLACKOUT`) non-contamination, `BiomeContaminationError`,
      conservative leave-by safety, and zero-overhead compiled dispatch.
@@ -515,6 +515,36 @@ def test_multimodal_classes_conservation_and_apparatus_decoupling() -> None:
     }
 
 
+def test_intermediate_non_shelter_rail_hub_preserves_cell_boundary_and_conservation() -> None:
+    # Short 150 m edges where cell contraction would merge nodes 0->1->2->3 unless rail hub node 2 breaks the chain
+    g = _make_corridor_graph(horizon_s=3600, n_main_edges=3, edge_len_m=150.0, edge_D_s=10, road_class="primary")
+    vpop = {0: 600.0}
+    shelters = [3]
+    cfg = RouterConfig(dt_s=15, update_interval_s=300, mobilization_horizon_s=1800, occupancy=2.0)
+    corridors = enumerate_exit_corridors(g, [0], shelters, max_corridors=2)
+    stream = _clear_hazard_stream(g)
+
+    bus_spec = TransitBusSpec(hub_demand_buses={0: 10.0}, pce=2.5, pax_per_bus=40.0, mobilization_horizon_s=900.0)
+    rail_spec = RailShuttleHubSpec(hub_nodes=(2,), transfer_cap_pax_per_h=3600.0, headway_s=300)
+    tr_cfg = TrafficRealismConfig(multimodal=MultiModalFleetSpec(transit_bus=bus_spec, rail_shuttle=rail_spec))
+
+    sctm = build_shared_dynamic_ctm_network(
+        g, {0: 300.0}, shelters, corridors, dt_s=cfg.dt_s, traffic_realism=tr_cfg
+    )
+    assert any(c.end_node == 2 for c in sctm.cells), "CTM contraction merged past non-shelter rail hub node 2"
+    res = run_strategy_simulation(
+        g, vpop, shelters, stream, strategy="S2", adapter_name="mid_rail", corridors=corridors, shared_ctm=sctm,
+        cfg=cfg, traffic_realism=tr_cfg,
+    )
+    tel = res.multimodal_telemetry
+    assert tel is not None
+    assert tel.bus_arrived == pytest.approx(10.0, abs=1.0e-6)
+    assert tel.rail_pax_arrived_at_hubs == pytest.approx(400.0, abs=1.0e-4)
+    assert tel.rail_pax_boarded > 0.0
+    assert tel.rail_mass_conservation_rel_err <= 1.0e-12
+    assert res.max_mass_conservation_rel_err <= 1.0e-12
+
+
 # ---------------------------------------------------------------------------
 # 6. Country/Biome Dispatch Registry Isolation, Safety & Zero-Overhead Check
 # ---------------------------------------------------------------------------
@@ -584,6 +614,9 @@ def test_biome_registry_adapter_preserves_g1_leave_by_conservatism() -> None:
             c4, origin_veh, strategy="S4", detail_corridors=corridors, biome_profile=prof
         )
         assert router.biome_isolation_tag == prof.isolation_tag
+        assert router.bundle.arm_cfg.jam_mult_threshold == pytest.approx(prof.routing.jam_mult_threshold)
+        assert router.bundle.arm_cfg.collector_min_cap_vps == pytest.approx(prof.routing.collector_min_cap_vps)
+        assert router.bundle.arm_cfg.use_dual_canyon_gate is prof.routing.use_single_spine_canyon_gate
         rep = router.compute_routing_update(0.0, hz0)
         assert len(rep["cohort_routes"]) > 0
         lb = solve_exp18_dual_map_leave_by(

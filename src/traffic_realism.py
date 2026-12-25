@@ -522,8 +522,7 @@ def build_edge_lanes_override(
                     ln_val = raw_osm_f if raw_osm_f >= pems_floor else max(pems_floor, med_osm)
                 edge_lanes_map[e] = _clamp_class_lanes("motorway", ln_val)
 
-        # Ensure detector edges reflect exact pre-fire PeMS GP lanes for `flow_vph_lane` reporting
-        # when mainline includes HOV lanes (PeMS loops count GP lanes; CTM total flow is GP+HOV)
+        # Ensure detector edges reflect modeled mainline lanes (GP + HOV) for consistent CTM flow_vph_lane reporting
         for m in sts:
             ei = int(m["edge_idx"])
             mon_lanes[ei] = float(edge_lanes_map.get(ei, m.get("ca_meta_lanes") or 3.0))

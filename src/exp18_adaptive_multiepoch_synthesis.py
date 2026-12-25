@@ -1417,12 +1417,24 @@ class AdaptiveDualMapRouter:
                 or arm_cfg.jam_mult_threshold != float(r_bp.jam_mult_threshold)
                 or arm_cfg.collector_min_cap_vps != float(r_bp.collector_min_cap_vps)
             ):
+                new_min_cap = float(r_bp.collector_min_cap_vps)
+                sc_coll = bundle.shortcut_is_collector_grade
+                if new_min_cap != arm_cfg.collector_min_cap_vps:
+                    gd_cls = bundle.skel.g_detail.edge_classes or [None] * bundle.skel.g_detail.n_edges
+                    sc_coll = {
+                        sc.traffic_edge_id: (
+                            not all(gd_cls[e] in ALLEY_ONLY_CLASSES for e in sc.orig_edges)
+                        )
+                        and (sc.min_cut_cap_vps >= new_min_cap - 1.0e-9)
+                        for sc in bundle.skel.shortcuts
+                    }
                 arm_cfg = replace(
                     arm_cfg,
                     use_dual_canyon_gate=bool(r_bp.use_single_spine_canyon_gate),
                     jam_mult_threshold=float(r_bp.jam_mult_threshold),
-                    collector_min_cap_vps=float(r_bp.collector_min_cap_vps),
+                    collector_min_cap_vps=new_min_cap,
                 )
+                self.bundle = replace(bundle, arm_cfg=arm_cfg, shortcut_is_collector_grade=sc_coll)
         self.arm_cfg = arm_cfg
         self.skel = bundle.skel
         self.g_detail = self.skel.g_detail

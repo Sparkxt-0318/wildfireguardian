@@ -111,9 +111,9 @@ Per `/pstack:benchmark-checklist`, baseline (`C4_AMR_Graph`, `biome_profile=None
 
 ## 4. Phase 4: Verification Matrix and Hillclimb Decision Ledger
 
-- **Behavior & Regression Suite (`pytest`):** All `8` new SW2 behavior tests (`tests/test_sw2_traffic_biome.py`) and all `72` existing Exp 10-18 regression tests pass (`80 passed, 0 failed`).
+- **Behavior & Regression Suite (`pytest`):** All `9` new SW2 behavior tests (`tests/test_sw2_traffic_biome.py`, including intermediate non-shelter rail-hub boundary preservation and biome `arm_cfg` propagation) and all `72` existing Exp 10-18 regression tests pass (`81 passed, 0 failed`).
 - **Frozen-Path & AST Purity Audit:** `git diff 84a796e` on `src/ctm_traffic.py`, `src/pass4*.py`, `src/hazard_interface.py`, `src/solvers.py`, `data_exp*`, and `results_exp*` is empty; AST scan confirms zero Layer 1/2 wildfire-physics imports in `src/traffic_realism.py`, `src/biome_registry.py`, `src/dynamic_router.py`, and `src/exp18_adaptive_multiepoch_synthesis.py`.
-- **Decision Log Summary (`scratch/decision_sw2.tsv`, 14 logged entries):**
+- **Decision Log Summary (`scratch/decision_sw2.tsv`, 19 logged entries):**
   - `baseline`: Froze harness (`40a50ef`), reproduced Gap 4 (`Silverado S2 59.49/53.82`).
   - `hillclimb_iter1` (KEPT, `cf4a317`): Real per-edge OSM + PeMS `ca_meta.csv` lanes cut Silverado `59.49 -> 26.20` (`-56.0%`).
   - `hillclimb_iter2` (HOLD): Pre-fire DOW mid-corridor on/off-ramps cut `dirMAE` `0.0732 -> 0.0326` and lifted `flwSp` `0.267 -> 0.400`, exposing flat `0.706` rural LOFO cap ceiling on I-5.

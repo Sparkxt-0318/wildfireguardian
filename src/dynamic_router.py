@@ -1797,6 +1797,7 @@ def build_shared_dynamic_ctm_network(
                 _add_path(clean_bg, 0.25)
 
     # (h) Optional SW2 mid-corridor on-ramp/off-ramp & transit-bus cell split boundaries
+    rail_hub_nodes_build: set[int] = set()
     if traffic_realism is not None:
         _rp = getattr(traffic_realism, "ramp_profile", None)
         if _rp is not None:
@@ -1811,11 +1812,21 @@ def build_shared_dynamic_ctm_network(
                     origin_entry_edges.add(ei_r)
                     cand_edges.add(ei_r)
         _mm = getattr(traffic_realism, "multimodal", None)
+        if _mm is not None and getattr(_mm, "rail_shuttle", None) is not None:
+            for _rh in _mm.rail_shuttle.hub_nodes:
+                if 0 <= int(_rh) < N:
+                    rail_hub_nodes_build.add(int(_rh))
         if _mm is not None and getattr(_mm, "transit_bus", None) is not None:
+            _bus_targets = sorted(sh_set | rail_hub_nodes_build) if rail_hub_nodes_build else sh_list
+            _bus_tset = set(_bus_targets)
+            if rail_hub_nodes_build:
+                _, _nxt_bus_b = _reverse_multi_source_dijkstra(graph, _bus_targets, D_free, no_blk)
+            else:
+                _nxt_bus_b = nxt0
             for h_node in _mm.transit_bus.hub_demand_buses:
                 hn = int(h_node)
-                if 0 <= hn < N and hn not in sh_set:
-                    p_h = _trace_path(graph, hn, nxt0, sh_set)
+                if 0 <= hn < N and hn not in _bus_tset:
+                    p_h = _trace_path(graph, hn, _nxt_bus_b, _bus_tset)
                     if p_h:
                         _add_path(p_h, 2.0)
 
@@ -1851,7 +1862,7 @@ def build_shared_dynamic_ctm_network(
         p = in_active[e][0]
         if len(out_active[p]) != 1:
             return True
-        if graph.head[p] in sh_set:
+        if graph.head[p] in sh_set or graph.head[p] in rail_hub_nodes_build:
             return True
         if edge_to_cid.get(p) != edge_to_cid.get(e):
             return True
@@ -1917,6 +1928,7 @@ def build_shared_dynamic_ctm_network(
             if (
                 len(nxts) != 1
                 or graph.head[cur] in sh_set
+                or graph.head[cur] in rail_hub_nodes_build
                 or nxts[0] in visited
                 or len(in_active[nxts[0]]) != 1
                 or nxts[0] in origin_entry_edges
