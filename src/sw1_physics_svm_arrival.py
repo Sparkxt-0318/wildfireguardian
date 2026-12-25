@@ -759,3 +759,17 @@ def verify_1_lipschitz_leave_by_propagation(
         "max_leave_by_shift_s": max_lb_shift,
         "lipschitz_1_holds": (unsafe_overestimates == 0) and (not lipschitz_violation),
     }
+
+
+def get_arena_models() -> dict[str, Callable[[list[FireDataset], FireDataset], ArrivalPrediction]]:
+    """Return competing Phase 2 arena candidates (strict LOFO, zero test-fire IR access)."""
+    from .sw1_cand_a_piek_svm import predict_cand_a_lofo
+    from .sw1_cand_b_jump_rkhs import predict_cand_b_lofo
+    from .sw1_cand_c_conformal import predict_cand_c_lofo
+
+    return {
+        "cand_a_piek_svm": predict_cand_a_lofo,
+        "cand_b_jump_rkhs": predict_cand_b_lofo,
+        "cand_c_conformal": predict_cand_c_lofo,
+    }
+

@@ -25,6 +25,7 @@ data_prospective_2027/era5/
 data_prospective_2027/osm/*_graph.json
 data_sw1_env_svm/raw/
 data_sw1_env_svm/fires/*.npz
+data_sw1_env_svm/fires/*_spots.json
 data_sw1_env_svm/creek_wrfsfire_ref.npz
 data_sw1_env_svm/korea_cross_biome.npz
 
