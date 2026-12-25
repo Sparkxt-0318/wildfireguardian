@@ -784,6 +784,8 @@ class SW1PhysicsArrival:
         close_time_s: float = 2400.0,
         erode_ratio: float = 1.00,
         debloom_s: float = 650.0,
+        max_hole_cells: int = 20,
+        skin_peel_mode: int = 2,
         sparsity_exp: float = 1.15,
         lead_shift_s: float = 0.0,
         q_early_sigma: float = 1.5,
@@ -804,6 +806,8 @@ class SW1PhysicsArrival:
         self.close_time_s = float(close_time_s)
         self.erode_ratio = float(erode_ratio)
         self.debloom_s = float(debloom_s)
+        self.max_hole_cells = int(max_hole_cells)
+        self.skin_peel_mode = int(skin_peel_mode)
         self.sparsity_exp = float(sparsity_exp)
         self.lead_shift_s = float(lead_shift_s)
         self.q_early_sigma = float(q_early_sigma)
@@ -821,7 +825,7 @@ class SW1PhysicsArrival:
         self.enable_conformal_bounds = bool(enable_conformal_bounds)
 
     def predict(self, fire: FireDataset) -> ArrivalPrediction:
-        from scipy.ndimage import binary_dilation, binary_fill_holes, distance_transform_edt, gaussian_filter
+        from scipy.ndimage import binary_dilation, binary_fill_holes, distance_transform_edt, gaussian_filter, label
         from scipy.spatial import cKDTree
         from .sw1_physics_ops import (
             build_anisotropic_eikonal_graph,
@@ -951,7 +955,22 @@ class SW1PhysicsArrival:
             seed_cells = (sy * nx + sx).astype(np.int32)
             d_expand = multi_source_geodesic_distance(g_fwd, ny, nx, seed_cells, limit_s=eff_close_s * 1.25)
             expanded = (d_expand <= eff_close_s) & not_water
-            expanded_filled = binary_fill_holes(expanded) & not_water
+            # Area-capped hole filling: fill small interior sensor voids (scaling with sparsity^2),
+            # NEVER blindly fill large unburned alpine/canyon/rock islands (> max_hole_eff cells)!
+            filled_all = binary_fill_holes(expanded) & not_water
+            holes = filled_all & (~expanded)
+            if np.any(holes) and self.max_hole_cells > 0:
+                max_hole_eff = int(round(self.max_hole_cells * (sparsity_scale ** 2)))
+                lbl, n_h = label(holes)
+                if n_h > 0:
+                    sizes = np.bincount(lbl.ravel())
+                    keep_h = (sizes <= max_hole_eff)
+                    keep_h[0] = False
+                    expanded_filled = expanded | keep_h[lbl]
+                else:
+                    expanded_filled = expanded
+            else:
+                expanded_filled = expanded
 
             ext_border = (~expanded_filled) & binary_dilation(expanded_filled, iterations=1)
             by_i, bx_i = np.nonzero(ext_border)
@@ -964,9 +983,21 @@ class SW1PhysicsArrival:
                 closed_mask = expanded_filled & (d_from_ext > erode_lim)
             else:
                 closed_mask = expanded_filled
+
+            # Optical PSF outer-1px skin deconvolution (strictly on dense fires; fades off under sparse thinning):
+            # Trims zero-detection canyon bridges and faint single-hit outer blooming cells on the 1-px outer skin
+            if self.skin_peel_mode > 0 and sparsity_scale < 1.55 and np.any(closed_mask):
+                edt_c = distance_transform_edt(closed_mask)
+                outer_skin = closed_mask & (edt_c <= 1.01)
+                if self.skin_peel_mode == 1:
+                    peel = outer_skin & (cell_cnt == 0)
+                else:
+                    peel = outer_skin & ((cell_cnt == 0) | ((cell_cnt == 1) & (cell_max_frp < 18.0)))
+                closed_mask = closed_mask & (~peel)
+
             # Separate outer perimeter blooming collar from genuinely detached spot-fire islands (>=250 m off main hull)
             collar = binary_dilation(closed_mask, iterations=1) & (~closed_mask)
-            rim_keep = burned_seed & collar & ((cell_cnt >= 2) | (cell_max_frp >= 22.0) | (sparsity_scale >= 1.85))
+            rim_keep = burned_seed & collar & ((cell_cnt >= 3) | (cell_max_frp >= 35.0) | (sparsity_scale >= 1.75))
             detached_spots = burned_seed & (~closed_mask) & (~collar)
             final_burn_mask = (closed_mask | rim_keep | detached_spots) & not_water
         else:
