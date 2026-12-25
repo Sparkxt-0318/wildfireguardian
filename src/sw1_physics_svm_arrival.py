@@ -909,15 +909,21 @@ class SW1PhysicsArrival:
             ws = np.zeros_like(ws)
             rh = np.full_like(rh, 30.0)
 
-        # Observable satellite-only spacing metric (adapts smoothly across full / sparse_50 / sparse_75)
+        # Observable satellite-only 2D lattice spacing metric (k=8th neighbor = 3x3 block = 353.6 m when dense;
+        # scales smoothly as 1/sqrt(density) across naturally sparse fires and 50%-75% thinning without 250 m quantization!)
         sy, sx = np.nonzero(burned_seed)
-        if sy.size >= 4:
+        if sy.size >= 10:
+            s_pts = np.column_stack([sx.astype(np.float64) * dx, sy.astype(np.float64) * dx])
+            k_q = min(9, sy.size)
+            nn_d, _ = cKDTree(s_pts).query(s_pts, k=k_q)
+            p75_spacing_m = float(np.percentile(nn_d[:, -1], 85))
+        elif sy.size >= 4:
             s_pts = np.column_stack([sx.astype(np.float64) * dx, sy.astype(np.float64) * dx])
             nn_d, _ = cKDTree(s_pts).query(s_pts, k=2)
-            p75_spacing_m = float(np.percentile(nn_d[:, 1], 75))
+            p75_spacing_m = float(np.percentile(nn_d[:, 1], 85))
         else:
-            p75_spacing_m = 375.0
-        sparsity_scale = float(np.clip((p75_spacing_m / 350.0) ** self.sparsity_exp, 0.85, 3.2))
+            p75_spacing_m = 360.0
+        sparsity_scale = float(np.clip((p75_spacing_m / 360.0) ** self.sparsity_exp, 0.85, 4.0))
         eff_close_s = self.close_time_s * sparsity_scale
 
         # 4. Density-Invariant Anisotropic Geodesic Closing (zero outer halo + bridges sparse voids!)
