@@ -17,12 +17,20 @@ import numpy as np
 import pytest
 from sklearn.svm import SVC
 
+from src.sw1_physics_ops import (
+    build_anisotropic_eikonal_graph,
+    compute_downwind_spotting_field,
+    multi_source_eikonal_arrival,
+)
 from src.sw1_physics_svm_arrival import (
     ArrivalPrediction,
     FarguellSVM2021,
     FireDataset,
+    SW1PhysicsArrival,
     _earliest_root_from_decision_volume,
     evaluate_arrival_against_ir,
+    get_arena_models,
+    load_fire_dataset,
     verify_1_lipschitz_leave_by_propagation,
 )
 
@@ -178,3 +186,125 @@ def test_1_lipschitz_leave_by_passes_safe_and_rejects_unsafe_counterexample() ->
     t_low_unsafe[1] = 1500.0
     with pytest.raises(AssertionError):
         verify_1_lipschitz_leave_by_propagation(t_true, t_low_unsafe, d_e, edges, {3}, 4)
+
+
+def test_sw1_winner_and_arena_zero_ir_leakage_and_interval_nesting() -> None:
+    """Adversarially corrupting test_fire IR masks and spot islands must yield bit-identical outputs."""
+    tr = [_make_minimal_fire(seed=1), _make_minimal_fire(seed=2)]
+    te_clean = _make_minimal_fire(seed=7)
+    te_corrupt = _make_minimal_fire(seed=7)
+    te_corrupt.ir_masks = (1 - te_corrupt.ir_masks).astype(np.uint8)
+    te_corrupt.ir_areas_km2 = np.full_like(te_corrupt.ir_areas_km2, 123456.0)
+    te_corrupt.spot_islands = [{"ys": [0], "xs": [0], "t_prev_s": 0.0, "t_ir_s": 1.0, "jump_dist_m": 2000.0}]
+
+    models = get_arena_models()
+    for name in ("cand_a_piek_svm", "cand_b_jump_rkhs", "cand_c_conformal", "sw1_physics_arrival"):
+        p1 = models[name](tr, te_clean)
+        p2 = models[name](tr, te_corrupt)
+        assert np.array_equal(p1.t_arrival_s, p2.t_arrival_s), f"IR leakage detected in {name}"
+        assert int(np.isnan(p1.t_arrival_s).sum()) == 0, f"NaN output in {name}"
+        # Water cells (columns -2:) must remain strictly unburned (+inf)
+        assert np.all(np.isinf(p1.t_arrival_s[:, -2:])), f"Water exclusion violated in {name}"
+        if p1.t_low_s is not None and p1.t_high_s is not None:
+            assert np.array_equal(p1.t_low_s, p2.t_low_s), f"T_low IR leakage in {name}"
+            assert np.array_equal(p1.t_high_s, p2.t_high_s), f"T_high IR leakage in {name}"
+            assert np.all(np.isinf(p1.t_low_s[:, -2:])), f"T_low water exclusion violated in {name}"
+            # Strict conformal interval nesting: T_low <= T_hat <= T_high everywhere (including +inf)
+            assert np.all(p1.t_low_s <= p1.t_arrival_s + 1e-6), f"T_low > T_hat in {name}"
+            assert np.all(p1.t_arrival_s <= p1.t_high_s + 1e-6), f"T_hat > T_high in {name}"
+
+
+def test_anisotropic_eikonal_wind_reversal_symmetry() -> None:
+    """Reversing wind vector W -> -W must swap downwind/upwind arrival times symmetrically."""
+    fire_e = _make_minimal_fire(seed=5)
+    fire_e.water_mask[:] = 0
+    ny, nx = fire_e.ny, fire_e.nx
+    cy, cx = ny // 2, nx // 2
+    seed_cell = np.array([cy * nx + cx], dtype=np.int32)
+    seed_t = np.array([fire_e.t_start_s], dtype=np.float64)
+
+    ws = np.full((ny, nx), 12.0, dtype=np.float32)
+    rh = np.full((ny, nx), 15.0, dtype=np.float32)
+    zeros = np.zeros((ny, nx), dtype=np.float32)
+
+    g_east = build_anisotropic_eikonal_graph(fire_e, ws, zeros, ws, rh, base_ros_mps=0.2)
+    t_east = multi_source_eikonal_arrival(g_east, ny, nx, seed_cell, seed_t, fire_e.t_start_s)
+
+    g_west = build_anisotropic_eikonal_graph(fire_e, -ws, zeros, ws, rh, base_ros_mps=0.2)
+    t_west = multi_source_eikonal_arrival(g_west, ny, nx, seed_cell, seed_t, fire_e.t_start_s)
+
+    # Under eastward wind: 6 cells east arrives strictly earlier than 6 cells west
+    assert t_east[cy, cx + 6] < t_east[cy, cx - 6]
+    # Under westward wind: exact mirror symmetry
+    assert t_west[cy, cx - 6] < t_west[cy, cx + 6]
+    assert abs((t_east[cy, cx + 6] - t_west[cy, cx - 6])) < 1e-6
+
+
+def test_downwind_spotting_plume_directional_alignment() -> None:
+    """Sardoy/Albini spotting hazard must peak downwind and flip identically under 180-deg wind reversal."""
+    fire_e = _make_minimal_fire(seed=9)
+    fire_e.water_mask[:] = 0
+    fire_e.era5_wd_deg[:] = 270.0  # wind FROM west -> blowing EAST (+x)
+    fx = np.array([3000.0])
+    fy = np.array([3000.0])
+    ft = np.array([fire_e.t_start_s + 3600.0])
+    ffrp = np.array([120.0], dtype=np.float32)
+    fconf = np.array([95.0], dtype=np.float32)
+
+    sp_e, _ = compute_downwind_spotting_field(fire_e, fx, fy, ft, ffrp, fconf)
+    cy, cx = fire_e.ny // 2, fire_e.nx // 2
+    assert sp_e[cy, cx + 4] > 5.0 * max(sp_e[cy, cx - 4], 1e-6)
+
+    fire_w = _make_minimal_fire(seed=9)
+    fire_w.water_mask[:] = 0
+    fire_w.era5_wd_deg[:] = 90.0  # wind FROM east -> blowing WEST (-x)
+    sp_w, _ = compute_downwind_spotting_field(fire_w, fx, fy, ft, ffrp, fconf)
+    assert sp_w[cy, cx - 4] > 5.0 * max(sp_w[cy, cx + 4], 1e-6)
+
+
+def test_sw1_physics_arrival_empty_detections_and_missing_frp_safety() -> None:
+    """Empty detections must return all +inf cleanly; all-zero FRP feeds must degrade gracefully."""
+    fire = _make_minimal_fire(seed=4)
+    fire_empty = _make_minimal_fire(seed=4)
+    fire_empty.polar_x = np.zeros(0)
+    fire_empty.polar_y = np.zeros(0)
+    fire_empty.polar_t = np.zeros(0)
+    fire_empty.polar_conf = np.zeros(0, dtype=np.float32)
+    fire_empty.polar_frp = np.zeros(0, dtype=np.float32)
+    fire_empty.polar_res_m = np.zeros(0, dtype=np.float32)
+    fire_empty.polar_sid = np.zeros(0, dtype=np.uint8)
+
+    m = SW1PhysicsArrival()
+    p_empty = m.predict(fire_empty)
+    assert np.all(np.isinf(p_empty.t_arrival_s))
+    assert p_empty.t_low_s is not None and np.all(np.isinf(p_empty.t_low_s))
+
+    # Zero-FRP feed (like legacy HMS or missing FRP sensor) must still predict accurately without crashing
+    fire.polar_frp = np.zeros_like(fire.polar_frp)
+    p_nofrp = m.predict(fire)
+    assert int(np.isnan(p_nofrp.t_arrival_s).sum()) == 0
+    assert evaluate_arrival_against_ir(fire, p_nofrp)["SC"] > 0.65
+
+
+def test_sw1_real_creek_fire_smoke_full_and_sparse75() -> None:
+    """Real-data smoke check on 2020 Creek Fire (full + 75% thinned): determinism, SC, FAR, and nesting."""
+    creek_npz = ROOT / "data_sw1_env_svm" / "fires" / "creek_2020.npz"
+    if not creek_npz.exists():
+        pytest.skip("Real Creek Fire bundle not cached locally")
+    fire = load_fire_dataset(creek_npz, "creek_2020", "farguell_2020_ca", 2020)
+    m = SW1PhysicsArrival(close_time_s=1850.0, debloom_s=1100.0, core_frp_mw=20.0, causal_std_beta=0.65)
+    p1 = m.predict(fire)
+    p2 = m.predict(fire)
+    assert np.array_equal(p1.t_arrival_s, p2.t_arrival_s)
+    assert p1.t_low_s is not None and p1.t_high_s is not None
+    assert np.all(p1.t_low_s <= p1.t_arrival_s + 1e-6)
+    assert np.all(p1.t_arrival_s <= p1.t_high_s + 1e-6)
+    ev_full = evaluate_arrival_against_ir(fire, p1)
+    assert ev_full["SC"] > 0.88
+    assert ev_full["FAR"] < 0.14
+    assert ev_full["APE_pct"] < 8.0
+
+    fire_s75 = fire.thinned_copy(0.25, seed=1000)
+    ev_s75 = evaluate_arrival_against_ir(fire_s75, m.predict(fire_s75))
+    assert ev_s75["SC"] > 0.84
+    assert ev_s75["FAR"] < 0.14

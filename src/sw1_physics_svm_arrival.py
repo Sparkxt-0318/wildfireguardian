@@ -1387,7 +1387,7 @@ def predict_sw1_physics_lofo(
 
 
 def get_arena_models() -> dict[str, Callable[[list[FireDataset], FireDataset], ArrivalPrediction]]:
-    """Return competing Phase 2 arena candidates + synthesized SW1 winner (strict LOFO, zero test-fire IR access)."""
+    """Return competing Phase 2 arena candidates, synthesized SW1 winner, and component ablations (strict LOFO)."""
     from .sw1_cand_a_piek_svm import predict_cand_a_lofo
     from .sw1_cand_b_jump_rkhs import predict_cand_b_lofo
     from .sw1_cand_c_conformal import predict_cand_c_lofo
@@ -1397,5 +1397,11 @@ def get_arena_models() -> dict[str, Callable[[list[FireDataset], FireDataset], A
         "cand_b_jump_rkhs": predict_cand_b_lofo,
         "cand_c_conformal": predict_cand_c_lofo,
         "sw1_physics_arrival": predict_sw1_physics_lofo,
+        "sw1_ablate_no_aniso": lambda tr, te: predict_sw1_physics_lofo(tr, te, ablation_kwargs={"enable_anisotropic_eikonal": False}),
+        "sw1_ablate_no_closing": lambda tr, te: predict_sw1_physics_lofo(tr, te, ablation_kwargs={"enable_geodesic_closing": False}),
+        "sw1_ablate_no_spotting": lambda tr, te: predict_sw1_physics_lofo(tr, te, ablation_kwargs={"enable_spotting_module": False}),
+        "sw1_ablate_no_goes": lambda tr, te: predict_sw1_physics_lofo(tr, te, ablation_kwargs={"enable_goes_fusion": False}),
+        "sw1_ablate_no_modis_clear": lambda tr, te: predict_sw1_physics_lofo(tr, te, ablation_kwargs={"enable_modis_clear": False}),
+        "sw1_ablate_no_modis_gating": lambda tr, te: predict_sw1_physics_lofo(tr, te, ablation_kwargs={"enable_modis_gating": False}),
     }
 
