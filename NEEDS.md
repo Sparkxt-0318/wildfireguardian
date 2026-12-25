@@ -188,4 +188,17 @@ Sub-Swarm 2 (`campaign27/sw2-traffic-biome-registry`) grounded all empirical tra
    - **What is needed:** Alberta Transportation Hwy 63 (`fort_mcmurray_2016`) / Hwy 16 (`jasper_2024`) hourly/15-min ATR counts and Victoria VicRoads / NSW TfNSW highway loop archives (`black_saturday_2009`, `black_summer_2019`).
    - **Current handling:** `CA_BOREAL_HIGHWAY` and `AU_EUCALYPTUS_BLACKOUT` profiles in `src/biome_registry.py` are compiled with strict country isolation, conservative leave-by safety margins, and unit-verified zero-contamination invariants; direct detector-level speed RMSE is explicitly deferred until ATR loop archives are provisioned.
 
+---
+
+## 11. Sub-Swarm 1 Optional Gated Sub-Daily Satellite Swath and Fuel-Moisture Feeds (2026-12-26)
+
+Sub-Swarm 1 (`campaign27/sw1-env-svm-spotting`) built all 10 US NIROPS fires, Creek WRF-SFIRE, NIFC 2018 crew spots, and Korea 2025 cross-biome inputs strictly from keyless public archives (`data_sw1_env_svm/data_manifest.json`). The following authenticated NASA feeds are optional upgrades for tighter sub-daily clear-ground masks and live operational ingestion:
+
+1. **NASA Earthdata LAADS `VNP14IMG` / `MOD14` L2 375 m Swath Granules (`NASA_EARTHDATA_TOKEN`):**
+   - **What is needed:** Authenticated Earthdata bearer token to pull native 375 m overpass-level active-fire and clear-ground/cloud masks across 2020-2024 fires.
+   - **Current handling:** Uses keyless daily 1 km MODIS `MOD14A1`/`MYD14A1` clear-ground and water masks (`FireMask == 5` / `3`) via Microsoft Planetary Computer TiTiler.
+2. **NASA FIRMS Live NRT API (`FIRMS_MAP_KEY`) and SMAP L4 / ECOSTRESS L2 Fuel Moisture (`NASA_EARTHDATA_TOKEN`):**
+   - **What is needed:** Authenticated `FIRMS_MAP_KEY` for live near-real-time VIIRS streaming and `NASA_EARTHDATA_TOKEN` for direct satellite soil/canopy moisture.
+   - **Current handling:** Uses historical NOAA HMS / NASA FIRMS archives plus hourly Open-Meteo ERA5 2 m RH/T VPD proxies.
+
 
