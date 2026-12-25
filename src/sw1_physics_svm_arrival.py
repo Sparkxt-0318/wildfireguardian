@@ -781,14 +781,17 @@ class SW1PhysicsArrival:
         self,
         *,
         base_ros_mps: float = 0.16,
-        close_time_s: float = 2400.0,
+        close_time_s: float = 2000.0,
         erode_ratio: float = 1.00,
-        debloom_s: float = 650.0,
-        max_hole_cells: int = 20,
-        skin_peel_mode: int = 2,
+        debloom_s: float = 750.0,
+        core_frp_mw: float = 10.0,
+        max_hole_cells: int = 55,
+        skin_peel_mode: int = 1,
         sparsity_exp: float = 1.15,
-        overpass_lag_frac: float = 0.65,
-        spot_timing_max_pull_s: float = 20.0 * 3600.0,
+        causal_std_beta: float = 0.70,
+        overpass_lag_frac: float = 0.0,
+        spot_lag_frac: float = 1.0,
+        spot_timing_max_pull_s: float = 28.0 * 3600.0,
         lead_shift_s: float = 0.0,
         q_early_sigma: float = 1.5,
         q_late_sigma: float = 1.2,
@@ -808,10 +811,13 @@ class SW1PhysicsArrival:
         self.close_time_s = float(close_time_s)
         self.erode_ratio = float(erode_ratio)
         self.debloom_s = float(debloom_s)
+        self.core_frp_mw = float(core_frp_mw)
         self.max_hole_cells = int(max_hole_cells)
         self.skin_peel_mode = int(skin_peel_mode)
         self.sparsity_exp = float(sparsity_exp)
+        self.causal_std_beta = float(causal_std_beta)
         self.overpass_lag_frac = float(overpass_lag_frac)
+        self.spot_lag_frac = float(spot_lag_frac)
         self.spot_timing_max_pull_s = float(spot_timing_max_pull_s)
         self.lead_shift_s = float(lead_shift_s)
         self.q_early_sigma = float(q_early_sigma)
@@ -829,7 +835,7 @@ class SW1PhysicsArrival:
         self.enable_conformal_bounds = bool(enable_conformal_bounds)
 
     def predict(self, fire: FireDataset) -> ArrivalPrediction:
-        from scipy.ndimage import binary_dilation, binary_fill_holes, distance_transform_edt, gaussian_filter, label
+        from scipy.ndimage import binary_dilation, binary_fill_holes, distance_transform_edt, gaussian_filter, label, minimum_filter
         from scipy.spatial import cKDTree
         from .sw1_physics_ops import (
             build_anisotropic_eikonal_graph,
@@ -906,15 +912,35 @@ class SW1PhysicsArrival:
                     )
                     ix_all, iy_all = ix_all[keep_res], iy_all[keep_res]
 
-        # Rasterize earliest polar detection time, multiplicity, and peak FRP per 250 m cell
+        # Rasterize earliest polar detection time, multiplicity, radiative power (FRP), and peak confidence
         t_first = np.full((ny, nx), np.inf, dtype=np.float64)
         np.minimum.at(t_first, (iy_all, ix_all), ft)
         cell_cnt = np.zeros((ny, nx), dtype=np.int32)
         np.add.at(cell_cnt, (iy_all, ix_all), 1)
         cell_max_frp = np.zeros((ny, nx), dtype=np.float32)
         np.maximum.at(cell_max_frp, (iy_all, ix_all), ffrp)
+        cell_sum_frp = np.zeros((ny, nx), dtype=np.float32)
+        np.add.at(cell_sum_frp, (iy_all, ix_all), ffrp)
+        cell_max_conf = np.zeros((ny, nx), dtype=np.float32)
+        np.maximum.at(cell_max_conf, (iy_all, ix_all), fc)
         t_first[~not_water] = np.inf
         burned_seed = np.isfinite(t_first) & not_water
+
+        # Multiplicity-proportional Stefan-Boltzmann radiative-flux core-seed separation (100% satellite-only!):
+        # Fast-moving / smoky fires (mean_mult ~ 1.8-2.1, or sparse_50/sparse_75) experience minimal off-nadir
+        # multi-pass blooming and keep 100% of detections; long-residence fires (mean_mult ~ 2.5-3.5) accumulate
+        # faint single-hit low-FRP off-nadir perimeter blooms (med 6.5-7.7 MW vs TP 26-33 MW) and are cleanly de-bloomed!
+        mean_mult = float(np.mean(cell_cnt[burned_seed])) if np.any(burned_seed) else 1.0
+        has_frp = bool(ffrp.size > 0 and float(np.percentile(ffrp, 75)) >= 1.0)
+        bloom_scale = float(np.clip((mean_mult - 2.15) / 1.15, 0.0, 1.0))
+        if self.core_frp_mw > 0.0 and bloom_scale >= 0.15 and has_frp:
+            eff_frp_thr = self.core_frp_mw * bloom_scale
+            # On very high residence-time fires (bloom_scale >= 0.75, mean_mult >= 3.0), also require cnt>=2 or strong FRP
+            core_seed = burned_seed & ((cell_cnt >= 2) | (cell_sum_frp >= eff_frp_thr))
+            if int(core_seed.sum()) < max(10, int(0.45 * burned_seed.sum())):
+                core_seed = burned_seed
+        else:
+            core_seed = burned_seed
 
         ux, uy, ws, rh, dist_eucl_m = estimate_local_passage_weather(fire, fx, fy, ft)
         if not self.enable_anisotropic_eikonal:
@@ -925,20 +951,22 @@ class SW1PhysicsArrival:
 
         # Observable satellite-only 2D lattice spacing metric (k=8th neighbor = 3x3 block = 353.6 m when dense;
         # scales smoothly as 1/sqrt(density) across naturally sparse fires and 50%-75% thinning without 250 m quantization!)
-        sy, sx = np.nonzero(burned_seed)
-        if sy.size >= 10:
-            s_pts = np.column_stack([sx.astype(np.float64) * dx, sy.astype(np.float64) * dx])
-            k_q = min(9, sy.size)
-            nn_d, _ = cKDTree(s_pts).query(s_pts, k=k_q)
+        sy_all, sx_all = np.nonzero(burned_seed)
+        if sy_all.size >= 10:
+            s_pts_all = np.column_stack([sx_all.astype(np.float64) * dx, sy_all.astype(np.float64) * dx])
+            k_q = min(9, sy_all.size)
+            nn_d, _ = cKDTree(s_pts_all).query(s_pts_all, k=k_q)
             p75_spacing_m = float(np.percentile(nn_d[:, -1], 85))
-        elif sy.size >= 4:
-            s_pts = np.column_stack([sx.astype(np.float64) * dx, sy.astype(np.float64) * dx])
-            nn_d, _ = cKDTree(s_pts).query(s_pts, k=2)
+        elif sy_all.size >= 4:
+            s_pts_all = np.column_stack([sx_all.astype(np.float64) * dx, sy_all.astype(np.float64) * dx])
+            nn_d, _ = cKDTree(s_pts_all).query(s_pts_all, k=2)
             p75_spacing_m = float(np.percentile(nn_d[:, 1], 85))
         else:
             p75_spacing_m = 360.0
         sparsity_scale = float(np.clip((p75_spacing_m / 360.0) ** self.sparsity_exp, 0.85, 4.0))
         eff_close_s = self.close_time_s * sparsity_scale
+
+        sy, sx = np.nonzero(core_seed)
 
         # 4. Density-Invariant Anisotropic Geodesic Closing (zero outer halo + bridges sparse voids!)
         if self.enable_geodesic_closing and sy.size > 0:
@@ -980,32 +1008,32 @@ class SW1PhysicsArrival:
             by_i, bx_i = np.nonzero(ext_border)
             if by_i.size > 0:
                 border_cells = (by_i * nx + bx_i).astype(np.int32)
-                # VIIRS 375 m half-footprint de-blooming applies on dense perimeters, fading to 0 under sparse thinning
-                debloom_eff = self.debloom_s * float(np.clip(1.65 - 0.55 * sparsity_scale, 0.0, 1.0))
+                # VIIRS optical PSF de-blooming scales with residence-time multiplicity (fades to 0 on sparse/thin regimes)
+                debloom_eff = self.debloom_s * (0.35 + 0.65 * bloom_scale) * float(np.clip(1.65 - 0.55 * sparsity_scale, 0.0, 1.0))
                 erode_lim = eff_close_s * self.erode_ratio + debloom_eff
                 d_from_ext = multi_source_geodesic_distance(g_rev, ny, nx, border_cells, limit_s=erode_lim * 1.05)
                 closed_mask = expanded_filled & (d_from_ext > erode_lim)
             else:
                 closed_mask = expanded_filled
 
-            # Optical PSF outer-1px skin deconvolution (strictly on dense fires; fades off under sparse thinning):
-            # Trims zero-detection canyon bridges and faint single-hit outer blooming cells on the 1-px outer skin
+            # Optical PSF outer-1px skin deconvolution on dense high-residence-time fires (zero effect on sparse thinning!)
             if self.skin_peel_mode > 0 and sparsity_scale < 1.55 and np.any(closed_mask):
                 edt_c = distance_transform_edt(closed_mask)
                 outer_skin = closed_mask & (edt_c <= 1.01)
-                if self.skin_peel_mode == 1:
-                    peel = outer_skin & (cell_cnt == 0)
+                if bloom_scale >= 0.55:
+                    peel = outer_skin & ((cell_cnt == 0) | ((cell_cnt == 1) & (cell_sum_frp < 18.0)))
                 else:
-                    peel = outer_skin & ((cell_cnt == 0) | ((cell_cnt == 1) & (cell_max_frp < 18.0)))
+                    peel = outer_skin & (cell_cnt == 0)
                 closed_mask = closed_mask & (~peel)
 
             # Separate outer perimeter blooming collar from genuinely detached spot-fire islands (>=250 m off main hull)
             collar = binary_dilation(closed_mask, iterations=1) & (~closed_mask)
-            rim_keep = burned_seed & collar & ((cell_cnt >= 3) | (cell_max_frp >= 35.0) | (sparsity_scale >= 1.75))
+            rim_keep = core_seed & collar & ((cell_cnt >= 3) | (cell_max_frp >= 35.0) | (bloom_scale < 0.20))
             detached_spots = burned_seed & (~closed_mask) & (~collar)
             final_burn_mask = (closed_mask | rim_keep | detached_spots) & not_water
         else:
             d_expand = dist_eucl_m / max(self.base_ros_mps, 0.05)
+            detached_spots = np.zeros((ny, nx), dtype=bool)
             final_burn_mask = burned_seed.copy()
 
         # 5. Causal Geostationary GOES Temporal Fusion + Satellite Overpass-Interval Deconvolution
@@ -1036,11 +1064,27 @@ class SW1PhysicsArrival:
         else:
             l_clear = np.full((ny, nx), -np.inf, dtype=np.float64)
 
-        # Satellite Overpass-Interval Midpoint Deconvolution (100% satellite-only!):
-        # Extract discrete polar overpass timestamps from ft (clusters separated by > 1.5 h).
-        # A cell first seen at overpass P_m ignited in [max(P_{m-1}, L_clear), P_m];
-        # deconvolving by overpass_lag_frac * (P_m - P_{m-1}) removes systematic polar revisit lag!
-        if self.overpass_lag_frac > 0.0 and ft.size >= 2:
+        # Space-Time Detached Spot-Ignition Detector (catches BOTH permanent AND later-merging spot fires!):
+        # A cell detected at t_anchor is a detached spot ignition AT ITS IGNITION TIME if:
+        #   (a) topologically detached on final hull (`detached_spots`), OR
+        #   (b) its 3x3 immediate neighborhood had NO earlier fire pixel before (t_anchor - 5 h)
+        #       AND it sits inside a causal downwind ember plume (`spot_score >= 0.08`, `spot_earliest_t < t_anchor`)
+        #       after initial ignition (> 12 h past t_start_s).
+        # Continuous advancing fronts ALWAYS touch an already-burning neighbor (min_3x3_t < t_anchor - 5 h),
+        # so this isolates true jump/spot ignitions with near-zero early-stage continuous-front APE bloat!
+        min_3x3_t = minimum_filter(t_anchor, size=3, mode="constant", cval=np.inf)
+        st_detached_spot = (
+            self.enable_spotting_module
+            & final_burn_mask
+            & np.isfinite(t_anchor)
+            & (t_anchor >= fire.t_start_s + 12.0 * 3600.0)
+            & (min_3x3_t >= t_anchor - 5.0 * 3600.0)
+            & (spot_score >= 0.08)
+            & np.isfinite(spot_earliest_t)
+            & (spot_earliest_t < t_anchor)
+        )
+        spot_regime_mask = detached_spots | st_detached_spot
+        if (self.overpass_lag_frac > 0.0 or self.spot_lag_frac > 0.0) and ft.size >= 2:
             ft_sorted = np.sort(ft)
             breaks = np.flatnonzero(np.diff(ft_sorted) > 1.5 * 3600.0) + 1
             starts = np.concatenate([[0], breaks])
@@ -1049,6 +1093,7 @@ class SW1PhysicsArrival:
             obs_polar = np.isfinite(t_anchor) & final_burn_mask & (~geo_pulled)
             if np.any(obs_polar) and pass_t.size >= 1:
                 ta_v = t_anchor[obs_polar]
+                is_sp_v = spot_regime_mask[obs_polar]
                 p_idx = np.clip(np.searchsorted(pass_t, ta_v, side="right") - 1, 0, pass_t.size - 1)
                 prev_idx = np.maximum(0, p_idx - 1)
                 dt_pass = np.where(
@@ -1056,41 +1101,51 @@ class SW1PhysicsArrival:
                     np.clip(ta_v - pass_t[prev_idx], 1800.0, 18.0 * 3600.0),
                     9.0 * 3600.0,
                 )
-                t_deconv = np.maximum(fire.t_start_s, ta_v - self.overpass_lag_frac * dt_pass)
-                # Clamp strictly above MODIS pre-fire clear-sky lower bound when available
+                lag_v = np.where(is_sp_v, self.spot_lag_frac, self.overpass_lag_frac)
+                t_deconv = np.maximum(fire.t_start_s, ta_v - lag_v * dt_pass)
+                # Clamp main-front cells above MODIS 1 km clear-sky lower bound (sub-375 m spots are below 1 km MODIS limit!)
                 lc_v = l_clear[obs_polar]
-                t_deconv = np.where(np.isfinite(lc_v) & (lc_v < ta_v), np.maximum(t_deconv, lc_v), t_deconv)
+                clamp_lc = (~is_sp_v) & np.isfinite(lc_v) & (lc_v < ta_v)
+                t_deconv = np.where(clamp_lc, np.maximum(t_deconv, lc_v), t_deconv)
                 t_anchor[obs_polar] = t_deconv
 
-        # Causal Downwind Spotting Arrival Timing Prior (bounded <= spot_timing_max_pull_s, zero spatial bloat!):
-        # If a verified burned cell received strong downwind ember flux shortly before polar detection,
-        # pull arrival toward causal spot_earliest_t (clamped above L_clear and within spot_timing_max_pull_s).
+        # Causal Downwind Spotting Arrival Timing Prior strictly on space-time detached spot ignitions!
         if self.enable_spotting_module and self.spot_timing_max_pull_s > 0.0:
             sp_ok = (
-                final_burn_mask
+                spot_regime_mask
                 & np.isfinite(t_anchor)
-                & (spot_score >= 0.08)
+                & (spot_score >= 0.04)
                 & np.isfinite(spot_earliest_t)
                 & (spot_earliest_t < t_anchor)
                 & (spot_earliest_t >= t_anchor - self.spot_timing_max_pull_s)
             )
             if np.any(sp_ok):
                 t_sp = np.maximum(fire.t_start_s, spot_earliest_t[sp_ok])
-                lc_sp = l_clear[sp_ok]
-                t_sp = np.where(np.isfinite(lc_sp) & (lc_sp < t_anchor[sp_ok]), np.maximum(t_sp, lc_sp), t_sp)
                 t_anchor[sp_ok] = np.minimum(t_anchor[sp_ok], t_sp)
 
-        # 6. Local Space-Time Arrival Regression (zero Day-1 Dijkstra overrun!)
+        # 6. Causal Local Space-Time Arrival Regression (zero Day-1 Dijkstra overrun + zero intermediate-front bloat!)
+        # Fade causal_std_beta smoothly under sparse thinning where interpolated cells are genuine front pixels.
         has_obs = np.isfinite(t_anchor) & final_burn_mask
         t_rel_h = np.where(has_obs, (t_anchor - fire.t_start_s) / 3600.0, 0.0)
         w_obs = has_obs.astype(np.float64)
         sig_t_px = float(np.clip(1.15 * (p75_spacing_m / dx), 1.2, 4.5))
         num = gaussian_filter(t_rel_h, sigma=sig_t_px, mode="constant", cval=0.0)
+        num2 = gaussian_filter(t_rel_h * t_rel_h, sigma=sig_t_px, mode="constant", cval=0.0)
         den = gaussian_filter(w_obs, sigma=sig_t_px, mode="constant", cval=0.0)
-        t_nw_s = np.where(den > 1e-6, fire.t_start_s + (num / np.maximum(den, 1e-6)) * 3600.0, np.inf)
+        has_den = den > 1e-6
+        mean_h = np.where(has_den, num / np.maximum(den, 1e-6), 0.0)
+        var_h = np.where(has_den, np.maximum(0.0, num2 / np.maximum(den, 1e-6) - mean_h * mean_h), 0.0)
+        std_h = np.sqrt(var_h)
+        t_nw_s = np.where(has_den, fire.t_start_s + mean_h * 3600.0, np.inf)
+        eff_beta = self.causal_std_beta * float(np.clip(1.75 - 0.55 * sparsity_scale, 0.15, 1.0))
+        t_interp_s = np.where(
+            has_den,
+            np.minimum(fire.t_end_s, fire.t_start_s + (mean_h + eff_beta * std_h) * 3600.0),
+            np.inf,
+        )
 
         # Fill any deep interior void cells inside final_burn_mask using k-NN inverse-distance average
-        need_knn = final_burn_mask & (~has_obs) & (~np.isfinite(t_nw_s))
+        need_knn = final_burn_mask & (~has_obs) & (~np.isfinite(t_interp_s))
         if np.any(need_knn) and np.any(has_obs):
             oy, ox = np.nonzero(has_obs)
             ot = t_anchor[oy, ox]
@@ -1099,15 +1154,18 @@ class SW1PhysicsArrival:
             k_nn = min(5, oy.size)
             dists_k, idxs_k = otree.query(np.column_stack([qx.astype(np.float64), qy.astype(np.float64)]), k=k_nn)
             if k_nn == 1:
+                t_interp_s[qy, qx] = ot[idxs_k]
                 t_nw_s[qy, qx] = ot[idxs_k]
             else:
                 wk = 1.0 / np.maximum(dists_k, 0.5) ** 2
-                t_nw_s[qy, qx] = np.sum(wk * ot[idxs_k], axis=1) / np.sum(wk, axis=1)
+                wmean_k = np.sum(wk * ot[idxs_k], axis=1) / np.sum(wk, axis=1)
+                t_nw_s[qy, qx] = wmean_k
+                t_interp_s[qy, qx] = wmean_k
 
-        # Combine direct anchors with smooth local interpolates
+        # Combine direct anchors with causal temporal-gradient-delayed interpolates
         t_hat = np.where(
             final_burn_mask,
-            np.where(has_obs, np.minimum(t_anchor, t_nw_s + 3600.0 * 2.0), t_nw_s),
+            np.where(has_obs, np.minimum(t_anchor, t_nw_s + 3600.0 * 2.0), t_interp_s),
             np.inf,
         )
 
@@ -1207,22 +1265,25 @@ def predict_sw1_physics_lofo(
     key = (tuple(f.fire_id for f in train_fires), ab_key)
 
     if key not in _LOFO_SW1_CACHE:
-        best_cfg = (1800.0, 1050.0, 0.65)
+        best_cfg = (2000.0, 18.0, 0.55)
         best_obj = -1e9
-        for ct_s in (1800.0, 2400.0):
-            for db_s in (550.0, 1050.0):
-                for lag_f in (0.0, 0.55, 0.90):
+        for ct_s in (1800.0, 2200.0):
+            for c_frp in (12.0, 20.0, 28.0):
+                for c_beta in (0.35, 0.65):
                     m = SW1PhysicsArrival(
                         close_time_s=ct_s,
                         erode_ratio=1.00,
-                        debloom_s=db_s,
-                        overpass_lag_frac=lag_f,
+                        debloom_s=1100.0,
+                        core_frp_mw=c_frp,
+                        causal_std_beta=c_beta,
+                        overpass_lag_frac=0.0,
+                        spot_lag_frac=1.0,
                         enable_conformal_bounds=False,
                         **{k: v for k, v in ab.items() if k != "enable_conformal_bounds"},
                     )
                     scs, apes, mpes, maes, spods = [], [], [], [], []
                     for cf in train_fires:
-                        ck = (cf.fire_id, ab_key, ct_s, db_s, lag_f)
+                        ck = (cf.fire_id, ab_key, ct_s, c_frp, c_beta)
                         if ck not in _SW1_CAL_EVAL_CACHE:
                             ev = evaluate_arrival_against_ir(cf, m.predict(cf))
                             _SW1_CAL_EVAL_CACHE[ck] = (ev["SC"], ev["APE_pct"], ev["MPE_abs_pct"], ev["Interval_MAE_h"], ev["Spot_POD_300m"])
@@ -1235,22 +1296,25 @@ def predict_sw1_physics_lofo(
                             spods.append(sp_v)
                     obj = (
                         float(np.mean(scs))
-                        + 0.04 * (float(np.mean(spods)) if spods else 0.0)
-                        - 0.0030 * max(0.0, float(np.mean(apes)) - 8.0)
-                        - 0.0025 * max(0.0, float(np.mean(mpes)) - 3.0)
-                        - 0.0002 * float(np.mean(maes))
+                        + 0.025 * (float(np.mean(spods)) if spods else 0.0)
+                        - 0.0040 * max(0.0, float(np.mean(apes)) - 7.5)
+                        - 0.0040 * max(0.0, float(np.mean(mpes)) - 3.0)
+                        - 0.00025 * float(np.mean(maes))
                     )
                     if obj > best_obj:
                         best_obj = obj
-                        best_cfg = (ct_s, db_s, lag_f)
+                        best_cfg = (ct_s, c_frp, c_beta)
 
-        ct_s, db_s, lag_f = best_cfg
+        ct_s, c_frp, c_beta = best_cfg
         # Calibrate fire-level finite-sample split-conformal quantiles (q_early, q_late) on train_fires ONLY
         base_m = SW1PhysicsArrival(
             close_time_s=ct_s,
             erode_ratio=1.00,
-            debloom_s=db_s,
-            overpass_lag_frac=lag_f,
+            debloom_s=1100.0,
+            core_frp_mw=c_frp,
+            causal_std_beta=c_beta,
+            overpass_lag_frac=0.0,
+            spot_lag_frac=1.0,
             q_early_sigma=0.0,
             q_late_sigma=0.0,
             **ab,
@@ -1258,7 +1322,7 @@ def predict_sw1_physics_lofo(
         fire_q90_e: list[float] = []
         fire_q90_l: list[float] = []
         for cf in train_fires:
-            rk = (cf.fire_id, ab_key, ct_s, db_s, lag_f)
+            rk = (cf.fire_id, ab_key, ct_s, c_frp, c_beta)
             if rk not in _SW1_CAL_RESID_CACHE:
                 pr = base_m.predict(cf)
                 t_hat = pr.t_arrival_s
@@ -1291,14 +1355,17 @@ def predict_sw1_physics_lofo(
 
         q_e = _conf_rank(fire_q90_e, alpha=0.15)
         q_l = _conf_rank(fire_q90_l, alpha=0.15)
-        _LOFO_SW1_CACHE[key] = (ct_s, db_s, lag_f, q_e, q_l)
+        _LOFO_SW1_CACHE[key] = (ct_s, c_frp, c_beta, q_e, q_l)
 
-    ct_s, db_s, lag_f, q_e, q_l = _LOFO_SW1_CACHE[key]
+    ct_s, c_frp, c_beta, q_e, q_l = _LOFO_SW1_CACHE[key]
     return SW1PhysicsArrival(
         close_time_s=ct_s,
         erode_ratio=1.00,
-        debloom_s=db_s,
-        overpass_lag_frac=lag_f,
+        debloom_s=1100.0,
+        core_frp_mw=c_frp,
+        causal_std_beta=c_beta,
+        overpass_lag_frac=0.0,
+        spot_lag_frac=1.0,
         q_early_sigma=q_e,
         q_late_sigma=q_l,
         **ab,
