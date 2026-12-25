@@ -386,8 +386,7 @@ def _fifo_arrival_time(
         return t_enter + prof[idx]
     d0 = prof[idx]
     d1 = prof[idx + 1]
-    tt = int(round(d0 + (d1 - d0) * (rem / float(knot_step_s))))
-    return t_enter + max(1, tt)
+    return t_enter + d0 + (rem * (d1 - d0)) // knot_step_s
 
 
 def _contains_iv(ivs: list[list[int]], t: int) -> bool:
