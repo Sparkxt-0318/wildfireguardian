@@ -697,6 +697,7 @@ def solve_exact_eaf_and_quickest_transshipment(
     cum_flow = 0
     arrival_curve: list[tuple[int, int]] = []
     prefix_checks: list[dict[str, Any]] = []
+    all_cuts_by_tau: dict[int, list[int]] = {}
     prev_s_cut: list[int] | None = None
     t_star_step: int | None = None
     qt_imp_cut: dict[str, Any] | None = None
@@ -731,6 +732,7 @@ def solve_exact_eaf_and_quickest_transshipment(
         cur_cut: list[int] | None = None
         if need_cut or (t_star_step is None and build_certificate):
             cur_cut = dinic.residual_s_cut(src_id)
+            all_cuts_by_tau[tau] = cur_cut
         if need_cut and cur_cut is not None:
             prefix_checks.append({
                 "tau_step": int(tau),
@@ -743,13 +745,11 @@ def solve_exact_eaf_and_quickest_transshipment(
     # If full demand was not clearable, define quickest transshipment for max achievable target `cum_flow`
     eff_target = demand_target if t_star_step is not None else cum_flow
     if t_star_step is None and cum_flow > 0:
-        # Find earliest step achieving `cum_flow` and grab its previous cut from prefix_checks
-        cut_by_tau = {pc["tau_step"]: pc["s_cut"] for pc in prefix_checks}
         for tau, cf in arrival_curve:
             if cf >= eff_target:
                 t_star_step = tau
-                if tau > 0 and (tau - 1) in cut_by_tau:
-                    qt_imp_cut = {"tau_step": tau - 1, "s_cut": cut_by_tau[tau - 1]}
+                if tau > 0 and (tau - 1) in all_cuts_by_tau:
+                    qt_imp_cut = {"tau_step": tau - 1, "s_cut": all_cuts_by_tau[tau - 1]}
                 break
 
     wall_ms = (time.perf_counter() - t0) * 1000.0
