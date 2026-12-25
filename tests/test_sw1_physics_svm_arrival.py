@@ -1,0 +1,180 @@
+"""Behavior-level & counterexample tests for Sub-Swarm 1 arrival-time estimators.
+
+Follows principle-test-behavior-not-implementation: tests observable contracts
+(exact RBF parity, root accuracy, zero IR leakage, 1-Lipschitz Theorem 1 safety,
+determinism, and real-data sanity invariants) rather than private internals.
+"""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+import numpy as np
+import pytest
+from sklearn.svm import SVC
+
+from src.sw1_physics_svm_arrival import (
+    ArrivalPrediction,
+    FarguellSVM2021,
+    FireDataset,
+    _earliest_root_from_decision_volume,
+    evaluate_arrival_against_ir,
+    verify_1_lipschitz_leave_by_propagation,
+)
+
+
+def _make_minimal_fire(seed: int = 0) -> FireDataset:
+    """Minimal self-contained grid fixture for unit-testing mathematical invariants only."""
+    rng = np.random.default_rng(seed)
+    ny, nx = 24, 24
+    dx = 250.0
+    x0, y_top = 0.0, ny * dx
+    t0 = 1_600_000_000.0
+    t_end = t0 + 5 * 86400.0
+
+    # Synthetic spreading circular disk ONLY for mathematical unit-test contract verification
+    gx = x0 + (np.arange(nx) + 0.5) * dx
+    gy = y_top - (np.arange(ny) + 0.5) * dx
+    xx, yy = np.meshgrid(gx, gy)
+    cx, cy = 3000.0, 3000.0
+    dist = np.hypot(xx - cx, yy - cy)
+
+    ir_times = np.array([t0 + d * 86400.0 for d in (1, 2, 3, 4, 5)], dtype=np.float64)
+    ir_masks = np.stack([(dist <= 400.0 * d).astype(np.uint8) for d in (1, 2, 3, 4, 5)], axis=0)
+    ir_areas = np.array([float(m.sum() * dx * dx / 1e6) for m in ir_masks], dtype=np.float64)
+
+    # Fire detections near expanding front
+    px, py, pt, pconf, pfrp = [], [], [], [], []
+    for d in (1, 2, 3, 4, 5):
+        ang = rng.uniform(0, 2 * np.pi, size=18)
+        rad = rng.uniform(0.0, 400.0 * d, size=18)
+        px.append(cx + rad * np.cos(ang))
+        py.append(cy + rad * np.sin(ang))
+        pt.append(np.full(18, t0 + d * 86400.0))
+        pconf.append(np.full(18, 90.0))
+        pfrp.append(np.full(18, 45.0))
+    px_a = np.concatenate(px)
+    py_a = np.concatenate(py)
+    pt_a = np.concatenate(pt)
+    pc_a = np.concatenate(pconf).astype(np.float32)
+    pf_a = np.concatenate(pfrp).astype(np.float32)
+
+    # MODIS 1 km FireMask: 5 = clear outside current disk, 8 = fire inside disk
+    n_days = 6
+    day_s = np.array([t0 + i * 86400.0 for i in range(n_days)], dtype=np.float64)
+    ny_m, nx_m = ny // 4, nx // 4
+    m_mask = np.full((n_days, ny_m, nx_m), 5, dtype=np.uint8)
+    for d_i in range(n_days):
+        for r in range(ny_m):
+            for c in range(nx_m):
+                mx = x0 + (c + 0.5) * (4 * dx)
+                my = y_top - (r + 0.5) * (4 * dx)
+                if np.hypot(mx - cx, my - cy) <= 400.0 * d_i + 300.0:
+                    m_mask[d_i, r, c] = 8
+
+    # Water strip on far right columns (nx-2:nx)
+    water = np.zeros((ny, nx), dtype=np.uint8)
+    water[:, -2:] = 1
+
+    era_t = np.linspace(t0 - 86400.0, t_end + 86400.0, 168)
+    return FireDataset(
+        fire_id="unit_fixture",
+        cohort="unit",
+        year=2020,
+        epsg=32611,
+        x0=x0, y_top=y_top, dx=dx, nx=nx, ny=ny,
+        t_start_s=t0, t_end_s=t_end, t_active_end_s=t_end, idx99=4,
+        ir_times_s=ir_times, ir_areas_km2=ir_areas, ir_masks=ir_masks,
+        polar_x=px_a, polar_y=py_a, polar_t=pt_a, polar_conf=pc_a, polar_frp=pf_a,
+        polar_res_m=np.full(px_a.shape, 375.0, dtype=np.float32),
+        polar_sid=np.ones(px_a.shape, dtype=np.uint8),
+        geo_x=np.zeros(0), geo_y=np.zeros(0), geo_t=np.zeros(0),
+        geo_conf=np.zeros(0, dtype=np.float32), geo_frp=np.zeros(0, dtype=np.float32),
+        geo_res_m=np.zeros(0, dtype=np.float32),
+        modis_day_s=day_s, modis_terra_mask=m_mask, modis_aqua_mask=m_mask,
+        water_mask=water,
+        dem_m=np.zeros((ny, nx), dtype=np.float32),
+        slope_rad=np.zeros((ny, nx), dtype=np.float32),
+        uphill_x=np.zeros((ny, nx), dtype=np.float32),
+        uphill_y=np.zeros((ny, nx), dtype=np.float32),
+        era5_t_s=era_t,
+        era5_ws_mps=np.full(era_t.shape, 8.0, dtype=np.float32),
+        era5_wd_deg=np.full(era_t.shape, 270.0, dtype=np.float32),  # blowing east
+        era5_rh_pct=np.full(era_t.shape, 18.0, dtype=np.float32),
+        era5_temp_c=np.full(era_t.shape, 32.0, dtype=np.float32),
+        spot_islands=[],
+    )
+
+
+def test_separable_rbf_exact_machine_parity_with_sklearn() -> None:
+    rng = np.random.default_rng(11)
+    X = rng.uniform(0.0, 1.0, size=(100, 3))
+    y = np.where(X[:, 0] + X[:, 1] - X[:, 2] > 0.45, 1, -1)
+    sw = rng.uniform(0.2, 4.0, size=100)
+    gamma = 3.1
+    clf = SVC(C=1.0, kernel="rbf", gamma=gamma).fit(X, y, sample_weight=sw)
+    sv, dw, b = clf.support_vectors_, clf.dual_coef_[0], float(clf.intercept_[0])
+    grid_xy = rng.uniform(0.0, 1.0, size=(40, 2))
+    t_mesh = np.linspace(0.0, 1.0, 12)
+    W_t = dw[:, None] * np.exp(-gamma * (sv[:, 2:3] - t_mesh[None, :]) ** 2)
+    d2_sp = np.maximum(
+        0.0,
+        np.sum(grid_xy ** 2, axis=1, keepdims=True)
+        + np.sum(sv[:, :2] ** 2, axis=1)[None, :]
+        - 2.0 * (grid_xy @ sv[:, :2].T),
+    )
+    f_sep = np.exp(-gamma * d2_sp) @ W_t + b
+    pts = np.array([[gx, gy, t] for gx, gy in grid_xy for t in t_mesh])
+    f_ref = clf.decision_function(pts).reshape(40, 12)
+    assert float(np.max(np.abs(f_sep - f_ref))) < 1e-11
+
+
+def test_earliest_root_extractor_handles_multi_root_and_unburned() -> None:
+    t_m = np.linspace(0.0, 10.0, 60)
+    # Cell 0: negative -> positive at 2.3 -> negative at 6.7 (multi-root like Farguell Fig 4)
+    # Cell 1: always negative -> +inf
+    # Cell 2: already positive at t=0 -> 0.0
+    f0 = -(t_m - 2.3) * (t_m - 6.7)
+    f1 = np.full_like(t_m, -1.5)
+    f2 = np.full_like(t_m, 2.0)
+    vol = np.stack([f0, f1, f2], axis=0).reshape(1, 3, -1)
+    roots = _earliest_root_from_decision_volume(vol, t_m, threshold=0.0, use_cubic_spline=True)
+    assert abs(float(roots[0, 0]) - 2.3) < 1e-5
+    assert np.isinf(roots[0, 1]) and roots[0, 1] > 0
+    assert float(roots[0, 2]) == pytest.approx(0.0)
+
+
+def test_farguell_baseline_zero_ir_leakage_and_determinism() -> None:
+    fire_a = _make_minimal_fire(seed=3)
+    fire_b = _make_minimal_fire(seed=3)
+    # Adversarially invert IR masks on fire_b; model must NOT read IR masks
+    fire_b.ir_masks = (1 - fire_b.ir_masks).astype(np.uint8)
+    fire_b.ir_areas_km2 = np.full_like(fire_b.ir_areas_km2, 99999.0)
+
+    model = FarguellSVM2021(include_geo=False, kc_grid=(1e4, 1e5), kgamma_grid=(0.15, 0.4), n_time_mesh=24, seed=42)
+    p_a = model.predict(fire_a)
+    p_b = model.predict(fire_b)
+    assert np.array_equal(p_a.t_arrival_s, p_b.t_arrival_s)
+    assert int(np.isnan(p_a.t_arrival_s).sum()) == 0
+    ev = evaluate_arrival_against_ir(fire_a, p_a)
+    assert ev["SC"] > 0.50
+
+
+def test_1_lipschitz_leave_by_passes_safe_and_rejects_unsafe_counterexample() -> None:
+    edges = [(0, 1), (1, 2), (0, 2), (2, 3)]
+    d_e = np.array([120.0, 150.0, 200.0, 100.0])
+    t_true = np.array([1000.0, 1300.0, 950.0, 1400.0])
+    t_low_safe = np.array([800.0, 1100.0, 820.0, 1250.0])
+    res = verify_1_lipschitz_leave_by_propagation(t_true, t_low_safe, d_e, edges, {3}, 4)
+    assert res["lipschitz_1_holds"] is True
+    assert res["unsafe_overestimates"] == 0
+
+    # Counterexample: unsafe overestimate T_low > T_true must raise AssertionError
+    t_low_unsafe = t_true.copy()
+    t_low_unsafe[1] = 1500.0
+    with pytest.raises(AssertionError):
+        verify_1_lipschitz_leave_by_propagation(t_true, t_low_unsafe, d_e, edges, {3}, 4)
