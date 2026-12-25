@@ -31,6 +31,7 @@ import argparse
 import json
 import math
 import sys
+from collections import deque
 from pathlib import Path
 from typing import Any
 
@@ -687,11 +688,88 @@ def verify_cd_emmp_certificate(cert: dict[str, Any]) -> tuple[bool, list[str]]:
                 f"spillback_bound mismatch: claimed {ub_unserved} != max(0, {tot_dem} - {flow_val})"
             )
 
+    # 6. Verify optional independent extremal-cut lattice & A_delta weak-duality gap certificate
+    ext = cert.get("extremal_duality_check")
+    if ext is not None:
+        try:
+            s_cut_max = list(ext["s_cut_max"])
+            f_lo = int(ext["flow_low_units"])
+            f_hi = int(ext["flow_high_units"])
+            claimed_dub = float(ext["dual_gap_upper_bound_units"])
+            delta_arcs = list(ext["delta_arcs"])
+            dual_mode = str(ext.get("dual_mode", "mid"))
+        except (KeyError, TypeError, ValueError) as exc:
+            errors.append(f"Malformed extremal_duality_check schema: {exc}")
+            return False, errors
+
+        if f_lo != flow_val:
+            errors.append(f"extremal_duality_check: flow_low_units={f_lo} != flow_value={flow_val}")
+        if f_lo > f_hi:
+            errors.append(f"extremal_duality_check: flow_low_units={f_lo} > flow_high_units={f_hi}")
+
+        in_s_min = [False] * n_nodes
+        for w in s_cut:
+            wi = int(w)
+            if 0 <= wi < n_nodes:
+                in_s_min[wi] = True
+        in_s_max = [False] * n_nodes
+        for w in s_cut_max:
+            wi = int(w)
+            if not (0 <= wi < n_nodes):
+                errors.append(f"extremal_duality_check: s_cut_max node {wi} out of range")
+                return False, errors
+            in_s_max[wi] = True
+
+        if not in_s_max[source] or in_s_max[sink]:
+            errors.append("extremal_duality_check: s_cut_max must contain source and exclude sink")
+        for w in range(n_nodes):
+            if in_s_min[w] and not in_s_max[w]:
+                errors.append(f"extremal_duality_check: S_min not subset of S_max at node {w}")
+                break
+
+        # Independently verify S_max is also a minimum cut with capacity == flow_value
+        cut_max_cap = 0
+        for arc in arcs:
+            u, v, cap = int(arc[0]), int(arc[1]), int(arc[2])
+            if in_s_max[u] and not in_s_max[v]:
+                cut_max_cap += cap
+        if cut_max_cap != flow_val:
+            errors.append(f"extremal_duality_check: cap(S_max)={cut_max_cap} != flow_value={flow_val}")
+
+        if dual_mode == "mid":
+            for w in range(n_nodes):
+                exp_pi = 0.5 * ((1.0 if in_s_min[w] else 0.0) + (1.0 if in_s_max[w] else 0.0))
+                if abs(dual_potentials[w] - exp_pi) > 1.0e-9:
+                    errors.append(f"extremal_duality_check: pi_mid[{w}]={dual_potentials[w]} != {exp_pi}")
+                    break
+
+        # Independently recompute weak-duality uncertainty gap upper bound over serialized A_delta
+        ub_min = 0.0
+        ub_max = 0.0
+        for idx_d, darc in enumerate(delta_arcs):
+            u, v, cap = int(darc[0]), int(darc[1]), int(darc[2])
+            if not (0 <= u < n_nodes) or not (0 <= v < n_nodes) or cap < 0:
+                errors.append(f"extremal_duality_check: invalid delta_arc[{idx_d}]={darc}")
+                break
+            if in_s_min[u] and not in_s_min[v]:
+                ub_min += float(cap)
+            if in_s_max[u] and not in_s_max[v]:
+                ub_max += float(cap)
+        recomputed_dub = min(ub_min, ub_max)
+        if abs(claimed_dub - recomputed_dub) > 1.0e-5:
+            errors.append(
+                f"extremal_duality_check: claimed dual_gap_ub={claimed_dub} != recomputed min(S_min,S_max)={recomputed_dub}"
+            )
+        if float(f_hi - f_lo) > recomputed_dub + 1.0e-5:
+            errors.append(
+                f"extremal_duality_check: uncertainty gap {f_hi - f_lo} > recomputed dual_gap_ub {recomputed_dub}"
+            )
+
     return (len(errors) == 0), errors
 
 
 def verify_aj_erc_certificate(cert: dict[str, Any]) -> tuple[bool, list[str]]:
-    """Verify Anisotropic Jump-Eikonal Reachability Cone (AJ-ERC) 1-Lipschitz certificate."""
+    """Verify Anisotropic Jump-Eikonal Reachability Cone (AJ-ERC) 1-Lipschitz & lfp(T_B) certificate."""
     errors: list[str] = []
     try:
         H = int(cert["H"])
@@ -706,26 +784,38 @@ def verify_aj_erc_certificate(cert: dict[str, Any]) -> tuple[bool, list[str]]:
     except (KeyError, TypeError, ValueError) as exc:
         return False, [f"Malformed aj_erc_certificate schema: {exc}"]
 
-    if len(L_base) != n_nodes or len(L_jump) != n_nodes or len(edges) != n_edges:
-        return False, ["Dimension mismatch in aj_erc_certificate"]
+    if H < 0 or n_nodes < 0 or len(L_base) != n_nodes or len(L_jump) != n_nodes or len(edges) != n_edges:
+        return False, ["Dimension or horizon mismatch in aj_erc_certificate"]
 
-    # Check edge blocking shift monotonicity & exact max_input_shift_s bound
+    # Check edge bounds, blocking shift monotonicity & exact max_input_shift_s bound
     obs_input_shift = 0
     for idx, e_rec in enumerate(edges):
-        b_base = int(e_rec[3])
-        b_jump = int(e_rec[4])
+        u, v, d_e, b_base, b_jump = int(e_rec[0]), int(e_rec[1]), int(e_rec[2]), int(e_rec[3]), int(e_rec[4])
+        if not (0 <= u < n_nodes) or not (0 <= v < n_nodes):
+            errors.append(f"edge {idx}: endpoints ({u}, {v}) out of range [0, {n_nodes})")
+            break
+        if d_e < 0:
+            errors.append(f"edge {idx}: negative duration D_e={d_e}")
+            break
+        if b_jump < 0 or b_base > H + 1:
+            errors.append(f"edge {idx}: blocking bounds [{b_jump}, {b_base}] outside [0, {H + 1}]")
+            break
         if b_jump > b_base:
             errors.append(f"edge {idx}: B_jump={b_jump} > B_base={b_base}")
             break
         if b_base - b_jump > obs_input_shift:
             obs_input_shift = b_base - b_jump
+    if errors:
+        return False, errors
     if obs_input_shift != max_shift_in:
         errors.append(f"claimed max_input_shift_s={max_shift_in} != observed edge shift {obs_input_shift}")
 
-    # Check 1-Lipschitz bound: for every node feasible in both, 0 <= L_base[u] - L_jump[u] <= max_shift_in
-    # and L_jump[u] <= L_base[u] everywhere (monotone under earlier blocking)
+    # Check range [-1, H], monotonicity, and 1-Lipschitz bound on jointly feasible nodes
     obs_max_shift = 0
     for u in range(n_nodes):
+        if L_base[u] < -1 or L_base[u] > H or L_jump[u] < -1 or L_jump[u] > H:
+            errors.append(f"node {u}: leave-by out of [-1, {H}] (base={L_base[u]}, jump={L_jump[u]})")
+            break
         if L_jump[u] > L_base[u]:
             errors.append(f"monotonicity violation at node {u}: L_jump={L_jump[u]} > L_base={L_base[u]}")
             break
@@ -740,23 +830,51 @@ def verify_aj_erc_certificate(cert: dict[str, Any]) -> tuple[bool, list[str]]:
     if obs_max_shift != claimed_max_shift_out:
         errors.append(f"claimed max_leave_by_shift_s={claimed_max_shift_out} != observed={obs_max_shift}")
 
-    # Check Bellman optimality inequalities on both L_base and L_jump
+    # Check exact Bellman least fixed point lfp(T_B) on both L_base and L_jump:
+    # (i) pointwise fixed-point equality L == T_B(L), AND
+    # (ii) O(|V|+|E|) reverse tight-edge reachability from shelters, rejecting non-minimal D_e=0 cycles!
     for mode_name, L_arr, b_col in (("base", L_base, 3), ("jump", L_jump, 4)):
         best_from_out = [-1] * n_nodes
         for u in shelters:
             if 0 <= u < n_nodes:
                 best_from_out[u] = H
+        tight_inc: list[list[int]] = [[] for _ in range(n_nodes)]
         for e_rec in edges:
             u, v, d_e, b_e = int(e_rec[0]), int(e_rec[1]), int(e_rec[2]), int(e_rec[b_col])
             lv = L_arr[v]
             if lv >= 0:
                 cand = min(lv - d_e, b_e - 1)
-                if cand >= 0 and cand > best_from_out[u]:
-                    best_from_out[u] = cand
+                if cand >= 0:
+                    if cand > best_from_out[u]:
+                        best_from_out[u] = cand
+                    if cand == L_arr[u]:
+                        tight_inc[v].append(u)
         for u in range(n_nodes):
             if L_arr[u] != best_from_out[u]:
                 errors.append(
                     f"Bellman fixed-point violation ({mode_name}) at node {u}: L={L_arr[u]} != rhs={best_from_out[u]}"
+                )
+                break
+        if errors:
+            return False, errors
+
+        # Reverse BFS from shelters along tight Bellman edges verifies minimal lfp(T_B)
+        justified = [False] * n_nodes
+        dq: deque[int] = deque()
+        for s in shelters:
+            if 0 <= s < n_nodes:
+                justified[s] = True
+                dq.append(s)
+        while dq:
+            cur = dq.popleft()
+            for prev in tight_inc[cur]:
+                if not justified[prev]:
+                    justified[prev] = True
+                    dq.append(prev)
+        for u in range(n_nodes):
+            if L_arr[u] >= 0 and not justified[u]:
+                errors.append(
+                    f"Non-minimal Bellman fixed point ({mode_name}) at node {u}: L={L_arr[u]} has no tight path to shelters"
                 )
                 break
 
