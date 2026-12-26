@@ -1,7 +1,7 @@
 {
   "project_name": "WildfireGuardian",
   "subtitle": "Evacuation-Centered Multi-Agency Decision Framework Grounded in Environmental Mapping",
-  "last_updated": "2026-12-26 01:45 KST",
+  "last_updated": "2026-12-26 02:15 KST",
   "focus_statement": "Primary focus: mathematically certified assisted wildfire evacuation for elderly and non-driving residents, grounded in environmental mapping (geostationary satellite sensing, Korean forest stand/terrain fuel physics, and multi-biome hazard modeling).",
   "nodes": [
     {
@@ -64,6 +64,11 @@
           "label": "Exp 13 Step 0 Multi-Biome Sensor & ACS Upgrades",
           "value": "Gangneung GK-2A 280/280 (+117.6% S4 MILP) | Palisades GOES-18 21/21 | Lahaina ACS 14,027",
           "detail": "Upgraded Lahaina 2023 with Maui County ACS 2020-2024 (45/45 origins, 0.0 conservation error), Palisades 2025 with GOES-18 5-min C07/C14 (max_Tmir=411.03 K) + L2* (RH_min=5.0%), Uljin & Gangneung with 30 m Copernicus DEM + L2* + Gangneung 280/280 2-min GK-2A L1* (max_T38=373.28 K, bridging 4.5 h polar VIIRS gap); Uljin March 2022 predates noaa-gk2a-pds 202302/ archive start (0 fabricated scans)."
+        },
+        {
+          "label": "SW1 Physics-Informed Wildfire Arrival Reconstruction & OOF Conformal Bounds",
+          "value": "10-Fire LOFO SC 0.883 | POD 0.918 | FAR 0.142 | APE 10.87% | MPE 4.61% | 0.44 s (7.3x vs Fair LOFO SVM)",
+          "detail": "Beats Farguell (2021) published targets and fair 9-fire LOFO 3D RBF-SVM (SC 0.790, FAR 0.227, APE 23.15%) across 10 real US NIROPS fires (716 perimeters, 855 spots >= 300 m, zero synthetic data, zero IR leakage). Sparse-75 retains SC 0.864, APE 10.41%; out-of-fold inner-LOFO conformal T_low achieves 92.40% cell coverage (8/10 fires >= 85%), 0/7,110 unsafe leave-by overestimates vs T_hat on real OSM glass_2020 (109 vs IR, 305 vs WRF), and Korea 2025 zero-shot SC 0.787 with 3/3 strictly causal coastal detections (Creek CRK_E01..E03 0/3 causally). Held-out OOS 5-fire APE 13.17% / MPE 5.83% disclosed."
         }
       ],
       "metrics_failed_or_weak": [
@@ -123,6 +128,26 @@
           "label": "Ablation Figure 2: Factorial Heatmap",
           "path": "results_sat_ablation/figures/fig2_factorial_heatmap.png",
           "type": "figure"
+        },
+        {
+          "label": "SW1 Physics-Informed Arrival & Conformal Module",
+          "path": "src/sw1_physics_svm_arrival.py",
+          "type": "code"
+        },
+        {
+          "label": "SW1 Anisotropic Eikonal & Spotting Ops",
+          "path": "src/sw1_physics_ops.py",
+          "type": "code"
+        },
+        {
+          "label": "SW1 Arrival & Spotting Benchmark Report",
+          "path": "results_sw1_env_svm/SW1_REPORT.md",
+          "type": "report"
+        },
+        {
+          "label": "SW1 Provenance Manifest (10 Fires + Aux)",
+          "path": "data_sw1_env_svm/data_manifest.json",
+          "type": "report"
         }
       ]
     },
