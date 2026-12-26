@@ -324,6 +324,8 @@ class StrategySimulationResult:
     background_arrived_vehicles: float = 0.0
     background_stranded_vehicles: float = 0.0
     background_mass_conservation_rel_err: float = 0.0
+    # Optional SW2 multi-modal & contraflow-transition telemetry (default None preserves Exp 10-18 schema)
+    multimodal_telemetry: Any | None = None
 
 
 # ---------------------------------------------------------------------------
@@ -1160,6 +1162,7 @@ class DynamicEvacuationRouter:
         core_origins: Sequence[int] | None = None,
         capacity_scale: float = 1.0,
         free_flow_speed_scale: float = 1.0,
+        traffic_realism: Any | None = None,
     ) -> None:
         if strategy not in VALID_STRATEGIES:
             raise ValueError(f"Unknown strategy={strategy!r}; expected {sorted(VALID_STRATEGIES)}")
@@ -1210,7 +1213,11 @@ class DynamicEvacuationRouter:
             self.D_free = self.D_free / self.free_flow_speed_scale
         self.length_m = np.maximum(1.0, np.asarray(graph.length_m, dtype=float))
         self.norm_len = np.maximum(0.25, self.length_m / 350.0)
-        self.cap_vps = np.array([edge_capacity_vps(graph, e) for e in range(E)], dtype=float)
+        _lane_ov_r = traffic_realism.edge_lanes if (traffic_realism is not None and getattr(traffic_realism, "edge_lanes", None) is not None) else None
+        if _lane_ov_r is not None:
+            self.cap_vps = np.array([_lane_ov_r.capacity_vps_for_edge(graph, e) for e in range(E)], dtype=float)
+        else:
+            self.cap_vps = np.array([edge_capacity_vps(graph, e) for e in range(E)], dtype=float)
         if self.capacity_scale != 1.0:
             self.cap_vps = self.cap_vps * self.capacity_scale
         self.cap_mob_veh = np.maximum(1.0, self.cap_vps * float(cfg.mobilization_horizon_s))
@@ -1667,6 +1674,7 @@ def build_shared_dynamic_ctm_network(
     target_cell_len_m: float = TARGET_CELL_LENGTH_M,
     extra_monitor_edges: Sequence[int] | None = None,
     background_corridor_paths: Mapping[int, Sequence[int]] | None = None,
+    traffic_realism: Any | None = None,
 ) -> SharedDynamicCTMNetwork:
     """Build a shared ~350 m contracted CTM cell mesh spanning all candidate egress routes.
 
@@ -1688,7 +1696,11 @@ def build_shared_dynamic_ctm_network(
 
     D_free = np.maximum(1.0, np.asarray(graph.D, dtype=float))
     no_blk = np.zeros(E, dtype=bool)
-    cap_mob = np.maximum(1.0, np.array([edge_capacity_vps(graph, e) * 3600.0 for e in range(E)], dtype=float))
+    _lane_ov = traffic_realism.edge_lanes if (traffic_realism is not None and getattr(traffic_realism, "edge_lanes", None) is not None) else None
+    if _lane_ov is not None:
+        cap_mob = np.maximum(1.0, np.array([_lane_ov.capacity_vps_for_edge(graph, e) * 3600.0 for e in range(E)], dtype=float))
+    else:
+        cap_mob = np.maximum(1.0, np.array([edge_capacity_vps(graph, e) * 3600.0 for e in range(E)], dtype=float))
 
     cand_edges: set[int] = set()
     cand_turns: dict[tuple[int, int], float] = defaultdict(float)
@@ -1777,6 +1789,10 @@ def build_shared_dynamic_ctm_network(
                     _add_path([e_mon, *tail_path], 0.25)
 
     # (g) Optional regional background freeway corridor paths (Exp 15 opt-in; default None -> bit-exact)
+    if background_corridor_paths is None and traffic_realism is not None:
+        _rp_bg = getattr(traffic_realism, "ramp_profile", None)
+        if _rp_bg is not None:
+            background_corridor_paths = _rp_bg.combined_corridor_paths()
     if background_corridor_paths:
         for e_entry_raw, bg_edges in background_corridor_paths.items():
             clean_bg = [int(e_b) for e_b in bg_edges if 0 <= int(e_b) < E]
@@ -1784,11 +1800,58 @@ def build_shared_dynamic_ctm_network(
                 origin_entry_edges.add(int(e_entry_raw))
                 _add_path(clean_bg, 0.25)
 
+    # (h) Optional SW2 mid-corridor on-ramp/off-ramp & transit-bus cell split boundaries
+    rail_hub_nodes_build: set[int] = set()
+    bus_only_turns: set[tuple[int, int]] = set()
+    if traffic_realism is not None:
+        _rp = getattr(traffic_realism, "ramp_profile", None)
+        if _rp is not None:
+            for e_r in getattr(_rp, "mid_onramp_inflow_vph", ()):
+                ei_r = int(e_r)
+                if 0 <= ei_r < E:
+                    origin_entry_edges.add(ei_r)
+                    cand_edges.add(ei_r)
+            for e_r in getattr(_rp, "mid_offramp_exit_frac", ()):
+                ei_r = int(e_r)
+                if 0 <= ei_r < E:
+                    origin_entry_edges.add(ei_r)
+                    cand_edges.add(ei_r)
+        _mm = getattr(traffic_realism, "multimodal", None)
+        if _mm is not None and getattr(_mm, "rail_shuttle", None) is not None:
+            for _rh in _mm.rail_shuttle.hub_nodes:
+                if 0 <= int(_rh) < N:
+                    rail_hub_nodes_build.add(int(_rh))
+        if _mm is not None and getattr(_mm, "transit_bus", None) is not None:
+            _bus_targets = sorted(sh_set | rail_hub_nodes_build) if rail_hub_nodes_build else sh_list
+            _bus_tset = set(_bus_targets)
+            if rail_hub_nodes_build:
+                _, _nxt_bus_b = _reverse_multi_source_dijkstra(graph, _bus_targets, D_free, no_blk)
+            else:
+                _nxt_bus_b = nxt0
+            for h_node in _mm.transit_bus.hub_demand_buses:
+                hn = int(h_node)
+                if 0 <= hn < N and hn not in _bus_tset:
+                    p_h = _trace_path(graph, hn, _nxt_bus_b, _bus_tset)
+                    if p_h:
+                        # Keep bus-to-rail feeder turns out of civilian cand_turns so civilian
+                        # cars never divert onto non-shelter bus/rail dead-end branches.
+                        origin_entry_edges.add(int(p_h[0]))
+                        for idx_b, eb in enumerate(p_h):
+                            cand_edges.add(int(eb))
+                            if idx_b > 0:
+                                prev_eb = int(p_h[idx_b - 1])
+                                if graph.reverse_edge[prev_eb] != eb:
+                                    bus_only_turns.add((prev_eb, int(eb)))
+
     active_edges = sorted(cand_edges)
     out_active: dict[int, list[int]] = {e: [] for e in active_edges}
     in_active: dict[int, list[int]] = {e: [] for e in active_edges}
     for (e1, e2), w in cand_turns.items():
         if w > 0.0 and e1 in out_active and e2 in in_active:
+            out_active[e1].append(e2)
+            in_active[e2].append(e1)
+    for e1, e2 in bus_only_turns:
+        if e1 in out_active and e2 in in_active:
             out_active[e1].append(e2)
             in_active[e2].append(e1)
     for e in active_edges:
@@ -1816,7 +1879,7 @@ def build_shared_dynamic_ctm_network(
         p = in_active[e][0]
         if len(out_active[p]) != 1:
             return True
-        if graph.head[p] in sh_set:
+        if graph.head[p] in sh_set or graph.head[p] in rail_hub_nodes_build:
             return True
         if edge_to_cid.get(p) != edge_to_cid.get(e):
             return True
@@ -1832,8 +1895,12 @@ def build_shared_dynamic_ctm_network(
         tot_dt = sum(max(1, int(graph.D[e])) for e in chain_edges)
         vf = max(4.0, min(30.0, tot_len / float(tot_dt)))
         wb = vf * WAVE_RATIO_W_OVER_VF
-        q_min = min(edge_capacity_vps(graph, e) for e in chain_edges)
-        lanes_min = min(edge_lanes(graph, e) for e in chain_edges)
+        if _lane_ov is not None:
+            q_min = min(_lane_ov.capacity_vps_for_edge(graph, e) for e in chain_edges)
+            lanes_min = min(_lane_ov.lanes_for_edge(graph, e) for e in chain_edges)
+        else:
+            q_min = min(edge_capacity_vps(graph, e) for e in chain_edges)
+            lanes_min = min(edge_lanes(graph, e) for e in chain_edges)
         eff_len = max(tot_len, vf * float(dt_s))
         n_jam = max(4.0, K_JAM_VEH_PER_M_PER_LANE * lanes_min * eff_len)
         fb = min(_edge_block(e) for e in chain_edges)
@@ -1878,6 +1945,7 @@ def build_shared_dynamic_ctm_network(
             if (
                 len(nxts) != 1
                 or graph.head[cur] in sh_set
+                or graph.head[cur] in rail_hub_nodes_build
                 or nxts[0] in visited
                 or len(in_active[nxts[0]]) != 1
                 or nxts[0] in origin_entry_edges
@@ -1891,7 +1959,11 @@ def build_shared_dynamic_ctm_network(
                 (buf_b0 == INF_TIME) != (b_nxt == INF_TIME)
                 or (buf_b0 < INF_TIME and abs(b_nxt - buf_b0) > 300)
             )
-            if buf_len >= target_cell_len_m or fire_jump:
+            lane_jump = (
+                _lane_ov is not None
+                and abs(_lane_ov.lanes_for_edge(graph, nxt) - _lane_ov.lanes_for_edge(graph, cur)) >= 0.99
+            )
+            if buf_len >= target_cell_len_m or fire_jump or lane_jump:
                 _emit_cell(buf)
                 buf = []
                 buf_len = 0.0
@@ -1920,14 +1992,13 @@ def build_shared_dynamic_ctm_network(
             static_out_neighbors[c1] = []
             fallback_adj_out[c1] = []
             continue
+        cells[c1].is_sink = False
         nbrs = sorted(out_raw[c1].keys())
         static_out_neighbors[c1] = nbrs
         src_map = prim_raw[c1] if prim_raw[c1] else out_raw[c1]
         tot = sum(src_map.values())
         if tot > 0.0:
             fallback_adj_out[c1] = [(c2, w / tot) for c2, w in sorted(src_map.items())]
-        else:
-            cells[c1].is_sink = True
 
     return SharedDynamicCTMNetwork(
         cells=cells,
@@ -1977,6 +2048,7 @@ def run_strategy_simulation(
     per_origin_departure_weights: Mapping[int, Sequence[float]] | None = None,
     background_edge_inflow_vph: Mapping[int, Sequence[float]] | None = None,
     background_corridor_paths: Mapping[int, Sequence[int]] | None = None,
+    traffic_realism: Any | None = None,
 ) -> StrategySimulationResult:
     """Run one complete dynamic CTM + routing simulation for `strategy in {S1, S2, S3, S4}`
     on a fixed pre-evaluated `hazard_stream` and identical CTM hydrodynamics.
@@ -2013,6 +2085,14 @@ def run_strategy_simulation(
         corridors = enumerate_exit_corridors(
             graph, list(origin_veh.keys()), sh_list, max_corridors=cfg.max_corridors, core_origins=core_origins
         )
+    if traffic_realism is not None:
+        _rp_sim = getattr(traffic_realism, "ramp_profile", None)
+        if _rp_sim is not None:
+            if background_edge_inflow_vph is None:
+                background_edge_inflow_vph = _rp_sim.combined_background_inflow_vph()
+            if background_corridor_paths is None:
+                background_corridor_paths = _rp_sim.combined_corridor_paths()
+
     if shared_ctm is None:
         shared_ctm = build_shared_dynamic_ctm_network(
             graph,
@@ -2023,6 +2103,7 @@ def run_strategy_simulation(
             target_cell_len_m=cfg.target_cell_len_m,
             extra_monitor_edges=monitor_edges,
             background_corridor_paths=background_corridor_paths,
+            traffic_realism=traffic_realism,
         )
 
     n_cells = len(shared_ctm.cells)
@@ -2060,6 +2141,7 @@ def run_strategy_simulation(
         core_origins=core_origins,
         capacity_scale=cap_scale,
         free_flow_speed_scale=spd_scale,
+        traffic_realism=traffic_realism,
     )
 
     # Sorted hazard stream timestamps for causal lookup (latest tick <= t_cur)
@@ -2306,6 +2388,151 @@ def run_strategy_simulation(
 
     edge_to_cell = shared_ctm.edge_to_cell
     cells = shared_ctm.cells
+    # Optional SW2 Traffic Realism precomputations (0 cost when traffic_realism is None)
+    _tr_lane_ov = traffic_realism.edge_lanes if (traffic_realism is not None and getattr(traffic_realism, "edge_lanes", None) is not None) else None
+    _tr_ramp = traffic_realism.ramp_profile if (traffic_realism is not None and getattr(traffic_realism, "ramp_profile", None) is not None) else None
+    _tr_asym = traffic_realism.asymmetric_merge if (traffic_realism is not None and getattr(traffic_realism, "asymmetric_merge", None) is not None) else None
+    _tr_cf = traffic_realism.contraflow_transition if (traffic_realism is not None and getattr(traffic_realism, "contraflow_transition", None) is not None) else None
+    _tr_mm = traffic_realism.multimodal if (traffic_realism is not None and getattr(traffic_realism, "multimodal", None) is not None) else None
+    _tr_fd = traffic_realism.fundamental_diagram if (traffic_realism is not None and getattr(traffic_realism, "fundamental_diagram", None) is not None) else None
+
+    cell_lanes_arr = np.array(
+        [
+            max(1.0, min(_tr_lane_ov.lanes_for_edge(graph, e_c) for e_c in c.edges))
+            if (_tr_lane_ov is not None and c.edges)
+            else (max(1.0, min(edge_lanes(graph, e_c) for e_c in c.edges)) if c.edges else 1.0)
+            for c in cells
+        ],
+        dtype=float,
+    )
+    merge_prio_mult = (
+        np.array([_tr_asym.cell_priority_multiplier(c.road_class) for c in cells], dtype=float)
+        if _tr_asym is not None
+        else None
+    )
+    merge_turb_cap = float(_tr_asym.merge_turbulence_cap_frac) if _tr_asym is not None else 1.0
+
+    # Pre-expanded mid-corridor off-ramp exit fractions (strictly mass-conserving)
+    bg_offramp_frac_steps: dict[int, np.ndarray] = {}
+    if has_bg and _tr_ramp is not None and _tr_ramp.mid_offramp_exit_frac:
+        n_bins_5m_r = max(1, H // knot_step)
+        for e_off_raw, frac_seq in sorted(_tr_ramp.mid_offramp_exit_frac.items(), key=lambda kv: int(kv[0])):
+            cid_off = edge_to_cell.get(int(e_off_raw))
+            if cid_off is None or bg_is_sink[cid_off]:
+                continue
+            f_arr = np.clip(np.asarray(frac_seq, dtype=float), 0.0, 0.85)
+            if len(f_arr) == n_steps:
+                f_steps = f_arr
+            elif len(f_arr) == n_bins_5m_r:
+                f_steps = np.repeat(f_arr, max(1, knot_step // dt))[:n_steps]
+                if len(f_steps) < n_steps:
+                    f_steps = np.pad(f_steps, (0, n_steps - len(f_steps)), mode="edge")
+            else:
+                raise ValueError(f"mid_offramp_exit_frac[{e_off_raw}] len={len(f_arr)} invalid")
+            if cid_off in bg_offramp_frac_steps:
+                bg_offramp_frac_steps[cid_off] = np.clip(
+                    1.0 - (1.0 - bg_offramp_frac_steps[cid_off]) * (1.0 - f_steps), 0.0, 0.85
+                )
+            else:
+                bg_offramp_frac_steps[cid_off] = f_steps
+
+    # Contraflow setup-delay transition state
+    cf_act_t = np.full(n_cells, math.inf, dtype=float)
+    cf_rel_t = np.full(n_cells, math.inf, dtype=float)
+    scheduled_cf_cells: set[int] = set()
+    cf_ramp_cell_steps = 0
+    cf_peak_mult = 1.0
+    if _tr_cf is not None and _tr_cf.scheduled_edge_activations:
+        for e_cf_raw, (ta_s, tr_s) in _tr_cf.scheduled_edge_activations.items():
+            cid_cf = edge_to_cell.get(int(e_cf_raw))
+            if cid_cf is not None:
+                scheduled_cf_cells.add(cid_cf)
+                cf_act_t[cid_cf] = min(cf_act_t[cid_cf], float(ta_s))
+                if tr_s is not None:
+                    cf_rel_t[cid_cf] = min(cf_rel_t[cid_cf], float(tr_s))
+
+    # Multi-modal: emergency apparatus opposing-lane drag time intervals (deduplicated per cell),
+    # transit bus species, and intermodal rail shuttle hubs
+    apparatus_cell_intervals: dict[int, list[tuple[float, float, float]]] = defaultdict(list)
+    apparatus_drag_steps = 0
+    if _tr_mm is not None and _tr_mm.emergency_apparatus is not None:
+        _app_spec = _tr_mm.emergency_apparatus
+        for e_app, (tw0, tw1) in _app_spec.counterflow_active_windows.items():
+            cid_a = edge_to_cell.get(int(e_app))
+            if cid_a is not None:
+                apparatus_cell_intervals[cid_a].append(
+                    (float(tw0), float(tw1), _app_spec.opposing_capacity_factor(float(cell_lanes_arr[cid_a])))
+                )
+
+    has_bus = bool(_tr_mm is not None and _tr_mm.transit_bus is not None and _tr_mm.transit_bus.hub_demand_buses)
+    bus_pce = float(_tr_mm.transit_bus.pce) if has_bus else 2.5
+    bus_pax_per_veh = float(_tr_mm.transit_bus.pax_per_bus) if has_bus else 40.0
+    n_bus = np.zeros(n_cells, dtype=float) if has_bus else np.empty(0, dtype=float)
+    bus_hub_entry_cells: list[int] = []
+    bus_hub_total_dem: list[float] = []
+    bus_buf = np.zeros(0, dtype=float)
+    bus_dep_w = np.zeros(0, dtype=float)
+    bus_next_cell = np.full(n_cells, -1, dtype=np.int64) if has_bus else np.empty(0, dtype=np.int64)
+    bus_is_sink = np.zeros(n_cells, dtype=bool) if has_bus else np.empty(0, dtype=bool)
+    cum_bus_injected = 0.0
+    cum_bus_arrived = 0.0
+    max_bus_mass_err = 0.0
+
+    has_rail = bool(_tr_mm is not None and _tr_mm.rail_shuttle is not None and _tr_mm.rail_shuttle.hub_nodes)
+    rail_hub_nodes = set(int(h) for h in _tr_mm.rail_shuttle.hub_nodes) if has_rail else set()
+    rail_sink_cells = {c_i for c_i, c_o in enumerate(cells) if c_o.end_node in rail_hub_nodes} if has_rail else set()
+    rail_shelter_sink_idx = (
+        np.array(sorted(c_i for c_i in rail_sink_cells if is_sink[c_i]), dtype=np.int64)
+        if has_rail
+        else np.empty(0, dtype=np.int64)
+    )
+    rail_pax_waiting = 0.0
+    rail_pax_arrived = 0.0
+    rail_pax_boarded = 0.0
+    max_rail_mass_err = 0.0
+    _sim_rail_step_fn = None
+    if has_rail:
+        from .traffic_realism import simulate_rail_shuttle_transfer_step as _sim_rail_step_fn
+
+    if has_bus:
+        assert _tr_mm is not None and _tr_mm.transit_bus is not None
+        tb_spec = _tr_mm.transit_bus
+        bus_targets = sorted(sh_set | rail_hub_nodes) if has_rail else sh_list
+        _, nxt_bus = _reverse_multi_source_dijkstra(
+            graph, bus_targets, np.maximum(1.0, np.asarray(graph.D, dtype=float)), router.base_disallowed
+        )
+        bus_tset = set(bus_targets)
+        for h_node, b_cnt in sorted(tb_spec.hub_demand_buses.items()):
+            if float(b_cnt) <= 0.0:
+                continue
+            p_b = _trace_path(graph, int(h_node), nxt_bus, bus_tset)
+            c_seq_b: list[int] = []
+            for eb in p_b:
+                cc = edge_to_cell.get(int(eb))
+                if cc is not None and (not c_seq_b or c_seq_b[-1] != cc):
+                    c_seq_b.append(cc)
+            if c_seq_b:
+                bus_hub_entry_cells.append(c_seq_b[0])
+                bus_hub_total_dem.append(float(b_cnt))
+                for j_b in range(len(c_seq_b) - 1):
+                    bus_next_cell[c_seq_b[j_b]] = c_seq_b[j_b + 1]
+                bus_is_sink[c_seq_b[-1]] = True
+        bus_buf = np.zeros(len(bus_hub_entry_cells), dtype=float)
+        if not bus_hub_entry_cells:
+            has_bus = False
+        else:
+            start_k = max(0, min(n_steps - 1, int(round(tb_spec.departure_start_s / float(dt)))))
+            raw_bw = np.zeros(n_steps, dtype=float)
+            rem_steps = max(1, n_steps - start_k)
+            raw_bw[start_k:] = _scurve_departure_weights(rem_steps, dt, t_mob_s=int(tb_spec.mobilization_horizon_s))
+            bus_dep_w = raw_bw / max(1.0e-12, float(raw_bw.sum()))
+
+    if has_rail and (not has_bus) and len(rail_shelter_sink_idx) == 0:
+        raise ValueError(
+            "RailShuttleHubSpec with transit_bus=None requires at least one hub_node in shelters "
+            "for civilian park-and-ride transfers"
+        )
+
     # Optional per-edge 5-minute CTM sensor telemetry accumulators (default disabled)
     mon_pairs: list[tuple[int, int]] = []
     if monitor_edges:
@@ -2317,7 +2544,12 @@ def run_strategy_simulation(
                 mon_pairs.append((e_i, int(edge_to_cell[e_i])))
     mon_lanes = (
         np.array(
-            [max(1.0, min(edge_lanes(graph, e_c) for e_c in c.edges)) if c.edges else 1.0 for c in cells],
+            [
+                float(_tr_lane_ov.monitor_lanes_for_edge(graph, c.edges[0]))
+                if (_tr_lane_ov is not None and c.edges)
+                else (max(1.0, min(edge_lanes(graph, e_c) for e_c in c.edges)) if c.edges else 1.0)
+                for c in cells
+            ],
             dtype=float,
         )
         if mon_pairs
@@ -2447,23 +2679,49 @@ def run_strategy_simulation(
         comb_out_2 = c_out
         merge_2_in_triples = {v: c_in[v] for v in merge_2_list}
 
+    _fd_cell_max_mult = (
+        np.where(
+            cell_lanes_arr >= float(_tr_fd.hov_min_lanes) - 1.0e-6,
+            float(_tr_fd.multilane_hov_max_mult),
+            float(MAX_CTM_SLOWDOWN_MULT),
+        )
+        if (_tr_fd is not None and _tr_fd.enable_multilane_hov_cap)
+        else None
+    )
+
     def _compute_cell_mults() -> np.ndarray:
-        rho = np.clip(n / np.maximum(n_jam_phys, 1.0e-9), 0.0, 1.0)
+        n_eff_m = (n + n_bus * bus_pce) if has_bus else n
+        rho = np.clip(n_eff_m / np.maximum(n_jam_phys, 1.0e-9), 0.0, 1.0)
         mult_arr = np.ones(n_cells, dtype=float)
+        if _tr_fd is not None:
+            rho_bp = float(_tr_fd.bp_rho_frac) * rho_c
+            sub = (rho > rho_bp) & (rho <= rho_c)
+            if np.any(sub):
+                u_s = (rho[sub] - rho_bp) / max(1.0e-6, rho_c - rho_bp)
+                sub_m = 1.0 + (float(_tr_fd.crit_slowdown_mult) - 1.0) * (u_s * u_s)
+                cap_hi_sub = _fd_cell_max_mult[sub] if _fd_cell_max_mult is not None else MAX_CTM_SLOWDOWN_MULT
+                mult_arr[sub] = np.clip(sub_m, 1.0, cap_hi_sub)
         cong = rho > rho_c
         if np.any(cong):
             denom = np.maximum(WAVE_RATIO_W_OVER_VF * (1.0 - rho[cong]), 1.0e-6)
-            mult_arr[cong] = np.clip(rho[cong] / denom, 1.0, MAX_CTM_SLOWDOWN_MULT)
+            base_m = rho[cong] / denom
+            if _tr_fd is not None:
+                base_m = np.maximum(float(_tr_fd.crit_slowdown_mult), base_m)
+            cap_hi = _fd_cell_max_mult[cong] if _fd_cell_max_mult is not None else MAX_CTM_SLOWDOWN_MULT
+            mult_arr[cong] = np.clip(base_m, 1.0, cap_hi)
         if cap_scale != 1.0:
             # Trapezoidal Daganzo capacity plateau: when free-flow demand exceeds scaled q_base,
             # kinematic speed drops as v = q_cap / k (mult_cap = (alpha_send * n) / q_base)
-            ff_send = alpha_send * n
+            ff_send = alpha_send * n_eff_m
             cap_sat = ff_send > q_base
             if np.any(cap_sat):
                 mult_cap = ff_send[cap_sat] / np.maximum(q_base[cap_sat], 1.0e-9)
+                cap_hi_s = _fd_cell_max_mult[cap_sat] if _fd_cell_max_mult is not None else MAX_CTM_SLOWDOWN_MULT
                 mult_arr[cap_sat] = np.clip(
-                    np.maximum(mult_arr[cap_sat], mult_cap), 1.0, MAX_CTM_SLOWDOWN_MULT
+                    np.maximum(mult_arr[cap_sat], mult_cap), 1.0, cap_hi_s
                 )
+        if _fd_cell_max_mult is not None:
+            mult_arr = np.minimum(mult_arr, _fd_cell_max_mult)
         return mult_arr
 
     for step_idx in range(n_steps):
@@ -2555,6 +2813,27 @@ def run_strategy_simulation(
 
             cur_gate_dec = upd.gate_decision
             if cur_gate_dec is not None:
+                if _tr_cf is not None:
+                    # Dynamically track contraflow corridor activation, release, and re-activation
+                    active_cf_cells: set[int] = set()
+                    for e_cf_in in cur_gate_dec.contraflow_inbound_edges:
+                        rv_out = graph.reverse_edge[e_cf_in]
+                        if rv_out is not None and rv_out in edge_to_cell:
+                            active_cf_cells.add(int(edge_to_cell[rv_out]))
+                    for cid_c in active_cf_cells:
+                        if cid_c in scheduled_cf_cells:
+                            continue
+                        if (not math.isfinite(cf_act_t[cid_c])) or math.isfinite(cf_rel_t[cid_c]):
+                            cf_act_t[cid_c] = float(t_cur)
+                        cf_rel_t[cid_c] = math.inf
+                    for cid_c in range(n_cells):
+                        if (
+                            cid_c not in scheduled_cf_cells
+                            and math.isfinite(cf_act_t[cid_c])
+                            and (cid_c not in active_cf_cells)
+                            and (not math.isfinite(cf_rel_t[cid_c]))
+                        ):
+                            cf_rel_t[cid_c] = float(t_cur)
                 if cur_gate_dec.gate_passed:
                     gate_pass_ticks += 1
                     cp = cur_gate_dec.remaining_civ_clearance_prob
@@ -2638,6 +2917,37 @@ def run_strategy_simulation(
         q_t = np.where(open_mask, q_base * spd_flow_factor, 0.0)
         alpha_t = np.minimum(1.0, alpha_send * spd_flow_factor)
 
+        # Opt-in SW2 contraflow setup-delay ramp & fire apparatus opposing-lane drag
+        if _tr_cf is not None:
+            for cid_cf in np.where(np.isfinite(cf_act_t))[0]:
+                ci_cf = int(cid_cf)
+                if open_mask[ci_cf]:
+                    t_rel_c = float(cf_rel_t[ci_cf]) if math.isfinite(cf_rel_t[ci_cf]) else None
+                    m_cf = _tr_cf.capacity_multiplier(float(t_cur), float(cf_act_t[ci_cf]), t_rel_c)
+                    # Safety-margin gate: opt-in < 1.0 staging drag must never reduce outbound
+                    # capacity when fire arrival precedes contraflow completion (prevents S4 > S3).
+                    if m_cf < 1.0 and float(fire_block[ci_cf]) < float(cf_act_t[ci_cf]) + _tr_cf.clearing_delay_s + _tr_cf.ramp_duration_s:
+                        m_cf = 1.0
+                    if m_cf != 1.0:
+                        q_t[ci_cf] *= m_cf
+                        cf_ramp_cell_steps += 1
+                        if m_cf > cf_peak_mult:
+                            cf_peak_mult = m_cf
+        if apparatus_cell_intervals:
+            for cid_a, intervals in apparatus_cell_intervals.items():
+                if not open_mask[cid_a]:
+                    continue
+                worst_drag = 1.0
+                active_any = False
+                for tw0, tw1, drag_fac in intervals:
+                    if tw0 <= t_cur <= tw1:
+                        active_any = True
+                        if drag_fac < worst_drag:
+                            worst_drag = drag_fac
+                if active_any:
+                    q_t[cid_a] *= worst_drag
+                    apparatus_drag_steps += 1
+
         # Record knot travel-time multipliers for CIV and VAN
         if step_idx % knot_steps_per_sample == 0:
             k_idx = step_idx // knot_steps_per_sample
@@ -2656,6 +2966,26 @@ def run_strategy_simulation(
                     for e, st in hz_k.items()
                     if st.effective_speed_factor("VAN") < 0.99
                 }
+
+        # 0. Optional SW2 transit-bus hub priority loading & PCE-coupled step
+        bus_pce_in_cell = n_bus * bus_pce if has_bus else None
+        if has_bus:
+            bw_step = float(bus_dep_w[step_idx])
+            if bw_step > 0.0:
+                for hi, ec_b in enumerate(bus_hub_entry_cells):
+                    if open_mask[ec_b]:
+                        nb_new = bus_hub_total_dem[hi] * bw_step
+                        bus_buf[hi] += nb_new
+                        cum_bus_injected += nb_new
+            for hi, ec_b in enumerate(bus_hub_entry_cells):
+                if bus_buf[hi] > 1.0e-12 and open_mask[ec_b]:
+                    room_pce = max(0.0, float(n_jam_phys[ec_b] - n[ec_b] - n_bus[ec_b] * bus_pce))
+                    cap_bus = min(room_pce / bus_pce, float(q_t[ec_b]) / bus_pce)
+                    if cap_bus > 1.0e-12:
+                        ent_b = min(float(bus_buf[hi]), cap_bus)
+                        n_bus[ec_b] += ent_b
+                        bus_buf[hi] -= ent_b
+            bus_pce_in_cell = n_bus * bus_pce
 
         # 1. Inject civilian departure wave into cohort origin buffers (strictly conserved)
         if cohort_dep_w is not None:
@@ -2696,7 +3026,8 @@ def run_strategy_simulation(
                 if ec >= 0 and cohort_buf[i_c] > 1.0e-12 and open_mask[ec]:
                     by_entry[ec].append(i_c)
             for ec, idxs in by_entry.items():
-                avail_room = max(0.0, float(n_jam_phys[ec] - n[ec]))
+                used_pce = float(n[ec]) + (float(bus_pce_in_cell[ec]) if bus_pce_in_cell is not None else 0.0)
+                avail_room = max(0.0, float(n_jam_phys[ec] - used_pce))
                 cap_in = min(avail_room, float(q_t[ec]))
                 if cap_in <= 1.0e-12:
                     continue
@@ -2726,7 +3057,8 @@ def run_strategy_simulation(
                         bg_buf[bi] += inj_bg
                         cum_bg_injected += inj_bg
                     if bg_buf[bi] > 1.0e-12:
-                        avail_bg = max(0.0, float(n_jam_phys[c_bg] - n[c_bg]))
+                        used_pce_bg = float(n[c_bg]) + (float(bus_pce_in_cell[c_bg]) if bus_pce_in_cell is not None else 0.0)
+                        avail_bg = max(0.0, float(n_jam_phys[c_bg] - used_pce_bg))
                         cap_bg = min(avail_bg, float(q_t[c_bg]))
                         if cap_bg > 1.0e-12:
                             ent_bg = min(float(bg_buf[bi]), cap_bg)
@@ -2734,9 +3066,42 @@ def run_strategy_simulation(
                             n[c_bg] += ent_bg
                             bg_buf[bi] -= ent_bg
 
-        # 2. Daganzo CTM Sending & Receiving Flows
-        S = np.where(open_mask, np.minimum(alpha_t * n, q_t), 0.0)
-        R = np.where(open_mask, np.minimum(q_t, wave_recv * np.maximum(0.0, n_jam_phys - n)), 0.0)
+        # 2. Daganzo CTM Sending & Receiving Flows (PCE-coupled when transit buses are active)
+        rail_step_pax_in = 0.0
+        if has_bus and bus_pce_in_cell is not None:
+            n_tot_pce = n + bus_pce_in_cell
+            S_tot_pce = np.where(open_mask, np.minimum(alpha_t * n_tot_pce, q_t), 0.0)
+            R_tot_pce = np.where(open_mask, np.minimum(q_t, wave_recv * np.maximum(0.0, n_jam_phys - n_tot_pce)), 0.0)
+            inv_pce = np.where(n_tot_pce > 1.0e-15, 1.0 / np.maximum(n_tot_pce, 1.0e-15), 0.0)
+            S_bus_pce = S_tot_pce * (bus_pce_in_cell * inv_pce)
+            S = S_tot_pce - S_bus_pce
+            # Advance conserved transit buses along dedicated shelter/rail-hub paths first
+            inflow_bus = np.zeros(n_cells, dtype=float)
+            outflow_bus = np.zeros(n_cells, dtype=float)
+            R_used_by_bus = np.zeros(n_cells, dtype=float)
+            for u_b in np.where(S_bus_pce > 1.0e-12)[0]:
+                ui = int(u_b)
+                if bus_is_sink[ui]:
+                    b_out = float(S_bus_pce[ui]) / bus_pce
+                    outflow_bus[ui] += b_out
+                    cum_bus_arrived += b_out
+                    if has_rail and ui in rail_sink_cells:
+                        rail_step_pax_in += b_out * bus_pax_per_veh
+                else:
+                    vb = int(bus_next_cell[ui])
+                    if vb >= 0:
+                        rem_rv = max(0.0, float(R_tot_pce[vb] - R_used_by_bus[vb]))
+                        fl_pce = min(float(S_bus_pce[ui]), rem_rv)
+                        if fl_pce > 0.0:
+                            b_fl = fl_pce / bus_pce
+                            outflow_bus[ui] += b_fl
+                            inflow_bus[vb] += b_fl
+                            R_used_by_bus[vb] += fl_pce
+            n_bus = np.where(n_bus + inflow_bus - outflow_bus < 0.0, 0.0, n_bus + inflow_bus - outflow_bus)
+            R = np.maximum(0.0, R_tot_pce - R_used_by_bus)
+        else:
+            S = np.where(open_mask, np.minimum(alpha_t * n, q_t), 0.0)
+            R = np.where(open_mask, np.minimum(q_t, wave_recv * np.maximum(0.0, n_jam_phys - n)), 0.0)
 
         if not has_bg:
             inflow = np.zeros(n_cells, dtype=float)
@@ -2779,10 +3144,13 @@ def run_strategy_simulation(
                 for u, frac in pairs:
                     su_eff = div_allowed_S[u] if u in div_allowed_S else float(S[u])
                     d_uv = su_eff * frac
-                    demands.append((u, d_uv, float(q_t[u]) + 1.0e-9))
+                    p_wt = float(q_t[u]) * (float(merge_prio_mult[u]) if merge_prio_mult is not None else 1.0) + 1.0e-9
+                    demands.append((u, d_uv, p_wt))
                     tot_d += d_uv
                 if tot_d <= 1.0e-12:
                     continue
+                if merge_turb_cap < 1.0 and sum(1 for _, d_uv, _ in demands if d_uv > 1.0e-9) >= 2:
+                    rv = rv * merge_turb_cap
                 if tot_d <= rv + 1.0e-12:
                     for u, d_uv, _ in demands:
                         outflow[u] += d_uv
@@ -2821,6 +3189,8 @@ def run_strategy_simulation(
                 sink_fl = S[sink_idx]
                 outflow[sink_idx] += sink_fl
                 cum_arrived += float(sink_fl.sum())
+            if has_rail and (not has_bus) and len(rail_shelter_sink_idx) > 0:
+                rail_step_pax_in += float(S[rail_shelter_sink_idx].sum()) * float(cfg.occupancy)
 
             # 3. Exact mass-conserving state update (no artificial loss)
             n = n + inflow - outflow
@@ -2835,6 +3205,16 @@ def run_strategy_simulation(
             outflow_ev = np.zeros(n_cells, dtype=float)
             inflow_bg = np.zeros(n_cells, dtype=float)
             outflow_bg = np.zeros(n_cells, dtype=float)
+
+            # 2.0 Optional SW2 mid-corridor off-ramp background exits (strictly mass-conserving)
+            if bg_offramp_frac_steps:
+                for c_off, f_arr in bg_offramp_frac_steps.items():
+                    f_ex = float(f_arr[step_idx])
+                    if f_ex > 0.0 and S_bg[c_off] > 1.0e-12:
+                        ex_bg = float(S_bg[c_off]) * f_ex
+                        outflow_bg[c_off] += ex_bg
+                        cum_bg_arrived += ex_bg
+                        S_bg[c_off] -= ex_bg
 
             # 2a. Vectorized 1-to-1 links
             if len(simple_2_u) > 0:
@@ -2885,10 +3265,13 @@ def run_strategy_simulation(
                     de = g_u * float(S_ev[u]) * fe
                     db = g_u * float(S_bg[u]) * fb
                     dtot = de + db
-                    demands_2.append((u, de, db, dtot, float(q_t[u]) + 1.0e-9))
+                    p_wt = float(q_t[u]) * (float(merge_prio_mult[u]) if merge_prio_mult is not None else 1.0) + 1.0e-9
+                    demands_2.append((u, de, db, dtot, p_wt))
                     tot_d += dtot
                 if tot_d <= 1.0e-12:
                     continue
+                if merge_turb_cap < 1.0 and sum(1 for _, _, _, dt_u, _ in demands_2 if dt_u > 1.0e-9) >= 2:
+                    rv = rv * merge_turb_cap
                 if tot_d <= rv + 1.0e-12:
                     for u, de, db, _, _ in demands_2:
                         outflow_ev[u] += de
@@ -2934,6 +3317,8 @@ def run_strategy_simulation(
                 sfl_ev = S_ev[sink_idx]
                 outflow_ev[sink_idx] += sfl_ev
                 cum_arrived += float(sfl_ev.sum())
+            if has_rail and (not has_bus) and len(rail_shelter_sink_idx) > 0:
+                rail_step_pax_in += float(S_ev[rail_shelter_sink_idx].sum()) * float(cfg.occupancy)
             if len(bg_sink_idx) > 0:
                 sfl_bg = S_bg[bg_sink_idx]
                 outflow_bg[bg_sink_idx] += sfl_bg
@@ -2946,6 +3331,13 @@ def run_strategy_simulation(
             n_bg = np.where(n_bg < 0.0, 0.0, n_bg)
             n = n_evac + n_bg
             outflow = outflow_ev + outflow_bg
+
+        if has_rail and _tr_mm is not None and _tr_mm.rail_shuttle is not None and _sim_rail_step_fn is not None:
+            rail_pax_arrived += rail_step_pax_in
+            rail_pax_waiting, b_rail = _sim_rail_step_fn(
+                rail_pax_waiting, rail_step_pax_in, t_cur, dt, _tr_mm.rail_shuttle
+            )
+            rail_pax_boarded += b_rail
 
         # Optional 5-minute monitored-edge CTM sensor telemetry (non-invasive read-only)
         if mon_pairs:
@@ -3001,12 +3393,27 @@ def run_strategy_simulation(
             peak_net_q = q_now
             peak_q_t = t_cur
 
-        # Mass conservation check every 60 steps and final step
+        # Mass conservation check every 60 steps and final step (NaN/inf fails immediately!)
         if step_idx % 60 == 0 or step_idx == n_steps - 1:
+            if has_bus:
+                tot_bus_pres = float(n_bus.sum() + bus_buf.sum() + cum_bus_arrived)
+                err_b = abs(tot_bus_pres - cum_bus_injected) / max(1.0, cum_bus_injected)
+                if (not math.isfinite(err_b)) or (not np.all(np.isfinite(n_bus))):
+                    max_bus_mass_err = math.inf
+                elif err_b > max_bus_mass_err:
+                    max_bus_mass_err = err_b
+            if has_rail:
+                err_rl = abs((rail_pax_boarded + rail_pax_waiting) - rail_pax_arrived) / max(1.0, rail_pax_arrived)
+                if not math.isfinite(err_rl):
+                    max_rail_mass_err = math.inf
+                elif err_rl > max_rail_mass_err:
+                    max_rail_mass_err = err_rl
             if not has_bg:
                 tot_present = float(n.sum() + cohort_buf.sum() + cum_arrived)
                 err = abs(tot_present - cum_injected) / max(1.0, cum_injected)
-                if err > max_mass_err:
+                if (not math.isfinite(err)) or (not np.all(np.isfinite(n))):
+                    max_mass_err = math.inf
+                elif err > max_mass_err:
                     max_mass_err = err
             else:
                 tot_ev_pres = float(n_evac.sum() + cohort_buf.sum() + cum_arrived)
@@ -3016,11 +3423,22 @@ def run_strategy_simulation(
                 err_tot = abs((tot_ev_pres + tot_bg_pres) - (cum_injected + cum_bg_injected)) / max(
                     1.0, cum_injected + cum_bg_injected
                 )
-                if err_bg > max_bg_mass_err:
+                if (not math.isfinite(err_bg)) or (not np.all(np.isfinite(n_bg))):
+                    max_bg_mass_err = math.inf
+                elif err_bg > max_bg_mass_err:
                     max_bg_mass_err = err_bg
-                err_all = max(err_ev, err_bg, err_tot)
-                if err_all > max_mass_err:
-                    max_mass_err = err_all
+                if (
+                    (not math.isfinite(err_ev))
+                    or (not math.isfinite(err_bg))
+                    or (not math.isfinite(err_tot))
+                    or (not np.all(np.isfinite(n_evac)))
+                    or (not np.all(np.isfinite(n_bg)))
+                ):
+                    max_mass_err = math.inf
+                else:
+                    err_all = max(err_ev, err_bg, err_tot)
+                    if err_all > max_mass_err:
+                        max_mass_err = err_all
 
     # Final knot copy
     if n_knots > 1:
@@ -3151,6 +3569,37 @@ def run_strategy_simulation(
     upd_arr = np.asarray(upd_walls, dtype=float) if upd_walls else np.zeros(1, dtype=float)
     tot_dem_all = float(sum(origin_veh.values()))
 
+    mm_tel = None
+    if _tr_mm is not None or _tr_cf is not None:
+        from .traffic_realism import MultiModalTelemetry, build_apparatus_fifo_travel_times
+
+        d_td_app = None
+        fifo_app = 0
+        if _tr_mm is not None and _tr_mm.emergency_apparatus is not None:
+            d_td_app, fifo_app = build_apparatus_fifo_travel_times(
+                graph,
+                hazard_stream,
+                _tr_mm.emergency_apparatus,
+                knot_step_s=knot_step,
+                candidate_edges=sorted(cand_profile_edges),
+            )
+        mm_tel = MultiModalTelemetry(
+            bus_injected=round(cum_bus_injected, 4),
+            bus_arrived=round(cum_bus_arrived, 4),
+            bus_remaining=round(float(n_bus.sum() + bus_buf.sum()), 4) if has_bus else 0.0,
+            bus_pax_arrived=round(cum_bus_arrived * bus_pax_per_veh, 2),
+            bus_mass_conservation_rel_err=float(max_bus_mass_err),
+            rail_pax_arrived_at_hubs=round(rail_pax_arrived, 2),
+            rail_pax_boarded=round(rail_pax_boarded, 2),
+            rail_pax_waiting=round(rail_pax_waiting, 2),
+            rail_mass_conservation_rel_err=float(max_rail_mass_err),
+            apparatus_counterflow_drag_cell_steps=int(apparatus_drag_steps),
+            d_td_apparatus=d_td_app,
+            fifo_violations_apparatus=int(fifo_app),
+            contraflow_ramp_active_cell_steps=int(cf_ramp_cell_steps),
+            contraflow_peak_mult_observed=round(float(cf_peak_mult), 4),
+        )
+
     return StrategySimulationResult(
         strategy=strategy,
         adapter_name=adapter_name,
@@ -3202,6 +3651,7 @@ def run_strategy_simulation(
         background_arrived_vehicles=round(cum_bg_arrived, 2),
         background_stranded_vehicles=round(bg_stranded, 2),
         background_mass_conservation_rel_err=float(max_bg_mass_err),
+        multimodal_telemetry=mm_tel,
     )
 
 
