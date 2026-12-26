@@ -1,0 +1,148 @@
+{
+  "schema_version": 2,
+  "basin_id": "us_ca_butte_paradise",
+  "source": "CAL FIRE FRAP California_Historic_Fire_Perimeters (2018-2025) ArcGIS REST",
+  "primary_url": "https://services1.arcgis.com/jUJYIo9tSA7EHvfZ/arcgis/rest/services/California_Historic_Fire_Perimeters/FeatureServer/0",
+  "years_covered": "2018-2025 (CAL FIRE FRAP)",
+  "years_with_incidents": [
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "queried_services": [
+    "https://services1.arcgis.com/jUJYIo9tSA7EHvfZ/arcgis/rest/services/California_Historic_Fire_Perimeters/FeatureServer/0"
+  ],
+  "radius_km": 50.0,
+  "n_unique_incidents": 84,
+  "cumulative_burned_area_ha": 761024.2,
+  "nearest_event_km": 0.0,
+  "top_incidents": [
+    {
+      "year": 2021,
+      "name": "DIXIE",
+      "irwin_id": "e9db628d-dfb7-4c85-bcd6-1254574d946b",
+      "gis_acres": 963405.4,
+      "area_ha": 389876.7,
+      "distance_km": 22.43
+    },
+    {
+      "year": 2024,
+      "name": "PARK",
+      "irwin_id": "22cad814-48b1-4460-a368-f50f493f3740",
+      "gis_acres": 429602.8,
+      "area_ha": 173854.2,
+      "distance_km": 9.31
+    },
+    {
+      "year": 2020,
+      "name": "NORTH COMPLEX",
+      "irwin_id": "6701b25b-7005-4c57-8577-96e15ac213c4",
+      "gis_acres": 318797.3,
+      "area_ha": 129012.8,
+      "distance_km": 16.61
+    },
+    {
+      "year": 2018,
+      "name": "CAMP",
+      "irwin_id": "75e64db8-9b75-4a68-bedd-67cc62658e38",
+      "gis_acres": 153335.6,
+      "area_ha": 62052.8,
+      "distance_km": 0.0
+    },
+    {
+      "year": 2024,
+      "name": "THOMPSON",
+      "irwin_id": "81e88223-b631-460f-bca3-df994048f12f",
+      "gis_acres": 3782.5,
+      "area_ha": 1530.7,
+      "distance_km": 22.27
+    },
+    {
+      "year": 2020,
+      "name": "WILLOWS",
+      "irwin_id": "1e4a0681-76de-459b-b08a-ee73c0e6642b",
+      "gis_acres": 1309.1,
+      "area_ha": 529.8,
+      "distance_km": 48.51
+    },
+    {
+      "year": 2024,
+      "name": "JUNES",
+      "irwin_id": "b843aba2-5998-4bfc-94ed-b8acb5336b5c",
+      "gis_acres": 1060.5,
+      "area_ha": 429.2,
+      "distance_km": 44.26
+    },
+    {
+      "year": 2018,
+      "name": "STONEY",
+      "irwin_id": "90466d74-6212-4ea0-b60d-0368db5f3304",
+      "gis_acres": 954.6,
+      "area_ha": 386.3,
+      "distance_km": 9.34
+    },
+    {
+      "year": 2020,
+      "name": "1-12",
+      "irwin_id": "9a02a1da-e7d2-4567-8df7-e33a4c9497b4",
+      "gis_acres": 946.6,
+      "area_ha": 383.1,
+      "distance_km": 22.36
+    },
+    {
+      "year": 2020,
+      "name": "5-4 POTTERS",
+      "irwin_id": "61aa84a0-8e88-4549-b694-bf14dd6e4cd4",
+      "gis_acres": 925.4,
+      "area_ha": 374.5,
+      "distance_km": 24.55
+    },
+    {
+      "year": 2024,
+      "name": "APACHE",
+      "irwin_id": "a5b94fbf-51c0-49ab-90a9-d2af04094256",
+      "gis_acres": 695.4,
+      "area_ha": 281.4,
+      "distance_km": 35.34
+    },
+    {
+      "year": 2021,
+      "name": "GUNNISON",
+      "irwin_id": "c8d93d6c-63dc-4301-9aee-964061e7d04d",
+      "gis_acres": 549.0,
+      "area_ha": 222.2,
+      "distance_km": 24.46
+    },
+    {
+      "year": 2019,
+      "name": "SWEDES",
+      "irwin_id": "d74014cd-f442-48bc-8d7d-ac16e0ac0203",
+      "gis_acres": 510.1,
+      "area_ha": 206.4,
+      "distance_km": 36.16
+    },
+    {
+      "year": 2018,
+      "name": "JUNES",
+      "irwin_id": "233c92c7-a15a-449b-87ca-ef3f9a9c462c",
+      "gis_acres": 450.8,
+      "area_ha": 182.4,
+      "distance_km": 44.05
+    },
+    {
+      "year": 2022,
+      "name": "NELSON",
+      "irwin_id": "23f05a38-f733-4f4d-97d4-3301ad1c7a25",
+      "gis_acres": 371.5,
+      "area_ha": 150.3,
+      "distance_km": 22.8
+    }
+  ],
+  "query_errors": [],
+  "_retrieved_utc": "2026-12-25T13:22:32Z"
+}

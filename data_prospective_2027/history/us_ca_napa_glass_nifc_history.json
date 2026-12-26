@@ -1,0 +1,148 @@
+{
+  "schema_version": 2,
+  "basin_id": "us_ca_napa_glass",
+  "source": "CAL FIRE FRAP California_Historic_Fire_Perimeters (2018-2025) ArcGIS REST",
+  "primary_url": "https://services1.arcgis.com/jUJYIo9tSA7EHvfZ/arcgis/rest/services/California_Historic_Fire_Perimeters/FeatureServer/0",
+  "years_covered": "2018-2025 (CAL FIRE FRAP)",
+  "years_with_incidents": [
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "queried_services": [
+    "https://services1.arcgis.com/jUJYIo9tSA7EHvfZ/arcgis/rest/services/California_Historic_Fire_Perimeters/FeatureServer/0"
+  ],
+  "radius_km": 50.0,
+  "n_unique_incidents": 46,
+  "cumulative_burned_area_ha": 248536.5,
+  "nearest_event_km": 0.0,
+  "top_incidents": [
+    {
+      "year": 2020,
+      "name": "HENNESSEY",
+      "irwin_id": "ab8c9f13-a691-48c7-8bf6-3a4a5946f0ef",
+      "gis_acres": 305351.9,
+      "area_ha": 123571.6,
+      "distance_km": 13.28
+    },
+    {
+      "year": 2018,
+      "name": "COUNTY",
+      "irwin_id": "cce570a7-083a-4bdb-9d53-fb97a6125d8e",
+      "gis_acres": 89831.1,
+      "area_ha": 36353.4,
+      "distance_km": 30.64
+    },
+    {
+      "year": 2019,
+      "name": "KINCADE",
+      "irwin_id": "fe8285db-86de-4f8c-b54e-3fe4a9f2182a",
+      "gis_acres": 77762.1,
+      "area_ha": 31469.2,
+      "distance_km": 12.82
+    },
+    {
+      "year": 2020,
+      "name": "GLASS",
+      "irwin_id": null,
+      "gis_acres": 67484.4,
+      "area_ha": 27310.0,
+      "distance_km": 0.0
+    },
+    {
+      "year": 2020,
+      "name": "WALBRIDGE",
+      "irwin_id": "2a5481b2-b479-4124-81b0-5463f9d16a17",
+      "gis_acres": 55208.9,
+      "area_ha": 22342.3,
+      "distance_km": 29.03
+    },
+    {
+      "year": 2025,
+      "name": "PICKETT",
+      "irwin_id": "d7cd7f3f-c6e1-48ef-babe-e88a868a4f68",
+      "gis_acres": 6822.3,
+      "area_ha": 2760.9,
+      "distance_km": 7.47
+    },
+    {
+      "year": 2018,
+      "name": "SNELL",
+      "irwin_id": "1848e7c2-f38e-4c15-983e-42939f378157",
+      "gis_acres": 2488.2,
+      "area_ha": 1006.9,
+      "distance_km": 24.84
+    },
+    {
+      "year": 2019,
+      "name": "SAND",
+      "irwin_id": "531392a4-947e-4c00-a43e-188f93d7f37d",
+      "gis_acres": 2422.0,
+      "area_ha": 980.2,
+      "distance_km": 46.5
+    },
+    {
+      "year": 2020,
+      "name": "QUAIL",
+      "irwin_id": "7a0c1344-5e9f-4327-945a-0a93f913f4f9",
+      "gis_acres": 1841.0,
+      "area_ha": 745.0,
+      "distance_km": 45.35
+    },
+    {
+      "year": 2024,
+      "name": "POINT",
+      "irwin_id": "b93d4138-a0f5-4c15-9210-9d0077a61e2e",
+      "gis_acres": 1207.0,
+      "area_ha": 488.5,
+      "distance_km": 38.71
+    },
+    {
+      "year": 2018,
+      "name": "EIGHTY EIGHT",
+      "irwin_id": "ce32df15-445c-4f9f-bf2b-2bef3e2c1c4b",
+      "gis_acres": 822.2,
+      "area_ha": 332.7,
+      "distance_km": 44.37
+    },
+    {
+      "year": 2019,
+      "name": "AMERICAN",
+      "irwin_id": "15142569-469a-4220-a8ce-0105f7687a81",
+      "gis_acres": 526.9,
+      "area_ha": 213.2,
+      "distance_km": 48.16
+    },
+    {
+      "year": 2025,
+      "name": "LAKE",
+      "irwin_id": "7b32f62e-5e75-4045-88cb-2506c23018c0",
+      "gis_acres": 397.7,
+      "area_ha": 161.0,
+      "distance_km": 49.74
+    },
+    {
+      "year": 2022,
+      "name": "OLD",
+      "irwin_id": "cfa94229-9707-40cb-af29-28fc38813572",
+      "gis_acres": 375.9,
+      "area_ha": 152.1,
+      "distance_km": 29.22
+    },
+    {
+      "year": 2020,
+      "name": "LAKEVILLE",
+      "irwin_id": "57b2f6d2-7617-479e-af80-eb0639681776",
+      "gis_acres": 159.7,
+      "area_ha": 64.6,
+      "distance_km": 33.07
+    }
+  ],
+  "query_errors": [],
+  "_retrieved_utc": "2026-12-25T13:22:33Z"
+}

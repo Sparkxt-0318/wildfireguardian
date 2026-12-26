@@ -1,0 +1,148 @@
+{
+  "schema_version": 2,
+  "basin_id": "us_ca_sonoma_kincade",
+  "source": "CAL FIRE FRAP California_Historic_Fire_Perimeters (2018-2025) ArcGIS REST",
+  "primary_url": "https://services1.arcgis.com/jUJYIo9tSA7EHvfZ/arcgis/rest/services/California_Historic_Fire_Perimeters/FeatureServer/0",
+  "years_covered": "2018-2025 (CAL FIRE FRAP)",
+  "years_with_incidents": [
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "queried_services": [
+    "https://services1.arcgis.com/jUJYIo9tSA7EHvfZ/arcgis/rest/services/California_Historic_Fire_Perimeters/FeatureServer/0"
+  ],
+  "radius_km": 50.0,
+  "n_unique_incidents": 40,
+  "cumulative_burned_area_ha": 439223.5,
+  "nearest_event_km": 0.0,
+  "top_incidents": [
+    {
+      "year": 2018,
+      "name": "RANCH",
+      "irwin_id": "25b938ab-3047-4d7b-ade3-fd752f156f7c",
+      "gis_acres": 410202.5,
+      "area_ha": 166003.2,
+      "distance_km": 47.48
+    },
+    {
+      "year": 2020,
+      "name": "HENNESSEY",
+      "irwin_id": "ab8c9f13-a691-48c7-8bf6-3a4a5946f0ef",
+      "gis_acres": 305351.9,
+      "area_ha": 123571.6,
+      "distance_km": 18.61
+    },
+    {
+      "year": 2018,
+      "name": "COUNTY",
+      "irwin_id": "cce570a7-083a-4bdb-9d53-fb97a6125d8e",
+      "gis_acres": 89831.1,
+      "area_ha": 36353.4,
+      "distance_km": 44.37
+    },
+    {
+      "year": 2019,
+      "name": "KINCADE",
+      "irwin_id": "fe8285db-86de-4f8c-b54e-3fe4a9f2182a",
+      "gis_acres": 77762.1,
+      "area_ha": 31469.2,
+      "distance_km": 0.0
+    },
+    {
+      "year": 2020,
+      "name": "GLASS",
+      "irwin_id": null,
+      "gis_acres": 67484.4,
+      "area_ha": 27310.0,
+      "distance_km": 14.24
+    },
+    {
+      "year": 2020,
+      "name": "WALBRIDGE",
+      "irwin_id": "2a5481b2-b479-4124-81b0-5463f9d16a17",
+      "gis_acres": 55208.9,
+      "area_ha": 22342.3,
+      "distance_km": 11.81
+    },
+    {
+      "year": 2018,
+      "name": "RIVER",
+      "irwin_id": "431698d9-cfc9-4e5c-92f2-d85c7ce6cfb8",
+      "gis_acres": 48920.4,
+      "area_ha": 19797.4,
+      "distance_km": 40.59
+    },
+    {
+      "year": 2018,
+      "name": "PAWNEE",
+      "irwin_id": "cfa7f870-9bbe-4aec-afca-3c955f5356ce",
+      "gis_acres": 15196.9,
+      "area_ha": 6150.0,
+      "distance_km": 46.96
+    },
+    {
+      "year": 2025,
+      "name": "PICKETT",
+      "irwin_id": "d7cd7f3f-c6e1-48ef-babe-e88a868a4f68",
+      "gis_acres": 6822.3,
+      "area_ha": 2760.9,
+      "distance_km": 17.92
+    },
+    {
+      "year": 2018,
+      "name": "SNELL",
+      "irwin_id": "1848e7c2-f38e-4c15-983e-42939f378157",
+      "gis_acres": 2488.2,
+      "area_ha": 1006.9,
+      "distance_km": 32.13
+    },
+    {
+      "year": 2020,
+      "name": "MEYERS",
+      "irwin_id": "f6dee06f-4ec1-42bb-9135-6b0196015a42",
+      "gis_acres": 2360.3,
+      "area_ha": 955.2,
+      "distance_km": 38.35
+    },
+    {
+      "year": 2024,
+      "name": "POINT",
+      "irwin_id": "b93d4138-a0f5-4c15-9210-9d0077a61e2e",
+      "gis_acres": 1207.0,
+      "area_ha": 488.5,
+      "distance_km": 17.94
+    },
+    {
+      "year": 2024,
+      "name": "GLENHAVEN",
+      "irwin_id": "e167c0c1-0ce1-45d4-ba88-9d1d292dab01",
+      "gis_acres": 417.4,
+      "area_ha": 168.9,
+      "distance_km": 45.38
+    },
+    {
+      "year": 2025,
+      "name": "LAKE",
+      "irwin_id": "7b32f62e-5e75-4045-88cb-2506c23018c0",
+      "gis_acres": 397.7,
+      "area_ha": 161.0,
+      "distance_km": 40.84
+    },
+    {
+      "year": 2022,
+      "name": "OLD",
+      "irwin_id": "cfa94229-9707-40cb-af29-28fc38813572",
+      "gis_acres": 375.9,
+      "area_ha": 152.1,
+      "distance_km": 50.0
+    }
+  ],
+  "query_errors": [],
+  "_retrieved_utc": "2026-12-25T13:22:33Z"
+}
