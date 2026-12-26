@@ -769,6 +769,11 @@
           "label": "Current Test Suite (exp6 branch)",
           "value": "131/131 pytest passing",
           "detail": "All 5 Exp 6 review-solver gates (A-1 to C-3) passing at commit 9fa0cbd."
+        },
+        {
+          "label": "Campaign Pre-PR Gate & 7-Axis Stress Suite (SW5)",
+          "value": "6/6 Gates PASS | 12 Mistake Classes | 289/289 pytest",
+          "detail": "Hardened cross-worktree CLI (scripts/wfg_campaign_gate.py) encoding MC-01..MC-12, 7 stress axes (0 silent false-OPENs), alternating 1-core G2 (26.34 ms med / 46.36 ms max / 3.01 MB), and Firefighter IC audit."
         }
       ],
       "metrics_failed_or_weak": [
@@ -823,6 +828,21 @@
           "label": "Figure 5: Exp III Reviewer Proof",
           "path": "manuscript/figures/fig5_exp3_reviewer_proof.png",
           "type": "figure"
+        },
+        {
+          "label": "SW5 Pre-PR Gate & Stress Audit Core",
+          "path": "src/campaign_audit.py",
+          "type": "code"
+        },
+        {
+          "label": "SW5 Pre-PR Gate CLI",
+          "path": "scripts/wfg_campaign_gate.py",
+          "type": "code"
+        },
+        {
+          "label": "SW5 Baseline 84a796e Audit Report",
+          "path": "results_sw5_stress_audit/SW5_AUDIT_REPORT.md",
+          "type": "report"
         }
       ]
     },
