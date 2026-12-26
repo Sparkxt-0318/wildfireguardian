@@ -1,7 +1,7 @@
 {
   "project_name": "WildfireGuardian",
   "subtitle": "Evacuation-Centered Multi-Agency Decision Framework Grounded in Environmental Mapping",
-  "last_updated": "2026-12-24 20:56 KST",
+  "last_updated": "2026-12-26 01:45 KST",
   "focus_statement": "Primary focus: mathematically certified assisted wildfire evacuation for elderly and non-driving residents, grounded in environmental mapping (geostationary satellite sensing, Korean forest stand/terrain fuel physics, and multi-biome hazard modeling).",
   "nodes": [
     {
@@ -396,6 +396,11 @@
           "label": "SW2 Gap 4 Traffic Realism & Zero-Overhead Country/Biome Registry",
           "value": "Silverado RMSE -62% (59.5->22.6) | dirMAE -51% | flwSp +60% | Biome <=2% overhead | 279/279 pytest",
           "detail": "Closed Exp 15 Structural Gap 4 on 64 CA PeMS stations + Uiseong KEC VDS with zero eval-day leakage and zero unsourced constants (per-edge OSM/PeMS lanes, pre-fire mid-corridor ramps, max(lofo, routine_anchored), motorway sliver healing; G1 mass err <=4.18e-14, 0 FIFO/mono/S4>S3). Added opt-in multi-modal (bus/rail/apparatus) + contraflow-delay dynamics and compiled 4-country BiomeProfile registry (US/KR/CA/AU) with BiomeContaminationError isolation and <=2% 1-core latency/memory overhead across native and differentiated CA/AU runs. Model outputs on reconstructed fire timing in simulated scenarios."
+        },
+        {
+          "label": "SW3 Deep Mathematical Optimization & Certified CD-EMMP Mechanism",
+          "value": "Safe Compact 0/7 (max 1.0000) | C4 13.98ms | MILP 1.63s (+243 res, 0 loss) | CD-EMMP 202.8ms (0/1,200 fuzz)",
+          "detail": "Resolved Exp 18 compact flow inflation via disjoint deg-2 contraction inside G_deg2 (0/7 violations, max ratio 1.0000, 7/7 TE-linked certs). Accelerated 1-core C4 reachability 31.10->13.98 ms med / 91.41->44.02 ms max (0.0 s drift), G_lift 54.04->26.07 ms med / 106.96->70.17 ms max (0.0 s lb drift), exact dynamic flows 14,854->8,124 ms max (0.0 veh err, 14/14 certs), and exact TD-MILP 5.84->1.63 s med / 15.48->4.27 s max (+243 res, 0/11 loss, 0 entrapments, 11/11 certs). Arena-selected CD-EMMP runs 18.1x faster than C4 (202.8 ms med, 5/7 zero-gap certs, 0/1,200 fuzz violations, 600/600 tamper kills under hardened stdlib verify_sw3_certificate.py). Model outputs on reconstructed fire timing in simulated scenarios."
         }
       ],
       "metrics_failed_or_weak": [
@@ -738,6 +743,41 @@
         {
           "label": "SW2 Traffic & Biome Benchmark Report",
           "path": "results_sw2_traffic_biome/SW2_REPORT.md",
+          "type": "report"
+        },
+        {
+          "label": "SW3 Reachability Accelerator",
+          "path": "src/sw3_reachability_accelerator.py",
+          "type": "code"
+        },
+        {
+          "label": "SW3 Safe Compact Flow & Dynamic Flows",
+          "path": "src/sw3_safe_compact_flow.py",
+          "type": "code"
+        },
+        {
+          "label": "SW3 Exact TD-MILP Accelerator",
+          "path": "src/sw3_milp_accelerator.py",
+          "type": "code"
+        },
+        {
+          "label": "SW3 CD-EMMP Novel Mechanism",
+          "path": "src/sw3_novel_mechanism.py",
+          "type": "code"
+        },
+        {
+          "label": "SW3 Zero-Import Stdlib Verifier",
+          "path": "scripts/verify_sw3_certificate.py",
+          "type": "code"
+        },
+        {
+          "label": "SW3 Deep Math Optimization Report",
+          "path": "results_sw3_math_optim/SW3_REPORT.md",
+          "type": "report"
+        },
+        {
+          "label": "SW3 CD-EMMP Formal Theorem & Proofs",
+          "path": "results_sw3_math_optim/THEOREM_AND_PROOF.md",
           "type": "report"
         }
       ]
