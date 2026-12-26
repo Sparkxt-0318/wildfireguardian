@@ -1037,7 +1037,7 @@
   "firms:MODIS_NRT": {
    "bytes": null,
    "error": "no FIRMS map key (secret FIRMS_MAP_KEY empty, no key file)",
-   "fetched_utc": "2026-12-26T11:07:50Z",
+   "fetched_utc": "2026-12-26T11:41:16Z",
    "file": null,
    "http_status": 0,
    "ok": false,
@@ -1048,7 +1048,7 @@
   "firms:VIIRS_NOAA20_NRT": {
    "bytes": null,
    "error": "no FIRMS map key (secret FIRMS_MAP_KEY empty, no key file)",
-   "fetched_utc": "2026-12-26T11:07:50Z",
+   "fetched_utc": "2026-12-26T11:41:16Z",
    "file": null,
    "http_status": 0,
    "ok": false,
@@ -1059,7 +1059,7 @@
   "firms:VIIRS_NOAA21_NRT": {
    "bytes": null,
    "error": "no FIRMS map key (secret FIRMS_MAP_KEY empty, no key file)",
-   "fetched_utc": "2026-12-26T11:07:50Z",
+   "fetched_utc": "2026-12-26T11:41:16Z",
    "file": null,
    "http_status": 0,
    "ok": false,
@@ -1070,7 +1070,7 @@
   "firms:VIIRS_SNPP_NRT": {
    "bytes": null,
    "error": "no FIRMS map key (secret FIRMS_MAP_KEY empty, no key file)",
-   "fetched_utc": "2026-12-26T11:07:50Z",
+   "fetched_utc": "2026-12-26T11:41:16Z",
    "file": null,
    "http_status": 0,
    "ok": false,
@@ -1093,92 +1093,22 @@
    "url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.20261226/06/atmos/gfs.t06z.pgrb2.0p25.f006…f018"
   },
   "kfs": {
-   "bytes": 1991,
-   "error": null,
-   "fetched_utc": "2026-12-26T11:07:49Z",
-   "file": "kfs.json",
-   "http_status": 200,
-   "ok": true,
-   "sha256": "975e72e424598d4581fc09057acb2327db5bc1c611b2b7424ac42632ae419aa7",
+   "bytes": null,
+   "error": "URLError: <urlopen error timed out>",
+   "fetched_utc": "2026-12-26T11:37:55Z",
+   "file": null,
+   "http_status": 0,
+   "ok": false,
+   "sha256": null,
    "source": "kfs",
    "url": "https://fd.forest.go.kr/ffas/pubConn/selectPublicFireShowList.do"
   }
  },
  "issue_hour_utc": "2026-12-26T11:00:00Z",
- "issue_kst": "2026-12-26 20:07",
- "issue_utc": "2026-12-26T11:07:00Z",
- "kfs_ok": true,
- "listed": [
-  {
-   "address": "경기도 과천시 문원동",
-   "cause": {
-    "changes": [],
-    "first_reported_utc": "2026-12-25T21:04:58Z",
-    "first_seen_utc": "2026-12-25T22:07:00Z",
-    "ignition_points": null,
-    "source_fields": [],
-    "status": "not_reported",
-    "status_word": null,
-    "text": null
-   },
-   "contained_pct": 100,
-   "id": "525044",
-   "in_scope": false,
-   "lat": 37.412864848308345,
-   "lgdng_cd": "4129010200",
-   "lon": 126.99756172026186,
-   "report_utc": "2026-12-25T21:04:58Z",
-   "status": "진화완료",
-   "status_code": "03",
-   "step": "초기 대응"
-  },
-  {
-   "address": "부산광역시 기장군 철마면 고촌리",
-   "cause": {
-    "changes": [],
-    "first_reported_utc": "2026-12-26T04:57:46Z",
-    "first_seen_utc": "2026-12-26T05:37:00Z",
-    "ignition_points": null,
-    "source_fields": [],
-    "status": "not_reported",
-    "status_word": null,
-    "text": null
-   },
-   "contained_pct": 100,
-   "id": "525324",
-   "in_scope": false,
-   "lat": 35.247194054931704,
-   "lgdng_cd": "2671033029",
-   "lon": 129.16675264381414,
-   "report_utc": "2026-12-26T04:57:46Z",
-   "status": "진화완료",
-   "status_code": "03",
-   "step": "초기 대응"
-  },
-  {
-   "address": "경기도 남양주시 별내면 광전리",
-   "cause": {
-    "changes": [],
-    "first_reported_utc": "2026-12-26T05:44:08Z",
-    "first_seen_utc": "2026-12-26T06:08:00Z",
-    "ignition_points": null,
-    "source_fields": [],
-    "status": "not_reported",
-    "status_word": null,
-    "text": null
-   },
-   "contained_pct": 100,
-   "id": "525364",
-   "in_scope": false,
-   "lat": 37.67581109430311,
-   "lgdng_cd": "4136031023",
-   "lon": 127.13095076464442,
-   "report_utc": "2026-12-26T05:44:08Z",
-   "status": "진화완료",
-   "status_code": "03",
-   "step": "초기 대응"
-  }
- ],
+ "issue_kst": "2026-12-26 20:37",
+ "issue_utc": "2026-12-26T11:37:00Z",
+ "kfs_ok": false,
+ "listed": [],
  "notice": {
   "en": "Model output, advisory, not an official order; follow instructions from authorities. No official use is claimed.",
   "ko": "모델 출력 · 참고용 · 공식 명령 아님. 당국의 안내에 따르십시오. 공식 사용을 주장하지 않습니다."
@@ -1187,12 +1117,12 @@
  "regions": {},
  "run": {
   "commit": "d311d5f77e14fac91d5437302d9c1a19e965c4a4",
-  "compute_finished_utc": "2026-12-26T11:07:58Z",
+  "compute_finished_utc": "2026-12-26T11:41:17Z",
   "event": "workflow_dispatch",
-  "fetch_finished_utc": "2026-12-26T11:07:57Z",
+  "fetch_finished_utc": "2026-12-26T11:41:16Z",
   "replay": false,
   "trigger": "relay",
-  "workflow_run": "https://github.com/Sparkxt-0318/wildfireguardian/actions/runs/51938868855"
+  "workflow_run": "https://github.com/Sparkxt-0318/wildfireguardian/actions/runs/51942126835"
  },
  "schema": "wfg.live.record/1",
  "settings_sha256": "e7556c207f1f415fe51eee99cb1839c661b24c264c1f266a34e12b5f93161da1",
