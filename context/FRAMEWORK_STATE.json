@@ -1,7 +1,7 @@
 {
   "project_name": "WildfireGuardian",
   "subtitle": "Evacuation-Centered Multi-Agency Decision Framework Grounded in Environmental Mapping",
-  "last_updated": "2026-12-26 03:05 KST",
+  "last_updated": "2026-12-27 22:20 KST",
   "focus_statement": "Primary focus: mathematically certified assisted wildfire evacuation for elderly and non-driving residents, grounded in environmental mapping (geostationary satellite sensing, Korean forest stand/terrain fuel physics, and multi-biome hazard modeling).",
   "nodes": [
     {
@@ -914,6 +914,11 @@
           "label": "SW4 Prospective 2027 US & South Korea Forecast Suite",
           "value": "13 Basins (7 US, 6 KR) | 39/39 Min-Cut Certs | 390/390 PNR | SHA-256 Locked",
           "detail": "Pre-registered 2027 conditional hazard-evacuation suite from 55 real inputs (ERA5 2016-2026, USDM 2026, 2018-2025 CAL FIRE FRAP + NIFC/WFIGS, KR VIIRS, CopDEM30, OSM, ACS): 2,788 feasible origins (R-I 79, R-II 2,709, R-III 0), 0 bottlenecks >500m from cert[1] cut arcs, 0 MILP entrapments, manifest_root_digest eb81199e..., and leak-free post-season scorer."
+        },
+        {
+          "label": "Consolidated main Branch Verification (2026-12-27)",
+          "value": "360/364 pytest pass | 126/126 certs [VALID] | 16/16 unittests | 19/19 imports",
+          "detail": "Consolidated exp6..exp19, giscience-env-mapping-diagnostics, campaign27/sw1..sw5, and README.md (0d88459) onto lowercase main with zero code merge conflicts and 4 annotated safety tags pushed to origin. 3 remaining pytest failures are branch-isolation/gitignored-cache meta-checks (test_exp16 vs SW2 dynamic_router.py, test_sw4 gitignored ERA5/DEM/OSM cache, test_sw5 G0 diff against 84a796e)."
         }
       ],
       "metrics_failed_or_weak": [
@@ -923,14 +928,14 @@
           "detail": "All metrics are recomputed from committed files and stdlib verifiers, not yet audited by an external human reviewer."
         },
         {
-          "label": "Branch Split (exp6 vs. main)",
-          "value": "Not yet merged into main",
-          "detail": "exp6-pass4-and-certbind (9fa0cbd) sits ahead of main (94b3701) and needs a clean merge decision."
+          "label": "Post-Consolidation Meta-Check Alignment",
+          "value": "3 branch-isolation/cache checks fail on consolidated main",
+          "detail": "test_exp16 frozen-file check vs 11e4212 flags opt-in SW2 dynamic_router.py hooks; test_sw4 geolocation test requires gitignored ERA5/DEM/OSM cache; test_sw5 G0 diffs against 84a796e across pre-SW5 branches."
         }
       ],
       "limitations_blockers": [
         "Warming-scenario sensitivity uses fixed literature spread multipliers (1.20x / 1.425x), not CMIP6 climate model outputs.",
-        "exp6-pass4-and-certbind needs to be reconciled/merged with main once you approve.",
+        "Follow-up PR needed to align test_exp16, test_sw4 cache skip, and test_sw5 G0 baseline with consolidated main.",
         "ISEF 2027 SAO roster needs final re-check upon 2027 publication."
       ],
       "linked_files": [
