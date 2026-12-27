@@ -1,0 +1,4 @@
+_stream_cache/
+_per_fire_cache/
+*.pkl
+*.tmp
