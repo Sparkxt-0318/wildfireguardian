@@ -304,6 +304,7 @@ Across 35 retrospective hourly series the motion correction changed equal-ID Bri
 ### Auto-Synced Multi-Agent Run Index (`context/runs/`)
 
 <!-- AUTO-RUN-INDEX:START -->
+- [`2026-12-24_2300_claude_isef-loop-prompt.md`](context/runs/2026-12-24_2300_claude_isef-loop-prompt.md) — **Claude chat, ISEF loop prompt, clean test sets and new data sources** | `claude` (Claude Opus 5.6, claude.ai chat in the "korea code fair" Project; not a Claude Code run) | `completed` | uncommitted (this file and one entry in `context/IDEAS_AND_TRIALS.md`; nothing committed or pushed)
 - [`2026-12-21_0947_codex_traffic-evidence-pr.md`](context/runs/2026-12-21_0947_codex_traffic-evidence-pr.md) — **Traffic and clearance evidence PR** | Codex (GPT-6) | completed | 9f1e658 on research/traffic-evidence-20261221
 - [`2026-12-21_0229_codex_traffic-flow-meeting.md`](context/runs/2026-12-21_0229_codex_traffic-flow-meeting.md) — **Shared road capacity, recovery thresholds and traffic timing** | `codex` (`GPT-6`) | exploratory | `74542ce` on isolated local `research/traffic-borgwardt-20261221` based on `80b01cd`. Protocol commits 4bb5c99, b682169, ce9c806, daac946, 6b9d8f6, c03800d, 25d822e and bdaaaf3.
 - [`2026-12-21_0104_codex_fire-contact-proof.md`](context/runs/2026-12-21_0104_codex_fire-contact-proof.md) — **Passenger fire contact and minimum trajectory evidence** | `codex` (`GPT-6`) | exploratory | f59c700 reviewed

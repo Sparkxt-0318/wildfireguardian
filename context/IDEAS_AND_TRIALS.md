@@ -235,3 +235,9 @@ Reject joins by region and survey time alone. 40 keys map to multiple source IDs
 
 ### 2026-12-21 | PR 246 | Traffic and clearance
 Keep the shared entry constraint and timestamp verifier opt-in. Do not infer clearance from transport credit or absent fire coverage. Reject geometry-only traffic and calibrated ember replacements pending independent demand, source geometry and wind evidence. See context/runs/2026-12-21_0947_codex_traffic-evidence-pr.md and PR 246 EXPERIMENTS.md.
+
+
+### 2026-12-24 23:00 KST | Claude (chat) | Free fire files, spot-fire points, clean test sets
+
+- **Worked:** VIIRS fire files with clear pixels need no login since February 2024 (three NOAA buckets, folder `VIIRS_EFIRE_VIIRSI_EDR/`). 2,418 approved crew-mapped spot fires sit in the 2018 to 2020 US archives as their own category. A cloud copy of `84a796e` plus the local caches passes `259/259` tests.
+- **Failed / correct this:** closed lists b, c and d had at least 54 of 91 outlines read by the December spot-fire study, so they cannot serve as a confirmatory set. S-NPP ended on 2 November 2026. Three statements in the Exp 18 report need a check before quoting. [Run](runs/2026-12-24_2300_claude_isef-loop-prompt.md)
