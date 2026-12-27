@@ -1,0 +1,155 @@
+{
+  "fire_id": "sancheong_2025",
+  "display_name": "Sancheong-Hadong / Jirisan Fire 2025 (Gyeongnam, KR)",
+  "country": "KR",
+  "biome": "Temperate Mountain Pine (KR)",
+  "constellation": "GK-2A (2-min AMI-L1B-LA)",
+  "epsg": 5179,
+  "sim_start_utc": "2025-03-21T06:30:00Z",
+  "horizon_s": 43200,
+  "n_verified_files": 9,
+  "verified_files": [
+    {
+      "fire_id": "sancheong_2025",
+      "category": "osm_road_network",
+      "path": "data_exp19/sancheong_2025/graph.json",
+      "source_url": "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+      "retrieved_utc": "2026-12-25T02:43:20Z",
+      "bytes": 2874199,
+      "sha256": "e61cff5ae3145278bb5fb8aff8e6564e100cc7c947ab78424e7e4d886c73f200",
+      "is_synthetic": false,
+      "n_nodes": 4569,
+      "n_edges": 9510,
+      "cached": true
+    },
+    {
+      "fire_id": "sancheong_2025",
+      "category": "viirs_375m",
+      "path": "data_exp19/sancheong_2025/viirs_375m.json",
+      "source_url": "https://firms.modaps.eosdis.nasa.gov/data/country/viirs-jpss1/2025/viirs-jpss1_2025_Republic_of_Korea.csv",
+      "retrieved_utc": "2026-12-25T02:43:20Z",
+      "bytes": 49058,
+      "sha256": "c7364f8fcf616716a85091b74bfd9f984746b7a98e1ed58f585603812c17d48b",
+      "is_synthetic": false,
+      "n_detections": 347
+    },
+    {
+      "fire_id": "sancheong_2025",
+      "category": "fire_perimeter",
+      "path": "data_exp19/sancheong_2025/perimeter.geojson",
+      "source_url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/sentinel-2-l2a",
+      "retrieved_utc": "2026-12-25T02:43:20Z",
+      "bytes": 98380,
+      "sha256": "0a329163129b9bdac056ed78b90efdf889099988328eca6e3296f0b9d539b006",
+      "is_synthetic": false,
+      "n_features": 1,
+      "area_ha": 623.38
+    },
+    {
+      "fire_id": "sancheong_2025",
+      "category": "era5_hourly_center",
+      "path": "data_exp19/sancheong_2025/era5_hourly.json",
+      "source_url": "https://archive-api.open-meteo.com/v1/archive",
+      "retrieved_utc": "2026-12-25T02:43:20Z",
+      "bytes": 6327,
+      "sha256": "4efd8bc7c8630d7bb0b0192218e7cfc12f956840bdec15945563f60ae214acc3",
+      "is_synthetic": false
+    },
+    {
+      "fire_id": "sancheong_2025",
+      "category": "l2_era5_hourly_grid",
+      "path": "data_exp19/sancheong_2025/sat_cache/l2_era5_hourly.npz",
+      "source_url": "https://archive-api.open-meteo.com/v1/archive",
+      "retrieved_utc": "2026-12-25T02:44:34Z",
+      "bytes": 12519,
+      "sha256": "a09b09b305c03bad1667b639f49a5763c7aed7762e5badaea8bf9b1506d947c0",
+      "is_synthetic": false,
+      "cached": false,
+      "grid_shape": [
+        3,
+        3,
+        144
+      ],
+      "rh_min_pct": 18.0,
+      "sm_median": 0.357
+    },
+    {
+      "fire_id": "sancheong_2025",
+      "category": "copdem_30m",
+      "path": "data_exp19/sancheong_2025/sat_cache/base_copdem30.npz",
+      "source_url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/cop-dem-glo-30",
+      "retrieved_utc": "2026-12-25T02:44:41Z",
+      "bytes": 136213,
+      "sha256": "be00ea0d1b184e78c48fc27eab947116af4745e047f64bc546c8c89ca53a89d3",
+      "is_synthetic": false,
+      "collection": "cop-dem-glo-30",
+      "shape": [
+        600,
+        650
+      ],
+      "file_bytes": 136213
+    },
+    {
+      "fire_id": "sancheong_2025",
+      "category": "l2_modis_ndii",
+      "path": "data_exp19/sancheong_2025/sat_cache/l2_modis_ndii.npz",
+      "source_url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/modis-09A1-061",
+      "retrieved_utc": "2026-12-25T02:44:44Z",
+      "bytes": 31793,
+      "sha256": "0c173e964659bc9c0ef0b140994c4a43887d102df5d223869b83759c778bd669",
+      "is_synthetic": false,
+      "collection": "modis-09A1-061",
+      "item_ids": [
+        "MOD09A1.A2025065.h28v05.061.2025074035655"
+      ],
+      "shape": [
+        67,
+        80
+      ],
+      "ndii_median": 0.0063,
+      "file_bytes": 31793
+    },
+    {
+      "fire_id": "sancheong_2025",
+      "category": "geo_l1b_gk2a_2min",
+      "path": "data_exp19/sancheong_2025/sat_cache/l1_gk2a_la_2min.npz",
+      "source_url": "https://noaa-gk2a-pds.s3.amazonaws.com/AMI/L1B/LA/202503/21/",
+      "retrieved_utc": "2026-12-25T03:09:30Z",
+      "bytes": 578776,
+      "sha256": "a54a2a6fab91e8e876fc63de37dbfc8dce2c115a940667c3b32d856bdb86c14f",
+      "is_synthetic": false,
+      "cached": false,
+      "bucket": "noaa-gk2a-pds",
+      "product": "AMI/L1B/LA",
+      "cadence_s": 120,
+      "n_scans_listed": 376,
+      "n_scans_ok": 353,
+      "patch_shape": [
+        353,
+        23,
+        25
+      ],
+      "max_t_mir_k": 367.06,
+      "file_bytes": 578776
+    },
+    {
+      "fire_id": "sancheong_2025",
+      "category": "demographics",
+      "path": "data_exp19/sancheong_2025/demographics_mapped.json",
+      "source_url": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1B04005N",
+      "retrieved_utc": "2026-12-25T03:09:30Z",
+      "bytes": 86734,
+      "sha256": "6d0f2646a0c9a07c9aabbf87bde1e20cb72f359b882e5565561bbe06a95e731c",
+      "is_synthetic": false,
+      "totals": {
+        "pop_total": 14229.98,
+        "target_pop_total": 14230.0,
+        "conservation_rel_err": 1.41e-06,
+        "elderly_65_plus": 6184.09,
+        "disability_pop": 1992.19,
+        "zero_vehicle_households": 776.26,
+        "assisted_pickup_demand_residents": 489
+      }
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "project_name": "WildfireGuardian",
   "subtitle": "Evacuation-Centered Multi-Agency Decision Framework Grounded in Environmental Mapping",
-  "last_updated": "2026-12-24 20:56 KST",
+  "last_updated": "2026-12-26 03:05 KST",
   "focus_statement": "Primary focus: mathematically certified assisted wildfire evacuation for elderly and non-driving residents, grounded in environmental mapping (geostationary satellite sensing, Korean forest stand/terrain fuel physics, and multi-biome hazard modeling).",
   "nodes": [
     {
@@ -64,6 +64,11 @@
           "label": "Exp 13 Step 0 Multi-Biome Sensor & ACS Upgrades",
           "value": "Gangneung GK-2A 280/280 (+117.6% S4 MILP) | Palisades GOES-18 21/21 | Lahaina ACS 14,027",
           "detail": "Upgraded Lahaina 2023 with Maui County ACS 2020-2024 (45/45 origins, 0.0 conservation error), Palisades 2025 with GOES-18 5-min C07/C14 (max_Tmir=411.03 K) + L2* (RH_min=5.0%), Uljin & Gangneung with 30 m Copernicus DEM + L2* + Gangneung 280/280 2-min GK-2A L1* (max_T38=373.28 K, bridging 4.5 h polar VIIRS gap); Uljin March 2022 predates noaa-gk2a-pds 202302/ archive start (0 fabricated scans)."
+        },
+        {
+          "label": "Exp 19 Himawari-9 AHI L1B & 3-Constellation Real Ingestion",
+          "value": "37/37 Real Files (G0 PASS) | Himawari-9 66/66 (400.1K, 401 det) | +7 to +597m GEO Lead",
+          "detail": "Added pure JMA HSD Band 7/14 reader (src/satellite/himawari9_ahi_reader.py) emitting exact GOES/GK-2A schema into frozen M03 with zero retuning: decoded 66/66 Himawari-9 10-min scans on pomonal_2024 (401 detections across 49 active scans bridging 9.58 h polar VIIRS blackout, rescuing Arm_B/C0 +4.3 pp S3 arrival & -82% simulated entrapment), plus GOES-18/19 on sandy_2026 (+128.8m lead), GK-2A 2-min on sancheong_2025 (+596.6m lead), and GOES-18 RadF on jasper_2024 (+465.0m lead)."
         }
       ],
       "metrics_failed_or_weak": [
@@ -123,6 +128,16 @@
           "label": "Ablation Figure 2: Factorial Heatmap",
           "path": "results_sat_ablation/figures/fig2_factorial_heatmap.png",
           "type": "figure"
+        },
+        {
+          "label": "Himawari-9 AHI L1B Pure Sensor Reader",
+          "path": "src/satellite/himawari9_ahi_reader.py",
+          "type": "code"
+        },
+        {
+          "label": "Exp 19 Real-Data Manifest (G0)",
+          "path": "results_exp19/data_manifest.json",
+          "type": "report"
         }
       ]
     },
@@ -391,6 +406,11 @@
           "label": "Exp 18 Capstone Adaptive Multi-Epoch Synthesis (C4_AMR_Graph) & 3-Regime Cartography",
           "value": "Winner C4_AMR_Graph | 0/55,514 cuts | Camp 75.2->86.2% | 21.8ms 1c | 1.43x AMR (0.0 drift) | 259/259 pytest",
           "detail": "All 4 additive factors (C1 multi-epoch backup trunk + off-trunk shelter connectors, C2 turn-legal multi-hop CC, C3 universal dual canyon gate + M03 persistence, C4 3-zone spatial AMR & exact sparse AMR-CTM) improved the Pareto frontier across 10 fires (7 unified + 3 CA PeMS 64-station) and 175 cuts (0 unsafe overestimates, max mass err 6.36e-14, 0.00e+00 AMR drift, 1.14x-2.20x CTM speedup, 21.8 ms median / 78.9 ms max 1-core). Pillar 3 classified 1,712 feasible origins across 3 biomes (21/21 stdlib min-cut certs): R-I 112 (6.54%, 59.1% Maui grassland), R-II 1,599 (93.40%, 92.9% KR pine & 95.0% CA canyons), R-III 1 (0.06%, with 1.3%-27.4% fleet spillback gap). Model outputs on reconstructed fire timing in simulated scenarios."
+        },
+        {
+          "label": "Exp 19 Global Zero-Shot 5-Biome Expansion (n=10->14, 3 Constellations)",
+          "value": "4/4 Gates PASS | 14/14 <100ms 1c | 0/100 cuts | 0.0 AMR drift | 2,804 orig / 42 certs | 266/266 pytest",
+          "detail": "Zero-retuning transfer of frozen Exp 18 C4_AMR_Graph + PASS-4 + spotting to 4 unseen real fires (sandy_2026, sancheong_2025, jasper_2024 Boreal, pomonal_2024 Dry Sclerophyll + Himawari-9): G0-G3 PASS (max mass err 6.06e-14, 0 FIFO/mono/van-entrap/unsafe-overestimate/AMR-drift violations, 0/100 cut false disconnections eliminating 50 C0 failures on Sancheong, 14/14 fires <100 ms 1-core: 16.1-36.1 ms unseen, 4.2-98.8 ms global). Merged 14-fire 5-biome atlas (2,804 feasible origins, 42/42 valid min-cut certs): R-I 6.10%, R-II 93.83%, R-III 0.07% (Jasper 18.8% R1 / 81.2% R2 with Yellowhead Hwy 16 = 90.4% cut; Pomonal 14.9% R1 / 85.1% R2). Model outputs on reconstructed fire timing in simulated scenarios."
         }
       ],
       "metrics_failed_or_weak": [
@@ -433,6 +453,11 @@
           "label": "Exp 17 Fire-Only Gating Canyon Saturation, 2-Hop Cut Residual & 24h Secondary Tail",
           "value": "Camp Arm_C -15.0 pp vs Arm_B | Uiseong 59 2-hop cuts | Uljin 10-orig 481.7m tail",
           "detail": "Arm_C's strict fire-only gate leaves Paradise parallel residential connectors locked while arterials jam before burning (-15.0 pp S3 Oracle vs Arm_B 90.2%), 1-hop severance left 59 2-hop chained cut residuals on Uiseong (vs 0 for Arm_B), coarse 2 km M03 halos triggered premature Camp S2 unlocks (774.5 veh-h, dropping to 5.0 in S3), and Uljin's static free-flow trunk missed a post-14.6h parallel secondary detour (481.7 min p95 on 10 origins while 76-79% matched at 0.0 s)."
+        },
+        {
+          "label": "Exp 19 Auth-Gated PeMS D7 (H5) & Single-Exit Jasper Zero-Shot Trade-Offs",
+          "value": "H5 BLOCKED_EXTERNAL_AUTH | Jasper M03 -3.1pp vs Arm_B | Biomes 4-5 n=1",
+          "detail": "Historical Caltrans PeMS D7 (Jan 2025 Palisades 94 stns, May 2026 Sandy 77 stns) and KEC VDS (Sancheong) require portal login/API key and failed closed without synthetic speeds (results_exp19/NEEDS.md). On single-exit jasper_2024 (N=886), C4 had 1.6 ms dual-map overhead (0.90x) and trailed Arm_B by -3.11 pp under GOES-18 M03; on sandy_2026 LOFO 0.76 M03, C4 traded -3.88 pp arrival for 53.4x lower rat-running; Sancheong Sentinel-2 T52SCE dNBR covers 623.4 ha core vs KFS 3,397 ha."
         }
       ],
       "limitations_blockers": [
@@ -689,6 +714,31 @@
           "label": "Exp 18 Capstone Technical Report",
           "path": "results_exp18/EXP18_CAPSTONE_REPORT.md",
           "type": "report"
+        },
+        {
+          "label": "Exp 19 Global Zero-Shot 5-Biome Report",
+          "path": "results_exp19/EXP19_GLOBAL_ZERO_SHOT_REPORT.md",
+          "type": "report"
+        },
+        {
+          "label": "Exp 19 14-Fire 5-Biome Summary JSON",
+          "path": "results_exp19/global_14fire_5biome_summary.json",
+          "type": "report"
+        },
+        {
+          "label": "Exp 19 Fig 1: 5-Biome Regime Shift (n=14)",
+          "path": "results_exp19/figures/fig1_5biome_regime_shift.png",
+          "type": "figure"
+        },
+        {
+          "label": "Exp 19 Fig 2: Himawari-9 Pomonal M03 Rescue",
+          "path": "results_exp19/figures/fig2_himawari9_pomonal_m03_rescue.png",
+          "type": "figure"
+        },
+        {
+          "label": "Exp 19 Fig 3: 14-Fire Arrival & 1-Core Latency",
+          "path": "results_exp19/figures/fig3_zero_shot_arrival_and_latency.png",
+          "type": "figure"
         },
         {
           "label": "Exp 18 10-Fire Ablation Summary JSON",

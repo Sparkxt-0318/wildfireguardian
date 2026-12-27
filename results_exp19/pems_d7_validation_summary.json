@@ -1,0 +1,94 @@
+{
+  "experiment": "exp19_pems_d7_real_traffic_validation",
+  "generated_utc": "2026-12-25T02:32:58Z",
+  "overall_status": "BLOCKED_REQUIRES_PEMS_PORTAL_LOGIN",
+  "hard_real_data_only_enforced": true,
+  "synthetic_traffic_generated": false,
+  "lofo_cap_scale_locked": 0.76,
+  "comparators_locked": [
+    "C4_AMR_Graph",
+    "Arm_B_Macro_Shortcuts"
+  ],
+  "needs_reference": "results_exp19/NEEDS.md",
+  "disclaimer": "All routing/CTM evaluation outputs are model outputs on reconstructed fire timing in simulated scenarios. No synthetic or approximated loop-detector speeds were generated for gated Caltrans PeMS District 7 archives.",
+  "tracks": {
+    "palisades_2025": {
+      "fire_id": "palisades_2025",
+      "display_name": "Palisades Fire 2025 (Los Angeles County, PeMS District 7)",
+      "status": "BLOCKED_REQUIRES_PEMS_PORTAL_LOGIN",
+      "fail_closed": true,
+      "synthetic_data_used": false,
+      "lofo_cap_scale_locked": 0.76,
+      "corridors_target": [
+        "SR-1",
+        "I-10",
+        "I-405"
+      ],
+      "eval_date_local": "2025-01-07",
+      "evac_dates_required": [
+        "2025-01-07",
+        "2025-01-08"
+      ],
+      "verified_d7_stations_in_ca_meta": 94,
+      "verified_d7_stations_by_fwy": {
+        "I10-E": 18,
+        "I10-W": 15,
+        "I405-N": 29,
+        "I405-S": 32
+      },
+      "note_sr1_pch": "SR-1 (PCH) through Pacific Palisades is a conventional state highway without mainline PeMS VDS loops in ca_meta.csv; I-10 and I-405 carry 85 verified District 7 mainline stations in ca_meta.csv.",
+      "required_filenames": [
+        "d07_text_station_5min_2025_01_07.txt.gz",
+        "d07_text_station_5min_2025_01_08.txt.gz",
+        "d07_text_meta_2025_01_07.txt"
+      ],
+      "expected_drop_in_dir": "results_exp19/pems_d7/raw",
+      "pems_clearinghouse_url": "https://pems.dot.ca.gov/?dnode=Clearinghouse&type=station_5min&district_id=7&submit=Submit",
+      "public_feed_checked_urls": [
+        "https://pems.dot.ca.gov/feeds/clhouse/d07/2025/01/d07_text_station_5min_2025_01_07.txt.gz",
+        "https://pems.dot.ca.gov/feeds/clhouse/d07/2025/01/d07_text_station_5min_2025_01_08.txt.gz",
+        "https://pems.dot.ca.gov/feeds/D7/Data/5min/"
+      ],
+      "public_feed_check_result": "HTTP 404 on https://pems.dot.ca.gov/feeds/clhouse/d07/ (only 2026/11 and 2026/12 exposed publicly); https://pems.dot.ca.gov/feeds/D7/Data/5min/ holds rolling current day only.",
+      "metrics": null
+    },
+    "sandy_2026": {
+      "fire_id": "sandy_2026",
+      "display_name": "Sandy Fire 2026 (Simi Valley, Ventura County, PeMS District 7)",
+      "status": "BLOCKED_REQUIRES_PEMS_PORTAL_LOGIN",
+      "fail_closed": true,
+      "synthetic_data_used": false,
+      "lofo_cap_scale_locked": 0.76,
+      "corridors_target": [
+        "SR-118"
+      ],
+      "eval_date_local": "2026-05-18",
+      "evac_dates_required": [
+        "2026-05-18",
+        "2026-05-19",
+        "2026-05-20"
+      ],
+      "verified_d7_stations_in_ca_meta": 77,
+      "verified_d7_stations_by_fwy": {
+        "SR118-E": 39,
+        "SR118-W": 38
+      },
+      "note_sr1_pch": null,
+      "required_filenames": [
+        "d07_text_station_5min_2026_05_18.txt.gz",
+        "d07_text_station_5min_2026_05_19.txt.gz",
+        "d07_text_station_5min_2026_05_20.txt.gz",
+        "d07_text_meta_2026_05_18.txt"
+      ],
+      "expected_drop_in_dir": "results_exp19/pems_d7/raw",
+      "pems_clearinghouse_url": "https://pems.dot.ca.gov/?dnode=Clearinghouse&type=station_5min&district_id=7&submit=Submit",
+      "public_feed_checked_urls": [
+        "https://pems.dot.ca.gov/feeds/clhouse/d07/2026/05/d07_text_station_5min_2026_05_18.txt.gz",
+        "https://pems.dot.ca.gov/feeds/clhouse/d07/2026/05/d07_text_station_5min_2026_05_19.txt.gz",
+        "https://pems.dot.ca.gov/feeds/clhouse/d07/2026/05/d07_text_station_5min_2026_05_20.txt.gz"
+      ],
+      "public_feed_check_result": "HTTP 404 on https://pems.dot.ca.gov/feeds/clhouse/d07/ (only 2026/11 and 2026/12 exposed publicly); https://pems.dot.ca.gov/feeds/D7/Data/5min/ holds rolling current day only.",
+      "metrics": null
+    }
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "fire_id": "sandy_2026",
+  "display_name": "Sandy Fire 2026 (Simi Valley, Ventura County, CA)",
+  "country": "US",
+  "biome": "Chaparral/Timber Foothill Canyons (CA)",
+  "constellation": "GOES-18/19 (5-min ABI-L1b-RadC)",
+  "epsg": 32611,
+  "sim_start_utc": "2026-05-18T18:00:00Z",
+  "horizon_s": 28800,
+  "n_verified_files": 10,
+  "verified_files": [
+    {
+      "fire_id": "sandy_2026",
+      "category": "osm_road_network",
+      "path": "data_exp19/sandy_2026/graph.json",
+      "source_url": "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+      "retrieved_utc": "2026-12-25T11:16:13Z",
+      "bytes": 4468117,
+      "sha256": "9732736e87ae631c6a79c4fffda4a5c704b122bcba106f1c8263d2f78d8bdad8",
+      "is_synthetic": false,
+      "n_nodes": 7085,
+      "n_edges": 14793,
+      "cached": true
+    },
+    {
+      "fire_id": "sandy_2026",
+      "category": "viirs_375m",
+      "path": "data_exp19/sandy_2026/viirs_375m.json",
+      "source_url": "https://noaa-nesdis-n20-pds.s3.amazonaws.com/VIIRS_EFIRE_VIIRSI_EDR/2026/05/18/",
+      "retrieved_utc": "2026-12-25T11:16:13Z",
+      "bytes": 12732,
+      "sha256": "ae3f4f2aee9f7b7d511ee20fb57317e5e909623624564790b15ff99b5b3d92b2",
+      "is_synthetic": false,
+      "n_detections": 48
+    },
+    {
+      "fire_id": "sandy_2026",
+      "category": "fire_perimeter",
+      "path": "data_exp19/sandy_2026/perimeter.geojson",
+      "source_url": "https://services1.arcgis.com/jUJYIo9tSA7EHvfZ/arcgis/rest/services/CA_Perimeters_NIFC_FIRIS_public_view/FeatureServer/0/query?where=UPPER%28incident_name%29%3D%27SANDY%27&geometry=-118.90%2C34.15%2C-118.55%2C34.35&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=%2A&outSR=4326&f=geojson",
+      "retrieved_utc": "2026-12-25T11:16:13Z",
+      "bytes": 359518,
+      "sha256": "6f111a216b2e776f0f89245373c66688a84093162776a8c9fbc34c947e96ed44",
+      "is_synthetic": false,
+      "n_features": 8,
+      "max_area_acres": 2182.79
+    },
+    {
+      "fire_id": "sandy_2026",
+      "category": "era5_hourly_center",
+      "path": "data_exp19/sandy_2026/era5_hourly.json",
+      "source_url": "https://archive-api.open-meteo.com/v1/archive",
+      "retrieved_utc": "2026-12-25T11:16:13Z",
+      "bytes": 4368,
+      "sha256": "a4d85e983e56a4c1f56a5f119dd0a5c64f99dde13307b4e98691413e56564a31",
+      "is_synthetic": false
+    },
+    {
+      "fire_id": "sandy_2026",
+      "category": "l2_era5_hourly_grid",
+      "path": "data_exp19/sandy_2026/sat_cache/l2_era5_hourly.npz",
+      "source_url": "https://archive-api.open-meteo.com/v1/archive",
+      "retrieved_utc": "2026-12-25T11:16:13Z",
+      "bytes": 8440,
+      "sha256": "f31cf8d18e45f616e3baebc691a5345dfd696fd0f4e62eaffba8ed96cb04ec01",
+      "is_synthetic": false,
+      "cached": true,
+      "file_bytes": 8440
+    },
+    {
+      "fire_id": "sandy_2026",
+      "category": "copdem_30m",
+      "path": "data_exp19/sandy_2026/sat_cache/base_copdem30.npz",
+      "source_url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/cop-dem-glo-30",
+      "retrieved_utc": "2026-12-25T11:16:13Z",
+      "bytes": 1167125,
+      "sha256": "63247a7eec19208dbd4338e2cc2c04a93e42b7e1f722111d0ca98c1abdcf9eb0",
+      "is_synthetic": false,
+      "cached": true,
+      "file_bytes": 1167125
+    },
+    {
+      "fire_id": "sandy_2026",
+      "category": "l2_modis_ndii",
+      "path": "data_exp19/sandy_2026/sat_cache/l2_modis_ndii.npz",
+      "source_url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/modis-09A1-061",
+      "retrieved_utc": "2026-12-25T11:16:13Z",
+      "bytes": 15150,
+      "sha256": "b5c3412a2198f09fd8f698c7e6f5d37fdd0319ebe3afab8a035a85644d9fb990",
+      "is_synthetic": false,
+      "cached": true,
+      "file_bytes": 15150
+    },
+    {
+      "fire_id": "sandy_2026",
+      "category": "geo_l1b_g18",
+      "path": "data_exp19/sandy_2026/sat_cache/l1_goes18_radc_5min.npz",
+      "source_url": "https://noaa-goes18.s3.amazonaws.com/ABI-L1b-RadC/",
+      "retrieved_utc": "2026-12-25T11:16:13Z",
+      "bytes": 170188,
+      "sha256": "c947c92d6b7e6cca6fb69ec43bbbb033c38ac1c68bf8bbc5dbfce3aed47ba114",
+      "is_synthetic": false,
+      "cached": true,
+      "n_scans_ok": 114,
+      "max_t_mir_k": 394.06
+    },
+    {
+      "fire_id": "sandy_2026",
+      "category": "geo_l1b_g19",
+      "path": "data_exp19/sandy_2026/sat_cache/l1_goes19_radc_5min.npz",
+      "source_url": "https://noaa-goes19.s3.amazonaws.com/ABI-L1b-RadC/",
+      "retrieved_utc": "2026-12-25T11:16:13Z",
+      "bytes": 168509,
+      "sha256": "65674004c8a8d76faed4222e9ba9cb463b9a662b76a9c71ff108b0e4614529e4",
+      "is_synthetic": false,
+      "cached": true,
+      "n_scans_ok": 114,
+      "max_t_mir_k": 386.13
+    },
+    {
+      "fire_id": "sandy_2026",
+      "category": "demographics",
+      "path": "data_exp19/sandy_2026/demographics_mapped.json",
+      "source_url": "https://api.censusreporter.org/1.0/data/show/latest",
+      "retrieved_utc": "2026-12-25T11:18:08Z",
+      "bytes": 81338,
+      "sha256": "c4864a5b9463622092081ec05d4333c5a7529a1f8147210a0674ddf862c4623a",
+      "is_synthetic": false,
+      "totals": {
+        "pop_total": 150332.0,
+        "elderly_65_plus": 26156.0,
+        "disability_pop": 16900.0,
+        "zero_vehicle_households": 1355.0,
+        "occupied_households": 52863.0,
+        "decennial_pop100": 151831,
+        "assisted_pickup_demand_residents": 2294,
+        "tract_sum_pop_total": 150332.0,
+        "conservation_rel_err": 0.0
+      }
+    }
+  ]
+}

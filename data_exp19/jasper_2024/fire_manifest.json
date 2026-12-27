@@ -1,0 +1,134 @@
+{
+  "fire_id": "jasper_2024",
+  "display_name": "Jasper Wildfire Complex 2024 (Jasper NP, Alberta, CA)",
+  "country": "CA",
+  "biome": "Boreal / Subalpine Montane Conifer (CA)",
+  "constellation": "GOES-18 (10-min ABI-L1b-RadF)",
+  "epsg": 32611,
+  "sim_start_utc": "2024-07-23T02:00:00Z",
+  "horizon_s": 43200,
+  "n_verified_files": 9,
+  "verified_files": [
+    {
+      "fire_id": "jasper_2024",
+      "category": "osm_road_network",
+      "path": "data_exp19/jasper_2024/graph.json",
+      "source_url": "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+      "retrieved_utc": "2026-12-25T03:00:07Z",
+      "bytes": 568554,
+      "sha256": "0f41260e44d72efab3395ecd5006d29c66360f53ae9b205de4be58fcbd98917c",
+      "is_synthetic": false,
+      "n_nodes": 886,
+      "n_edges": 1806,
+      "cached": true
+    },
+    {
+      "fire_id": "jasper_2024",
+      "category": "viirs_375m",
+      "path": "data_exp19/jasper_2024/viirs_375m.json",
+      "source_url": "https://noaa-nesdis-n20-pds.s3.amazonaws.com/VIIRS_EFIRE_VIIRSI_EDR/2024/07/23/",
+      "retrieved_utc": "2026-12-25T03:00:07Z",
+      "bytes": 505302,
+      "sha256": "6c0a50b8f6b4fde985fb17327c83c7a715929c02d2509e15b51d3718abfc7b1b",
+      "is_synthetic": false,
+      "n_detections": 1926
+    },
+    {
+      "fire_id": "jasper_2024",
+      "category": "fire_perimeter",
+      "path": "data_exp19/jasper_2024/perimeter.geojson",
+      "source_url": "https://services9.arcgis.com/6EuFgO4fLTqfNOhu/arcgis/rest/services/NBAC_2024_3/FeatureServer/0/query?where=GID%3D%272024_451%27&outFields=%2A&outSR=4326&maxAllowableOffset=0.0001&f=geojson",
+      "retrieved_utc": "2026-12-25T03:00:07Z",
+      "bytes": 174356,
+      "sha256": "7c876517793113b68d99ee1854d2300a2b06f4adb8e13fc302c0fc16cb14ce80",
+      "is_synthetic": false,
+      "n_features": 1,
+      "area_ha": 31644.6
+    },
+    {
+      "fire_id": "jasper_2024",
+      "category": "era5_hourly_center",
+      "path": "data_exp19/jasper_2024/era5_hourly.json",
+      "source_url": "https://archive-api.open-meteo.com/v1/archive",
+      "retrieved_utc": "2026-12-25T03:00:07Z",
+      "bytes": 4408,
+      "sha256": "ade2c6d093408d2f8dd4abd46ef916ade5a49a801c2c9c2dac8a121fc4433dd3",
+      "is_synthetic": false
+    },
+    {
+      "fire_id": "jasper_2024",
+      "category": "l2_era5_hourly_grid",
+      "path": "data_exp19/jasper_2024/sat_cache/l2_era5_hourly.npz",
+      "source_url": "https://archive-api.open-meteo.com/v1/archive",
+      "retrieved_utc": "2026-12-25T03:00:07Z",
+      "bytes": 9255,
+      "sha256": "973a2e054ece20eaac1ba1dd1036d287ac105b0c385154663933c9fc5e7e38bb",
+      "is_synthetic": false,
+      "cached": true,
+      "file_bytes": 9255
+    },
+    {
+      "fire_id": "jasper_2024",
+      "category": "copdem_30m",
+      "path": "data_exp19/jasper_2024/sat_cache/base_copdem30.npz",
+      "source_url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/cop-dem-glo-30",
+      "retrieved_utc": "2026-12-25T03:00:07Z",
+      "bytes": 237407,
+      "sha256": "afccf985a0c9274ef80c468bd2682ee559a4d3f54dd09eb63342d9f62d1229e2",
+      "is_synthetic": false,
+      "cached": true,
+      "file_bytes": 237407
+    },
+    {
+      "fire_id": "jasper_2024",
+      "category": "l2_modis_ndii",
+      "path": "data_exp19/jasper_2024/sat_cache/l2_modis_ndii.npz",
+      "source_url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/modis-09A1-061",
+      "retrieved_utc": "2026-12-25T03:00:07Z",
+      "bytes": 151634,
+      "sha256": "acc3a3f8bace228f6ffb6dcc1059e84114f4cbcd1a15bbd47bf3e7d3d9785b73",
+      "is_synthetic": false,
+      "cached": true,
+      "file_bytes": 151634
+    },
+    {
+      "fire_id": "jasper_2024",
+      "category": "geo_l1b_goes18_radf",
+      "path": "data_exp19/jasper_2024/sat_cache/l1_goes18_radf_10min.npz",
+      "source_url": "https://noaa-goes18.s3.amazonaws.com/ABI-L1b-RadF/",
+      "retrieved_utc": "2026-12-25T03:08:57Z",
+      "bytes": 302391,
+      "sha256": "84fc35b888897c071dda2d3ae43d3850d662af889ce35c522c5f5bb71e124e39",
+      "is_synthetic": false,
+      "cached": false,
+      "gcs_mirror": "https://storage.googleapis.com/gcp-public-data-goes-18/ABI-L1b-RadF/",
+      "n_scans_listed": 90,
+      "n_scans_ok": 90,
+      "patch_shape": [
+        90,
+        28,
+        36
+      ],
+      "max_t_mir_k": 411.03
+    },
+    {
+      "fire_id": "jasper_2024",
+      "category": "demographics",
+      "path": "data_exp19/jasper_2024/demographics_mapped.json",
+      "source_url": "https://www.jasper-alberta.ca/p/after-action-review",
+      "retrieved_utc": "2026-12-25T03:08:57Z",
+      "bytes": 44404,
+      "sha256": "caab0175ecc64e7ce86258fb72cb09e3d8f2ac5e16ddc53b0ca24d629a2ed031",
+      "is_synthetic": false,
+      "totals": {
+        "pop_total": 24999.95,
+        "target_pop_total": 25000.0,
+        "conservation_rel_err": 2e-06,
+        "elderly_65_plus": 3358.99,
+        "disability_pop": 1999.97,
+        "zero_vehicle_households": 480.82,
+        "assisted_pickup_demand_residents": 368
+      }
+    }
+  ]
+}

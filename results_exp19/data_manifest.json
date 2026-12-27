@@ -1,0 +1,1112 @@
+{
+  "schema_version": "exp19.real_data_manifest.v1",
+  "generated_utc": "2026-12-25T11:18:09Z",
+  "real_data_only_enforced": true,
+  "synthetic_generators_invoked": 0,
+  "fire11_selection": "sandy_2026 (verified 8 timed CAL FIRE/FIRIS heat perimeters + GOES-18/19 + VIIRS 375m + ACS 2024)",
+  "blocked_gated_tracks": [
+    "palisades_2025_pems_d7 (Caltrans PeMS D7 Jan 7-8 2025 requires portal login; logged in results_exp19/NEEDS.md)",
+    "sandy_2026_pems_d7 (Caltrans PeMS D7 May 18-20 2026 requires portal login; logged in results_exp19/NEEDS.md)",
+    "sancheong_2025_kec_vds (KEC historical VDS requires EX_API_KEY; logged in results_exp19/NEEDS.md)"
+  ],
+  "n_fires_ingested": 4,
+  "n_total_verified_files": 37,
+  "fires": {
+    "sandy_2026": {
+      "fire_id": "sandy_2026",
+      "display_name": "Sandy Fire 2026 (Simi Valley, Ventura County, CA)",
+      "country": "US",
+      "biome": "Chaparral/Timber Foothill Canyons (CA)",
+      "constellation": "GOES-18/19 (5-min ABI-L1b-RadC)",
+      "epsg": 32611,
+      "sim_start_utc": "2026-05-18T18:00:00Z",
+      "horizon_s": 28800,
+      "n_verified_files": 10,
+      "verified_files": [
+        {
+          "fire_id": "sandy_2026",
+          "category": "osm_road_network",
+          "path": "data_exp19/sandy_2026/graph.json",
+          "source_url": "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+          "retrieved_utc": "2026-12-25T11:16:13Z",
+          "bytes": 4468117,
+          "sha256": "9732736e87ae631c6a79c4fffda4a5c704b122bcba106f1c8263d2f78d8bdad8",
+          "is_synthetic": false,
+          "n_nodes": 7085,
+          "n_edges": 14793,
+          "cached": true
+        },
+        {
+          "fire_id": "sandy_2026",
+          "category": "viirs_375m",
+          "path": "data_exp19/sandy_2026/viirs_375m.json",
+          "source_url": "https://noaa-nesdis-n20-pds.s3.amazonaws.com/VIIRS_EFIRE_VIIRSI_EDR/2026/05/18/",
+          "retrieved_utc": "2026-12-25T11:16:13Z",
+          "bytes": 12732,
+          "sha256": "ae3f4f2aee9f7b7d511ee20fb57317e5e909623624564790b15ff99b5b3d92b2",
+          "is_synthetic": false,
+          "n_detections": 48
+        },
+        {
+          "fire_id": "sandy_2026",
+          "category": "fire_perimeter",
+          "path": "data_exp19/sandy_2026/perimeter.geojson",
+          "source_url": "https://services1.arcgis.com/jUJYIo9tSA7EHvfZ/arcgis/rest/services/CA_Perimeters_NIFC_FIRIS_public_view/FeatureServer/0/query?where=UPPER%28incident_name%29%3D%27SANDY%27&geometry=-118.90%2C34.15%2C-118.55%2C34.35&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=%2A&outSR=4326&f=geojson",
+          "retrieved_utc": "2026-12-25T11:16:13Z",
+          "bytes": 359518,
+          "sha256": "6f111a216b2e776f0f89245373c66688a84093162776a8c9fbc34c947e96ed44",
+          "is_synthetic": false,
+          "n_features": 8,
+          "max_area_acres": 2182.79
+        },
+        {
+          "fire_id": "sandy_2026",
+          "category": "era5_hourly_center",
+          "path": "data_exp19/sandy_2026/era5_hourly.json",
+          "source_url": "https://archive-api.open-meteo.com/v1/archive",
+          "retrieved_utc": "2026-12-25T11:16:13Z",
+          "bytes": 4368,
+          "sha256": "a4d85e983e56a4c1f56a5f119dd0a5c64f99dde13307b4e98691413e56564a31",
+          "is_synthetic": false
+        },
+        {
+          "fire_id": "sandy_2026",
+          "category": "l2_era5_hourly_grid",
+          "path": "data_exp19/sandy_2026/sat_cache/l2_era5_hourly.npz",
+          "source_url": "https://archive-api.open-meteo.com/v1/archive",
+          "retrieved_utc": "2026-12-25T11:16:13Z",
+          "bytes": 8440,
+          "sha256": "f31cf8d18e45f616e3baebc691a5345dfd696fd0f4e62eaffba8ed96cb04ec01",
+          "is_synthetic": false,
+          "cached": true,
+          "file_bytes": 8440
+        },
+        {
+          "fire_id": "sandy_2026",
+          "category": "copdem_30m",
+          "path": "data_exp19/sandy_2026/sat_cache/base_copdem30.npz",
+          "source_url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/cop-dem-glo-30",
+          "retrieved_utc": "2026-12-25T11:16:13Z",
+          "bytes": 1167125,
+          "sha256": "63247a7eec19208dbd4338e2cc2c04a93e42b7e1f722111d0ca98c1abdcf9eb0",
+          "is_synthetic": false,
+          "cached": true,
+          "file_bytes": 1167125
+        },
+        {
+          "fire_id": "sandy_2026",
+          "category": "l2_modis_ndii",
+          "path": "data_exp19/sandy_2026/sat_cache/l2_modis_ndii.npz",
+          "source_url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/modis-09A1-061",
+          "retrieved_utc": "2026-12-25T11:16:13Z",
+          "bytes": 15150,
+          "sha256": "b5c3412a2198f09fd8f698c7e6f5d37fdd0319ebe3afab8a035a85644d9fb990",
+          "is_synthetic": false,
+          "cached": true,
+          "file_bytes": 15150
+        },
+        {
+          "fire_id": "sandy_2026",
+          "category": "geo_l1b_g18",
+          "path": "data_exp19/sandy_2026/sat_cache/l1_goes18_radc_5min.npz",
+          "source_url": "https://noaa-goes18.s3.amazonaws.com/ABI-L1b-RadC/",
+          "retrieved_utc": "2026-12-25T11:16:13Z",
+          "bytes": 170188,
+          "sha256": "c947c92d6b7e6cca6fb69ec43bbbb033c38ac1c68bf8bbc5dbfce3aed47ba114",
+          "is_synthetic": false,
+          "cached": true,
+          "n_scans_ok": 114,
+          "max_t_mir_k": 394.06
+        },
+        {
+          "fire_id": "sandy_2026",
+          "category": "geo_l1b_g19",
+          "path": "data_exp19/sandy_2026/sat_cache/l1_goes19_radc_5min.npz",
+          "source_url": "https://noaa-goes19.s3.amazonaws.com/ABI-L1b-RadC/",
+          "retrieved_utc": "2026-12-25T11:16:13Z",
+          "bytes": 168509,
+          "sha256": "65674004c8a8d76faed4222e9ba9cb463b9a662b76a9c71ff108b0e4614529e4",
+          "is_synthetic": false,
+          "cached": true,
+          "n_scans_ok": 114,
+          "max_t_mir_k": 386.13
+        },
+        {
+          "fire_id": "sandy_2026",
+          "category": "demographics",
+          "path": "data_exp19/sandy_2026/demographics_mapped.json",
+          "source_url": "https://api.censusreporter.org/1.0/data/show/latest",
+          "retrieved_utc": "2026-12-25T11:18:08Z",
+          "bytes": 81338,
+          "sha256": "c4864a5b9463622092081ec05d4333c5a7529a1f8147210a0674ddf862c4623a",
+          "is_synthetic": false,
+          "totals": {
+            "pop_total": 150332.0,
+            "elderly_65_plus": 26156.0,
+            "disability_pop": 16900.0,
+            "zero_vehicle_households": 1355.0,
+            "occupied_households": 52863.0,
+            "decennial_pop100": 151831,
+            "assisted_pickup_demand_residents": 2294,
+            "tract_sum_pop_total": 150332.0,
+            "conservation_rel_err": 0.0
+          }
+        }
+      ]
+    },
+    "sancheong_2025": {
+      "fire_id": "sancheong_2025",
+      "display_name": "Sancheong-Hadong / Jirisan Fire 2025 (Gyeongnam, KR)",
+      "country": "KR",
+      "biome": "Temperate Mountain Pine (KR)",
+      "constellation": "GK-2A (2-min AMI-L1B-LA)",
+      "epsg": 5179,
+      "sim_start_utc": "2025-03-21T06:30:00Z",
+      "horizon_s": 43200,
+      "n_verified_files": 9,
+      "verified_files": [
+        {
+          "fire_id": "sancheong_2025",
+          "category": "osm_road_network",
+          "path": "data_exp19/sancheong_2025/graph.json",
+          "source_url": "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+          "retrieved_utc": "2026-12-25T02:43:20Z",
+          "bytes": 2874199,
+          "sha256": "e61cff5ae3145278bb5fb8aff8e6564e100cc7c947ab78424e7e4d886c73f200",
+          "is_synthetic": false,
+          "n_nodes": 4569,
+          "n_edges": 9510,
+          "cached": true
+        },
+        {
+          "fire_id": "sancheong_2025",
+          "category": "viirs_375m",
+          "path": "data_exp19/sancheong_2025/viirs_375m.json",
+          "source_url": "https://firms.modaps.eosdis.nasa.gov/data/country/viirs-jpss1/2025/viirs-jpss1_2025_Republic_of_Korea.csv",
+          "retrieved_utc": "2026-12-25T02:43:20Z",
+          "bytes": 49058,
+          "sha256": "c7364f8fcf616716a85091b74bfd9f984746b7a98e1ed58f585603812c17d48b",
+          "is_synthetic": false,
+          "n_detections": 347
+        },
+        {
+          "fire_id": "sancheong_2025",
+          "category": "fire_perimeter",
+          "path": "data_exp19/sancheong_2025/perimeter.geojson",
+          "source_url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/sentinel-2-l2a",
+          "retrieved_utc": "2026-12-25T02:43:20Z",
+          "bytes": 98380,
+          "sha256": "0a329163129b9bdac056ed78b90efdf889099988328eca6e3296f0b9d539b006",
+          "is_synthetic": false,
+          "n_features": 1,
+          "area_ha": 623.38
+        },
+        {
+          "fire_id": "sancheong_2025",
+          "category": "era5_hourly_center",
+          "path": "data_exp19/sancheong_2025/era5_hourly.json",
+          "source_url": "https://archive-api.open-meteo.com/v1/archive",
+          "retrieved_utc": "2026-12-25T02:43:20Z",
+          "bytes": 6327,
+          "sha256": "4efd8bc7c8630d7bb0b0192218e7cfc12f956840bdec15945563f60ae214acc3",
+          "is_synthetic": false
+        },
+        {
+          "fire_id": "sancheong_2025",
+          "category": "l2_era5_hourly_grid",
+          "path": "data_exp19/sancheong_2025/sat_cache/l2_era5_hourly.npz",
+          "source_url": "https://archive-api.open-meteo.com/v1/archive",
+          "retrieved_utc": "2026-12-25T02:44:34Z",
+          "bytes": 12519,
+          "sha256": "a09b09b305c03bad1667b639f49a5763c7aed7762e5badaea8bf9b1506d947c0",
+          "is_synthetic": false,
+          "cached": false,
+          "grid_shape": [
+            3,
+            3,
+            144
+          ],
+          "rh_min_pct": 18.0,
+          "sm_median": 0.357
+        },
+        {
+          "fire_id": "sancheong_2025",
+          "category": "copdem_30m",
+          "path": "data_exp19/sancheong_2025/sat_cache/base_copdem30.npz",
+          "source_url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/cop-dem-glo-30",
+          "retrieved_utc": "2026-12-25T02:44:41Z",
+          "bytes": 136213,
+          "sha256": "be00ea0d1b184e78c48fc27eab947116af4745e047f64bc546c8c89ca53a89d3",
+          "is_synthetic": false,
+          "collection": "cop-dem-glo-30",
+          "shape": [
+            600,
+            650
+          ],
+          "file_bytes": 136213
+        },
+        {
+          "fire_id": "sancheong_2025",
+          "category": "l2_modis_ndii",
+          "path": "data_exp19/sancheong_2025/sat_cache/l2_modis_ndii.npz",
+          "source_url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/modis-09A1-061",
+          "retrieved_utc": "2026-12-25T02:44:44Z",
+          "bytes": 31793,
+          "sha256": "0c173e964659bc9c0ef0b140994c4a43887d102df5d223869b83759c778bd669",
+          "is_synthetic": false,
+          "collection": "modis-09A1-061",
+          "item_ids": [
+            "MOD09A1.A2025065.h28v05.061.2025074035655"
+          ],
+          "shape": [
+            67,
+            80
+          ],
+          "ndii_median": 0.0063,
+          "file_bytes": 31793
+        },
+        {
+          "fire_id": "sancheong_2025",
+          "category": "geo_l1b_gk2a_2min",
+          "path": "data_exp19/sancheong_2025/sat_cache/l1_gk2a_la_2min.npz",
+          "source_url": "https://noaa-gk2a-pds.s3.amazonaws.com/AMI/L1B/LA/202503/21/",
+          "retrieved_utc": "2026-12-25T03:09:30Z",
+          "bytes": 578776,
+          "sha256": "a54a2a6fab91e8e876fc63de37dbfc8dce2c115a940667c3b32d856bdb86c14f",
+          "is_synthetic": false,
+          "cached": false,
+          "bucket": "noaa-gk2a-pds",
+          "product": "AMI/L1B/LA",
+          "cadence_s": 120,
+          "n_scans_listed": 376,
+          "n_scans_ok": 353,
+          "patch_shape": [
+            353,
+            23,
+            25
+          ],
+          "max_t_mir_k": 367.06,
+          "file_bytes": 578776
+        },
+        {
+          "fire_id": "sancheong_2025",
+          "category": "demographics",
+          "path": "data_exp19/sancheong_2025/demographics_mapped.json",
+          "source_url": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1B04005N",
+          "retrieved_utc": "2026-12-25T03:09:30Z",
+          "bytes": 86734,
+          "sha256": "6d0f2646a0c9a07c9aabbf87bde1e20cb72f359b882e5565561bbe06a95e731c",
+          "is_synthetic": false,
+          "totals": {
+            "pop_total": 14229.98,
+            "target_pop_total": 14230.0,
+            "conservation_rel_err": 1.41e-06,
+            "elderly_65_plus": 6184.09,
+            "disability_pop": 1992.19,
+            "zero_vehicle_households": 776.26,
+            "assisted_pickup_demand_residents": 489
+          }
+        }
+      ]
+    },
+    "jasper_2024": {
+      "fire_id": "jasper_2024",
+      "display_name": "Jasper Wildfire Complex 2024 (Jasper NP, Alberta, CA)",
+      "country": "CA",
+      "biome": "Boreal / Subalpine Montane Conifer (CA)",
+      "constellation": "GOES-18 (10-min ABI-L1b-RadF)",
+      "epsg": 32611,
+      "sim_start_utc": "2024-07-23T02:00:00Z",
+      "horizon_s": 43200,
+      "n_verified_files": 9,
+      "verified_files": [
+        {
+          "fire_id": "jasper_2024",
+          "category": "osm_road_network",
+          "path": "data_exp19/jasper_2024/graph.json",
+          "source_url": "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+          "retrieved_utc": "2026-12-25T03:00:07Z",
+          "bytes": 568554,
+          "sha256": "0f41260e44d72efab3395ecd5006d29c66360f53ae9b205de4be58fcbd98917c",
+          "is_synthetic": false,
+          "n_nodes": 886,
+          "n_edges": 1806,
+          "cached": true
+        },
+        {
+          "fire_id": "jasper_2024",
+          "category": "viirs_375m",
+          "path": "data_exp19/jasper_2024/viirs_375m.json",
+          "source_url": "https://noaa-nesdis-n20-pds.s3.amazonaws.com/VIIRS_EFIRE_VIIRSI_EDR/2024/07/23/",
+          "retrieved_utc": "2026-12-25T03:00:07Z",
+          "bytes": 505302,
+          "sha256": "6c0a50b8f6b4fde985fb17327c83c7a715929c02d2509e15b51d3718abfc7b1b",
+          "is_synthetic": false,
+          "n_detections": 1926
+        },
+        {
+          "fire_id": "jasper_2024",
+          "category": "fire_perimeter",
+          "path": "data_exp19/jasper_2024/perimeter.geojson",
+          "source_url": "https://services9.arcgis.com/6EuFgO4fLTqfNOhu/arcgis/rest/services/NBAC_2024_3/FeatureServer/0/query?where=GID%3D%272024_451%27&outFields=%2A&outSR=4326&maxAllowableOffset=0.0001&f=geojson",
+          "retrieved_utc": "2026-12-25T03:00:07Z",
+          "bytes": 174356,
+          "sha256": "7c876517793113b68d99ee1854d2300a2b06f4adb8e13fc302c0fc16cb14ce80",
+          "is_synthetic": false,
+          "n_features": 1,
+          "area_ha": 31644.6
+        },
+        {
+          "fire_id": "jasper_2024",
+          "category": "era5_hourly_center",
+          "path": "data_exp19/jasper_2024/era5_hourly.json",
+          "source_url": "https://archive-api.open-meteo.com/v1/archive",
+          "retrieved_utc": "2026-12-25T03:00:07Z",
+          "bytes": 4408,
+          "sha256": "ade2c6d093408d2f8dd4abd46ef916ade5a49a801c2c9c2dac8a121fc4433dd3",
+          "is_synthetic": false
+        },
+        {
+          "fire_id": "jasper_2024",
+          "category": "l2_era5_hourly_grid",
+          "path": "data_exp19/jasper_2024/sat_cache/l2_era5_hourly.npz",
+          "source_url": "https://archive-api.open-meteo.com/v1/archive",
+          "retrieved_utc": "2026-12-25T03:00:07Z",
+          "bytes": 9255,
+          "sha256": "973a2e054ece20eaac1ba1dd1036d287ac105b0c385154663933c9fc5e7e38bb",
+          "is_synthetic": false,
+          "cached": true,
+          "file_bytes": 9255
+        },
+        {
+          "fire_id": "jasper_2024",
+          "category": "copdem_30m",
+          "path": "data_exp19/jasper_2024/sat_cache/base_copdem30.npz",
+          "source_url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/cop-dem-glo-30",
+          "retrieved_utc": "2026-12-25T03:00:07Z",
+          "bytes": 237407,
+          "sha256": "afccf985a0c9274ef80c468bd2682ee559a4d3f54dd09eb63342d9f62d1229e2",
+          "is_synthetic": false,
+          "cached": true,
+          "file_bytes": 237407
+        },
+        {
+          "fire_id": "jasper_2024",
+          "category": "l2_modis_ndii",
+          "path": "data_exp19/jasper_2024/sat_cache/l2_modis_ndii.npz",
+          "source_url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/modis-09A1-061",
+          "retrieved_utc": "2026-12-25T03:00:07Z",
+          "bytes": 151634,
+          "sha256": "acc3a3f8bace228f6ffb6dcc1059e84114f4cbcd1a15bbd47bf3e7d3d9785b73",
+          "is_synthetic": false,
+          "cached": true,
+          "file_bytes": 151634
+        },
+        {
+          "fire_id": "jasper_2024",
+          "category": "geo_l1b_goes18_radf",
+          "path": "data_exp19/jasper_2024/sat_cache/l1_goes18_radf_10min.npz",
+          "source_url": "https://noaa-goes18.s3.amazonaws.com/ABI-L1b-RadF/",
+          "retrieved_utc": "2026-12-25T03:08:57Z",
+          "bytes": 302391,
+          "sha256": "84fc35b888897c071dda2d3ae43d3850d662af889ce35c522c5f5bb71e124e39",
+          "is_synthetic": false,
+          "cached": false,
+          "gcs_mirror": "https://storage.googleapis.com/gcp-public-data-goes-18/ABI-L1b-RadF/",
+          "n_scans_listed": 90,
+          "n_scans_ok": 90,
+          "patch_shape": [
+            90,
+            28,
+            36
+          ],
+          "max_t_mir_k": 411.03
+        },
+        {
+          "fire_id": "jasper_2024",
+          "category": "demographics",
+          "path": "data_exp19/jasper_2024/demographics_mapped.json",
+          "source_url": "https://www.jasper-alberta.ca/p/after-action-review",
+          "retrieved_utc": "2026-12-25T03:08:57Z",
+          "bytes": 44404,
+          "sha256": "caab0175ecc64e7ce86258fb72cb09e3d8f2ac5e16ddc53b0ca24d629a2ed031",
+          "is_synthetic": false,
+          "totals": {
+            "pop_total": 24999.95,
+            "target_pop_total": 25000.0,
+            "conservation_rel_err": 2e-06,
+            "elderly_65_plus": 3358.99,
+            "disability_pop": 1999.97,
+            "zero_vehicle_households": 480.82,
+            "assisted_pickup_demand_residents": 368
+          }
+        }
+      ]
+    },
+    "pomonal_2024": {
+      "fire_id": "pomonal_2024",
+      "display_name": "Pomonal / Bellfield Bushfire 2024 (Grampians, Victoria, AU)",
+      "country": "AU",
+      "biome": "Dry Sclerophyll Eucalypt Woodland (AU)",
+      "constellation": "Himawari-9 (10-min AHI-L1b-FLDK)",
+      "epsg": 32754,
+      "sim_start_utc": "2024-02-13T02:00:00Z",
+      "horizon_s": 36000,
+      "n_verified_files": 9,
+      "verified_files": [
+        {
+          "fire_id": "pomonal_2024",
+          "category": "osm_road_network",
+          "path": "data_exp19/pomonal_2024/graph.json",
+          "source_url": "https://overpass-api.de/api/interpreter",
+          "retrieved_utc": "2026-12-25T02:56:18Z",
+          "bytes": 2798643,
+          "sha256": "822cd398828ce0b09824fa9965fd9485fcb5845500e628f8a95c4f10be01c0eb",
+          "is_synthetic": false,
+          "n_nodes": 4095,
+          "n_edges": 8704,
+          "cached": true
+        },
+        {
+          "fire_id": "pomonal_2024",
+          "category": "viirs_375m",
+          "path": "data_exp19/pomonal_2024/viirs_375m.json",
+          "source_url": "https://hotspots.dea.ga.gov.au/geoserver/public/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=public%3Ahotspots&cql_filter=start_dt+%3E%3D+%272024-02-12T18%3A00%3A00Z%27+AND+start_dt+%3C%3D+%272024-02-14T18%3A00%3A00Z%27+AND+sensor%3D%27VIIRS%27+AND+BBOX%28location%2C+142.4%2C+-37.3%2C+142.75%2C+-37.05%2C+%27EPSG%3A4326%27%29&outputFormat=application%2Fjson&count=2000",
+          "retrieved_utc": "2026-12-25T02:56:18Z",
+          "bytes": 15916,
+          "sha256": "e28c41a249676b393902da9c316693ba7ffabbf37adde75a62c6265eef9a4e74",
+          "is_synthetic": false,
+          "n_detections": 109
+        },
+        {
+          "fire_id": "pomonal_2024",
+          "category": "fire_perimeter",
+          "path": "data_exp19/pomonal_2024/perimeter.geojson",
+          "source_url": "https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=open-data-platform%3Afire_history&cql_filter=firekey%3D%27W202413021%27&srsName=EPSG%3A4326&outputFormat=application%2Fjson",
+          "retrieved_utc": "2026-12-25T02:56:18Z",
+          "bytes": 130336,
+          "sha256": "d33f200cd96e91846ac9a4897b95b6b3623601e19d7c656383186472affeb79b",
+          "is_synthetic": false,
+          "n_features": 2,
+          "area_ha": 2221.95
+        },
+        {
+          "fire_id": "pomonal_2024",
+          "category": "era5_hourly_center",
+          "path": "data_exp19/pomonal_2024/era5_hourly.json",
+          "source_url": "https://archive-api.open-meteo.com/v1/archive",
+          "retrieved_utc": "2026-12-25T02:56:18Z",
+          "bytes": 4393,
+          "sha256": "b3852b23d64d49a97168374c135e351c554588040778b07e4eddb22f08508ec3",
+          "is_synthetic": false
+        },
+        {
+          "fire_id": "pomonal_2024",
+          "category": "l2_era5_hourly_grid",
+          "path": "data_exp19/pomonal_2024/sat_cache/l2_era5_hourly.npz",
+          "source_url": "https://archive-api.open-meteo.com/v1/archive",
+          "retrieved_utc": "2026-12-25T02:56:18Z",
+          "bytes": 8791,
+          "sha256": "03dc39861b78d150915c5109276e7f2986af245007a6b315abf089bb1a822a35",
+          "is_synthetic": false,
+          "cached": true,
+          "file_bytes": 8791
+        },
+        {
+          "fire_id": "pomonal_2024",
+          "category": "copdem_30m",
+          "path": "data_exp19/pomonal_2024/sat_cache/base_copdem30.npz",
+          "source_url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/cop-dem-glo-30",
+          "retrieved_utc": "2026-12-25T02:56:18Z",
+          "bytes": 1141768,
+          "sha256": "1f61d58fc17f58c7e838261a3e6ddcffacd7677c48bd486b123509e49e1e78da",
+          "is_synthetic": false,
+          "cached": true,
+          "file_bytes": 1141768
+        },
+        {
+          "fire_id": "pomonal_2024",
+          "category": "l2_modis_ndii",
+          "path": "data_exp19/pomonal_2024/sat_cache/l2_modis_ndii.npz",
+          "source_url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/modis-09A1-061",
+          "retrieved_utc": "2026-12-25T02:56:18Z",
+          "bytes": 92910,
+          "sha256": "b18b5b2e2eb7da2ffd8e39431a6c3741437b2e06b65eba7298a1830da12425d0",
+          "is_synthetic": false,
+          "cached": true,
+          "file_bytes": 92910
+        },
+        {
+          "fire_id": "pomonal_2024",
+          "category": "geo_l1b_himawari9_10min",
+          "path": "data_exp19/pomonal_2024/sat_cache/l1_himawari9_fldk_10min.npz",
+          "source_url": "https://noaa-himawari9.s3.amazonaws.com/AHI-L1b-FLDK/2024/02/13/",
+          "retrieved_utc": "2026-12-25T03:05:24Z",
+          "bytes": 218134,
+          "sha256": "0091f6e8919dc4d080296406a9dd6899ed5efc3b06e029068293099bc927311a",
+          "is_synthetic": false,
+          "cached": false,
+          "bucket": "noaa-himawari9",
+          "prefix": "AHI-L1b-FLDK",
+          "segments": [
+            9
+          ],
+          "n_scans_listed": 66,
+          "n_scans_ok": 66,
+          "patch_shape": [
+            66,
+            28,
+            33
+          ],
+          "max_t_mir_k": 400.13,
+          "min_t_tir_k": 239.42,
+          "file_bytes": 218134,
+          "n_raw_segments_hashed": 132,
+          "raw_provenance_path": "/Users/jp/.gemini/antigravity/brain/52e9b455-b1ba-45c4-81ad-7de48672b08e/scratch/wt-exp19/data_exp19/geo_tmp/h09_pomonal_2024/raw_segment_provenance.json"
+        },
+        {
+          "fire_id": "pomonal_2024",
+          "category": "demographics",
+          "path": "data_exp19/pomonal_2024/demographics_mapped.json",
+          "source_url": "https://www.abs.gov.au/census/find-census-data/quickstats/2021/SAL22096",
+          "retrieved_utc": "2026-12-25T03:05:24Z",
+          "bytes": 36925,
+          "sha256": "fa8f20399a217a1750278a2edb967134e24385489a9de07a15e6a6dd6437d621",
+          "is_synthetic": false,
+          "totals": {
+            "pop_total": 2125.93,
+            "target_pop_total": 2126.0,
+            "conservation_rel_err": 3.293e-05,
+            "elderly_65_plus": 515.7,
+            "disability_pop": 170.11,
+            "zero_vehicle_households": 48.37,
+            "assisted_pickup_demand_residents": 115
+          }
+        }
+      ]
+    }
+  },
+  "verified_files": [
+    {
+      "fire_id": "sandy_2026",
+      "category": "osm_road_network",
+      "path": "data_exp19/sandy_2026/graph.json",
+      "source_url": "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+      "retrieved_utc": "2026-12-25T11:16:13Z",
+      "bytes": 4468117,
+      "sha256": "9732736e87ae631c6a79c4fffda4a5c704b122bcba106f1c8263d2f78d8bdad8",
+      "is_synthetic": false,
+      "n_nodes": 7085,
+      "n_edges": 14793,
+      "cached": true
+    },
+    {
+      "fire_id": "sandy_2026",
+      "category": "viirs_375m",
+      "path": "data_exp19/sandy_2026/viirs_375m.json",
+      "source_url": "https://noaa-nesdis-n20-pds.s3.amazonaws.com/VIIRS_EFIRE_VIIRSI_EDR/2026/05/18/",
+      "retrieved_utc": "2026-12-25T11:16:13Z",
+      "bytes": 12732,
+      "sha256": "ae3f4f2aee9f7b7d511ee20fb57317e5e909623624564790b15ff99b5b3d92b2",
+      "is_synthetic": false,
+      "n_detections": 48
+    },
+    {
+      "fire_id": "sandy_2026",
+      "category": "fire_perimeter",
+      "path": "data_exp19/sandy_2026/perimeter.geojson",
+      "source_url": "https://services1.arcgis.com/jUJYIo9tSA7EHvfZ/arcgis/rest/services/CA_Perimeters_NIFC_FIRIS_public_view/FeatureServer/0/query?where=UPPER%28incident_name%29%3D%27SANDY%27&geometry=-118.90%2C34.15%2C-118.55%2C34.35&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=%2A&outSR=4326&f=geojson",
+      "retrieved_utc": "2026-12-25T11:16:13Z",
+      "bytes": 359518,
+      "sha256": "6f111a216b2e776f0f89245373c66688a84093162776a8c9fbc34c947e96ed44",
+      "is_synthetic": false,
+      "n_features": 8,
+      "max_area_acres": 2182.79
+    },
+    {
+      "fire_id": "sandy_2026",
+      "category": "era5_hourly_center",
+      "path": "data_exp19/sandy_2026/era5_hourly.json",
+      "source_url": "https://archive-api.open-meteo.com/v1/archive",
+      "retrieved_utc": "2026-12-25T11:16:13Z",
+      "bytes": 4368,
+      "sha256": "a4d85e983e56a4c1f56a5f119dd0a5c64f99dde13307b4e98691413e56564a31",
+      "is_synthetic": false
+    },
+    {
+      "fire_id": "sandy_2026",
+      "category": "l2_era5_hourly_grid",
+      "path": "data_exp19/sandy_2026/sat_cache/l2_era5_hourly.npz",
+      "source_url": "https://archive-api.open-meteo.com/v1/archive",
+      "retrieved_utc": "2026-12-25T11:16:13Z",
+      "bytes": 8440,
+      "sha256": "f31cf8d18e45f616e3baebc691a5345dfd696fd0f4e62eaffba8ed96cb04ec01",
+      "is_synthetic": false,
+      "cached": true,
+      "file_bytes": 8440
+    },
+    {
+      "fire_id": "sandy_2026",
+      "category": "copdem_30m",
+      "path": "data_exp19/sandy_2026/sat_cache/base_copdem30.npz",
+      "source_url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/cop-dem-glo-30",
+      "retrieved_utc": "2026-12-25T11:16:13Z",
+      "bytes": 1167125,
+      "sha256": "63247a7eec19208dbd4338e2cc2c04a93e42b7e1f722111d0ca98c1abdcf9eb0",
+      "is_synthetic": false,
+      "cached": true,
+      "file_bytes": 1167125
+    },
+    {
+      "fire_id": "sandy_2026",
+      "category": "l2_modis_ndii",
+      "path": "data_exp19/sandy_2026/sat_cache/l2_modis_ndii.npz",
+      "source_url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/modis-09A1-061",
+      "retrieved_utc": "2026-12-25T11:16:13Z",
+      "bytes": 15150,
+      "sha256": "b5c3412a2198f09fd8f698c7e6f5d37fdd0319ebe3afab8a035a85644d9fb990",
+      "is_synthetic": false,
+      "cached": true,
+      "file_bytes": 15150
+    },
+    {
+      "fire_id": "sandy_2026",
+      "category": "geo_l1b_g18",
+      "path": "data_exp19/sandy_2026/sat_cache/l1_goes18_radc_5min.npz",
+      "source_url": "https://noaa-goes18.s3.amazonaws.com/ABI-L1b-RadC/",
+      "retrieved_utc": "2026-12-25T11:16:13Z",
+      "bytes": 170188,
+      "sha256": "c947c92d6b7e6cca6fb69ec43bbbb033c38ac1c68bf8bbc5dbfce3aed47ba114",
+      "is_synthetic": false,
+      "cached": true,
+      "n_scans_ok": 114,
+      "max_t_mir_k": 394.06
+    },
+    {
+      "fire_id": "sandy_2026",
+      "category": "geo_l1b_g19",
+      "path": "data_exp19/sandy_2026/sat_cache/l1_goes19_radc_5min.npz",
+      "source_url": "https://noaa-goes19.s3.amazonaws.com/ABI-L1b-RadC/",
+      "retrieved_utc": "2026-12-25T11:16:13Z",
+      "bytes": 168509,
+      "sha256": "65674004c8a8d76faed4222e9ba9cb463b9a662b76a9c71ff108b0e4614529e4",
+      "is_synthetic": false,
+      "cached": true,
+      "n_scans_ok": 114,
+      "max_t_mir_k": 386.13
+    },
+    {
+      "fire_id": "sandy_2026",
+      "category": "demographics",
+      "path": "data_exp19/sandy_2026/demographics_mapped.json",
+      "source_url": "https://api.censusreporter.org/1.0/data/show/latest",
+      "retrieved_utc": "2026-12-25T11:18:08Z",
+      "bytes": 81338,
+      "sha256": "c4864a5b9463622092081ec05d4333c5a7529a1f8147210a0674ddf862c4623a",
+      "is_synthetic": false,
+      "totals": {
+        "pop_total": 150332.0,
+        "elderly_65_plus": 26156.0,
+        "disability_pop": 16900.0,
+        "zero_vehicle_households": 1355.0,
+        "occupied_households": 52863.0,
+        "decennial_pop100": 151831,
+        "assisted_pickup_demand_residents": 2294,
+        "tract_sum_pop_total": 150332.0,
+        "conservation_rel_err": 0.0
+      }
+    },
+    {
+      "fire_id": "sancheong_2025",
+      "category": "osm_road_network",
+      "path": "data_exp19/sancheong_2025/graph.json",
+      "source_url": "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+      "retrieved_utc": "2026-12-25T02:43:20Z",
+      "bytes": 2874199,
+      "sha256": "e61cff5ae3145278bb5fb8aff8e6564e100cc7c947ab78424e7e4d886c73f200",
+      "is_synthetic": false,
+      "n_nodes": 4569,
+      "n_edges": 9510,
+      "cached": true
+    },
+    {
+      "fire_id": "sancheong_2025",
+      "category": "viirs_375m",
+      "path": "data_exp19/sancheong_2025/viirs_375m.json",
+      "source_url": "https://firms.modaps.eosdis.nasa.gov/data/country/viirs-jpss1/2025/viirs-jpss1_2025_Republic_of_Korea.csv",
+      "retrieved_utc": "2026-12-25T02:43:20Z",
+      "bytes": 49058,
+      "sha256": "c7364f8fcf616716a85091b74bfd9f984746b7a98e1ed58f585603812c17d48b",
+      "is_synthetic": false,
+      "n_detections": 347
+    },
+    {
+      "fire_id": "sancheong_2025",
+      "category": "fire_perimeter",
+      "path": "data_exp19/sancheong_2025/perimeter.geojson",
+      "source_url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/sentinel-2-l2a",
+      "retrieved_utc": "2026-12-25T02:43:20Z",
+      "bytes": 98380,
+      "sha256": "0a329163129b9bdac056ed78b90efdf889099988328eca6e3296f0b9d539b006",
+      "is_synthetic": false,
+      "n_features": 1,
+      "area_ha": 623.38
+    },
+    {
+      "fire_id": "sancheong_2025",
+      "category": "era5_hourly_center",
+      "path": "data_exp19/sancheong_2025/era5_hourly.json",
+      "source_url": "https://archive-api.open-meteo.com/v1/archive",
+      "retrieved_utc": "2026-12-25T02:43:20Z",
+      "bytes": 6327,
+      "sha256": "4efd8bc7c8630d7bb0b0192218e7cfc12f956840bdec15945563f60ae214acc3",
+      "is_synthetic": false
+    },
+    {
+      "fire_id": "sancheong_2025",
+      "category": "l2_era5_hourly_grid",
+      "path": "data_exp19/sancheong_2025/sat_cache/l2_era5_hourly.npz",
+      "source_url": "https://archive-api.open-meteo.com/v1/archive",
+      "retrieved_utc": "2026-12-25T02:44:34Z",
+      "bytes": 12519,
+      "sha256": "a09b09b305c03bad1667b639f49a5763c7aed7762e5badaea8bf9b1506d947c0",
+      "is_synthetic": false,
+      "cached": false,
+      "grid_shape": [
+        3,
+        3,
+        144
+      ],
+      "rh_min_pct": 18.0,
+      "sm_median": 0.357
+    },
+    {
+      "fire_id": "sancheong_2025",
+      "category": "copdem_30m",
+      "path": "data_exp19/sancheong_2025/sat_cache/base_copdem30.npz",
+      "source_url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/cop-dem-glo-30",
+      "retrieved_utc": "2026-12-25T02:44:41Z",
+      "bytes": 136213,
+      "sha256": "be00ea0d1b184e78c48fc27eab947116af4745e047f64bc546c8c89ca53a89d3",
+      "is_synthetic": false,
+      "collection": "cop-dem-glo-30",
+      "shape": [
+        600,
+        650
+      ],
+      "file_bytes": 136213
+    },
+    {
+      "fire_id": "sancheong_2025",
+      "category": "l2_modis_ndii",
+      "path": "data_exp19/sancheong_2025/sat_cache/l2_modis_ndii.npz",
+      "source_url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/modis-09A1-061",
+      "retrieved_utc": "2026-12-25T02:44:44Z",
+      "bytes": 31793,
+      "sha256": "0c173e964659bc9c0ef0b140994c4a43887d102df5d223869b83759c778bd669",
+      "is_synthetic": false,
+      "collection": "modis-09A1-061",
+      "item_ids": [
+        "MOD09A1.A2025065.h28v05.061.2025074035655"
+      ],
+      "shape": [
+        67,
+        80
+      ],
+      "ndii_median": 0.0063,
+      "file_bytes": 31793
+    },
+    {
+      "fire_id": "sancheong_2025",
+      "category": "geo_l1b_gk2a_2min",
+      "path": "data_exp19/sancheong_2025/sat_cache/l1_gk2a_la_2min.npz",
+      "source_url": "https://noaa-gk2a-pds.s3.amazonaws.com/AMI/L1B/LA/202503/21/",
+      "retrieved_utc": "2026-12-25T03:09:30Z",
+      "bytes": 578776,
+      "sha256": "a54a2a6fab91e8e876fc63de37dbfc8dce2c115a940667c3b32d856bdb86c14f",
+      "is_synthetic": false,
+      "cached": false,
+      "bucket": "noaa-gk2a-pds",
+      "product": "AMI/L1B/LA",
+      "cadence_s": 120,
+      "n_scans_listed": 376,
+      "n_scans_ok": 353,
+      "patch_shape": [
+        353,
+        23,
+        25
+      ],
+      "max_t_mir_k": 367.06,
+      "file_bytes": 578776
+    },
+    {
+      "fire_id": "sancheong_2025",
+      "category": "demographics",
+      "path": "data_exp19/sancheong_2025/demographics_mapped.json",
+      "source_url": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1B04005N",
+      "retrieved_utc": "2026-12-25T03:09:30Z",
+      "bytes": 86734,
+      "sha256": "6d0f2646a0c9a07c9aabbf87bde1e20cb72f359b882e5565561bbe06a95e731c",
+      "is_synthetic": false,
+      "totals": {
+        "pop_total": 14229.98,
+        "target_pop_total": 14230.0,
+        "conservation_rel_err": 1.41e-06,
+        "elderly_65_plus": 6184.09,
+        "disability_pop": 1992.19,
+        "zero_vehicle_households": 776.26,
+        "assisted_pickup_demand_residents": 489
+      }
+    },
+    {
+      "fire_id": "jasper_2024",
+      "category": "osm_road_network",
+      "path": "data_exp19/jasper_2024/graph.json",
+      "source_url": "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+      "retrieved_utc": "2026-12-25T03:00:07Z",
+      "bytes": 568554,
+      "sha256": "0f41260e44d72efab3395ecd5006d29c66360f53ae9b205de4be58fcbd98917c",
+      "is_synthetic": false,
+      "n_nodes": 886,
+      "n_edges": 1806,
+      "cached": true
+    },
+    {
+      "fire_id": "jasper_2024",
+      "category": "viirs_375m",
+      "path": "data_exp19/jasper_2024/viirs_375m.json",
+      "source_url": "https://noaa-nesdis-n20-pds.s3.amazonaws.com/VIIRS_EFIRE_VIIRSI_EDR/2024/07/23/",
+      "retrieved_utc": "2026-12-25T03:00:07Z",
+      "bytes": 505302,
+      "sha256": "6c0a50b8f6b4fde985fb17327c83c7a715929c02d2509e15b51d3718abfc7b1b",
+      "is_synthetic": false,
+      "n_detections": 1926
+    },
+    {
+      "fire_id": "jasper_2024",
+      "category": "fire_perimeter",
+      "path": "data_exp19/jasper_2024/perimeter.geojson",
+      "source_url": "https://services9.arcgis.com/6EuFgO4fLTqfNOhu/arcgis/rest/services/NBAC_2024_3/FeatureServer/0/query?where=GID%3D%272024_451%27&outFields=%2A&outSR=4326&maxAllowableOffset=0.0001&f=geojson",
+      "retrieved_utc": "2026-12-25T03:00:07Z",
+      "bytes": 174356,
+      "sha256": "7c876517793113b68d99ee1854d2300a2b06f4adb8e13fc302c0fc16cb14ce80",
+      "is_synthetic": false,
+      "n_features": 1,
+      "area_ha": 31644.6
+    },
+    {
+      "fire_id": "jasper_2024",
+      "category": "era5_hourly_center",
+      "path": "data_exp19/jasper_2024/era5_hourly.json",
+      "source_url": "https://archive-api.open-meteo.com/v1/archive",
+      "retrieved_utc": "2026-12-25T03:00:07Z",
+      "bytes": 4408,
+      "sha256": "ade2c6d093408d2f8dd4abd46ef916ade5a49a801c2c9c2dac8a121fc4433dd3",
+      "is_synthetic": false
+    },
+    {
+      "fire_id": "jasper_2024",
+      "category": "l2_era5_hourly_grid",
+      "path": "data_exp19/jasper_2024/sat_cache/l2_era5_hourly.npz",
+      "source_url": "https://archive-api.open-meteo.com/v1/archive",
+      "retrieved_utc": "2026-12-25T03:00:07Z",
+      "bytes": 9255,
+      "sha256": "973a2e054ece20eaac1ba1dd1036d287ac105b0c385154663933c9fc5e7e38bb",
+      "is_synthetic": false,
+      "cached": true,
+      "file_bytes": 9255
+    },
+    {
+      "fire_id": "jasper_2024",
+      "category": "copdem_30m",
+      "path": "data_exp19/jasper_2024/sat_cache/base_copdem30.npz",
+      "source_url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/cop-dem-glo-30",
+      "retrieved_utc": "2026-12-25T03:00:07Z",
+      "bytes": 237407,
+      "sha256": "afccf985a0c9274ef80c468bd2682ee559a4d3f54dd09eb63342d9f62d1229e2",
+      "is_synthetic": false,
+      "cached": true,
+      "file_bytes": 237407
+    },
+    {
+      "fire_id": "jasper_2024",
+      "category": "l2_modis_ndii",
+      "path": "data_exp19/jasper_2024/sat_cache/l2_modis_ndii.npz",
+      "source_url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/modis-09A1-061",
+      "retrieved_utc": "2026-12-25T03:00:07Z",
+      "bytes": 151634,
+      "sha256": "acc3a3f8bace228f6ffb6dcc1059e84114f4cbcd1a15bbd47bf3e7d3d9785b73",
+      "is_synthetic": false,
+      "cached": true,
+      "file_bytes": 151634
+    },
+    {
+      "fire_id": "jasper_2024",
+      "category": "geo_l1b_goes18_radf",
+      "path": "data_exp19/jasper_2024/sat_cache/l1_goes18_radf_10min.npz",
+      "source_url": "https://noaa-goes18.s3.amazonaws.com/ABI-L1b-RadF/",
+      "retrieved_utc": "2026-12-25T03:08:57Z",
+      "bytes": 302391,
+      "sha256": "84fc35b888897c071dda2d3ae43d3850d662af889ce35c522c5f5bb71e124e39",
+      "is_synthetic": false,
+      "cached": false,
+      "gcs_mirror": "https://storage.googleapis.com/gcp-public-data-goes-18/ABI-L1b-RadF/",
+      "n_scans_listed": 90,
+      "n_scans_ok": 90,
+      "patch_shape": [
+        90,
+        28,
+        36
+      ],
+      "max_t_mir_k": 411.03
+    },
+    {
+      "fire_id": "jasper_2024",
+      "category": "demographics",
+      "path": "data_exp19/jasper_2024/demographics_mapped.json",
+      "source_url": "https://www.jasper-alberta.ca/p/after-action-review",
+      "retrieved_utc": "2026-12-25T03:08:57Z",
+      "bytes": 44404,
+      "sha256": "caab0175ecc64e7ce86258fb72cb09e3d8f2ac5e16ddc53b0ca24d629a2ed031",
+      "is_synthetic": false,
+      "totals": {
+        "pop_total": 24999.95,
+        "target_pop_total": 25000.0,
+        "conservation_rel_err": 2e-06,
+        "elderly_65_plus": 3358.99,
+        "disability_pop": 1999.97,
+        "zero_vehicle_households": 480.82,
+        "assisted_pickup_demand_residents": 368
+      }
+    },
+    {
+      "fire_id": "pomonal_2024",
+      "category": "osm_road_network",
+      "path": "data_exp19/pomonal_2024/graph.json",
+      "source_url": "https://overpass-api.de/api/interpreter",
+      "retrieved_utc": "2026-12-25T02:56:18Z",
+      "bytes": 2798643,
+      "sha256": "822cd398828ce0b09824fa9965fd9485fcb5845500e628f8a95c4f10be01c0eb",
+      "is_synthetic": false,
+      "n_nodes": 4095,
+      "n_edges": 8704,
+      "cached": true
+    },
+    {
+      "fire_id": "pomonal_2024",
+      "category": "viirs_375m",
+      "path": "data_exp19/pomonal_2024/viirs_375m.json",
+      "source_url": "https://hotspots.dea.ga.gov.au/geoserver/public/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=public%3Ahotspots&cql_filter=start_dt+%3E%3D+%272024-02-12T18%3A00%3A00Z%27+AND+start_dt+%3C%3D+%272024-02-14T18%3A00%3A00Z%27+AND+sensor%3D%27VIIRS%27+AND+BBOX%28location%2C+142.4%2C+-37.3%2C+142.75%2C+-37.05%2C+%27EPSG%3A4326%27%29&outputFormat=application%2Fjson&count=2000",
+      "retrieved_utc": "2026-12-25T02:56:18Z",
+      "bytes": 15916,
+      "sha256": "e28c41a249676b393902da9c316693ba7ffabbf37adde75a62c6265eef9a4e74",
+      "is_synthetic": false,
+      "n_detections": 109
+    },
+    {
+      "fire_id": "pomonal_2024",
+      "category": "fire_perimeter",
+      "path": "data_exp19/pomonal_2024/perimeter.geojson",
+      "source_url": "https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=open-data-platform%3Afire_history&cql_filter=firekey%3D%27W202413021%27&srsName=EPSG%3A4326&outputFormat=application%2Fjson",
+      "retrieved_utc": "2026-12-25T02:56:18Z",
+      "bytes": 130336,
+      "sha256": "d33f200cd96e91846ac9a4897b95b6b3623601e19d7c656383186472affeb79b",
+      "is_synthetic": false,
+      "n_features": 2,
+      "area_ha": 2221.95
+    },
+    {
+      "fire_id": "pomonal_2024",
+      "category": "era5_hourly_center",
+      "path": "data_exp19/pomonal_2024/era5_hourly.json",
+      "source_url": "https://archive-api.open-meteo.com/v1/archive",
+      "retrieved_utc": "2026-12-25T02:56:18Z",
+      "bytes": 4393,
+      "sha256": "b3852b23d64d49a97168374c135e351c554588040778b07e4eddb22f08508ec3",
+      "is_synthetic": false
+    },
+    {
+      "fire_id": "pomonal_2024",
+      "category": "l2_era5_hourly_grid",
+      "path": "data_exp19/pomonal_2024/sat_cache/l2_era5_hourly.npz",
+      "source_url": "https://archive-api.open-meteo.com/v1/archive",
+      "retrieved_utc": "2026-12-25T02:56:18Z",
+      "bytes": 8791,
+      "sha256": "03dc39861b78d150915c5109276e7f2986af245007a6b315abf089bb1a822a35",
+      "is_synthetic": false,
+      "cached": true,
+      "file_bytes": 8791
+    },
+    {
+      "fire_id": "pomonal_2024",
+      "category": "copdem_30m",
+      "path": "data_exp19/pomonal_2024/sat_cache/base_copdem30.npz",
+      "source_url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/cop-dem-glo-30",
+      "retrieved_utc": "2026-12-25T02:56:18Z",
+      "bytes": 1141768,
+      "sha256": "1f61d58fc17f58c7e838261a3e6ddcffacd7677c48bd486b123509e49e1e78da",
+      "is_synthetic": false,
+      "cached": true,
+      "file_bytes": 1141768
+    },
+    {
+      "fire_id": "pomonal_2024",
+      "category": "l2_modis_ndii",
+      "path": "data_exp19/pomonal_2024/sat_cache/l2_modis_ndii.npz",
+      "source_url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/modis-09A1-061",
+      "retrieved_utc": "2026-12-25T02:56:18Z",
+      "bytes": 92910,
+      "sha256": "b18b5b2e2eb7da2ffd8e39431a6c3741437b2e06b65eba7298a1830da12425d0",
+      "is_synthetic": false,
+      "cached": true,
+      "file_bytes": 92910
+    },
+    {
+      "fire_id": "pomonal_2024",
+      "category": "geo_l1b_himawari9_10min",
+      "path": "data_exp19/pomonal_2024/sat_cache/l1_himawari9_fldk_10min.npz",
+      "source_url": "https://noaa-himawari9.s3.amazonaws.com/AHI-L1b-FLDK/2024/02/13/",
+      "retrieved_utc": "2026-12-25T03:05:24Z",
+      "bytes": 218134,
+      "sha256": "0091f6e8919dc4d080296406a9dd6899ed5efc3b06e029068293099bc927311a",
+      "is_synthetic": false,
+      "cached": false,
+      "bucket": "noaa-himawari9",
+      "prefix": "AHI-L1b-FLDK",
+      "segments": [
+        9
+      ],
+      "n_scans_listed": 66,
+      "n_scans_ok": 66,
+      "patch_shape": [
+        66,
+        28,
+        33
+      ],
+      "max_t_mir_k": 400.13,
+      "min_t_tir_k": 239.42,
+      "file_bytes": 218134,
+      "n_raw_segments_hashed": 132,
+      "raw_provenance_path": "/Users/jp/.gemini/antigravity/brain/52e9b455-b1ba-45c4-81ad-7de48672b08e/scratch/wt-exp19/data_exp19/geo_tmp/h09_pomonal_2024/raw_segment_provenance.json"
+    },
+    {
+      "fire_id": "pomonal_2024",
+      "category": "demographics",
+      "path": "data_exp19/pomonal_2024/demographics_mapped.json",
+      "source_url": "https://www.abs.gov.au/census/find-census-data/quickstats/2021/SAL22096",
+      "retrieved_utc": "2026-12-25T03:05:24Z",
+      "bytes": 36925,
+      "sha256": "fa8f20399a217a1750278a2edb967134e24385489a9de07a15e6a6dd6437d621",
+      "is_synthetic": false,
+      "totals": {
+        "pop_total": 2125.93,
+        "target_pop_total": 2126.0,
+        "conservation_rel_err": 3.293e-05,
+        "elderly_65_plus": 515.7,
+        "disability_pop": 170.11,
+        "zero_vehicle_households": 48.37,
+        "assisted_pickup_demand_residents": 115
+      }
+    }
+  ]
+}
