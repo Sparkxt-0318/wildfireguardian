@@ -1,0 +1,102 @@
+{
+  "schema_version": 2,
+  "basin_id": "us_hi_maui_lahaina",
+  "source": "NIFC Operational Data Archives & WFIGS Interagency Perimeters (2018-2025) ArcGIS REST",
+  "primary_url": "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/WFIGS_Interagency_Perimeters/FeatureServer/0",
+  "years_covered": "2018-2025 (NIFC Operational Archive + WFIGS)",
+  "years_with_incidents": [
+    2019,
+    2023,
+    2024,
+    2025
+  ],
+  "queried_services": [
+    "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/National_Incident_Feature_Service_2018/FeatureServer/2",
+    "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/2019_NIFS_OpenData/FeatureServer/2",
+    "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/Operational_Data_Archive_2022/FeatureServer/7",
+    "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/Operational_Data_Archive_2023/FeatureServer/7",
+    "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/Operational_Data_Archive_2024/FeatureServer/6",
+    "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/Operational_Data_Archive_2025/FeatureServer/6",
+    "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/WFIGS_Interagency_Perimeters/FeatureServer/0"
+  ],
+  "radius_km": 50.0,
+  "n_unique_incidents": 9,
+  "cumulative_burned_area_ha": 13611.1,
+  "nearest_event_km": 0.0,
+  "top_incidents": [
+    {
+      "year": 2019,
+      "name": "WAIKO RD.",
+      "irwin_id": "cf35b18c-2c3d-4f3b-9a6f-241f77a49bc3",
+      "gis_acres": 9000.0,
+      "area_ha": 3642.2,
+      "distance_km": 16.2
+    },
+    {
+      "year": 2019,
+      "name": "CENTRAL MAUI",
+      "irwin_id": "9ffbc51e-fc93-4cc2-adf1-2347d520efb9",
+      "gis_acres": 7677.3,
+      "area_ha": 3106.9,
+      "distance_km": 19.84
+    },
+    {
+      "year": 2023,
+      "name": "KULA",
+      "irwin_id": "8448e564-777d-4dc5-90be-df176c27fa19",
+      "gis_acres": 7006.0,
+      "area_ha": 2835.3,
+      "distance_km": 38.6
+    },
+    {
+      "year": 2023,
+      "name": "PULEHU",
+      "irwin_id": "3ec4629f-f422-4991-82f3-cdeaa29808cf",
+      "gis_acres": 3237.8,
+      "area_ha": 1310.3,
+      "distance_km": 28.0
+    },
+    {
+      "year": 2023,
+      "name": "LAHAINA",
+      "irwin_id": "b855908b-a931-4931-9d3d-d17311ddaa0d",
+      "gis_acres": 2620.6,
+      "area_ha": 1060.5,
+      "distance_km": 0.0
+    },
+    {
+      "year": 2023,
+      "name": "UPCOUNTRY",
+      "irwin_id": "c9f9ae74-152a-4205-b887-622244a31251",
+      "gis_acres": 2170.0,
+      "area_ha": 878.2,
+      "distance_km": 38.03
+    },
+    {
+      "year": 2019,
+      "name": "KAHANA RIDGE",
+      "irwin_id": "39476723-8743-4e4b-9ba1-5625197b381f",
+      "gis_acres": 931.0,
+      "area_ha": 376.8,
+      "distance_km": 8.85
+    },
+    {
+      "year": 2024,
+      "name": "CRATER",
+      "irwin_id": "d710862f-3c62-4654-a395-d9a264bb52f7",
+      "gis_acres": 610.7,
+      "area_ha": 247.1,
+      "distance_km": 44.69
+    },
+    {
+      "year": 2025,
+      "name": "HOLOMUA",
+      "irwin_id": "1225369d-24d5-4c9a-92c4-7551890578a3",
+      "gis_acres": 380.0,
+      "area_ha": 153.8,
+      "distance_km": 33.27
+    }
+  ],
+  "query_errors": [],
+  "_retrieved_utc": "2026-12-25T13:22:39Z"
+}

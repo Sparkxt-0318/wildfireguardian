@@ -69,6 +69,11 @@
           "label": "Exp 19 Himawari-9 AHI L1B & 3-Constellation Real Ingestion",
           "value": "37/37 Real Files (G0 PASS) | Himawari-9 66/66 (400.1K, 401 det) | +7 to +597m GEO Lead",
           "detail": "Added pure JMA HSD Band 7/14 reader (src/satellite/himawari9_ahi_reader.py) emitting exact GOES/GK-2A schema into frozen M03 with zero retuning: decoded 66/66 Himawari-9 10-min scans on pomonal_2024 (401 detections across 49 active scans bridging 9.58 h polar VIIRS blackout, rescuing Arm_B/C0 +4.3 pp S3 arrival & -82% simulated entrapment), plus GOES-18/19 on sandy_2026 (+128.8m lead), GK-2A 2-min on sancheong_2025 (+596.6m lead), and GOES-18 RadF on jasper_2024 (+465.0m lead)."
+        },
+        {
+          "label": "SW1 Physics-Informed Wildfire Arrival Reconstruction & OOF Conformal Bounds",
+          "value": "10-Fire LOFO SC 0.883 | POD 0.918 | FAR 0.142 | APE 10.87% | MPE 4.61% | 0.44 s (7.3x vs Fair LOFO SVM)",
+          "detail": "Beats Farguell (2021) published targets and fair 9-fire LOFO 3D RBF-SVM (SC 0.790, FAR 0.227, APE 23.15%) across 10 real US NIROPS fires (716 perimeters, 855 spots >= 300 m, zero synthetic data, zero IR leakage). Sparse-75 retains SC 0.864, APE 10.41%; out-of-fold inner-LOFO conformal T_low achieves 92.40% cell coverage (8/10 fires >= 85%), 0/7,110 unsafe leave-by overestimates vs T_hat on real OSM glass_2020 (109 vs IR, 305 vs WRF), and Korea 2025 zero-shot SC 0.787 with 3/3 strictly causal coastal detections (Creek CRK_E01..E03 0/3 causally). Held-out OOS 5-fire APE 13.17% / MPE 5.83% disclosed."
         }
       ],
       "metrics_failed_or_weak": [
@@ -137,6 +142,26 @@
         {
           "label": "Exp 19 Real-Data Manifest (G0)",
           "path": "results_exp19/data_manifest.json",
+          "type": "report"
+        },
+        {
+          "label": "SW1 Physics-Informed Arrival & Conformal Module",
+          "path": "src/sw1_physics_svm_arrival.py",
+          "type": "code"
+        },
+        {
+          "label": "SW1 Anisotropic Eikonal & Spotting Ops",
+          "path": "src/sw1_physics_ops.py",
+          "type": "code"
+        },
+        {
+          "label": "SW1 Arrival & Spotting Benchmark Report",
+          "path": "results_sw1_env_svm/SW1_REPORT.md",
+          "type": "report"
+        },
+        {
+          "label": "SW1 Provenance Manifest (10 Fires + Aux)",
+          "path": "data_sw1_env_svm/data_manifest.json",
           "type": "report"
         }
       ]
@@ -411,6 +436,16 @@
           "label": "Exp 19 Global Zero-Shot 5-Biome Expansion (n=10->14, 3 Constellations)",
           "value": "4/4 Gates PASS | 14/14 <100ms 1c | 0/100 cuts | 0.0 AMR drift | 2,804 orig / 42 certs | 266/266 pytest",
           "detail": "Zero-retuning transfer of frozen Exp 18 C4_AMR_Graph + PASS-4 + spotting to 4 unseen real fires (sandy_2026, sancheong_2025, jasper_2024 Boreal, pomonal_2024 Dry Sclerophyll + Himawari-9): G0-G3 PASS (max mass err 6.06e-14, 0 FIFO/mono/van-entrap/unsafe-overestimate/AMR-drift violations, 0/100 cut false disconnections eliminating 50 C0 failures on Sancheong, 14/14 fires <100 ms 1-core: 16.1-36.1 ms unseen, 4.2-98.8 ms global). Merged 14-fire 5-biome atlas (2,804 feasible origins, 42/42 valid min-cut certs): R-I 6.10%, R-II 93.83%, R-III 0.07% (Jasper 18.8% R1 / 81.2% R2 with Yellowhead Hwy 16 = 90.4% cut; Pomonal 14.9% R1 / 85.1% R2). Model outputs on reconstructed fire timing in simulated scenarios."
+        },
+        {
+          "label": "SW2 Gap 4 Traffic Realism & Zero-Overhead Country/Biome Registry",
+          "value": "Silverado RMSE -62% (59.5->22.6) | dirMAE -51% | flwSp +60% | Biome <=2% overhead | 279/279 pytest",
+          "detail": "Closed Exp 15 Structural Gap 4 on 64 CA PeMS stations + Uiseong KEC VDS with zero eval-day leakage and zero unsourced constants (per-edge OSM/PeMS lanes, pre-fire mid-corridor ramps, max(lofo, routine_anchored), motorway sliver healing; G1 mass err <=4.18e-14, 0 FIFO/mono/S4>S3). Added opt-in multi-modal (bus/rail/apparatus) + contraflow-delay dynamics and compiled 4-country BiomeProfile registry (US/KR/CA/AU) with BiomeContaminationError isolation and <=2% 1-core latency/memory overhead across native and differentiated CA/AU runs. Model outputs on reconstructed fire timing in simulated scenarios."
+        },
+        {
+          "label": "SW3 Deep Mathematical Optimization & Certified CD-EMMP Mechanism",
+          "value": "Safe Compact 0/7 (max 1.0000) | C4 13.98ms | MILP 1.63s (+243 res, 0 loss) | CD-EMMP 202.8ms (0/1,200 fuzz)",
+          "detail": "Resolved Exp 18 compact flow inflation via disjoint deg-2 contraction inside G_deg2 (0/7 violations, max ratio 1.0000, 7/7 TE-linked certs). Accelerated 1-core C4 reachability 31.10->13.98 ms med / 91.41->44.02 ms max (0.0 s drift), G_lift 54.04->26.07 ms med / 106.96->70.17 ms max (0.0 s lb drift), exact dynamic flows 14,854->8,124 ms max (0.0 veh err, 14/14 certs), and exact TD-MILP 5.84->1.63 s med / 15.48->4.27 s max (+243 res, 0/11 loss, 0 entrapments, 11/11 certs). Arena-selected CD-EMMP runs 18.1x faster than C4 (202.8 ms med, 5/7 zero-gap certs, 0/1,200 fuzz violations, 600/600 tamper kills under hardened stdlib verify_sw3_certificate.py). Model outputs on reconstructed fire timing in simulated scenarios."
         }
       ],
       "metrics_failed_or_weak": [
@@ -769,6 +804,56 @@
           "label": "Exp 18 Fig 4: AMR Spatial Zones & 1-Core Latency",
           "path": "results_exp18/figures/fig4_amr_spatial_zones_and_latency.png",
           "type": "figure"
+        },
+        {
+          "label": "SW2 Traffic Realism Module",
+          "path": "src/traffic_realism.py",
+          "type": "code"
+        },
+        {
+          "label": "SW2 Country/Biome Dispatch Registry",
+          "path": "src/biome_registry.py",
+          "type": "code"
+        },
+        {
+          "label": "SW2 Traffic & Biome Benchmark Report",
+          "path": "results_sw2_traffic_biome/SW2_REPORT.md",
+          "type": "report"
+        },
+        {
+          "label": "SW3 Reachability Accelerator",
+          "path": "src/sw3_reachability_accelerator.py",
+          "type": "code"
+        },
+        {
+          "label": "SW3 Safe Compact Flow & Dynamic Flows",
+          "path": "src/sw3_safe_compact_flow.py",
+          "type": "code"
+        },
+        {
+          "label": "SW3 Exact TD-MILP Accelerator",
+          "path": "src/sw3_milp_accelerator.py",
+          "type": "code"
+        },
+        {
+          "label": "SW3 CD-EMMP Novel Mechanism",
+          "path": "src/sw3_novel_mechanism.py",
+          "type": "code"
+        },
+        {
+          "label": "SW3 Zero-Import Stdlib Verifier",
+          "path": "scripts/verify_sw3_certificate.py",
+          "type": "code"
+        },
+        {
+          "label": "SW3 Deep Math Optimization Report",
+          "path": "results_sw3_math_optim/SW3_REPORT.md",
+          "type": "report"
+        },
+        {
+          "label": "SW3 CD-EMMP Formal Theorem & Proofs",
+          "path": "results_sw3_math_optim/THEOREM_AND_PROOF.md",
+          "type": "report"
         }
       ]
     },
@@ -819,6 +904,16 @@
           "label": "Current Test Suite (exp6 branch)",
           "value": "131/131 pytest passing",
           "detail": "All 5 Exp 6 review-solver gates (A-1 to C-3) passing at commit 9fa0cbd."
+        },
+        {
+          "label": "Campaign Pre-PR Gate & 7-Axis Stress Suite (SW5)",
+          "value": "6/6 Gates PASS | 12 Mistake Classes | 289/289 pytest",
+          "detail": "Hardened cross-worktree CLI (scripts/wfg_campaign_gate.py) encoding MC-01..MC-12, 7 stress axes (0 silent false-OPENs), alternating 1-core G2 (26.34 ms med / 46.36 ms max / 3.01 MB), and Firefighter IC audit."
+        },
+        {
+          "label": "SW4 Prospective 2027 US & South Korea Forecast Suite",
+          "value": "13 Basins (7 US, 6 KR) | 39/39 Min-Cut Certs | 390/390 PNR | SHA-256 Locked",
+          "detail": "Pre-registered 2027 conditional hazard-evacuation suite from 55 real inputs (ERA5 2016-2026, USDM 2026, 2018-2025 CAL FIRE FRAP + NIFC/WFIGS, KR VIIRS, CopDEM30, OSM, ACS): 2,788 feasible origins (R-I 79, R-II 2,709, R-III 0), 0 bottlenecks >500m from cert[1] cut arcs, 0 MILP entrapments, manifest_root_digest eb81199e..., and leak-free post-season scorer."
         }
       ],
       "metrics_failed_or_weak": [
@@ -873,6 +968,36 @@
           "label": "Figure 5: Exp III Reviewer Proof",
           "path": "manuscript/figures/fig5_exp3_reviewer_proof.png",
           "type": "figure"
+        },
+        {
+          "label": "SW5 Pre-PR Gate & Stress Audit Core",
+          "path": "src/campaign_audit.py",
+          "type": "code"
+        },
+        {
+          "label": "SW5 Pre-PR Gate CLI",
+          "path": "scripts/wfg_campaign_gate.py",
+          "type": "code"
+        },
+        {
+          "label": "SW5 Baseline 84a796e Audit Report",
+          "path": "results_sw5_stress_audit/SW5_AUDIT_REPORT.md",
+          "type": "report"
+        },
+        {
+          "label": "SW4 Prospective 2027 Core Engine",
+          "path": "src/prospective_2027.py",
+          "type": "code"
+        },
+        {
+          "label": "SW4 Prospective 2027 Locked Manifest",
+          "path": "results_prospective_2027/PROSPECTIVE_2027_MANIFEST.json",
+          "type": "report"
+        },
+        {
+          "label": "SW4 Prospective 2027 Report",
+          "path": "results_prospective_2027/PROSPECTIVE_2027_REPORT.md",
+          "type": "report"
         }
       ]
     },

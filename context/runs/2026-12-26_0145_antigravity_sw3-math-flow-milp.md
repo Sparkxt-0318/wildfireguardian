@@ -1,0 +1,32 @@
+# Run Record: Sub-Swarm 3 Deep Mathematical Optimization and Certified Dynamic Escape-Margin Min-Cut Pricing (CD-EMMP)
+
+- **Date/Time (KST):** 2026-12-26 01:45
+- **Agent & Model:** `antigravity`
+- **Commit(s):** `af262e1..56abeeb` on `campaign27/sw3-math-flow-milp` (rebased cleanly onto `campaign27/sw4-prospective-2027` @ `e626054`)
+- **Status:** `completed`
+
+## 1. Goal
+Resolve both Dec 24 Exp 18 mathematical caveats from root causes, accelerate core graph reachability, dynamic-flow, and exact time-dependent MILP primitives with zero optimality or exactness loss, and deliver one Arena-selected novel theorem and algorithm (`CD-EMMP`) backed by formal proofs and zero-import stdlib certificates.
+
+## 2. What Was Tried & Audited Results
+All empirical figures are model outputs on reconstructed fire timing in simulated scenarios. Single-core alternating paired repeats (`N = 5` reachability/flows, `N = 3` MILP; `OMP_NUM_THREADS=1`, `OPENBLAS_NUM_THREADS=1`, `MKL_NUM_THREADS=1`) on the frozen harness `scripts/bench_sw3_math_optim.py`:
+- **Exp 18 Safe-Bound Compact Flow (`src/sw3_safe_compact_flow.py`):** Contraction of pairwise edge-disjoint degree-2 chains inside `G_deg2` with step-sum durations, min capacities, and clamped shifted blocking bounds cut `JF_compact / JF_ref_deg2` from max `1.1533` (`3/7` violations) to **max `1.0000` (`0/7` violations)**, raising Palisades `0.6586 -> 0.8675` and Eaton `0.8609 -> 0.8912` with `7/7` hardened TE-linked stdlib `embedding_check` + min-cut certs (`errors = 0`).
+- **Exact `G_lift` and Coupled `C4_AMR_Graph` Reachability (`src/sw3_reachability_accelerator.py`):** Lossless Zone-1 degree-2 contraction, C-speed `csgraph.dijkstra`, dirty-edge hazard projection, and exact $O(1)$ integer FIFO inversion accelerated coupled `C4` **`31.10 -> 13.98 ms` med / `91.41 -> 44.02 ms` max** (`2.22x / 2.08x`) and `G_lift` (`B = 10`) **`54.04 -> 26.07 ms` med / `106.96 -> 70.17 ms` max** (`2.07x / 1.52x`) with **`0.0 s` max drift** across all 7 unified fires.
+- **Exact Dynamic Flows (`src/sw3_dynamic_flows.py`):** 2-hop Origin-Hub Star, full-horizon shelter collapse, transpose duality, and incremental Dinic for Gale EAF + Quickest Transshipment (`t* - 1` cuts) + identical-physics UE vs SO staging replay cut max runtime **`14,854.3 -> 8,123.7 ms`** (`4.51x` faster on Eaton `12,408.1 -> 2,752.3 ms`), achieving **`0.0 veh` error** on `7/7` fires, `100.0%` interior link-spillback reduction via pre-entry origin staging, and `14/14` hardened stdlib certs.
+- **Exact TD-MILP Rescue (`src/sw3_milp_accelerator.py`):** Lossless TD degree-2 contraction, flat-array admissible A* with inlined exact integer FIFO (including non-divisible horizons `H % step_s != 0`), shelter-capacity-aware multi-shelter scoring, exact resident-level shelter constraints, per-village precision (`<= 45` active villages) with symmetry collapse (`> 45`), and 2-opt tail-slack refinement accelerated 11 benchmark cases (`F in {2, 4, 8}`, up to `1,177` origins) **`5.843 -> 1.627 s` med / `15.482 -> 4.273 s` max** (`3.59x / 3.62x`, `9.52x` Palisades `F=8`), lifting total rescues **`7,352 -> 7,595` (`+243`, `0/11` loss)** with `0` entrapments and `11/11` hardened stdlib certs.
+- **Arena-Selected Novel Mechanism `CD-EMMP` (`src/sw3_novel_mechanism.py`, `results_sw3_math_optim/THEOREM_AND_PROOF.md`):** Selected `83/100` vs `AJ-ERC` `78/100`. Under `[-600 s, +300 s]` asymmetric arrival uncertainty, `CD-EMMP` achieved **`202.8 ms` med / `875.0 ms` max** (`18.1x` med vs `C4_AMR_Graph`, `34.8x` Eaton), `0/7` safe-bound violations (max `1.0000`), `5/7` exact zero-gap certificates (`0.0 == 0.0`), `0 / 1,200` adversarial fuzz violations (`6,000` interior realizations), `14/14` real + `1,450/1,450` fuzz certs PASS, and `600/600` tamper kills.
+- **Adversarial Interrogation & Fix Round 1 (`56abeeb`):** Fixed all 10 run-proven `/pstack:interrogate` findings (`NaN`/`Inf` rejection in CLI + API verifier, independent Picard-Queyranne residual-BFS `S_min*`/`S_max*` extremality check, EAF/QT sink-outflow/source-inflow cycle + `t_star_step` rejection, explicit MILP `shelters` allowlist + non-negative input checks, full TE-arc `embedding_check` linkage, non-divisible `H` exact integer FIFO leave-by fix, shelter-capacity-aware MILP scoring + exact continuous `r_a` shelter constraints + 2-opt tail-slack eliminating all `3/3` optimality-loss repros, env-overridable MILP fixture cache, decimal-exact `SW3_REPORT.md` parity, and em/en-dash cleanup). `15/15` SW3 pytest + `49/49` upstream Exp 10-18 pytest PASS.
+
+## 3. What Failed / Was Rejected (Preserve Dead Ends!)
+- **2-stage capacity scaling (`B in {32, 64, 128}`) and static preflow lifting into residual Dinic:** Both ran slower than direct DAG Dinic on sparse time-expanded evacuation graphs; reverted.
+- **Per-sub-edge `ceil(D_j / dt)` discretization on uncontracted `Ref_Full` and overlapping additive Macro-Shortcuts:** Caused `1.02x` to `2.09x` capacity inflation (`Ref_Deg2 / Ref_Full = 2.185x` on Uiseong, `C4 / Ref_Deg2 = 1.1533` on Lahaina); replaced with disjoint degree-2 chain contraction inside `G_deg2`.
+- **Stage-2 linear sum-of-`t_ready` tie-break in MILP without tail-slack refinement and coarse equivalence merging on `<= 45` villages:** Caused `1-4` resident optimality loss on multi-depot and shelter-constrained instances; fixed by exact resident-load `r_a` constraints, per-village precision (`<= 45`), and 1-ms pairwise 2-opt tail-slack swaps (`0/11` loss).
+- **`AJ-ERC` as primary novel mechanism:** Sound mathematically (`78/100`), retained for secondary verification (`aj_erc_certificate`), but `CD-EMMP` (`83/100`) was selected as primary mechanism for direct network-flow bottleneck pricing and zero-gap screening.
+
+## 4. Files Created / Modified
+- `src/sw3_reachability_accelerator.py`, `src/sw3_safe_compact_flow.py`, `src/sw3_dynamic_flows.py`, `src/sw3_milp_accelerator.py`, `src/sw3_novel_mechanism.py`
+- `scripts/verify_sw3_certificate.py`, `scripts/bench_sw3_math_optim.py`, `tests/test_sw3_math_optim.py`
+- `results_sw3_math_optim/SW3_REPORT.md`, `results_sw3_math_optim/THEOREM_AND_PROOF.md`, `results_sw3_math_optim/sw3_benchmark_summary.json`, `results_sw3_math_optim/sw3_novel_mechanism_eval.json`
+
+## 5. Open Questions & Recommended Next Step
+Run full hardened `scripts/wfg_campaign_gate.py` (Gates G0 through G5) on the rebased HEAD before pushing and opening ready stacked PR 4 off PR 249 (`campaign27/sw4-prospective-2027`). Rebase Sub-Swarm 1 (`campaign27/sw1-env-svm-spotting`) onto PR 4 HEAD for stacked PR 5.

@@ -1,0 +1,566 @@
+{
+  "suite": "prospective_2027_us_kr",
+  "gate_g0_real_data_only": true,
+  "locked_2026_aircraft_zip_untouched": true,
+  "created_utc": "2026-12-25T13:22:42Z",
+  "n_sources": 55,
+  "gated_or_missing_keys_logged_in_NEEDS_md": [
+    "KOSIS_API_KEY / DATA_GO_KR_KEY (South Korea sub-municipal eup/myeon/dong demographics for Uljin, Gangneung, Miryang, Goseong-Sokcho, Sancheong-Hadong)",
+    "KMA_APIHUB_AUTH_KEY (South Korea KMA ASOS station observations; keyless ERA5 2016-2026 used instead)",
+    "CENSUS_API_KEY (keyless Census Reporter / bulk ACS 5-year used instead)",
+    "NIFoS operational spread-prediction sample file (forecast-agnostic ERA5 directional wind-rose physical spread used instead)"
+  ],
+  "fetch_notes": [],
+  "sources": {
+    "era5_us_ca_butte_paradise": {
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=39.7596&longitude=-121.6219&start_date=2016-01-01&end_date=2026-12-20&daily=temperature_2m_max%2Cprecipitation_sum%2Cwind_speed_10m_max%2Cwind_gusts_10m_max%2Cwind_direction_10m_dominant%2Crelative_humidity_2m_min%2Cvapour_pressure_deficit_max%2Csoil_moisture_0_to_7cm_mean%2Csoil_moisture_7_to_28cm_mean&wind_speed_unit=ms&timezone=UTC",
+      "local_path": "data_prospective_2027/era5/us_ca_butte_paradise_era5_2016_2026.json",
+      "retrieved_utc": "2026-12-25T02:39:17Z",
+      "bytes": 260135,
+      "sha256": "c30a77f7332b35c24ff656e54e0f243dbaacb5f691c72e46f8efd94a43822d89",
+      "is_real_data": true,
+      "n_days": 4007,
+      "cached": true
+    },
+    "era5_us_ca_la_palisades": {
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=34.0550&longitude=-118.5450&start_date=2016-01-01&end_date=2026-12-20&daily=temperature_2m_max%2Cprecipitation_sum%2Cwind_speed_10m_max%2Cwind_gusts_10m_max%2Cwind_direction_10m_dominant%2Crelative_humidity_2m_min%2Cvapour_pressure_deficit_max%2Csoil_moisture_0_to_7cm_mean%2Csoil_moisture_7_to_28cm_mean&wind_speed_unit=ms&timezone=UTC",
+      "local_path": "data_prospective_2027/era5/us_ca_la_palisades_era5_2016_2026.json",
+      "retrieved_utc": "2026-12-25T02:39:51Z",
+      "bytes": 260951,
+      "sha256": "05744dac7d25657e2f51f6fc8aec2f35b9c90a1eaa89acebd3c5fa3c69881f29",
+      "is_real_data": true,
+      "n_days": 4007,
+      "cached": true
+    },
+    "era5_us_ca_la_eaton": {
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=34.1900&longitude=-118.1200&start_date=2016-01-01&end_date=2026-12-20&daily=temperature_2m_max%2Cprecipitation_sum%2Cwind_speed_10m_max%2Cwind_gusts_10m_max%2Cwind_direction_10m_dominant%2Crelative_humidity_2m_min%2Cvapour_pressure_deficit_max%2Csoil_moisture_0_to_7cm_mean%2Csoil_moisture_7_to_28cm_mean&wind_speed_unit=ms&timezone=UTC",
+      "local_path": "data_prospective_2027/era5/us_ca_la_eaton_era5_2016_2026.json",
+      "retrieved_utc": "2026-12-25T02:40:38Z",
+      "bytes": 260819,
+      "sha256": "6c17a630293ceb67cc9ba5e53adc85463fc675deb8dbaa49bc2ce3c534ac56c0",
+      "is_real_data": true,
+      "n_days": 4007,
+      "cached": true
+    },
+    "era5_us_ca_sonoma_kincade": {
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=38.6200&longitude=-122.7700&start_date=2016-01-01&end_date=2026-12-20&daily=temperature_2m_max%2Cprecipitation_sum%2Cwind_speed_10m_max%2Cwind_gusts_10m_max%2Cwind_direction_10m_dominant%2Crelative_humidity_2m_min%2Cvapour_pressure_deficit_max%2Csoil_moisture_0_to_7cm_mean%2Csoil_moisture_7_to_28cm_mean&wind_speed_unit=ms&timezone=UTC",
+      "local_path": "data_prospective_2027/era5/us_ca_sonoma_kincade_era5_2016_2026.json",
+      "retrieved_utc": "2026-12-25T02:41:37Z",
+      "bytes": 260936,
+      "sha256": "504a907a15bfd8b46faf2d1b2cc112031ea2e2819a96935325b93ab72025b8f8",
+      "is_real_data": true,
+      "n_days": 4007,
+      "cached": true
+    },
+    "era5_us_ca_napa_glass": {
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=38.5300&longitude=-122.5600&start_date=2016-01-01&end_date=2026-12-20&daily=temperature_2m_max%2Cprecipitation_sum%2Cwind_speed_10m_max%2Cwind_gusts_10m_max%2Cwind_direction_10m_dominant%2Crelative_humidity_2m_min%2Cvapour_pressure_deficit_max%2Csoil_moisture_0_to_7cm_mean%2Csoil_moisture_7_to_28cm_mean&wind_speed_unit=ms&timezone=UTC",
+      "local_path": "data_prospective_2027/era5/us_ca_napa_glass_era5_2016_2026.json",
+      "retrieved_utc": "2026-12-25T02:43:00Z",
+      "bytes": 261697,
+      "sha256": "c3b37c5eaeb90bf81abddb73aabd2b1ef048801456835f252da9da237568243f",
+      "is_real_data": true,
+      "n_days": 4007,
+      "cached": true
+    },
+    "era5_us_ca_orange_silverado": {
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=33.7200%2C20.8783&longitude=-117.7100%2C-156.6825&start_date=2016-01-01&end_date=2026-12-20&daily=temperature_2m_max%2Cprecipitation_sum%2Cwind_speed_10m_max%2Cwind_gusts_10m_max%2Cwind_direction_10m_dominant%2Crelative_humidity_2m_min%2Cvapour_pressure_deficit_max%2Csoil_moisture_0_to_7cm_mean%2Csoil_moisture_7_to_28cm_mean&wind_speed_unit=ms&timezone=UTC",
+      "local_path": "data_prospective_2027/era5/us_ca_orange_silverado_era5_2016_2026.json",
+      "retrieved_utc": "2026-12-25T02:46:22Z",
+      "bytes": 260257,
+      "sha256": "cb87e27e5b4efea82a0092d706491b55550f01278425eae463cf7df478f624b0",
+      "is_real_data": true,
+      "n_days": 4007,
+      "cached": true
+    },
+    "era5_us_hi_maui_lahaina": {
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=33.7200%2C20.8783&longitude=-117.7100%2C-156.6825&start_date=2016-01-01&end_date=2026-12-20&daily=temperature_2m_max%2Cprecipitation_sum%2Cwind_speed_10m_max%2Cwind_gusts_10m_max%2Cwind_direction_10m_dominant%2Crelative_humidity_2m_min%2Cvapour_pressure_deficit_max%2Csoil_moisture_0_to_7cm_mean%2Csoil_moisture_7_to_28cm_mean&wind_speed_unit=ms&timezone=UTC",
+      "local_path": "data_prospective_2027/era5/us_hi_maui_lahaina_era5_2016_2026.json",
+      "retrieved_utc": "2026-12-25T02:46:22Z",
+      "bytes": 260036,
+      "sha256": "affda1bd0c5719106d587579a3f9e374d3ac6b1d0a9849a74da15e886deac39b",
+      "is_real_data": true,
+      "n_days": 4007,
+      "cached": true
+    },
+    "era5_kr_gb_uiseong_andong": {
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=36.4400&longitude=128.9200&start_date=2016-01-01&end_date=2021-12-31&daily=temperature_2m_max%2Cprecipitation_sum%2Cwind_speed_10m_max%2Cwind_gusts_10m_max%2Cwind_direction_10m_dominant%2Crelative_humidity_2m_min%2Cvapour_pressure_deficit_max%2Csoil_moisture_0_to_7cm_mean%2Csoil_moisture_7_to_28cm_mean&wind_speed_unit=ms&timezone=UTC ; https://archive-api.open-meteo.com/v1/archive?latitude=36.4400&longitude=128.9200&start_date=2022-01-01&end_date=2026-12-20&daily=temperature_2m_max%2Cprecipitation_sum%2Cwind_speed_10m_max%2Cwind_gusts_10m_max%2Cwind_direction_10m_dominant%2Crelative_humidity_2m_min%2Cvapour_pressure_deficit_max%2Csoil_moisture_0_to_7cm_mean%2Csoil_moisture_7_to_28cm_mean&wind_speed_unit=ms&timezone=UTC",
+      "local_path": "data_prospective_2027/era5/kr_gb_uiseong_andong_era5_2016_2026.json",
+      "retrieved_utc": "2026-12-25T02:54:30Z",
+      "bytes": 261182,
+      "sha256": "0c2f4b21b5bdad2e70eee4f3f4b38fa37e3bd6ae08a03abbe4630a696e1caf77",
+      "is_real_data": true,
+      "n_days": 4007,
+      "cached": true
+    },
+    "era5_kr_gb_gw_uljin_samcheok": {
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=37.1200&longitude=129.3300&start_date=2016-01-01&end_date=2021-12-31&daily=temperature_2m_max%2Cprecipitation_sum%2Cwind_speed_10m_max%2Cwind_gusts_10m_max%2Cwind_direction_10m_dominant%2Crelative_humidity_2m_min%2Cvapour_pressure_deficit_max%2Csoil_moisture_0_to_7cm_mean%2Csoil_moisture_7_to_28cm_mean&wind_speed_unit=ms&timezone=UTC ; https://archive-api.open-meteo.com/v1/archive?latitude=37.1200&longitude=129.3300&start_date=2022-01-01&end_date=2026-12-20&daily=temperature_2m_max%2Cprecipitation_sum%2Cwind_speed_10m_max%2Cwind_gusts_10m_max%2Cwind_direction_10m_dominant%2Crelative_humidity_2m_min%2Cvapour_pressure_deficit_max%2Csoil_moisture_0_to_7cm_mean%2Csoil_moisture_7_to_28cm_mean&wind_speed_unit=ms&timezone=UTC",
+      "local_path": "data_prospective_2027/era5/kr_gb_gw_uljin_samcheok_era5_2016_2026.json",
+      "retrieved_utc": "2026-12-25T02:55:18Z",
+      "bytes": 261045,
+      "sha256": "0f6d9d3912ef6a66822d9c2f40372b2ac91c1ba044c0b95ef3dc77b650cc5162",
+      "is_real_data": true,
+      "n_days": 4007,
+      "cached": true
+    },
+    "era5_kr_gw_gangneung": {
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=37.7900&longitude=128.8900&start_date=2016-01-01&end_date=2021-12-31&daily=temperature_2m_max%2Cprecipitation_sum%2Cwind_speed_10m_max%2Cwind_gusts_10m_max%2Cwind_direction_10m_dominant%2Crelative_humidity_2m_min%2Cvapour_pressure_deficit_max%2Csoil_moisture_0_to_7cm_mean%2Csoil_moisture_7_to_28cm_mean&wind_speed_unit=ms&timezone=UTC ; https://archive-api.open-meteo.com/v1/archive?latitude=37.7900&longitude=128.8900&start_date=2022-01-01&end_date=2026-12-20&daily=temperature_2m_max%2Cprecipitation_sum%2Cwind_speed_10m_max%2Cwind_gusts_10m_max%2Cwind_direction_10m_dominant%2Crelative_humidity_2m_min%2Cvapour_pressure_deficit_max%2Csoil_moisture_0_to_7cm_mean%2Csoil_moisture_7_to_28cm_mean&wind_speed_unit=ms&timezone=UTC",
+      "local_path": "data_prospective_2027/era5/kr_gw_gangneung_era5_2016_2026.json",
+      "retrieved_utc": "2026-12-25T02:56:35Z",
+      "bytes": 260419,
+      "sha256": "79b8b24cc82358778749dd59b924b6ecd81fdcbf4ba8daf585b6416f61319076",
+      "is_real_data": true,
+      "n_days": 4007,
+      "cached": true
+    },
+    "era5_kr_gn_miryang": {
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=35.5300&longitude=128.7500&start_date=2016-01-01&end_date=2021-12-31&daily=temperature_2m_max%2Cprecipitation_sum%2Cwind_speed_10m_max%2Cwind_gusts_10m_max%2Cwind_direction_10m_dominant%2Crelative_humidity_2m_min%2Cvapour_pressure_deficit_max%2Csoil_moisture_0_to_7cm_mean%2Csoil_moisture_7_to_28cm_mean&wind_speed_unit=ms&timezone=UTC ; https://archive-api.open-meteo.com/v1/archive?latitude=35.5300&longitude=128.7500&start_date=2022-01-01&end_date=2026-12-20&daily=temperature_2m_max%2Cprecipitation_sum%2Cwind_speed_10m_max%2Cwind_gusts_10m_max%2Cwind_direction_10m_dominant%2Crelative_humidity_2m_min%2Cvapour_pressure_deficit_max%2Csoil_moisture_0_to_7cm_mean%2Csoil_moisture_7_to_28cm_mean&wind_speed_unit=ms&timezone=UTC",
+      "local_path": "data_prospective_2027/era5/kr_gn_miryang_era5_2016_2026.json",
+      "retrieved_utc": "2026-12-25T02:58:56Z",
+      "bytes": 259871,
+      "sha256": "d9fcf761fac5d5b2886ff5f3d62fd942478b99286009833e877b45c6364acf8a",
+      "is_real_data": true,
+      "n_days": 4007,
+      "cached": true
+    },
+    "era5_kr_gw_goseong_sokcho": {
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=38.2200&longitude=128.5600&start_date=2016-01-01&end_date=2021-12-31&daily=temperature_2m_max%2Cprecipitation_sum%2Cwind_speed_10m_max%2Cwind_gusts_10m_max%2Cwind_direction_10m_dominant%2Crelative_humidity_2m_min%2Cvapour_pressure_deficit_max%2Csoil_moisture_0_to_7cm_mean%2Csoil_moisture_7_to_28cm_mean&wind_speed_unit=ms&timezone=UTC ; https://archive-api.open-meteo.com/v1/archive?latitude=38.2200&longitude=128.5600&start_date=2022-01-01&end_date=2026-12-20&daily=temperature_2m_max%2Cprecipitation_sum%2Cwind_speed_10m_max%2Cwind_gusts_10m_max%2Cwind_direction_10m_dominant%2Crelative_humidity_2m_min%2Cvapour_pressure_deficit_max%2Csoil_moisture_0_to_7cm_mean%2Csoil_moisture_7_to_28cm_mean&wind_speed_unit=ms&timezone=UTC",
+      "local_path": "data_prospective_2027/era5/kr_gw_goseong_sokcho_era5_2016_2026.json",
+      "retrieved_utc": "2026-12-25T03:00:11Z",
+      "bytes": 261255,
+      "sha256": "fa964f2b9c4c2397ea714f59fcdf949d6828cd0515bb5e69cb062b0005f5753a",
+      "is_real_data": true,
+      "n_days": 4007,
+      "cached": true
+    },
+    "era5_kr_gn_sancheong_hadong": {
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=35.3000&longitude=127.8600&start_date=2016-01-01&end_date=2021-12-31&daily=temperature_2m_max%2Cprecipitation_sum%2Cwind_speed_10m_max%2Cwind_gusts_10m_max%2Cwind_direction_10m_dominant%2Crelative_humidity_2m_min%2Cvapour_pressure_deficit_max%2Csoil_moisture_0_to_7cm_mean%2Csoil_moisture_7_to_28cm_mean&wind_speed_unit=ms&timezone=UTC ; https://archive-api.open-meteo.com/v1/archive?latitude=35.3000&longitude=127.8600&start_date=2022-01-01&end_date=2026-12-20&daily=temperature_2m_max%2Cprecipitation_sum%2Cwind_speed_10m_max%2Cwind_gusts_10m_max%2Cwind_direction_10m_dominant%2Crelative_humidity_2m_min%2Cvapour_pressure_deficit_max%2Csoil_moisture_0_to_7cm_mean%2Csoil_moisture_7_to_28cm_mean&wind_speed_unit=ms&timezone=UTC",
+      "local_path": "data_prospective_2027/era5/kr_gn_sancheong_hadong_era5_2016_2026.json",
+      "retrieved_utc": "2026-12-25T03:02:58Z",
+      "bytes": 260882,
+      "sha256": "99e75991101d3e48da96626ce044db1b26b87516b1c25fdcd4bac9347b79f365",
+      "is_real_data": true,
+      "n_days": 4007,
+      "cached": true
+    },
+    "usdm_fips_06007": {
+      "url": "https://usdmdataservices.unl.edu/api/CountyStatistics/GetDroughtSeverityStatisticsByAreaPercent?aoi=06007&startdate=1/1/2025&enddate=12/25/2026&statisticsType=1",
+      "local_path": "data_prospective_2027/usdm/usdm_county_06007_2025_2026.json",
+      "retrieved_utc": "2026-12-25T03:03:23Z",
+      "bytes": 36466,
+      "sha256": "a6b13abf2368ce495e84af132a12266a7d365dcffa228c80e4f545868cb13f28",
+      "is_real_data": true,
+      "n_weeks": 104,
+      "cached": true
+    },
+    "usdm_fips_06037": {
+      "url": "https://usdmdataservices.unl.edu/api/CountyStatistics/GetDroughtSeverityStatisticsByAreaPercent?aoi=06037&startdate=1/1/2025&enddate=12/25/2026&statisticsType=1",
+      "local_path": "data_prospective_2027/usdm/usdm_county_06037_2025_2026.json",
+      "retrieved_utc": "2026-12-25T03:03:22Z",
+      "bytes": 37284,
+      "sha256": "03ddefe7d0037f1c7cd2d1f3fae6f42455c0e5e6aa1c92f7984149f07285525c",
+      "is_real_data": true,
+      "n_weeks": 104,
+      "cached": true
+    },
+    "usdm_fips_06055": {
+      "url": "https://usdmdataservices.unl.edu/api/CountyStatistics/GetDroughtSeverityStatisticsByAreaPercent?aoi=06055&startdate=1/1/2025&enddate=12/25/2026&statisticsType=1",
+      "local_path": "data_prospective_2027/usdm/usdm_county_06055_2025_2026.json",
+      "retrieved_utc": "2026-12-25T03:03:33Z",
+      "bytes": 36389,
+      "sha256": "2465144e5bf9112003ed709e7408908fa18931c3efed664fe133e74fb8bb4f6e",
+      "is_real_data": true,
+      "n_weeks": 104,
+      "cached": true
+    },
+    "usdm_fips_06059": {
+      "url": "https://usdmdataservices.unl.edu/api/CountyStatistics/GetDroughtSeverityStatisticsByAreaPercent?aoi=06059&startdate=1/1/2025&enddate=12/25/2026&statisticsType=1",
+      "local_path": "data_prospective_2027/usdm/usdm_county_06059_2025_2026.json",
+      "retrieved_utc": "2026-12-25T03:03:34Z",
+      "bytes": 36763,
+      "sha256": "dd8765c0e1b29bb28ea71c1c4b45e361bb4fea678ab73a2c063c47a9fce789d2",
+      "is_real_data": true,
+      "n_weeks": 104,
+      "cached": true
+    },
+    "usdm_fips_15009": {
+      "url": "https://usdmdataservices.unl.edu/api/CountyStatistics/GetDroughtSeverityStatisticsByAreaPercent?aoi=15009&startdate=1/1/2025&enddate=12/25/2026&statisticsType=1",
+      "local_path": "data_prospective_2027/usdm/usdm_county_15009_2025_2026.json",
+      "retrieved_utc": "2026-12-25T03:03:40Z",
+      "bytes": 36674,
+      "sha256": "94411189237e1df186164b287e7d6cf97ff32c9152939fa7dd50cd0c63161fe1",
+      "is_real_data": true,
+      "n_weeks": 104,
+      "cached": true
+    },
+    "usdm_fips_06097": {
+      "url": "https://usdmdataservices.unl.edu/api/CountyStatistics/GetDroughtSeverityStatisticsByAreaPercent?aoi=06097&startdate=1/1/2025&enddate=12/25/2026&statisticsType=1",
+      "local_path": "data_prospective_2027/usdm/usdm_county_06097_2025_2026.json",
+      "retrieved_utc": "2026-12-25T03:04:03Z",
+      "bytes": 36568,
+      "sha256": "1352abb0cc61b041dcc6eb1c7c06e40670c12cca9a2d728ad9868df5b86315fb",
+      "is_real_data": true,
+      "n_weeks": 104,
+      "cached": true
+    },
+    "nifc_history_us_ca_la_palisades": {
+      "url": "https://services1.arcgis.com/jUJYIo9tSA7EHvfZ/arcgis/rest/services/California_Historic_Fire_Perimeters/FeatureServer/0",
+      "local_path": "data_prospective_2027/history/us_ca_la_palisades_nifc_history.json",
+      "retrieved_utc": "2026-12-25T13:22:31Z",
+      "bytes": 3665,
+      "sha256": "35b38ff558bf8274c38e25235b4386d018c7ea52b928bc92da42e98b8843c95a",
+      "is_real_data": true,
+      "n_incidents": 64,
+      "years_covered": "2018-2025 (CAL FIRE FRAP)",
+      "cached": false
+    },
+    "nifc_history_us_ca_butte_paradise": {
+      "url": "https://services1.arcgis.com/jUJYIo9tSA7EHvfZ/arcgis/rest/services/California_Historic_Fire_Perimeters/FeatureServer/0",
+      "local_path": "data_prospective_2027/history/us_ca_butte_paradise_nifc_history.json",
+      "retrieved_utc": "2026-12-25T13:22:32Z",
+      "bytes": 3723,
+      "sha256": "864c79285911956364cadb288d6d7a89a3501598bd943b9fd7780173c4ee8425",
+      "is_real_data": true,
+      "n_incidents": 84,
+      "years_covered": "2018-2025 (CAL FIRE FRAP)",
+      "cached": false
+    },
+    "nifc_history_us_ca_la_eaton": {
+      "url": "https://services1.arcgis.com/jUJYIo9tSA7EHvfZ/arcgis/rest/services/California_Historic_Fire_Perimeters/FeatureServer/0",
+      "local_path": "data_prospective_2027/history/us_ca_la_eaton_nifc_history.json",
+      "retrieved_utc": "2026-12-25T13:22:33Z",
+      "bytes": 3626,
+      "sha256": "f4713893f43d4eea8f924cabcf93463e1e672ebc723fea270e419d2f6430d725",
+      "is_real_data": true,
+      "n_incidents": 58,
+      "years_covered": "2018-2025 (CAL FIRE FRAP)",
+      "cached": false
+    },
+    "nifc_history_us_ca_sonoma_kincade": {
+      "url": "https://services1.arcgis.com/jUJYIo9tSA7EHvfZ/arcgis/rest/services/California_Historic_Fire_Perimeters/FeatureServer/0",
+      "local_path": "data_prospective_2027/history/us_ca_sonoma_kincade_nifc_history.json",
+      "retrieved_utc": "2026-12-25T13:22:33Z",
+      "bytes": 3698,
+      "sha256": "598d503dbe85cfd73aeb23c72ba1aed6d790489e89223d4f46e878f3aaeaa2b5",
+      "is_real_data": true,
+      "n_incidents": 40,
+      "years_covered": "2018-2025 (CAL FIRE FRAP)",
+      "cached": false
+    },
+    "nifc_history_us_ca_napa_glass": {
+      "url": "https://services1.arcgis.com/jUJYIo9tSA7EHvfZ/arcgis/rest/services/California_Historic_Fire_Perimeters/FeatureServer/0",
+      "local_path": "data_prospective_2027/history/us_ca_napa_glass_nifc_history.json",
+      "retrieved_utc": "2026-12-25T13:22:33Z",
+      "bytes": 3687,
+      "sha256": "67d1cb13992e99676d2ef99140a729269c5371c81c2b8958f32aee70aba3eefc",
+      "is_real_data": true,
+      "n_incidents": 46,
+      "years_covered": "2018-2025 (CAL FIRE FRAP)",
+      "cached": false
+    },
+    "nifc_history_us_ca_orange_silverado": {
+      "url": "https://services1.arcgis.com/jUJYIo9tSA7EHvfZ/arcgis/rest/services/California_Historic_Fire_Perimeters/FeatureServer/0",
+      "local_path": "data_prospective_2027/history/us_ca_orange_silverado_nifc_history.json",
+      "retrieved_utc": "2026-12-25T13:22:33Z",
+      "bytes": 3690,
+      "sha256": "9ffc38706ac5e25c29edecf9b4dd0078b3e3f4c38befa26d97a8d7b71ecb422a",
+      "is_real_data": true,
+      "n_incidents": 50,
+      "years_covered": "2018-2025 (CAL FIRE FRAP)",
+      "cached": false
+    },
+    "nifc_history_us_hi_maui_lahaina": {
+      "url": "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/WFIGS_Interagency_Perimeters/FeatureServer/0",
+      "local_path": "data_prospective_2027/history/us_hi_maui_lahaina_nifc_history.json",
+      "retrieved_utc": "2026-12-25T13:22:39Z",
+      "bytes": 3255,
+      "sha256": "bf64c741c82f442456effa6daeb9a180c741183f994733c23cc8dfab535098c4",
+      "is_real_data": true,
+      "n_incidents": 9,
+      "years_covered": "2018-2025 (NIFC Operational Archive + WFIGS)",
+      "cached": false
+    },
+    "kr_viirs_2019_2025": {
+      "url": "https://firms.modaps.eosdis.nasa.gov/country/download/",
+      "local_path": "data_prospective_2027/history/kr_viirs_2019_2025_basin_summary.json",
+      "retrieved_utc": "2026-12-25T12:26:21Z",
+      "bytes": 11054,
+      "sha256": "606db16517ce1e9c76b2d338135b34fde5c329b26859247017fc2d5ed117a7d9",
+      "is_real_data": true,
+      "n_csv_files": 14
+    },
+    "copdem30_us_ca_butte_paradise": {
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/cop-dem-glo-30",
+      "local_path": "data_prospective_2027/dem/us_ca_butte_paradise_copdem30.npz",
+      "retrieved_utc": "2026-12-25T13:22:39Z",
+      "bytes": 927518,
+      "sha256": "4578d16ef453e1179391d6062d44525d25ea9a344b10a1bddc1518a9830d2bab",
+      "is_real_data": true,
+      "shape": [
+        512,
+        512
+      ],
+      "cached": true
+    },
+    "copdem30_us_ca_la_palisades": {
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/cop-dem-glo-30",
+      "local_path": "data_prospective_2027/dem/us_ca_la_palisades_copdem30.npz",
+      "retrieved_utc": "2026-12-25T13:22:39Z",
+      "bytes": 769808,
+      "sha256": "4579ecfd5e59186c39b6cb4ad43d42eafefeb93019efffffa13a76f274fc5839",
+      "is_real_data": true,
+      "shape": [
+        512,
+        512
+      ],
+      "cached": true
+    },
+    "copdem30_us_ca_la_eaton": {
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/cop-dem-glo-30",
+      "local_path": "data_prospective_2027/dem/us_ca_la_eaton_copdem30.npz",
+      "retrieved_utc": "2026-12-25T13:22:39Z",
+      "bytes": 844872,
+      "sha256": "a6acef41b2a5f96d01b94e46ef08cac28d5fe13ea8672f4c851b97ddf81778f4",
+      "is_real_data": true,
+      "shape": [
+        482,
+        512
+      ],
+      "cached": true
+    },
+    "copdem30_us_hi_maui_lahaina": {
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/cop-dem-glo-30",
+      "local_path": "data_prospective_2027/dem/us_hi_maui_lahaina_copdem30.npz",
+      "retrieved_utc": "2026-12-25T13:22:39Z",
+      "bytes": 504074,
+      "sha256": "b74ac29923ddcc4b8bbdd1c5d53653ab145b23ef45454ba65c2e7734e0c8a034",
+      "is_real_data": true,
+      "shape": [
+        512,
+        485
+      ],
+      "cached": true
+    },
+    "copdem30_kr_gb_uiseong_andong": {
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/cop-dem-glo-30",
+      "local_path": "data_prospective_2027/dem/kr_gb_uiseong_andong_copdem30.npz",
+      "retrieved_utc": "2026-12-25T13:22:39Z",
+      "bytes": 401717,
+      "sha256": "d60913eccb16cc79b70c035e892bcd195024978d7b7853f3ba8cc1ed8c560546",
+      "is_real_data": true,
+      "shape": [
+        512,
+        512
+      ],
+      "cached": true
+    },
+    "copdem30_kr_gn_miryang": {
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/cop-dem-glo-30",
+      "local_path": "data_prospective_2027/dem/kr_gn_miryang_copdem30.npz",
+      "retrieved_utc": "2026-12-25T13:22:39Z",
+      "bytes": 182359,
+      "sha256": "727a9ed7b3c37cdde926336d2dfefb4f4e6473c6b557b3cc4f4410cc2cfe7a60",
+      "is_real_data": true,
+      "shape": [
+        260,
+        196
+      ],
+      "cached": true
+    },
+    "copdem30_kr_gw_goseong_sokcho": {
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/cop-dem-glo-30",
+      "local_path": "data_prospective_2027/dem/kr_gw_goseong_sokcho_copdem30.npz",
+      "retrieved_utc": "2026-12-25T13:22:39Z",
+      "bytes": 475454,
+      "sha256": "74e77c15dd6c61937bc4def7f37f82791048c020c5cf4b50f67a8cef981f0aad",
+      "is_real_data": true,
+      "shape": [
+        445,
+        379
+      ],
+      "cached": true
+    },
+    "copdem30_kr_gn_sancheong_hadong": {
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/cop-dem-glo-30",
+      "local_path": "data_prospective_2027/dem/kr_gn_sancheong_hadong_copdem30.npz",
+      "retrieved_utc": "2026-12-25T13:22:39Z",
+      "bytes": 930693,
+      "sha256": "4cf047cdf50d54bf9cd57a2624ed1f586ded68c61dacc72b3f9e5c24215f1ba6",
+      "is_real_data": true,
+      "shape": [
+        512,
+        512
+      ],
+      "cached": true
+    },
+    "osm_graph_kr_gn_miryang": {
+      "url": "https://www.openstreetmap.org/export#map=13/35.5300/128.7500",
+      "local_path": "data_prospective_2027/osm/kr_gn_miryang_graph.json",
+      "retrieved_utc": "2026-12-25T13:22:39Z",
+      "bytes": 1021092,
+      "sha256": "74e60a452a82b07f91e35a1806f76536a3f2334ff68aab5157a398f2e39f69bb",
+      "is_real_data": true
+    },
+    "osm_places_kr_gn_miryang": {
+      "url": "https://www.openstreetmap.org/export#map=13/35.5300/128.7500",
+      "local_path": "data_prospective_2027/osm/kr_gn_miryang_places.geojson",
+      "retrieved_utc": "2026-12-25T13:22:39Z",
+      "bytes": 26523,
+      "sha256": "d2910099f13b96495565de8a90207eea813c6406cdbe36934dfd38dee2310a24",
+      "is_real_data": true
+    },
+    "osm_way_tags_kr_gn_miryang": {
+      "url": "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+      "local_path": "data_prospective_2027/osm/kr_gn_miryang_way_tags.json",
+      "retrieved_utc": "2026-12-25T03:06:59Z",
+      "bytes": 54342,
+      "sha256": "ce44da1dcad0e14a9eedafe7fda115d8b3774eb8397803d251debcc92e7d1a1f",
+      "is_real_data": true,
+      "n_ways": 628,
+      "cached": true
+    },
+    "osm_graph_kr_gw_goseong_sokcho": {
+      "url": "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+      "local_path": "data_prospective_2027/osm/kr_gw_goseong_sokcho_graph.json",
+      "retrieved_utc": "2026-12-25T03:07:30Z",
+      "bytes": 1278356,
+      "sha256": "fc30b627e65a01bb04e0acfa4c096fe722ec1f3604f4a6c845521a92868755b0",
+      "is_real_data": true,
+      "n_nodes": 2408,
+      "n_edges": 5557,
+      "n_places": 15,
+      "cached": true
+    },
+    "osm_graph_kr_gn_sancheong_hadong": {
+      "url": "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+      "local_path": "data_prospective_2027/osm/kr_gn_sancheong_hadong_graph.json",
+      "retrieved_utc": "2026-12-25T03:07:40Z",
+      "bytes": 721941,
+      "sha256": "d0309513b726213c034badab48561dca12188d06ab72b416c5b09d21b782dc6d",
+      "is_real_data": true,
+      "n_nodes": 1432,
+      "n_edges": 3117,
+      "n_places": 36,
+      "cached": true
+    },
+    "cached_exp13_step0_manifest": {
+      "url": "repo://data_exp13/step0_manifest.json",
+      "local_path": "data_exp13/step0_manifest.json",
+      "retrieved_utc": "2026-12-25T13:22:42Z",
+      "bytes": 3213,
+      "sha256": "292e065f114f9e60ab1678a3052c08a9469966be09b4839caaac0251a4c805dd",
+      "is_real_data": true
+    },
+    "cached_exp14_data_manifest": {
+      "url": "repo://data_exp14/exp14_data_manifest.json",
+      "local_path": "data_exp14/exp14_data_manifest.json",
+      "retrieved_utc": "2026-12-25T13:22:42Z",
+      "bytes": 17157,
+      "sha256": "a9b0f6809e2ed469f212ec99fc2021fb3a6785e68b5ac91dfea3fedcc1325bb7",
+      "is_real_data": true
+    },
+    "cached_camp_graph": {
+      "url": "repo://data_cache/paradise_graph.json",
+      "local_path": "data_cache/paradise_graph.json",
+      "retrieved_utc": "2026-12-25T13:22:42Z",
+      "bytes": 14352944,
+      "sha256": "bfa48d0165b4c9a4e13e6860fa401446e25b3de7539b6f0746933843ecc987a3",
+      "is_real_data": true
+    },
+    "cached_camp_acs_demo": {
+      "url": "repo://data_exp9/camp_fire_2018/butte_camp_demographics_mapped.json",
+      "local_path": "data_exp9/camp_fire_2018/butte_camp_demographics_mapped.json",
+      "retrieved_utc": "2026-12-25T13:22:42Z",
+      "bytes": 78234,
+      "sha256": "d4f121e8eb9e968520bdd308d843e97b73acd86f5591fffd4e83e7f7b27b537a",
+      "is_real_data": true
+    },
+    "cached_palisades_acs_demo": {
+      "url": "repo://data_exp9/palisades_2025/palisades_2025_demographics_mapped.json",
+      "local_path": "data_exp9/palisades_2025/palisades_2025_demographics_mapped.json",
+      "retrieved_utc": "2026-12-25T13:22:42Z",
+      "bytes": 346369,
+      "sha256": "fe4e42e95e76d91f978d83099871cd0f47500d4dad91b2a4daadce7ef61241f8",
+      "is_real_data": true
+    },
+    "cached_eaton_acs_demo": {
+      "url": "repo://data_exp9/eaton_2025/eaton_2025_demographics_mapped.json",
+      "local_path": "data_exp9/eaton_2025/eaton_2025_demographics_mapped.json",
+      "retrieved_utc": "2026-12-25T13:22:42Z",
+      "bytes": 624565,
+      "sha256": "45e925e0234ce4529f4d492fc24171b8a398d34c7ac0aef3de98e4544b71e151",
+      "is_real_data": true
+    },
+    "cached_lahaina_acs_demo": {
+      "url": "repo://data_exp13/lahaina_2023/lahaina_2023_demographics_mapped.json",
+      "local_path": "data_exp13/lahaina_2023/lahaina_2023_demographics_mapped.json",
+      "retrieved_utc": "2026-12-25T13:22:42Z",
+      "bytes": 22743,
+      "sha256": "4e3c66d6dbb0a472df304f884a0daa07a5953039faf154edf7172cbd997a23df",
+      "is_real_data": true
+    },
+    "cached_kincade_graph": {
+      "url": "repo://data_exp14/kincade_2019/graph.json",
+      "local_path": "data_exp14/kincade_2019/graph.json",
+      "retrieved_utc": "2026-12-25T13:22:42Z",
+      "bytes": 4298913,
+      "sha256": "13d24c767640a210f3e4689aca60bcd97f18f4477f82bc479bf95fb938b52f2c",
+      "is_real_data": true
+    },
+    "cached_glass_graph": {
+      "url": "repo://data_exp14/glass_2020/graph.json",
+      "local_path": "data_exp14/glass_2020/graph.json",
+      "retrieved_utc": "2026-12-25T13:22:42Z",
+      "bytes": 4185678,
+      "sha256": "a48a06c030ea0c3f25a6425c38b22c47c8f1a964a1b777e693841e1d33c3dc2a",
+      "is_real_data": true
+    },
+    "cached_silverado_graph": {
+      "url": "repo://data_exp14/silverado_2020/graph.json",
+      "local_path": "data_exp14/silverado_2020/graph.json",
+      "retrieved_utc": "2026-12-25T13:22:42Z",
+      "bytes": 7847819,
+      "sha256": "e53fb828c53d1849378c45044952e968f1a96d9f4d4a42addfac2c193d5e4feb",
+      "is_real_data": true
+    },
+    "cached_kincade_copdem30": {
+      "url": "repo://data_exp14/sat_cache/kincade_2019/base_copdem30.npz",
+      "local_path": "data_exp14/sat_cache/kincade_2019/base_copdem30.npz",
+      "retrieved_utc": "2026-12-25T13:22:42Z",
+      "bytes": 810867,
+      "sha256": "6e1a2477759186e3ede55c79277e494b05a623ffcbe7b235f0df99c1b5a72542",
+      "is_real_data": true
+    },
+    "cached_glass_copdem30": {
+      "url": "repo://data_exp14/sat_cache/glass_2020/base_copdem30.npz",
+      "local_path": "data_exp14/sat_cache/glass_2020/base_copdem30.npz",
+      "retrieved_utc": "2026-12-25T13:22:42Z",
+      "bytes": 827748,
+      "sha256": "1678939c16466cd715d715cd20c0ea55563824a3daefa9b08e6cb8243ffca4f4",
+      "is_real_data": true
+    },
+    "cached_silverado_copdem30": {
+      "url": "repo://data_exp14/sat_cache/silverado_2020/base_copdem30.npz",
+      "local_path": "data_exp14/sat_cache/silverado_2020/base_copdem30.npz",
+      "retrieved_utc": "2026-12-25T13:22:42Z",
+      "bytes": 434709,
+      "sha256": "b2b80f06024034fab63ae8929aaf9d9dc51228c31c27eabb70951363dc4b6aa4",
+      "is_real_data": true
+    },
+    "cached_uljin_copdem30": {
+      "url": "repo://data_exp13/sat_cache/uljin_samcheok_2022/base_copdem30.npz",
+      "local_path": "data_exp13/sat_cache/uljin_samcheok_2022/base_copdem30.npz",
+      "retrieved_utc": "2026-12-25T13:22:42Z",
+      "bytes": 982373,
+      "sha256": "1b7d62139fd022767d0cc5cdc3ef82d659b6d45b63627d8b6a15bb24ec06a8e4",
+      "is_real_data": true
+    },
+    "cached_gangneung_copdem30": {
+      "url": "repo://data_exp13/sat_cache/gangneung_2023/base_copdem30.npz",
+      "local_path": "data_exp13/sat_cache/gangneung_2023/base_copdem30.npz",
+      "retrieved_utc": "2026-12-25T13:22:42Z",
+      "bytes": 484130,
+      "sha256": "27ca0f063e24bfef352d76d02a088f7d8754fb114a799cf31640f412f394ce9e",
+      "is_real_data": true
+    }
+  }
+}

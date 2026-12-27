@@ -1,0 +1,148 @@
+{
+  "schema_version": 2,
+  "basin_id": "us_ca_orange_silverado",
+  "source": "CAL FIRE FRAP California_Historic_Fire_Perimeters (2018-2025) ArcGIS REST",
+  "primary_url": "https://services1.arcgis.com/jUJYIo9tSA7EHvfZ/arcgis/rest/services/California_Historic_Fire_Perimeters/FeatureServer/0",
+  "years_covered": "2018-2025 (CAL FIRE FRAP)",
+  "years_with_incidents": [
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "queried_services": [
+    "https://services1.arcgis.com/jUJYIo9tSA7EHvfZ/arcgis/rest/services/California_Historic_Fire_Perimeters/FeatureServer/0"
+  ],
+  "radius_km": 50.0,
+  "n_unique_incidents": 50,
+  "cumulative_burned_area_ha": 37653.6,
+  "nearest_event_km": 0.0,
+  "top_incidents": [
+    {
+      "year": 2024,
+      "name": "AIRPORT",
+      "irwin_id": "8de09a3a-443f-4d3f-8a56-6a650c70c41a",
+      "gis_acres": 23526.3,
+      "area_ha": 9520.8,
+      "distance_km": 12.94
+    },
+    {
+      "year": 2018,
+      "name": "HOLY",
+      "irwin_id": "e439ff1d-8417-4168-aba1-5ffc32f2e185",
+      "gis_acres": 23025.4,
+      "area_ha": 9318.1,
+      "distance_km": 15.06
+    },
+    {
+      "year": 2020,
+      "name": "BLUE RIDGE",
+      "irwin_id": "b2e115d6-e687-4e3f-8309-0eaf6530522a",
+      "gis_acres": 13694.5,
+      "area_ha": 5542.0,
+      "distance_km": 17.12
+    },
+    {
+      "year": 2020,
+      "name": "SILVERADO",
+      "irwin_id": "bde833a4-b278-4418-8526-67f2bfc7d7cd",
+      "gis_acres": 12469.2,
+      "area_ha": 5046.1,
+      "distance_km": 0.0
+    },
+    {
+      "year": 2020,
+      "name": "BOND",
+      "irwin_id": "f7749f47-7c98-4cec-a5de-70db9a9be33f",
+      "gis_acres": 6681.1,
+      "area_ha": 2703.7,
+      "distance_km": 3.29
+    },
+    {
+      "year": 2019,
+      "name": "TENAJA",
+      "irwin_id": "12d435c8-627e-438f-994a-1105e5dbb56f",
+      "gis_acres": 1939.5,
+      "area_ha": 784.9,
+      "distance_km": 44.95
+    },
+    {
+      "year": 2024,
+      "name": "EAGLE",
+      "irwin_id": "cf752261-36e5-44c3-ab89-61b0b0ca75af",
+      "gis_acres": 1710.2,
+      "area_ha": 692.1,
+      "distance_km": 22.57
+    },
+    {
+      "year": 2021,
+      "name": "CHAPARRAL",
+      "irwin_id": "4ad24859-cb08-47e7-86ec-a4cf71191e75",
+      "gis_acres": 1427.3,
+      "area_ha": 577.6,
+      "distance_km": 37.54
+    },
+    {
+      "year": 2018,
+      "name": "PENDLETON COMPLEX",
+      "irwin_id": "e2fd3ea8-1904-4c1a-9654-f20bc8098802",
+      "gis_acres": 1237.7,
+      "area_ha": 500.9,
+      "distance_km": 43.8
+    },
+    {
+      "year": 2020,
+      "name": "AIRPORT",
+      "irwin_id": null,
+      "gis_acres": 1085.7,
+      "area_ha": 439.4,
+      "distance_km": 20.36
+    },
+    {
+      "year": 2024,
+      "name": "ROBLAR",
+      "irwin_id": "4364fbc5-cb9d-46f1-aa0a-edf112a5ba1e",
+      "gis_acres": 856.2,
+      "area_ha": 346.5,
+      "distance_km": 45.73
+    },
+    {
+      "year": 2025,
+      "name": "JUNIPER",
+      "irwin_id": "52eae320-7a22-4bc1-81a7-ae55f57fb2ae",
+      "gis_acres": 560.2,
+      "area_ha": 226.7,
+      "distance_km": 36.42
+    },
+    {
+      "year": 2022,
+      "name": "JIM",
+      "irwin_id": "d532043a-0ec6-4dd5-a7cb-805cda111b1d",
+      "gis_acres": 552.5,
+      "area_ha": 223.6,
+      "distance_km": 17.49
+    },
+    {
+      "year": 2019,
+      "name": "HILL",
+      "irwin_id": "277c04b5-4aac-48a8-80b2-d1d570c3f911",
+      "gis_acres": 436.0,
+      "area_ha": 176.4,
+      "distance_km": 39.37
+    },
+    {
+      "year": 2023,
+      "name": "GAVILAN",
+      "irwin_id": "2eb6c428-b6f4-486f-9ca3-492f45efbb30",
+      "gis_acres": 334.6,
+      "area_ha": 135.4,
+      "distance_km": 34.26
+    }
+  ],
+  "query_errors": [],
+  "_retrieved_utc": "2026-12-25T13:22:33Z"
+}

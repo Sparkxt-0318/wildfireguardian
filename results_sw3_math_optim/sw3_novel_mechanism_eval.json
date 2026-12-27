@@ -1,0 +1,699 @@
+{
+  "mechanism": "CD-EMMP (Certified Dynamic Escape-Margin Min-Cut Pricing) + Arena Grafts",
+  "fuzz": {
+    "n_graphs": 1200,
+    "n_interior_realizations": 6000,
+    "n_certs_verified": 1450,
+    "n_zero_gap_short_circuits": 414,
+    "n_compact_embedding_checks": 250,
+    "total_violations": 0,
+    "tamper_rejected": 600,
+    "tamper_tested": 600,
+    "wall_s": 2.587
+  },
+  "real_fires_summary": {
+    "n_fires": 7,
+    "c4_violations_gt_1": 3,
+    "cd_emmp_violations_gt_1": 0,
+    "cd_emmp_max_ratio_vs_deg2": 1.0,
+    "cd_emmp_median_ms": 202.77,
+    "cd_emmp_max_ms": 875.01,
+    "ref_deg2_tuned_median_ms": 149.44,
+    "c4_joint_flow_median_ms": 3676.91,
+    "certs_verified": 14,
+    "certs_total": 14
+  },
+  "per_fire": {
+    "camp_fire_2018": {
+      "ref_deg2_flow_veh": 26540.2,
+      "c4_ratio_vs_deg2": 1.0033,
+      "cd_emmp_ratio_nom_vs_deg2": 1.0,
+      "cd_emmp_ratio_low_vs_deg2": 0.9887,
+      "cd_emmp_ratio_high_vs_deg2": 1.006,
+      "ref_deg2_tuned_ms": 337.55,
+      "c4_joint_flow_ms": 4890.46,
+      "cd_emmp_compact_median_ms": 202.77,
+      "cd_emmp_dual_bfs_ms": 6.37,
+      "zero_gap_short_circuited": false,
+      "flow_low_veh": 26241.2,
+      "flow_high_veh": 26699.8,
+      "uncertainty_gap_veh": 458.6,
+      "dual_gap_ub_veh": 1044.0,
+      "primal_dual_flow_gap_ub_veh": 718.0,
+      "n_strict_contraflow_arcs": 671,
+      "n_series_coupled_arcs": 38,
+      "ue_vs_so_spillback_reduction_pct": 100.0,
+      "ue_entrapped_veh": 11495.1,
+      "so_entrapped_veh": 0.0,
+      "origin_staging_peak_veh": 25584.8,
+      "node_holdover_peak_veh": 9.6,
+      "top_corridors": [
+        {
+          "edge_id": 951,
+          "tail": 540,
+          "head": 514,
+          "name": "Honey Run Road",
+          "cut_shadow_value_veh": 183.6,
+          "dual_gap_ub_veh": 306.0,
+          "flow_weighted_gap_veh": 306.0,
+          "strict_contraflow_arc_steps": 9,
+          "series_coupled_arc_steps": 0,
+          "t_low_s": 540,
+          "t_high_s": 1440,
+          "cap_veh_per_step": 20.4,
+          "orig_ref_edges": [
+            19633
+          ]
+        },
+        {
+          "edge_id": 1096,
+          "tail": 1000,
+          "head": 985,
+          "name": "Concow Road",
+          "cut_shadow_value_veh": 0.0,
+          "dual_gap_ub_veh": 306.0,
+          "flow_weighted_gap_veh": 259.4,
+          "strict_contraflow_arc_steps": 0,
+          "series_coupled_arc_steps": 0,
+          "t_low_s": 2340,
+          "t_high_s": 3240,
+          "cap_veh_per_step": 20.4,
+          "orig_ref_edges": [
+            20470
+          ]
+        },
+        {
+          "edge_id": 1084,
+          "tail": 975,
+          "head": 976,
+          "name": "Jordan Hill Road",
+          "cut_shadow_value_veh": 43.2,
+          "dual_gap_ub_veh": 216.0,
+          "flow_weighted_gap_veh": 95.0,
+          "strict_contraflow_arc_steps": 3,
+          "series_coupled_arc_steps": 0,
+          "t_low_s": 180,
+          "t_high_s": 1080,
+          "cap_veh_per_step": 14.4,
+          "orig_ref_edges": [
+            20421
+          ]
+        },
+        {
+          "edge_id": 945,
+          "tail": 544,
+          "head": 545,
+          "name": "Skyway Road",
+          "cut_shadow_value_veh": 0.0,
+          "dual_gap_ub_veh": 108.0,
+          "flow_weighted_gap_veh": 57.6,
+          "strict_contraflow_arc_steps": 0,
+          "series_coupled_arc_steps": 0,
+          "t_low_s": 0,
+          "t_high_s": 420,
+          "cap_veh_per_step": 36.0,
+          "orig_ref_edges": [
+            19609
+          ]
+        },
+        {
+          "edge_id": 1358,
+          "tail": 563,
+          "head": 539,
+          "name": "Skyway Road",
+          "cut_shadow_value_veh": 0.0,
+          "dual_gap_ub_veh": 108.0,
+          "flow_weighted_gap_veh": 0.0,
+          "strict_contraflow_arc_steps": 0,
+          "series_coupled_arc_steps": 0,
+          "t_low_s": 0,
+          "t_high_s": 420,
+          "cap_veh_per_step": 36.0,
+          "orig_ref_edges": [
+            19702,
+            19593
+          ]
+        }
+      ],
+      "csr_leave_by_ms": 14.69,
+      "csr_leave_by_drift_s": 0,
+      "edge_compression_pct_vs_detail": 93.96,
+      "certs_verified": true
+    },
+    "palisades_2025": {
+      "ref_deg2_flow_veh": 30015.5,
+      "c4_ratio_vs_deg2": 0.6586,
+      "cd_emmp_ratio_nom_vs_deg2": 0.8675,
+      "cd_emmp_ratio_low_vs_deg2": 0.8675,
+      "cd_emmp_ratio_high_vs_deg2": 0.8675,
+      "ref_deg2_tuned_ms": 7855.56,
+      "c4_joint_flow_ms": 15252.3,
+      "cd_emmp_compact_median_ms": 875.01,
+      "cd_emmp_dual_bfs_ms": 17.41,
+      "zero_gap_short_circuited": true,
+      "flow_low_veh": 26037.6,
+      "flow_high_veh": 26037.6,
+      "uncertainty_gap_veh": 0.0,
+      "dual_gap_ub_veh": 0.0,
+      "primal_dual_flow_gap_ub_veh": 0.0,
+      "n_strict_contraflow_arcs": 1355,
+      "n_series_coupled_arcs": 284,
+      "ue_vs_so_spillback_reduction_pct": 100.0,
+      "ue_entrapped_veh": 3419.6,
+      "so_entrapped_veh": 0.0,
+      "origin_staging_peak_veh": 24327.9,
+      "node_holdover_peak_veh": 8.8,
+      "top_corridors": [
+        {
+          "edge_id": 2336,
+          "tail": 1570,
+          "head": 1555,
+          "name": "Colorado Avenue",
+          "cut_shadow_value_veh": 4032.0,
+          "dual_gap_ub_veh": 0.0,
+          "flow_weighted_gap_veh": 0.0,
+          "strict_contraflow_arc_steps": 112,
+          "series_coupled_arc_steps": 0,
+          "t_low_s": 7260,
+          "t_high_s": 7260,
+          "cap_veh_per_step": 36.0,
+          "orig_ref_edges": [
+            16373
+          ]
+        },
+        {
+          "edge_id": 2734,
+          "tail": 2067,
+          "head": 2071,
+          "name": "Montana Avenue",
+          "cut_shadow_value_veh": 1713.6,
+          "dual_gap_ub_veh": 0.0,
+          "flow_weighted_gap_veh": 0.0,
+          "strict_contraflow_arc_steps": 83,
+          "series_coupled_arc_steps": 2,
+          "t_low_s": 7260,
+          "t_high_s": 7260,
+          "cap_veh_per_step": 20.4,
+          "orig_ref_edges": [
+            18325
+          ]
+        },
+        {
+          "edge_id": 2423,
+          "tail": 2070,
+          "head": 2071,
+          "name": "Veteran Avenue",
+          "cut_shadow_value_veh": 1693.2,
+          "dual_gap_ub_veh": 0.0,
+          "flow_weighted_gap_veh": 0.0,
+          "strict_contraflow_arc_steps": 83,
+          "series_coupled_arc_steps": 0,
+          "t_low_s": 7260,
+          "t_high_s": 7260,
+          "cap_veh_per_step": 20.4,
+          "orig_ref_edges": [
+            16674
+          ]
+        },
+        {
+          "edge_id": 3141,
+          "tail": 39,
+          "head": 5,
+          "name": "Malibu Road",
+          "cut_shadow_value_veh": 1576.8,
+          "dual_gap_ub_veh": 0.0,
+          "flow_weighted_gap_veh": 0.0,
+          "strict_contraflow_arc_steps": 109,
+          "series_coupled_arc_steps": 1,
+          "t_low_s": 7260,
+          "t_high_s": 7260,
+          "cap_veh_per_step": 14.4,
+          "orig_ref_edges": [
+            20229
+          ]
+        },
+        {
+          "edge_id": 2939,
+          "tail": 1859,
+          "head": 1899,
+          "name": "Princeton Street",
+          "cut_shadow_value_veh": 1555.2,
+          "dual_gap_ub_veh": 0.0,
+          "flow_weighted_gap_veh": 0.0,
+          "strict_contraflow_arc_steps": 107,
+          "series_coupled_arc_steps": 2,
+          "t_low_s": 7260,
+          "t_high_s": 7260,
+          "cap_veh_per_step": 14.4,
+          "orig_ref_edges": [
+            19279
+          ]
+        }
+      ],
+      "csr_leave_by_ms": 21.0,
+      "csr_leave_by_drift_s": 0,
+      "edge_compression_pct_vs_detail": 85.29,
+      "certs_verified": true
+    },
+    "eaton_2025": {
+      "ref_deg2_flow_veh": 31897.2,
+      "c4_ratio_vs_deg2": 0.8609,
+      "cd_emmp_ratio_nom_vs_deg2": 0.8912,
+      "cd_emmp_ratio_low_vs_deg2": 0.8912,
+      "cd_emmp_ratio_high_vs_deg2": 0.8912,
+      "ref_deg2_tuned_ms": 926.9,
+      "c4_joint_flow_ms": 28588.55,
+      "cd_emmp_compact_median_ms": 820.94,
+      "cd_emmp_dual_bfs_ms": 31.59,
+      "zero_gap_short_circuited": true,
+      "flow_low_veh": 28426.8,
+      "flow_high_veh": 28426.8,
+      "uncertainty_gap_veh": 0.0,
+      "dual_gap_ub_veh": 0.0,
+      "primal_dual_flow_gap_ub_veh": 0.0,
+      "n_strict_contraflow_arcs": 1406,
+      "n_series_coupled_arcs": 92,
+      "ue_vs_so_spillback_reduction_pct": 100.0,
+      "ue_entrapped_veh": 3140.9,
+      "so_entrapped_veh": 0.0,
+      "origin_staging_peak_veh": 27288.2,
+      "node_holdover_peak_veh": 6.0,
+      "top_corridors": [
+        {
+          "edge_id": 6194,
+          "tail": 33,
+          "head": 36,
+          "name": "Angeles Crest Highway",
+          "cut_shadow_value_veh": 5400.0,
+          "dual_gap_ub_veh": 0.0,
+          "flow_weighted_gap_veh": 0.0,
+          "strict_contraflow_arc_steps": 100,
+          "series_coupled_arc_steps": 0,
+          "t_low_s": 7260,
+          "t_high_s": 7260,
+          "cap_veh_per_step": 54.0,
+          "orig_ref_edges": [
+            19518
+          ]
+        },
+        {
+          "edge_id": 154,
+          "tail": 1022,
+          "head": 1023,
+          "name": "North Garfield Avenue",
+          "cut_shadow_value_veh": 2162.4,
+          "dual_gap_ub_veh": 0.0,
+          "flow_weighted_gap_veh": 0.0,
+          "strict_contraflow_arc_steps": 106,
+          "series_coupled_arc_steps": 0,
+          "t_low_s": 7260,
+          "t_high_s": 7260,
+          "cap_veh_per_step": 20.4,
+          "orig_ref_edges": [
+            438
+          ]
+        },
+        {
+          "edge_id": 151,
+          "tail": 1025,
+          "head": 1023,
+          "name": "North Garfield Avenue",
+          "cut_shadow_value_veh": 2121.6,
+          "dual_gap_ub_veh": 0.0,
+          "flow_weighted_gap_veh": 0.0,
+          "strict_contraflow_arc_steps": 103,
+          "series_coupled_arc_steps": 2,
+          "t_low_s": 7260,
+          "t_high_s": 7260,
+          "cap_veh_per_step": 20.4,
+          "orig_ref_edges": [
+            435
+          ]
+        },
+        {
+          "edge_id": 7892,
+          "tail": 1468,
+          "head": 1538,
+          "name": "South Oak Knoll Avenue",
+          "cut_shadow_value_veh": 1836.0,
+          "dual_gap_ub_veh": 0.0,
+          "flow_weighted_gap_veh": 0.0,
+          "strict_contraflow_arc_steps": 90,
+          "series_coupled_arc_steps": 0,
+          "t_low_s": 7260,
+          "t_high_s": 7260,
+          "cap_veh_per_step": 20.4,
+          "orig_ref_edges": [
+            24663
+          ]
+        },
+        {
+          "edge_id": 6395,
+          "tail": 3817,
+          "head": 3828,
+          "name": "East Evergreen Avenue",
+          "cut_shadow_value_veh": 1754.4,
+          "dual_gap_ub_veh": 0.0,
+          "flow_weighted_gap_veh": 0.0,
+          "strict_contraflow_arc_steps": 86,
+          "series_coupled_arc_steps": 0,
+          "t_low_s": 7260,
+          "t_high_s": 7260,
+          "cap_veh_per_step": 20.4,
+          "orig_ref_edges": [
+            20134
+          ]
+        }
+      ],
+      "csr_leave_by_ms": 22.27,
+      "csr_leave_by_drift_s": 0,
+      "edge_compression_pct_vs_detail": 72.23,
+      "certs_verified": true
+    },
+    "lahaina_2023": {
+      "ref_deg2_flow_veh": 5528.8,
+      "c4_ratio_vs_deg2": 1.1533,
+      "cd_emmp_ratio_nom_vs_deg2": 0.9962,
+      "cd_emmp_ratio_low_vs_deg2": 0.8892,
+      "cd_emmp_ratio_high_vs_deg2": 1.0445,
+      "ref_deg2_tuned_ms": 149.44,
+      "c4_joint_flow_ms": 532.94,
+      "cd_emmp_compact_median_ms": 59.84,
+      "cd_emmp_dual_bfs_ms": 1.84,
+      "zero_gap_short_circuited": false,
+      "flow_low_veh": 4916.0,
+      "flow_high_veh": 5774.8,
+      "uncertainty_gap_veh": 858.8,
+      "dual_gap_ub_veh": 18010.8,
+      "primal_dual_flow_gap_ub_veh": 2631.9,
+      "n_strict_contraflow_arcs": 52,
+      "n_series_coupled_arcs": 2,
+      "ue_vs_so_spillback_reduction_pct": 100.0,
+      "ue_entrapped_veh": 1164.4,
+      "so_entrapped_veh": 0.0,
+      "origin_staging_peak_veh": 4630.7,
+      "node_holdover_peak_veh": 16.8,
+      "top_corridors": [
+        {
+          "edge_id": 552,
+          "tail": 241,
+          "head": 215,
+          "name": "Lahaina Bypass",
+          "cut_shadow_value_veh": 0.0,
+          "dual_gap_ub_veh": 810.0,
+          "flow_weighted_gap_veh": 413.2,
+          "strict_contraflow_arc_steps": 0,
+          "series_coupled_arc_steps": 0,
+          "t_low_s": 1020,
+          "t_high_s": 1920,
+          "cap_veh_per_step": 54.0,
+          "orig_ref_edges": [
+            6496
+          ]
+        },
+        {
+          "edge_id": 166,
+          "tail": 38,
+          "head": 81,
+          "name": "Honoapiilani Highway",
+          "cut_shadow_value_veh": 0.0,
+          "dual_gap_ub_veh": 810.0,
+          "flow_weighted_gap_veh": 0.0,
+          "strict_contraflow_arc_steps": 0,
+          "series_coupled_arc_steps": 0,
+          "t_low_s": 2580,
+          "t_high_s": 3480,
+          "cap_veh_per_step": 54.0,
+          "orig_ref_edges": [
+            1114
+          ]
+        },
+        {
+          "edge_id": 516,
+          "tail": 215,
+          "head": 190,
+          "name": "Lahaina Bypass",
+          "cut_shadow_value_veh": 0.0,
+          "dual_gap_ub_veh": 810.0,
+          "flow_weighted_gap_veh": 0.0,
+          "strict_contraflow_arc_steps": 0,
+          "series_coupled_arc_steps": 0,
+          "t_low_s": 1980,
+          "t_high_s": 2880,
+          "cap_veh_per_step": 54.0,
+          "orig_ref_edges": [
+            6393
+          ]
+        },
+        {
+          "edge_id": 550,
+          "tail": 272,
+          "head": 215,
+          "name": "Lahaina Bypass",
+          "cut_shadow_value_veh": 0.0,
+          "dual_gap_ub_veh": 810.0,
+          "flow_weighted_gap_veh": 0.0,
+          "strict_contraflow_arc_steps": 0,
+          "series_coupled_arc_steps": 0,
+          "t_low_s": 360,
+          "t_high_s": 1260,
+          "cap_veh_per_step": 54.0,
+          "orig_ref_edges": [
+            6494
+          ]
+        },
+        {
+          "edge_id": 282,
+          "tail": 73,
+          "head": 27,
+          "name": "Honoapiilani Highway",
+          "cut_shadow_value_veh": 0.0,
+          "dual_gap_ub_veh": 648.0,
+          "flow_weighted_gap_veh": 0.0,
+          "strict_contraflow_arc_steps": 0,
+          "series_coupled_arc_steps": 0,
+          "t_low_s": 5220,
+          "t_high_s": 6120,
+          "cap_veh_per_step": 54.0,
+          "orig_ref_edges": [
+            1494
+          ]
+        }
+      ],
+      "csr_leave_by_ms": 5.13,
+      "csr_leave_by_drift_s": 0,
+      "edge_compression_pct_vs_detail": 89.64,
+      "certs_verified": true
+    },
+    "uiseong_yeongdeok_2025": {
+      "ref_deg2_flow_veh": 14278.6,
+      "c4_ratio_vs_deg2": 1.0786,
+      "cd_emmp_ratio_nom_vs_deg2": 1.0,
+      "cd_emmp_ratio_low_vs_deg2": 1.0,
+      "cd_emmp_ratio_high_vs_deg2": 1.0,
+      "ref_deg2_tuned_ms": 78.02,
+      "c4_joint_flow_ms": 3676.91,
+      "cd_emmp_compact_median_ms": 221.71,
+      "cd_emmp_dual_bfs_ms": 4.82,
+      "zero_gap_short_circuited": true,
+      "flow_low_veh": 14278.6,
+      "flow_high_veh": 14278.6,
+      "uncertainty_gap_veh": 0.0,
+      "dual_gap_ub_veh": 0.0,
+      "primal_dual_flow_gap_ub_veh": 0.0,
+      "n_strict_contraflow_arcs": 252,
+      "n_series_coupled_arcs": 34,
+      "ue_vs_so_spillback_reduction_pct": 100.0,
+      "ue_entrapped_veh": 2094.7,
+      "so_entrapped_veh": 0.0,
+      "origin_staging_peak_veh": 13916.6,
+      "node_holdover_peak_veh": 5.9,
+      "top_corridors": [
+        {
+          "edge_id": 1149,
+          "tail": 94,
+          "head": 48,
+          "name": "\uac74\uc9c0\uae30\uae38",
+          "cut_shadow_value_veh": 1562.4,
+          "dual_gap_ub_veh": 0.0,
+          "flow_weighted_gap_veh": 0.0,
+          "strict_contraflow_arc_steps": 108,
+          "series_coupled_arc_steps": 1,
+          "t_low_s": 7200,
+          "t_high_s": 7200,
+          "cap_veh_per_step": 14.4,
+          "orig_ref_edges": [
+            1891,
+            676
+          ]
+        },
+        {
+          "edge_id": 1007,
+          "tail": 52,
+          "head": 219,
+          "name": "e4893",
+          "cut_shadow_value_veh": 1512.0,
+          "dual_gap_ub_veh": 0.0,
+          "flow_weighted_gap_veh": 0.0,
+          "strict_contraflow_arc_steps": 97,
+          "series_coupled_arc_steps": 16,
+          "t_low_s": 7260,
+          "t_high_s": 7260,
+          "cap_veh_per_step": 14.4,
+          "orig_ref_edges": [
+            4893
+          ]
+        },
+        {
+          "edge_id": 555,
+          "tail": 255,
+          "head": 220,
+          "name": "\uad6c\ubbf8\uc591\uc9c0\ub9c8\uae38",
+          "cut_shadow_value_veh": 72.0,
+          "dual_gap_ub_veh": 0.0,
+          "flow_weighted_gap_veh": 0.0,
+          "strict_contraflow_arc_steps": 0,
+          "series_coupled_arc_steps": 10,
+          "t_low_s": 7260,
+          "t_high_s": 7260,
+          "cap_veh_per_step": 14.4,
+          "orig_ref_edges": [
+            2317
+          ]
+        },
+        {
+          "edge_id": 1011,
+          "tail": 217,
+          "head": 5,
+          "name": "e4902",
+          "cut_shadow_value_veh": 43.2,
+          "dual_gap_ub_veh": 0.0,
+          "flow_weighted_gap_veh": 0.0,
+          "strict_contraflow_arc_steps": 0,
+          "series_coupled_arc_steps": 6,
+          "t_low_s": 7260,
+          "t_high_s": 7260,
+          "cap_veh_per_step": 14.4,
+          "orig_ref_edges": [
+            4902
+          ]
+        },
+        {
+          "edge_id": 405,
+          "tail": 90,
+          "head": 91,
+          "name": "\ubb34\uc8fc\ubb345\uae38",
+          "cut_shadow_value_veh": 7.2,
+          "dual_gap_ub_veh": 0.0,
+          "flow_weighted_gap_veh": 0.0,
+          "strict_contraflow_arc_steps": 0,
+          "series_coupled_arc_steps": 1,
+          "t_low_s": 7260,
+          "t_high_s": 7260,
+          "cap_veh_per_step": 14.4,
+          "orig_ref_edges": [
+            1884
+          ]
+        }
+      ],
+      "csr_leave_by_ms": 19.13,
+      "csr_leave_by_drift_s": 0,
+      "edge_compression_pct_vs_detail": 96.5,
+      "certs_verified": true
+    },
+    "uljin_samcheok_2022": {
+      "ref_deg2_flow_veh": 19237.5,
+      "c4_ratio_vs_deg2": 1.0,
+      "cd_emmp_ratio_nom_vs_deg2": 1.0,
+      "cd_emmp_ratio_low_vs_deg2": 1.0,
+      "cd_emmp_ratio_high_vs_deg2": 1.0,
+      "ref_deg2_tuned_ms": 32.56,
+      "c4_joint_flow_ms": 1983.41,
+      "cd_emmp_compact_median_ms": 45.91,
+      "cd_emmp_dual_bfs_ms": 2.38,
+      "zero_gap_short_circuited": true,
+      "flow_low_veh": 19237.5,
+      "flow_high_veh": 19237.5,
+      "uncertainty_gap_veh": 0.0,
+      "dual_gap_ub_veh": 0.0,
+      "primal_dual_flow_gap_ub_veh": 0.0,
+      "n_strict_contraflow_arcs": 51,
+      "n_series_coupled_arcs": 218,
+      "ue_vs_so_spillback_reduction_pct": 100.0,
+      "ue_entrapped_veh": 5692.5,
+      "so_entrapped_veh": 0.0,
+      "origin_staging_peak_veh": 18301.0,
+      "node_holdover_peak_veh": 20.4,
+      "top_corridors": [
+        {
+          "edge_id": 142,
+          "tail": 156,
+          "head": 123,
+          "name": "\uc6b8\uc9c4\ubd81\ub85c (917)",
+          "cut_shadow_value_veh": 1962.0,
+          "dual_gap_ub_veh": 0.0,
+          "flow_weighted_gap_veh": 0.0,
+          "strict_contraflow_arc_steps": 0,
+          "series_coupled_arc_steps": 109,
+          "t_low_s": 7260,
+          "t_high_s": 7260,
+          "cap_veh_per_step": 36.0,
+          "orig_ref_edges": [
+            266
+          ]
+        },
+        {
+          "edge_id": 480,
+          "tail": 130,
+          "head": 156,
+          "name": "\uc6b8\uc9c4\ubd81\ub85c (917)",
+          "cut_shadow_value_veh": 1962.0,
+          "dual_gap_ub_veh": 0.0,
+          "flow_weighted_gap_veh": 0.0,
+          "strict_contraflow_arc_steps": 0,
+          "series_coupled_arc_steps": 109,
+          "t_low_s": 7200,
+          "t_high_s": 7200,
+          "cap_veh_per_step": 36.0,
+          "orig_ref_edges": [
+            668,
+            722
+          ]
+        }
+      ],
+      "csr_leave_by_ms": 2.37,
+      "csr_leave_by_drift_s": 0,
+      "edge_compression_pct_vs_detail": 85.69,
+      "certs_verified": true
+    },
+    "gangneung_2023": {
+      "ref_deg2_flow_veh": 5814.6,
+      "c4_ratio_vs_deg2": 1.0,
+      "cd_emmp_ratio_nom_vs_deg2": 1.0,
+      "cd_emmp_ratio_low_vs_deg2": 1.0,
+      "cd_emmp_ratio_high_vs_deg2": 1.0,
+      "ref_deg2_tuned_ms": 41.74,
+      "c4_joint_flow_ms": 540.8,
+      "cd_emmp_compact_median_ms": 162.95,
+      "cd_emmp_dual_bfs_ms": 2.36,
+      "zero_gap_short_circuited": true,
+      "flow_low_veh": 5814.6,
+      "flow_high_veh": 5814.6,
+      "uncertainty_gap_veh": 0.0,
+      "dual_gap_ub_veh": 0.0,
+      "primal_dual_flow_gap_ub_veh": 0.0,
+      "n_strict_contraflow_arcs": 57,
+      "n_series_coupled_arcs": 0,
+      "ue_vs_so_spillback_reduction_pct": 100.0,
+      "ue_entrapped_veh": 221.5,
+      "so_entrapped_veh": 0.0,
+      "origin_staging_peak_veh": 5713.8,
+      "node_holdover_peak_veh": 0.0,
+      "top_corridors": [],
+      "csr_leave_by_ms": 1.6,
+      "csr_leave_by_drift_s": 0,
+      "edge_compression_pct_vs_detail": 79.46,
+      "certs_verified": true
+    }
+  }
+}
