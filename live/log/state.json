@@ -70,7 +70,8 @@
    "13": [],
    "14": [],
    "15": [],
-   "16": []
+   "16": [],
+   "17": []
   },
   "single_exit_by_cell": {}
  },
@@ -589,6 +590,17 @@
      "status": "not_reported",
      "text": null,
      "utc": "2026-12-27T05:37:00Z"
+    }
+   ]
+  },
+  "525844": {
+   "first_seen_utc": "2026-12-27T08:07:00Z",
+   "history": [
+    {
+     "ignition_points": null,
+     "status": "not_reported",
+     "text": null,
+     "utc": "2026-12-27T08:07:00Z"
     }
    ]
   }
