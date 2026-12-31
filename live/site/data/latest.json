@@ -2411,7 +2411,7 @@
   "firms:MODIS_NRT": {
    "bytes": null,
    "error": "no FIRMS map key (secret FIRMS_MAP_KEY empty, no key file)",
-   "fetched_utc": "2026-12-31T22:08:08Z",
+   "fetched_utc": "2026-12-31T22:41:23Z",
    "file": null,
    "http_status": 0,
    "ok": false,
@@ -2422,7 +2422,7 @@
   "firms:VIIRS_NOAA20_NRT": {
    "bytes": null,
    "error": "no FIRMS map key (secret FIRMS_MAP_KEY empty, no key file)",
-   "fetched_utc": "2026-12-31T22:08:08Z",
+   "fetched_utc": "2026-12-31T22:41:23Z",
    "file": null,
    "http_status": 0,
    "ok": false,
@@ -2433,7 +2433,7 @@
   "firms:VIIRS_NOAA21_NRT": {
    "bytes": null,
    "error": "no FIRMS map key (secret FIRMS_MAP_KEY empty, no key file)",
-   "fetched_utc": "2026-12-31T22:08:08Z",
+   "fetched_utc": "2026-12-31T22:41:23Z",
    "file": null,
    "http_status": 0,
    "ok": false,
@@ -2444,7 +2444,7 @@
   "firms:VIIRS_SNPP_NRT": {
    "bytes": null,
    "error": "no FIRMS map key (secret FIRMS_MAP_KEY empty, no key file)",
-   "fetched_utc": "2026-12-31T22:08:08Z",
+   "fetched_utc": "2026-12-31T22:41:23Z",
    "file": null,
    "http_status": 0,
    "ok": false,
@@ -2467,46 +2467,22 @@
    "url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.20261231/12/atmos/gfs.t12z.pgrb2.0p25.f006…f018"
   },
   "kfs": {
-   "bytes": 700,
-   "error": null,
-   "fetched_utc": "2026-12-31T22:08:07Z",
-   "file": "kfs.json",
-   "http_status": 200,
-   "ok": true,
-   "sha256": "1599a12dbb148326d8a9b932195d4a0b8f6aaff431ada0cd539ff289d0af64b5",
+   "bytes": null,
+   "error": "URLError: <urlopen error timed out>",
+   "fetched_utc": "2026-12-31T22:38:03Z",
+   "file": null,
+   "http_status": 0,
+   "ok": false,
+   "sha256": null,
    "source": "kfs",
    "url": "https://fd.forest.go.kr/ffas/pubConn/selectPublicFireShowList.do"
   }
  },
  "issue_hour_utc": "2026-12-31T22:00:00Z",
- "issue_kst": "2027-01-01 07:08",
- "issue_utc": "2026-12-31T22:08:00Z",
- "kfs_ok": true,
- "listed": [
-  {
-   "address": "강원특별자치도 양양군 현남면 인구리",
-   "cause": {
-    "changes": [],
-    "first_reported_utc": "2026-12-31T16:52:53Z",
-    "first_seen_utc": "2026-12-31T18:08:00Z",
-    "ignition_points": null,
-    "source_fields": [],
-    "status": "not_reported",
-    "status_word": null,
-    "text": null
-   },
-   "contained_pct": 100,
-   "id": "527004",
-   "in_scope": false,
-   "lat": 37.9588822588323,
-   "lgdng_cd": "5183034021",
-   "lon": 128.7437111887736,
-   "report_utc": "2026-12-31T16:52:53Z",
-   "status": "진화완료",
-   "status_code": "03",
-   "step": "초기 대응"
-  }
- ],
+ "issue_kst": "2027-01-01 07:38",
+ "issue_utc": "2026-12-31T22:38:00Z",
+ "kfs_ok": false,
+ "listed": [],
  "notice": {
   "en": "Model output, advisory, not an official order; follow instructions from authorities. No official use is claimed.",
   "ko": "모델 출력 · 참고용 · 공식 명령 아님. 당국의 안내에 따르십시오. 공식 사용을 주장하지 않습니다."
@@ -2515,12 +2491,12 @@
  "regions": {},
  "run": {
   "commit": "d311d5f77e14fac91d5437302d9c1a19e965c4a4",
-  "compute_finished_utc": "2026-12-31T22:08:09Z",
+  "compute_finished_utc": "2026-12-31T22:41:24Z",
   "event": "workflow_dispatch",
-  "fetch_finished_utc": "2026-12-31T22:08:08Z",
+  "fetch_finished_utc": "2026-12-31T22:41:23Z",
   "replay": false,
   "trigger": "relay",
-  "workflow_run": "https://github.com/Sparkxt-0318/wildfireguardian/actions/runs/53045920288"
+  "workflow_run": "https://github.com/Sparkxt-0318/wildfireguardian/actions/runs/53049572395"
  },
  "schema": "wfg.live.record/1",
  "settings_sha256": "e7556c207f1f415fe51eee99cb1839c661b24c264c1f266a34e12b5f93161da1",
