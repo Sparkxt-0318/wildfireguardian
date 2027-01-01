@@ -2064,7 +2064,7 @@
   "firms:MODIS_NRT": {
    "bytes": null,
    "error": "no FIRMS map key (secret FIRMS_MAP_KEY empty, no key file)",
-   "fetched_utc": "2027-01-01T14:08:05Z",
+   "fetched_utc": "2027-01-01T14:41:31Z",
    "file": null,
    "http_status": 0,
    "ok": false,
@@ -2075,7 +2075,7 @@
   "firms:VIIRS_NOAA20_NRT": {
    "bytes": null,
    "error": "no FIRMS map key (secret FIRMS_MAP_KEY empty, no key file)",
-   "fetched_utc": "2027-01-01T14:08:05Z",
+   "fetched_utc": "2027-01-01T14:41:31Z",
    "file": null,
    "http_status": 0,
    "ok": false,
@@ -2086,7 +2086,7 @@
   "firms:VIIRS_NOAA21_NRT": {
    "bytes": null,
    "error": "no FIRMS map key (secret FIRMS_MAP_KEY empty, no key file)",
-   "fetched_utc": "2027-01-01T14:08:05Z",
+   "fetched_utc": "2027-01-01T14:41:31Z",
    "file": null,
    "http_status": 0,
    "ok": false,
@@ -2097,7 +2097,7 @@
   "firms:VIIRS_SNPP_NRT": {
    "bytes": null,
    "error": "no FIRMS map key (secret FIRMS_MAP_KEY empty, no key file)",
-   "fetched_utc": "2027-01-01T14:08:05Z",
+   "fetched_utc": "2027-01-01T14:41:31Z",
    "file": null,
    "http_status": 0,
    "ok": false,
@@ -2120,115 +2120,22 @@
    "url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.20270101/06/atmos/gfs.t06z.pgrb2.0p25.f006…f018"
   },
   "kfs": {
-   "bytes": 2630,
-   "error": null,
-   "fetched_utc": "2027-01-01T14:08:04Z",
-   "file": "kfs.json",
-   "http_status": 200,
-   "ok": true,
-   "sha256": "c8990a9cb5715423c68afa6d09cce5f6042e2f8b23595b8e619f3da7d7ceb3fe",
+   "bytes": null,
+   "error": "URLError: <urlopen error timed out>",
+   "fetched_utc": "2027-01-01T14:38:11Z",
+   "file": null,
+   "http_status": 0,
+   "ok": false,
+   "sha256": null,
    "source": "kfs",
    "url": "https://fd.forest.go.kr/ffas/pubConn/selectPublicFireShowList.do"
   }
  },
  "issue_hour_utc": "2027-01-01T14:00:00Z",
- "issue_kst": "2027-01-01 23:08",
- "issue_utc": "2027-01-01T14:08:00Z",
- "kfs_ok": true,
- "listed": [
-  {
-   "address": "강원특별자치도 양양군 현남면 인구리",
-   "cause": {
-    "changes": [],
-    "first_reported_utc": "2026-12-31T16:52:53Z",
-    "first_seen_utc": "2026-12-31T18:08:00Z",
-    "ignition_points": null,
-    "source_fields": [],
-    "status": "not_reported",
-    "status_word": null,
-    "text": null
-   },
-   "contained_pct": 100,
-   "id": "527004",
-   "in_scope": false,
-   "lat": 37.9588822588323,
-   "lgdng_cd": "5183034021",
-   "lon": 128.7437111887736,
-   "report_utc": "2026-12-31T16:52:53Z",
-   "status": "진화완료",
-   "status_code": "03",
-   "step": "초기 대응"
-  },
-  {
-   "address": "경상남도 의령군 궁류면 운계리",
-   "cause": {
-    "changes": [],
-    "first_reported_utc": "2026-12-31T23:19:00Z",
-    "first_seen_utc": "2027-01-01T00:07:00Z",
-    "ignition_points": null,
-    "source_fields": [],
-    "status": "not_reported",
-    "status_word": null,
-    "text": null
-   },
-   "contained_pct": 100,
-   "id": "527204",
-   "in_scope": false,
-   "lat": 35.404158883165515,
-   "lgdng_cd": "4872041523",
-   "lon": 128.2274667476216,
-   "report_utc": "2026-12-31T23:19:00Z",
-   "status": "진화완료",
-   "status_code": "03",
-   "step": "초기 대응"
-  },
-  {
-   "address": "울산광역시 북구 매곡동",
-   "cause": {
-    "changes": [],
-    "first_reported_utc": "2027-01-01T06:10:42Z",
-    "first_seen_utc": "2027-01-01T07:07:00Z",
-    "ignition_points": null,
-    "source_fields": [],
-    "status": "not_reported",
-    "status_word": null,
-    "text": null
-   },
-   "contained_pct": null,
-   "id": "527344",
-   "in_scope": false,
-   "lat": 35.667480000558115,
-   "lgdng_cd": "3120010300",
-   "lon": 129.3729200002352,
-   "report_utc": "2027-01-01T06:10:42Z",
-   "status": "산불외종료",
-   "status_code": "05",
-   "step": "초기 대응"
-  },
-  {
-   "address": "전남광주통합특별시 순천시 서면 압곡리",
-   "cause": {
-    "changes": [],
-    "first_reported_utc": "2027-01-01T06:44:48Z",
-    "first_seen_utc": "2027-01-01T07:07:00Z",
-    "ignition_points": null,
-    "source_fields": [],
-    "status": "not_reported",
-    "status_word": null,
-    "text": null
-   },
-   "contained_pct": null,
-   "id": "527424",
-   "in_scope": false,
-   "lat": 34.98039894434307,
-   "lgdng_cd": "1215032029",
-   "lon": 127.52223901970797,
-   "report_utc": "2027-01-01T06:44:48Z",
-   "status": "산불외종료",
-   "status_code": "05",
-   "step": "초기 대응"
-  }
- ],
+ "issue_kst": "2027-01-01 23:38",
+ "issue_utc": "2027-01-01T14:38:00Z",
+ "kfs_ok": false,
+ "listed": [],
  "notice": {
   "en": "Model output, advisory, not an official order; follow instructions from authorities. No official use is claimed.",
   "ko": "모델 출력 · 참고용 · 공식 명령 아님. 당국의 안내에 따르십시오. 공식 사용을 주장하지 않습니다."
@@ -2237,12 +2144,12 @@
  "regions": {},
  "run": {
   "commit": "d311d5f77e14fac91d5437302d9c1a19e965c4a4",
-  "compute_finished_utc": "2027-01-01T14:08:06Z",
+  "compute_finished_utc": "2027-01-01T14:41:32Z",
   "event": "workflow_dispatch",
-  "fetch_finished_utc": "2027-01-01T14:08:05Z",
+  "fetch_finished_utc": "2027-01-01T14:41:31Z",
   "replay": false,
   "trigger": "relay",
-  "workflow_run": "https://github.com/Sparkxt-0318/wildfireguardian/actions/runs/53149393169"
+  "workflow_run": "https://github.com/Sparkxt-0318/wildfireguardian/actions/runs/53152866390"
  },
  "schema": "wfg.live.record/1",
  "settings_sha256": "e7556c207f1f415fe51eee99cb1839c661b24c264c1f266a34e12b5f93161da1",
