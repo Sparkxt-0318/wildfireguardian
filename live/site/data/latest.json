@@ -1092,7 +1092,7 @@
   "firms:MODIS_NRT": {
    "bytes": null,
    "error": "no FIRMS map key (secret FIRMS_MAP_KEY empty, no key file)",
-   "fetched_utc": "2027-01-02T12:11:38Z",
+   "fetched_utc": "2027-01-02T12:37:57Z",
    "file": null,
    "http_status": 0,
    "ok": false,
@@ -1103,7 +1103,7 @@
   "firms:VIIRS_NOAA20_NRT": {
    "bytes": null,
    "error": "no FIRMS map key (secret FIRMS_MAP_KEY empty, no key file)",
-   "fetched_utc": "2027-01-02T12:11:38Z",
+   "fetched_utc": "2027-01-02T12:37:57Z",
    "file": null,
    "http_status": 0,
    "ok": false,
@@ -1114,7 +1114,7 @@
   "firms:VIIRS_NOAA21_NRT": {
    "bytes": null,
    "error": "no FIRMS map key (secret FIRMS_MAP_KEY empty, no key file)",
-   "fetched_utc": "2027-01-02T12:11:38Z",
+   "fetched_utc": "2027-01-02T12:37:57Z",
    "file": null,
    "http_status": 0,
    "ok": false,
@@ -1125,7 +1125,7 @@
   "firms:VIIRS_SNPP_NRT": {
    "bytes": null,
    "error": "no FIRMS map key (secret FIRMS_MAP_KEY empty, no key file)",
-   "fetched_utc": "2027-01-02T12:11:38Z",
+   "fetched_utc": "2027-01-02T12:37:57Z",
    "file": null,
    "http_status": 0,
    "ok": false,
@@ -1148,22 +1148,46 @@
    "url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.20270102/06/atmos/gfs.t06z.pgrb2.0p25.f006…f018"
   },
   "kfs": {
-   "bytes": null,
-   "error": "URLError: <urlopen error timed out>",
-   "fetched_utc": "2027-01-02T12:08:18Z",
-   "file": null,
-   "http_status": 0,
-   "ok": false,
-   "sha256": null,
+   "bytes": 690,
+   "error": null,
+   "fetched_utc": "2027-01-02T12:37:56Z",
+   "file": "kfs.json",
+   "http_status": 200,
+   "ok": true,
+   "sha256": "17be41c86a794dc5829db43fa60e663322be41a94d0f632391e9dfe5a58b3e04",
    "source": "kfs",
    "url": "https://fd.forest.go.kr/ffas/pubConn/selectPublicFireShowList.do"
   }
  },
  "issue_hour_utc": "2027-01-02T12:00:00Z",
- "issue_kst": "2027-01-02 21:08",
- "issue_utc": "2027-01-02T12:08:00Z",
- "kfs_ok": false,
- "listed": [],
+ "issue_kst": "2027-01-02 21:37",
+ "issue_utc": "2027-01-02T12:37:00Z",
+ "kfs_ok": true,
+ "listed": [
+  {
+   "address": "경상북도 영천시 금호읍 삼호리",
+   "cause": {
+    "changes": [],
+    "first_reported_utc": "2027-01-02T08:01:58Z",
+    "first_seen_utc": "2027-01-02T09:38:00Z",
+    "ignition_points": null,
+    "source_fields": [],
+    "status": "not_reported",
+    "status_word": null,
+    "text": null
+   },
+   "contained_pct": 100,
+   "id": "527604",
+   "in_scope": false,
+   "lat": 35.91872477557044,
+   "lgdng_cd": "4723025040",
+   "lon": 128.87373953146732,
+   "report_utc": "2027-01-02T08:01:58Z",
+   "status": "산불외종료",
+   "status_code": "05",
+   "step": "초기 대응"
+  }
+ ],
  "notice": {
   "en": "Model output, advisory, not an official order; follow instructions from authorities. No official use is claimed.",
   "ko": "모델 출력 · 참고용 · 공식 명령 아님. 당국의 안내에 따르십시오. 공식 사용을 주장하지 않습니다."
@@ -1172,12 +1196,12 @@
  "regions": {},
  "run": {
   "commit": "d311d5f77e14fac91d5437302d9c1a19e965c4a4",
-  "compute_finished_utc": "2027-01-02T12:11:39Z",
+  "compute_finished_utc": "2027-01-02T12:37:58Z",
   "event": "workflow_dispatch",
-  "fetch_finished_utc": "2027-01-02T12:11:38Z",
+  "fetch_finished_utc": "2027-01-02T12:37:57Z",
   "replay": false,
   "trigger": "relay",
-  "workflow_run": "https://github.com/Sparkxt-0318/wildfireguardian/actions/runs/53295047331"
+  "workflow_run": "https://github.com/Sparkxt-0318/wildfireguardian/actions/runs/53298352668"
  },
  "schema": "wfg.live.record/1",
  "settings_sha256": "e7556c207f1f415fe51eee99cb1839c661b24c264c1f266a34e12b5f93161da1",
